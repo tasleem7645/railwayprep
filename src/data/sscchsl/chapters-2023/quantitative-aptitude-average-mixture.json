@@ -1,0 +1,1704 @@
+[
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average age of 6 members of a family is 25 years. If the youngest member is 4 years old, then what was the average age of family just before the birth of the youngest member?",
+   "hi": "एक परिवार के 6 सदस्यों की औसत आयु 25 वर्ष है। यदि सबसे छोटा सदस्य 4 वर्ष का है, तो सबसे छोटे सदस्य के जन्म से ठीक पहले परिवार की औसत आयु क्या थी?"
+  },
+  "options": {
+   "en": [
+    "27.2 years",
+    "24.8 years",
+    "32.8 years",
+    "25.2 years"
+   ],
+   "hi": [
+    "27.2 वर्ष",
+    "24.8 वर्ष",
+    "32.8 वर्ष",
+    "25.2 वर्ष"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Average concept and check each option against the question.",
+   "keyConcept": "Average",
+   "en": "Total now 150; 4 years ago the other five totalled $150-6\\times4=126$; average $126/5=25.2$ years.",
+   "hi": "अब कुल 150; 4 वर्ष पहले अन्य पाँच का कुल $150-6\\times4=126$; औसत $126/5=25.2$ वर्ष।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The average weight of group A and group B is 12 kg and 24 kg, respectively. The ratio of the members in group A to group B is 1 : 2. Find the combined average of both the groups.",
+   "hi": "समूह A और समूह B का औसत भार क्रमशः 12 kg और 24 kg है। समूह A के सदस्यों का समूह B से अनुपात 1 : 2 है। दोनों समूहों का संयुक्त औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "16 kg",
+    "22 kg",
+    "20 kg",
+    "18 kg"
+   ],
+   "hi": [
+    "16 kg",
+    "22 kg",
+    "20 kg",
+    "18 kg"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Average concept and check each option against the question.",
+   "keyConcept": "Average",
+   "en": "Combined average $=(12\\times1+24\\times2)/3=20$ kg.",
+   "hi": "संयुक्त औसत $=(12\\times1+24\\times2)/3=20$ kg।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a solution of water and milk, the quantity of milk is double the quantity of water. To pass the quality standards, the solution must contain 90% milk in it. If the volume of the solution is v, then how much pure milk in litres is to be added to the solution to pass the quality standard?",
+   "hi": "पानी और दूध के एक विलयन में, दूध की मात्रा पानी की मात्रा की दोगुनी है। गुणवत्ता मानकों को पूरा करने के लिए, विलयन में 90% दूध होना चाहिए। यदि विलयन का आयतन v है, तो गुणवत्ता मानक पूरा करने के लिए विलयन में कितना शुद्ध दूध लीटर में मिलाया जाना है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{4}{3}v$",
+    "$\\frac{3}{4}v$",
+    "$\\frac{7}{4}v$",
+    "$\\frac{7}{3}v$"
+   ],
+   "hi": [
+    "$\\frac{4}{3}v$",
+    "$\\frac{3}{4}v$",
+    "$\\frac{7}{4}v$",
+    "$\\frac{7}{3}v$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Mixture concept and check each option against the question.",
+   "keyConcept": "Mixture",
+   "en": "Milk initially $2v/3$; adding x: $(2v/3+x)/(v+x)=0.9$ gives $x=7v/3$.",
+   "hi": "प्रारंभ में दूध $2v/3$; x मिलाने पर $(2v/3+x)/(v+x)=0.9$ से $x=7v/3$।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The average weight of the group of 12 players increases by 1.5 kg when a player who weighs 63 kg is replaced by a new player. What is the weight of the new player?",
+   "hi": "12 खिलाड़ियों के समूह का औसत भार 1.5 kg बढ़ जाता है जब 63 kg भार वाले खिलाड़ी को नए खिलाड़ी से बदला जाता है। नए खिलाड़ी का भार क्या है?"
+  },
+  "options": {
+   "en": [
+    "84 kg",
+    "81 kg",
+    "83 kg",
+    "79 kg"
+   ],
+   "hi": [
+    "84 kg",
+    "81 kg",
+    "83 kg",
+    "79 kg"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Average concept and check each option against the question.",
+   "keyConcept": "Average",
+   "en": "Total increase $=12\\times1.5=18$ kg; new weight $=63+18=81$ kg.",
+   "hi": "कुल वृद्धि $=18$ kg; नया भार $=81$ kg।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the average of the prime numbers lying between 51 and 77.",
+   "hi": "51 और 77 के बीच स्थित अभाज्य संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "65",
+    "64",
+    "67",
+    "66"
+   ],
+   "hi": [
+    "65",
+    "64",
+    "67",
+    "66"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Average concept and check each option against the question.",
+   "keyConcept": "Average",
+   "en": "Primes 53,59,61,67,71,73 sum 384, average 64.",
+   "hi": "अभाज्य योग 384, औसत 64।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average monthly salary of workers in a factory is ₹6,000. The average monthly salary of 100 technicians is ₹12,000, and the average monthly salary of non-technicians is ₹4,000. Find the total number of workers in the factory.",
+   "hi": "एक कारखाने में श्रमिकों का औसत मासिक वेतन ₹6,000 है। 100 तकनीशियनों का औसत मासिक वेतन ₹12,000 है और गैर-तकनीशियनों का औसत मासिक वेतन ₹4,000 है। कारखाने में श्रमिकों की कुल संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "400",
+    "300",
+    "250",
+    "450"
+   ],
+   "hi": [
+    "400",
+    "300",
+    "250",
+    "450"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Average concept and check each option against the question.",
+   "keyConcept": "Average",
+   "en": "Non-technicians $=300$ by weighted average, so total workers $=100+300=400$.",
+   "hi": "भारित औसत से गैर-तकनीशियन $=300$, अतः कुल श्रमिक $=400$।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Mohan completed a certain journey by car. If he covered 30% of the distance at 90 km/h, 45% of the distance at 135 km/h and the remaining distance at 75 km/h, his average speed (in km/h) for the entire journey is:",
+   "hi": "मोहन ने कार से एक निश्चित यात्रा पूरी की। यदि उसने 30% दूरी 90 km/h, 45% दूरी 135 km/h और शेष दूरी 75 km/h की चाल से तय की, तो पूरी यात्रा के लिए उसकी औसत चाल (km/h में) है:"
+  },
+  "options": {
+   "en": [
+    "100",
+    "90",
+    "105",
+    "95"
+   ],
+   "hi": [
+    "100",
+    "90",
+    "105",
+    "95"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Average Speed",
+   "en": "For 100 km, time=30/90+45/135+25/75=1/3+1/3+1/3=1 h; average=100 km/h.",
+   "hi": "100 km के लिए समय=30/90+45/135+25/75=1 घंटा; औसत=100 km/h।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Rajinder drives his car at an average speed of 40 km per hour to cover half of his total distance and thereafter he increases his speed to 60 km per hour. He covers his journey in 7 hours. What is the average speed of Rajinder in this journey?",
+   "hi": "राजिंदर अपनी यात्रा की आधी दूरी तय करने के लिए 40 किलोमीटर प्रति घंटे की औसत चाल से कार चलाता है और उसके बाद चाल 60 किलोमीटर प्रति घंटे तक बढ़ाता है। वह यात्रा 7 घंटे में तय करता है। इस यात्रा में राजिंदर की औसत चाल क्या है?"
+  },
+  "options": {
+   "en": [
+    "52 km per hour",
+    "48 km per hour",
+    "50 km per hour",
+    "54 km per hour"
+   ],
+   "hi": [
+    "52 किलोमीटर प्रति घंटा",
+    "48 किलोमीटर प्रति घंटा",
+    "50 किलोमीटर प्रति घंटा",
+    "54 किलोमीटर प्रति घंटा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Average Speed",
+   "en": "Equal halves at 40 and 60: average=2x40x60/(40+60)=48 km/h.",
+   "hi": "बराबर आधे भाग 40 और 60 पर: औसत=2x40x60/100=48 km/h।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Sudesh is the owner of a multipurpose shop. For a specific month, his profits are detailed below. Category: Groceries ₹50,000; Cosmetics ₹20,000; Ladies' dresses ₹10,000. In order to estimate the expected profit for the next month, he assigns the weights of 6, 5 and 8 to the different categories in the same order. What will be the weighted average of his profits?",
+   "hi": "सुदेश एक बहुउद्देश्यीय दुकान का मालिक है। एक विशिष्ट माह के लिए उसका लाभ नीचे दिया गया है। श्रेणी: किराना ₹50,000; सौंदर्य प्रसाधन ₹20,000; महिलाओं के कपड़े ₹10,000। अगले माह के अपेक्षित लाभ का अनुमान लगाने के लिए वह उसी क्रम में विभिन्न श्रेणियों को 6, 5 और 8 भार देता है। उसके लाभ का भारित औसत क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "₹25,265.18 (nearly)",
+    "₹24,863.16 (nearly)",
+    "₹25,163.16 (nearly)",
+    "₹25,263.16 (nearly)"
+   ],
+   "hi": [
+    "₹25,265.18 (लगभग)",
+    "₹24,863.16 (लगभग)",
+    "₹25,163.16 (लगभग)",
+    "₹25,263.16 (लगभग)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Weighted Average",
+   "en": "(50000x6+20000x5+10000x8)/19=480000/19≈25263.16.",
+   "hi": "(50000x6+20000x5+10000x8)/19≈25263.16।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A bottle is filled with liquid of which 4 parts are water and 5 parts are fruit extract. How much of the mixture must be drawn off and replaced with water so that the mixture may be half water and half fruit extract?",
+   "hi": "एक बोतल द्रव से भरी है जिसमें 4 भाग पानी और 5 भाग फल अर्क है। मिश्रण का कितना भाग निकालकर पानी से बदलना चाहिए ताकि मिश्रण आधा पानी और आधा फल अर्क हो जाए?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{10}$",
+    "$\\frac{9}{10}$",
+    "$\\frac{4}{9}$",
+    "$\\frac{5}{9}$"
+   ],
+   "hi": [
+    "$\\frac{1}{10}$",
+    "$\\frac{9}{10}$",
+    "$\\frac{4}{9}$",
+    "$\\frac{5}{9}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Mixture and Alligation",
+   "en": "Remove fraction x: extract left (5/9)(1-x)=1/2 gives x=1/10.",
+   "hi": "भाग x निकालने पर अर्क (5/9)(1-x)=1/2 से x=1/10।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "How much chicory, costing ₹100/kg, should be added to 40 kg of coffee costing ₹45/kg so that the mixture will be worth ₹60/kg?",
+   "hi": "₹100/kg मूल्य की कितनी चिकोरी 40 kg कॉफी (₹45/kg) में मिलानी चाहिए ताकि मिश्रण का मूल्य ₹60/kg हो?"
+  },
+  "options": {
+   "en": [
+    "12.5 kg",
+    "5 kg",
+    "17.5 kg",
+    "15 kg"
+   ],
+   "hi": [
+    "12.5 kg",
+    "5 kg",
+    "17.5 kg",
+    "15 kg"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Mixture and Alligation",
+   "en": "Alligation ratio chicory:coffee=(60-45):(100-60)=15:40; for 40 kg coffee, 15 kg chicory.",
+   "hi": "मिश्रण अनुपात 15:40; 40 kg कॉफी के लिए 15 kg चिकोरी।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The ratio of the number of men to the number of women in an office is 2 : 3. If the average weights of the men and the women in the office are 56 kg and 51 kg, respectively, find the average weight of the employees in the office (in kg).",
+   "hi": "एक कार्यालय में पुरुषों की संख्या का महिलाओं की संख्या से अनुपात 2 : 3 है। यदि कार्यालय में पुरुषों और महिलाओं का औसत वजन क्रमशः 56 kg और 51 kg है, तो कार्यालय के कर्मचारियों का औसत वजन (kg में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "53.5",
+    "54",
+    "53",
+    "54.5"
+   ],
+   "hi": [
+    "53.5",
+    "54",
+    "53",
+    "54.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Weighted Average",
+   "en": "Weighted average=(2x56+3x51)/5=265/5=53 kg.",
+   "hi": "भारित औसत=(112+153)/5=53 kg।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Milk and water in two vessels A and B are in the ratio 5 : 3 and 2 : 3, respectively. In what ratio should the liquids in both the vessels be mixed to obtain a new mixture in vessel C containing half milk and half water?",
+   "hi": "दो बर्तनों A और B में दूध और पानी क्रमशः 5 : 3 और 2 : 3 के अनुपात में हैं। दोनों बर्तनों के द्रवों को किस अनुपात में मिलाया जाए कि बर्तन C में आधा दूध और आधा पानी वाला नया मिश्रण प्राप्त हो?"
+  },
+  "options": {
+   "en": [
+    "3 : 4",
+    "4 : 5",
+    "2 : 3",
+    "3 : 5"
+   ],
+   "hi": [
+    "3 : 4",
+    "4 : 5",
+    "2 : 3",
+    "3 : 5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Mixture and Alligation",
+   "en": "Milk fractions 5/8 and 2/5, target 1/2; alligation ratio A:B=4:5.",
+   "hi": "दूध अंश 5/8 व 2/5, लक्ष्य 1/2; अनुपात A:B=4:5।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "The average weight of a group of 12 children is 66 kg. If 2 children X and Y join the group in place of A and B, the new average weight becomes 65 kg. Weight of A = weight of B and weight of X = weight of Y. One more child C is included in the group and the new average weight remains 65 kg. Weight of C = weight of X. Find the weight of A.",
+   "hi": "12 बच्चों के एक समूह का औसत भार 66 kg है। यदि A और B के स्थान पर 2 बच्चे, X और Y समूह में शामिल होते हैं, तो नया औसत भार 65 kg हो जाता है। A का भार = B का भार तथा X का भार = Y का भार। एक और बच्चे C को समूह में शामिल किया जाता है और नया औसत भार 65 kg ही रहता है। C का भार = X का भार। A का भार ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "67 kg",
+    "69 kg",
+    "71 kg",
+    "72 kg"
+   ],
+   "hi": [
+    "67 kg",
+    "69 kg",
+    "71 kg",
+    "72 kg"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "Adding C (weight = X) keeps average 65, so X=65; replacement lowered total by 12, so 2A-2X=12, A=71 kg.",
+   "hi": "C (भार = X) जोड़ने पर औसत 65 रहता है, अतः X=65; प्रतिस्थापन से कुल भार 12 घटा, अतः 2A-2X=12, A=71 kg।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average age of 30 students in a class is 12 years. The average age of a group of 5 of the students is 10 years and that of another group of 5 of them is 14 years. The average of the remaining students is:",
+   "hi": "एक कक्षा में 30 छात्रों की औसत आयु 12 वर्ष है। 5 छात्रों के एक समूह की औसत आयु 10 वर्ष और अन्य 5 के समूह की 14 वर्ष है। शेष छात्रों का औसत है:"
+  },
+  "options": {
+   "en": [
+    "14 years",
+    "12 years",
+    "11 years",
+    "13 years"
+   ],
+   "hi": [
+    "14 वर्ष",
+    "12 वर्ष",
+    "11 वर्ष",
+    "13 वर्ष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "Total 360; groups 50+70=120; remaining 20 average 240/20=12 years.",
+   "hi": "कुल 360; समूह 50+70=120; शेष 20 का औसत 240/20=12 वर्ष।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Jar 35% syrup, part replaced by 20% syrup mixture, new 24%. Ratio mixed?",
+   "hi": "जार में 35% सिरप, भाग 20% सिरप मिश्रण से बदला, नया 24%। मिश्रण अनुपात?"
+  },
+  "options": {
+   "en": [
+    "3 : 14",
+    "4 : 11",
+    "5 : 13",
+    "7 : 10"
+   ],
+   "hi": [
+    "3 : 14",
+    "4 : 11",
+    "5 : 13",
+    "7 : 10"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Mixture",
+   "en": "Alligation (24-20):(35-24)=4:11.",
+   "hi": "मिश्रण नियम (24-20):(35-24)=4:11।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Rajendra delivery ₹90 each, 15 days avg ₹540/day, first7 avg₹519, last7 avg₹546, 8th day earning?",
+   "hi": "राजेंद्र डिलीवरी ₹90, 15 दिन औसत ₹540/दिन, पहले7 औसत₹519, अंतिम7 औसत₹546, 8वें दिन कमाई?"
+  },
+  "options": {
+   "en": [
+    "₹681",
+    "₹661",
+    "₹571",
+    "₹645"
+   ],
+   "hi": [
+    "₹681",
+    "₹661",
+    "₹571",
+    "₹645"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "8100-3633-3822=645.",
+   "hi": "8100-3633-3822=645।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "25 students avg14, add5 avg14.6, avg30?",
+   "hi": "25 छात्र औसत14, 5 जोड़ें औसत14.6, 30 औसत?"
+  },
+  "options": {
+   "en": [
+    "13.1 years",
+    "16.1 years",
+    "15.1 years",
+    "14.1 years"
+   ],
+   "hi": [
+    "13.1 वर्ष",
+    "16.1 वर्ष",
+    "15.1 वर्ष",
+    "14.1 वर्ष"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "(350+73)/30=14.1.",
+   "hi": "(350+73)/30=14.1।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In two alloys, the ratio of Aluminium to Zinc are 5 : 6 and 3 : 5. If 242 kg of the first alloy and 144 kg of the second alloy are mixed, then the ratio of Aluminium and Zinc in the new alloy will be:",
+   "hi": "दो मिश्रधातुओं में, एल्युमिनियम और जस्ता का अनुपात 5 : 6 और 3 : 5 है। यदि पहली मिश्रधातु के 242 किग्रा और दूसरी मिश्रधातु के 144 किग्रा को मिलाया जाता है, तो नई मिश्रधातु में एल्युमिनियम और जस्ता का अनुपात होगा:"
+  },
+  "options": {
+   "en": [
+    "76 : 117",
+    "82 : 111",
+    "93 : 100",
+    "68 : 125"
+   ],
+   "hi": [
+    "76 : 117",
+    "82 : 111",
+    "93 : 100",
+    "68 : 125"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Mixture",
+   "en": "Aluminium = 110+54 = 164; Zinc = 132+90 = 222; ratio 82:111.",
+   "hi": "एल्युमिनियम = 110+54 = 164; जस्ता = 132+90 = 222; अनुपात 82:111।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $A = \\frac{1}{7}$ and $B = \\frac{1}{8}$ and the average of A, B and C is $\\frac{1}{13}$, then the value of C is:",
+   "hi": "यदि $A = \\frac{1}{7}$ और $B = \\frac{1}{8}$ है और A, B और C का औसत $\\frac{1}{13}$ है, तो C का मान है:"
+  },
+  "options": {
+   "en": [
+    "$-\\frac{31}{728}$",
+    "$-\\frac{27}{728}$",
+    "$-\\frac{89}{728}$",
+    "$-\\frac{49}{728}$"
+   ],
+   "hi": [
+    "$-\\frac{31}{728}$",
+    "$-\\frac{27}{728}$",
+    "$-\\frac{89}{728}$",
+    "$-\\frac{49}{728}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "C = 3/13 - 1/7 - 1/8 = -27/728.",
+   "hi": "C = 3/13 - 1/7 - 1/8 = -27/728।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A bus travels for three hours at 60 km/h, four hours at 50 km/h and the next five hours at 50 km/h. Find its average speed.",
+   "hi": "एक बस तीन घंटे 60 किमी/घंटा, चार घंटे 50 किमी/घंटा और अगले पाँच घंटे 50 किमी/घंटा की गति से यात्रा करती है। इसकी औसत गति ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "52.5 km/h",
+    "52 km/h",
+    "46 km/h",
+    "50 km/h"
+   ],
+   "hi": [
+    "52.5 किमी/घंटा",
+    "52 किमी/घंटा",
+    "46 किमी/घंटा",
+    "50 किमी/घंटा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Average Speed",
+   "en": "Distance=180+200+250=630 km in 12 h = 52.5 km/h.",
+   "hi": "दूरी 630 किमी, 12 घंटे में = 52.5 किमी/घंटा।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In what ratio does a grocer mix tea at ₹26 per kg and ₹32 per kg so that by selling the mixture at ₹30 per kg they may gain 10%?",
+   "hi": "एक किराना व्यापारी ₹26 प्रति किग्रा और ₹32 प्रति किग्रा वाली चाय को किस अनुपात में मिलाता है ताकि मिश्रण को ₹30 प्रति किग्रा बेचकर उसे 10% का लाभ हो?"
+  },
+  "options": {
+   "en": [
+    "7 : 26",
+    "16 : 7",
+    "26 : 7",
+    "7 : 16"
+   ],
+   "hi": [
+    "7 : 26",
+    "16 : 7",
+    "26 : 7",
+    "7 : 16"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Alligation",
+   "en": "Mean CP=30/1.1=300/11; alligation ratio 26:7.",
+   "hi": "औसत क्रय मूल्य से अनुपात 26:7 मिलता है।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "From a cask filled with wine, 75 litres are first drawn and replaced with water. From this mixture, 60 litres are drawn and replaced with water. The ratio of wine to water in the cask is now 3 : 2. How many litres of wine did the cask initially hold?",
+   "hi": "शराब से भरे एक पीपे से पहले 75 लीटर निकाला जाता है और पानी से बदल दिया जाता है। इस मिश्रण से 60 लीटर निकाला जाता है और पानी से बदल दिया जाता है। अब पीपे में शराब और पानी का अनुपात 3 : 2 है। पीपे में प्रारंभ में कितने लीटर शराब थी?"
+  },
+  "options": {
+   "en": [
+    "225",
+    "250",
+    "375",
+    "300"
+   ],
+   "hi": [
+    "225",
+    "250",
+    "375",
+    "300"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Replacement",
+   "en": "Solving replacement equation gives 300 litres.",
+   "hi": "प्रतिस्थापन समीकरण से 300 लीटर मिलता है।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average number of runs scored by a cricketer in 42 innings is 30. The difference between his maximum and minimum scores in an inning is 100. If these two innings are not taken into consideration, then the average score of the remaining 40 innings is 28. What are the maximum runs scored by him in an inning?",
+   "hi": "एक क्रिकेटर द्वारा 42 पारियों में बनाए गए रनों की औसत संख्या 30 है। एक पारी में उसके अधिकतम और न्यूनतम स्कोर के बीच अंतर 100 है। यदि इन दो पारियों को ध्यान में नहीं रखा जाता है, तो शेष 40 पारियों का औसत स्कोर 28 है। एक पारी में उसके द्वारा बनाए गए अधिकतम रन क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "120",
+    "105",
+    "115",
+    "110"
+   ],
+   "hi": [
+    "120",
+    "105",
+    "115",
+    "110"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "Max+min=140, max-min=100, max=120.",
+   "hi": "अधिकतम 120 है।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A car covers the first 210 km at a speed of 70 km/h. It covered the next 170 km at a speed of 85 km/h. What is its average speed?",
+   "hi": "एक कार पहले 210 किमी 70 किमी/घंटा की गति से तय करती है। अगले 170 किमी 85 किमी/घंटा से तय किए। औसत गति क्या है?"
+  },
+  "options": {
+   "en": [
+    "72 km/h",
+    "76 km/h",
+    "74 km/h",
+    "68 km/h"
+   ],
+   "hi": [
+    "72 km/h",
+    "76 km/h",
+    "74 km/h",
+    "68 km/h"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Average Speed",
+   "en": "Total380km in5h=76km/h.",
+   "hi": "380/5=76 किमी/घंटा।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Anil completed a certain journey by a car. If he covered 35% of the distance at 70 km/h, 40% of the distance at 80 km/h and the remaining distance at 50 km/h, his average speed (in km/h) for the entire journey is:",
+   "hi": "अनिल ने कार से एक निश्चित यात्रा पूरी की। यदि उसने 35% दूरी 70 km/h, 40% दूरी 80 km/h और शेष दूरी 50 km/h से तय की, तो पूरी यात्रा के लिए उसकी औसत चाल (km/h में) है:"
+  },
+  "options": {
+   "en": [
+    "$66\\frac33$ km/h",
+    "$66\\frac23$ km/h",
+    "$66\\frac13$ km/h",
+    "$66\\frac43$ km/h"
+   ],
+   "hi": [
+    "$66\\frac33$ km/h",
+    "$66\\frac23$ km/h",
+    "$66\\frac13$ km/h",
+    "$66\\frac43$ km/h"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Speed Distance concept and eliminate other options.",
+   "keyConcept": "Average Speed",
+   "en": "For 100 km, time=35/70+40/80+25/50=1.5 h; average=100/1.5=$66\\frac23$ km/h.",
+   "hi": "100 km के लिए समय=35/70+40/80+25/50=1.5 h; औसत=100/1.5=$66\\frac23$ km/h।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture and Alligation",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In what ratio, wheat at ₹23 per kg should be mixed with wheat at ₹14 per kg so that on selling the mixture at ₹20 per kg there is a profit of 25%?",
+   "hi": "₹23 प्रति kg वाले गेहूँ को ₹14 प्रति kg वाले गेहूँ के साथ किस अनुपात में मिलाया जाए कि मिश्रण को ₹20 प्रति kg पर बेचने पर 25% लाभ हो?"
+  },
+  "options": {
+   "en": [
+    "5:7",
+    "3:5",
+    "2:3",
+    "2:7"
+   ],
+   "hi": [
+    "5:7",
+    "3:5",
+    "2:3",
+    "2:7"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Mixture and Alligation concept and eliminate other options.",
+   "keyConcept": "Alligation",
+   "en": "Mixture CP=20/1.25=₹16; alligation ratio (16-14):(23-16)=2:7.",
+   "hi": "मिश्रण CP=20/1.25=₹16; मिश्रण अनुपात (16-14):(23-16)=2:7।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "During a donation drive week of school, students determined to donate an average sum of ₹8,000 on each working day of the school, collectively (there was no holiday in the donation week except Sunday). From Monday to Friday, they collected ₹7,230, ₹6,435, ₹6,927, ₹6,855, and ₹6,562, respectively. How much must they collect on Saturday to meet their target?",
+   "hi": "विद्यालय के दान अभियान सप्ताह में छात्रों ने प्रत्येक कार्य दिवस पर सामूहिक रूप से औसत ₹8,000 दान करने का निश्चय किया (रविवार छोड़कर कोई छुट्टी नहीं थी)। सोमवार से शुक्रवार तक उन्होंने क्रमशः ₹7,230, ₹6,435, ₹6,927, ₹6,855 और ₹6,562 एकत्र किए। लक्ष्य पूरा करने के लिए शनिवार को कितना एकत्र करना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹6,991",
+    "₹13,991",
+    "₹6,000",
+    "₹4,991"
+   ],
+   "hi": [
+    "₹6,991",
+    "₹13,991",
+    "₹6,000",
+    "₹4,991"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Average concept and eliminate other options.",
+   "keyConcept": "Average",
+   "en": "Target 6×8000=48000; collected 34009; Saturday=₹13,991.",
+   "hi": "लक्ष्य 48000; एकत्र 34009; शनिवार=₹13,991।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A train travelling from Mumbai to Goa covered the first 420 km at a speed of 60 km/h and then covered the remaining 195 km at a speed of 65 km/h. Find its average speed in km/h.",
+   "hi": "मुंबई से गोवा जाने वाली ट्रेन ने पहले 420 km 60 km/h की चाल से और शेष 195 km 65 km/h की चाल से तय किए। औसत चाल km/h में ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "63.5",
+    "61.5",
+    "62",
+    "62.3"
+   ],
+   "hi": [
+    "63.5",
+    "61.5",
+    "62",
+    "62.3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Speed Distance concept and eliminate other options.",
+   "keyConcept": "Average Speed",
+   "en": "Time=7+3=10 h; average=615/10=61.5 km/h.",
+   "hi": "समय=10 h; औसत=61.5 km/h।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture and Alligation",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "From a cask of milk containing 64 litres, 8 litres are drawn out and the cask is filled up with water. If the same process is repeated a second, then a third time, what will be the proportion of milk to water in the resulting mixture?",
+   "hi": "64 लीटर दूध वाले पीपे से 8 लीटर निकाला जाता है और पीपा पानी से भर दिया जाता है। यदि यही प्रक्रिया दूसरी, फिर तीसरी बार दोहराई जाए, तो परिणामी मिश्रण में दूध और पानी का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "343 : 179",
+    "333 : 169",
+    "443 : 179",
+    "343 : 169"
+   ],
+   "hi": [
+    "343 : 179",
+    "333 : 169",
+    "443 : 179",
+    "343 : 169"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Mixture and Alligation concept and eliminate other options.",
+   "keyConcept": "Repeated Dilution",
+   "en": "Milk fraction=(7/8)³=343/512; water=169/512; ratio 343:169.",
+   "hi": "दूध अंश=(7/8)³=343/512; अनुपात 343:169।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average of 18 integers is found to be 41. It was detected that by mistake the integer 127 was copied as 341, while calculating the average. Then the correct average is:",
+   "hi": "18 पूर्णांकों का औसत 41 पाया गया। गलती से 127 को 341 लिखा गया था। सही औसत है:"
+  },
+  "options": {
+   "en": [
+    "$23\\frac{1}{7}$",
+    "$33\\frac{1}{9}$",
+    "$29\\frac{1}{9}$",
+    "$37\\frac{1}{3}$"
+   ],
+   "hi": [
+    "$23\\frac{1}{7}$",
+    "$33\\frac{1}{9}$",
+    "$29\\frac{1}{9}$",
+    "$37\\frac{1}{3}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Average concept and eliminate other options.",
+   "keyConcept": "Average Correction",
+   "en": "Correct sum=18×41-214=524; average=524/18=29 1/9.",
+   "hi": "सही योग=524; औसत=29 1/9।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "One litre milk costs ₹40. Water is mixed with milk and the mixture was sold at ₹30 per litre. Find the ratio of water and milk in the mixture.",
+   "hi": "एक लीटर दूध ₹40 का है। दूध में पानी मिलाकर मिश्रण ₹30 प्रति लीटर बेचा गया। पानी और दूध का अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2 : 5",
+    "1 : 3",
+    "1 : 2",
+    "2 : 3"
+   ],
+   "hi": [
+    "2 : 5",
+    "1 : 3",
+    "1 : 2",
+    "2 : 3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Mixture concept and eliminate other options.",
+   "keyConcept": "Alligation",
+   "en": "Alligation: water:milk=(40-30):30=1:3.",
+   "hi": "मिश्रण नियम: पानी:दूध=10:30=1:3।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the average of prime numbers lying between 69 and 92.",
+   "hi": "69 और 92 के बीच अभाज्य संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "76",
+    "77",
+    "78",
+    "79"
+   ],
+   "hi": [
+    "76",
+    "77",
+    "78",
+    "79"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Average concept and eliminate other options.",
+   "keyConcept": "Prime Numbers",
+   "en": "Primes 71,73,79,83,89 sum395/5=79.",
+   "hi": "अभाज्य योग 395/5=79।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a mixture of 175 litres, the ratio of water and milk is 5:7. How much water should be added to make the ratio of water and milk 3:4?",
+   "hi": "175 लीटर मिश्रण में पानी:दूध=5:7 है। अनुपात 3:4 करने के लिए कितना पानी मिलाना होगा?"
+  },
+  "options": {
+   "en": [
+    "$3\\frac{17}{24}$ litres",
+    "$3\\frac{13}{24}$ litres",
+    "$2\\frac{11}{24}$ litres",
+    "$2\\frac{23}{24}$ litres"
+   ],
+   "hi": [
+    "$3\\frac{17}{24}$ लीटर",
+    "$3\\frac{13}{24}$ लीटर",
+    "$2\\frac{11}{24}$ लीटर",
+    "$2\\frac{23}{24}$ लीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Mixture concept and eliminate other options.",
+   "keyConcept": "Ratio Mixture",
+   "en": "Water 72.92, milk102.08; need water76.56, add3.65=3 17/24.",
+   "hi": "पानी मिलाना 3 17/24 लीटर।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A man bought 13 chairs at ₹150 each and 15 chairs at ₹130 each. The average price of a chair (to the nearest rupee) is:",
+   "hi": "एक व्यक्ति ने ₹150 प्रति कुर्सी की दर से 13 कुर्सियाँ और ₹130 प्रति कुर्सी की दर से 15 कुर्सियाँ खरीदीं। एक कुर्सी का औसत मूल्य (निकटतम रुपये में) है:"
+  },
+  "options": {
+   "en": [
+    "₹130",
+    "₹145",
+    "₹142",
+    "₹139"
+   ],
+   "hi": [
+    "₹130",
+    "₹145",
+    "₹142",
+    "₹139"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Average method and eliminate the other options.",
+   "keyConcept": "Average",
+   "en": "Total $=1950+1950=3900$ for 28 chairs; average $\\approx₹139$.",
+   "hi": "कुल $=1950+1950=3900$, 28 कुर्सियों के लिए; औसत $\\approx₹139$।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average weight of a class of 30 students is 45 kg. One of the students whose weight is 48.5 kg is replaced by another student and the average weight was increased by 200 g. Find the weight of the new student.",
+   "hi": "30 छात्रों की कक्षा का औसत भार 45 किग्रा है। 48.5 किग्रा भार वाले एक छात्र को दूसरे छात्र से बदलने पर औसत भार 200 ग्राम बढ़ गया। नए छात्र का भार ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "54.5 kg",
+    "50 kg",
+    "55 kg",
+    "51 kg"
+   ],
+   "hi": [
+    "54.5 किग्रा",
+    "50 किग्रा",
+    "55 किग्रा",
+    "51 किग्रा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Average method and eliminate the other options.",
+   "keyConcept": "Average",
+   "en": "Total increase $30\\times0.2=6$ kg; new weight $48.5+6=54.5$ kg.",
+   "hi": "कुल वृद्धि $30\\times0.2=6$ किग्रा; नया भार $48.5+6=54.5$ किग्रा।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "How many kilograms of rice costing ₹52 per kg must be mixed with 35 kg of rice costing ₹45 per kg so as to get a gain of 10% by selling the resulting mixture of rice at the rate of ₹55 per kg?",
+   "hi": "₹52 प्रति किग्रा वाले कितने किग्रा चावल को ₹45 प्रति किग्रा वाले 35 किग्रा चावल में मिलाया जाए कि मिश्रण को ₹55 प्रति किग्रा बेचने पर 10% लाभ हो?"
+  },
+  "options": {
+   "en": [
+    "87.5 kg",
+    "90.0 kg",
+    "85.0 kg",
+    "82.5 kg"
+   ],
+   "hi": [
+    "87.5 किग्रा",
+    "90.0 किग्रा",
+    "85.0 किग्रा",
+    "82.5 किग्रा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Mixture method and eliminate the other options.",
+   "keyConcept": "Mixture",
+   "en": "Mixture CP $=55/1.1=₹50$; alligation gives $87.5$ kg.",
+   "hi": "मिश्रण क्रय मूल्य $=55/1.1=₹50$; मिश्रण नियम से $87.5$ किग्रा।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "10th class of 40 students took a Maths test. 25 students had an average score of 60. The other students had an average score of 80. What is the average score of the whole class?",
+   "hi": "40 छात्रों की 10वीं कक्षा ने गणित परीक्षा दी। 25 छात्रों का औसत अंक 60 था। अन्य छात्रों का औसत अंक 80 था। पूरी कक्षा का औसत अंक क्या है?"
+  },
+  "options": {
+   "en": [
+    "66.5",
+    "65.5",
+    "67.5",
+    "68.5"
+   ],
+   "hi": [
+    "66.5",
+    "65.5",
+    "67.5",
+    "68.5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Average method and eliminate the other options.",
+   "keyConcept": "Average",
+   "en": "Average $=(25\\times60+15\\times80)/40=67.5$.",
+   "hi": "औसत $=(25\\times60+15\\times80)/40=67.5$।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture and Alligation",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In an experiment, it was observed that metal A is 19 times heavier than water and metal B is 9 times heavier than water. In what ratio should metal A and B be mixed so that the mixture thus obtained be 15 times heavier than water?",
+   "hi": "एक प्रयोग में देखा गया कि धातु A पानी से 19 गुना भारी है और धातु B पानी से 9 गुना भारी है। धातु A और B को किस अनुपात में मिलाया जाए कि प्राप्त मिश्रण पानी से 15 गुना भारी हो?"
+  },
+  "options": {
+   "en": [
+    "2 : 3",
+    "1 : 3",
+    "3 : 1",
+    "3 : 2"
+   ],
+   "hi": [
+    "2 : 3",
+    "1 : 3",
+    "3 : 1",
+    "3 : 2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mixture and Alligation",
+   "keyConcept": "Mixture and Alligation",
+   "en": "Alligation: A:B = (15-9):(19-15)=6:4=3:2.",
+   "hi": "मिश्रण नियम: A:B = (15-9):(19-15)=3:2।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture and Alligation",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two jars A and B are containing the solutions of two liquids P and Q. The ratio of the liquids P and Q in the jars A and B are 2 : 19 and 1 : 11, respectively. If 7 litres of the solution of jar A and 4 litres of the solution of jar B are mixed, what is the ratio of the solutions P and Q in the new mixture?",
+   "hi": "दो जार A और B में दो द्रवों P और Q के विलयन हैं। जार A और B में द्रवों P और Q का अनुपात क्रमशः 2 : 19 और 1 : 11 है। यदि जार A के विलयन के 7 लीटर और जार B के विलयन के 4 लीटर मिलाए जाएँ, तो नए मिश्रण में विलयनों P और Q का अनुपात क्या है?"
+  },
+  "options": {
+   "en": [
+    "10 : 1",
+    "1 : 9",
+    "9 : 1",
+    "1 : 10"
+   ],
+   "hi": [
+    "10 : 1",
+    "1 : 9",
+    "9 : 1",
+    "1 : 10"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mixture and Alligation",
+   "keyConcept": "Mixture and Alligation",
+   "en": "P=7×2/21+4×1/12=1; Q=10; ratio 1:10.",
+   "hi": "P=1; Q=10; अनुपात 1:10।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The average weight of 45 students of a school is 55 kg. If the weight of the teacher be included, the average weight rises by 500 grams. Find the weight (in kg) of the teacher.",
+   "hi": "एक विद्यालय के 45 छात्रों का औसत भार 55 kg है। यदि शिक्षक का भार शामिल किया जाए, तो औसत भार 500 ग्राम बढ़ जाता है। शिक्षक का भार (kg में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "78",
+    "77",
+    "79",
+    "80"
+   ],
+   "hi": [
+    "78",
+    "77",
+    "79",
+    "80"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Average",
+   "keyConcept": "Average",
+   "en": "Teacher=46×55.5-45×55=78 kg.",
+   "hi": "शिक्षक का भार 78 kg।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If two qualities of a fruit costing ₹20 per kg and ₹38 per kg are mixed in the ratio of 5 : 4, then find the cost of the mixture per kg (in ₹).",
+   "hi": "यदि ₹20 प्रति kg और ₹38 प्रति kg लागत वाले फल की दो किस्में 5 : 4 के अनुपात में मिलाई जाती हैं, तो मिश्रण की प्रति kg लागत (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "30",
+    "31",
+    "29",
+    "28"
+   ],
+   "hi": [
+    "30",
+    "31",
+    "29",
+    "28"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Mixture",
+   "en": "(5×20+4×38)/9=252/9=₹28.",
+   "hi": "लागत=₹28/kg।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A 10-litre solution of milk and water contains 8 litres of milk. 2 litres of the solution is replaced by pure milk and mixed. The process is repeated two more times. How much milk (in litres) is present in the mixture so obtained?",
+   "hi": "दूध और पानी के 10-लीटर घोल में 8 लीटर दूध है। घोल के 2 लीटर को शुद्ध दूध से बदलकर मिलाया जाता है। प्रक्रिया दो बार और दोहराई जाती है। इस प्रकार प्राप्त मिश्रण में कितना दूध (लीटर में) है?"
+  },
+  "options": {
+   "en": [
+    "8.976",
+    "8.597",
+    "8.796",
+    "8.679"
+   ],
+   "hi": [
+    "8.976",
+    "8.597",
+    "8.796",
+    "8.679"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Mixture",
+   "keyConcept": "Mixture",
+   "en": "Water left=2×(0.8)³=1.024, milk=8.976 litres.",
+   "hi": "दूध 8.976 लीटर।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A mixture of 70 litres of wine and water contains 10% of water. How much water must be added to make the water 12.5% of the resulting mixture?",
+   "hi": "शराब और पानी के 70 लीटर मिश्रण में 10% पानी है। परिणामी मिश्रण में पानी 12.5% करने के लिए कितना पानी मिलाना होगा?"
+  },
+  "options": {
+   "en": [
+    "5 litres",
+    "3 litres",
+    "2 litres",
+    "4 litres"
+   ],
+   "hi": [
+    "5 लीटर",
+    "3 लीटर",
+    "2 लीटर",
+    "4 लीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Mixture concept step by step and verify against the options.",
+   "keyConcept": "Mixture",
+   "en": "Wine $=63$ L stays $87.5\\%$; total $=63/0.875=72$ L, add 2 L water.",
+   "hi": "शराब $=63$ लीटर, $87.5\\%$ रहती है; कुल $=63/0.875=72$ लीटर, 2 लीटर पानी मिलाएँ।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mixture",
+  "chapter": "Average & Mixture",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A cask having a capacity of 600 litres is initially filled with wine. From this cask y litres of wine are first drawn and replaced with water. From this mixture, 120 litres are drawn and replaced with water. From this further diluted mixture, 120 litres are drawn again and replaced with water. The ratio of wine to water in the cask is now 12 : 13. What is the value of y?",
+   "hi": "600 लीटर क्षमता वाला एक पीपा प्रारंभ में शराब से भरा है। इस पीपे से पहले y लीटर शराब निकाली जाती है और पानी से बदल दी जाती है। इस मिश्रण से 120 लीटर निकाला जाता है और पानी से बदल दिया जाता है। इस और पतले मिश्रण से फिर 120 लीटर निकाला जाता है और पानी से बदल दिया जाता है। पीपे में शराब और पानी का अनुपात अब 12 : 13 है। y का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "125",
+    "150",
+    "200",
+    "100"
+   ],
+   "hi": [
+    "125",
+    "150",
+    "200",
+    "100"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Mixture concept step by step and verify against the options.",
+   "keyConcept": "Mixture",
+   "en": "Wine fraction $=(1-y/600)(480/600)^2=12/25\\Rightarrow1-y/600=3/4\\Rightarrow y=150$.",
+   "hi": "शराब का अंश $=(1-y/600)(480/600)^2=12/25\\Rightarrow1-y/600=3/4\\Rightarrow y=150$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Average",
+  "chapter": "Average & Mixture",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The average weight of 64 students is 48 kg and the average weight of another class of 32 students is 24 kg. Find the average weight of both classes combined.",
+   "hi": "64 छात्रों का औसत वजन 48 kg है और 32 छात्रों की दूसरी कक्षा का औसत वजन 24 kg है। दोनों कक्षाओं का संयुक्त औसत वजन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "34 kg",
+    "36 kg",
+    "40 kg",
+    "32 kg"
+   ],
+   "hi": [
+    "34 kg",
+    "36 kg",
+    "40 kg",
+    "32 kg"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Average concept step by step and verify against the options.",
+   "keyConcept": "Average",
+   "en": "$(64\\times48+32\\times24)/96=40$ kg.",
+   "hi": "$(64\\times48+32\\times24)/96=40$ kg।"
+  }
+ }
+]

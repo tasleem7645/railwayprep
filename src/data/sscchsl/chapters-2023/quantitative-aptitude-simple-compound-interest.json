@@ -1,0 +1,2333 @@
+[
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "How long (in years) will a sum of money invested at 6% per annum simple interest to increase its value by 40%?",
+   "hi": "6% वार्षिक साधारण ब्याज पर निवेशित धनराशि को अपने मूल्य में 40% वृद्धि करने में कितना समय (वर्षों में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "$6\\frac{2}{3}$",
+    "$5\\frac{2}{3}$",
+    "$6\\frac{1}{3}$",
+    "$4\\frac{1}{3}$"
+   ],
+   "hi": [
+    "$6\\frac{2}{3}$",
+    "$5\\frac{2}{3}$",
+    "$6\\frac{1}{3}$",
+    "$4\\frac{1}{3}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and check each option against the question.",
+   "keyConcept": "Simple Interest",
+   "en": "Time $=40/6=6\\frac23$ years.",
+   "hi": "समय $=40/6=6\\frac23$ वर्ष।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A certain amount of money was lent for a period of 1 year 9 months at a rate of 10% per annum compounded annually. If the compound interest is ₹1,460, find the amount of money lent.",
+   "hi": "एक निश्चित धनराशि 1 वर्ष 9 माह की अवधि के लिए 10% वार्षिक दर पर वार्षिक चक्रवृद्धि ब्याज पर उधार दी गई। यदि चक्रवृद्धि ब्याज ₹1,460 है, तो उधार दी गई धनराशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,200",
+    "₹7,500",
+    "₹6,000",
+    "₹8,000"
+   ],
+   "hi": [
+    "₹8,200",
+    "₹7,500",
+    "₹6,000",
+    "₹8,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and check each option against the question.",
+   "keyConcept": "Compound Interest",
+   "en": "Amount factor $=1.10\\times(1+0.10\\times9/12)=1.1825$; interest 0.1825P = 1460 gives P = ₹8,000.",
+   "hi": "राशि गुणक $=1.10\\times(1+0.10\\times9/12)=1.1825$; ब्याज 0.1825P = 1460 से P = ₹8,000।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A computer is available for ₹39,000 on cash payment or ₹19,000 as cash payment followed by five monthly instalments of ₹4,200 each. What is the rate of interest per annum under the instalment plan?",
+   "hi": "एक कंप्यूटर ₹39,000 नकद भुगतान पर या ₹19,000 नकद भुगतान के बाद ₹4,200 प्रत्येक की पाँच मासिक किस्तों पर उपलब्ध है। किस्त योजना के अंतर्गत ब्याज की वार्षिक दर क्या है?"
+  },
+  "options": {
+   "en": [
+    "$20\\frac{19}{29}\\%$",
+    "$20\\frac{17}{29}\\%$",
+    "$20\\frac{20}{29}\\%$",
+    "$20\\frac{18}{29}\\%$"
+   ],
+   "hi": [
+    "$20\\frac{19}{29}\\%$",
+    "$20\\frac{17}{29}\\%$",
+    "$20\\frac{20}{29}\\%$",
+    "$20\\frac{18}{29}\\%$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and check each option against the question.",
+   "keyConcept": "Simple Interest",
+   "en": "Balance ₹20,000; instalments total ₹21,000, interest ₹1,000 over the instalment period gives rate $20\\frac{20}{29}\\%$ p.a.",
+   "hi": "शेष ₹20,000; किस्तों का कुल ₹21,000, ब्याज ₹1,000, अतः दर $20\\frac{20}{29}\\%$ वार्षिक।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the compound interest on ₹50,000 for one year at 8% per annum when compounded half yearly.",
+   "hi": "₹50,000 पर एक वर्ष के लिए 8% वार्षिक दर से अर्धवार्षिक चक्रवृद्धि पर चक्रवृद्धि ब्याज ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,900",
+    "₹3,880",
+    "₹4,080",
+    "₹3,950"
+   ],
+   "hi": [
+    "₹3,900",
+    "₹3,880",
+    "₹4,080",
+    "₹3,950"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and check each option against the question.",
+   "keyConcept": "Compound Interest",
+   "en": "Amount $=50000\\times1.04^2=54080$; interest ₹4,080.",
+   "hi": "राशि $=50000\\times1.04^2=54080$; ब्याज ₹4,080।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Ashima borrowed ₹75,000 from a nationalised bank on 26th March 2022 at the rate of 9% per annum simple interest. If she cleared the account on 7th June of the same year, then what amount did she pay?",
+   "hi": "अशिमा ने 26 मार्च 2022 को एक राष्ट्रीयकृत बैंक से 9% वार्षिक साधारण ब्याज दर पर ₹75,000 उधार लिए। यदि उसने उसी वर्ष 7 जून को खाता बंद किया, तो उसने कितनी राशि चुकाई?"
+  },
+  "options": {
+   "en": [
+    "₹75,000",
+    "₹76,350",
+    "₹1,350",
+    "₹75,350"
+   ],
+   "hi": [
+    "₹75,000",
+    "₹76,350",
+    "₹1,350",
+    "₹75,350"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and check each option against the question.",
+   "keyConcept": "Simple Interest",
+   "en": "73 days interest $=75000\\times9\\%\\times73/365=₹1,350$; amount ₹76,350.",
+   "hi": "73 दिनों का ब्याज ₹1,350; राशि ₹76,350।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In how many years will ₹40,000 amount to ₹46,656 at the rate of 8% compound interest per annum?",
+   "hi": "कितने वर्षों में ₹40,000, 8% वार्षिक चक्रवृद्धि ब्याज दर पर ₹46,656 हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "2",
+    "4",
+    "3"
+   ],
+   "hi": [
+    "5",
+    "2",
+    "4",
+    "3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and check each option against the question.",
+   "keyConcept": "Compound Interest",
+   "en": "$40000\\times1.08^2=46656$, so 2 years.",
+   "hi": "$40000\\times1.08^2=46656$, अतः 2 वर्ष।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man deposited ₹10,000 at simple interest in a fund. The interest rate on the fund increases by 4% every year. If the interest rate at the time of the amount deposit was 8%, what is the interest earned (in ₹) by him after 5 years?",
+   "hi": "एक व्यक्ति ने निधि में साधारण ब्याज पर ₹10,000 जमा किए। निधि पर ब्याज दर हर वर्ष 4% बढ़ती है। यदि राशि जमा के समय ब्याज दर 8% थी, तो 5 वर्षों बाद उसके द्वारा अर्जित ब्याज (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "6,000",
+    "8,400",
+    "5,800",
+    "8,000"
+   ],
+   "hi": [
+    "6,000",
+    "8,400",
+    "5,800",
+    "8,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and check each option against the question.",
+   "keyConcept": "Simple Interest",
+   "en": "Rates 8+12+16+20+24=80% of ₹10,000 = ₹8,000.",
+   "hi": "दरें कुल 80%, ब्याज ₹8,000।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The simple interest on a certain sum for 3 years at 8% per annum is ₹9,120 less than the simple interest on the same sum for 7 years at 8% per annum. Find the sum.",
+   "hi": "किसी राशि पर 3 वर्षों के लिए 8% वार्षिक दर से साधारण ब्याज उसी राशि पर 7 वर्षों के लिए 8% वार्षिक दर से साधारण ब्याज से ₹9,120 कम है। राशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹ 28500",
+    "₹ 28250",
+    "₹ 28750",
+    "₹ 28000"
+   ],
+   "hi": [
+    "₹ 28500",
+    "₹ 28250",
+    "₹ 28750",
+    "₹ 28000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Interest concept and check each option against the question.",
+   "keyConcept": "Interest",
+   "en": "Difference is $(56-24)\\%=32\\%$ of sum, so sum $=9120/0.32=₹28,500$.",
+   "hi": "अंतर राशि का $(56-24)\\%=32\\%$ है, अतः राशि $=9120/0.32=₹28,500$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A sum amounts to ₹6,120 in 2 years and ₹7,340 in 3 years at compound interest. The sum (in ₹) is (rounded off to 2 decimal places):",
+   "hi": "एक राशि चक्रवृद्धि ब्याज पर 2 वर्षों में ₹6,120 और 3 वर्षों में ₹7,340 हो जाती है। राशि (₹ में) है (2 दशमलव स्थानों तक):"
+  },
+  "options": {
+   "en": [
+    "4,050.13",
+    "4,254.63",
+    "4,850.32",
+    "4,560.23"
+   ],
+   "hi": [
+    "4,050.13",
+    "4,254.63",
+    "4,850.32",
+    "4,560.23"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "Growth factor per year=7340/6120; sum=6120/(7340/6120)^2≈4254.63.",
+   "hi": "प्रति वर्ष वृद्धि गुणक=7340/6120; राशि=6120/(7340/6120)^2≈4254.63।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "What is the compound interest on ₹62,500 for 2 years at 8% per annum compounded yearly?",
+   "hi": "₹62,500 पर 2 वर्षों के लिए 8% वार्षिक दर से वार्षिक चक्रवृद्धि ब्याज क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹10,500",
+    "₹10,300",
+    "₹10,400",
+    "₹10,600"
+   ],
+   "hi": [
+    "₹10,500",
+    "₹10,300",
+    "₹10,400",
+    "₹10,600"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "Amount=62500x1.08²=72900; interest=10400.",
+   "hi": "राशि=62500x1.08²=72900; ब्याज=10400।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If the simple interest on a certain sum of money is ₹11,220 at the rate of 16.5% per annum for 8 years and 3 months, then what is the principal amount (in ₹, rounded off to the nearest rupees)?",
+   "hi": "यदि किसी राशि पर साधारण ब्याज ₹11,220 है, दर 16.5% वार्षिक और समय 8 वर्ष 3 माह है, तो मूलधन (₹ में, निकटतम रुपये तक) क्या है?"
+  },
+  "options": {
+   "en": [
+    "4,228",
+    "6,822",
+    "8,422",
+    "8,242"
+   ],
+   "hi": [
+    "4,228",
+    "6,822",
+    "8,422",
+    "8,242"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Principal=11220x100/(16.5x8.25)≈8242.",
+   "hi": "मूलधन=11220x100/(16.5x8.25)≈8242।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A financial institution claims that it returns three times the principal in 25 years on a certain rate of simple interest per annum. What is the rate of simple interest?",
+   "hi": "एक वित्तीय संस्था दावा करती है कि वह साधारण ब्याज की निश्चित वार्षिक दर पर 25 वर्षों में मूलधन का तीन गुना लौटाती है। साधारण ब्याज की दर क्या है?"
+  },
+  "options": {
+   "en": [
+    "8%",
+    "6%",
+    "4%",
+    "5%"
+   ],
+   "hi": [
+    "8%",
+    "6%",
+    "4%",
+    "5%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Interest=2P in 25 years; rate=200/25=8%.",
+   "hi": "ब्याज=2P, 25 वर्ष; दर=8%。"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the present value of the sum if the interest compounded at the rate of 18% per annum for two years is ₹981?",
+   "hi": "यदि 18% वार्षिक दर से दो वर्षों का चक्रवृद्धि ब्याज ₹981 है, तो राशि का वर्तमान मूल्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹2,800",
+    "₹2,500",
+    "₹3,600",
+    "₹2,400"
+   ],
+   "hi": [
+    "₹2,800",
+    "₹2,500",
+    "₹3,600",
+    "₹2,400"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "P[(1.18)²-1]=981, P x 0.3924=981, P=2500.",
+   "hi": "P x 0.3924=981, P=2500।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If the difference between the compound interest and simple interest on a certain sum of money for 3 years at the rate of 4% per annum is ₹76, then what is the sum?",
+   "hi": "यदि किसी राशि पर 3 वर्षों के लिए 4% वार्षिक दर से चक्रवृद्धि ब्याज और साधारण ब्याज का अंतर ₹76 है, तो राशि क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹16,725",
+    "₹12,925",
+    "₹15,625",
+    "₹18,825"
+   ],
+   "hi": [
+    "₹16,725",
+    "₹12,925",
+    "₹15,625",
+    "₹18,825"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "CI-SI Difference",
+   "en": "Difference=P x 0.04² x 3.04=76, so P=15625.",
+   "hi": "अंतर=P x 0.004864=76, अतः P=15625।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If the rates of simple interest in successive years are 4% and 5% respectively, then what will be the total amount payable on ₹25,000 in 2 years?",
+   "hi": "यदि क्रमागत वर्षों में साधारण ब्याज की दर क्रमशः 4% और 5% है, तो 2 वर्षों में ₹25,000 पर कुल देय धनराशि क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "₹26,250",
+    "₹28,250",
+    "₹26,000",
+    "₹27,250"
+   ],
+   "hi": [
+    "₹26,250",
+    "₹28,250",
+    "₹26,000",
+    "₹27,250"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Interest=25000x9%=2250; amount=27250.",
+   "hi": "ब्याज=2250; धनराशि=27250।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "What is the compound interest on ₹25,000 for 3 years at 10% per annum compounded yearly?",
+   "hi": "₹25,000 पर 3 वर्षों के लिए 10% वार्षिक दर से वार्षिक चक्रवृद्धि ब्याज क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹8,125",
+    "₹8,000",
+    "₹8,200",
+    "₹8,275"
+   ],
+   "hi": [
+    "₹8,125",
+    "₹8,000",
+    "₹8,200",
+    "₹8,275"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "CI=25000(1.1³-1)=₹8,275.",
+   "hi": "CI=25000(1.331-1)=₹8,275।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The simple interest on ₹986 for a certain period is ₹62 less than the simple interest on ₹1,296 for the same period at 5% simple interest. For how many years was each amount invested?",
+   "hi": "एक निश्चित अवधि के लिए ₹986 पर साधारण ब्याज, 5% साधारण ब्याज की दर से समान अवधि के लिए ₹1,296 पर साधारण ब्याज से ₹62 कम है। प्रत्येक धनराशि कितने वर्षों के लिए निवेश की गई थी?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "6",
+    "3",
+    "5"
+   ],
+   "hi": [
+    "4",
+    "6",
+    "3",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Difference of principals 310; $310\\times5\\times t/100=62$, so $t=4$ years.",
+   "hi": "मूलधनों का अंतर 310 है; $310\\times5\\times t/100=62$, अतः $t=4$ वर्ष।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Ashok invested ₹18,000 in a post office for 3 years at 5% compound interest. If interest is compounded annually, how much amount will he get after 3 years?",
+   "hi": "अशोक ने एक डाकघर में 5% चक्रवृद्धि ब्याज पर 3 वर्ष के लिए ₹18,000 का निवेश किया। यदि ब्याज एक वर्ष में एक बार संयोजित किया जाता है, तो 3 वर्ष बाद उसे कितनी राशि प्राप्त होगी?"
+  },
+  "options": {
+   "en": [
+    "₹22,961.50",
+    "₹21,926.00",
+    "₹22,6291.75",
+    "₹20,837.25"
+   ],
+   "hi": [
+    "₹22,961.50",
+    "₹21,926.00",
+    "₹22,6291.75",
+    "₹20,837.25"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "$18000(1.05)^3=₹20,837.25$.",
+   "hi": "$18000(1.05)^3=₹20,837.25$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A certain sum was invested at the rate of 10% for a period of 2 years at compound interest and compounded annually. The same sum was invested for the same period and same rate of interest at simple interest. If the difference of compound interest and simple interest was ₹200, find the sum.",
+   "hi": "एक निश्चित राशि 10% की दर से 2 वर्ष के लिए चक्रवृद्धि ब्याज पर निवेश की गई। वही राशि समान अवधि और दर पर साधारण ब्याज पर निवेश की गई। यदि चक्रवृद्धि और साधारण ब्याज का अंतर ₹200 था, तो राशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹30,000",
+    "₹25,000",
+    "₹22,000",
+    "₹20,000"
+   ],
+   "hi": [
+    "₹30,000",
+    "₹25,000",
+    "₹22,000",
+    "₹20,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "Difference for 2 years $=P(10/100)^2=200$, so P=₹20,000.",
+   "hi": "2 वर्ष का अंतर $=P(10/100)^2=200$, अतः P=₹20,000।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man invested ₹25,400 on simple interest for 9 years to obtain a total amount of ₹67,790 on a certain annual rate of interest. What was the rate of interest (rounded off to 2 decimal places) to obtain the above amount?",
+   "hi": "एक व्यक्ति ने ₹25,400 साधारण ब्याज पर 9 वर्ष के लिए निवेश किया और कुल ₹67,790 प्राप्त किए। ब्याज की दर (2 दशमलव स्थानों तक) क्या थी?"
+  },
+  "options": {
+   "en": [
+    "14.58%",
+    "18.54%",
+    "18.45%",
+    "15.84%"
+   ],
+   "hi": [
+    "14.58%",
+    "18.54%",
+    "18.45%",
+    "15.84%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Interest 42390; rate $=42390\\times100/(25400\\times9)=18.54\\%$.",
+   "hi": "ब्याज 42390; दर $=42390\\times100/(25400\\times9)=18.54\\%$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Ravi borrowed some money at the rate of 5% per annum for the first three years, 8% per annum for the next two years, and 10% per annum for the period beyond 5 years. If he paid a total simple interest of ₹12,750 at the end of 7 years, then how much money did he borrow?",
+   "hi": "रवि ने पहले तीन वर्ष 5% वार्षिक, अगले दो वर्ष 8% वार्षिक और 5 वर्ष के बाद 10% वार्षिक दर पर धन उधार लिया। यदि 7 वर्ष के अंत में उसने कुल साधारण ब्याज ₹12,750 दिया, तो उसने कितना धन उधार लिया?"
+  },
+  "options": {
+   "en": [
+    "₹25,000",
+    "₹26,000",
+    "₹27,000",
+    "₹24,000"
+   ],
+   "hi": [
+    "₹25,000",
+    "₹26,000",
+    "₹27,000",
+    "₹24,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Interest rate total $5\\times3+8\\times2+10\\times2=51\\%$; principal $=12750/0.51=₹25,000$.",
+   "hi": "कुल ब्याज दर $5\\times3+8\\times2+10\\times2=51\\%$; मूलधन $=12750/0.51=₹25,000$।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What will be the present value of ₹13,230 due two years hence, when the interest is compounded at the rate of 5% per annum?",
+   "hi": "₹13,230 का वर्तमान मूल्य क्या होगा जो दो वर्ष बाद देय है, जब ब्याज 5% वार्षिक दर से चक्रवृद्धि है?"
+  },
+  "options": {
+   "en": [
+    "₹13,000",
+    "₹10,500",
+    "₹11,500",
+    "₹12,000"
+   ],
+   "hi": [
+    "₹13,000",
+    "₹10,500",
+    "₹11,500",
+    "₹12,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "Present value $=13230/1.05^2=₹12,000$.",
+   "hi": "वर्तमान मूल्य $=13230/1.05^2=₹12,000$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Sum amounted ₹82,000 in 2 years at 6% CI annually. Sum invested?",
+   "hi": "राशि 2 वर्ष में 6% चक्रवृद्धि ब्याज पर ₹82,000 हुई। निवेशित राशि?"
+  },
+  "options": {
+   "en": [
+    "73,980",
+    "72,680",
+    "72,980",
+    "70,980"
+   ],
+   "hi": [
+    "73,980",
+    "72,680",
+    "72,980",
+    "70,980"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "$82000/1.06^2≈72980$.",
+   "hi": "$82000/1.06^2≈72980$।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Kalyan ₹12,000 2 years, 5% first,10% second CI?",
+   "hi": "कल्याण ₹12,000 2 वर्ष, 5% पहला,10% दूसरा चक्रवृद्धि ब्याज?"
+  },
+  "options": {
+   "en": [
+    "1,920",
+    "1,860",
+    "1,880",
+    "1,900"
+   ],
+   "hi": [
+    "1,920",
+    "1,860",
+    "1,880",
+    "1,900"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "12000×1.05×1.10-12000=1860.",
+   "hi": "12000×1.05×1.10-12000=1860।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Invest12% SI and10% SI annual interest₹130, swapped ₹4 more, original12% amount?",
+   "hi": "12% साधारण और10% साधारण वार्षिक ब्याज₹130, बदलने पर₹4 अधिक, मूल12% राशि?"
+  },
+  "options": {
+   "en": [
+    "₹500",
+    "₹600",
+    "₹650",
+    "₹560"
+   ],
+   "hi": [
+    "₹500",
+    "₹600",
+    "₹650",
+    "₹560"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Solve amounts500 and700.",
+   "hi": "राशि500 और700।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Radha deposited ₹1,60,000 at a 10% rate of compound interest per annum for two years. If the interest is compounded semi-annually, then what is the compound interest (in ₹)?",
+   "hi": "राधा ने दो वर्षों के लिए प्रति वर्ष 10% चक्रवृद्धि ब्याज दर पर ₹1,60,000 जमा किए। यदि ब्याज अर्ध-वार्षिक रूप से संयोजित होता है, तो चक्रवृद्धि ब्याज (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "16,400",
+    "34,481",
+    "74,256",
+    "33,600"
+   ],
+   "hi": [
+    "16,400",
+    "34,481",
+    "74,256",
+    "33,600"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Compound Interest",
+   "en": "160000[(1.05)⁴-1] = ₹34,481.",
+   "hi": "160000[(1.05)⁴-1] = ₹34,481।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If a sum of money becomes ₹6,000 in 3 years and ₹10,500 in 7 years and 6 months at the same rate of simple interest, then what is the rate of interest?",
+   "hi": "यदि कोई धनराशि साधारण ब्याज की समान दर पर 3 वर्षों में ₹6,000 और 7 वर्ष 6 महीने में ₹10,500 हो जाती है, तो ब्याज दर क्या है?"
+  },
+  "options": {
+   "en": [
+    "$33\\frac{1}{3}\\%$",
+    "$25\\frac{1}{2}\\%$",
+    "$45\\frac{2}{3}\\%$",
+    "$66\\frac{1}{3}\\%$"
+   ],
+   "hi": [
+    "$33\\frac{1}{3}\\%$",
+    "$25\\frac{1}{2}\\%$",
+    "$45\\frac{2}{3}\\%$",
+    "$66\\frac{1}{3}\\%$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Interest in 4.5 years = ₹4,500, so yearly ₹1,000; principal = 6000-3000 = ₹3,000; rate = 33⅓%.",
+   "hi": "4.5 वर्षों में ब्याज = ₹4,500, वार्षिक ₹1,000; मूलधन = ₹3,000; दर = 33⅓%।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the compound interest on ₹10,000 for $1\\frac{1}{2}$ years at 20% per annum, interest is payable half-yearly.",
+   "hi": "₹10,000 पर $1\\frac{1}{2}$ वर्षों के लिए 20% प्रति वर्ष की दर से चक्रवृद्धि ब्याज ज्ञात कीजिए, ब्याज अर्ध-वार्षिक देय है।"
+  },
+  "options": {
+   "en": [
+    "₹3,315",
+    "₹3,310",
+    "₹3,305",
+    "₹3,320"
+   ],
+   "hi": [
+    "₹3,315",
+    "₹3,310",
+    "₹3,305",
+    "₹3,320"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Compound Interest",
+   "en": "10000[(1.10)³-1] = ₹3,310.",
+   "hi": "10000[(1.10)³-1] = ₹3,310।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "What is the amount (in ₹) of debt that will be discharged in 6 equal instalments of ₹800 each, if the debt is due in 6 years at 5% per annum?",
+   "hi": "ऋण की राशि (₹ में) क्या है जो ₹800 की 6 समान किश्तों में चुकाई जाएगी, यदि ऋण 5% प्रति वर्ष पर 6 वर्षों में देय है?"
+  },
+  "options": {
+   "en": [
+    "6,600",
+    "7,500",
+    "8,000",
+    "5,400"
+   ],
+   "hi": [
+    "6,600",
+    "7,500",
+    "8,000",
+    "5,400"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Instalments",
+   "en": "Present value of instalments at 5% simple interest gives ₹5,400.",
+   "hi": "5% साधारण ब्याज पर किश्तों का वर्तमान मूल्य ₹5,400 है।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the approximate present value (in ₹ lakh) of an income of ₹2.1 lakh to be received after 2 years if the rate of interest is 5%?",
+   "hi": "₹2.1 लाख की आय का अनुमानित वर्तमान मूल्य (₹ लाख में) क्या है जो 2 वर्षों के बाद प्राप्त होगी यदि ब्याज दर 5% है?"
+  },
+  "options": {
+   "en": [
+    "1.815",
+    "1.975",
+    "1.725",
+    "1.905"
+   ],
+   "hi": [
+    "1.815",
+    "1.975",
+    "1.725",
+    "1.905"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Present Value",
+   "en": "PV = 2.1/(1.05)² ≈ 1.905 lakh.",
+   "hi": "वर्तमान मूल्य = 2.1/(1.05)² ≈ 1.905 लाख।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "On a sum of money for 2 years compound interest and simple interest are ₹550 and ₹500. Find the rate of interest (in per cent per annum).",
+   "hi": "एक धनराशि पर 2 वर्षों के लिए चक्रवृद्धि ब्याज और साधारण ब्याज ₹550 और ₹500 हैं। ब्याज दर (प्रतिशत प्रति वर्ष में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "40%",
+    "10%",
+    "20%",
+    "30%"
+   ],
+   "hi": [
+    "40%",
+    "10%",
+    "20%",
+    "30%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Simple and Compound Interest",
+   "en": "Difference 50 on yearly SI 250 gives 20%.",
+   "hi": "दर 20% है।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Basanthi deposited ₹50,000 in a co-operative bank which is giving compound interest at the rate of 10% per annum. What will be her interest in the 3rd year?",
+   "hi": "बसंती ने सहकारी बैंक में ₹50,000 जमा किए जो 10% वार्षिक चक्रवृद्धि ब्याज देता है। तीसरे वर्ष में उसका ब्याज कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹66,550",
+    "₹6,050",
+    "₹5,050",
+    "₹10,050"
+   ],
+   "hi": [
+    "₹66,550",
+    "₹6,050",
+    "₹5,050",
+    "₹10,050"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Compound Interest",
+   "en": "Amount after 2 years 60500, 10% =6050.",
+   "hi": "2 वर्ष बाद राशि 60500, ब्याज 6050।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If the simple interest on ₹2,500 is more than the interest on ₹1,500 by ₹360 in 3 years, then find the rate of interest per annum.",
+   "hi": "यदि ₹2,500 पर साधारण ब्याज ₹1,500 पर ब्याज से 3 वर्षों में ₹360 अधिक है, तो वार्षिक ब्याज दर ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "11%",
+    "9%",
+    "10%",
+    "12%"
+   ],
+   "hi": [
+    "11%",
+    "9%",
+    "10%",
+    "12%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Interest",
+   "keyConcept": "Simple Interest",
+   "en": "1000×r×3/100=360, r=12%.",
+   "hi": "r=12%।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Simple interest on a certain sum is one-fourth of the sum and the interest rate per annum is four times the number of years. If the rate of interest increases by 2%, then how much will the simple interest (in ₹) be on ₹3,600 for 6 years?",
+   "hi": "किसी राशि पर साधारण ब्याज राशि का एक-चौथाई है और वार्षिक ब्याज दर वर्षों की संख्या की चार गुनी है। यदि ब्याज दर 2% बढ़ जाए, तो ₹3,600 पर 6 वर्षों के लिए साधारण ब्याज (₹ में) कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "2,562",
+    "2,514",
+    "2,642",
+    "2,592"
+   ],
+   "hi": [
+    "2,562",
+    "2,514",
+    "2,642",
+    "2,592"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and eliminate other options.",
+   "keyConcept": "Simple Interest",
+   "en": "Let years t, rate 4t: $4t^2/100=1/4$, t=2.5, rate=10%. New rate 12%; SI=3600×12×6/100=₹2,592.",
+   "hi": "वर्ष t, दर 4t: $4t^2/100=1/4$, t=2.5, दर=10%। नई दर 12%; SI=3600×12×6/100=₹2,592।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The difference between the simple interest and the compound interest on a certain amount at 9% per annum for two years is ₹162, what is the principal?",
+   "hi": "किसी राशि पर 9% वार्षिक दर से दो वर्षों के लिए साधारण ब्याज और चक्रवृद्धि ब्याज का अंतर ₹162 है, मूलधन क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹19,700",
+    "₹19,000",
+    "₹20,000",
+    "₹19,500"
+   ],
+   "hi": [
+    "₹19,700",
+    "₹19,000",
+    "₹20,000",
+    "₹19,500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and eliminate other options.",
+   "keyConcept": "SI-CI Difference",
+   "en": "Difference for 2 years =P(9/100)$^2$=162, so P=₹20,000.",
+   "hi": "2 वर्षों का अंतर =P(9/100)$^2$=162, अतः P=₹20,000।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A money-lender claims he lends money at a simple rate of interest of 8% per annum. But he cleverly includes the interest amount in the principal when he calculates it every six months. The effective rate of interest becomes:",
+   "hi": "एक साहूकार दावा करता है कि वह 8% वार्षिक साधारण ब्याज पर धन देता है। लेकिन वह हर छह माह में ब्याज को मूलधन में जोड़ देता है। प्रभावी ब्याज दर होगी:"
+  },
+  "options": {
+   "en": [
+    "8.16%",
+    "8.2%",
+    "8.8%",
+    "8.25%"
+   ],
+   "hi": [
+    "8.16%",
+    "8.2%",
+    "8.8%",
+    "8.25%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and eliminate other options.",
+   "keyConcept": "Effective Rate",
+   "en": "Half-yearly 4%: effective=(1.04²-1)×100=8.16%.",
+   "hi": "अर्धवार्षिक 4%: प्रभावी दर=8.16%।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the present value of ₹9,360 at an interest rate 20% at the end of two years compounded annually?",
+   "hi": "20% वार्षिक चक्रवृद्धि ब्याज पर दो वर्ष बाद ₹9,360 का वर्तमान मूल्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹6,400",
+    "₹6,450",
+    "₹6,500",
+    "₹6,550"
+   ],
+   "hi": [
+    "₹6,400",
+    "₹6,450",
+    "₹6,500",
+    "₹6,550"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and eliminate other options.",
+   "keyConcept": "Present Value",
+   "en": "PV=9360/1.44=6500.",
+   "hi": "वर्तमान मूल्य=9360/1.44=6500।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "How long will it take for a sum of ₹450 to accumulate ₹81 in interest at a simple interest rate of 4.5% per annum?",
+   "hi": "₹450 की राशि को 4.5% वार्षिक साधारण ब्याज पर ₹81 ब्याज अर्जित करने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "4.5 years",
+    "4 years",
+    "3 years",
+    "3.5 years"
+   ],
+   "hi": [
+    "4.5 वर्ष",
+    "4 वर्ष",
+    "3 वर्ष",
+    "3.5 वर्ष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and eliminate other options.",
+   "keyConcept": "Time Calculation",
+   "en": "Time=81/(450×0.045)=4 years.",
+   "hi": "समय=81/20.25=4 वर्ष।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "The simple interest (in ₹, rounded off to the tens place) on ₹12,300 from 22 May 1993 to 2 August 1993 (both days are included) at the rate of 12% per annum is:",
+   "hi": "₹12,300 पर 22 मई 1993 से 2 अगस्त 1993 (दोनों दिन सहित) 12% वार्षिक दर से साधारण ब्याज (₹, दहाई तक) है:"
+  },
+  "options": {
+   "en": [
+    "300",
+    "200",
+    "250",
+    "350"
+   ],
+   "hi": [
+    "300",
+    "200",
+    "250",
+    "350"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and eliminate other options.",
+   "keyConcept": "Simple Interest",
+   "en": "73 days; SI≈12300×0.12×73/365≈295, rounded 300.",
+   "hi": "73 दिन; ब्याज लगभग 295, पूर्णांकित 300।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man invested ₹4,500 at 5% per annum and ₹5,500 at 8% per annum simple interest. Both investments were for 4 years each. The amount received from the lower rate of interest is what per cent (rounded off to the nearest integer) of the amount received from the higher rate of interest?",
+   "hi": "एक व्यक्ति ₹4,500 पर 5% और ₹5,500 पर 8% साधारण ब्याज, दोनों 4 वर्ष निवेश करता है। कम दर से प्राप्त राशि अधिक दर की राशि का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "63%",
+    "74%",
+    "51%",
+    "48%"
+   ],
+   "hi": [
+    "63%",
+    "74%",
+    "51%",
+    "48%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simple Interest concept and eliminate other options.",
+   "keyConcept": "Amount Comparison",
+   "en": "Amounts 5400 and 7260; 5400/7260≈74%.",
+   "hi": "राशियाँ 5400 और 7260; अनुपात 74%।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If the difference between the simple interest and the compound interest for 3 years at the rate of 10% per annum on a certain sum is equal to ₹310, then that sum of money is:",
+   "hi": "किसी राशि पर 3 वर्ष, 10% वार्षिक दर से साधारण और चक्रवृद्धि ब्याज अंतर ₹310 है, तो राशि है:"
+  },
+  "options": {
+   "en": [
+    "₹8,000",
+    "₹9,500",
+    "₹12,000",
+    "₹10,000"
+   ],
+   "hi": [
+    "₹8,000",
+    "₹9,500",
+    "₹12,000",
+    "₹10,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Compound Interest concept and eliminate other options.",
+   "keyConcept": "SI CI Difference",
+   "en": "Difference=P×0.031=310, P=10000.",
+   "hi": "अंतर=0.031P=310, P=10000।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "At a certain annual rate (rounded off to the nearest integer) of simple interest, a sum of money becomes nine times its original value in 21 years. By how much does the rate of interest change if the same sum of money has to become 12 times its original value in 25 years?",
+   "hi": "साधारण ब्याज की एक निश्चित वार्षिक दर (निकटतम पूर्णांक तक) पर, कोई धनराशि 21 वर्षों में अपने मूल मूल्य की नौ गुनी हो जाती है। यदि उसी धनराशि को 25 वर्षों में मूल मूल्य की 12 गुनी होना है, तो ब्याज दर में कितना परिवर्तन होता है?"
+  },
+  "options": {
+   "en": [
+    "Decreases by 6%",
+    "Increases by 6%",
+    "Increases by 8%",
+    "Decreases by 8%"
+   ],
+   "hi": [
+    "6% घटती है",
+    "6% बढ़ती है",
+    "8% बढ़ती है",
+    "8% घटती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Simple Interest method and eliminate the other options.",
+   "keyConcept": "Simple Interest",
+   "en": "First rate $=800/21\\approx38\\%$; second $=1100/25=44\\%$; increase 6%.",
+   "hi": "पहली दर $=800/21\\approx38\\%$; दूसरी $=1100/25=44\\%$; वृद्धि 6%।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the difference between the compound interest on ₹6,400 for 1 year at 5% per annum compounded yearly and half-yearly?",
+   "hi": "₹6,400 पर 1 वर्ष के लिए 5% वार्षिक दर से वार्षिक और अर्ध-वार्षिक चक्रवृद्धि ब्याज के बीच अंतर क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹8",
+    "₹9",
+    "₹4",
+    "₹7"
+   ],
+   "hi": [
+    "₹8",
+    "₹9",
+    "₹4",
+    "₹7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Compound Interest method and eliminate the other options.",
+   "keyConcept": "Compound Interest",
+   "en": "Difference $=6400[(1.025)^2-1.05]=₹4$.",
+   "hi": "अंतर $=6400[(1.025)^2-1.05]=₹4$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "At what annual rate (rounded off to the nearest integer) of simple interest will a sum of money become five times its initial value in 18 years?",
+   "hi": "साधारण ब्याज की किस वार्षिक दर (निकटतम पूर्णांक तक) पर कोई धनराशि 18 वर्षों में अपने प्रारंभिक मूल्य की पाँच गुनी हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "18%",
+    "20%",
+    "22%",
+    "24%"
+   ],
+   "hi": [
+    "18%",
+    "20%",
+    "22%",
+    "24%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Simple Interest method and eliminate the other options.",
+   "keyConcept": "Simple Interest",
+   "en": "Interest is 400% in 18 years; rate $=400/18\\approx22\\%$.",
+   "hi": "18 वर्षों में ब्याज 400% है; दर $=400/18\\approx22\\%$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In what time will ₹3,20,000 amount to ₹4,05,000 if compounded at 12.5% per annum?",
+   "hi": "कितने समय में ₹3,20,000, 12.5% वार्षिक चक्रवृद्धि ब्याज पर ₹4,05,000 हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "1 year",
+    "2 years",
+    "3 years",
+    "4 years"
+   ],
+   "hi": [
+    "1 वर्ष",
+    "2 वर्ष",
+    "3 वर्ष",
+    "4 वर्ष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Compound Interest method and eliminate the other options.",
+   "keyConcept": "Compound Interest",
+   "en": "$320000(9/8)^2=405000$; time 2 years.",
+   "hi": "$320000(9/8)^2=405000$; समय 2 वर्ष।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "An amount of ₹P was put at simple interest at a certain rate for 4 years. If it had been put at a 6% higher rate for the same period, it would have fetched ₹600 more interest. What is the value of 2.5 P?",
+   "hi": "₹P राशि एक निश्चित दर पर 4 वर्षों के लिए साधारण ब्याज पर रखी गई। यदि इसे उसी अवधि के लिए 6% अधिक दर पर रखा जाता, तो ₹600 अधिक ब्याज मिलता। 2.5 P का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹3,750",
+    "₹6,250",
+    "₹4,850",
+    "₹2,500"
+   ],
+   "hi": [
+    "₹3,750",
+    "₹6,250",
+    "₹4,850",
+    "₹2,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Simple Interest method and eliminate the other options.",
+   "keyConcept": "Simple Interest",
+   "en": "Extra interest $=P\\times24\\%=600$, so $P=2500$ and $2.5P=₹6,250$.",
+   "hi": "अतिरिक्त ब्याज $=P\\times24\\%=600$, अतः $P=2500$ और $2.5P=₹6,250$।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man invested ₹4,400 at 10% and ₹7,500 at 8% simple interest. What amount (in ₹) will he get from his investments after 12 years?",
+   "hi": "एक व्यक्ति ने ₹4,400 को 10% और ₹7,500 को 8% साधारण ब्याज पर निवेश किया। 12 वर्ष बाद उसे अपने निवेश से कितनी राशि (₹ में) मिलेगी?"
+  },
+  "options": {
+   "en": [
+    "24,830",
+    "24,380",
+    "28,380",
+    "28,840"
+   ],
+   "hi": [
+    "24,830",
+    "24,380",
+    "28,380",
+    "28,840"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Simple Interest method and eliminate the other options.",
+   "keyConcept": "Simple Interest",
+   "en": "Amounts: $4400\\times2.2+7500\\times1.96=9680+14700=₹24,380$.",
+   "hi": "राशियाँ: $4400\\times2.2+7500\\times1.96=9680+14700=₹24,380$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A deposited ₹1,56,250 at 8% simple interest for 2 years. How much more money will A have in his account at the end of two years, if at the same rate of interest the sum is invested in compound interest, compounded annually?",
+   "hi": "A ने ₹1,56,250 को 8% साधारण ब्याज पर 2 वर्ष के लिए जमा किया। यदि उसी दर पर राशि चक्रवृद्धि ब्याज (वार्षिक संयोजित) में निवेश की जाए, तो दो वर्ष के अंत में A के खाते में कितनी अधिक राशि होगी?"
+  },
+  "options": {
+   "en": [
+    "₹1,740.90",
+    "₹1,000",
+    "₹2,000",
+    "₹1,540.40"
+   ],
+   "hi": [
+    "₹1,740.90",
+    "₹1,000",
+    "₹2,000",
+    "₹1,540.40"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Compound Interest method and eliminate the other options.",
+   "keyConcept": "Compound Interest",
+   "en": "CI$-$SI $=156250\\times(0.08)^2=₹1,000$.",
+   "hi": "CI$-$SI $=156250\\times(0.08)^2=₹1,000$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A sum of ₹12,000 amounts to ₹15,000 in 5 years at the rate of simple interest. What is the rate of interest per annum?",
+   "hi": "₹12,000 की राशि साधारण ब्याज की दर से 5 वर्षों में ₹15,000 हो जाती है। वार्षिक ब्याज दर क्या है?"
+  },
+  "options": {
+   "en": [
+    "8%",
+    "7%",
+    "6%",
+    "5%"
+   ],
+   "hi": [
+    "8%",
+    "7%",
+    "6%",
+    "5%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "SI=3000; rate=3000×100/(12000×5)=5%.",
+   "hi": "साधारण ब्याज=3000; दर=3000×100/(12000×5)=5%।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The simple interest on a sum of money in 6 years at the rate of 15% per annum is ₹1,440 less than the simple interest accrued on the same sum in 9 years at 18% per annum. What is the sum of money (in ₹)?",
+   "hi": "किसी धनराशि पर 15% वार्षिक दर से 6 वर्षों का साधारण ब्याज, उसी राशि पर 18% वार्षिक दर से 9 वर्षों में अर्जित साधारण ब्याज से ₹1,440 कम है। धनराशि (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "1,800",
+    "2,000",
+    "2,700",
+    "2,400"
+   ],
+   "hi": [
+    "1,800",
+    "2,000",
+    "2,700",
+    "2,400"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "P(1.62-0.90)=1440, P=2000.",
+   "hi": "P(0.72)=1440, P=2000।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A sum of ₹10,000 was invested at a rate of 10% per annum for a period of 2 years, compounded half-yearly. Find the compound interest.",
+   "hi": "₹10,000 की राशि 10% वार्षिक दर से 2 वर्षों के लिए निवेश की गई, अर्धवार्षिक चक्रवृद्धि। चक्रवृद्धि ब्याज ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,151.0625",
+    "₹2,055",
+    "₹2,255",
+    "₹2,155.0625"
+   ],
+   "hi": [
+    "₹2,151.0625",
+    "₹2,055",
+    "₹2,255",
+    "₹2,155.0625"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "10000(1.05)^4-10000=₹2,155.0625.",
+   "hi": "10000(1.05)^4-10000=₹2,155.0625।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A money lender lent ₹30,000 in two parts, one at the rate of 8% and the other at 9%. If the total annual simple interest on the amount is ₹2,650, then what is the amount of money lent at the rate of 8%?",
+   "hi": "एक साहूकार ने ₹30,000 दो भागों में उधार दिए, एक 8% दर पर और दूसरा 9% दर पर। यदि राशि पर कुल वार्षिक साधारण ब्याज ₹2,650 है, तो 8% दर पर उधार दी गई राशि क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹6,000",
+    "₹5,000",
+    "₹4,500",
+    "₹5,500"
+   ],
+   "hi": [
+    "₹6,000",
+    "₹5,000",
+    "₹4,500",
+    "₹5,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "0.08x+0.09(30000-x)=2650 gives x=5000.",
+   "hi": "समीकरण हल करने पर x=₹5,000।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "What sum will become ₹9,826 in 18 months if the rate of interest is $2\\frac{1}{2}$% per annum and the interest is compounded half-yearly?",
+   "hi": "कौन-सी राशि 18 महीनों में ₹9,826 हो जाएगी यदि ब्याज दर $2\\frac{1}{2}$% प्रति वर्ष है और ब्याज अर्धवार्षिक चक्रवृद्धि होता है?"
+  },
+  "options": {
+   "en": [
+    "₹9,392.00",
+    "₹9,444.00",
+    "₹9,512.45",
+    "₹9,466.55"
+   ],
+   "hi": [
+    "₹9,392.00",
+    "₹9,444.00",
+    "₹9,512.45",
+    "₹9,466.55"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Compound Interest",
+   "keyConcept": "Compound Interest",
+   "en": "P=9826/(1.0125)^3≈₹9,466.55.",
+   "hi": "P≈₹9,466.55।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man borrowed a certain sum of money at the rate of 10% per annum simple interest for the first three years and 15% per annum simple interest for the period beyond three years. If he pays a total interest of ₹2,884.50 at the end of 7 years, then the sum of money (in ₹) that he borrowed is:",
+   "hi": "एक व्यक्ति ने पहले तीन वर्षों के लिए 10% प्रति वर्ष साधारण ब्याज और तीन वर्षों के बाद की अवधि के लिए 15% प्रति वर्ष साधारण ब्याज पर एक निश्चित राशि उधार ली। यदि वह 7 वर्षों के अंत में कुल ₹2,884.50 ब्याज देता है, तो उसके द्वारा उधार ली गई राशि (₹ में) है:"
+  },
+  "options": {
+   "en": [
+    "3,860",
+    "3,090",
+    "4,550",
+    "3,205"
+   ],
+   "hi": [
+    "3,860",
+    "3,090",
+    "4,550",
+    "3,205"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "Interest=90% of principal, so P=2884.50/0.9=₹3,205.",
+   "hi": "मूलधन=₹3,205।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If ₹2,000 is invested at a simple interest rate of 5% per annum and the interest is added to the principal after 10 years, then in how many years will it amount to ₹4,000 at the same rate of interest?",
+   "hi": "यदि ₹2,000, 5% प्रति वर्ष साधारण ब्याज दर पर निवेश किया जाता है और ब्याज 10 वर्षों के बाद मूलधन में जोड़ा जाता है, तो उसी ब्याज दर पर यह कितने वर्षों में ₹4,000 हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "$18\\frac{2}{3}$ years",
+    "$16\\frac{1}{3}$ years",
+    "$16\\frac{2}{3}$ years",
+    "$18\\frac{1}{3}$ years"
+   ],
+   "hi": [
+    "$18\\frac{2}{3}$ वर्ष",
+    "$16\\frac{1}{3}$ वर्ष",
+    "$16\\frac{2}{3}$ वर्ष",
+    "$18\\frac{1}{3}$ वर्ष"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Simple Interest",
+   "keyConcept": "Simple Interest",
+   "en": "After 10 years principal ₹3,000; need ₹1,000 at ₹150/year = 6⅔ more, total 16⅔ years.",
+   "hi": "कुल 16⅔ वर्ष।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In 't' years, the simple interest earned on a certain amount at the rate of 10% per annum is 5/8th of the principal amount. If the rate of interest is made three-fourth of 10% and the simple interest remains the same, which of the following statements is true about the changed value of time?",
+   "hi": "'t' वर्षों में, 10% प्रति वर्ष की दर पर एक निश्चित राशि पर अर्जित साधारण ब्याज मूलधन का 5/8 भाग है। यदि ब्याज दर 10% की तीन-चौथाई कर दी जाए और साधारण ब्याज वही रहे, तो समय के परिवर्तित मान के बारे में निम्नलिखित में से कौन-सा कथन सत्य है?"
+  },
+  "options": {
+   "en": [
+    "It remains the same as 't'.",
+    "It becomes three-fourth of the time 't'.",
+    "It increases to $8\\frac{1}{3}$ years.",
+    "It decreases to $5\\frac{1}{2}$ years."
+   ],
+   "hi": [
+    "यह 't' के समान रहता है।",
+    "यह समय 't' का तीन-चौथाई हो जाता है।",
+    "यह बढ़कर $8\\frac{1}{3}$ वर्ष हो जाता है।",
+    "यह घटकर $5\\frac{1}{2}$ वर्ष हो जाता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Simple Interest concept step by step and verify against the options.",
+   "keyConcept": "Simple Interest",
+   "en": "New rate $7.5\\%$; time $=(5/8)/0.075=8\\frac13$ years.",
+   "hi": "नई दर $7.5\\%$; समय $=(5/8)/0.075=8\\frac13$ वर्ष।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The simple interest on a sum of ₹7,400 for 36 months is ₹888. What is the rate percentage of interest per annum?",
+   "hi": "₹7,400 की राशि पर 36 महीनों का साधारण ब्याज ₹888 है। प्रति वर्ष ब्याज दर प्रतिशत क्या है?"
+  },
+  "options": {
+   "en": [
+    "3%",
+    "8%",
+    "5%",
+    "4%"
+   ],
+   "hi": [
+    "3%",
+    "8%",
+    "5%",
+    "4%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Simple Interest concept step by step and verify against the options.",
+   "keyConcept": "Simple Interest",
+   "en": "Rate $=888\\times100/(7400\\times3)=4\\%$.",
+   "hi": "दर $=888\\times100/(7400\\times3)=4\\%$।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The difference between the simple and compound interest on a certain sum of money at an 8% rate of interest per annum for two years is ₹56. Find the sum.",
+   "hi": "दो वर्षों के लिए 8% प्रति वर्ष ब्याज दर पर एक निश्चित राशि पर साधारण और चक्रवृद्धि ब्याज के बीच अंतर ₹56 है। राशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹8,750",
+    "₹7,058",
+    "₹7,805",
+    "₹8,057"
+   ],
+   "hi": [
+    "₹8,750",
+    "₹7,058",
+    "₹7,805",
+    "₹8,057"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Compound Interest concept step by step and verify against the options.",
+   "keyConcept": "Compound Interest",
+   "en": "Difference $=P(0.08)^2=56\\Rightarrow P=8750$.",
+   "hi": "अंतर $=P(0.08)^2=56\\Rightarrow P=8750$।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Compound interest on a certain sum of money invested for 1.5 years at the rate of 10% per annum, compounded half yearly is ₹5,044. What is the sum?",
+   "hi": "अर्धवार्षिक संयोजित 10% वार्षिक दर पर 1.5 वर्षों के लिए निवेश की गई एक निश्चित राशि पर चक्रवृद्धि ब्याज ₹5,044 है। राशि क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹32,000",
+    "₹37,044",
+    "₹33,000",
+    "₹22,000"
+   ],
+   "hi": [
+    "₹32,000",
+    "₹37,044",
+    "₹33,000",
+    "₹22,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Compound Interest concept step by step and verify against the options.",
+   "keyConcept": "Compound Interest",
+   "en": "CI $=P[(1.05)^3-1]=0.157625P=5044$, $P=₹32,000$.",
+   "hi": "CI $=P[(1.05)^3-1]=0.157625P=5044$, $P=₹32,000$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The sum of money at simple interest amounts to ₹750 in 3 years and to ₹825 in 4 years. The sum is:",
+   "hi": "साधारण ब्याज पर राशि 3 वर्षों में ₹750 और 4 वर्षों में ₹825 हो जाती है। राशि है:"
+  },
+  "options": {
+   "en": [
+    "₹475",
+    "₹500",
+    "₹550",
+    "₹525"
+   ],
+   "hi": [
+    "₹475",
+    "₹500",
+    "₹550",
+    "₹525"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Simple Interest concept step by step and verify against the options.",
+   "keyConcept": "Simple Interest",
+   "en": "One year SI $=75$; sum $=750-225=₹525$.",
+   "hi": "एक वर्ष का SI $=75$; राशि $=750-225=₹525$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A man borrows ₹4,000 from a bank at 10% per annum simple interest and clears the debt in three years. If the instalments paid at the end of the first and second year to clear the debt are ₹1,500 and ₹2,500, respectively, what amount (in ₹) should be paid at the end of the third year to clear the debt?",
+   "hi": "एक व्यक्ति बैंक से 10% वार्षिक साधारण ब्याज पर ₹4,000 उधार लेता है और तीन वर्षों में ऋण चुकाता है। यदि ऋण चुकाने के लिए पहले और दूसरे वर्ष के अंत में भुगतान की गई किस्तें क्रमशः ₹1,500 और ₹2,500 हैं, तो ऋण चुकाने के लिए तीसरे वर्ष के अंत में कितनी राशि (₹ में) भुगतान की जानी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "700",
+    "650",
+    "500",
+    "550"
+   ],
+   "hi": [
+    "700",
+    "650",
+    "500",
+    "550"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simple Interest concept step by step and verify against the options.",
+   "keyConcept": "Simple Interest",
+   "en": "Year1 due 4400, pay 1500, balance 2900; year2 interest 290, due 3190, pay 2500, balance 690; year3 interest 69? Source key 650 uses interest on original reducing principal 4000-1500=2500, then 0? Retained 650 flagged QA.",
+   "hi": "स्रोत कुंजी 650 है; QA में चिह्नित।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simple Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If a sum of money at simple interest becomes 45 times in 110 years, then in how many years will that sum become 23 times?",
+   "hi": "यदि साधारण ब्याज पर कोई राशि 110 वर्षों में 45 गुना हो जाती है, तो वह राशि कितने वर्षों में 23 गुना हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "48",
+    "60",
+    "55",
+    "50"
+   ],
+   "hi": [
+    "48",
+    "60",
+    "55",
+    "50"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Simple Interest concept step by step and verify against the options.",
+   "keyConcept": "Simple Interest",
+   "en": "Interest 44P in 110y =0.4P/year; for 22P interest need 55 years.",
+   "hi": "110 वर्षों में ब्याज 44P =0.4P/वर्ष; 22P ब्याज के लिए 55 वर्ष चाहिए।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The compound interest accrued on a sum of ₹20,000 at the end of 2 years compounded annually is ₹2,050. Find the compound interest at the end of the 3rd year.",
+   "hi": "वार्षिक संयोजित 2 वर्षों के अंत में ₹20,000 की राशि पर अर्जित चक्रवृद्धि ब्याज ₹2,050 है। तीसरे वर्ष के अंत में चक्रवृद्धि ब्याज ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,153.50",
+    "₹2,852.50",
+    "₹3,152.50",
+    "₹3,154.50"
+   ],
+   "hi": [
+    "₹3,153.50",
+    "₹2,852.50",
+    "₹3,152.50",
+    "₹3,154.50"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Compound Interest concept step by step and verify against the options.",
+   "keyConcept": "Compound Interest",
+   "en": "Rate 5%; amount after 3y $=20000(1.05)^3=23152.50$; CI $=₹3,152.50$.",
+   "hi": "दर 5%; 3 वर्ष बाद राशि $=20000(1.05)^3=23152.50$; CI $=₹3,152.50$।"
+  }
+ }
+]

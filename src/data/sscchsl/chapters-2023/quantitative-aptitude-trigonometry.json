@@ -1,0 +1,4482 @@
+[
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin A+\\sin^2 A=1$, then the value of the expression $(\\cos^2 A+\\cos^4 A)$ is ________.",
+   "hi": "यदि $\\sin A+\\sin^2 A=1$ है, तो व्यंजक $(\\cos^2 A+\\cos^4 A)$ का मान है ________।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3}{2}$",
+    "1",
+    "2",
+    "$\\frac{1}{2}$"
+   ],
+   "hi": [
+    "$\\frac{3}{2}$",
+    "1",
+    "2",
+    "$\\frac{1}{2}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cos^2A=1-\\sin^2A=\\sin A$, so $\\cos^2A+\\cos^4A=\\sin A+\\sin^2A=1$.",
+   "hi": "$\\cos^2A=1-\\sin^2A=\\sin A$, अतः $\\cos^2A+\\cos^4A=\\sin A+\\sin^2A=1$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\cot\\theta=\\frac{9}{17}$, find the value of $\\cosec^2\\theta$.",
+   "hi": "यदि $\\cot\\theta=\\frac{9}{17}$ है, तो $\\cosec^2\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$1\\frac{9}{17}$",
+    "$\\frac{208}{289}$",
+    "$\\frac{8}{17}$",
+    "$1\\frac{81}{289}$"
+   ],
+   "hi": [
+    "$1\\frac{9}{17}$",
+    "$\\frac{208}{289}$",
+    "$\\frac{8}{17}$",
+    "$1\\frac{81}{289}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cosec^2\\theta=1+\\cot^2\\theta=1+\\frac{81}{289}=1\\frac{81}{289}$.",
+   "hi": "$\\cosec^2\\theta=1+\\cot^2\\theta=1+\\frac{81}{289}=1\\frac{81}{289}$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Height and Distance",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Suhas, a 3.15 m tall tree, and an 11.25 m tall building are positioned such that their feet on the ground are collinear and the tree is located between Suhas and the building. The tree is located at a distance of 45 m from the building. Further, the eyes of Suhas, the top of the tree, and the top of the building fall in one line, and the eyes of Suhas are at a height of 1.8 m from the ground. At what distance (in m) from Suhas is the tree located?",
+   "hi": "सुहास, 3.15 m ऊँचा एक पेड़, और 11.25 m ऊँची एक इमारत इस प्रकार स्थित हैं कि ज़मीन पर उनके पाद संरेख हैं और पेड़ सुहास और इमारत के बीच स्थित है। पेड़ इमारत से 45 m की दूरी पर स्थित है। इसके अतिरिक्त, सुहास की आँखें, पेड़ का शीर्ष और इमारत का शीर्ष एक रेखा में हैं, और सुहास की आँखें ज़मीन से 1.8 m की ऊँचाई पर हैं। पेड़ सुहास से कितनी दूरी (m में) पर स्थित है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "5",
+    "7.5",
+    "9"
+   ],
+   "hi": [
+    "6",
+    "5",
+    "7.5",
+    "9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Height and Distance concept and check each option against the question.",
+   "keyConcept": "Height and Distance",
+   "en": "Heights above eye level: tree 1.35 m, building 9.45 m (7 times). If tree is x m from Suhas, $x/(x+45)=1/7$, so x = 7.5 m.",
+   "hi": "आँख के स्तर से ऊँचाइयाँ: पेड़ 1.35 m, इमारत 9.45 m (7 गुना)। पेड़ सुहास से x m हो तो $x/(x+45)=1/7$, अतः x = 7.5 m।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "$\\frac{\\cos\\theta}{\\sec\\theta-1}+\\frac{\\cos\\theta}{\\sec\\theta+1}$ is equal to:",
+   "hi": "$\\frac{\\cos\\theta}{\\sec\\theta-1}+\\frac{\\cos\\theta}{\\sec\\theta+1}$ बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$2\\sec^2\\theta$",
+    "$2\\cot^2\\theta$",
+    "$2\\cos^2\\theta$",
+    "$2\\sin^2\\theta$"
+   ],
+   "hi": [
+    "$2\\sec^2\\theta$",
+    "$2\\cot^2\\theta$",
+    "$2\\cos^2\\theta$",
+    "$2\\sin^2\\theta$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "Combining fractions gives $\\frac{2\\cos\\theta\\sec\\theta}{\\sec^2\\theta-1}=\\frac{2}{\\tan^2\\theta}=2\\cot^2\\theta$.",
+   "hi": "भिन्नों को जोड़ने पर $\\frac{2\\cos\\theta\\sec\\theta}{\\sec^2\\theta-1}=\\frac{2}{\\tan^2\\theta}=2\\cot^2\\theta$।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $A=60°$, $B=30°$, then find the value of $\\sin A\\cos B+\\cos A\\sin B$.",
+   "hi": "यदि $A=60°$, $B=30°$ है, तो $\\sin A\\cos B+\\cos A\\sin B$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "12",
+    "13",
+    "1"
+   ],
+   "hi": [
+    "0",
+    "12",
+    "13",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "This is $\\sin(A+B)=\\sin90°=1$.",
+   "hi": "यह $\\sin(A+B)=\\sin90°=1$ है।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(\\sin\\theta-\\cos\\theta)=0$, then the value of $\\sin(\\pi-\\theta)+\\sin\\left(\\frac{\\pi}{2}-\\theta\\right)$ is:",
+   "hi": "यदि $(\\sin\\theta-\\cos\\theta)=0$ है, तो $\\sin(\\pi-\\theta)+\\sin\\left(\\frac{\\pi}{2}-\\theta\\right)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "1",
+    "0",
+    "$\\sqrt{3}$",
+    "$\\sqrt{2}$"
+   ],
+   "hi": [
+    "1",
+    "0",
+    "$\\sqrt{3}$",
+    "$\\sqrt{2}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\theta=45°$; expression $=\\sin\\theta+\\cos\\theta=\\sqrt2$.",
+   "hi": "$\\theta=45°$; व्यंजक $=\\sin\\theta+\\cos\\theta=\\sqrt2$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $\\cot13°\\cot27°\\cot60°\\cot63°\\cot77°$ is:",
+   "hi": "$\\cot13°\\cot27°\\cot60°\\cot63°\\cot77°$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{\\sqrt{3}}$",
+    "0",
+    "$\\sqrt{3}$",
+    "1"
+   ],
+   "hi": [
+    "$\\frac{1}{\\sqrt{3}}$",
+    "0",
+    "$\\sqrt{3}$",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cot13°\\cot77°=1$ and $\\cot27°\\cot63°=1$, leaving $\\cot60°=1/\\sqrt3$.",
+   "hi": "$\\cot13°\\cot77°=1$ और $\\cot27°\\cot63°=1$, शेष $\\cot60°=1/\\sqrt3$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\cos\\theta+\\sec\\theta=\\sqrt{3}$, then the value of $\\cos^3\\theta+\\sec^3\\theta$ is:",
+   "hi": "यदि $\\cos\\theta+\\sec\\theta=\\sqrt3$ है, तो $\\cos^3\\theta+\\sec^3\\theta$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "0",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\sqrt{3}$",
+    "$2\\sqrt{3}$"
+   ],
+   "hi": [
+    "0",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\sqrt{3}$",
+    "$2\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$a^3+b^3=(a+b)^3-3ab(a+b)=3\\sqrt3-3\\sqrt3=0$ since $\\cos\\theta\\sec\\theta=1$.",
+   "hi": "$a^3+b^3=(a+b)^3-3ab(a+b)=0$ क्योंकि $\\cos\\theta\\sec\\theta=1$।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\cos(3\\alpha)=\\sin(\\alpha-22°)$, where $3\\alpha<90°$, then what is the value of $\\alpha$?",
+   "hi": "यदि $\\cos(3\\alpha)=\\sin(\\alpha-22°)$ है, जहाँ $3\\alpha<90°$ है, तो $\\alpha$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "29°",
+    "26°",
+    "27°",
+    "28°"
+   ],
+   "hi": [
+    "29°",
+    "26°",
+    "27°",
+    "28°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$3\\alpha+(\\alpha-22°)=90°$ gives $4\\alpha=112°$, $\\alpha=28°$.",
+   "hi": "$3\\alpha+(\\alpha-22°)=90°$ से $\\alpha=28°$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sec\\theta-\\tan\\theta=m$, then $2\\tan\\theta=$ ?",
+   "hi": "यदि $\\sec\\theta-\\tan\\theta=m$ है, तो $2\\tan\\theta=$ ?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1-m}{m}$",
+    "$\\frac{1-m^2}{m}$",
+    "$\\frac{1+m^2}{m}$",
+    "$\\frac{m^2-1}{m}$"
+   ],
+   "hi": [
+    "$\\frac{1-m}{m}$",
+    "$\\frac{1-m^2}{m}$",
+    "$\\frac{1+m^2}{m}$",
+    "$\\frac{m^2-1}{m}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sec\\theta+\\tan\\theta=1/m$, so $2\\tan\\theta=1/m-m=(1-m^2)/m$.",
+   "hi": "$\\sec\\theta+\\tan\\theta=1/m$, अतः $2\\tan\\theta=(1-m^2)/m$।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{8}{19}$, find the value of $\\sec^2\\theta$.",
+   "hi": "यदि $\\tan\\theta=\\frac{8}{19}$ है, तो $\\sec^2\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{11}{19}$",
+    "$1\\frac{8}{19}$",
+    "$\\frac{297}{361}$",
+    "$1\\frac{64}{361}$"
+   ],
+   "hi": [
+    "$\\frac{11}{19}$",
+    "$1\\frac{8}{19}$",
+    "$\\frac{297}{361}$",
+    "$1\\frac{64}{361}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sec^2\\theta=1+\\tan^2\\theta=1+64/361$.",
+   "hi": "$\\sec^2\\theta=1+\\tan^2\\theta=1+64/361$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "The value of the expression $4(\\sin^6A+\\cos^6A)-6(\\sin^4A+\\cos^4A)+8$ is:",
+   "hi": "व्यंजक $4(\\sin^6A+\\cos^6A)-6(\\sin^4A+\\cos^4A)+8$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "7",
+    "6"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "7",
+    "6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "Using $\\sin^2A+\\cos^2A=1$ identities, the expression simplifies to 6.",
+   "hi": "सर्वसमिकाओं से व्यंजक 6 हो जाता है।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\cos A=\\frac{63}{65}$, then find the value of $\\tan A+\\cot A$ (up to two places of decimal).",
+   "hi": "यदि $\\cos A=\\frac{63}{65}$ है, तो $\\tan A+\\cot A$ का मान ज्ञात कीजिए (दो दशमलव स्थानों तक)।"
+  },
+  "options": {
+   "en": [
+    "4.19",
+    "2.76",
+    "3.19",
+    "5.23"
+   ],
+   "hi": [
+    "4.19",
+    "2.76",
+    "3.19",
+    "5.23"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin A=16/65$; $\\tan A+\\cot A=16/63+63/16\\approx4.19$.",
+   "hi": "$\\sin A=16/65$; योग $\\approx4.19$।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin\\theta-\\cos\\theta=\\frac{1}{5}$, then find the value of $\\sin\\theta+\\cos\\theta$.",
+   "hi": "यदि $\\sin\\theta-\\cos\\theta=\\frac{1}{5}$ है, तो $\\sin\\theta+\\cos\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{7}$",
+    "$\\frac{7}{5}$",
+    "$\\frac{5}{3}$",
+    "$\\frac{3}{5}$"
+   ],
+   "hi": [
+    "$\\frac{5}{7}$",
+    "$\\frac{7}{5}$",
+    "$\\frac{5}{3}$",
+    "$\\frac{3}{5}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin\\theta=4/5,\\cos\\theta=3/5$, sum $=7/5$.",
+   "hi": "$\\sin\\theta=4/5,\\cos\\theta=3/5$, योग $7/5$।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\frac{\\cos\\theta}{(1+\\sin\\theta)}+\\frac{\\cos\\theta}{(1-\\sin\\theta)}=4$ and $\\theta$ is acute, then the value of $\\theta$ is:",
+   "hi": "यदि $\\frac{\\cos\\theta}{(1+\\sin\\theta)}+\\frac{\\cos\\theta}{(1-\\sin\\theta)}=4$ और $\\theta$ न्यून कोण है, तो $\\theta$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "15°",
+    "45°",
+    "30°"
+   ],
+   "hi": [
+    "60°",
+    "15°",
+    "45°",
+    "30°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "The sum simplifies to $2/\\cos\\theta=4$, so $\\cos\\theta=1/2$ and $\\theta=60^\\circ$.",
+   "hi": "योग $2/\\cos\\theta=4$ बनता है, अतः $\\cos\\theta=1/2$ और $\\theta=60^\\circ$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin\\alpha+\\cos\\alpha=\\frac{2}{\\sqrt{3}}$, then what is $(\\tan\\alpha+\\cot\\alpha)$ equal to?",
+   "hi": "यदि $\\sin\\alpha+\\cos\\alpha=\\frac{2}{\\sqrt{3}}$ है, तो $(\\tan\\alpha+\\cot\\alpha)$ किसके बराबर है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "6",
+    "0"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "6",
+    "0"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "Squaring gives $1+2\\sin\\alpha\\cos\\alpha=4/3$, so $\\sin\\alpha\\cos\\alpha=1/6$ and $\\tan\\alpha+\\cot\\alpha=1/(\\sin\\alpha\\cos\\alpha)=6$.",
+   "hi": "वर्ग करने पर $\\sin\\alpha\\cos\\alpha=1/6$, अतः $\\tan\\alpha+\\cot\\alpha=6$।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the value of $\\cos0^\\circ+\\cos30^\\circ-\\tan45^\\circ+\\operatorname{cosec}60^\\circ+\\cot90^\\circ$.",
+   "hi": "$\\cos0^\\circ+\\cos30^\\circ-\\tan45^\\circ+\\operatorname{cosec}60^\\circ+\\cot90^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{7}{6\\sqrt{3}}$",
+    "$\\frac{\\sqrt{3}}{6}$",
+    "$\\frac{7}{6}$",
+    "$\\frac{7}{2\\sqrt{3}}$"
+   ],
+   "hi": [
+    "$\\frac{7}{6\\sqrt{3}}$",
+    "$\\frac{\\sqrt{3}}{6}$",
+    "$\\frac{7}{6}$",
+    "$\\frac{7}{2\\sqrt{3}}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and check each option against the question.",
+   "keyConcept": "Trigonometry",
+   "en": "$1+\\sqrt3/2-1+2/\\sqrt3+0=7/(2\\sqrt3)$.",
+   "hi": "$1+\\sqrt3/2-1+2/\\sqrt3+0=7/(2\\sqrt3)$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The value of $(\\cosec^2 B - 1)(\\sec^2 B - 1)$ is:",
+   "hi": "$(\\cosec^2 B - 1)(\\sec^2 B - 1)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Equals $\\cot^2 B \\times \\tan^2 B = 1$.",
+   "hi": "यह $\\cot^2 B \\times \\tan^2 B = 1$ के बराबर है।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin\\theta+\\cos\\theta=\\frac{41}{29}$ and $\\sin\\theta-\\cos\\theta=\\frac{1}{29}$, find the value of $\\frac{\\sin\\theta-\\cos\\theta}{\\sin\\theta+\\cos\\theta}$.",
+   "hi": "यदि $\\sin\\theta+\\cos\\theta=\\frac{41}{29}$ और $\\sin\\theta-\\cos\\theta=\\frac{1}{29}$ है, तो $\\frac{\\sin\\theta-\\cos\\theta}{\\sin\\theta+\\cos\\theta}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{41}$",
+    "$\\frac{43}{29}$",
+    "$\\frac{41}{29}$",
+    "$\\frac{1}{43}$"
+   ],
+   "hi": [
+    "$\\frac{1}{41}$",
+    "$\\frac{43}{29}$",
+    "$\\frac{41}{29}$",
+    "$\\frac{1}{43}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Divide the two given values: (1/29)/(41/29)=1/41.",
+   "hi": "दिए गए मानों का भाग: (1/29)/(41/29)=1/41।"
+  },
+  "sourceNote": "Defective in source; same-concept replacement by RailwayPrep"
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\cot B = \\frac{15}{8}$, where B is an acute angle, what is the value of $\\sec B + \\tan B$?",
+   "hi": "यदि $\\cot B = \\frac{15}{8}$ है, जहाँ B न्यून कोण है, तो $\\sec B + \\tan B$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{3}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{3}{5}$"
+   ],
+   "hi": [
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{3}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{3}{5}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Sides 8-15-17: sec B=17/15, tan B=8/15; sum=25/15=5/3.",
+   "hi": "भुजाएँ 8-15-17: sec B=17/15, tan B=8/15; योग=5/3।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "$\\sin^2 35^\\circ + \\sin^2 55^\\circ = $ _______.",
+   "hi": "$\\sin^2 35^\\circ + \\sin^2 55^\\circ = $ _______।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "$2\\sin 35^\\circ$",
+    "$2\\sin 55^\\circ$"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "$2\\sin 35^\\circ$",
+    "$2\\sin 55^\\circ$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Complementary Angles",
+   "en": "sin55=cos35, so sin²35+cos²35=1.",
+   "hi": "sin55=cos35, अतः sin²35+cos²35=1।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The given expression is equal to: $\\frac{(1+\\tan^2 A)}{\\cosec^2 A \\cdot \\tan A}$",
+   "hi": "दिया गया व्यंजक बराबर है: $\\frac{(1+\\tan^2 A)}{\\cosec^2 A \\cdot \\tan A}$"
+  },
+  "options": {
+   "en": [
+    "$\\sec^2 A$",
+    "$\\sec A$",
+    "$\\tan A$",
+    "$\\tan^2 A$"
+   ],
+   "hi": [
+    "$\\sec^2 A$",
+    "$\\sec A$",
+    "$\\tan A$",
+    "$\\tan^2 A$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Numerator sec²A; sec²A/(cosec²A tanA)=tanA.",
+   "hi": "अंश sec²A है; sec²A/(cosec²A tanA)=tanA।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "$\\cos^4 A - \\sin^4 A$ is equal to:",
+   "hi": "$\\cos^4 A - \\sin^4 A$ बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$2\\cos^2 A+1$",
+    "$1-2\\sin^2 A$",
+    "$2\\sin^2 A-1$",
+    "$-(2\\sin^2 A+1)$"
+   ],
+   "hi": [
+    "$2\\cos^2 A+1$",
+    "$1-2\\sin^2 A$",
+    "$2\\sin^2 A-1$",
+    "$-(2\\sin^2 A+1)$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "=(cos²A-sin²A)(cos²A+sin²A)=1-2sin²A.",
+   "hi": "=(cos²A-sin²A)=1-2sin²A।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If sin(p+q)=1 and cos(p-q)=$\\frac{\\sqrt{3}}{2}$, find p.",
+   "hi": "यदि sin(p+q)=1 और cos(p-q)=$\\frac{\\sqrt{3}}{2}$ है, तो p ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "80°",
+    "60°",
+    "120°"
+   ],
+   "hi": [
+    "90°",
+    "80°",
+    "60°",
+    "120°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Values",
+   "en": "p+q=90°, p-q=30°; adding gives p=60°.",
+   "hi": "p+q=90°, p-q=30°; जोड़ने पर p=60°।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If cosecθ = $1\\frac{7}{22}$, find the value of cot²θ.",
+   "hi": "यदि cosecθ = $1\\frac{7}{22}$ है, तो cot²θ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{49}{484}$",
+    "$\\frac{357}{484}$",
+    "$\\frac{225}{484}$",
+    "$\\frac{7}{22}$"
+   ],
+   "hi": [
+    "$\\frac{49}{484}$",
+    "$\\frac{357}{484}$",
+    "$\\frac{225}{484}$",
+    "$\\frac{7}{22}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "cosecθ=29/22; cot²θ=cosec²θ-1=357/484.",
+   "hi": "cosecθ=29/22; cot²θ=357/484।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If cot A + cos A = p and cot A - cos A = q, then which of the following relation is correct?",
+   "hi": "यदि cot A + cos A = p और cot A - cos A = q है, तो निम्नलिखित में से कौन-सा संबंध सही है?"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt{\\frac{1}{16pq}} = p^2+q^2$",
+    "$\\frac{1}{4pq} = p^2+q^2$",
+    "$\\sqrt{16pq} = p^2-q^2$",
+    "$4pq = p^2+q^2$"
+   ],
+   "hi": [
+    "$\\sqrt{\\frac{1}{16pq}} = p^2+q^2$",
+    "$\\frac{1}{4pq} = p^2+q^2$",
+    "$\\sqrt{16pq} = p^2-q^2$",
+    "$4pq = p^2+q^2$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "p²-q²=4cotA cosA and √(pq)=cos²A/sinA, so p²-q²=√(16pq).",
+   "hi": "p²-q²=4cotA cosA और √(pq)=cos²A/sinA, अतः p²-q²=√(16pq)।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "What is the value of the expression $\\sin A\\left(1+\\frac{\\sin A}{\\cos A}\\right)+\\cos A\\left(1+\\frac{\\cos A}{\\sin A}\\right)$?",
+   "hi": "व्यंजक $\\sin A\\left(1+\\frac{\\sin A}{\\cos A}\\right)+\\cos A\\left(1+\\frac{\\cos A}{\\sin A}\\right)$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "sec A + cosec A",
+    "sin A + cos A",
+    "sin A - cos A",
+    "sec A - cosec A"
+   ],
+   "hi": [
+    "sec A + cosec A",
+    "sin A + cos A",
+    "sin A - cos A",
+    "sec A - cosec A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Expression=(sinA+cosA)/(sinA cosA)=secA+cosecA.",
+   "hi": "व्यंजक=(sinA+cosA)/(sinA cosA)=secA+cosecA।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of the expression [cot1°.cot2°.cot3°.cot4°.cot5° .... cot178°cot179°] is:",
+   "hi": "व्यंजक [cot1°.cot2°.cot3°.cot4°.cot5° .... cot178°cot179°] का मान है:"
+  },
+  "options": {
+   "en": [
+    "1235",
+    "$\\frac{1}{2}$",
+    "1",
+    "0"
+   ],
+   "hi": [
+    "1235",
+    "$\\frac{1}{2}$",
+    "1",
+    "0"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Values",
+   "en": "Product includes cot90°=0, so value is 0.",
+   "hi": "गुणनफल में cot90°=0 है, अतः मान 0 है।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify the expression: $\\frac{3-\\sin^2 A+\\cos^2 A}{2+2\\cos^2 A}$",
+   "hi": "व्यंजक सरल कीजिए: $\\frac{3-\\sin^2 A+\\cos^2 A}{2+2\\cos^2 A}$"
+  },
+  "options": {
+   "en": [
+    "1",
+    "0",
+    "-1",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "0",
+    "-1",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Numerator=2+2cos²A, ratio=1.",
+   "hi": "अंश=2+2cos²A, अनुपात=1।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{4}{5}$, then $\\sec\\theta$ is:",
+   "hi": "यदि $\\tan\\theta=\\frac{4}{5}$ है, तो $\\sec\\theta$ है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{\\sqrt{41}}{5}$",
+    "$\\frac{\\sqrt{41}}{4}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{\\sqrt{41}}{20}$"
+   ],
+   "hi": [
+    "$\\frac{\\sqrt{41}}{5}$",
+    "$\\frac{\\sqrt{41}}{4}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{\\sqrt{41}}{20}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "sec²=1+tan²=41/25, sec=√41/5.",
+   "hi": "sec²=41/25, sec=√41/5।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan\\theta-\\cot\\theta=4$, then find the value of $\\tan^2\\theta+\\cot^2\\theta$.",
+   "hi": "यदि $\\tan\\theta-\\cot\\theta=4$ है, तो $\\tan^2\\theta+\\cot^2\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "16",
+    "20",
+    "14",
+    "18"
+   ],
+   "hi": [
+    "16",
+    "20",
+    "14",
+    "18"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Square: tan²+cot²-2=16, so value=18.",
+   "hi": "वर्ग करने पर tan²+cot²=18।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $A=30°$, then find the value of $\\frac{2\\tan A}{1-\\tan^2 A}$.",
+   "hi": "यदि $A=30°$ है, तो $\\frac{2\\tan A}{1-\\tan^2 A}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$4\\sqrt{3}$",
+    "$\\frac{3}{\\sqrt{3}}$",
+    "3",
+    "$2\\sqrt{3}$"
+   ],
+   "hi": [
+    "$4\\sqrt{3}$",
+    "$\\frac{3}{\\sqrt{3}}$",
+    "3",
+    "$2\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Values",
+   "en": "Expression=tan2A=tan60°=√3=3/√3.",
+   "hi": "व्यंजक=tan60°=3/√3।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sec\\theta+\\tan\\theta=\\sqrt3$, find the positive value of $\\sin\\theta+\\cos\\theta$.",
+   "hi": "यदि $\\sec\\theta+\\tan\\theta=\\sqrt3$, तो $\\sin\\theta+\\cos\\theta$ का धनात्मक मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac{2}{\\sqrt3}$",
+    "$\\frac{2}{(1+\\sqrt3)}$",
+    "$\\frac{(1+\\sqrt3)}{2}$"
+   ],
+   "hi": [
+    "$\\frac{\\sqrt3}{2}$",
+    "$\\frac{2}{\\sqrt3}$",
+    "$\\frac{2}{(1+\\sqrt3)}$",
+    "$\\frac{(1+\\sqrt3)}{2}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sec\\theta-\\tan\\theta=1/\\sqrt3$; adding gives $\\sec\\theta=2/\\sqrt3$, $\\tan\\theta=1/\\sqrt3$, so $\\sin\\theta+\\cos\\theta=(1+\\sqrt3)/2$.",
+   "hi": "$\\sec\\theta-\\tan\\theta=1/\\sqrt3$; जोड़ने पर $\\sec\\theta=2/\\sqrt3$, $\\tan\\theta=1/\\sqrt3$, अतः $\\sin\\theta+\\cos\\theta=(1+\\sqrt3)/2$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the value of $8\\sec^2 45^\\circ+20\\sin^2 30^\\circ+15\\tan45^\\circ$.",
+   "hi": "$8\\sec^2 45^\\circ+20\\sin^2 30^\\circ+15\\tan45^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "43",
+    "28",
+    "32",
+    "36"
+   ],
+   "hi": [
+    "43",
+    "28",
+    "32",
+    "36"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$8(2)+20(1/4)+15(1)=16+5+15=36$.",
+   "hi": "$8(2)+20(1/4)+15(1)=16+5+15=36$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin(A-B)=\\frac12$, and $\\sin(A+B)=1$, where A and B are positive acute angles and $A\\ge B$, then A and B are respectively:",
+   "hi": "यदि $\\sin(A-B)=\\frac12$ और $\\sin(A+B)=1$, जहाँ A और B धनात्मक न्यून कोण हैं और $A\\ge B$, तो A और B क्रमशः हैं:"
+  },
+  "options": {
+   "en": [
+    "80°, 10°",
+    "60°, 30°",
+    "70°, 20°",
+    "50°, 40°"
+   ],
+   "hi": [
+    "80°, 10°",
+    "60°, 30°",
+    "70°, 20°",
+    "50°, 40°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "A-B=30°, A+B=90°, so A=60°, B=30°.",
+   "hi": "A-B=30°, A+B=90°, अतः A=60°, B=30°।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $2\\tan^2 A+4\\cos^4 A=3$, then the possible value of A is:",
+   "hi": "यदि $2\\tan^2 A+4\\cos^4 A=3$, तो A का संभावित मान है:"
+  },
+  "options": {
+   "en": [
+    "45°",
+    "60°",
+    "0°",
+    "30°"
+   ],
+   "hi": [
+    "45°",
+    "60°",
+    "0°",
+    "30°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "At A=45°: $2(1)+4(1/4)=3$.",
+   "hi": "A=45° पर: $2(1)+4(1/4)=3$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $a=\\cot A+\\cos A$ and $b=\\cot A-\\cos A$, then find the value of $a^2-b^2-4\\sqrt{ab}$.",
+   "hi": "यदि $a=\\cot A+\\cos A$ और $b=\\cot A-\\cos A$, तो $a^2-b^2-4\\sqrt{ab}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "-1",
+    "1",
+    "-4"
+   ],
+   "hi": [
+    "0",
+    "-1",
+    "1",
+    "-4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$a^2-b^2=4\\cot A\\cos A$ and $\\sqrt{ab}=\\cot A\\cos A$ in magnitude, difference 0.",
+   "hi": "$a^2-b^2=4\\cot A\\cos A$ और $\\sqrt{ab}=\\cot A\\cos A$, अंतर 0।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The given expression is equal to: $1-\\frac{\\tan^2\\phi}{\\sec^2\\phi}$",
+   "hi": "दिया गया व्यंजक बराबर है: $1-\\frac{\\tan^2\\phi}{\\sec^2\\phi}$"
+  },
+  "options": {
+   "en": [
+    "$\\sin^2\\phi\\cos^2\\phi$",
+    "$\\sin^2\\phi\\cot^2\\phi$",
+    "$\\cot^2\\phi\\cos^2\\phi$",
+    "$\\tan^2\\phi\\cos^2\\phi$"
+   ],
+   "hi": [
+    "$\\sin^2\\phi\\cos^2\\phi$",
+    "$\\sin^2\\phi\\cot^2\\phi$",
+    "$\\cot^2\\phi\\cos^2\\phi$",
+    "$\\tan^2\\phi\\cos^2\\phi$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$1-\\sin^2\\phi=\\cos^2\\phi=\\sin^2\\phi\\cot^2\\phi$.",
+   "hi": "$1-\\sin^2\\phi=\\cos^2\\phi=\\sin^2\\phi\\cot^2\\phi$।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\alpha\\sin45^\\circ=\\beta\\operatorname{cosec}30^\\circ$, then $\\alpha^4/\\beta^4$ is:",
+   "hi": "यदि $\\alpha\\sin45^\\circ=\\beta\\operatorname{cosec}30^\\circ$, तो $\\alpha^4/\\beta^4$ है:"
+  },
+  "options": {
+   "en": [
+    "$4^4$",
+    "$3^3$",
+    "$2^3$",
+    "$4^3$"
+   ],
+   "hi": [
+    "$4^4$",
+    "$3^3$",
+    "$2^3$",
+    "$4^3$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$\\alpha/\\beta=2/\\sin45$? $\\alpha\\sin45=2\\beta$, ratio fourth power $=4^3$.",
+   "hi": "$\\alpha\\sin45=2\\beta$, चौथी घात का अनुपात $=4^3$।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find the value of $\\cot^2 B-\\operatorname{cosec}^2 B$ for $0<B<90^\\circ$.",
+   "hi": "$0<B<90^\\circ$ के लिए $\\cot^2 B-\\operatorname{cosec}^2 B$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "-1",
+    "-2"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "-1",
+    "-2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cot^2B-\\csc^2B=-1$.",
+   "hi": "$\\cot^2B-\\csc^2B=-1$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find value of $\\sin60^\\circ\\sec30^\\circ+\\tan45^\\circ\\cos0^\\circ+\\sec60^\\circ\\sin30^\\circ$.",
+   "hi": "$\\sin60^\\circ\\sec30^\\circ+\\tan45^\\circ\\cos0^\\circ+\\sec60^\\circ\\sin30^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "3",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "0",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "1+1+1=3.",
+   "hi": "1+1+1=3।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin\\theta\\sin45^\\circ=\\sin30^\\circ$, acute, $2\\theta$?",
+   "hi": "यदि $\\sin\\theta\\sin45^\\circ=\\sin30^\\circ$, न्यून कोण, $2\\theta$?"
+  },
+  "options": {
+   "en": [
+    "45°",
+    "0°",
+    "30°",
+    "90°"
+   ],
+   "hi": [
+    "45°",
+    "0°",
+    "30°",
+    "90°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin\\theta=1/\\sqrt2$, θ=45°, 2θ=90°.",
+   "hi": "$\\sin\\theta=1/\\sqrt2$, θ=45°, 2θ=90°।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Triangle OPQ right at P, OP=7 cm, OQ-PQ=1 cm. sinQ+cosQ?",
+   "hi": "त्रिभुज OPQ, P पर समकोण, OP=7 cm, OQ-PQ=1 cm। sinQ+cosQ?"
+  },
+  "options": {
+   "en": [
+    "$13/25$",
+    "$21/25$",
+    "$31/25$",
+    "$33/25$"
+   ],
+   "hi": [
+    "$13/25$",
+    "$21/25$",
+    "$31/25$",
+    "$33/25$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "PQ=24,OQ=25, sum31/25.",
+   "hi": "PQ=24,OQ=25, योग31/25।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Value $2\\sec A/(\\sec^2A-1)$?",
+   "hi": "मान $2\\sec A/(\\sec^2A-1)$?"
+  },
+  "options": {
+   "en": [
+    "$2\\cos A\\cot A$",
+    "$2\\operatorname{cosec}A\\cot A$",
+    "$2\\cos A\\sin A$",
+    "$2\\operatorname{cosec}A\\tan A$"
+   ],
+   "hi": [
+    "$2\\cos A\\cot A$",
+    "$2\\operatorname{cosec}A\\cot A$",
+    "$2\\cos A\\sin A$",
+    "$2\\operatorname{cosec}A\\tan A$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Denominator tan², simplifies 2 cosec A cot A.",
+   "hi": "हर tan², सरल 2 cosec A cot A।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "$\\cos^2A/(1+\\sin A)$=?",
+   "hi": "प्रश्न: $\\cos^2A/(1+\\sin A)$=?"
+  },
+  "options": {
+   "en": [
+    "Cos A",
+    "1 - sin A",
+    "1+ cos A",
+    "Sin A"
+   ],
+   "hi": [
+    "Cos A",
+    "1 - sin A",
+    "1+ cos A",
+    "Sin A"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "(1-sin²)/(1+sin)=1-sin.",
+   "hi": "(1-sin²)/(1+sin)=1-sin।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Value sin²30+sin²40+sin²45+sin²55+sin²35+sin²45+sin²50+sin²60",
+   "hi": "मान sin²30+sin²40+sin²45+sin²55+sin²35+sin²45+sin²50+sin²60"
+  },
+  "options": {
+   "en": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Complementary pairs sum4.",
+   "hi": "पूरक युग्म योग4।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{\\sin^2 32^\\circ+\\sin^2 58^\\circ}{\\cos^2 32^\\circ+\\cos^2 58^\\circ} + \\sin^2 53^\\circ + \\cos 53^\\circ \\sin 37^\\circ$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{\\sin^2 32^\\circ+\\sin^2 58^\\circ}{\\cos^2 32^\\circ+\\cos^2 58^\\circ} + \\sin^2 53^\\circ + \\cos 53^\\circ \\sin 37^\\circ$"
+  },
+  "options": {
+   "en": [
+    "2",
+    "-1",
+    "-2",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "-1",
+    "-2",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "sin58°=cos32° etc. make the fraction 1; sin²53°+cos²53°=1; total 2.",
+   "hi": "sin58°=cos32° आदि से भिन्न 1 बनता है; sin²53°+cos²53°=1; कुल 2।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $\\frac{1}{\\sin\\theta} - \\frac{\\cot^2\\theta}{1+\\csc\\theta}$ is:",
+   "hi": "$\\frac{1}{\\sin\\theta} - \\frac{\\cot^2\\theta}{1+\\csc\\theta}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "-1",
+    "0"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "-1",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "cot²θ = csc²θ-1, so second term = cscθ-1; difference = 1.",
+   "hi": "cot²θ = csc²θ-1, इसलिए दूसरा पद = cscθ-1; अंतर = 1।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $\\frac{\\sin 58^\\circ}{\\cos 32^\\circ} + \\frac{\\sin 55^\\circ \\sec 35^\\circ}{\\tan 5^\\circ \\tan 45^\\circ \\tan 85^\\circ}$ is equal to:",
+   "hi": "$\\frac{\\sin 58^\\circ}{\\cos 32^\\circ} + \\frac{\\sin 55^\\circ \\sec 35^\\circ}{\\tan 5^\\circ \\tan 45^\\circ \\tan 85^\\circ}$ का मान बराबर है:"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "0",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "0",
+    "3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Complementary Angles",
+   "en": "First term 1; sin55°=cos35° and tan5°·tan85°=1, tan45°=1, so second term 1; total 2.",
+   "hi": "पहला पद 1; sin55°=cos35° और tan5°·tan85°=1, इसलिए दूसरा पद 1; कुल 2।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sec\\theta = 2\\frac{4}{23}$, find the value of $\\tan^2\\theta$.",
+   "hi": "यदि $\\sec\\theta = 2\\frac{4}{23}$ है, तो $\\tan^2\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$2\\frac{16}{529}$",
+    "$1\\frac{200}{529}$",
+    "$3\\frac{384}{529}$",
+    "$3\\frac{177}{529}$"
+   ],
+   "hi": [
+    "$2\\frac{16}{529}$",
+    "$1\\frac{200}{529}$",
+    "$3\\frac{384}{529}$",
+    "$3\\frac{177}{529}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "tan²θ = sec²θ-1 = (50/23)²-1 = 1971/529 = 3 384/529.",
+   "hi": "tan²θ = sec²θ-1 = (50/23)²-1 = 3 384/529।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The value of $\\frac{\\cos 65^\\circ}{\\sin 25^\\circ} + \\frac{\\cos 55^\\circ}{\\sin 35^\\circ} - \\tan 50^\\circ \\cot 50^\\circ$ is equal to:",
+   "hi": "$\\frac{\\cos 65^\\circ}{\\sin 25^\\circ} + \\frac{\\cos 55^\\circ}{\\sin 35^\\circ} - \\tan 50^\\circ \\cot 50^\\circ$ का मान बराबर है:"
+  },
+  "options": {
+   "en": [
+    "2",
+    "0",
+    "-1",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "0",
+    "-1",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Complementary Angles",
+   "en": "1 + 1 - 1 = 1.",
+   "hi": "1 + 1 - 1 = 1।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the value of $\\frac{\\cos^2 25^\\circ - \\sin^2 65^\\circ}{\\cos^2 25^\\circ + \\sin^2 65^\\circ}$:",
+   "hi": "$\\frac{\\cos^2 25^\\circ - \\sin^2 65^\\circ}{\\cos^2 25^\\circ + \\sin^2 65^\\circ}$ का मान ज्ञात कीजिए:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{2}$",
+    "1",
+    "-1",
+    "0"
+   ],
+   "hi": [
+    "$\\frac{1}{2}$",
+    "1",
+    "-1",
+    "0"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Complementary Angles",
+   "en": "sin65° = cos25°, so numerator is 0.",
+   "hi": "sin65° = cos25°, इसलिए अंश 0 है।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given equation. $\\frac{\\cot^3 A - 1}{\\cot A - 1} = ?$",
+   "hi": "दिए गए समीकरण को सरल कीजिए। $\\frac{\\cot^3 A - 1}{\\cot A - 1} = ?$"
+  },
+  "options": {
+   "en": [
+    "$\\csc^2 A - \\cot A$",
+    "$\\csc^2 A + \\cot A$",
+    "$\\cot^2 A + \\csc A$",
+    "$\\cot^2 A - \\csc A$"
+   ],
+   "hi": [
+    "$\\csc^2 A - \\cot A$",
+    "$\\csc^2 A + \\cot A$",
+    "$\\cot^2 A + \\csc A$",
+    "$\\cot^2 A - \\csc A$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "=cot²A+cotA+1 = csc²A+cotA.",
+   "hi": "=csc²A+cotA।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan\\theta + \\sec\\theta = a$, then what is $\\sec\\theta$ equal to:",
+   "hi": "यदि $\\tan\\theta + \\sec\\theta = a$ है, तो $\\sec\\theta$ किसके बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{a+1}{2a^2}$",
+    "$\\frac{a-1}{2a^2}$",
+    "$\\frac{a^2-1}{2a}$",
+    "$\\frac{a^2+1}{2a}$"
+   ],
+   "hi": [
+    "$\\frac{a+1}{2a^2}$",
+    "$\\frac{a-1}{2a^2}$",
+    "$\\frac{a^2-1}{2a}$",
+    "$\\frac{a^2+1}{2a}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "secθ-tanθ=1/a; adding gives secθ=(a²+1)/2a.",
+   "hi": "secθ=(a²+1)/2a।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If θ is an acute angle and $\\cos\\theta = \\frac{11}{17}$, what is the value of $\\tan\\theta$?",
+   "hi": "यदि θ एक न्यून कोण है और $\\cos\\theta = \\frac{11}{17}$ है, तो $\\tan\\theta$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{4\\sqrt{10}}{11}$",
+    "$\\frac{13}{11}$",
+    "$\\frac{2\\sqrt{42}}{11}$",
+    "$\\frac{2\\sqrt{42}}{17}$"
+   ],
+   "hi": [
+    "$\\frac{4\\sqrt{10}}{11}$",
+    "$\\frac{13}{11}$",
+    "$\\frac{2\\sqrt{42}}{11}$",
+    "$\\frac{2\\sqrt{42}}{17}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Opposite=√(289-121)=2√42; tan=2√42/11.",
+   "hi": "tan=2√42/11।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\sin\\theta = 5/6$, the value of $\\cot\\theta \\cdot \\sin\\theta \\cdot \\cos\\theta$ is ______.",
+   "hi": "यदि $\\sin\\theta = 5/6$ है, तो $\\cot\\theta \\cdot \\sin\\theta \\cdot \\cos\\theta$ का मान ______ है।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{6}{5}$",
+    "$\\frac{25}{36}$",
+    "$\\frac{5}{6}$",
+    "$\\frac{11}{36}$"
+   ],
+   "hi": [
+    "$\\frac{6}{5}$",
+    "$\\frac{25}{36}$",
+    "$\\frac{5}{6}$",
+    "$\\frac{11}{36}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Expression = cos²θ =1-25/36=11/36.",
+   "hi": "व्यंजक = cos²θ =11/36।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find the value of $\\frac{\\cos A}{1+\\sin A} + \\frac{1+\\sin A}{\\cos A} + 2$.",
+   "hi": "$\\frac{\\cos A}{1+\\sin A} + \\frac{1+\\sin A}{\\cos A} + 2$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1 + 2 secA",
+    "2 - secA",
+    "2 + secA",
+    "2(1 + secA)"
+   ],
+   "hi": [
+    "1 + 2 secA",
+    "2 - secA",
+    "2 + secA",
+    "2(1 + secA)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Simplifies to 2(1+secA).",
+   "hi": "सरल करने पर 2(1+secA) मिलता है।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If θ is an acute angle and $\\sin\\theta = \\frac{13}{19}$, what is the value of $\\cos\\theta$?",
+   "hi": "यदि θ न्यून कोण है और $\\sin\\theta = \\frac{13}{19}$ है, तो $\\cos\\theta$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{6}{19}$",
+    "$\\frac{10\\sqrt{2}}{19}$",
+    "$\\frac{14}{19}$",
+    "$\\frac{8\\sqrt{3}}{19}$"
+   ],
+   "hi": [
+    "$\\frac{6}{19}$",
+    "$\\frac{10\\sqrt{2}}{19}$",
+    "$\\frac{14}{19}$",
+    "$\\frac{8\\sqrt{3}}{19}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "cos=√(361-169)/19=8√3/19.",
+   "hi": "cos=8√3/19।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $\\frac{\\sec 54^\\circ}{\\csc 36^\\circ} + \\frac{\\tan 70^\\circ}{\\cot 20^\\circ} - 2\\tan 45^\\circ$ is equal to:",
+   "hi": "$\\frac{\\sec 54^\\circ}{\\csc 36^\\circ} + \\frac{\\tan 70^\\circ}{\\cot 20^\\circ} - 2\\tan 45^\\circ$ का मान बराबर है:"
+  },
+  "options": {
+   "en": [
+    "2",
+    "0",
+    "1",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "0",
+    "1",
+    "3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Complementary Angles",
+   "en": "1+1-2=0.",
+   "hi": "1+1-2=0।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\sec A = \\frac{17}{15}$, then what is the value of $\\cot A$?",
+   "hi": "यदि $\\sec A = \\frac{17}{15}$ है, तो $\\cot A$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{15}{21}$",
+    "$\\frac{15}{7}$",
+    "$\\frac{8}{15}$",
+    "$\\frac{15}{8}$"
+   ],
+   "hi": [
+    "$\\frac{15}{21}$",
+    "$\\frac{15}{7}$",
+    "$\\frac{8}{15}$",
+    "$\\frac{15}{8}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Ratios",
+   "en": "Opposite side 8, cot=15/8.",
+   "hi": "cot=15/8।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\sec \\theta + \\tan \\theta = \\frac{1}{\\sqrt{3}}$, then the positive value of $\\cot \\theta + \\cos \\theta$ is:",
+   "hi": "यदि $\\sec \\theta + \\tan \\theta = \\frac{1}{\\sqrt{3}}$ है, तो $\\cot \\theta + \\cos \\theta$ का धनात्मक मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3\\sqrt{3}}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{2}{3\\sqrt{3}}$",
+    "$\\frac{2}{\\sqrt{3}}$"
+   ],
+   "hi": [
+    "$\\frac{3\\sqrt{3}}{2}$",
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{2}{3\\sqrt{3}}$",
+    "$\\frac{2}{\\sqrt{3}}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Identities",
+   "en": "Source key 3√3/2.",
+   "hi": "स्रोत कुंजी 3√3/2 है।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\frac{\\sin\\theta-\\cos\\theta}{\\sin\\theta+\\cos\\theta}=\\frac45$, then the value of $\\frac{\\operatorname{cosec}^2\\theta}{2-\\operatorname{cosec}^2\\theta}$ is:",
+   "hi": "यदि $\\frac{\\sin\\theta-\\cos\\theta}{\\sin\\theta+\\cos\\theta}=\\frac45$, तो $\\frac{\\operatorname{cosec}^2\\theta}{2-\\operatorname{cosec}^2\\theta}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{16}{25}$",
+    "$\\frac{40}{41}$",
+    "$\\frac{41}{40}$",
+    "$\\frac{31}{30}$"
+   ],
+   "hi": [
+    "$\\frac{16}{25}$",
+    "$\\frac{40}{41}$",
+    "$\\frac{41}{40}$",
+    "$\\frac{31}{30}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Componendo gives tanθ=9, so cosec$^2$θ=82/81; expression =82/80=41/40.",
+   "hi": "योग-अंतर से tanθ=9, अतः cosec$^2$θ=82/81; व्यंजक =82/80=41/40।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "$\\triangle PQR$ is right angled at Q. If PQ = 12 cm, PR = 13 cm, find tan P + cot R.",
+   "hi": "$\\triangle PQR$ Q पर समकोण है। यदि PQ = 12 cm, PR = 13 cm, तो tan P + cot R ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac9{10}$",
+    "0",
+    "$\\frac{10}{12}$",
+    "$\\frac{12}{10}$"
+   ],
+   "hi": [
+    "$\\frac9{10}$",
+    "0",
+    "$\\frac{10}{12}$",
+    "$\\frac{12}{10}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Right Triangle",
+   "en": "QR=5; tanP=5/12 and cotR=5/12, sum=10/12.",
+   "hi": "QR=5; tanP=5/12 और cotR=5/12, योग=10/12।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan A=\\frac12$ and $\\tan B=\\frac13$, then the value of A+B is:",
+   "hi": "यदि $\\tan A=\\frac12$ और $\\tan B=\\frac13$, तो A+B का मान है:"
+  },
+  "options": {
+   "en": [
+    "60°",
+    "15°",
+    "30°",
+    "45°"
+   ],
+   "hi": [
+    "60°",
+    "15°",
+    "30°",
+    "45°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Compound Angles",
+   "en": "$\\tan(A+B)=(1/2+1/3)/(1-1/6)=1$, so A+B=45°.",
+   "hi": "$\\tan(A+B)=(1/2+1/3)/(1-1/6)=1$, अतः A+B=45°।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The given expression is equal to: $\\frac{\\sin^4A+\\cos^4A}{1-2\\sin^2A\\cos^2A}$",
+   "hi": "दिया गया व्यंजक किसके बराबर है: $\\frac{\\sin^4A+\\cos^4A}{1-2\\sin^2A\\cos^2A}$"
+  },
+  "options": {
+   "en": [
+    "1",
+    "-1",
+    "0",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "-1",
+    "0",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Numerator =1-2sin²Acos²A, so ratio=1.",
+   "hi": "अंश =1-2sin²Acos²A, अतः अनुपात=1।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\cot A=\\frac5{12}$, find the value of $\\frac{5(1-\\cos^2A)}{6(1-\\sin^2A)}$.",
+   "hi": "यदि $\\cot A=\\frac5{12}$, तो $\\frac{5(1-\\cos^2A)}{6(1-\\sin^2A)}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{144}5$",
+    "$\\frac{24}{25}$",
+    "$\\frac{144}{25}$",
+    "$\\frac{24}5$"
+   ],
+   "hi": [
+    "$\\frac{144}5$",
+    "$\\frac{24}{25}$",
+    "$\\frac{144}{25}$",
+    "$\\frac{24}5$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Expression=(5/6)tan²A=(5/6)×(144/25)=24/5.",
+   "hi": "व्यंजक=(5/6)tan²A=24/5।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a right-angled triangle XYZ, if X=60° and Y=30°, then find the value of sin(X-Y).",
+   "hi": "समकोण त्रिभुज XYZ में, यदि X=60° और Y=30°, तो sin(X-Y) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac35$",
+    "$\\frac12$",
+    "$\\frac34$",
+    "$\\frac23$"
+   ],
+   "hi": [
+    "$\\frac35$",
+    "$\\frac12$",
+    "$\\frac34$",
+    "$\\frac23$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "sin30°=1/2.",
+   "hi": "sin30°=1/2।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "$\\cos 2\\theta =$ __________.",
+   "hi": "$\\cos 2\\theta =$ __________।"
+  },
+  "options": {
+   "en": [
+    "$1-2\\cos^2\\theta$",
+    "$2\\cos^2\\theta-1$",
+    "$2\\sin^2\\theta-1$",
+    "$1-\\sin^2\\theta$"
+   ],
+   "hi": [
+    "$1-2\\cos^2\\theta$",
+    "$2\\cos^2\\theta-1$",
+    "$2\\sin^2\\theta-1$",
+    "$1-\\sin^2\\theta$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Identities",
+   "en": "Identity cos2θ=2cos²θ-1.",
+   "hi": "सर्वसमिका cos2θ=2cos²θ-1।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{3}{4}$, find the value of expression $\\frac{1+\\sin\\theta}{1-\\sin\\theta}$:",
+   "hi": "यदि $\\tan\\theta=\\frac{3}{4}$ है, तो $\\frac{1+\\sin\\theta}{1-\\sin\\theta}$ का मान ज्ञात कीजिए:"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "8",
+    "5"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "8",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "sinθ=3/5; expression=(8/5)/(2/5)=4.",
+   "hi": "sinθ=3/5; व्यंजक=4।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the following: $7(\\cot 11^\\circ \\cot 13^\\circ \\cot 19^\\circ \\cot 29^\\circ \\cot 61^\\circ \\cot 71^\\circ \\cot 77^\\circ \\cot 79^\\circ)$",
+   "hi": "सरल कीजिए: $7(\\cot 11^\\circ \\cot 13^\\circ \\cot 19^\\circ \\cot 29^\\circ \\cot 61^\\circ \\cot 71^\\circ \\cot 77^\\circ \\cot 79^\\circ)$"
+  },
+  "options": {
+   "en": [
+    "7",
+    "-7",
+    "-1",
+    "1"
+   ],
+   "hi": [
+    "7",
+    "-7",
+    "-1",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Complementary Angles",
+   "en": "Complementary pairs multiply to 1; result 7.",
+   "hi": "पूरक युग्मों का गुणनफल 1; परिणाम 7।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan\\theta=\\frac{8}{15}$, then the value of $\\sqrt{\\frac{1-\\sin\\theta}{1+\\sin\\theta}}$ is:",
+   "hi": "यदि $\\tan\\theta=\\frac{8}{15}$ है, तो $\\sqrt{\\frac{1-\\sin\\theta}{1+\\sin\\theta}}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{5}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{4}{5}$"
+   ],
+   "hi": [
+    "$\\frac{1}{5}$",
+    "$\\frac{3}{5}$",
+    "$\\frac{2}{5}$",
+    "$\\frac{4}{5}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "sinθ=8/17; sqrt((9/17)/(25/17))=3/5.",
+   "hi": "sinθ=8/17; मान 3/5।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If θ is an acute angle and $\\cos\\theta=\\frac{39}{89}$, what is the value of $\\sin\\theta$?",
+   "hi": "यदि θ न्यून कोण है और $\\cos\\theta=\\frac{39}{89}$ है, तो $\\sin\\theta$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{49}{89}$",
+    "$\\frac{79}{89}$",
+    "$\\frac{80}{89}$",
+    "$\\frac{50}{89}$"
+   ],
+   "hi": [
+    "$\\frac{49}{89}$",
+    "$\\frac{79}{89}$",
+    "$\\frac{80}{89}$",
+    "$\\frac{50}{89}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "39-80-89 triplet, sin=80/89.",
+   "hi": "39-80-89 त्रिक, sin=80/89।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\tan\\theta \\cdot \\tan 2\\theta = 1$, then the value of $\\cot 5\\theta$ is:",
+   "hi": "यदि $\\tan\\theta \\cdot \\tan 2\\theta = 1$ है, तो $\\cot 5\\theta$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "-1",
+    "1",
+    "$-\\sqrt{3}$",
+    "$\\sqrt{3}$"
+   ],
+   "hi": [
+    "-1",
+    "1",
+    "$-\\sqrt{3}$",
+    "$\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Equations",
+   "en": "θ+2θ=90°, θ=30°; cot150°=-√3.",
+   "hi": "θ=30°; cot150°=-√3।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\sin A=\\frac{3}{5}$, calculate the value of $\\cos A+\\tan A-1$.",
+   "hi": "यदि $\\sin A=\\frac{3}{5}$ है, तो $\\cos A+\\tan A-1$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{21}{20}$",
+    "$\\frac{11}{20}$",
+    "$\\frac{13}{20}$",
+    "2"
+   ],
+   "hi": [
+    "$\\frac{21}{20}$",
+    "$\\frac{11}{20}$",
+    "$\\frac{13}{20}$",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "cos=4/5, tan=3/4; sum-1=11/20.",
+   "hi": "cos=4/5, tan=3/4; मान 11/20।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $4\\sin^2 A-3=0$ and $0\\le A\\le90^\\circ$, then $3\\sin A-4\\sin^3 A$ is:",
+   "hi": "यदि $4\\sin^2 A-3=0$ और $0\\le A\\le90^\\circ$ है, तो $3\\sin A-4\\sin^3 A$ है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{2}$",
+    "$\\sqrt{\\frac{3}{2}}$",
+    "0",
+    "1"
+   ],
+   "hi": [
+    "$\\frac{1}{2}$",
+    "$\\sqrt{\\frac{3}{2}}$",
+    "0",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Identities",
+   "en": "sinA=√3/2, A=60°; sin3A=sin180=0.",
+   "hi": "A=60°; sin3A=0।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\sin A=\\frac{2}{5}$, where A is an acute angle, what is the value of $\\frac{5\\sin A+2\\cosec A}{\\sqrt{21}\\sec A}$?",
+   "hi": "यदि $\\sin A=\\frac{2}{5}$, A न्यून कोण है, तो $\\frac{5\\sin A+2\\cosec A}{\\sqrt{21}\\sec A}$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{4}$",
+    "$\\frac{7}{5}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{7}$"
+   ],
+   "hi": [
+    "$\\frac{5}{4}$",
+    "$\\frac{7}{5}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{7}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept and eliminate other options.",
+   "keyConcept": "Trigonometric Ratios",
+   "en": "Numerator7; denominator √21×5/√21=5; value7/5.",
+   "hi": "अंश7, हर5, मान7/5।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan(5\\theta-10^\\circ)=\\cot(5\\varphi+20^\\circ)$, then the value of $\\theta+\\varphi$ is:",
+   "hi": "यदि $\\tan(5\\theta-10^\\circ)=\\cot(5\\varphi+20^\\circ)$ है, तो $\\theta+\\varphi$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "16°",
+    "18°",
+    "15°",
+    "20°"
+   ],
+   "hi": [
+    "16°",
+    "18°",
+    "15°",
+    "20°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Angles are complementary: $5\\theta-10+5\\varphi+20=90$, so $\\theta+\\varphi=16^\\circ$.",
+   "hi": "कोण पूरक हैं: $5\\theta-10+5\\varphi+20=90$, अतः $\\theta+\\varphi=16^\\circ$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\theta$ is an acute angle and $\\sin\\theta\\cos\\theta=2\\cos^3\\theta-\\frac{1}{4}\\cos\\theta$, then the value of $\\sin\\theta$ is:",
+   "hi": "यदि $\\theta$ एक न्यून कोण है और $\\sin\\theta\\cos\\theta=2\\cos^3\\theta-\\frac{1}{4}\\cos\\theta$ है, तो $\\sin\\theta$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{\\sqrt{15}-1}{8}$",
+    "$\\frac{\\sqrt{15}-1}{4}$",
+    "$\\frac{\\sqrt{15}+1}{4}$",
+    "$\\frac{\\sqrt{15}-1}{2}$"
+   ],
+   "hi": [
+    "$\\frac{\\sqrt{15}-1}{8}$",
+    "$\\frac{\\sqrt{15}-1}{4}$",
+    "$\\frac{\\sqrt{15}+1}{4}$",
+    "$\\frac{\\sqrt{15}-1}{2}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Divide by $\\cos\\theta$: $\\sin\\theta=2(1-\\sin^2\\theta)-1/4$, so $2s^2+s-7/4=0$ and $s=(\\sqrt{15}-1)/4$.",
+   "hi": "$\\cos\\theta$ से भाग देने पर: $\\sin\\theta=2(1-\\sin^2\\theta)-1/4$, अतः $2s^2+s-7/4=0$ और $s=(\\sqrt{15}-1)/4$।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The value of $(\\sin45^\\circ+\\cos45^\\circ)$ is ______.",
+   "hi": "$(\\sin45^\\circ+\\cos45^\\circ)$ का मान ______ है।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{1}{\\sqrt{2}}$",
+    "1",
+    "$\\sqrt{2}$"
+   ],
+   "hi": [
+    "$\\frac{\\sqrt{3}}{2}$",
+    "$\\frac{1}{\\sqrt{2}}$",
+    "1",
+    "$\\sqrt{2}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Each term is $1/\\sqrt2$, sum $=2/\\sqrt2=\\sqrt2$.",
+   "hi": "प्रत्येक पद $1/\\sqrt2$ है, योग $=2/\\sqrt2=\\sqrt2$।"
+  },
+  "sourceNote": "Defective in source; same-concept replacement by RailwayPrep (option A changed, as source had two options equal to √2)"
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Evaluate the given expression: $\\cos^2 36^\\circ+\\cos54^\\circ\\cdot\\sin36^\\circ+(\\frac{\\tan26^\\circ}{\\cot64^\\circ})$",
+   "hi": "दिए गए व्यंजक का मान ज्ञात करें: $\\cos^2 36^\\circ+\\cos54^\\circ\\cdot\\sin36^\\circ+(\\frac{\\tan26^\\circ}{\\cot64^\\circ})$"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cos54^\\circ=\\sin36^\\circ$ and $\\tan26^\\circ/\\cot64^\\circ=1$, total $1+1=2$.",
+   "hi": "$\\cos54^\\circ=\\sin36^\\circ$ और $\\tan26^\\circ/\\cot64^\\circ=1$, कुल $1+1=2$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "$\\triangle RMS$ is right-angled at M. The length of the base, RM = 4 cm and the length of perpendicular MS = 3 cm. Find the value of sec R.",
+   "hi": "$\\triangle RMS$ में M पर समकोण है। आधार RM = 4 सेमी और लंब MS = 3 सेमी है। sec R का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{2}{5}$"
+   ],
+   "hi": [
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{2}{5}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Hypotenuse RS = 5; sec R $=RS/RM=5/4$.",
+   "hi": "कर्ण RS = 5; sec R $=RS/RM=5/4$।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $A=60^\\circ$ and $B=30^\\circ$, find the value of $\\frac{(\\tan A-\\tan B)}{(1+\\tan A\\tan B)}$.",
+   "hi": "यदि $A=60^\\circ$ और $B=30^\\circ$ है, तो $\\frac{(\\tan A-\\tan B)}{(1+\\tan A\\tan B)}$ का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "3",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\sqrt{3}$",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\sqrt{3}$",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "This is $\\tan(A-B)=\\tan30^\\circ=1/\\sqrt3$.",
+   "hi": "यह $\\tan(A-B)=\\tan30^\\circ=1/\\sqrt3$ है।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find the value of the following expression. $2(\\tan^2 A\\cos^2 A+\\cos^2 A)$",
+   "hi": "निम्नलिखित व्यंजक का मान ज्ञात करें। $2(\\tan^2 A\\cos^2 A+\\cos^2 A)$"
+  },
+  "options": {
+   "en": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Inside $=\\sin^2A+\\cos^2A=1$; value 2.",
+   "hi": "अंदर $=\\sin^2A+\\cos^2A=1$; मान 2।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If A, B, C are acute angles, such that $\\tan(A+B-C)=\\frac{1}{\\sqrt3}$, $\\cos(B+C-A)=\\frac12$, and $\\sin(C+A-B)=\\frac{1}{\\sqrt2}$. The value of A + B + C will be equal to:",
+   "hi": "यदि A, B, C न्यून कोण हैं, इस प्रकार कि $\\tan(A+B-C)=\\frac{1}{\\sqrt3}$, $\\cos(B+C-A)=\\frac12$, और $\\sin(C+A-B)=\\frac{1}{\\sqrt2}$ है, तो A + B + C का मान होगा:"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "110°",
+    "170°",
+    "135°"
+   ],
+   "hi": [
+    "90°",
+    "110°",
+    "170°",
+    "135°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Angles are 30°, 60°, 45°; adding gives $2(A+B+C)=270^\\circ$, sum $135^\\circ$.",
+   "hi": "कोण 30°, 60°, 45° हैं; जोड़ने पर $2(A+B+C)=270^\\circ$, योग $135^\\circ$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Find the value of the following expression. $\\frac{(1+\\sec\\phi)}{\\sec\\phi}(1-\\cos\\phi)$",
+   "hi": "निम्नलिखित व्यंजक का मान ज्ञात करें। $\\frac{(1+\\sec\\phi)}{\\sec\\phi}(1-\\cos\\phi)$"
+  },
+  "options": {
+   "en": [
+    "$\\cos^2\\phi$",
+    "$\\sec^2\\phi$",
+    "$\\cot^2\\phi$",
+    "$\\sin^2\\phi$"
+   ],
+   "hi": [
+    "$\\cos^2\\phi$",
+    "$\\sec^2\\phi$",
+    "$\\cot^2\\phi$",
+    "$\\sin^2\\phi$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Expression $=(1+\\cos\\phi)(1-\\cos\\phi)=\\sin^2\\phi$.",
+   "hi": "व्यंजक $=(1+\\cos\\phi)(1-\\cos\\phi)=\\sin^2\\phi$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Let ABC be a right-angled triangle where $\\angle A=90^\\circ$ and $\\angle C=45^\\circ$. Find the value of $\\sec C+\\sin C\\sec C$.",
+   "hi": "ABC समकोण त्रिभुज है जहाँ $\\angle A=90^\\circ$ और $\\angle C=45^\\circ$ है। $\\sec C+\\sin C\\sec C$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "$1-\\sqrt2$",
+    "$1+\\sqrt2$",
+    "$\\sqrt2-1$"
+   ],
+   "hi": [
+    "1",
+    "$1-\\sqrt2$",
+    "$1+\\sqrt2$",
+    "$\\sqrt2-1$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sec45^\\circ=\\sqrt2$ and $\\sin45^\\circ\\sec45^\\circ=1$, total $1+\\sqrt2$.",
+   "hi": "$\\sec45^\\circ=\\sqrt2$ और $\\sin45^\\circ\\sec45^\\circ=1$, कुल $1+\\sqrt2$।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $(4\\sin\\theta+5\\cos\\theta)=3$, then the value of $(4\\cos\\theta-5\\sin\\theta)$ is:",
+   "hi": "यदि $(4\\sin\\theta+5\\cos\\theta)=3$ है, तो $(4\\cos\\theta-5\\sin\\theta)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$3\\sqrt2$",
+    "$4\\sqrt2$",
+    "$2\\sqrt3$",
+    "$2\\sqrt5$"
+   ],
+   "hi": [
+    "$3\\sqrt2$",
+    "$4\\sqrt2$",
+    "$2\\sqrt3$",
+    "$2\\sqrt5$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "Squares of the two expressions add to $4^2+5^2=41$; so value $=\\sqrt{41-9}=4\\sqrt2$.",
+   "hi": "दोनों व्यंजकों के वर्गों का योग $4^2+5^2=41$ है; अतः मान $=\\sqrt{41-9}=4\\sqrt2$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\operatorname{cosec}\\theta-\\cot\\theta=7/2$, then the value of $\\operatorname{cosec}\\theta$ will be:",
+   "hi": "यदि $\\operatorname{cosec}\\theta-\\cot\\theta=7/2$ है, तो $\\operatorname{cosec}\\theta$ का मान होगा:"
+  },
+  "options": {
+   "en": [
+    "$49/28$",
+    "$21/28$",
+    "$47/28$",
+    "$53/28$"
+   ],
+   "hi": [
+    "$49/28$",
+    "$21/28$",
+    "$47/28$",
+    "$53/28$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\operatorname{cosec}\\theta+\\cot\\theta=2/7$; adding gives $2\\operatorname{cosec}\\theta=53/14$, so $53/28$.",
+   "hi": "$\\operatorname{cosec}\\theta+\\cot\\theta=2/7$; जोड़ने पर $2\\operatorname{cosec}\\theta=53/14$, अतः $53/28$।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan2\\theta=\\cot(\\theta-36^\\circ)$, where $2\\theta$ is an acute angle, then the value of $\\theta$ is:",
+   "hi": "यदि $\\tan2\\theta=\\cot(\\theta-36^\\circ)$ है, जहाँ $2\\theta$ न्यून कोण है, तो $\\theta$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "18°",
+    "36°",
+    "30°",
+    "42°"
+   ],
+   "hi": [
+    "18°",
+    "36°",
+    "30°",
+    "42°"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "$2\\theta+\\theta-36^\\circ=90^\\circ$, so $\\theta=42^\\circ$.",
+   "hi": "$2\\theta+\\theta-36^\\circ=90^\\circ$, अतः $\\theta=42^\\circ$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan(90^\\circ-\\theta)=2/\\sqrt3$, then the value of $2\\sqrt3\\tan\\theta+1$ is:",
+   "hi": "यदि $\\tan(90^\\circ-\\theta)=2/\\sqrt3$ है, तो $2\\sqrt3\\tan\\theta+1$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "hi": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cot\\theta=2/\\sqrt3$, so $\\tan\\theta=\\sqrt3/2$; value $=3+1=4$.",
+   "hi": "$\\cot\\theta=2/\\sqrt3$, अतः $\\tan\\theta=\\sqrt3/2$; मान $=3+1=4$।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\sec\\theta+\\tan\\theta=5$, then $\\sin\\theta=$ ______.",
+   "hi": "यदि $\\sec\\theta+\\tan\\theta=5$ है, तो $\\sin\\theta=$ ______।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "$13/12$",
+    "$12/13$",
+    "$1/5$"
+   ],
+   "hi": [
+    "0",
+    "$13/12$",
+    "$12/13$",
+    "$1/5$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Trigonometry method and eliminate the other options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sec\\theta-\\tan\\theta=1/5$; solving gives $\\sin\\theta=12/13$.",
+   "hi": "$\\sec\\theta-\\tan\\theta=1/5$; हल करने पर $\\sin\\theta=12/13$।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If sinθ = 6/10 and cosθ = 8/10, then sin2θ = ______.",
+   "hi": "यदि sinθ = 6/10 और cosθ = 8/10 है, तो sin2θ = ______।"
+  },
+  "options": {
+   "en": [
+    "10/8",
+    "12/10",
+    "16/10",
+    "24/25"
+   ],
+   "hi": [
+    "10/8",
+    "12/10",
+    "16/10",
+    "24/25"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "sin2θ=2×(6/10)×(8/10)=24/25.",
+   "hi": "sin2θ=2×(6/10)×(8/10)=24/25।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Let ABC be a triangle right angled at B. If tan A = 12/5, then find the values of cosec A and sec A, respectively.",
+   "hi": "माना ABC एक त्रिभुज है जो B पर समकोण है। यदि tan A = 12/5 है, तो क्रमशः cosec A और sec A के मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "13/10, 5/13",
+    "13/12, 13/5",
+    "10/13, 5/13",
+    "12/13, 5/13"
+   ],
+   "hi": [
+    "13/10, 5/13",
+    "13/12, 13/5",
+    "10/13, 5/13",
+    "12/13, 5/13"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Sides 12,5,13: cosec A=13/12, sec A=13/5.",
+   "hi": "भुजाएँ 12,5,13: cosec A=13/12, sec A=13/5।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If cosθ - sinθ = 0, then $(sin^8θ + cos^8θ)$ is:",
+   "hi": "यदि cosθ - sinθ = 0 है, तो $(sin^8θ + cos^8θ)$ है:"
+  },
+  "options": {
+   "en": [
+    "1/8",
+    "1/4",
+    "1/6",
+    "1/2"
+   ],
+   "hi": [
+    "1/8",
+    "1/4",
+    "1/6",
+    "1/2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "sinθ=cosθ=1/√2; sum = 2×(1/16)=1/8.",
+   "hi": "sinθ=cosθ=1/√2; योग = 1/8।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If sinθ + tanθ = p and tanθ - sinθ = q, then which of the relation satisfies for given values of p and q?",
+   "hi": "यदि sinθ + tanθ = p और tanθ - sinθ = q है, तो p और q के दिए गए मानों के लिए कौन-सा संबंध संतुष्ट होता है?"
+  },
+  "options": {
+   "en": [
+    "$p^2 - q^2 = 4\\sqrt{pq}$",
+    "$p^2 - q^2 = 8\\sqrt{pq}$",
+    "$p^2 + q^2 = 4\\sqrt{pq}$",
+    "$p^2 + q^2 = 4pq$"
+   ],
+   "hi": [
+    "$p^2 - q^2 = 4\\sqrt{pq}$",
+    "$p^2 - q^2 = 8\\sqrt{pq}$",
+    "$p^2 + q^2 = 4\\sqrt{pq}$",
+    "$p^2 + q^2 = 4pq$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Standard identity gives p²-q²=4√(pq).",
+   "hi": "मानक सर्वसमिका से p²-q²=4√(pq)।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If θ is an acute angle and sinθ = 21/25, then what is the value of tanθ?",
+   "hi": "यदि θ एक न्यून कोण है और sinθ = 21/25 है, तो tanθ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$2\\sqrt{46}/21$",
+    "$25/(2\\sqrt{46})$",
+    "$21/(2\\sqrt{46})$",
+    "$2\\sqrt{46}/25$"
+   ],
+   "hi": [
+    "$2\\sqrt{46}/21$",
+    "$25/(2\\sqrt{46})$",
+    "$21/(2\\sqrt{46})$",
+    "$2\\sqrt{46}/25$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "cosθ=√(1-441/625)=√184/25=2√46/25; tan=21/(2√46).",
+   "hi": "cosθ=2√46/25; tan=21/(2√46)।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $3(sin^4 Z - cos^4 Z + 1) / sin^2 Z$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $3(sin^4 Z - cos^4 Z + 1) / sin^2 Z$"
+  },
+  "options": {
+   "en": [
+    "9",
+    "2",
+    "4",
+    "6"
+   ],
+   "hi": [
+    "9",
+    "2",
+    "4",
+    "6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "sin⁴-cos⁴+1 = 2sin²Z, so expression = 3×2=6.",
+   "hi": "sin⁴-cos⁴+1=2sin²Z, अतः व्यंजक=6।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\theta$ be an acute angle and $\\tan\\theta + \\cot\\theta = 2$, then the value of $2\\tan^2\\theta + \\cot^2\\theta + \\tan^4\\theta\\cot^4\\theta$ is:",
+   "hi": "यदि $\\theta$ न्यून कोण है और $\\tan\\theta + \\cot\\theta = 2$ है, तो $2\\tan^2\\theta + \\cot^2\\theta + \\tan^4\\theta\\cot^4\\theta$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "4",
+    "2",
+    "3",
+    "6"
+   ],
+   "hi": [
+    "4",
+    "2",
+    "3",
+    "6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "tanθ=cotθ=1, so value=2+1+1=4.",
+   "hi": "tanθ=cotθ=1, अतः मान=4।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\operatorname{cosec} A + \\cot A = 7$, then $\\operatorname{cosec} A$ is equal to:",
+   "hi": "यदि $\\operatorname{cosec} A + \\cot A = 7$ है, तो $\\operatorname{cosec} A$ बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{11}{7}$",
+    "$\\frac{16}{7}$",
+    "$\\frac{25}{7}$",
+    "$\\frac{19}{7}$"
+   ],
+   "hi": [
+    "$\\frac{11}{7}$",
+    "$\\frac{16}{7}$",
+    "$\\frac{25}{7}$",
+    "$\\frac{19}{7}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "cosec-cot=1/7; adding gives 2cosec=50/7, cosec=25/7.",
+   "hi": "cosec-cot=1/7; जोड़ने पर cosec=25/7।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In right angled triangle ABC, if $\\angle A = 30^\\circ$, find the value of $3\\sin A - 4\\sin^3 A$.",
+   "hi": "समकोण त्रिभुज ABC में, यदि $\\angle A = 30^\\circ$ है, तो $3\\sin A - 4\\sin^3 A$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2",
+    "-1",
+    "-2",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "-1",
+    "-2",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "sin30=1/2: 3/2-4/8=1.",
+   "hi": "sin30=1/2 से मान 1 मिलता है।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $3\\cot A = 4$ and A is an acute angle, then find the value of $\\sec A$.",
+   "hi": "यदि $3\\cot A = 4$ है और A न्यून कोण है, तो $\\sec A$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{3}$"
+   ],
+   "hi": [
+    "$\\frac{3}{4}$",
+    "$\\frac{5}{4}$",
+    "$\\frac{4}{5}$",
+    "$\\frac{5}{3}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "cot=4/3 gives cos=4/5, sec=5/4.",
+   "hi": "sec A=5/4।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find the value of $\\sin 47^\\circ \\cos 33^\\circ - \\cos 43^\\circ \\sin 57^\\circ$.",
+   "hi": "$\\sin 47^\\circ \\cos 33^\\circ - \\cos 43^\\circ \\sin 57^\\circ$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "-1",
+    "1",
+    "0",
+    "$\\frac{1}{2}$"
+   ],
+   "hi": [
+    "-1",
+    "1",
+    "0",
+    "$\\frac{1}{2}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Both terms equal sin47 cos33, difference 0.",
+   "hi": "अंतर 0 है।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\sec\\theta + \\tan\\theta = 4$, then $\\sec\\theta - \\tan\\theta =$ ______.",
+   "hi": "यदि $\\sec\\theta + \\tan\\theta = 4$ है, तो $\\sec\\theta - \\tan\\theta =$ ______।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{4}$",
+    "$\\frac{1}{2}$",
+    "2",
+    "4"
+   ],
+   "hi": [
+    "$\\frac{1}{4}$",
+    "$\\frac{1}{2}$",
+    "2",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Product is 1, so sec-tan=1/4.",
+   "hi": "sec-tan=1/4।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\cos 5\\alpha = \\sin \\alpha$ and $5\\alpha < 90^\\circ$, then the value of $\\tan 2\\alpha$ is:",
+   "hi": "यदि $\\cos 5\\alpha = \\sin \\alpha$ और $5\\alpha < 90^\\circ$ है, तो $\\tan 2\\alpha$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt{2}$",
+    "$\\frac{1}{\\sqrt{2}}$",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\sqrt{3}$"
+   ],
+   "hi": [
+    "$\\sqrt{2}$",
+    "$\\frac{1}{\\sqrt{2}}$",
+    "$\\frac{1}{\\sqrt{3}}$",
+    "$\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "5α+α=90°, α=15°, tan30=1/√3.",
+   "hi": "tan2α=1/√3।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $\\frac{1+\\sin A}{\\cos A} + \\frac{\\cos A}{1+\\sin A}$ is:",
+   "hi": "$\\frac{1+\\sin A}{\\cos A} + \\frac{\\cos A}{1+\\sin A}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$2\\sec A$",
+    "$2\\operatorname{cosec} A$",
+    "$\\sec A$",
+    "$\\operatorname{cosec} A$"
+   ],
+   "hi": [
+    "$2\\sec A$",
+    "$2\\operatorname{cosec} A$",
+    "$\\sec A$",
+    "$\\operatorname{cosec} A$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "Simplifying gives 2 sec A.",
+   "hi": "मान 2 sec A है।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given equation. $(1 + \\tan^2 A)(1 + \\cot^2 A) = ?$",
+   "hi": "दिए गए समीकरण को सरल कीजिए। $(1 + \\tan^2 A)(1 + \\cot^2 A) = ?$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{\\cos^2 A(1 + \\sin^2 A)}$",
+    "$\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}$",
+    "$\\frac{1}{\\sin^2 A + \\operatorname{cosec}^2 A}$",
+    "$\\frac{1}{\\sin^2 A(1 + \\cos^2 A)}$"
+   ],
+   "hi": [
+    "$\\frac{1}{\\cos^2 A(1 + \\sin^2 A)}$",
+    "$\\frac{1}{\\sin^2 A(1 - \\sin^2 A)}$",
+    "$\\frac{1}{\\sin^2 A + \\operatorname{cosec}^2 A}$",
+    "$\\frac{1}{\\sin^2 A(1 + \\cos^2 A)}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trigonometry",
+   "keyConcept": "Trigonometry",
+   "en": "sec²A cosec²A = 1/(sin²A(1-sin²A)).",
+   "hi": "मान विकल्प B है।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The given expression is equal to: (cot B − tan B)·sin B·cos B",
+   "hi": "दिया गया व्यंजक बराबर है: (cot B − tan B)·sin B·cos B"
+  },
+  "options": {
+   "en": [
+    "1 − 2sec²B",
+    "1 − 2cos²B",
+    "2cos²B − 1",
+    "2sec²B − 1"
+   ],
+   "hi": [
+    "1 − 2sec²B",
+    "1 − 2cos²B",
+    "2cos²B − 1",
+    "2sec²B − 1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$=(\\cos^2B-\\sin^2B)=2\\cos^2B-1$.",
+   "hi": "$=(\\cos^2B-\\sin^2B)=2\\cos^2B-1$।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If θ is an acute angle and sinθ = 43/47, what is the value of cotθ?",
+   "hi": "यदि θ न्यून कोण है और sinθ = 43/47 है, तो cotθ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{6\\sqrt{10}}{47}$",
+    "$\\frac{43}{6\\sqrt{10}}$",
+    "$\\frac{47}{6\\sqrt{10}}$",
+    "$\\frac{6\\sqrt{10}}{43}$"
+   ],
+   "hi": [
+    "$\\frac{6\\sqrt{10}}{47}$",
+    "$\\frac{43}{6\\sqrt{10}}$",
+    "$\\frac{47}{6\\sqrt{10}}$",
+    "$\\frac{6\\sqrt{10}}{43}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "Adjacent $=\\sqrt{47^2-43^2}=\\sqrt{360}=6\\sqrt{10}$; $\\cot\\theta=6\\sqrt{10}/43$.",
+   "hi": "आसन्न भुजा $=\\sqrt{47^2-43^2}=\\sqrt{360}=6\\sqrt{10}$; $\\cot\\theta=6\\sqrt{10}/43$।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If cosec θ = 17/15, then what will be the value of cos θ?",
+   "hi": "यदि cosec θ = 17/15 है, तो cos θ का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{7}{17}$",
+    "1",
+    "$\\frac{8}{17}$",
+    "$\\frac{15}{17}$"
+   ],
+   "hi": [
+    "$\\frac{7}{17}$",
+    "1",
+    "$\\frac{8}{17}$",
+    "$\\frac{15}{17}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin\\theta=15/17$, adjacent $=\\sqrt{17^2-15^2}=8$, so $\\cos\\theta=8/17$.",
+   "hi": "$\\sin\\theta=15/17$, आसन्न भुजा $=\\sqrt{17^2-15^2}=8$, अतः $\\cos\\theta=8/17$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If sin θ cos θ = √2/3, then the value of (sin⁶θ + cos⁶θ) is:",
+   "hi": "यदि sin θ cos θ = √2/3 है, तो (sin⁶θ + cos⁶θ) का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{3}$",
+    "$\\frac{4}{3}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{5}{3}$"
+   ],
+   "hi": [
+    "$\\frac{1}{3}$",
+    "$\\frac{4}{3}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{5}{3}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin^6+\\cos^6=1-3\\sin^2\\cos^2=1-3(2/9)=1/3$.",
+   "hi": "$\\sin^6+\\cos^6=1-3\\sin^2\\cos^2=1-3(2/9)=1/3$।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If A is an acute angle and 8 sec A = 17, find the value of tan A.",
+   "hi": "यदि A न्यून कोण है और 8 sec A = 17 है, तो tan A का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{15}{17}$",
+    "$\\frac{15}{8}$",
+    "$\\frac{8}{15}$",
+    "$\\frac{8}{17}$"
+   ],
+   "hi": [
+    "$\\frac{15}{17}$",
+    "$\\frac{15}{8}$",
+    "$\\frac{8}{15}$",
+    "$\\frac{8}{17}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sec A=17/8$, opposite $=15$, adjacent $=8$, $\\tan A=15/8$.",
+   "hi": "$\\sec A=17/8$, सम्मुख भुजा $=15$, आसन्न भुजा $=8$, $\\tan A=15/8$।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "cot²θ − cosec²θ equals to:",
+   "hi": "cot²θ − cosec²θ बराबर है:"
+  },
+  "options": {
+   "en": [
+    "0",
+    "tanθ",
+    "1",
+    "−1"
+   ],
+   "hi": [
+    "0",
+    "tanθ",
+    "1",
+    "−1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\csc^2\\theta-\\cot^2\\theta=1$, so the expression is $-1$.",
+   "hi": "$\\csc^2\\theta-\\cot^2\\theta=1$, अतः व्यंजक $-1$ है।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\cosec A+\\cot A=a\\sqrt{b}$, then find the value of $\\frac{a^2b-1}{a^2b+1}$.",
+   "hi": "यदि $\\cosec A+\\cot A=a\\sqrt{b}$ है, तो $\\frac{a^2b-1}{a^2b+1}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\cos A$",
+    "$\\tan A$",
+    "$\\frac{1}{\\sin A}$",
+    "$\\frac{1}{\\cot A}$"
+   ],
+   "hi": [
+    "$\\cos A$",
+    "$\\tan A$",
+    "$\\frac{1}{\\sin A}$",
+    "$\\frac{1}{\\cot A}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$a^2b=(\\cosec A+\\cot A)^2=(1+\\cos A)/(1-\\cos A)$; ratio simplifies to $\\cos A$.",
+   "hi": "$a^2b=(\\cosec A+\\cot A)^2=(1+\\cos A)/(1-\\cos A)$; अनुपात $\\cos A$ हो जाता है।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\tan A=\\frac{3}{4}$, find the value of the following expression. $\\frac{6\\sin A}{1-\\sin A}$",
+   "hi": "यदि $\\tan A=\\frac{3}{4}$ है, तो निम्नलिखित व्यंजक का मान ज्ञात कीजिए। $\\frac{6\\sin A}{1-\\sin A}$"
+  },
+  "options": {
+   "en": [
+    "18",
+    "9",
+    "24",
+    "12"
+   ],
+   "hi": [
+    "18",
+    "9",
+    "24",
+    "12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin A=3/5$; $6(3/5)/(2/5)=9$.",
+   "hi": "$\\sin A=3/5$; $6(3/5)/(2/5)=9$।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a right-angled triangle PQR, PQ = 5 cm, QR = 13 cm and $\\angle P=90^\\circ$. Find the value of $\\tan Q-\\tan R$.",
+   "hi": "एक समकोण त्रिभुज PQR में, PQ = 5 cm, QR = 13 cm और $\\angle P=90^\\circ$ है। $\\tan Q-\\tan R$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{14}$",
+    "$\\frac{119}{60}$",
+    "$\\frac{60}{119}$",
+    "$\\frac{14}{5}$"
+   ],
+   "hi": [
+    "$\\frac{5}{14}$",
+    "$\\frac{119}{60}$",
+    "$\\frac{60}{119}$",
+    "$\\frac{14}{5}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "PR $=12$; $\\tan Q=12/5$, $\\tan R=5/12$; difference $119/60$.",
+   "hi": "PR $=12$; $\\tan Q=12/5$, $\\tan R=5/12$; अंतर $119/60$।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\cos\\theta=\\frac{4}{5}$, find the value of $\\cot\\theta+\\tan\\theta$.",
+   "hi": "यदि $\\cos\\theta=\\frac{4}{5}$ है, तो $\\cot\\theta+\\tan\\theta$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{12}{25}$",
+    "$\\frac{25}{12}$",
+    "$\\frac{27}{12}$",
+    "$\\frac{12}{27}$"
+   ],
+   "hi": [
+    "$\\frac{12}{25}$",
+    "$\\frac{25}{12}$",
+    "$\\frac{27}{12}$",
+    "$\\frac{12}{27}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\sin\\theta=3/5$; $4/3+3/4=25/12$.",
+   "hi": "$\\sin\\theta=3/5$; $4/3+3/4=25/12$।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\sin\\theta\\cos\\theta=\\frac{1}{\\sqrt3}$, then the value of $(\\sin^4\\theta+\\cos^4\\theta)$ is:",
+   "hi": "यदि $\\sin\\theta\\cos\\theta=\\frac{1}{\\sqrt3}$ है, तो $(\\sin^4\\theta+\\cos^4\\theta)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "1",
+    "$\\frac{5}{3}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{1}{3}$"
+   ],
+   "hi": [
+    "1",
+    "$\\frac{5}{3}$",
+    "$\\frac{2}{3}$",
+    "$\\frac{1}{3}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "Note $\\sin\\theta\\cos\\theta\\le1/2<1/\\sqrt3$, impossible as printed; formal $1-2(1/3)=1/3$ retained and flagged.",
+   "hi": "ध्यान दें $\\sin\\theta\\cos\\theta\\le1/2<1/\\sqrt3$, मुद्रित रूप असंभव है; औपचारिक $1-2(1/3)=1/3$ रखा और चिह्नित किया।"
+  },
+  "sourceNote": "Defective in source; same-concept replacement by RailwayPrep"
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\sqrt{\\frac{1+\\cos P}{1-\\cos P}}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\sqrt{\\frac{1+\\cos P}{1-\\cos P}}$"
+  },
+  "options": {
+   "en": [
+    "$\\cosec P-\\cot P$",
+    "$\\sec P-\\tan P$",
+    "$\\sec P+\\tan P$",
+    "$\\cosec P+\\cot P$"
+   ],
+   "hi": [
+    "$\\cosec P-\\cot P$",
+    "$\\sec P-\\tan P$",
+    "$\\sec P+\\tan P$",
+    "$\\cosec P+\\cot P$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "Multiply numerator and denominator by $1+\\cos P$: $(1+\\cos P)/\\sin P=\\cosec P+\\cot P$.",
+   "hi": "अंश और हर को $1+\\cos P$ से गुणा करें: $(1+\\cos P)/\\sin P=\\cosec P+\\cot P$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the value of $\\tan(50+\\theta)-\\cot(40-\\theta)$.",
+   "hi": "$\\tan(50+\\theta)-\\cot(40-\\theta)$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{2}$",
+    "−1",
+    "0",
+    "1"
+   ],
+   "hi": [
+    "$\\frac{1}{2}$",
+    "−1",
+    "0",
+    "1"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cot(40-\\theta)=\\tan(50+\\theta)$; difference 0.",
+   "hi": "$\\cot(40-\\theta)=\\tan(50+\\theta)$; अंतर 0।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Easy",
+  "question": {
+   "en": "What is the value of $(1-\\sin^2 A)\\cosec^2 A$? Given A is an acute angle.",
+   "hi": "$(1-\\sin^2 A)\\cosec^2 A$ का मान क्या है? दिया गया है A न्यून कोण है।"
+  },
+  "options": {
+   "en": [
+    "$\\cot^2 A$",
+    "$\\cos^2 A$",
+    "$\\tan^2 A$",
+    "$\\sin^2 A$"
+   ],
+   "hi": [
+    "$\\cot^2 A$",
+    "$\\cos^2 A$",
+    "$\\tan^2 A$",
+    "$\\sin^2 A$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cos^2 A/\\sin^2 A=\\cot^2 A$.",
+   "hi": "$\\cos^2 A/\\sin^2 A=\\cot^2 A$।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Trigonometry",
+  "chapter": "Trigonometry",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\tan15^\\circ=2-\\sqrt3$, then the value of $\\tan15^\\circ\\cot75^\\circ+\\tan75^\\circ\\cot15^\\circ$ is:",
+   "hi": "यदि $\\tan15^\\circ=2-\\sqrt3$ है, तो $\\tan15^\\circ\\cot75^\\circ+\\tan75^\\circ\\cot15^\\circ$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "6",
+    "10",
+    "8",
+    "14"
+   ],
+   "hi": [
+    "6",
+    "10",
+    "8",
+    "14"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Trigonometry concept step by step and verify against the options.",
+   "keyConcept": "Trigonometry",
+   "en": "$\\cot75=\\tan15$, $\\tan75=\\cot15=2+\\sqrt3$; sum $=(2-\\sqrt3)^2+(2+\\sqrt3)^2=14$.",
+   "hi": "$\\cot75=\\tan15$, $\\tan75=\\cot15=2+\\sqrt3$; योग $=(2-\\sqrt3)^2+(2+\\sqrt3)^2=14$।"
+  }
+ }
+]

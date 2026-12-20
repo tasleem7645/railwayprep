@@ -1,0 +1,1482 @@
+[
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Zeenat and Nasreen participate in a circular race of 1.2 km. They start the race at a speed of 18 km/h and 27 km/h, respectively, from the same point at the same time. After how much time (in minutes) will they meet at the starting point for the first time, if they are running in the same direction?",
+   "hi": "ज़ीनत और नसरीन 1.2 km की वृत्ताकार दौड़ में भाग लेती हैं। वे एक ही बिंदु से एक ही समय पर क्रमशः 18 km/h और 27 km/h की गति से दौड़ शुरू करती हैं। यदि वे एक ही दिशा में दौड़ रही हैं, तो कितने समय (मिनटों में) बाद वे पहली बार प्रारंभ बिंदु पर मिलेंगी?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "10",
+    "8"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "10",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Speed Distance concept and check each option against the question.",
+   "keyConcept": "Speed Distance",
+   "en": "Lap times are 4 min and $8/3$ min; LCM of lap times is 8 minutes.",
+   "hi": "चक्कर के समय 4 मिनट और $8/3$ मिनट हैं; इनका LCM 8 मिनट है।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a 5 km race, S gave a 500 m head start to T. If they finished the race at the same time and the speed of T is 13.5 km/h, the speed of S is:",
+   "hi": "5 km की दौड़ में S ने T को 500 m की बढ़त दी। यदि उन्होंने दौड़ एक ही समय में समाप्त की और T की गति 13.5 km/h है, तो S की गति है:"
+  },
+  "options": {
+   "en": [
+    "15 km/h",
+    "20 km/h",
+    "17.5 km/h",
+    "16.5 km/h"
+   ],
+   "hi": [
+    "15 km/h",
+    "20 km/h",
+    "17.5 km/h",
+    "16.5 km/h"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Speed Distance concept and check each option against the question.",
+   "keyConcept": "Speed Distance",
+   "en": "Same time, distances 5 km and 4.5 km; speed of S $=13.5\\times5/4.5=15$ km/h.",
+   "hi": "एक ही समय में दूरी 5 व 4.5 km; S की गति 15 km/h।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A boy covers a certain distance between his house and school on a cycle. Riding on an average speed of 15 km/h, he is late by 10 min. However, with an average speed of 20 km/h, he reaches the school 5 min earlier. Find the distance between his house and school.",
+   "hi": "एक लड़का साइकिल पर अपने घर और स्कूल के बीच निश्चित दूरी तय करता है। 15 km/h की औसत गति से वह 10 मिनट देर से पहुँचता है। परंतु 20 km/h की औसत गति से वह स्कूल 5 मिनट पहले पहुँचता है। उसके घर और स्कूल के बीच दूरी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25 km",
+    "20 km",
+    "15 km",
+    "30 km"
+   ],
+   "hi": [
+    "25 km",
+    "20 km",
+    "15 km",
+    "30 km"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Speed Distance concept and check each option against the question.",
+   "keyConcept": "Speed Distance",
+   "en": "$d/15-d/20=15/60$ gives d=15 km.",
+   "hi": "$d/15-d/20=15/60$ से d=15 km।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A train starts from a station P for another station Q at 6 p.m. at an average speed of 75 km per hour. Another train starts from station Q for station P at 8 p.m. at an average speed of 105 km per hour. If the distance between these two stations is 690 km, then at what time will the two trains meet?",
+   "hi": "एक रेलगाड़ी स्टेशन P से स्टेशन Q के लिए शाम 6 बजे 75 किमी प्रति घंटे की औसत गति से चलती है। दूसरी रेलगाड़ी स्टेशन Q से स्टेशन P के लिए शाम 8 बजे 105 किमी प्रति घंटे की औसत गति से चलती है। यदि दोनों स्टेशनों के बीच दूरी 690 किमी है, तो दोनों रेलगाड़ियाँ किस समय मिलेंगी?"
+  },
+  "options": {
+   "en": [
+    "10:30 p.m.",
+    "10 p.m.",
+    "11 p.m.",
+    "11:30 p.m."
+   ],
+   "hi": [
+    "रात 10:30 बजे",
+    "रात 10 बजे",
+    "रात 11 बजे",
+    "रात 11:30 बजे"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Speed Distance concept and check each option against the question.",
+   "keyConcept": "Speed Distance",
+   "en": "By 8 p.m. first train covers 150 km; remaining 540 km at relative speed 180 km/h takes 3 hours, so they meet at 11 p.m.",
+   "hi": "रात 8 बजे तक पहली रेलगाड़ी 150 किमी चलती है; शेष 540 किमी सापेक्ष गति 180 किमी/घंटा से 3 घंटे में, अतः मुलाकात रात 11 बजे।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a 1 km race, P completes the race in 120 seconds and Q in 125 seconds. The distance by which P beats Q is:",
+   "hi": "1 km दौड़ में, P दौड़ 120 सेकंड में और Q 125 सेकंड में पूरी करता है। P, Q को कितनी दूरी से हराता है:"
+  },
+  "options": {
+   "en": [
+    "40 metres",
+    "80 metres",
+    "20 metres",
+    "60 metres"
+   ],
+   "hi": [
+    "40 मीटर",
+    "80 मीटर",
+    "20 मीटर",
+    "60 मीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Race",
+   "en": "In 120 s Q covers 1000x120/125=960 m; P beats Q by 40 m.",
+   "hi": "120 s में Q 960 m तय करता है; P 40 m से हराता है।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A boat goes 10 km upstream in 50 minutes, and the speed of the stream is 3 kmph. Find the speed of the boat in still water (in kmph).",
+   "hi": "एक नाव धारा के विपरीत 10 km, 50 मिनट में जाती है, और धारा की गति 3 kmph है। स्थिर जल में नाव की गति (kmph में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "15",
+    "10",
+    "8",
+    "12"
+   ],
+   "hi": [
+    "15",
+    "10",
+    "8",
+    "12"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Boats and Streams",
+   "en": "Upstream speed=12 kmph; still-water speed=12+3=15 kmph.",
+   "hi": "विपरीत गति=12 kmph; स्थिर जल गति=15 kmph।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two men do the same journey by travelling at the speed of 18 km/h and 24 km/h, respectively. If one man takes 20 minutes more than the other man, then the distance (in km) of the total journey is:",
+   "hi": "दो व्यक्ति क्रमशः 18 km/h और 24 km/h की गति से यात्रा करके समान यात्रा करते हैं। यदि एक व्यक्ति दूसरे से 20 मिनट अधिक लेता है, तो कुल यात्रा की दूरी (km में) है:"
+  },
+  "options": {
+   "en": [
+    "24",
+    "20",
+    "18",
+    "21"
+   ],
+   "hi": [
+    "24",
+    "20",
+    "18",
+    "21"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed and Distance",
+   "en": "d/18-d/24=1/3 gives d=24 km.",
+   "hi": "d/18-d/24=1/3 से d=24 km।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If a train 130 m long takes $6\\frac{1}{2}$ seconds to cross a man who is walking at 12 km/h in the same direction in which the train is going, then the speed of the train (in km/h) is:",
+   "hi": "यदि 130 m लंबी ट्रेन एक व्यक्ति को पार करने में $6\\frac{1}{2}$ सेकंड लेती है जो ट्रेन की दिशा में 12 km/h से चल रहा है, तो ट्रेन की गति (km/h में) है:"
+  },
+  "options": {
+   "en": [
+    "84",
+    "64",
+    "48",
+    "74"
+   ],
+   "hi": [
+    "84",
+    "64",
+    "48",
+    "74"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Trains",
+   "en": "Relative speed=130/6.5=20 m/s=72 km/h; train speed=72+12=84 km/h.",
+   "hi": "सापेक्ष गति 72 km/h; ट्रेन गति 84 km/h।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A person walks from his home to a supermarket at 10 kmph and returns at 5 kmph. In this whole journey, he takes 1 hour 30 minutes. Find the distance (in km) from his home to the supermarket.",
+   "hi": "एक व्यक्ति अपने घर से सुपरमार्केट तक 10 kmph की चाल से चलता है और 5 kmph की चाल से वापस चलकर आता है। इस पूरी यात्रा में, उसे 1 घंटा 30 मिनट का समय लगता है। उसके घर से सुपरमार्केट की दूरी (km में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "10",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "5",
+    "10",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "$d/10+d/5=1.5$, so $3d/10=1.5$, d=5 km.",
+   "hi": "$d/10+d/5=1.5$, अतः $3d/10=1.5$, d=5 km।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If Ashima covers a certain distance in 5 hours at 80 km/h, approximately how many hours (correct to 1 decimal place) will she take to cover the same distance at 150 km/h?",
+   "hi": "यदि आशिमा 5 घंटे में 80 km/h की चाल से एक निश्चित दूरी तय करती है। 150 km/h की चाल से समान दूरी तय करने में उसे लगभग कितने घंटे (दशमलव के 1 एक स्थान तक सन्निकटित) लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "2.7 hours",
+    "8.3 hours",
+    "3 hours",
+    "3.5 hours"
+   ],
+   "hi": [
+    "2.7 घंटे",
+    "8.3 घंटे",
+    "3 घंटे",
+    "3.5 घंटे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "Distance = 80×5=400 km; time at 150 km/h = 400/150 ≈ 2.7 hours.",
+   "hi": "दूरी = 80×5=400 km; 150 km/h पर समय = 400/150 ≈ 2.7 घंटे।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A boat takes 11 hours to travel a distance upstream and takes 5 hours to travel the same distance downstream. If the speed of the boat in still water is $2\\frac{2}{9}$ m/sec, then the speed of the stream (in km/h) is:",
+   "hi": "एक नाव धारा के प्रतिकूल दूरी तय करने में 11 घंटे और धारा के अनुकूल वही दूरी तय करने में 5 घंटे लेती है। यदि स्थिर जल में नाव की चाल $2\\frac{2}{9}$ m/sec है, तो धारा की चाल (km/h में) है:"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "Boat speed $2\\frac29$ m/s = 8 km/h; $(8-s)11=(8+s)5$ gives s=3 km/h.",
+   "hi": "नाव की चाल $2\\frac29$ m/s = 8 km/h; $(8-s)11=(8+s)5$ से s=3 km/h।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "On parallel tracks, two trains of equal length are moving at speeds of 46 and 36 kilometres per hour in the same direction. In 36 seconds, the quicker train overtakes the slower one. The length of each train is:",
+   "hi": "समानांतर पटरियों पर समान लंबाई की दो ट्रेनें एक ही दिशा में 46 और 36 किलोमीटर प्रति घंटा की चाल से चल रही हैं। 36 सेकंड में तेज ट्रेन धीमी को पार करती है। प्रत्येक ट्रेन की लंबाई है:"
+  },
+  "options": {
+   "en": [
+    "60 metre",
+    "50 metre",
+    "56 metre",
+    "52 metre"
+   ],
+   "hi": [
+    "60 मीटर",
+    "50 मीटर",
+    "56 मीटर",
+    "52 मीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "Relative speed 10 km/h; distance in 36s =100m =2 lengths, each 50m.",
+   "hi": "सापेक्ष चाल 10 km/h; 36s में दूरी 100m =2 लंबाई, प्रत्येक 50m।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Aman decided to cover a distance of 12 km in 78 minutes. He decided to cover the initial two-thirds of the distance at 10 km/h and the remaining at some different speed. Find the speed for the last one-third of the distance.",
+   "hi": "अमन ने 12 km दूरी 78 मिनट में तय करने का निर्णय लिया। उसने प्रारंभिक दो-तिहाई दूरी 10 km/h पर और शेष किसी भिन्न चाल से तय की। अंतिम एक-तिहाई दूरी की चाल ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7.8 km/h",
+    "8 km/h",
+    "8.4 km/h",
+    "9 km/h"
+   ],
+   "hi": [
+    "7.8 km/h",
+    "8 km/h",
+    "8.4 km/h",
+    "9 km/h"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "First 8 km at 10 km/h takes 48 min; remaining 4 km in 30 min = 8 km/h.",
+   "hi": "पहले 8 km, 10 km/h पर 48 मिनट; शेष 4 km, 30 मिनट में = 8 km/h।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Train 26.5 km/h takes 18s pass platform, 12s pass man walking 5 km/h opposite. Platform length?",
+   "hi": "ट्रेन 26.5 km/h, प्लेटफॉर्म पार 18s, विपरीत 5 km/h व्यक्ति पार 12s। प्लेटफॉर्म लंबाई?"
+  },
+  "options": {
+   "en": [
+    "22.5 m",
+    "27.5 m",
+    "10.0 m",
+    "12.5 m"
+   ],
+   "hi": [
+    "22.5 m",
+    "27.5 m",
+    "10.0 m",
+    "12.5 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "Train length105m, platform27.5m.",
+   "hi": "ट्रेन लंबाई105m, प्लेटफॉर्म27.5m।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Boats and Streams",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Boat still 9 km/h, stream1.5 km/h, go 105 km and return total time?",
+   "hi": "नाव स्थिर 9 km/h, धारा1.5 km/h, 105 km जाकर लौटना कुल समय?"
+  },
+  "options": {
+   "en": [
+    "24 hours",
+    "23 hours",
+    "21 hours",
+    "22 hours"
+   ],
+   "hi": [
+    "24 घंटे",
+    "23 घंटे",
+    "21 घंटे",
+    "22 घंटे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Boats and Streams",
+   "keyConcept": "Boats and Streams",
+   "en": "105/10.5+105/7.5=10+14=24.",
+   "hi": "105/10.5+105/7.5=24।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A ship goes at 18 km/h downstream and at 16 km/h upstream. What will be the speed of the ship in still water?",
+   "hi": "एक जहाज धारा के अनुकूल 18 किमी/घंटा और धारा के प्रतिकूल 16 किमी/घंटा की गति से जाता है। स्थिर जल में जहाज की गति क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "14 km/h",
+    "17 km/h",
+    "16 km/h",
+    "15 km/h"
+   ],
+   "hi": [
+    "14 किमी/घंटा",
+    "17 किमी/घंटा",
+    "16 किमी/घंटा",
+    "15 किमी/घंटा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Boats and Streams",
+   "en": "Still-water speed = (18+16)/2 = 17 km/h.",
+   "hi": "स्थिर जल में गति = (18+16)/2 = 17 किमी/घंटा।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A boat can move upstream at 25 km/h and downstream at 35 km/h. What is the speed of the current?",
+   "hi": "एक नाव धारा के प्रतिकूल 25 किमी/घंटा और धारा के अनुकूल 35 किमी/घंटा की गति से चल सकती है। धारा की गति क्या है?"
+  },
+  "options": {
+   "en": [
+    "10 km/h",
+    "15 km/h",
+    "5 km/h",
+    "22.5 km/h"
+   ],
+   "hi": [
+    "10 किमी/घंटा",
+    "15 किमी/घंटा",
+    "5 किमी/घंटा",
+    "22.5 किमी/घंटा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Boats and Streams",
+   "en": "Current = (35-25)/2 = 5 km/h.",
+   "hi": "धारा = (35-25)/2 = 5 किमी/घंटा।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The speed of a car is 63 km/h. What is the distance travelled by it in 10 seconds?",
+   "hi": "एक कार की गति 63 किमी/घंटा है। 10 सेकंड में उसके द्वारा तय की गई दूरी क्या है?"
+  },
+  "options": {
+   "en": [
+    "175 m",
+    "1.75 km",
+    "185 m",
+    "17.5 m"
+   ],
+   "hi": [
+    "175 मीटर",
+    "1.75 किमी",
+    "185 मीटर",
+    "17.5 मीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed",
+   "en": "63×5/18×10=175 m.",
+   "hi": "63×5/18×10=175 मीटर।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a linear race of 1000 m, Prakash beats Ved by 280 m, while Ved beats Rahul by 100 m. By how many metres does Prakash beat Rahul, in the same race?",
+   "hi": "1000 मीटर की रैखिक दौड़ में, प्रकाश वेद को 280 मीटर से हराता है, जबकि वेद राहुल को 100 मीटर से हराता है। उसी दौड़ में प्रकाश राहुल को कितने मीटर से हराता है?"
+  },
+  "options": {
+   "en": [
+    "346",
+    "350",
+    "352",
+    "348"
+   ],
+   "hi": [
+    "346",
+    "350",
+    "352",
+    "348"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Race",
+   "en": "Rahul covers 720×0.9=648 m; beaten by 352 m.",
+   "hi": "राहुल 648 मीटर तय करता है; अंतर 352 मीटर।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A train traveling at 80 km/h crosses another train traveling in the same direction at 26 km/h in 30 seconds. What is the combined length of both the trains?",
+   "hi": "80 किमी/घंटा से चल रही ट्रेन उसी दिशा में 26 किमी/घंटा से चल रही दूसरी ट्रेन को 30 सेकंड में पार करती है। दोनों ट्रेनों की संयुक्त लंबाई क्या है?"
+  },
+  "options": {
+   "en": [
+    "400 m",
+    "450 m",
+    "550 m",
+    "350 m"
+   ],
+   "hi": [
+    "400 मीटर",
+    "450 मीटर",
+    "550 मीटर",
+    "350 मीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Trains",
+   "en": "Relative speed54km/h=15m/s×30=450m.",
+   "hi": "15×30=450 मीटर।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Two people A and B started running from the same point on a circular track of length 400 m in opposite directions with initial speeds of 10 m/s and 40 m/s, respectively. Whenever they meet, A's speed doubles and B's speed halves. After what time from the start will they meet for the third time?",
+   "hi": "A और B 400 m वृत्ताकार ट्रैक पर विपरीत दिशा में 10 m/s और 40 m/s से दौड़ते हैं। हर मुलाकात पर A की गति दोगुनी और B की आधी होती है। तीसरी मुलाकात कब होगी?"
+  },
+  "options": {
+   "en": [
+    "30 sec",
+    "24 sec",
+    "26 sec",
+    "28 sec"
+   ],
+   "hi": [
+    "30 सेकंड",
+    "24 सेकंड",
+    "26 सेकंड",
+    "28 सेकंड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Time Speed Distance concept and eliminate other options.",
+   "keyConcept": "Circular Track",
+   "en": "Meet times: 400/50=8, then speeds 20/20:10, then 40/10:8; total 26 sec.",
+   "hi": "समय 8+10+8=26 सेकंड।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A motorboat, whose speed is 20 km/h in still water takes 3 hours to cover a distance of 22.5 km upstream and then comes back to its starting point. The speed of the stream (in km/h) is:",
+   "hi": "मोटरबोट की स्थिर जल गति 20 km/h है। 22.5 km धारा विपरीत जाकर वापस आने में 3 घंटे लगते हैं। धारा गति (km/h) है:"
+  },
+  "options": {
+   "en": [
+    "10",
+    "9",
+    "8",
+    "11"
+   ],
+   "hi": [
+    "10",
+    "9",
+    "8",
+    "11"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Time Speed Distance concept and eliminate other options.",
+   "keyConcept": "Boats and Streams",
+   "en": "22.5/(20-v)+22.5/(20+v)=3 gives v=10.",
+   "hi": "समीकरण से v=10।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Sanjana can row a boat at 9 km/h in the still water. It takes her twice as long to row up a certain distance as to row down the same distance in the river. What is the rate of the stream (in km/h)?",
+   "hi": "संजना स्थिर जल में 9 किमी/घंटा की गति से नाव चला सकती है। नदी में एक निश्चित दूरी तक ऊपर जाने में उसे उतनी ही दूरी नीचे आने की तुलना में दोगुना समय लगता है। धारा की गति (किमी/घंटा में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "1",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Speed Distance method and eliminate the other options.",
+   "keyConcept": "Speed Distance",
+   "en": "If stream is $x$, $(9+x)/(9-x)=2$, so $x=3$ km/h.",
+   "hi": "यदि धारा $x$ है, तो $(9+x)/(9-x)=2$, अतः $x=3$ किमी/घंटा।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A rides his bicycle at 15 km/h, while B starts his ride after 6 hours to catch A with a speed of 25 km/h. Time taken by B to catch A (in hours) is:",
+   "hi": "A 15 किमी/घंटा से साइकिल चलाता है, जबकि B, A को पकड़ने के लिए 6 घंटे बाद 25 किमी/घंटा से शुरू करता है। B को A को पकड़ने में लगा समय (घंटों में) है:"
+  },
+  "options": {
+   "en": [
+    "9",
+    "8",
+    "10",
+    "6"
+   ],
+   "hi": [
+    "9",
+    "8",
+    "10",
+    "6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Speed Distance method and eliminate the other options.",
+   "keyConcept": "Speed Distance",
+   "en": "Lead $=90$ km; relative speed 10 km/h; time 9 hours.",
+   "hi": "बढ़त $=90$ किमी; सापेक्ष गति 10 किमी/घंटा; समय 9 घंटे।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a 140 m race, Pankaj runs at a speed of $\\frac52$ m/s. He gives a start of 20 m to Arun and still defeats him by 4 seconds. The speed of Arun is:",
+   "hi": "140 मीटर दौड़ में, पंकज $\\frac52$ मी/से की गति से दौड़ता है। वह अरुण को 20 मीटर की बढ़त देता है और फिर भी उसे 4 सेकंड से हराता है। अरुण की गति है:"
+  },
+  "options": {
+   "en": [
+    "1.75 m/s",
+    "1.25 m/s",
+    "2 m/s",
+    "1.5 m/s"
+   ],
+   "hi": [
+    "1.75 मी/से",
+    "1.25 मी/से",
+    "2 मी/से",
+    "1.5 मी/से"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Speed Distance method and eliminate the other options.",
+   "keyConcept": "Speed Distance",
+   "en": "Pankaj takes 56 s; Arun runs 120 m in 60 s, speed 2 m/s.",
+   "hi": "पंकज 56 सेकंड लेता है; अरुण 120 मीटर 60 सेकंड में दौड़ता है, गति 2 मी/से।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Two cities P and Q are 181 km apart on a straight road. One man starts from P at 8:30 A.M. and travels toward Q at 30 km/h. If another man starts from Q at 8:54 A.M. and travels towards P at a speed of 35 km/h, then at what time will they meet?",
+   "hi": "दो शहर P और Q सीधी सड़क पर 181 किमी दूर हैं। एक व्यक्ति P से सुबह 8:30 बजे Q की ओर 30 किमी/घंटा से चलता है। दूसरा व्यक्ति Q से सुबह 8:54 बजे P की ओर 35 किमी/घंटा से चलता है, तो वे कब मिलेंगे?"
+  },
+  "options": {
+   "en": [
+    "11:30 A.M.",
+    "10:00 A.M.",
+    "10:30 A.M.",
+    "11:00 A.M."
+   ],
+   "hi": [
+    "11:30 A.M.",
+    "10:00 A.M.",
+    "10:30 A.M.",
+    "11:00 A.M."
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Time Speed Distance method and eliminate the other options.",
+   "keyConcept": "Time Speed Distance",
+   "en": "First covers 12 km in 24 min; remaining 169 km at 65 km/h takes 2.6 h from 8:54, i.e. 11:30 A.M.",
+   "hi": "पहला 24 मिनट में 12 किमी चलता है; शेष 169 किमी 65 किमी/घंटा से 8:54 से 2.6 घंटे में, अर्थात सुबह 11:30 बजे।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In one hour, a boat goes 12 km along the stream and 8 km against the stream. What is the speed of the boat in still water (in km/h)?",
+   "hi": "एक घंटे में नाव धारा के साथ 12 किमी और धारा के विरुद्ध 8 किमी जाती है। स्थिर जल में नाव की गति (किमी/घंटा में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "12",
+    "10",
+    "9"
+   ],
+   "hi": [
+    "8",
+    "12",
+    "10",
+    "9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Time Speed Distance method and eliminate the other options.",
+   "keyConcept": "Time Speed Distance",
+   "en": "Still-water speed $=(12+8)/2=10$ km/h.",
+   "hi": "स्थिर जल गति $=(12+8)/2=10$ किमी/घंटा।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The total distance in a journey is 750 km. A bus travels the first 200 km at a speed of 40 kmph. Find the speed of the bus (in kmph) for the next 550 km such that the average speed of the bus is 50 kmph.",
+   "hi": "एक यात्रा की कुल दूरी 750 km है। एक बस पहले 200 km 40 kmph की गति से चलती है। अगले 550 km के लिए बस की गति (kmph में) ज्ञात कीजिए ताकि बस की औसत गति 50 kmph हो।"
+  },
+  "options": {
+   "en": [
+    "55",
+    "60",
+    "45",
+    "40"
+   ],
+   "hi": [
+    "55",
+    "60",
+    "45",
+    "40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "Total time=15 h; first part 5 h; remaining 550 km in 10 h = 55 kmph.",
+   "hi": "कुल समय=15 घंटे; पहला भाग 5 घंटे; शेष 550 km 10 घंटे में = 55 kmph।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "How much time (in minutes) will Nikhil take to cover 600 m, if he runs at a speed of 24 km/h?",
+   "hi": "निखिल 600 m की दूरी तय करने में कितना समय (मिनट में) लेगा, यदि वह 24 km/h की गति से दौड़ता है?"
+  },
+  "options": {
+   "en": [
+    "1.0",
+    "1.5",
+    "2.0",
+    "2.5"
+   ],
+   "hi": [
+    "1.0",
+    "1.5",
+    "2.0",
+    "2.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "24 km/h = 400 m/min; 600/400=1.5 min.",
+   "hi": "24 km/h = 400 m/min; 600/400=1.5 मिनट।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Savitha and Parnika decided to run a 2250 m long race on a track as long as the length of the race. But Savitha gave Parnika a 396 m head start and also allowed her to start 9 seconds before Savitha started running. Parnika ran at 6 m per second and Savitha caught up with Parnika 250 seconds after Savitha started running. What was Savitha's speed (in m/s) during the race?",
+   "hi": "सविता और पर्णिका ने दौड़ की लंबाई जितने लंबे ट्रैक पर 2250 m लंबी दौड़ दौड़ने का निर्णय लिया। लेकिन सविता ने पर्णिका को 396 m की बढ़त दी और उसे सविता के दौड़ना शुरू करने से 9 सेकंड पहले शुरू करने की अनुमति भी दी। पर्णिका 6 m प्रति सेकंड की गति से दौड़ी और सविता ने दौड़ना शुरू करने के 250 सेकंड बाद पर्णिका को पकड़ लिया। दौड़ के दौरान सविता की गति (m/s में) क्या थी?"
+  },
+  "options": {
+   "en": [
+    "7.2",
+    "7.8",
+    "8",
+    "7.5"
+   ],
+   "hi": [
+    "7.2",
+    "7.8",
+    "8",
+    "7.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Speed Distance",
+   "keyConcept": "Speed Distance",
+   "en": "Parnika distance in 259 s plus head start: 396+6×259=1950; Savitha 1950/250=7.8 m/s.",
+   "hi": "पर्णिका की दूरी 396+6×259=1950; सविता 1950/250=7.8 m/s।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Raju and Sohan started a car race from the same point, in the same direction and at the same circular track of length 1725 m with speeds of 72 km/h and 90 km/h, respectively. After how much time (in seconds) will they meet again for the first time?",
+   "hi": "राजू और सोहन ने एक ही बिंदु से, एक ही दिशा में और 1725 m लंबाई के एक ही वृत्ताकार ट्रैक पर क्रमशः 72 km/h और 90 km/h की गति से कार रेस शुरू की। कितने समय (सेकंड में) बाद वे पहली बार फिर मिलेंगे?"
+  },
+  "options": {
+   "en": [
+    "345 seconds",
+    "335 seconds",
+    "340 seconds",
+    "350 seconds"
+   ],
+   "hi": [
+    "345 सेकंड",
+    "335 सेकंड",
+    "340 सेकंड",
+    "350 सेकंड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed and Distance",
+   "keyConcept": "Speed and Distance",
+   "en": "Relative speed 18 km/h=5 m/s; 1725/5=345 s.",
+   "hi": "सापेक्ष गति 5 m/s; 1725/5=345 s।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The speed of a car going from A to B is 110 km/h, while coming back, its speed is 76 km/h. What is the average speed during the entire journey?",
+   "hi": "A से B जाने वाली कार की गति 110 km/h है, जबकि वापस आते समय उसकी गति 76 km/h है। पूरी यात्रा के दौरान औसत गति क्या है?"
+  },
+  "options": {
+   "en": [
+    "$87\\frac{81}{99}$ km/h",
+    "$83\\frac{89}{93}$ km/h",
+    "$89\\frac{83}{93}$ km/h",
+    "$82\\frac{91}{97}$ km/h"
+   ],
+   "hi": [
+    "$87\\frac{81}{99}$ km/h",
+    "$83\\frac{89}{93}$ km/h",
+    "$89\\frac{83}{93}$ km/h",
+    "$82\\frac{91}{97}$ km/h"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Speed and Distance",
+   "keyConcept": "Speed and Distance",
+   "en": "Average=2×110×76/(110+76)=89 83/93 km/h.",
+   "hi": "औसत गति 89 83/93 km/h।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two persons A and B are running around a circular track of length 1200 m with respective speeds of 27 kmph and 36 kmph. They started at the same time from the same point and are running in the same direction. When will they meet for the first time on the track (in seconds)?",
+   "hi": "दो व्यक्ति A और B 1200 m लंबाई के वृत्ताकार ट्रैक पर क्रमशः 27 kmph और 36 kmph की गति से दौड़ रहे हैं। उन्होंने एक ही समय में एक ही बिंदु से शुरुआत की और एक ही दिशा में दौड़ रहे हैं। वे ट्रैक पर पहली बार कब मिलेंगे (सेकंड में)?"
+  },
+  "options": {
+   "en": [
+    "420",
+    "240",
+    "480",
+    "360"
+   ],
+   "hi": [
+    "420",
+    "240",
+    "480",
+    "360"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Speed and Distance",
+   "keyConcept": "Speed and Distance",
+   "en": "Relative speed 9 km/h=2.5 m/s; 1200/2.5=480 s.",
+   "hi": "480 सेकंड बाद मिलेंगे।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed and Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a 120 metre race, P beats S by 6 metres. If S starts with a head start of 7.5 metres and it is a 100 metre race, then who wins the race and how many metres? (Correct to 2 decimal places)",
+   "hi": "120 मीटर दौड़ में, P, S को 6 मीटर से हराता है। यदि S, 7.5 मीटर की बढ़त से शुरू करता है और यह 100 मीटर दौड़ है, तो कौन दौड़ जीतता है और कितने मीटर से? (2 दशमलव स्थानों तक सही)"
+  },
+  "options": {
+   "en": [
+    "S, 2.63",
+    "P, 3.63",
+    "S, 3.63",
+    "P, 2.63"
+   ],
+   "hi": [
+    "S, 2.63",
+    "P, 3.63",
+    "S, 3.63",
+    "P, 2.63"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Speed and Distance",
+   "keyConcept": "Speed and Distance",
+   "en": "Speed ratio 20:19; S wins by 2.63 m.",
+   "hi": "S, 2.63 m से जीतता है।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Anil and Arun started for car race from the same point in the same direction and at the same time on a circular track of length 2575 m with speeds 72 km/h and 90 km/h, respectively. After how much time (in seconds) will they meet again for the first time?",
+   "hi": "अनिल और अरुण ने 2575 m लंबे वृत्ताकार ट्रैक पर एक ही बिंदु से एक ही दिशा में और एक ही समय पर क्रमशः 72 km/h और 90 km/h की चाल से कार दौड़ शुरू की। कितने समय (सेकंड में) बाद वे पहली बार फिर मिलेंगे?"
+  },
+  "options": {
+   "en": [
+    "520",
+    "525",
+    "510",
+    "515"
+   ],
+   "hi": [
+    "520",
+    "525",
+    "510",
+    "515"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Speed Distance concept step by step and verify against the options.",
+   "keyConcept": "Speed Distance",
+   "en": "Relative speed $=18$ km/h $=5$ m/s; time $=2575/5=515$ s.",
+   "hi": "सापेक्ष चाल $=18$ km/h $=5$ m/s; समय $=2575/5=515$ s।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two trains that are 125 metres and 99 metres in length, respectively, are running in opposite directions at the speeds of 40 km/h and 32 km/h, respectively. In how much time will they be completely clear of each other from the moment they meet?",
+   "hi": "दो रेलगाड़ियाँ जिनकी लंबाई क्रमशः 125 मीटर और 99 मीटर है, क्रमशः 40 km/h और 32 km/h की चाल से विपरीत दिशाओं में चल रही हैं। मिलने के क्षण से वे कितने समय में एक-दूसरे से पूरी तरह अलग हो जाएँगी?"
+  },
+  "options": {
+   "en": [
+    "10.2 sec",
+    "11.2 sec",
+    "9.2 sec",
+    "12.2 sec"
+   ],
+   "hi": [
+    "10.2 सेकंड",
+    "11.2 सेकंड",
+    "9.2 सेकंड",
+    "12.2 सेकंड"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Speed Distance concept step by step and verify against the options.",
+   "keyConcept": "Speed Distance",
+   "en": "Relative speed $72$ km/h $=20$ m/s; distance $224$ m; time $=11.2$ s.",
+   "hi": "सापेक्ष चाल $72$ km/h $=20$ m/s; दूरी $224$ m; समय $=11.2$ s।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A and B are running on a circular track of length 1400 metres. The speed of A is 33 m/sec and the speed of B is 47 m/sec. They start from the same point at the same time in the opposite direction. After how much time will they meet for the second time?",
+   "hi": "A और B 1400 मीटर लंबे वृत्ताकार ट्रैक पर दौड़ रहे हैं। A की चाल 33 m/sec है और B की चाल 47 m/sec है। वे एक ही बिंदु से एक ही समय पर विपरीत दिशा में शुरू करते हैं। कितने समय बाद वे दूसरी बार मिलेंगे?"
+  },
+  "options": {
+   "en": [
+    "33 sec",
+    "38 sec",
+    "35 sec",
+    "32 sec"
+   ],
+   "hi": [
+    "33 सेकंड",
+    "38 सेकंड",
+    "35 सेकंड",
+    "32 सेकंड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Speed Distance concept step by step and verify against the options.",
+   "keyConcept": "Speed Distance",
+   "en": "Relative speed $80$ m/s; first meet $1400/80=17.5$ s, second $35$ s.",
+   "hi": "सापेक्ष चाल $80$ m/s; पहली मुलाकात $1400/80=17.5$ s, दूसरी $35$ s।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Easy",
+  "question": {
+   "en": "By driving the car at an average speed of 40 km per hour, I reach my destination in 7 hours. With what speed I can reach the same destination in 5 hours?",
+   "hi": "कार को 40 km प्रति घंटा की औसत चाल से चलाकर, मैं 7 घंटों में अपने गंतव्य पर पहुँचता हूँ। किस चाल से मैं उसी गंतव्य पर 5 घंटों में पहुँच सकता हूँ?"
+  },
+  "options": {
+   "en": [
+    "50 km per hour",
+    "56 km per hour",
+    "55 km per hour",
+    "65 km per hour"
+   ],
+   "hi": [
+    "50 km प्रति घंटा",
+    "56 km प्रति घंटा",
+    "55 km प्रति घंटा",
+    "65 km प्रति घंटा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Speed Distance concept step by step and verify against the options.",
+   "keyConcept": "Speed Distance",
+   "en": "Distance $280$ km; $280/5=56$ km/h.",
+   "hi": "दूरी $280$ km; $280/5=56$ km/h।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a circular race of 1500 m, Anil and Bila start from the same point and at the same time with speeds of 36 km/h and 54 km/h respectively. When will they meet again for the first time on the track when they are running in the same direction?",
+   "hi": "1500 m की वृत्ताकार दौड़ में, अनिल और बीला एक ही बिंदु से और एक ही समय पर क्रमशः 36 km/h और 54 km/h की चाल से शुरू करते हैं। जब वे एक ही दिशा में दौड़ रहे हों तो ट्रैक पर पहली बार फिर कब मिलेंगे?"
+  },
+  "options": {
+   "en": [
+    "300 sec",
+    "250 sec",
+    "240 sec",
+    "320 sec"
+   ],
+   "hi": [
+    "300 सेकंड",
+    "250 सेकंड",
+    "240 सेकंड",
+    "320 सेकंड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Speed Distance concept step by step and verify against the options.",
+   "keyConcept": "Speed Distance",
+   "en": "Relative speed $18$ km/h $=5$ m/s; $1500/5=300$ s.",
+   "hi": "सापेक्ष चाल $18$ km/h $=5$ m/s; $1500/5=300$ s।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Speed Distance",
+  "chapter": "Speed, Time & Distance",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two trains 320 m and 205 m in length are running towards each other on parallel lines. One train runs at the rate of 70 kmph and the other train runs at the rate of 56 kmph. Find the time they will take to cross each other (in seconds).",
+   "hi": "320 m और 205 m लंबाई की दो रेलगाड़ियाँ समानांतर लाइनों पर एक-दूसरे की ओर दौड़ रही हैं। एक रेलगाड़ी 70 kmph की दर से और दूसरी रेलगाड़ी 56 kmph की दर से दौड़ती है। एक-दूसरे को पार करने में लगने वाला समय (सेकंड में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "10",
+    "20",
+    "12",
+    "15"
+   ],
+   "hi": [
+    "10",
+    "20",
+    "12",
+    "15"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Speed Distance concept step by step and verify against the options.",
+   "keyConcept": "Speed Distance",
+   "en": "Relative speed $126$ km/h $=35$ m/s; distance $525$ m; time $15$ s.",
+   "hi": "सापेक्ष चाल $126$ km/h $=35$ m/s; दूरी $525$ m; समय $15$ s।"
+  }
+ }
+]

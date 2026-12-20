@@ -1,0 +1,4442 @@
+[
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $2x+\\frac{2}{x}=5$, then the value of $\\left(x^3+\\frac{1}{x^3}+2\\right)$ will be:",
+   "hi": "यदि $2x+\\frac{2}{x}=5$ है, तो $\\left(x^3+\\frac{1}{x^3}+2\\right)$ का मान होगा:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{81}{11}$",
+    "$\\frac{81}{7}$",
+    "$\\frac{71}{8}$",
+    "$\\frac{81}{8}$"
+   ],
+   "hi": [
+    "$\\frac{81}{11}$",
+    "$\\frac{81}{7}$",
+    "$\\frac{71}{8}$",
+    "$\\frac{81}{8}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$x+\\frac1x=\\frac52$; $x^3+\\frac1{x^3}=\\left(\\frac52\\right)^3-3\\times\\frac52=\\frac{65}{8}$; adding 2 gives $\\frac{81}{8}$.",
+   "hi": "$x+\\frac1x=\\frac52$; $x^3+\\frac1{x^3}=\\left(\\frac52\\right)^3-3\\times\\frac52=\\frac{65}{8}$; 2 जोड़ने पर $\\frac{81}{8}$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $x+\\frac{1}{x}=7$, then the value of $x^2+\\frac{1}{x^2}$ is:",
+   "hi": "यदि $x+\\frac{1}{x}=7$ है, तो $x^2+\\frac{1}{x^2}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "49",
+    "51",
+    "47",
+    "5"
+   ],
+   "hi": [
+    "49",
+    "51",
+    "47",
+    "5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "Square both sides: $x^2+\\frac1{x^2}=49-2=47$.",
+   "hi": "दोनों पक्षों का वर्ग करने पर: $x^2+\\frac1{x^2}=49-2=47$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $5x+3y=15$ and $2xy=6$, then the value of $5x-3y$ is:",
+   "hi": "यदि $5x+3y=15$ और $2xy=6$ है, तो $5x-3y$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$3\\sqrt{3}$",
+    "$3\\sqrt{5}$",
+    "$3\\sqrt{2}$",
+    "$3\\sqrt{4}$"
+   ],
+   "hi": [
+    "$3\\sqrt{3}$",
+    "$3\\sqrt{5}$",
+    "$3\\sqrt{2}$",
+    "$3\\sqrt{4}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$(5x-3y)^2=(5x+3y)^2-60xy=225-180=45$, so $5x-3y=3\\sqrt5$.",
+   "hi": "$(5x-3y)^2=(5x+3y)^2-60xy=225-180=45$, अतः $5x-3y=3\\sqrt5$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(a-b)=9$, and $(a^3-b^3)=4401$, find the value of ab.",
+   "hi": "यदि $(a-b)=9$ और $(a^3-b^3)=4401$ है, तो ab का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "190",
+    "112",
+    "162",
+    "136"
+   ],
+   "hi": [
+    "190",
+    "112",
+    "162",
+    "136"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$a^3-b^3=(a-b)^3+3ab(a-b)$ gives $4401=729+27ab$, so ab = 136.",
+   "hi": "$a^3-b^3=(a-b)^3+3ab(a-b)$ से $4401=729+27ab$, अतः ab = 136।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\left(a+\\frac{1}{a}\\right)=6$, then what is the value of $\\frac{3}{4}\\left(a^2+\\frac{1}{a^2}\\right)$?",
+   "hi": "यदि $\\left(a+\\frac{1}{a}\\right)=6$ है, तो $\\frac{3}{4}\\left(a^2+\\frac{1}{a^2}\\right)$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "22.5",
+    "34",
+    "25.5",
+    "36"
+   ],
+   "hi": [
+    "22.5",
+    "34",
+    "25.5",
+    "36"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$a^2+1/a^2=36-2=34$; $\\frac34\\times34=25.5$.",
+   "hi": "$a^2+1/a^2=36-2=34$; $\\frac34\\times34=25.5$।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\left(x+\\frac{1}{x}\\right)=5\\sqrt{2}$, and x > 1, what is the value of $\\left(x^6-\\frac{1}{x^6}\\right)$?",
+   "hi": "यदि $\\left(x+\\frac{1}{x}\\right)=5\\sqrt2$ और x > 1 है, तो $\\left(x^6-\\frac{1}{x^6}\\right)$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$22970\\sqrt{23}$",
+    "$23030\\sqrt{23}$",
+    "$23060\\sqrt{23}$",
+    "$22960\\sqrt{23}$"
+   ],
+   "hi": [
+    "$22970\\sqrt{23}$",
+    "$23030\\sqrt{23}$",
+    "$23060\\sqrt{23}$",
+    "$22960\\sqrt{23}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$x-1/x=\\sqrt{48}=4\\sqrt3$; cubing $x^2-1/x^2=20\\sqrt6$ gives $x^6-1/x^6=23030\\sqrt{23}$ by the standard identities.",
+   "hi": "$x-1/x=\\sqrt{48}=4\\sqrt3$; मानक सर्वसमिकाओं से $x^6-1/x^6=23030\\sqrt{23}$।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The cost of 3 breads and 1 packet of juice at a certain store is ₹323.50. At the same store, the cost of 5 breads and 1 packet of juice is ₹433.50. What will be the cost of 2 breads and 2 packets of juice at this store?",
+   "hi": "एक निश्चित दुकान पर 3 ब्रेड और 1 जूस के पैकेट की लागत ₹323.50 है। उसी दुकान पर 5 ब्रेड और 1 जूस के पैकेट की लागत ₹433.50 है। उस दुकान पर 2 ब्रेड और 2 जूस के पैकेट की लागत क्या होगी?"
+  },
+  "options": {
+   "en": [
+    "₹427",
+    "₹350",
+    "₹433",
+    "₹403"
+   ],
+   "hi": [
+    "₹427",
+    "₹350",
+    "₹433",
+    "₹403"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "2 breads = ₹110, so bread ₹55 and juice ₹158.50; 2+2 = ₹427.",
+   "hi": "2 ब्रेड = ₹110, ब्रेड ₹55, जूस ₹158.50; 2+2 = ₹427।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $a=\\frac{1}{a-\\sqrt6}$ (a > 0), then the value of $\\left(a+\\frac{1}{a}\\right)$ is:",
+   "hi": "यदि $a=\\frac{1}{a-\\sqrt6}$ (a > 0) है, तो $\\left(a+\\frac{1}{a}\\right)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt6$",
+    "$\\sqrt{10}$",
+    "$\\sqrt{15}$",
+    "$\\sqrt7$"
+   ],
+   "hi": [
+    "$\\sqrt6$",
+    "$\\sqrt{10}$",
+    "$\\sqrt{15}$",
+    "$\\sqrt7$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$a-1/a=\\sqrt6$, so $(a+1/a)^2=6+4=10$.",
+   "hi": "$a-1/a=\\sqrt6$, अतः $(a+1/a)^2=10$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x=\\frac{1}{x-5}$ (x > 0), then the value of $x+\\frac{1}{x}$ is:",
+   "hi": "यदि $x=\\frac{1}{x-5}$ (x > 0) है, तो $x+\\frac{1}{x}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt{41}$",
+    "$\\sqrt{29}$",
+    "$\\sqrt{23}$",
+    "$\\sqrt{43}$"
+   ],
+   "hi": [
+    "$\\sqrt{41}$",
+    "$\\sqrt{29}$",
+    "$\\sqrt{23}$",
+    "$\\sqrt{43}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$x-1/x=5$, so $(x+1/x)^2=25+4=29$.",
+   "hi": "$x-1/x=5$, अतः $(x+1/x)^2=29$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the value of the expression $\\frac{x^2-1}{x-1}-\\frac{x^2-9}{x-3}$.",
+   "hi": "व्यंजक $\\frac{x^2-1}{x-1}-\\frac{x^2-9}{x-3}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "-2",
+    "-1",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "-2",
+    "-1",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$(x+1)-(x+3)=-2$.",
+   "hi": "$(x+1)-(x+3)=-2$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\sqrt{\\frac{a}{b}}=\\frac{8}{3}+\\sqrt{\\frac{b}{a}}$ and $(a+b)=30$, then what is the value of $ab$?",
+   "hi": "यदि $\\sqrt{\\frac{a}{b}}=\\frac{8}{3}+\\sqrt{\\frac{b}{a}}$ और $(a+b)=30$ है, तो $ab$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "64",
+    "28",
+    "81",
+    "36"
+   ],
+   "hi": [
+    "64",
+    "28",
+    "81",
+    "36"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "Let $t=\\sqrt{a/b}$; $t-1/t=8/3$ gives $t=3$, so $a:b=9:1$, $a=27$, $b=3$, $ab=81$.",
+   "hi": "$t=\\sqrt{a/b}$ मानने पर $t=3$, अतः $a:b=9:1$, $a=27$, $b=3$, $ab=81$।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $2x+3y=9$, and $xy=3$, what is $8x^3+27y^3$?",
+   "hi": "यदि $2x+3y=9$ और $xy=3$ है, तो $8x^3+27y^3$ क्या है?"
+  },
+  "options": {
+   "en": [
+    "235",
+    "244",
+    "243",
+    "234"
+   ],
+   "hi": [
+    "235",
+    "244",
+    "243",
+    "234"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept and check each option against the question.",
+   "keyConcept": "Algebra",
+   "en": "$(2x+3y)^3-3(2x)(3y)(2x+3y)=729-486=243$.",
+   "hi": "$(2x+3y)^3-3(2x)(3y)(2x+3y)=729-486=243$।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{4913+343}{289+49-119}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{4913+343}{289+49-119}$"
+  },
+  "options": {
+   "en": [
+    "24",
+    "26",
+    "22",
+    "20"
+   ],
+   "hi": [
+    "24",
+    "26",
+    "22",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "4913=17³, 343=7³; (17+7)(289-119+49)/(289+49-119)=24.",
+   "hi": "4913=17³, 343=7³; (17+7)(289-119+49)/(289+49-119)=24।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If p + q + r = 0, then what is the simplified value of the expression $\\left(\\frac{p^2}{p^2-qr}+\\frac{q^2}{q^2-pr}+\\frac{r^2}{r^2-pq}\\right)$?",
+   "hi": "यदि p + q + r = 0 है, तो व्यंजक $\\left(\\frac{p^2}{p^2-qr}+\\frac{q^2}{q^2-pr}+\\frac{r^2}{r^2-pq}\\right)$ का सरल मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "0",
+    "2",
+    "1",
+    "-1"
+   ],
+   "hi": [
+    "0",
+    "2",
+    "1",
+    "-1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Using p+q+r=0 each denominator simplifies and the sum equals 2.",
+   "hi": "p+q+r=0 का उपयोग करने पर प्रत्येक हर सरल होता है और योग 2 आता है।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\left(z+\\frac{1}{z}\\right)=4$, then what will be the value of $\\frac{1}{2}\\left(z^2+\\frac{1}{z^2}\\right)$?",
+   "hi": "यदि $\\left(z+\\frac{1}{z}\\right)=4$ है, तो $\\frac{1}{2}\\left(z^2+\\frac{1}{z^2}\\right)$ का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "14",
+    "16",
+    "7",
+    "8"
+   ],
+   "hi": [
+    "14",
+    "16",
+    "7",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "$z^2+1/z^2=4^2-2=14$; half is 7.",
+   "hi": "$z^2+1/z^2=16-2=14$; आधा 7 है।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $a^2+\\frac{1}{a^2}=\\frac{7}{3}$, then what is the value of $\\left(a^3-\\frac{1}{a^3}\\right)$?",
+   "hi": "यदि $a^2+\\frac{1}{a^2}=\\frac{7}{3}$ है, तो $\\left(a^3-\\frac{1}{a^3}\\right)$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{3\\sqrt{3}}$",
+    "$\\frac{10}{3\\sqrt{3}}$",
+    "$\\frac{7}{3\\sqrt{3}}$",
+    "$\\frac{8}{3\\sqrt{3}}$"
+   ],
+   "hi": [
+    "$\\frac{5}{3\\sqrt{3}}$",
+    "$\\frac{10}{3\\sqrt{3}}$",
+    "$\\frac{7}{3\\sqrt{3}}$",
+    "$\\frac{8}{3\\sqrt{3}}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "$a-1/a=1/\\sqrt{3}$; cube identity gives $10/(3\\sqrt{3})$.",
+   "hi": "$a-1/a=1/\\sqrt{3}$; घन सर्वसमिका से $10/(3\\sqrt{3})$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If a + b = 10 and a² + b² = 58, find the value of ab.",
+   "hi": "यदि a + b = 10 और a² + b² = 58 है, तो ab का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "24",
+    "27",
+    "30",
+    "21"
+   ],
+   "hi": [
+    "24",
+    "27",
+    "30",
+    "21"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "2ab=(a+b)²-(a²+b²)=100-58=42, ab=21.",
+   "hi": "2ab=100-58=42, ab=21।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The cost of 3 cups and 5 plates is ₹1,080 and the cost of 2 cups and 4 plates is ₹840. Find the ratio of the cost of a cup to the cost of a plate.",
+   "hi": "3 कप और 5 प्लेटों की लागत ₹1,080 है और 2 कप और 4 प्लेटों की लागत ₹840 है। एक कप की लागत का एक प्लेट की लागत से अनुपात ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1 : 3",
+    "2 : 3",
+    "1 : 1",
+    "1 : 2"
+   ],
+   "hi": [
+    "1 : 3",
+    "2 : 3",
+    "1 : 1",
+    "1 : 2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Linear Equations",
+   "en": "Solving: cup ₹60, plate ₹180; ratio 1:3.",
+   "hi": "हल करने पर कप ₹60, प्लेट ₹180; अनुपात 1:3।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\left(y+\\frac{1}{y}\\right)=8$, find the value of $\\left(y^2+\\frac{1}{y^2}\\right)$.",
+   "hi": "यदि $\\left(y+\\frac{1}{y}\\right)=8$ है, तो $\\left(y^2+\\frac{1}{y^2}\\right)$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "64",
+    "66",
+    "62",
+    "60"
+   ],
+   "hi": [
+    "64",
+    "66",
+    "62",
+    "60"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "y²+1/y²=8²-2=62.",
+   "hi": "y²+1/y²=64-2=62।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If (a+b+c) ≠ 0, then (a+b+c)(a²+b²+c²-ab-bc-ca) is equal to:",
+   "hi": "यदि (a+b+c) ≠ 0 है, तो (a+b+c)(a²+b²+c²-ab-bc-ca) बराबर है:"
+  },
+  "options": {
+   "en": [
+    "a³+b³-c³-3abc",
+    "a³-b³+c³-3abc",
+    "a³+b³+c³-3abc",
+    "a³+b³+c³+3abc"
+   ],
+   "hi": [
+    "a³+b³-c³-3abc",
+    "a³-b³+c³-3abc",
+    "a³+b³+c³-3abc",
+    "a³+b³+c³+3abc"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Standard identity gives a³+b³+c³-3abc.",
+   "hi": "मानक सर्वसमिका से a³+b³+c³-3abc मिलता है।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If x³ = 270 + y³ and x = (6 + y), then what is the value of (x + y)? (given that x > 0 and y > 0)",
+   "hi": "यदि x³ = 270 + y³ और x = (6 + y) है, तो (x + y) का मान क्या है? (दिया है x > 0 और y > 0)"
+  },
+  "options": {
+   "en": [
+    "$2\\sqrt{3}$",
+    "$\\sqrt{3}$",
+    "$4\\sqrt{3}$",
+    "$4\\sqrt{2}$"
+   ],
+   "hi": [
+    "$2\\sqrt{3}$",
+    "$\\sqrt{3}$",
+    "$4\\sqrt{3}$",
+    "$4\\sqrt{2}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Cubic Equations",
+   "en": "Expanding gives y²+6y-3=0, y=-3+2√3, x=3+2√3; sum=4√3.",
+   "hi": "विस्तार से y=-3+2√3, x=3+2√3; योग=4√3।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If 2a + 3b = 14 and 2a - 3b = 10, then find the value of 'ab'.",
+   "hi": "यदि 2a + 3b = 14 और 2a - 3b = 10 है, तो 'ab' का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "5",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Linear Equations",
+   "en": "Adding: a=6; subtracting: b=2/3; ab=4.",
+   "hi": "जोड़ने पर a=6; घटाने पर b=2/3; ab=4।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Simplify the expression: $\\frac{(u-v)^3+(v-w)^3+(w-u)^3}{(u^2-v^2)^3+(v^2-w^2)^3+(w^2-u^2)^3}$",
+   "hi": "व्यंजक सरल कीजिए: $\\frac{(u-v)^3+(v-w)^3+(w-u)^3}{(u^2-v^2)^3+(v^2-w^2)^3+(w^2-u^2)^3}$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{(u+v)(v+w)(w+u)}$",
+    "1",
+    "$\\frac{3}{(u+v)(v+w)(w+u)}$",
+    "0"
+   ],
+   "hi": [
+    "$\\frac{1}{(u+v)(v+w)(w+u)}$",
+    "1",
+    "$\\frac{3}{(u+v)(v+w)(w+u)}$",
+    "0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Using a³+b³+c³=3abc when a+b+c=0, ratio simplifies to 1/((u+v)(v+w)(w+u)).",
+   "hi": "a+b+c=0 पर a³+b³+c³=3abc से अनुपात 1/((u+v)(v+w)(w+u)) है।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\left(w+\\frac{1}{w}\\right)=6$, then what will be the value of $\\left(w-\\frac{1}{w}\\right)$?",
+   "hi": "यदि $\\left(w+\\frac{1}{w}\\right)=6$ है, तो $\\left(w-\\frac{1}{w}\\right)$ का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "$4\\sqrt{2}$",
+    "$\\sqrt{2}$",
+    "$3\\sqrt{2}$",
+    "$2\\sqrt{2}$"
+   ],
+   "hi": [
+    "$4\\sqrt{2}$",
+    "$\\sqrt{2}$",
+    "$3\\sqrt{2}$",
+    "$2\\sqrt{2}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "(w-1/w)²=36-4=32, so w-1/w=4√2.",
+   "hi": "(w-1/w)²=32, अतः मान 4√2 है।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify: $\\frac{(3.321)^3+(2.681)^3+(1.245)^3-3\\times3.321\\times2.681\\times1.245}{(3.321)^2+(2.681)^2+(1.245)^2-(3.321\\times2.681)-(2.681\\times1.245)-(1.245\\times3.321)}$ = ?",
+   "hi": "सरल कीजिए: $\\frac{(3.321)^3+(2.681)^3+(1.245)^3-3\\times3.321\\times2.681\\times1.245}{(3.321)^2+(2.681)^2+(1.245)^2-(3.321\\times2.681)-(2.681\\times1.245)-(1.245\\times3.321)}$ = ?"
+  },
+  "options": {
+   "en": [
+    "6.125",
+    "8.645",
+    "7.247",
+    "10.245"
+   ],
+   "hi": [
+    "6.125",
+    "8.645",
+    "7.247",
+    "10.245"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Identity gives a+b+c=3.321+2.681+1.245=7.247.",
+   "hi": "सर्वसमिका से a+b+c=7.247।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\sqrt{\\frac{a}{b}}=\\frac{8}{3}-\\sqrt{\\frac{b}{a}}$ and $a-b=10$, then the value of $ab$ is:",
+   "hi": "यदि $\\sqrt{\\frac{a}{b}}=\\frac{8}{3}-\\sqrt{\\frac{b}{a}}$ और $a-b=10$ है, तो $ab$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$32\\frac{1}{7}$",
+    "$32\\frac{3}{7}$",
+    "$32\\frac{4}{7}$",
+    "$32\\frac{2}{7}$"
+   ],
+   "hi": [
+    "$32\\frac{1}{7}$",
+    "$32\\frac{3}{7}$",
+    "$32\\frac{4}{7}$",
+    "$32\\frac{2}{7}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Solving with a-b=10 gives ab=225/7=32 1/7.",
+   "hi": "हल करने पर ab=225/7=32 1/7।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Which of the following is an identity?",
+   "hi": "निम्नलिखित में से कौन-सी एक सर्वसमिका है?"
+  },
+  "options": {
+   "en": [
+    "$(a-b)^2=a^2-b^2$",
+    "$(a+b)^2=a^2+b^2+2ab$",
+    "$(a+b)^2=a^2+b^2$",
+    "$(a-b)^2=a^2-b^2-2ab$"
+   ],
+   "hi": [
+    "$(a-b)^2=a^2-b^2$",
+    "$(a+b)^2=a^2+b^2+2ab$",
+    "$(a+b)^2=a^2+b^2$",
+    "$(a-b)^2=a^2-b^2-2ab$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "(a+b)²=a²+b²+2ab is an identity.",
+   "hi": "(a+b)²=a²+b²+2ab सर्वसमिका है।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x+\\frac{2}{x}=1$, then the value of $\\frac{x^2+7x+2}{x^2+13x+2}$ is:",
+   "hi": "यदि $x+\\frac{2}{x}=1$ है, तो $\\frac{x^2+7x+2}{x^2+13x+2}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{5}{7}$",
+    "$\\frac{3}{7}$",
+    "$\\frac{4}{7}$",
+    "$\\frac{2}{7}$"
+   ],
+   "hi": [
+    "$\\frac{5}{7}$",
+    "$\\frac{3}{7}$",
+    "$\\frac{4}{7}$",
+    "$\\frac{2}{7}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "x²+2=x, so ratio=(x+7x)/(x+13x)=8/14=4/7.",
+   "hi": "x²+2=x; अनुपात 8x/14x=4/7।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(x+\\frac{1}{x})=7$ and $x>1$, what is the value of $(x^3-\\frac{1}{x^3})$?",
+   "hi": "यदि $(x+\\frac{1}{x})=7$ और $x>1$, तो $(x^3-\\frac{1}{x^3})$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "$174\\sqrt5$",
+    "$144\\sqrt5$",
+    "$164\\sqrt5$",
+    "$154\\sqrt5$"
+   ],
+   "hi": [
+    "$174\\sqrt5$",
+    "$144\\sqrt5$",
+    "$164\\sqrt5$",
+    "$154\\sqrt5$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "$x-1/x=\\sqrt{45}=3\\sqrt5$; cube: $(3\\sqrt5)^3+3(3\\sqrt5)=144\\sqrt5$.",
+   "hi": "$x-1/x=\\sqrt{45}=3\\sqrt5$; घन करने पर $(3\\sqrt5)^3+3(3\\sqrt5)=144\\sqrt5$।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $(y-\\frac{1}{y})=9$, find the value of $(y^3-\\frac{1}{y^3})$.",
+   "hi": "यदि $(y-\\frac{1}{y})=9$, तो $(y^3-\\frac{1}{y^3})$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "729",
+    "756",
+    "702",
+    "766"
+   ],
+   "hi": [
+    "729",
+    "756",
+    "702",
+    "766"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "$(y-1/y)^3+3(y-1/y)=729+27=756$.",
+   "hi": "$(y-1/y)^3+3(y-1/y)=729+27=756$।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Find the value of $(a^3+b^3+c^3-3abc)$, where a = 335, b = 215 and c = 180.",
+   "hi": "$(a^3+b^3+c^3-3abc)$ का मान ज्ञात कीजिए, जहाँ a = 335, b = 215 और c = 180 है।"
+  },
+  "options": {
+   "en": [
+    "15452630",
+    "14502230",
+    "14472250",
+    "15421320"
+   ],
+   "hi": [
+    "15452630",
+    "14502230",
+    "14472250",
+    "15421320"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "$a+b+c=730$; identity gives $(a+b+c)[(a-b)^2+(b-c)^2+(c-a)^2]/2=14472250$.",
+   "hi": "$a+b+c=730$; सर्वसमिका से $(a+b+c)[(a-b)^2+(b-c)^2+(c-a)^2]/2=14472250$।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify: $\\frac{(612+388)^2+(612-388)^2}{(612\\times612)+(388\\times388)}=?$",
+   "hi": "सरल कीजिए: $\\frac{(612+388)^2+(612-388)^2}{(612\\times612)+(388\\times388)}=?$"
+  },
+  "options": {
+   "en": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Numerator $=2(612^2+388^2)$, denominator $=612^2+388^2$, ratio 2.",
+   "hi": "अंश $=2(612^2+388^2)$, हर $=612^2+388^2$, अनुपात 2।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the following expression. $\\frac{(a^2+b^2-c^2)^2-(a^2-b^2+c^2)^2}{b^2-c^2}$",
+   "hi": "निम्नलिखित व्यंजक को सरल कीजिए। $\\frac{(a^2+b^2-c^2)^2-(a^2-b^2+c^2)^2}{b^2-c^2}$"
+  },
+  "options": {
+   "en": [
+    "$3a^2$",
+    "$4a^2$",
+    "$5a^2$",
+    "$2a^2$"
+   ],
+   "hi": [
+    "$3a^2$",
+    "$4a^2$",
+    "$5a^2$",
+    "$2a^2$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Difference of squares gives $4a^2(b^2-c^2)/(b^2-c^2)=4a^2$.",
+   "hi": "वर्गों के अंतर से $4a^2(b^2-c^2)/(b^2-c^2)=4a^2$।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $2x+3y=4$ and $4x^2+9y^2=64$, then what is the value of $8x^3+27y^3$?",
+   "hi": "यदि $2x+3y=4$ और $4x^2+9y^2=64$, तो $8x^3+27y^3$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "253",
+    "235",
+    "352",
+    "325"
+   ],
+   "hi": [
+    "253",
+    "235",
+    "352",
+    "325"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Let a=2x,b=3y: a+b=4, a²+b²=64, ab=-24; a³+b³=(a+b)³-3ab(a+b)=64+288=352.",
+   "hi": "a=2x,b=3y लें: a+b=4, a²+b²=64, ab=-24; a³+b³=(a+b)³-3ab(a+b)=64+288=352।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $a+b+c=15$ and $ab+bc+ca=22$, then find the value of $a^2+b^2+c^2$.",
+   "hi": "यदि $a+b+c=15$ और $ab+bc+ca=22$, तो $a^2+b^2+c^2$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "131",
+    "141",
+    "161",
+    "181"
+   ],
+   "hi": [
+    "131",
+    "141",
+    "161",
+    "181"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "$a^2+b^2+c^2=15^2-2\\times22=181$.",
+   "hi": "$a^2+b^2+c^2=15^2-2\\times22=181$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the following expression. $\\{[(x-5)(x-1)]-[(9x-5)(9x-1)]\\}\\div16x$",
+   "hi": "निम्नलिखित व्यंजक को सरल कीजिए। $\\{[(x-5)(x-1)]-[(9x-5)(9x-1)]\\}\\div16x$"
+  },
+  "options": {
+   "en": [
+    "$2x(5x-3)$",
+    "$-(5x-3)$",
+    "$x(5x-3)$",
+    "$-6x(5x-3)$"
+   ],
+   "hi": [
+    "$2x(5x-3)$",
+    "$-(5x-3)$",
+    "$x(5x-3)$",
+    "$-6x(5x-3)$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Expanding numerator gives $-16x(5x-3)$; divide by 16x gives $-(5x-3)$.",
+   "hi": "अंश विस्तार से $-16x(5x-3)$; 16x से भाग देने पर $-(5x-3)$।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x+\\frac1x=2$, then find the value of $x^{1823}+\\frac{1}{x^{1929}}$",
+   "hi": "यदि $x+\\frac1x=2$, तो $x^{1823}+\\frac{1}{x^{1929}}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "0",
+    "-1"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "0",
+    "-1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "$x+1/x=2$ gives x=1; expression =2.",
+   "hi": "$x+1/x=2$ से x=1; व्यंजक =2।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Positive k for $3x^2+2kx+3=0$ equal roots?",
+   "hi": "$3x^2+2kx+3=0$ के समान मूलों के लिए धनात्मक k?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "1",
+    "3",
+    "9"
+   ],
+   "hi": [
+    "12",
+    "1",
+    "3",
+    "9"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Discriminant 4k²-36=0, k=3.",
+   "hi": "विविक्तकर 4k²-36=0, k=3।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "$2x^2-32$ equals?",
+   "hi": "$2x^2-32$ बराबर है?"
+  },
+  "options": {
+   "en": [
+    "$2(x-4)^2$",
+    "$(x+4)(x-4)$",
+    "$2(x+4)^2$",
+    "$2(x+4)(x-4)$"
+   ],
+   "hi": [
+    "$2(x-4)^2$",
+    "$(x+4)(x-4)$",
+    "$2(x+4)^2$",
+    "$2(x+4)(x-4)$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "2(x²-16)=2(x+4)(x-4).",
+   "hi": "2(x²-16)=2(x+4)(x-4)।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(x-1/x)=0.4$, x>0, value $(x^2+1/x^2)$?",
+   "hi": "यदि $(x-1/x)=0.4$, x>0, मान $(x^2+1/x^2)$?"
+  },
+  "options": {
+   "en": [
+    "4.16",
+    "3.32",
+    "1.84",
+    "2.16"
+   ],
+   "hi": [
+    "4.16",
+    "3.32",
+    "1.84",
+    "2.16"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "0.16+2=2.16.",
+   "hi": "0.16+2=2.16।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(x+1/x)=5$, value $(x^5+1/x^5)$?",
+   "hi": "यदि $(x+1/x)=5$, मान $(x^5+1/x^5)$?"
+  },
+  "options": {
+   "en": [
+    "2535",
+    "2540",
+    "2515",
+    "2525"
+   ],
+   "hi": [
+    "2535",
+    "2540",
+    "2515",
+    "2525"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Recurrence gives 2525.",
+   "hi": "पुनरावृत्ति से 2525।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x+1/x=-1$, value $x^{15}+1/x^{15}$?",
+   "hi": "यदि $x+1/x=-1$, मान $x^{15}+1/x^{15}$?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "-1",
+    "0"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "-1",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "x³=1, x≠1, expression2.",
+   "hi": "x³=1, व्यंजक2।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify $[(l-m)^3+(m-n)^3+(n-l)^3]/[12(l-m)(m-n)(n-l)]$",
+   "hi": "सरल $[(l-m)^3+(m-n)^3+(n-l)^3]/[12(l-m)(m-n)(n-l)]$"
+  },
+  "options": {
+   "en": [
+    "2/3",
+    "1/2",
+    "3/2",
+    "1/4"
+   ],
+   "hi": [
+    "2/3",
+    "1/2",
+    "3/2",
+    "1/4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Numerator3 product, ratio1/4.",
+   "hi": "अंश3 गुणनफल, अनुपात1/4।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "$x^2+y^2+z^2=628$, $xy+yz+zx=24$, x+y+z?",
+   "hi": "प्रश्न: $x^2+y^2+z^2=628$, $xy+yz+zx=24$, x+y+z?"
+  },
+  "options": {
+   "en": [
+    "24",
+    "26",
+    "28",
+    "22"
+   ],
+   "hi": [
+    "24",
+    "26",
+    "28",
+    "22"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Square=628+48=676, sum26.",
+   "hi": "वर्ग=676, योग26।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify the following expression. $\\frac{0.96 \\times 0.96 \\times 0.96 + 0.04 \\times 0.04 \\times 0.04}{0.96 \\times 0.96 - 0.96 \\times 0.04 + 0.04 \\times 0.04}$",
+   "hi": "निम्नलिखित व्यंजक को सरल कीजिए। $\\frac{0.96 \\times 0.96 \\times 0.96 + 0.04 \\times 0.04 \\times 0.04}{0.96 \\times 0.96 - 0.96 \\times 0.04 + 0.04 \\times 0.04}$"
+  },
+  "options": {
+   "en": [
+    "0",
+    "0.82",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "0",
+    "0.82",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Using a³+b³ = (a+b)(a²-ab+b²), value = 0.96+0.04 = 1.",
+   "hi": "a³+b³ = (a+b)(a²-ab+b²) से मान = 0.96+0.04 = 1।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{x^3+y^3+z^3-3xyz}{(x-y)^2+(y-z)^2+(z-x)^2}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{x^3+y^3+z^3-3xyz}{(x-y)^2+(y-z)^2+(z-x)^2}$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{3}(x+y+z)$",
+    "$(x+y+z)$",
+    "$\\frac{1}{4}(x+y+z)$",
+    "$\\frac{1}{2}(x+y+z)$"
+   ],
+   "hi": [
+    "$\\frac{1}{3}(x+y+z)$",
+    "$(x+y+z)$",
+    "$\\frac{1}{4}(x+y+z)$",
+    "$\\frac{1}{2}(x+y+z)$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Numerator = (x+y+z)(x²+y²+z²-xy-yz-zx) and denominator is twice the second factor.",
+   "hi": "अंश = (x+y+z)(x²+y²+z²-xy-yz-zx) और हर दूसरे गुणनखंड का दोगुना है।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $\\left(x - \\frac{1}{x-2}\\right) = 7$, then the value of $(x-2)^3 - \\frac{1}{(x-2)^3}$ is:",
+   "hi": "यदि $\\left(x - \\frac{1}{x-2}\\right) = 7$ है, तो $(x-2)^3 - \\frac{1}{(x-2)^3}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "130",
+    "115",
+    "140",
+    "125"
+   ],
+   "hi": [
+    "130",
+    "115",
+    "140",
+    "125"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Let t=x-2; t-1/t=5, so t³-1/t³ = 125+3×5 = 140.",
+   "hi": "t=x-2 मानें; t-1/t=5, इसलिए t³-1/t³ = 125+15 = 140।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x^2 - 11x + 1 = 0$, what is the value of $x^8 - 14159x^4 + 11$?",
+   "hi": "यदि $x^2 - 11x + 1 = 0$ है, तो $x^8 - 14159x^4 + 11$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "10",
+    "12",
+    "11"
+   ],
+   "hi": [
+    "9",
+    "10",
+    "12",
+    "11"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Quadratic Equations",
+   "en": "x+1/x=11 gives x⁴+1/x⁴=14159; expression reduces to 10.",
+   "hi": "x+1/x=11 से x⁴+1/x⁴=14159; व्यंजक 10 हो जाता है।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $a + b + c = 16$, $ab + bc + ac = 81$, what is the value of $a^2 + b^2 + c^2$?",
+   "hi": "यदि $a + b + c = 16$, $ab + bc + ac = 81$ है, तो $a^2 + b^2 + c^2$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "94",
+    "98",
+    "89",
+    "87"
+   ],
+   "hi": [
+    "94",
+    "98",
+    "89",
+    "87"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "16² - 2×81 = 256-162 = 94.",
+   "hi": "16² - 2×81 = 94।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the following expression. $(a+b+c)^2 - (a-b+c)^2 + 4ac$",
+   "hi": "निम्नलिखित व्यंजक को सरल कीजिए। $(a+b+c)^2 - (a-b+c)^2 + 4ac$"
+  },
+  "options": {
+   "en": [
+    "4(bc + ac)",
+    "2(ab + bc + ac)",
+    "4(ab + bc + ac)",
+    "4(bc + ab)"
+   ],
+   "hi": [
+    "4(bc + ac)",
+    "2(ab + bc + ac)",
+    "4(ab + bc + ac)",
+    "4(bc + ab)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Difference = 4b(a+c); adding 4ac gives 4(ab+bc+ac).",
+   "hi": "अंतर = 4b(a+c); 4ac जोड़ने पर 4(ab+bc+ac)।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x^2 - 5\\sqrt{5}x + 1 = 0$, and x > 0, what is the value of $(x^3 - \\frac{1}{x^3})$?",
+   "hi": "यदि $x^2 - 5\\sqrt{5}x + 1 = 0$ है, और x > 0 है, तो $(x^3 - \\frac{1}{x^3})$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "1331",
+    "1364",
+    "1296",
+    "1244"
+   ],
+   "hi": [
+    "1331",
+    "1364",
+    "1296",
+    "1244"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Quadratic Equations",
+   "en": "x+1/x=5√5 gives x-1/x=√121=11; cube: 11³+3×11=1364.",
+   "hi": "x-1/x=11; घन से 1364 मिलता है।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $\\sqrt{a} = 3b$, then $\\frac{a}{b^2}$ is equal to:",
+   "hi": "यदि $\\sqrt{a} = 3b$ है, तो $\\frac{a}{b^2}$ बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{6}$",
+    "6",
+    "$\\frac{1}{9}$",
+    "9"
+   ],
+   "hi": [
+    "$\\frac{1}{6}$",
+    "6",
+    "$\\frac{1}{9}$",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Surds",
+   "en": "a=9b², so a/b²=9.",
+   "hi": "a=9b², इसलिए अनुपात 9 है।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{(0.25)^4 + 2 \\times (0.25)^2 + 1 - (0.25)^2}{(0.25)^2 + 0.25 + 1}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{(0.25)^4 + 2 \\times (0.25)^2 + 1 - (0.25)^2}{(0.25)^2 + 0.25 + 1}$"
+  },
+  "options": {
+   "en": [
+    "0.6755",
+    "0.9025",
+    "0.8125",
+    "0.7835"
+   ],
+   "hi": [
+    "0.6755",
+    "0.9025",
+    "0.8125",
+    "0.7835"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Simplification",
+   "en": "With x=0.25 numerator=(x²+1)²-x²... value 0.8125.",
+   "hi": "x=0.25 रखने पर मान 0.8125 है।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x^4 + \\frac{1}{x^4} = 194$, x > 0, then find the value of $x^3 + \\frac{1}{x^3} + x + \\frac{1}{x}$.",
+   "hi": "यदि $x^4 + \\frac{1}{x^4} = 194$ है, x > 0, तो $x^3 + \\frac{1}{x^3} + x + \\frac{1}{x}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "76",
+    "66",
+    "56",
+    "46"
+   ],
+   "hi": [
+    "76",
+    "66",
+    "56",
+    "46"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "x+1/x=4; x³+1/x³=52; total 56.",
+   "hi": "कुल 56 मिलता है।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If a + b + c = 5 and a² + b² + c² = 15, then find the value of a³ + b³ + c³ - 3abc - 27.",
+   "hi": "यदि a + b + c = 5 और a² + b² + c² = 15 है, तो a³ + b³ + c³ - 3abc - 27 का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "23",
+    "27",
+    "25",
+    "21"
+   ],
+   "hi": [
+    "23",
+    "27",
+    "25",
+    "21"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "Identity gives 50-27=23.",
+   "hi": "मान 23 है।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x^2 + y^2 = 427$ and xy = 202, then find the value of $\\frac{x+y}{x-y}$.",
+   "hi": "यदि $x^2 + y^2 = 427$ और xy = 202 है, तो $\\frac{x+y}{x-y}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\sqrt{\\frac{835}{23}}$",
+    "$\\sqrt{\\frac{830}{29}}$",
+    "$\\sqrt{\\frac{831}{23}}$",
+    "$\\sqrt{\\frac{830}{23}}$"
+   ],
+   "hi": [
+    "$\\sqrt{\\frac{835}{23}}$",
+    "$\\sqrt{\\frac{830}{29}}$",
+    "$\\sqrt{\\frac{831}{23}}$",
+    "$\\sqrt{\\frac{830}{23}}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebraic Identities",
+   "en": "(x+y)²=831, (x-y)²=23, ratio √(831/23).",
+   "hi": "अनुपात √(831/23) है।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(4y - \\frac{4}{y}) = 11$, find the value of $(y^2 + \\frac{1}{y^2})$.",
+   "hi": "यदि $(4y - \\frac{4}{y}) = 11$ है, तो $(y^2 + \\frac{1}{y^2})$ का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "$7\\frac{9}{16}$",
+    "$5\\frac{9}{16}$",
+    "$9\\frac{11}{16}$",
+    "$9\\frac{9}{16}$"
+   ],
+   "hi": [
+    "$7\\frac{9}{16}$",
+    "$5\\frac{9}{16}$",
+    "$9\\frac{11}{16}$",
+    "$9\\frac{9}{16}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Identities",
+   "en": "Divide by 4 and square gives 9 9/16.",
+   "hi": "4 से भाग देकर वर्ग करने पर 9 9/16 मिलता है।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $(y - \\frac{1}{y}) = -9$, what will be the value of $(y^5 - \\frac{1}{y^5})$?",
+   "hi": "यदि $(y - \\frac{1}{y}) = -9$ है, तो $(y^5 - \\frac{1}{y^5})$ का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "-62757",
+    "-62748",
+    "-62739",
+    "-59049"
+   ],
+   "hi": [
+    "-62757",
+    "-62748",
+    "-62739",
+    "-59049"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Identities",
+   "en": "Recurrence gives -62739.",
+   "hi": "पुनरावृत्ति से -62739 मिलता है।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If a : b = 5 : 7, then $(6a^2 - 2b^2) : (b^2 - a^2)$ will be:",
+   "hi": "यदि a : b = 5 : 7 है, तो $(6a^2 - 2b^2) : (b^2 - a^2)$ होगा:"
+  },
+  "options": {
+   "en": [
+    "12 : 5",
+    "21 : 5",
+    "13 : 6",
+    "17 : 8"
+   ],
+   "hi": [
+    "12 : 5",
+    "21 : 5",
+    "13 : 6",
+    "17 : 8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Algebraic Ratio",
+   "en": "(150-98):(49-25)=52:24=13:6.",
+   "hi": "52:24=13:6।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Surds",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Evaluate $\\frac{\\sqrt{3} + \\sqrt{2}}{\\sqrt{3} - \\sqrt{2}}$, given that $\\sqrt{6} = 2.45$.",
+   "hi": "$\\frac{\\sqrt{3} + \\sqrt{2}}{\\sqrt{3} - \\sqrt{2}}$ का मान ज्ञात करें, दिया है $\\sqrt{6} = 2.45$।"
+  },
+  "options": {
+   "en": [
+    "7.7",
+    "9.9",
+    "8.8",
+    "6.6"
+   ],
+   "hi": [
+    "7.7",
+    "9.9",
+    "8.8",
+    "6.6"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Surds",
+   "keyConcept": "Rationalisation",
+   "en": "Equals 5+2√6=9.9.",
+   "hi": "5+2√6=9.9।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x^2-4x-1=0$, then find the value of $x^2+\\frac1{x^2}-5$.",
+   "hi": "यदि $x^2-4x-1=0$, तो $x^2+\\frac1{x^2}-5$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "17",
+    "12",
+    "15",
+    "13"
+   ],
+   "hi": [
+    "17",
+    "12",
+    "15",
+    "13"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Quadratic Equations",
+   "en": "$x-1/x=4$, so $x^2+1/x^2=18$; minus 5 =13.",
+   "hi": "$x-1/x=4$, अतः $x^2+1/x^2=18$; 5 घटाने पर 13।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The algebraic expression $4x^2-y^2+6y-9$ is equal to ______.",
+   "hi": "बीजगणितीय व्यंजक $4x^2-y^2+6y-9$ ______ के बराबर है।"
+  },
+  "options": {
+   "en": [
+    "$(2x+y-3)(2x-y+3)$",
+    "$(2x-y-3)(2x-y+3)$",
+    "$(2x+y-3)^2$",
+    "$(2x+y+3)^2$"
+   ],
+   "hi": [
+    "$(2x+y-3)(2x-y+3)$",
+    "$(2x-y-3)(2x-y+3)$",
+    "$(2x+y-3)^2$",
+    "$(2x+y+3)^2$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Factorisation",
+   "en": "$4x^2-(y-3)^2=(2x+y-3)(2x-y+3)$.",
+   "hi": "$4x^2-(y-3)^2=(2x+y-3)(2x-y+3)$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x=(\\sqrt6-1)^{1/3}$, then the value of $(x-\\frac1x)^3+3(x-\\frac1x)$ is:",
+   "hi": "यदि $x=(\\sqrt6-1)^{1/3}$, तो $(x-\\frac1x)^3+3(x-\\frac1x)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{2\\sqrt6-6}{5}$",
+    "$\\frac{4\\sqrt6-6}{5}$",
+    "$\\frac{4\\sqrt6-6}{3}$",
+    "$\\frac{4\\sqrt3-6}{5}$"
+   ],
+   "hi": [
+    "$\\frac{2\\sqrt6-6}{5}$",
+    "$\\frac{4\\sqrt6-6}{5}$",
+    "$\\frac{4\\sqrt6-6}{3}$",
+    "$\\frac{4\\sqrt3-6}{5}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Surds and Indices",
+   "en": "Expression equals $x^3-1/x^3=(\\sqrt6-1)-(\\sqrt6+1)/5=(4\\sqrt6-6)/5$.",
+   "hi": "व्यंजक $x^3-1/x^3=(\\sqrt6-1)-(\\sqrt6+1)/5=(4\\sqrt6-6)/5$ है।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{0.24×0.24×0.24-0.008}{0.24×0.24+0.048+0.04}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{0.24×0.24×0.24-0.008}{0.24×0.24+0.048+0.04}$"
+  },
+  "options": {
+   "en": [
+    "0.04",
+    "0.02",
+    "0.01",
+    "0.03"
+   ],
+   "hi": [
+    "0.04",
+    "0.02",
+    "0.01",
+    "0.03"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Simplification",
+   "en": "It is $(a^3-b^3)/(a^2+ab+b^2)=a-b=0.24-0.20=0.04$.",
+   "hi": "यह $a-b=0.24-0.20=0.04$ है।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If (a+b+c)=17, and (a²+b²+c²)=101, find the value of (a-b)²+(b-c)²+(c-a)².",
+   "hi": "यदि (a+b+c)=17, और (a²+b²+c²)=101, तो (a-b)²+(b-c)²+(c-a)² का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12",
+    "14",
+    "10",
+    "16"
+   ],
+   "hi": [
+    "12",
+    "14",
+    "10",
+    "16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "ab+bc+ca=94; required=2×101-2×94=14.",
+   "hi": "ab+bc+ca=94; अभीष्ट=14।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $\\frac{x^2+1}{x}=5$, then find the value of $x^4+\\frac1{x^4}-36$.",
+   "hi": "यदि $\\frac{x^2+1}{x}=5$, तो $x^4+\\frac1{x^4}-36$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "491",
+    "149",
+    "419",
+    "194"
+   ],
+   "hi": [
+    "491",
+    "149",
+    "419",
+    "194"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Quadratic Equations",
+   "en": "x+1/x=5; x²+1/x²=23; x⁴+1/x⁴=527; minus36=491.",
+   "hi": "x+1/x=5; x⁴+1/x⁴=527; 36 घटाने पर 491।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $a^2+b^2+c^2=ab+bc+ca$, then the value of $\\frac{11a^4+13b^4+15c^4}{16a^2b^2+19b^2c^2+17c^2a^2}$ is:",
+   "hi": "यदि $a^2+b^2+c^2=ab+bc+ca$ है, तो $\\frac{11a^4+13b^4+15c^4}{16a^2b^2+19b^2c^2+17c^2a^2}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$1\\frac{1}{3}$",
+    "$\\frac{1}{4}$",
+    "$\\frac{3}{4}$",
+    "$1\\frac{3}{4}$"
+   ],
+   "hi": [
+    "$1\\frac{1}{3}$",
+    "$\\frac{1}{4}$",
+    "$\\frac{3}{4}$",
+    "$1\\frac{3}{4}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "Condition gives a=b=c; ratio=(11+13+15)/(16+19+17)=39/52=3/4.",
+   "hi": "शर्त से a=b=c; अनुपात=39/52=3/4।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify the expression: $(c+d)^2-(c-d)^2$",
+   "hi": "व्यंजक सरल कीजिए: $(c+d)^2-(c-d)^2$"
+  },
+  "options": {
+   "en": [
+    "4cd",
+    "$(c^2+d^2)$",
+    "$2(c^2+d^2)$",
+    "2cd"
+   ],
+   "hi": [
+    "4cd",
+    "$(c^2+d^2)$",
+    "$2(c^2+d^2)$",
+    "2cd"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "Difference of squares gives 4cd.",
+   "hi": "वर्गों के अंतर से 4cd मिलता है।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $a+b+c=13$ and $ab+bc+ca=45$, find $a^2+b^2+c^2$.",
+   "hi": "यदि $a+b+c=13$ और $ab+bc+ca=45$ है, तो $a^2+b^2+c^2$ ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "79",
+    "65",
+    "57",
+    "85"
+   ],
+   "hi": [
+    "79",
+    "65",
+    "57",
+    "85"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "169-2×45=79.",
+   "hi": "169-90=79।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Which of the following expressions is equal to the expression $\\frac{x^2-3x+2}{x^2-4}$?",
+   "hi": "निम्नलिखित में से कौन-सा व्यंजक $\\frac{x^2-3x+2}{x^2-4}$ के बराबर है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{x+1}{x-2}$",
+    "$\\frac{x-1}{x+2}$",
+    "$\\frac{x+1}{x+2}$",
+    "$\\frac{x-1}{x-2}$"
+   ],
+   "hi": [
+    "$\\frac{x+1}{x-2}$",
+    "$\\frac{x-1}{x+2}$",
+    "$\\frac{x+1}{x+2}$",
+    "$\\frac{x-1}{x-2}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Factorisation",
+   "en": "Factor: (x-1)(x-2)/((x-2)(x+2))=(x-1)/(x+2).",
+   "hi": "गुणनखंड से (x-1)/(x+2)।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $a+\\frac{1}{a}=5$, then determine the value of $a^3+\\frac{1}{a^3}$.",
+   "hi": "यदि $a+\\frac{1}{a}=5$ है, तो $a^3+\\frac{1}{a^3}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "90",
+    "125",
+    "105",
+    "110"
+   ],
+   "hi": [
+    "90",
+    "125",
+    "105",
+    "110"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "5³-3×5=110.",
+   "hi": "125-15=110।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x=(7+3\\sqrt{5})$, then find the value of $x^2+\\frac{1}{x^2}$.",
+   "hi": "यदि $x=(7+3\\sqrt{5})$ है, तो $x^2+\\frac{1}{x^2}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{580+315\\sqrt{5}}{8}$",
+    "$\\frac{799+328\\sqrt{5}}{8}$",
+    "$\\frac{799+315\\sqrt{5}}{12}$",
+    "$\\frac{799+315\\sqrt{5}}{8}$"
+   ],
+   "hi": [
+    "$\\frac{580+315\\sqrt{5}}{8}$",
+    "$\\frac{799+328\\sqrt{5}}{8}$",
+    "$\\frac{799+315\\sqrt{5}}{12}$",
+    "$\\frac{799+315\\sqrt{5}}{8}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Surds",
+   "en": "Rationalising gives (799+315√5)/8.",
+   "hi": "परिमेयकरण से (799+315√5)/8।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x^2+\\frac{1}{x^2}=29$, then find the value of $x-\\frac{1}{x}$.",
+   "hi": "यदि $x^2+\\frac{1}{x^2}=29$ है, तो $x-\\frac{1}{x}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "±4",
+    "$\\pm3\\sqrt{3}$",
+    "±3",
+    "$\\pm4\\sqrt{3}$"
+   ],
+   "hi": [
+    "±4",
+    "$\\pm3\\sqrt{3}$",
+    "±3",
+    "$\\pm4\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "(x-1/x)²=29-2=27, value ±3√3.",
+   "hi": "वर्ग 27, मान ±3√3।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{(80\\times80\\times80)+(70\\times70\\times70)+(50\\times50\\times50)-840000}{6400+4900+2500-5600-3500-4000}$",
+   "hi": "व्यंजक सरल कीजिए। $\\frac{(80\\times80\\times80)+(70\\times70\\times70)+(50\\times50\\times50)-840000}{6400+4900+2500-5600-3500-4000}$"
+  },
+  "options": {
+   "en": [
+    "100",
+    "200",
+    "400",
+    "300"
+   ],
+   "hi": [
+    "100",
+    "200",
+    "400",
+    "300"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "Using a³+b³+c³-3abc identity with signs gives 200.",
+   "hi": "सर्वसमिका से 200।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify $(3x+2y)^2-(3x-2y)^2$.",
+   "hi": "सरल कीजिए $(3x+2y)^2-(3x-2y)^2$।"
+  },
+  "options": {
+   "en": [
+    "12xy",
+    "$18x^2-8y^2$",
+    "24xy",
+    "$9x^2-4y^2$"
+   ],
+   "hi": [
+    "12xy",
+    "$18x^2-8y^2$",
+    "24xy",
+    "$9x^2-4y^2$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept and eliminate other options.",
+   "keyConcept": "Algebraic Identities",
+   "en": "Difference gives 24xy.",
+   "hi": "अंतर 24xy।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $(y-\\frac{1}{y})=8$, find the value of $(y^2+\\frac{1}{y^2})$.",
+   "hi": "यदि $(y-\\frac{1}{y})=8$ है, तो $(y^2+\\frac{1}{y^2})$ का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "64",
+    "62",
+    "60",
+    "66"
+   ],
+   "hi": [
+    "64",
+    "62",
+    "60",
+    "66"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Squaring: $y^2+1/y^2-2=64$, so value is 66.",
+   "hi": "वर्ग करने पर: $y^2+1/y^2-2=64$, अतः मान 66 है।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $l+m+n=0$, then what will be the value of $(\\frac{l^2}{mn}+\\frac{m^2}{nl}+\\frac{n^2}{lm})^2$?",
+   "hi": "यदि $l+m+n=0$ है, तो $(\\frac{l^2}{mn}+\\frac{m^2}{nl}+\\frac{n^2}{lm})^2$ का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "16",
+    "4",
+    "1"
+   ],
+   "hi": [
+    "9",
+    "16",
+    "4",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Expression inside $=(l^3+m^3+n^3)/lmn=3$ when $l+m+n=0$; square is 9.",
+   "hi": "अंदर का व्यंजक $=(l^3+m^3+n^3)/lmn=3$ है जब $l+m+n=0$; वर्ग 9 है।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(a+b+c)=20$ and $a^2+b^2+c^2=262$, find the value of $ab+bc+ca$.",
+   "hi": "यदि $(a+b+c)=20$ और $a^2+b^2+c^2=262$ है, तो $ab+bc+ca$ का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "69",
+    "72",
+    "84",
+    "48"
+   ],
+   "hi": [
+    "69",
+    "72",
+    "84",
+    "48"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$ab+bc+ca=[(a+b+c)^2-(a^2+b^2+c^2)]/2=(400-262)/2=69$.",
+   "hi": "$ab+bc+ca=[(a+b+c)^2-(a^2+b^2+c^2)]/2=(400-262)/2=69$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $2x+5y=15$ and $xy=6$, then the value of $4x^2+25y^2$ is ______.",
+   "hi": "यदि $2x+5y=15$ और $xy=6$ है, तो $4x^2+25y^2$ का मान ______ है।"
+  },
+  "options": {
+   "en": [
+    "105",
+    "95",
+    "100",
+    "90"
+   ],
+   "hi": [
+    "105",
+    "95",
+    "100",
+    "90"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$(2x+5y)^2-20xy=225-120=105$.",
+   "hi": "$(2x+5y)^2-20xy=225-120=105$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x^2-\\sqrt{9.76}\\,x+1=0$ and $x>1$, the value of $(x^3-\\frac{1}{x^3})$ is:",
+   "hi": "यदि $x^2-\\sqrt{9.76}\\,x+1=0$ और $x>1$ है, तो $(x^3-\\frac{1}{x^3})$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "21.042",
+    "24.024",
+    "21.024",
+    "24.042"
+   ],
+   "hi": [
+    "21.042",
+    "24.024",
+    "21.024",
+    "24.042"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$x+1/x=\\sqrt{9.76}$, so $x-1/x=2.4$; cube form gives $2.4^3+3(2.4)=21.024$.",
+   "hi": "$x+1/x=\\sqrt{9.76}$, अतः $x-1/x=2.4$; घन रूप से $2.4^3+3(2.4)=21.024$।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The cost of 12 apples and 15 oranges is ₹660. The cost of 15 apples and 21 oranges is ₹870. Find the cost of one apple.",
+   "hi": "12 सेब और 15 संतरे की लागत ₹660 है। 15 सेब और 21 संतरे की लागत ₹870 है। एक सेब की लागत ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "₹25",
+    "₹15",
+    "₹30",
+    "₹20"
+   ],
+   "hi": [
+    "₹25",
+    "₹15",
+    "₹30",
+    "₹20"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Solving $12a+15o=660$, $15a+21o=870$ gives $a=₹30$.",
+   "hi": "$12a+15o=660$, $15a+21o=870$ हल करने पर $a=₹30$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $(5a+\\frac{4}{a}-2)=13$ and $a>0$, what is the value of $(25a^2+\\frac{16}{a^2})$?",
+   "hi": "यदि $(5a+\\frac{4}{a}-2)=13$ और $a>0$ है, तो $(25a^2+\\frac{16}{a^2})$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "158",
+    "157",
+    "185",
+    "175"
+   ],
+   "hi": [
+    "158",
+    "157",
+    "185",
+    "175"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$5a+4/a=15$; square: $225=(25a^2+16/a^2)+40$, value 185.",
+   "hi": "$5a+4/a=15$; वर्ग: $225=(25a^2+16/a^2)+40$, मान 185।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{(x^3-y^3)(x+y)}{x^2+xy+y^2}$",
+   "hi": "दिए गए व्यंजक को सरल करें। $\\frac{(x^3-y^3)(x+y)}{x^2+xy+y^2}$"
+  },
+  "options": {
+   "en": [
+    "x-y",
+    "$x^2-y^2$",
+    "x+y",
+    "$x^2+y^2$"
+   ],
+   "hi": [
+    "x-y",
+    "$x^2-y^2$",
+    "x+y",
+    "$x^2+y^2$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$x^3-y^3=(x-y)(x^2+xy+y^2)$; result $(x-y)(x+y)=x^2-y^2$.",
+   "hi": "$x^3-y^3=(x-y)(x^2+xy+y^2)$; परिणाम $(x-y)(x+y)=x^2-y^2$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $a+5b=13$ and $ab=9$, find the value of $a^2+25b^2$.",
+   "hi": "यदि $a+5b=13$ और $ab=9$ है, तो $a^2+25b^2$ का मान ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "69",
+    "79",
+    "49",
+    "59"
+   ],
+   "hi": [
+    "69",
+    "79",
+    "49",
+    "59"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$(a+5b)^2-10ab=169-90=79$.",
+   "hi": "$(a+5b)^2-10ab=169-90=79$।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify $(36a^2-49b^2)/(6a+7b)$.",
+   "hi": "सरल कीजिए $(36a^2-49b^2)/(6a+7b)$।"
+  },
+  "options": {
+   "en": [
+    "$7b-6a$",
+    "$6a+7b$",
+    "$6a-7b$",
+    "$1/(6a-7b)$"
+   ],
+   "hi": [
+    "$7b-6a$",
+    "$6a+7b$",
+    "$6a-7b$",
+    "$1/(6a-7b)$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Numerator $=(6a-7b)(6a+7b)$, leaving $6a-7b$.",
+   "hi": "अंश $=(6a-7b)(6a+7b)$, शेष $6a-7b$।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $(3y+3/y)=8$, find the value of $(y^2+1/y^2)$.",
+   "hi": "यदि $(3y+3/y)=8$ है, तो $(y^2+1/y^2)$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$5\\frac19$",
+    "$4\\frac56$",
+    "$7\\frac19$",
+    "$9\\frac19$"
+   ],
+   "hi": [
+    "$5\\frac19$",
+    "$4\\frac56$",
+    "$7\\frac19$",
+    "$9\\frac19$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Divide by 3: $y+1/y=8/3$; square gives $y^2+1/y^2=64/9-2=5\\frac19$.",
+   "hi": "3 से भाग दें: $y+1/y=8/3$; वर्ग करने पर $y^2+1/y^2=64/9-2=5\\frac19$।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "The sum of the cubes of two given numbers is 10234, while the sum of the two given numbers is 34. What is the positive difference between the cubes of the two given numbers?",
+   "hi": "दो संख्याओं के घनों का योग 10234 है, जबकि दोनों संख्याओं का योग 34 है। दोनों संख्याओं के घनों के बीच धनात्मक अंतर क्या है?"
+  },
+  "options": {
+   "en": [
+    "3484",
+    "3488",
+    "3356",
+    "8602"
+   ],
+   "hi": [
+    "3484",
+    "3488",
+    "3356",
+    "8602"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Numbers are 19 and 15; cube difference $6859-3375=3484$.",
+   "hi": "संख्याएँ 19 और 15 हैं; घनों का अंतर $6859-3375=3484$।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $(a+b+c)=17$, and $(a^2+b^2+c^2)=115$, find the value of $(a+b)^2+(b+c)^2+(c+a)^2$.",
+   "hi": "यदि $(a+b+c)=17$ और $(a^2+b^2+c^2)=115$ है, तो $(a+b)^2+(b+c)^2+(c+a)^2$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "402",
+    "408",
+    "394",
+    "404"
+   ],
+   "hi": [
+    "402",
+    "408",
+    "394",
+    "404"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$ab+bc+ca=(289-115)/2=87$; required $=2(115)+2(87)=404$.",
+   "hi": "$ab+bc+ca=(289-115)/2=87$; अभीष्ट $=2(115)+2(87)=404$।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify: $((379+276)^2+(379-276)^2)/(379\\times379+276\\times276)$",
+   "hi": "सरल कीजिए: $((379+276)^2+(379-276)^2)/(379\\times379+276\\times276)$"
+  },
+  "options": {
+   "en": [
+    "2",
+    "655",
+    "103",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "655",
+    "103",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Numerator $=2(379^2+276^2)$, so value is 2.",
+   "hi": "अंश $=2(379^2+276^2)$, अतः मान 2 है।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the value of $p$, if $25(4+3p)\\div5-3\\times8=26$?",
+   "hi": "$p$ का मान क्या है, यदि $25(4+3p)\\div5-3\\times8=26$ है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "4",
+    "7",
+    "2"
+   ],
+   "hi": [
+    "5",
+    "4",
+    "7",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "$5(4+3p)-24=26$ gives $p=2$.",
+   "hi": "$5(4+3p)-24=26$ से $p=2$ मिलता है।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Simplify: $(2a-3b-c)^2-(a+2b+c)^2$",
+   "hi": "सरल कीजिए: $(2a-3b-c)^2-(a+2b+c)^2$"
+  },
+  "options": {
+   "en": [
+    "$3a^2+5b^2-16ab+2bc-8ac$",
+    "$3a^2+5b^2-8ab+2bc-6ac$",
+    "$3a^2+5b^2-16ab-6ac$",
+    "$3a^2+5b^2-16ab+2bc-6ac$"
+   ],
+   "hi": [
+    "$3a^2+5b^2-16ab+2bc-8ac$",
+    "$3a^2+5b^2-8ab+2bc-6ac$",
+    "$3a^2+5b^2-16ab-6ac$",
+    "$3a^2+5b^2-16ab+2bc-6ac$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Algebra method and eliminate the other options.",
+   "keyConcept": "Algebra",
+   "en": "Expanding and subtracting gives $3a^2+5b^2-16ab+2bc-6ac$.",
+   "hi": "विस्तार करके घटाने पर $3a^2+5b^2-16ab+2bc-6ac$ मिलता है।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $x^2 - 3.2x + 1 = 0$ and x > 1, the value of $(x^2 - 1/x^2)$ is:",
+   "hi": "यदि $x^2 - 3.2x + 1 = 0$ और x > 1 है, तो $(x^2 - 1/x^2)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$16.8\\sqrt{0.39}$",
+    "$12.8\\sqrt{0.39}$",
+    "$16.8\\sqrt{0.32}$",
+    "$12.8\\sqrt{0.32}$"
+   ],
+   "hi": [
+    "$16.8\\sqrt{0.39}$",
+    "$12.8\\sqrt{0.39}$",
+    "$16.8\\sqrt{0.32}$",
+    "$12.8\\sqrt{0.32}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "x+1/x=3.2; x-1/x=√(3.2²-4)=√6.24; product = 3.2√6.24 = 12.8√0.39.",
+   "hi": "x+1/x=3.2; x-1/x=√(3.2²-4)=√6.24; गुणनफल = 12.8√0.39।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x^2 + y^2 + z^2 = 2(x + z - 1)$, then the value of $x^3 + y^3 + z^3$ is equal to:",
+   "hi": "यदि $x^2 + y^2 + z^2 = 2(x + z - 1)$ है, तो $x^3 + y^3 + z^3$ का मान बराबर है:"
+  },
+  "options": {
+   "en": [
+    "6",
+    "1",
+    "2",
+    "8"
+   ],
+   "hi": [
+    "6",
+    "1",
+    "2",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "(x-1)²+y²+(z-1)²=0 gives x=1,y=0,z=1; sum of cubes=2.",
+   "hi": "(x-1)²+y²+(z-1)²=0 से x=1,y=0,z=1; घनों का योग=2।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $4x^2 + y^2 = 40$ and xy = 6, then the value of 2x - y is:",
+   "hi": "यदि $4x^2 + y^2 = 40$ और xy = 6 है, तो 2x - y का मान है:"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "(2x-y)²=40-4×6=16, so 2x-y=4 (positive root as per options).",
+   "hi": "(2x-y)²=40-24=16, अतः 2x-y=4।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If a - b = 9 and ab = 20, then $a^2 + b^2$:",
+   "hi": "यदि a - b = 9 और ab = 20 है, तो $a^2 + b^2$:"
+  },
+  "options": {
+   "en": [
+    "111",
+    "115",
+    "121",
+    "118"
+   ],
+   "hi": [
+    "111",
+    "115",
+    "121",
+    "118"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "a²+b²=(a-b)²+2ab=81+40=121.",
+   "hi": "a²+b²=81+40=121।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $x + 1/x = 2$, then the value of $x^{11} + 1/x^{20}$ is:",
+   "hi": "यदि $x + 1/x = 2$ है, तो $x^{11} + 1/x^{20}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "2",
+    "7"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "2",
+    "7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "x=1, so value =1+1=2.",
+   "hi": "x=1, अतः मान=2।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $ax + by = 1$ and $bx + ay = 2ab/(a^2+b^2)$, then the value of x (in terms of a and b) is:",
+   "hi": "यदि $ax + by = 1$ और $bx + ay = 2ab/(a^2+b^2)$ है, तो x का मान (a और b के पदों में) है:"
+  },
+  "options": {
+   "en": [
+    "$2b/(a^2+b^2)$",
+    "$a/(a^2+b^2)$",
+    "$b/(a^2+b^2)$",
+    "$2a/(a^2+b^2)$"
+   ],
+   "hi": [
+    "$2b/(a^2+b^2)$",
+    "$a/(a^2+b^2)$",
+    "$b/(a^2+b^2)$",
+    "$2a/(a^2+b^2)$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Solving the linear system gives x=a/(a²+b²).",
+   "hi": "रैखिक निकाय हल करने पर x=a/(a²+b²)।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x + 3y = 6$, what is the value of $x^3 + 27y^3 + 54xy$?",
+   "hi": "यदि $x + 3y = 6$ है, तो $x^3 + 27y^3 + 54xy$ का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "264",
+    "258",
+    "216",
+    "220"
+   ],
+   "hi": [
+    "264",
+    "258",
+    "216",
+    "220"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "(x+3y)^3=x^3+27y^3+27xy(x+3y); with sum 6, expression=216.",
+   "hi": "(x+3y)^3 से व्यंजक=216।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{(381+119)^2+(381-119)^2}{(381)^2+(119)^2}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{(381+119)^2+(381-119)^2}{(381)^2+(119)^2}$"
+  },
+  "options": {
+   "en": [
+    "-1",
+    "-2",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "-1",
+    "-2",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Numerator=2(a²+b²), so value=2.",
+   "hi": "अंश=2(a²+b²), अतः मान=2।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The cost of 4 rings and 2 bangles of gold is ₹40,000. What is the cost of 10 rings and 5 bangles?",
+   "hi": "सोने की 4 अंगूठियों और 2 चूड़ियों की लागत ₹40,000 है। 10 अंगूठियों और 5 चूड़ियों की लागत क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹1,00,000",
+    "₹80,000",
+    "₹1,20,000",
+    "₹90,000"
+   ],
+   "hi": [
+    "₹1,00,000",
+    "₹80,000",
+    "₹1,20,000",
+    "₹90,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "10 rings+5 bangles = 2.5×(4 rings+2 bangles)=₹1,00,000.",
+   "hi": "2.5 गुना = ₹1,00,000।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify: $\\frac{(0.83)^3-(0.1)^3}{(0.83)^2+0.083+0.01} = ?$",
+   "hi": "सरल कीजिए: $\\frac{(0.83)^3-(0.1)^3}{(0.83)^2+0.083+0.01} = ?$"
+  },
+  "options": {
+   "en": [
+    "0.98",
+    "0.27",
+    "0.93",
+    "0.73"
+   ],
+   "hi": [
+    "0.98",
+    "0.27",
+    "0.93",
+    "0.73"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "a³-b³ over a²+ab+b² = a-b=0.73.",
+   "hi": "मान=0.73।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $x + \\frac{1}{x} = 2$, then find the value of $x^5 + \\frac{1}{x^5}$.",
+   "hi": "यदि $x + \\frac{1}{x} = 2$ है, तो $x^5 + \\frac{1}{x^5}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "x=1, so value=2.",
+   "hi": "x=1, अतः मान=2।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{(4.2)^3-0.008}{(4.2)^2+0.84+0.04}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{(4.2)^3-0.008}{(4.2)^2+0.84+0.04}$"
+  },
+  "options": {
+   "en": [
+    "4",
+    "-2",
+    "2",
+    "-4"
+   ],
+   "hi": [
+    "4",
+    "-2",
+    "2",
+    "-4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "a³-b³ over a²+ab+b²=a-b=4.2-0.2=4.",
+   "hi": "मान=4।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $p + q = 12$ and $pq = 14$, then find the value of $p^2 - pq + q^2$.",
+   "hi": "यदि $p + q = 12$ और $pq = 14$ है, तो $p^2 - pq + q^2$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "192",
+    "181",
+    "102",
+    "144"
+   ],
+   "hi": [
+    "192",
+    "181",
+    "102",
+    "144"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "(p+q)²-3pq=144-42=102.",
+   "hi": "मान=102।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $(y^2 + \\frac{1}{y^2}) = 167$ and $y > 0$, find the value of $(y + \\frac{1}{y})$.",
+   "hi": "यदि $(y^2 + \\frac{1}{y^2}) = 167$ और $y > 0$ है, तो $(y + \\frac{1}{y})$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "13",
+    "$-\\sqrt{165}$",
+    "$\\sqrt{165}$",
+    "-13"
+   ],
+   "hi": [
+    "13",
+    "$-\\sqrt{165}$",
+    "$\\sqrt{165}$",
+    "-13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "(y+1/y)²=169, positive root 13.",
+   "hi": "मान 13 है।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $\\frac{(x+3)^3+(x-3)^3}{x^2+27}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए। $\\frac{(x+3)^3+(x-3)^3}{x^2+27}$"
+  },
+  "options": {
+   "en": [
+    "3x",
+    "x",
+    "4x",
+    "2x"
+   ],
+   "hi": [
+    "3x",
+    "x",
+    "4x",
+    "2x"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Algebra",
+   "keyConcept": "Algebra",
+   "en": "Numerator=2x(x²+27), value=2x.",
+   "hi": "मान 2x है।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If a − b = 5 and ab = 24, find the value of a³ − b³.",
+   "hi": "यदि a − b = 5 और ab = 24 है, तो a³ − b³ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "455",
+    "485",
+    "385",
+    "360"
+   ],
+   "hi": [
+    "455",
+    "485",
+    "385",
+    "360"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$a^3-b^3=(a-b)^3+3ab(a-b)=125+360=485$.",
+   "hi": "$a^3-b^3=(a-b)^3+3ab(a-b)=125+360=485$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Simplify the expression: $\\frac{1}{8}\\left[\\frac{1}{b-1}-\\frac{1}{b+1}-\\frac{2}{b^2+1}-\\frac{4}{b^4+1}\\right]$",
+   "hi": "व्यंजक को सरल कीजिए: $\\frac{1}{8}\\left[\\frac{1}{b-1}-\\frac{1}{b+1}-\\frac{2}{b^2+1}-\\frac{4}{b^4+1}\\right]$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{b^8-1}$",
+    "$\\frac{8}{b^8+1}$",
+    "$\\frac{8}{b^8-1}$",
+    "$\\frac{1}{b^8+1}$"
+   ],
+   "hi": [
+    "$\\frac{1}{b^8-1}$",
+    "$\\frac{8}{b^8+1}$",
+    "$\\frac{8}{b^8-1}$",
+    "$\\frac{1}{b^8+1}$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "Combining successively: bracket $=8/(b^8-1)$; times $1/8$ gives $1/(b^8-1)$.",
+   "hi": "क्रमशः जोड़ने पर कोष्ठक $=8/(b^8-1)$; $1/8$ से गुणा करने पर $1/(b^8-1)$ मिलता है।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If a² + b² + c² = 160 and a + b + c = 16, find ab + bc + ca.",
+   "hi": "यदि a² + b² + c² = 160 और a + b + c = 16 है, तो ab + bc + ca ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "96",
+    "84",
+    "48",
+    "42"
+   ],
+   "hi": [
+    "96",
+    "84",
+    "48",
+    "42"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$256=160+2(ab+bc+ca)\\Rightarrow ab+bc+ca=48$.",
+   "hi": "$256=160+2(ab+bc+ca)\\Rightarrow ab+bc+ca=48$।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If (d + e + f) = 14, (d² + e² + f²) = 96, then find the value of (de + ef + fd).",
+   "hi": "यदि (d + e + f) = 14, (d² + e² + f²) = 96 है, तो (de + ef + fd) का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "75",
+    "25",
+    "50",
+    "100"
+   ],
+   "hi": [
+    "75",
+    "25",
+    "50",
+    "100"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$196=96+2(de+ef+fd)\\Rightarrow de+ef+fd=50$.",
+   "hi": "$196=96+2(de+ef+fd)\\Rightarrow de+ef+fd=50$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If g = (2 − √3), what will be the value of (g³ − 1/g³)?",
+   "hi": "यदि g = (2 − √3) है, तो (g³ − 1/g³) का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "−30√3",
+    "52",
+    "30√3",
+    "−52"
+   ],
+   "hi": [
+    "−30√3",
+    "52",
+    "30√3",
+    "−52"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$1/g=2+\\sqrt3$, $g-1/g=-2\\sqrt3$; cube difference $=(-2\\sqrt3)^3+3(-2\\sqrt3)=-30\\sqrt3$.",
+   "hi": "$1/g=2+\\sqrt3$, $g-1/g=-2\\sqrt3$; घनों का अंतर $=(-2\\sqrt3)^3+3(-2\\sqrt3)=-30\\sqrt3$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the expression: (2x + 13 − y)(2x − 13 − y)",
+   "hi": "व्यंजक को सरल कीजिए: (2x + 13 − y)(2x − 13 − y)"
+  },
+  "options": {
+   "en": [
+    "4x² − y² − 4xy − 169",
+    "4x² + y² + 4xy − 169",
+    "4x² + y² − 4xy − 169",
+    "4x² + y² − 4xy + 169"
+   ],
+   "hi": [
+    "4x² − y² − 4xy − 169",
+    "4x² + y² + 4xy − 169",
+    "4x² + y² − 4xy − 169",
+    "4x² + y² − 4xy + 169"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$=(2x-y)^2-13^2=4x^2+y^2-4xy-169$.",
+   "hi": "$=(2x-y)^2-13^2=4x^2+y^2-4xy-169$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simplify $(3x-2y)(3x+2y)(9x^2+4y^2)$.",
+   "hi": "सरल कीजिए $(3x-2y)(3x+2y)(9x^2+4y^2)$।"
+  },
+  "options": {
+   "en": [
+    "$81x^4+16y^4$",
+    "$81y^4-16x^4$",
+    "$81y^4+16x^4$",
+    "$81x^4-16y^4$"
+   ],
+   "hi": [
+    "$81x^4+16y^4$",
+    "$81y^4-16x^4$",
+    "$81y^4+16x^4$",
+    "$81x^4-16y^4$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$(9x^2-4y^2)(9x^2+4y^2)=81x^4-16y^4$.",
+   "hi": "$(9x^2-4y^2)(9x^2+4y^2)=81x^4-16y^4$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Simply the given expression: $(5p+3q)(5p-3q)$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए: $(5p+3q)(5p-3q)$"
+  },
+  "options": {
+   "en": [
+    "$25p^2-9q^2+30pq$",
+    "$25p^2-9q^2$",
+    "$25p^2+9q^2$",
+    "$25p^2+9q^2-30pq$"
+   ],
+   "hi": [
+    "$25p^2-9q^2+30pq$",
+    "$25p^2-9q^2$",
+    "$25p^2+9q^2$",
+    "$25p^2+9q^2-30pq$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "Difference of squares: $25p^2-9q^2$.",
+   "hi": "वर्गों का अंतर: $25p^2-9q^2$।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $p^2-4p-1=0$, then the value of $p^2+3p+\\frac{1}{p^2}-\\frac{3}{p}$ is:",
+   "hi": "यदि $p^2-4p-1=0$ है, तो $p^2+3p+\\frac{1}{p^2}-\\frac{3}{p}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "40",
+    "50",
+    "65",
+    "30"
+   ],
+   "hi": [
+    "40",
+    "50",
+    "65",
+    "30"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$p-1/p=4$; expression $=(p-1/p)^2+2+3(p-1/p)=16+2+12=30$.",
+   "hi": "$p-1/p=4$; व्यंजक $=(p-1/p)^2+2+3(p-1/p)=16+2+12=30$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression and find the value for x = −1. $\\frac{10x^2+5x+2xy+y}{5x+y}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए और x = −1 के लिए मान ज्ञात कीजिए। $\\frac{10x^2+5x+2xy+y}{5x+y}$"
+  },
+  "options": {
+   "en": [
+    "−1",
+    "0",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "−1",
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "Numerator $=(5x+y)(2x+1)$; value at $x=-1$ is $-1$.",
+   "hi": "अंश $=(5x+y)(2x+1)$; $x=-1$ पर मान $-1$ है।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the expression: $\\frac{a+b}{a-b}\\div\\frac{(a+b)^2}{(a^2-b^2)}$",
+   "hi": "व्यंजक को सरल कीजिए: $\\frac{a+b}{a-b}\\div\\frac{(a+b)^2}{(a^2-b^2)}$"
+  },
+  "options": {
+   "en": [
+    "−1",
+    "(a + b)",
+    "0",
+    "1"
+   ],
+   "hi": [
+    "−1",
+    "(a + b)",
+    "0",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$\\frac{a+b}{a-b}\\times\\frac{(a-b)(a+b)}{(a+b)^2}=1$.",
+   "hi": "$\\frac{a+b}{a-b}\\times\\frac{(a-b)(a+b)}{(a+b)^2}=1$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(y^2+\\frac{1}{y^2})=74$ and $y>1$, find the value of $(y-\\frac{1}{y})$.",
+   "hi": "यदि $(y^2+\\frac{1}{y^2})=74$ और $y>1$ है, तो $(y-\\frac{1}{y})$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$6\\sqrt2$",
+    "$-2\\sqrt{19}$",
+    "$2\\sqrt{19}$",
+    "$-6\\sqrt2$"
+   ],
+   "hi": [
+    "$6\\sqrt2$",
+    "$-2\\sqrt{19}$",
+    "$2\\sqrt{19}$",
+    "$-6\\sqrt2$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$(y-1/y)^2=74-2=72$; positive $6\\sqrt2$.",
+   "hi": "$(y-1/y)^2=74-2=72$; धनात्मक $6\\sqrt2$।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $3x-2y=3$ and $xy=9$, then find the value of $3x+2y$.",
+   "hi": "यदि $3x-2y=3$ और $xy=9$ है, तो $3x+2y$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "16",
+    "13",
+    "14",
+    "15"
+   ],
+   "hi": [
+    "16",
+    "13",
+    "14",
+    "15"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "$(3x+2y)^2=(3x-2y)^2+24xy=9+216=225$; value 15.",
+   "hi": "$(3x+2y)^2=(3x-2y)^2+24xy=9+216=225$; मान 15।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If $px+qy=1$ and $qx+py=\\frac{2pq}{p^2+q^2}$, then $(x^2+y^2)(p^2+q^2)$ is equal to:",
+   "hi": "यदि $px+qy=1$ और $qx+py=\\frac{2pq}{p^2+q^2}$ है, तो $(x^2+y^2)(p^2+q^2)$ बराबर है:"
+  },
+  "options": {
+   "en": [
+    "2",
+    "3",
+    "0",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "3",
+    "0",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Algebra concept step by step and verify against the options.",
+   "keyConcept": "Algebra",
+   "en": "Square and add given equations to get value 1.",
+   "hi": "दिए गए समीकरणों का वर्ग करके जोड़ने पर मान 1 मिलता है।"
+  }
+ }
+]

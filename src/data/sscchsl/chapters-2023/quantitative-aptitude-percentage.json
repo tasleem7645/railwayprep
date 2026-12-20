@@ -1,0 +1,1815 @@
+[
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Bhushan's monthly income is ₹45,000 and his monthly expenditure is ₹33,000. If his monthly income is increased by 22% while monthly expenditure is increased by 11%, then what is his new monthly savings (in ₹)?",
+   "hi": "भूषण की मासिक आय ₹45,000 है और उसका मासिक व्यय ₹33,000 है। यदि उसकी मासिक आय 22% बढ़ जाती है जबकि मासिक व्यय 11% बढ़ जाता है, तो उसकी नई मासिक बचत (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "18,270",
+    "18,690",
+    "18,000",
+    "19,000"
+   ],
+   "hi": [
+    "18,270",
+    "18,690",
+    "18,000",
+    "19,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept and check each option against the question.",
+   "keyConcept": "Percentage",
+   "en": "New income $45000\\times1.22=54900$; new expenditure $33000\\times1.11=36630$; savings ₹18,270.",
+   "hi": "नई आय $45000\\times1.22=54900$; नया व्यय $33000\\times1.11=36630$; बचत ₹18,270।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If the price of a movie ticket increased by $12\\frac{1}{2}\\%$ and the sale of tickets also increased by $8\\frac{1}{2}\\%$, then find % change in income.",
+   "hi": "यदि मूवी टिकट की कीमत $12\\frac{1}{2}\\%$ बढ़ गई और टिकटों की बिक्री भी $8\\frac{1}{2}\\%$ बढ़ गई, तो आय में % परिवर्तन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "21.875%",
+    "22.6750%",
+    "20.675%",
+    "22.0625%"
+   ],
+   "hi": [
+    "21.875%",
+    "22.6750%",
+    "20.675%",
+    "22.0625%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Percentage concept and check each option against the question.",
+   "keyConcept": "Percentage",
+   "en": "Income factor $=1.125\\times1.085=1.220625$, an increase of 22.0625%.",
+   "hi": "आय गुणक $=1.125\\times1.085=1.220625$, अर्थात 22.0625% वृद्धि।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Two years ago, the population of a small town was 60,000. It increased by 5% in the first year, but due to the pandemic, it decreased by 10% in the second year. What is its present population (after the end of 2 years)?",
+   "hi": "दो वर्ष पहले एक छोटे कस्बे की जनसंख्या 60,000 थी। पहले वर्ष में यह 5% बढ़ी, लेकिन महामारी के कारण दूसरे वर्ष में 10% घट गई। इसकी वर्तमान जनसंख्या (2 वर्षों के अंत के बाद) क्या है?"
+  },
+  "options": {
+   "en": [
+    "56,700",
+    "56,900",
+    "3300",
+    "55,700"
+   ],
+   "hi": [
+    "56,700",
+    "56,900",
+    "3300",
+    "55,700"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept and check each option against the question.",
+   "keyConcept": "Percentage",
+   "en": "$60000\\times1.05\\times0.90=56,700$.",
+   "hi": "$60000\\times1.05\\times0.90=56,700$।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The population of a village was 12,000 two years ago. If it increased by 2.5% and 3%, respectively, in the last two years, then what is the present population of the village?",
+   "hi": "दो वर्ष पहले गाँव की जनसंख्या 12,000 थी। यदि पिछले दो वर्षों में यह क्रमशः 2.5% और 3% बढ़ी, तो गाँव की वर्तमान जनसंख्या क्या है?"
+  },
+  "options": {
+   "en": [
+    "12,669",
+    "12,607",
+    "12,652",
+    "12,731"
+   ],
+   "hi": [
+    "12,669",
+    "12,607",
+    "12,652",
+    "12,731"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept and check each option against the question.",
+   "keyConcept": "Percentage",
+   "en": "$12000\\times1.025\\times1.03=12,669$.",
+   "hi": "$12000\\times1.025\\times1.03=12,669$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In April 2019, Dinesh purchased a new car for ₹7,00,000 and sold it in April 2022 at its depreciated cost. If the rate of depreciation in the first year is 20%, 15% in the second year and 10% every year thereafter, what amount of money will Dinesh get as the selling price?",
+   "hi": "अप्रैल 2019 में दिनेश ने ₹7,00,000 में नई कार खरीदी और अप्रैल 2022 में उसे अवमूल्यित लागत पर बेच दिया। यदि पहले वर्ष में अवमूल्यन दर 20%, दूसरे वर्ष 15% और उसके बाद हर वर्ष 10% है, तो दिनेश को विक्रय मूल्य के रूप में कितनी राशि मिलेगी?"
+  },
+  "options": {
+   "en": [
+    "₹4,28,400",
+    "₹4,28,600",
+    "₹4,68,400",
+    "₹5,28,400"
+   ],
+   "hi": [
+    "₹4,28,400",
+    "₹4,28,600",
+    "₹4,68,400",
+    "₹5,28,400"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept and check each option against the question.",
+   "keyConcept": "Percentage",
+   "en": "Value $=700000\\times0.80\\times0.85\\times0.90=₹4,28,400$.",
+   "hi": "मूल्य $=700000\\times0.80\\times0.85\\times0.90=₹4,28,400$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a village election between three candidates, 80% of the voters cast their votes, out of which 3% votes were declared invalid. The winning candidate got 42,680 votes which were 55% of the total valid votes. Find the number of valid votes received by the candidate who stood third, given that he received only 10% of the total valid votes.",
+   "hi": "तीन उम्मीदवारों के बीच गाँव के चुनाव में 80% मतदाताओं ने मत डाले, जिनमें से 3% मत अवैध घोषित किए गए। विजयी उम्मीदवार को 42,680 मत मिले जो कुल वैध मतों के 55% थे। तीसरे स्थान पर रहे उम्मीदवार को मिले वैध मतों की संख्या ज्ञात कीजिए, यदि उसे कुल वैध मतों के केवल 10% मिले।"
+  },
+  "options": {
+   "en": [
+    "7760",
+    "7700",
+    "7670",
+    "7680"
+   ],
+   "hi": [
+    "7760",
+    "7700",
+    "7670",
+    "7680"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept and check each option against the question.",
+   "keyConcept": "Percentage",
+   "en": "Valid votes $=42680\\div0.55=77600$; third candidate got 10% = 7760.",
+   "hi": "वैध मत $=42680\\div0.55=77600$; तीसरे उम्मीदवार को 10% = 7760 मिले।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A person, who spends 68% of his monthly income, is able to save ₹14,720 per month. Find his total expenses.",
+   "hi": "एक व्यक्ति, जो अपनी मासिक आय का 68% खर्च करता है, प्रति माह ₹14,720 बचाता है। उसका कुल खर्च ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹46,000",
+    "₹38,210",
+    "₹31,280",
+    "₹42,400"
+   ],
+   "hi": [
+    "₹46,000",
+    "₹38,210",
+    "₹31,280",
+    "₹42,400"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Income and Expenditure",
+   "en": "Saving 32%=14720, income=46000; expenses=68% of 46000=31280.",
+   "hi": "बचत 32%=14720, आय=46000; खर्च=31280।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A total of 7,50,000 voters participated in an election. A candidate received 3,82,500 votes which was 60% of the total valid votes. What was the percentage of invalid votes in the election?",
+   "hi": "एक चुनाव में कुल 7,50,000 मतदाताओं ने भाग लिया। एक उम्मीदवार को 3,82,500 मत मिले जो कुल वैध मतों का 60% था। चुनाव में अवैध मतों का प्रतिशत क्या था?"
+  },
+  "options": {
+   "en": [
+    "15%",
+    "20%",
+    "12%",
+    "18%"
+   ],
+   "hi": [
+    "15%",
+    "20%",
+    "12%",
+    "18%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Election Votes",
+   "en": "Valid votes=382500/0.6=637500; invalid=112500=15% of 750000.",
+   "hi": "वैध मत=637500; अवैध=112500=15%。"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Prakash spends 27% of his salary on children's education and donates 4% to a trust in a particular month. He spends ₹3,038 on these two heads, then his total salary for that month is:",
+   "hi": "प्रकाश एक विशेष महीने में अपने वेतन का 27% बच्चों की शिक्षा पर खर्च करता है और 4% एक ट्रस्ट को दान करता है। वह इन दो मदों पर ₹3,038 खर्च करता है, तो उस महीने का उसका कुल वेतन है:"
+  },
+  "options": {
+   "en": [
+    "₹4,402",
+    "₹9,800",
+    "₹11,251",
+    "₹13,200"
+   ],
+   "hi": [
+    "₹4,402",
+    "₹9,800",
+    "₹11,251",
+    "₹13,200"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "31% of salary=3038, salary=9800.",
+   "hi": "वेतन का 31%=3038, वेतन=9800।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $(2^2+4)^2\\times(3-5)+20\\%$ of $400+x\\%$ of $30=30\\%$ of $30$, find the value of x.",
+   "hi": "यदि $(2^2+4)^2\\times(3-5)+400$ का $20\\%+30$ का $x\\%=30$ का $30\\%$ है, तो x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "150",
+    "120",
+    "190",
+    "160"
+   ],
+   "hi": [
+    "150",
+    "120",
+    "190",
+    "160"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "64×(-2)+80+0.3x=9 gives x=190.",
+   "hi": "-128+80+0.3x=9 से x=190।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A student who scores 20% marks in an examination fails by 30 marks. But another student who scores 32% marks gets 42 marks more than the marks required to pass. Find the maximum marks.",
+   "hi": "एक परीक्षा में 20% अंक प्राप्त करने वाला एक छात्र 30 अंकों से अनुत्तीर्ण हो जाता है। परंतु एक अन्य छात्र जो 32% अंक प्राप्त करता है, उत्तीर्ण होने के लिए आवश्यक अंकों से 42 अंक अधिक प्राप्त करता है। अंकों की अधिकतम संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "600",
+    "700",
+    "500",
+    "400"
+   ],
+   "hi": [
+    "600",
+    "700",
+    "500",
+    "400"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Difference 12% of maximum marks = 30+42=72, so maximum = 600.",
+   "hi": "अधिकतम अंकों का 12% = 30+42=72, अतः अधिकतम अंक = 600।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man spent 30% of his monthly income on rent. He spent 15% of the remaining amount on food. 35% of the amount now left was used for all other expenses. If ₹1,62,435 was left with him, then his monthly income was:",
+   "hi": "एक व्यक्ति ने अपनी मासिक आय का 30% किराए पर खर्च किया। शेष राशि का 15% भोजन पर खर्च किया। अब बची राशि का 35% अन्य खर्चों में उपयोग हुआ। यदि उसके पास ₹1,62,435 बचे, तो उसकी मासिक आय थी:"
+  },
+  "options": {
+   "en": [
+    "₹4,80,000",
+    "₹4,20,000",
+    "₹3,60,000",
+    "₹5,40,000"
+   ],
+   "hi": [
+    "₹4,80,000",
+    "₹4,20,000",
+    "₹3,60,000",
+    "₹5,40,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Left fraction $0.7\\times0.85\\times0.65=0.38675$; income $=162435/0.38675=₹4,20,000$.",
+   "hi": "शेष भिन्न $0.7\\times0.85\\times0.65=0.38675$; आय $=162435/0.38675=₹4,20,000$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A man invests ₹44,000 in some shares in the ratio 1 : 4 : 5 which pay dividends of 10%, 15% and 25% on his investment for one year, respectively. His total dividend income is:",
+   "hi": "एक व्यक्ति ₹44,000 कुछ शेयरों में 1 : 4 : 5 अनुपात में निवेश करता है जो एक वर्ष के लिए क्रमशः 10%, 15% और 25% लाभांश देते हैं। उसकी कुल लाभांश आय है:"
+  },
+  "options": {
+   "en": [
+    "₹7,850",
+    "₹8,580",
+    "₹7,970",
+    "₹8,510"
+   ],
+   "hi": [
+    "₹7,850",
+    "₹8,580",
+    "₹7,970",
+    "₹8,510"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Parts 4400,17600,22000; dividends 440+2640+5500=₹8,580.",
+   "hi": "भाग 4400,17600,22000; लाभांश 440+2640+5500=₹8,580।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Rumi saved 20% income. Income up 30%, expenditure up 40%, nominal savings down ₹750. Initial income?",
+   "hi": "रूमी आय का 20% बचाती थी। आय 30% बढ़ी, व्यय 40% बढ़ा, बचत ₹750 घटी। प्रारंभिक आय?"
+  },
+  "options": {
+   "en": [
+    "36,000",
+    "37,500",
+    "35,000",
+    "38,500"
+   ],
+   "hi": [
+    "36,000",
+    "37,500",
+    "35,000",
+    "38,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Let income 100, savings fall 2% =750, income ₹37,500.",
+   "hi": "आय 100 मानें, बचत 2% घटी=750, आय ₹37,500।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Harsha's expenditure is 45% of her income. If the income from the next month is increased by 15% and the amount she saved each month remains the same, then find the percentage increase in her expenditure (rounded off to 2 decimal places).",
+   "hi": "हर्षा का व्यय उसकी आय का 45% है। यदि अगले महीने से आय में 15% की वृद्धि होती है और उसके द्वारा प्रत्येक महीने बचाई गई राशि समान रहती है, तो उसके व्यय में प्रतिशत वृद्धि ज्ञात कीजिए (2 दशमलव स्थानों तक पूर्णांकित)।"
+  },
+  "options": {
+   "en": [
+    "33.33%",
+    "15.00%",
+    "45.00%",
+    "27.50%"
+   ],
+   "hi": [
+    "33.33%",
+    "15.00%",
+    "45.00%",
+    "27.50%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Income and Expenditure",
+   "en": "Income 100 to 115, saving 55 fixed, expenditure 45 to 60: increase 15/45 = 33.33%.",
+   "hi": "आय 100 से 115, बचत 55 स्थिर, व्यय 45 से 60: वृद्धि 15/45 = 33.33%।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Raman spends 75% of his income. If his income increases by 20% and expenditure also increases by 10%, then by what per cent will Raman's savings increase?",
+   "hi": "रमन अपनी आय का 75% खर्च करता है। यदि उसकी आय 20% बढ़ती है और व्यय भी 10% बढ़ता है, तो रमन की बचत कितने प्रतिशत बढ़ेगी?"
+  },
+  "options": {
+   "en": [
+    "35%",
+    "40%",
+    "50%",
+    "45%"
+   ],
+   "hi": [
+    "35%",
+    "40%",
+    "50%",
+    "45%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Income Expenditure",
+   "en": "Income100→120, exp75→82.5, saving25→37.5 =50% increase.",
+   "hi": "बचत 25 से 37.5, 50% वृद्धि।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A spends 68% of his monthly income. If A's monthly income increases by 25% and his monthly saving increases by 15%, then the percentage increase in his monthly expenditure will be:",
+   "hi": "A अपनी मासिक आय का 68% खर्च करता है। यदि A की मासिक आय 25% बढ़ जाए और मासिक बचत 15% बढ़ जाए, तो मासिक व्यय में प्रतिशत वृद्धि होगी:"
+  },
+  "options": {
+   "en": [
+    "$27\\frac{13}{17}$%",
+    "$29\\frac{12}{17}$%",
+    "$33\\frac7{17}$%",
+    "$31\\frac6{17}$%"
+   ],
+   "hi": [
+    "$27\\frac{13}{17}$%",
+    "$29\\frac{12}{17}$%",
+    "$33\\frac7{17}$%",
+    "$31\\frac6{17}$%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Percentage concept and eliminate other options.",
+   "keyConcept": "Income and Expenditure",
+   "en": "Income 100→125, saving 32→36.8, expenditure 68→88.2; increase 20.2/68×100=$29\\frac{12}{17}$%.",
+   "hi": "आय 100→125, बचत 32→36.8, व्यय 68→88.2; वृद्धि 20.2/68×100=$29\\frac{12}{17}$%।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Ravi initially had a certain number of chocolates, while Bhanu initially had 80% of the number of chocolates that Ravi initially had. Ravi gave 10% of his chocolates to his sister while Bhanu received from his uncle another 35% of the number of chocolates he initially had. If Bhanu finally had 54 chocolates, how many chocolates did Ravi give to his sister?",
+   "hi": "रवि के पास प्रारंभ में कुछ चॉकलेट थीं, जबकि भानु के पास रवि की प्रारंभिक चॉकलेटों का 80% था। रवि ने अपनी 10% चॉकलेट बहन को दीं जबकि भानु को चाचा से अपनी प्रारंभिक चॉकलेटों का और 35% मिला। यदि अंत में भानु के पास 54 चॉकलेट थीं, तो रवि ने बहन को कितनी चॉकलेट दीं?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "6",
+    "5",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "6",
+    "5",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Percentage concept and eliminate other options.",
+   "keyConcept": "Percentage",
+   "en": "Bhanu final =0.8x×1.35=1.08x=54, x=50; Ravi gave 10%=5.",
+   "hi": "भानु अंतिम=0.8x×1.35=54, x=50; रवि ने 10%=5 दीं।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Aastha spends 15% of her total income on travelling and 20% of the rest income on food and then donates ₹380 and after that, she saves ₹2,000. Find her total income (in ₹).",
+   "hi": "आस्था अपनी कुल आय का 15% यात्रा पर और शेष का 20% भोजन पर खर्च करती है, फिर ₹380 दान करती है और ₹2,000 बचाती है। कुल आय (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "3,500",
+    "3,650",
+    "3,800",
+    "3,600"
+   ],
+   "hi": [
+    "3,500",
+    "3,650",
+    "3,800",
+    "3,600"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept and eliminate other options.",
+   "keyConcept": "Income and Expenditure",
+   "en": "Remaining fraction 0.85×0.80=0.68; 0.68x=2380, x=3500.",
+   "hi": "शेष भाग 0.68; 0.68x=2380, x=3500।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two years ago, the population of the city was 5,00,000. If the annual birth rate and the annual death rate are 6% and 3%, respectively, what is the present population of the city?",
+   "hi": "दो वर्ष पहले शहर की जनसंख्या 5,00,000 थी। वार्षिक जन्म दर 6% और मृत्यु दर 3% है, तो वर्तमान जनसंख्या क्या है?"
+  },
+  "options": {
+   "en": [
+    "536440",
+    "580440",
+    "530450",
+    "540550"
+   ],
+   "hi": [
+    "536440",
+    "580440",
+    "530450",
+    "540550"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Percentage concept and eliminate other options.",
+   "keyConcept": "Population Growth",
+   "en": "Net growth 3% yearly: 500000×1.03²=530450.",
+   "hi": "शुद्ध वृद्धि 3%; 500000×1.0609=530450।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A person spent 12% of his salary on groceries, 8% on medicines, 20% on children's school fee and he had a balance of ₹36,000. Find his salary.",
+   "hi": "एक व्यक्ति वेतन का 12% किराना, 8% दवा, 20% स्कूल फीस पर खर्च करता है और ₹36,000 शेष रहता है। वेतन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹56,000",
+    "₹54,000",
+    "₹60,000",
+    "₹66,000"
+   ],
+   "hi": [
+    "₹56,000",
+    "₹54,000",
+    "₹60,000",
+    "₹66,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Percentage concept and eliminate other options.",
+   "keyConcept": "Income and Expenditure",
+   "en": "Balance 60%=36000, salary 60000.",
+   "hi": "शेष 60%=36000, वेतन 60000।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The population of a village in 2019 was 30,000. The increase in population rate was 15% and 25%, respectively, from the year 2019 to 2020 and 2020 to 2021. What was the population in the year 2021?",
+   "hi": "गाँव जनसंख्या 2019 में 30,000 थी। वृद्धि दर 15% और 25% रही। 2021 जनसंख्या क्या थी?"
+  },
+  "options": {
+   "en": [
+    "42,000",
+    "42,325",
+    "42,523",
+    "43,125"
+   ],
+   "hi": [
+    "42,000",
+    "42,325",
+    "42,523",
+    "43,125"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Percentage concept and eliminate other options.",
+   "keyConcept": "Population Growth",
+   "en": "30000×1.15×1.25=43125.",
+   "hi": "30000×1.4375=43125।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Lakshita purchased a sofa set at a discount of 25%. As per her calculations, she noticed that if she would have not been given this discount, she would have paid ₹22,400 more as the cost of this sofa set. How much did Lakshita pay for the sofa set?",
+   "hi": "लक्षिता ने 25% छूट पर एक सोफा सेट खरीदा। उसकी गणना के अनुसार, यदि उसे यह छूट न मिली होती, तो उसे सोफा सेट की लागत के रूप में ₹22,400 अधिक देने पड़ते। लक्षिता ने सोफा सेट के लिए कितना भुगतान किया?"
+  },
+  "options": {
+   "en": [
+    "₹22,400",
+    "₹33,600",
+    "₹67,200",
+    "₹67,000"
+   ],
+   "hi": [
+    "₹22,400",
+    "₹33,600",
+    "₹67,200",
+    "₹67,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "25% of marked price is ₹22,400, so marked price is ₹89,600 and she paid 75% of it, ₹67,200.",
+   "hi": "अंकित मूल्य का 25% ₹22,400 है, अतः अंकित मूल्य ₹89,600 है और उसने इसका 75%, ₹67,200 दिया।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Deepak starts a business with a capital of ₹1,60,000. He incurs a loss of 10% during the first year. But he makes a profit of 5% during the second year on his remaining investment. Finally, he makes a profit of 25% on his new capital during the third year. Find his total profit at the end of three years.",
+   "hi": "दीपक ₹1,60,000 की पूंजी से व्यवसाय शुरू करता है। पहले वर्ष में उसे 10% हानि होती है। लेकिन दूसरे वर्ष में शेष निवेश पर 5% लाभ होता है। अंत में, तीसरे वर्ष में नई पूंजी पर 25% लाभ होता है। तीन वर्षों के अंत में उसका कुल लाभ ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "₹29,500",
+    "₹29,000",
+    "₹28,000",
+    "₹28,500"
+   ],
+   "hi": [
+    "₹29,500",
+    "₹29,000",
+    "₹28,000",
+    "₹28,500"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "$160000\\times0.9\\times1.05\\times1.25=189000$; profit $=₹29,000$.",
+   "hi": "$160000\\times0.9\\times1.05\\times1.25=189000$; लाभ $=₹29,000$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A number first increased by 8% and then decreased by 3% to get 2619. What is 5% of that number?",
+   "hi": "एक संख्या पहले 8% बढ़ाई जाती है और फिर 3% घटाई जाती है जिससे 2619 मिलता है। उस संख्या का 5% क्या है?"
+  },
+  "options": {
+   "en": [
+    "125",
+    "135",
+    "130",
+    "140"
+   ],
+   "hi": [
+    "125",
+    "135",
+    "130",
+    "140"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "Number $=2619/(1.08\\times0.97)=2500$; 5% is 125.",
+   "hi": "संख्या $=2619/(1.08\\times0.97)=2500$; 5% = 125।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "What is a single discount equivalent to the three successive discounts of 20%, 25% and 20%?",
+   "hi": "20%, 25% और 20% की तीन क्रमिक छूटों के समतुल्य एकल छूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "38%",
+    "42%",
+    "52%",
+    "58%"
+   ],
+   "hi": [
+    "38%",
+    "42%",
+    "52%",
+    "58%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "Payable fraction $0.8\\times0.75\\times0.8=0.48$, discount 52%.",
+   "hi": "देय भाग $0.8\\times0.75\\times0.8=0.48$, छूट 52%।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Two candidates A and B contested in an election. 80% of the voters cast their votes, out of which 2% of the votes were invalid. A got 9,408 votes which was 60% of the valid votes. Find the total number of voters.",
+   "hi": "दो उम्मीदवार A और B चुनाव में खड़े हुए। 80% मतदाताओं ने मत डाले, जिनमें से 2% मत अवैध थे। A को 9,408 मत मिले जो वैध मतों का 60% था। कुल मतदाताओं की संख्या ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "12,000",
+    "22,000",
+    "20,000",
+    "21,000"
+   ],
+   "hi": [
+    "12,000",
+    "22,000",
+    "20,000",
+    "21,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "Valid votes $=9408/0.6=15680$; cast $=16000$; total voters $=20000$.",
+   "hi": "वैध मत $=9408/0.6=15680$; डाले गए मत $=16000$; कुल मतदाता $=20000$।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A bookseller gives 7 books free on buying 13 books. Find the percentage of discount given to the customer's.",
+   "hi": "एक पुस्तक विक्रेता 13 पुस्तकें खरीदने पर 7 पुस्तकें मुफ़्त देता है। ग्राहक को दी गई छूट का प्रतिशत ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "25%",
+    "20%",
+    "35%",
+    "30%"
+   ],
+   "hi": [
+    "25%",
+    "20%",
+    "35%",
+    "30%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "Discount $=7/(13+7)\\times100=35\\%$.",
+   "hi": "छूट $=7/(13+7)\\times100=35\\%$।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If four-fifths of five-sixths of one-eighth of a certain number is 4365, what is 65% of the number?",
+   "hi": "यदि किसी संख्या के एक-आठवें भाग के पाँच-छठे भाग के चार-पाँचवें भाग का मान 4365 है, तो संख्या का 65% क्या है?"
+  },
+  "options": {
+   "en": [
+    "36,375",
+    "53,280",
+    "34,047",
+    "52,380"
+   ],
+   "hi": [
+    "36,375",
+    "53,280",
+    "34,047",
+    "52,380"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "Fraction is $1/12$, number $=52380$; $65\\%=34047$.",
+   "hi": "भिन्न $1/12$ है, संख्या $=52380$; $65\\%=34047$।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The population of a city was 12,50,000 in the year 2010. It increased at the rate of 2% per annum during the years 2011 and 2012. In the year 2013, it decreased by 1%. Find the population of the city at the end of 2013.",
+   "hi": "एक शहर की जनसंख्या 2010 में 12,50,000 थी। 2011 और 2012 में यह 2% वार्षिक दर से बढ़ी। 2013 में यह 1% घटी। 2013 के अंत में शहर की जनसंख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1,28,54,952",
+    "13,50,000",
+    "13,87,495",
+    "12,87,495"
+   ],
+   "hi": [
+    "1,28,54,952",
+    "13,50,000",
+    "13,87,495",
+    "12,87,495"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Percentage method and eliminate the other options.",
+   "keyConcept": "Percentage",
+   "en": "$1250000\\times1.02^2\\times0.99=12,87,495$.",
+   "hi": "$1250000\\times1.02^2\\times0.99=12,87,495$।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A shopkeeper allows a 10% trade discount and a 10% cash discount. If the marked price is ₹1,000, then the selling price is:",
+   "hi": "एक दुकानदार 10% व्यापार छूट और 10% नकद छूट देता है। यदि अंकित मूल्य ₹1,000 है, तो विक्रय मूल्य है:"
+  },
+  "options": {
+   "en": [
+    "₹900",
+    "₹850",
+    "₹810",
+    "₹920"
+   ],
+   "hi": [
+    "₹900",
+    "₹850",
+    "₹810",
+    "₹920"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "1000×0.9×0.9=₹810.",
+   "hi": "1000×0.9×0.9=₹810।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The population of a city increases compounded by 10% annually. The present population of this city is 1,33,100. What was the population of the city 2 years ago?",
+   "hi": "एक शहर की जनसंख्या वार्षिक 10% चक्रवृद्धि दर से बढ़ती है। इस शहर की वर्तमान जनसंख्या 1,33,100 है। 2 वर्ष पहले शहर की जनसंख्या क्या थी?"
+  },
+  "options": {
+   "en": [
+    "1,01,000",
+    "1,10,000",
+    "1,21,000",
+    "1,00,000"
+   ],
+   "hi": [
+    "1,01,000",
+    "1,10,000",
+    "1,21,000",
+    "1,00,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "133100/1.21=1,10,000.",
+   "hi": "133100/1.21=1,10,000।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "On an item having a marked price of ₹500, Ravi was offered successive discounts of 36% and 5%, respectively, while Prabhat was offered a single discount of 40%. Who paid more for the item and by how much?",
+   "hi": "₹500 अंकित मूल्य वाली वस्तु पर, रवि को क्रमशः 36% और 5% की क्रमिक छूट दी गई, जबकि प्रभात को 40% की एकल छूट दी गई। वस्तु के लिए किसने अधिक भुगतान किया और कितना?"
+  },
+  "options": {
+   "en": [
+    "Ravi, ₹4",
+    "Prabhat, ₹5",
+    "Ravi, ₹5",
+    "Prabhat, ₹4"
+   ],
+   "hi": [
+    "रवि, ₹4",
+    "प्रभात, ₹5",
+    "रवि, ₹5",
+    "प्रभात, ₹4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Ravi pays 500×0.64×0.95=304; Prabhat pays 300; Ravi ₹4 more.",
+   "hi": "रवि 304 देता है; प्रभात 300; रवि ₹4 अधिक।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "An item was sold at ₹5,474 after two successive discounts of 12.5% and 8% were offered on its Marked Price. What was the Marked Price (in ₹) of the item?",
+   "hi": "एक वस्तु उसके अंकित मूल्य पर 12.5% और 8% की दो क्रमिक छूटों के बाद ₹5,474 में बेची गई। वस्तु का अंकित मूल्य (₹ में) क्या था?"
+  },
+  "options": {
+   "en": [
+    "6,750",
+    "7,000",
+    "6,800",
+    "6,600"
+   ],
+   "hi": [
+    "6,750",
+    "7,000",
+    "6,800",
+    "6,600"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "MP×0.875×0.92=5474, MP=6800.",
+   "hi": "अंकित मूल्य×0.805=5474, अंकित मूल्य=6800।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "After allowing a discount of 12.5% on the marked price, an article is sold for ₹2,625. Find its marked price.",
+   "hi": "अंकित मूल्य पर 12.5% छूट देने के बाद, एक वस्तु ₹2,625 में बेची जाती है। इसका अंकित मूल्य ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,975",
+    "₹2,900",
+    "₹2,950",
+    "₹3,000"
+   ],
+   "hi": [
+    "₹2,975",
+    "₹2,900",
+    "₹2,950",
+    "₹3,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "2625/0.875=₹3,000.",
+   "hi": "2625/0.875=₹3,000।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Roma spends 25% of her income on food, 15% on children's books and 75% of the remaining income on uniforms. What is the percentage of income she is left with?",
+   "hi": "रोमा अपनी आय का 25% भोजन पर, 15% बच्चों की किताबों पर और शेष आय का 75% वर्दी पर खर्च करती है। उसके पास आय का कितना प्रतिशत बचता है?"
+  },
+  "options": {
+   "en": [
+    "35%",
+    "20%",
+    "15%",
+    "19%"
+   ],
+   "hi": [
+    "35%",
+    "20%",
+    "15%",
+    "19%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Remaining after food/books=60%; left=25% of 60=15%.",
+   "hi": "शेष 60% का 25% = 15% बचता है।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A shopkeeper has announced a 25% rebate on the prices of stationery items. If anyone needs to have a rebate of ₹40, then how many stationery items costing ₹32 should be purchased?",
+   "hi": "एक दुकानदार ने स्टेशनरी वस्तुओं की कीमतों पर 25% छूट की घोषणा की है। यदि किसी को ₹40 की छूट चाहिए, तो ₹32 लागत वाली कितनी स्टेशनरी वस्तुएँ खरीदनी चाहिए?"
+  },
+  "options": {
+   "en": [
+    "5 items",
+    "6 items",
+    "4 items",
+    "3 items"
+   ],
+   "hi": [
+    "5 वस्तुएँ",
+    "6 वस्तुएँ",
+    "4 वस्तुएँ",
+    "3 वस्तुएँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Rebate per item=₹8; 40/8=5 items.",
+   "hi": "प्रति वस्तु छूट ₹8; 5 वस्तुएँ।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In an election, a candidate who got 73% of the votes is elected by a majority of 1426 votes. If 20% of votes are invalid, then what is the total number of votes polled?",
+   "hi": "एक चुनाव में, 73% वोट पाने वाला उम्मीदवार 1426 वोटों के बहुमत से चुना जाता है। यदि 20% वोट अवैध हैं, तो डाले गए वोटों की कुल संख्या क्या है?"
+  },
+  "options": {
+   "en": [
+    "1878",
+    "4824",
+    "2865",
+    "3875"
+   ],
+   "hi": [
+    "1878",
+    "4824",
+    "2865",
+    "3875"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Valid votes: 46%=1426, valid=3100; total=3100/0.8=3875.",
+   "hi": "कुल वोट=3875।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Rajat, Pooja and Abha participate in the election. If the total votes polled are 40,000 and 10% of votes are invalid, Rajat got 36% of valid votes and Pooja got 40% of valid votes, then find the number of votes Abha got.",
+   "hi": "रजत, पूजा और आभा चुनाव में भाग लेते हैं। यदि डाले गए कुल वोट 40,000 हैं और 10% वोट अवैध हैं, रजत को वैध वोटों का 36% और पूजा को वैध वोटों का 40% मिला, तो आभा को मिले वोटों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "9245",
+    "1024",
+    "8640",
+    "5760"
+   ],
+   "hi": [
+    "9245",
+    "1024",
+    "8640",
+    "5760"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Percentage",
+   "keyConcept": "Percentage",
+   "en": "Valid=36000; Abha=24% of 36000=8640.",
+   "hi": "आभा को 8640 वोट मिले।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A number is first increased by 16% and then increased by 20%. The number so obtained is now decreased by 40%. The net decrease percentage in the original number is:",
+   "hi": "एक संख्या को पहले 16% बढ़ाया जाता है और फिर 20% बढ़ाया जाता है। इस प्रकार प्राप्त संख्या को अब 40% घटाया जाता है। मूल संख्या में शुद्ध कमी प्रतिशत है:"
+  },
+  "options": {
+   "en": [
+    "$16\\frac{12}{25}\\%$",
+    "$15\\frac{9}{25}\\%$",
+    "$11\\frac{13}{25}\\%$",
+    "$13\\frac{7}{25}\\%$"
+   ],
+   "hi": [
+    "$16\\frac{12}{25}\\%$",
+    "$15\\frac{9}{25}\\%$",
+    "$11\\frac{13}{25}\\%$",
+    "$13\\frac{7}{25}\\%$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "Multiplier $=1.16\\times1.20\\times0.60=0.8352$, decrease $=16.48\\%=16\\frac{12}{25}\\%$.",
+   "hi": "गुणक $=1.16\\times1.20\\times0.60=0.8352$, कमी $=16.48\\%=16\\frac{12}{25}\\%$।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The population of a certain village increases by 5 per cent annually. Its present population is 8200. After two years the population will be (approximately):",
+   "hi": "एक निश्चित गाँव की जनसंख्या वार्षिक 5 प्रतिशत बढ़ती है। इसकी वर्तमान जनसंख्या 8200 है। दो वर्ष बाद जनसंख्या होगी (लगभग):"
+  },
+  "options": {
+   "en": [
+    "9200",
+    "9246",
+    "9040",
+    "9161"
+   ],
+   "hi": [
+    "9200",
+    "9246",
+    "9040",
+    "9161"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "$8200\\times1.05^2=9040.5\\approx9040$.",
+   "hi": "$8200\\times1.05^2=9040.5\\approx9040$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In an election between two candidates, 85% of the electorate cast their votes. 6% of the votes polled were declared invalid. If the winning candidate secured 60% of the valid votes, how many votes did the winning candidate receive if the number of eligible voters was 10000?",
+   "hi": "दो उम्मीदवारों के बीच चुनाव में, 85% मतदाताओं ने अपने वोट डाले। डाले गए वोटों में से 6% अमान्य घोषित किए गए। यदि विजयी उम्मीदवार ने वैध वोटों के 60% प्राप्त किए, तो विजयी उम्मीदवार को कितने वोट मिले यदि पात्र मतदाताओं की संख्या 10000 थी?"
+  },
+  "options": {
+   "en": [
+    "4784",
+    "4804",
+    "4794",
+    "4824"
+   ],
+   "hi": [
+    "4784",
+    "4804",
+    "4794",
+    "4824"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "Valid votes $=10000\\times0.85\\times0.94=7990$; winner $=60\\%=4794$.",
+   "hi": "वैध वोट $=10000\\times0.85\\times0.94=7990$; विजेता $=60\\%=4794$।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A shopkeeper gives an additional concession of 5% on an item which is already discounted by 15% on the marked price. If the buyer pays ₹3,068.5 for the item, then find the marked price.",
+   "hi": "एक दुकानदार उस वस्तु पर 5% की अतिरिक्त छूट देता है जिस पर पहले से ही अंकित मूल्य पर 15% छूट है। यदि खरीदार वस्तु के लिए ₹3,068.5 देता है, तो अंकित मूल्य ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,500",
+    "₹3,700",
+    "₹3,800",
+    "₹3,780"
+   ],
+   "hi": [
+    "₹3,500",
+    "₹3,700",
+    "₹3,800",
+    "₹3,780"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "MP $\\times0.85\\times0.95=3068.5$, MP $=₹3,800$.",
+   "hi": "अंकित मूल्य $\\times0.85\\times0.95=3068.5$, अंकित मूल्य $=₹3,800$।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "An article is sold for ₹864 after two successive equal discounts of 25% each on its marked price. What is the discount (in ₹)?",
+   "hi": "एक वस्तु उसके अंकित मूल्य पर 25% प्रत्येक की दो क्रमागत समान छूटों के बाद ₹864 में बेची जाती है। छूट (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "698",
+    "612",
+    "584",
+    "672"
+   ],
+   "hi": [
+    "698",
+    "612",
+    "584",
+    "672"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "MP $=864/(0.75^2)=1536$; discount $=1536-864=672$.",
+   "hi": "अंकित मूल्य $=864/(0.75^2)=1536$; छूट $=1536-864=672$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If the marked price of a camera is ₹28,500 and a discount of 12% is given on it, then what is the selling price (in ₹) of the camera?",
+   "hi": "यदि कैमरे का अंकित मूल्य ₹28,500 है और उस पर 12% छूट दी जाती है, तो कैमरे का विक्रय मूल्य (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "25,270",
+    "25,080",
+    "26,000",
+    "22,753"
+   ],
+   "hi": [
+    "25,270",
+    "25,080",
+    "26,000",
+    "22,753"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "$28500\\times0.88=₹25,080$.",
+   "hi": "$28500\\times0.88=₹25,080$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A shopkeeper gives a discount of 15% on the marked price. If the selling price is ₹19,040, then the discount on it will be:",
+   "hi": "एक दुकानदार अंकित मूल्य पर 15% छूट देता है। यदि विक्रय मूल्य ₹19,040 है, तो उस पर छूट होगी:"
+  },
+  "options": {
+   "en": [
+    "₹3,360",
+    "₹3,850",
+    "₹3,260",
+    "₹3,600"
+   ],
+   "hi": [
+    "₹3,360",
+    "₹3,850",
+    "₹3,260",
+    "₹3,600"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "MP $=19040/0.85=22400$; discount $=₹3,360$.",
+   "hi": "अंकित मूल्य $=19040/0.85=22400$; छूट $=₹3,360$।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Hard",
+  "question": {
+   "en": "65% of Samita's income is equal to 91% of Bhairav's income. If Samita's income was ₹1,500 more than what it is and Bhairav's income was ₹500 more than what it is, the ratio of the incomes of Samita and Bhairav would have been 3 : 2. What is the actual combined income (in ₹) of Samita and Bhairav?",
+   "hi": "समिता की आय का 65% भैरव की आय के 91% के बराबर है। यदि समिता की आय वर्तमान से ₹1,500 अधिक होती और भैरव की आय वर्तमान से ₹500 अधिक होती, तो समिता और भैरव की आय का अनुपात 3 : 2 होता। समिता और भैरव की वास्तविक संयुक्त आय (₹ में) क्या है?"
+  },
+  "options": {
+   "en": [
+    "18,500",
+    "17,500",
+    "20,000",
+    "18,000"
+   ],
+   "hi": [
+    "18,500",
+    "17,500",
+    "20,000",
+    "18,000"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "S:B $=91:65=7:5$; $(7x+1500)/(5x+500)=3/2$, $x=1500$; total $12x=₹18,000$.",
+   "hi": "S:B $=91:65=7:5$; $(7x+1500)/(5x+500)=3/2$, $x=1500$; कुल $12x=₹18,000$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In 2021, Sam received an annual increment in his salary by 40% but due to recession in 2022, the company started taking cost-cutting measures and his salary was reduced by 15%. What was the net change in his salary?",
+   "hi": "2021 में, सैम को उसके वेतन में 40% वार्षिक वृद्धि मिली लेकिन 2022 में मंदी के कारण, कंपनी ने लागत कटौती के उपाय शुरू किए और उसका वेतन 15% कम कर दिया गया। उसके वेतन में शुद्ध परिवर्तन क्या था?"
+  },
+  "options": {
+   "en": [
+    "17% increase",
+    "19% increase",
+    "9% decrease",
+    "11% increase"
+   ],
+   "hi": [
+    "17% वृद्धि",
+    "19% वृद्धि",
+    "9% कमी",
+    "11% वृद्धि"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "$1.40\\times0.85=1.19$, 19% increase.",
+   "hi": "$1.40\\times0.85=1.19$, 19% वृद्धि।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Percentage",
+  "chapter": "Percentage",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If an electricity bill is paid before the due date, one gets a reduction of 13% on the amount of the bill. By paying the bill before the due date, Ravi got a reduction of ₹260.39. The amount of his electricity bill (in ₹) was:",
+   "hi": "यदि बिजली का बिल नियत तिथि से पहले भुगतान किया जाता है, तो बिल की राशि पर 13% की कमी मिलती है। नियत तिथि से पहले बिल का भुगतान करके, रवि को ₹260.39 की कमी मिली। उसके बिजली बिल की राशि (₹ में) थी:"
+  },
+  "options": {
+   "en": [
+    "2,003",
+    "2,580",
+    "2,230",
+    "2,064"
+   ],
+   "hi": [
+    "2,003",
+    "2,580",
+    "2,230",
+    "2,064"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Percentage concept step by step and verify against the options.",
+   "keyConcept": "Percentage",
+   "en": "13% of bill $=260.39$; bill $=₹2,003$.",
+   "hi": "बिल का 13% $=260.39$; बिल $=₹2,003$।"
+  }
+ }
+]

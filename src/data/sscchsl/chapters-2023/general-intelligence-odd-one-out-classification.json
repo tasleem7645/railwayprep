@@ -1,0 +1,2666 @@
+[
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है? (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "46 - 41 - 12",
+    "16 - 9 - 21",
+    "23 - 18 - 15",
+    "34 - 28 - 18"
+   ],
+   "hi": [
+    "46 - 41 - 12",
+    "16 - 9 - 21",
+    "23 - 18 - 15",
+    "34 - 28 - 18"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "In the others, (first-second)×3 = third; for 46-41-12, $5\\times3=15\\ne12$.",
+   "hi": "अन्य में (पहली-दूसरी)×3 = तीसरी; 46-41-12 में $5\\times3=15\\ne12$।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "TVR",
+    "DFB",
+    "WYU",
+    "MZK"
+   ],
+   "hi": [
+    "TVR",
+    "DFB",
+    "WYU",
+    "MZK"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "TVR, DFB and WYU follow +2, -4; MZK does not.",
+   "hi": "TVR, DFB और WYU में +2, -4 का क्रम है; MZK में नहीं।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Four number pairs have been given out of which three are alike in some manner and one is different. Select the one that is different. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "चार संख्या-युग्म दिए गए हैं जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। वह चुनिए जो भिन्न है। (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "46 - 141",
+    "55 - 168",
+    "35 - 108",
+    "29 - 88"
+   ],
+   "hi": [
+    "46 - 141",
+    "55 - 168",
+    "35 - 108",
+    "29 - 88"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "In the others second = first×3+3; $29\\times3+3=90\\ne88$.",
+   "hi": "अन्य में दूसरी = पहली×3+3; $29\\times3+3=90\\ne88$।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.) 17 : 82, 31 : 158, 19 : 92, 47 : 232",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। वह चुनिए जो भिन्न है। (नोट: संक्रियाएँ पूरी संख्याओं पर करनी हैं, संख्याओं को उनके घटक अंकों में तोड़े बिना।) 17 : 82, 31 : 158, 19 : 92, 47 : 232"
+  },
+  "options": {
+   "en": [
+    "31 : 158",
+    "47 : 232",
+    "17 : 82",
+    "19 : 92"
+   ],
+   "hi": [
+    "31 : 158",
+    "47 : 232",
+    "17 : 82",
+    "19 : 92"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "Others are $5n-3$: 82, 92, 232; but $31\\times5+3=158$, so 31:158 is different.",
+   "hi": "अन्य $5n-3$ हैं; $31\\times5+3=158$ भिन्न है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और इस प्रकार एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है? (नोट: संक्रियाएँ पूरी संख्याओं पर करनी हैं, अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "16 - 276",
+    "21 - 441",
+    "23 - 529",
+    "19 - 361"
+   ],
+   "hi": [
+    "16 - 276",
+    "21 - 441",
+    "23 - 529",
+    "19 - 361"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "21²=441, 23²=529, 19²=361, but 16²=256 not 276.",
+   "hi": "21²=441, 23²=529, 19²=361, पर 16²=256 ≠ 276।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four terms have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार पद दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। वह चुनिए जो भिन्न है।"
+  },
+  "options": {
+   "en": [
+    "LPM",
+    "UQT",
+    "EIF",
+    "PTQ"
+   ],
+   "hi": [
+    "LPM",
+    "UQT",
+    "EIF",
+    "PTQ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "LPM, EIF, PTQ follow +4, -3; UQT follows -4, +3.",
+   "hi": "LPM, EIF, PTQ में +4, -3 है; UQT में -4, +3 है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Four number pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार संख्या युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। वह चुनिए जो भिन्न है।"
+  },
+  "options": {
+   "en": [
+    "17 - 54",
+    "19 - 60",
+    "15 - 48",
+    "14 - 42"
+   ],
+   "hi": [
+    "17 - 54",
+    "19 - 60",
+    "15 - 48",
+    "14 - 42"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "Others follow $3n+3$; $14\\times3=42$ does not.",
+   "hi": "अन्य $3n+3$ हैं; $14\\times3=42$ भिन्न है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार में से तीन किसी प्रकार समान हैं और इस प्रकार एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "JQN",
+    "ELI",
+    "ZGD",
+    "NXR"
+   ],
+   "hi": [
+    "JQN",
+    "ELI",
+    "ZGD",
+    "NXR"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "JQN, ELI, ZGD follow +7, -3; NXR follows +10, -6.",
+   "hi": "JQN, ELI, ZGD में +7, -3 है; NXR में +10, -6 है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (1) 16 - 256 (2) 19 - 371 (3) 14 - 196 (4) 17 - 289",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और इस प्रकार एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है? (1) 16 - 256 (2) 19 - 371 (3) 14 - 196 (4) 17 - 289"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "4",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "16²=256, 14²=196, 17²=289, but 19²=361 not 371, so (2).",
+   "hi": "19²=361 ≠ 371, अतः (2) भिन्न है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in some manner and hence form a group. Which letter-cluster does not belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। कौन-सा अक्षर-समूह उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "MKN",
+    "QOR",
+    "GEH",
+    "TRV"
+   ],
+   "hi": [
+    "MKN",
+    "QOR",
+    "GEH",
+    "TRV"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "In MKN, QOR and GEH the first and third letters differ by 1; in TRV they differ by 2.",
+   "hi": "MKN, QOR और GEH में पहले व तीसरे अक्षर का अंतर 1 है; TRV में 2 है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या-युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी युग्मों में वही संक्रिया है। विषम संख्या-युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5 : 23",
+    "4 : 19",
+    "2 : 11",
+    "7 : 32"
+   ],
+   "hi": [
+    "5 : 23",
+    "4 : 19",
+    "2 : 11",
+    "7 : 32"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and check each option against the question.",
+   "keyConcept": "Odd One Out",
+   "en": "$5\\times4+3=23$, $4\\times4+3=19$, $2\\times4+3=11$, but $7\\times4+3=31\\ne32$.",
+   "hi": "$5\\times4+3=23$, $4\\times4+3=19$, $2\\times4+3=11$, परंतु $7\\times4+3=31\\ne32$।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Four number pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न युग्म चुनिए।"
+  },
+  "options": {
+   "en": [
+    "15 - 225",
+    "19 - 361",
+    "9 - 81",
+    "4 - 64"
+   ],
+   "hi": [
+    "15 - 225",
+    "19 - 361",
+    "9 - 81",
+    "4 - 64"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "225, 361, 81 are squares of 15, 19, 9; 64 is cube of 4, not square (16).",
+   "hi": "225, 361, 81 क्रमशः 15, 19, 9 के वर्ग हैं; 64, 4 का घन है, वर्ग नहीं।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four terms have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार पद दिए गए हैं, जिनमें तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न पद चुनिए।"
+  },
+  "options": {
+   "en": [
+    "TVD",
+    "FHP",
+    "LNV",
+    "KMV"
+   ],
+   "hi": [
+    "TVD",
+    "FHP",
+    "LNV",
+    "KMV"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Letter Groups",
+   "en": "TVD, FHP, LNV: gaps +2, then wrap/+8 pattern with even positions; KMV breaks the +2,+8 gap pattern (K-M +2, M-V +9).",
+   "hi": "TVD, FHP, LNV में अंतर पैटर्न समान है; KMV उसे तोड़ता है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following number pairs are alike in some manner and one is different. Select the odd number pair. (NOTE: The second number in the given number pairs is formed by performing a certain operation on the first number. The same operation is followed in all the number pairs except one. Find that odd number pair.)",
+   "hi": "निम्नलिखित संख्या-युग्मों में तीन किसी प्रकार समान हैं और एक भिन्न है। विषम संख्या-युग्म चुनिए।"
+  },
+  "options": {
+   "en": [
+    "55 : 10",
+    "80 : 13",
+    "20 : 3",
+    "95 : 18"
+   ],
+   "hi": [
+    "55 : 10",
+    "80 : 13",
+    "20 : 3",
+    "95 : 18"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "Pattern (first-5)/5: 55→10, 20→3, 95→18; 80 should give 15, not 13.",
+   "hi": "पैटर्न (पहली-5)/5: 80 से 15 आना चाहिए, 13 नहीं।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "XVU",
+    "TQP",
+    "CAZ",
+    "KIH"
+   ],
+   "hi": [
+    "XVU",
+    "TQP",
+    "CAZ",
+    "KIH"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Letter Clusters",
+   "en": "XVU, CAZ, KIH follow -2,-1; TQP follows -3,-1.",
+   "hi": "XVU, CAZ, KIH में -2,-1 है; TQP में -3,-1 है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (नोट: संक्रियाएँ पूर्ण संख्याओं पर करनी हैं, अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "7 - 56",
+    "9 - 90",
+    "4 - 20",
+    "6 - 48"
+   ],
+   "hi": [
+    "7 - 56",
+    "9 - 90",
+    "4 - 20",
+    "6 - 48"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "7x8=56, 9x10=90, 4x5=20 follow n(n+1); 6x7=42, not 48.",
+   "hi": "7x8, 9x10, 4x5 में n(n+1) है; 6x7=42, 48 नहीं।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.) 16 : 90, 32 : 201, 21 : 120, 41 : 240",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न को चुनिए। (नोट: संक्रियाएँ पूर्ण संख्याओं पर करनी हैं।) 16 : 90, 32 : 201, 21 : 120, 41 : 240"
+  },
+  "options": {
+   "en": [
+    "16 : 90",
+    "41 : 240",
+    "21 : 120",
+    "32 : 201"
+   ],
+   "hi": [
+    "16 : 90",
+    "41 : 240",
+    "21 : 120",
+    "32 : 201"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "Others follow 6n-6; 32x6-6=186, not 201.",
+   "hi": "अन्य 6n-6 का पालन करते हैं; 32x6-6=186, 201 नहीं।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four terms have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार पद दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न को चुनिए।"
+  },
+  "options": {
+   "en": [
+    "LNT",
+    "GJP",
+    "BDJ",
+    "TVB"
+   ],
+   "hi": [
+    "LNT",
+    "GJP",
+    "BDJ",
+    "TVB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Letter Clusters",
+   "en": "Others follow +2,+6; GJP follows +3,+6.",
+   "hi": "अन्य में +2,+6 है; GJP में +3,+6 है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (1) 11 - 120 (2) 13 - 168 (3) 15 - 224 (4) 18 - 325",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (1) 11 - 120 (2) 13 - 168 (3) 15 - 224 (4) 18 - 325"
+  },
+  "options": {
+   "en": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ],
+   "hi": [
+    "4",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "First three follow n²-1; 18²-1=323, not 325, so pair (4) is odd.",
+   "hi": "पहले तीन में n²-1 है; 18²-1=323, अतः युग्म (4) भिन्न है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. 11 : 92, 17 : 146, 31 : 284, 21 : 182",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न को चुनिए। 11 : 92, 17 : 146, 31 : 284, 21 : 182"
+  },
+  "options": {
+   "en": [
+    "21 : 182",
+    "11 : 92",
+    "17 : 146",
+    "31 : 284"
+   ],
+   "hi": [
+    "21 : 182",
+    "11 : 92",
+    "17 : 146",
+    "31 : 284"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "Others follow 9n-7; 31x9-7=272, not 284.",
+   "hi": "अन्य में 9n-7 है; 31x9-7=272, 284 नहीं।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (1) 38 - 75  (2) 43 - 82  (3) 55 - 107  (4) 64 - 125",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (1) 38 - 75  (2) 43 - 82  (3) 55 - 107  (4) 64 - 125"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pairs",
+   "en": "First numbers 38, 55, 64 are composite while 43 is prime, so pair (2) is odd.",
+   "hi": "38,55,64 भाज्य हैं जबकि 43 अभाज्य है; युग्म (2) भिन्न है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन किसी प्रकार समान हैं और एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "JLN",
+    "MOR",
+    "CEH",
+    "VXA"
+   ],
+   "hi": [
+    "JLN",
+    "MOR",
+    "CEH",
+    "VXA"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Letter Clusters",
+   "en": "MOR, CEH, VXA follow +2,+3; JLN follows +2,+2.",
+   "hi": "MOR, CEH, VXA में +2,+3 है; JLN में +2,+2 है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "निम्नलिखित चार में से तीन किसी प्रकार समान हैं और इस प्रकार एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है? (ध्यान दें: संख्याओं को उनके घटक अंकों में अलग-अलग किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए।)"
+  },
+  "options": {
+   "en": [
+    "8 - 72",
+    "11 - 143",
+    "7 - 63",
+    "9 - 99"
+   ],
+   "hi": [
+    "8 - 72",
+    "11 - 143",
+    "7 - 63",
+    "9 - 99"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pair",
+   "en": "Others follow n × (n+2): 11×13, 7×9, 9×11; 8×10=80, not 72.",
+   "hi": "अन्य n × (n+2) का पालन करते हैं; 8×10=80, 72 नहीं।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number pairs have been given out of which three are alike in some manner and one is different. Select the one that is different. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "नीचे चार संख्या-युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। उस संख्या-युग्म को चुनिए जो भिन्न है। (ध्यान दें: संख्याओं को उनके घटक अंकों में अलग-अलग किए बिना, पूर्ण संख्याओं पर संक्रियाएँ की जानी चाहिए।)"
+  },
+  "options": {
+   "en": [
+    "31 - 165",
+    "24 - 125",
+    "13 - 75",
+    "19 - 105"
+   ],
+   "hi": [
+    "31 - 165",
+    "24 - 125",
+    "13 - 75",
+    "19 - 105"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Number Pair",
+   "en": "Others follow 5n+10; 24×5+10=130, not 125.",
+   "hi": "अन्य 5n+10 का पालन करते हैं; 24×5+10=130, 125 नहीं।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in some manner and hence form a group. Which letter-cluster does not belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन किसी प्रकार समान हैं और इसलिए एक समूह बनाते हैं। कौन-सा अक्षर-समूह उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "TSQ",
+    "JHG",
+    "PNM",
+    "XVU"
+   ],
+   "hi": [
+    "TSQ",
+    "JHG",
+    "PNM",
+    "XVU"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Letter Cluster",
+   "en": "Others descend by 1,1; TSQ descends by 1,2.",
+   "hi": "अन्य 1,1 से घटते हैं; TSQ 1,2 से घटता है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन किसी प्रकार समान हैं और इस प्रकार एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "PRT",
+    "ACD",
+    "UWY",
+    "BDF"
+   ],
+   "hi": [
+    "PRT",
+    "ACD",
+    "UWY",
+    "BDF"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Letter Cluster",
+   "en": "Others jump +2,+2; ACD jumps +2,+1.",
+   "hi": "अन्य +2,+2 बढ़ते हैं; ACD +2,+1 बढ़ता है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "RSU",
+    "XYA",
+    "DEG",
+    "ZAB"
+   ],
+   "hi": [
+    "RSU",
+    "XYA",
+    "DEG",
+    "ZAB"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd One Out",
+   "en": "Others are +1,+2; ZAB is +1,+1.",
+   "hi": "अन्य +1,+2 हैं; ZAB +1,+1 है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या-युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया करके प्राप्त की जाती है। एक को छोड़कर सभी संख्या-युग्मों में वही संक्रिया अपनाई जाती है। वह विषम संख्या-युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5 : 45",
+    "2 : 10",
+    "3 : 21",
+    "4 : 32"
+   ],
+   "hi": [
+    "5 : 45",
+    "2 : 10",
+    "3 : 21",
+    "4 : 32"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd Number Pair",
+   "en": "Others: n×(n+4)? 5×9,3×7,4×8; 2 should be 12 not 10.",
+   "hi": "अन्य: n×(n+4); 2 का 12 होना चाहिए, 10 नहीं।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार में से तीन समान हैं। वह कौन-सा है जो समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "SQT",
+    "BEH",
+    "WUX",
+    "FDG"
+   ],
+   "hi": [
+    "SQT",
+    "BEH",
+    "WUX",
+    "FDG"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd One Out",
+   "en": "Others -2,+3; BEH is +3,+3.",
+   "hi": "अन्य -2,+3; BEH +3,+3 है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार में से तीन समान हैं। वह कौन-सा है जो समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "72 - 89",
+    "19 - 36",
+    "24 - 41",
+    "57 - 67"
+   ],
+   "hi": [
+    "72 - 89",
+    "19 - 36",
+    "24 - 41",
+    "57 - 67"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd One Out",
+   "en": "Others differ by 17; 57-67 differs by 10.",
+   "hi": "अन्य में अंतर 17 है; इसमें 10 है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. 19 : 370, 17 : 298, 11 : 130, 15 : 244",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें से तीन समान हैं और एक भिन्न है। भिन्न चुनें। 19 : 370, 17 : 298, 11 : 130, 15 : 244"
+  },
+  "options": {
+   "en": [
+    "19 : 370",
+    "11 : 130",
+    "17 : 298",
+    "15 : 244"
+   ],
+   "hi": [
+    "19 : 370",
+    "11 : 130",
+    "17 : 298",
+    "15 : 244"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd Number Pair",
+   "en": "Others n²+9; 15²+19=244.",
+   "hi": "अन्य n²+9 हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन समान हैं। वह कौन-सा है जो समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "WYZ",
+    "EGH",
+    "CEF",
+    "TVX"
+   ],
+   "hi": [
+    "WYZ",
+    "EGH",
+    "CEF",
+    "TVX"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd One Out",
+   "en": "Others +2,+1; TVX +2,+2.",
+   "hi": "अन्य +2,+1; TVX +2,+2 है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Classification",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार में से तीन समान हैं। वह कौन-सा है जो समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "17 - 14 - 15",
+    "33 - 26 - 25",
+    "39 - 33 - 30",
+    "22 - 18 - 20"
+   ],
+   "hi": [
+    "17 - 14 - 15",
+    "33 - 26 - 25",
+    "39 - 33 - 30",
+    "22 - 18 - 20"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Classification",
+   "keyConcept": "Odd One Out",
+   "en": "Others follow same difference pattern; 33-26-25 is odd.",
+   "hi": "33-26-25 विषम है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) is/are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी युग्मों में वही संक्रिया है। वह विषम संख्या युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "14 : 77",
+    "25 : 86",
+    "31 : 94",
+    "22 : 85"
+   ],
+   "hi": [
+    "14 : 77",
+    "25 : 86",
+    "31 : 94",
+    "22 : 85"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Pairs",
+   "en": "Others add 63; 25+63=88, not 86.",
+   "hi": "अन्य में 63 जुड़ता है; 25+63=88, 86 नहीं।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (1) 4-125 (2) 3-64 (3) 2-8 (4) 6-343",
+   "hi": "निम्नलिखित चार में से तीन किसी निश्चित तरीके से समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (1) 4-125 (2) 3-64 (3) 2-8 (4) 6-343"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "2",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "2",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Group",
+   "en": "Others are (n+1)^3; 2-8 is 2^3, not 3^3.",
+   "hi": "अन्य (n+1)^3 हैं; 2-8 में 2^3 है, 3^3 नहीं।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार में से तीन किसी निश्चित तरीके से समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "NRT",
+    "LPR",
+    "EIK",
+    "BFI"
+   ],
+   "hi": [
+    "NRT",
+    "LPR",
+    "EIK",
+    "BFI"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Letter Group",
+   "en": "Others follow +4,+2; BFI follows +4,+3.",
+   "hi": "अन्य में +4,+2 है; BFI में +4,+3 है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार में से तीन समान हैं और समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "JMN",
+    "HKL",
+    "CGH",
+    "PST"
+   ],
+   "hi": [
+    "JMN",
+    "HKL",
+    "CGH",
+    "PST"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Letter Group",
+   "en": "Others follow +3,+1; CGH follows +4,+1.",
+   "hi": "अन्य में +3,+1; CGH में +4,+1 है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) is/are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली पर गणितीय संक्रिया से प्राप्त होती है। एक को छोड़कर सभी में वही संक्रिया है। विषम युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5 : 13",
+    "2 : 6",
+    "3 : 9",
+    "6 : 15"
+   ],
+   "hi": [
+    "5 : 13",
+    "2 : 6",
+    "3 : 9",
+    "6 : 15"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Pairs",
+   "en": "Others: second=2×first+3; 2:6 does not follow.",
+   "hi": "अन्य में दूसरी=2×पहली+3; 2:6 नहीं मिलता।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. 14:210, 25:650, 11:132, 19:342",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें तीन समान हैं और एक भिन्न है। भिन्न को चुनिए। 14:210, 25:650, 11:132, 19:342"
+  },
+  "options": {
+   "en": [
+    "14 : 210",
+    "25 : 650",
+    "11 : 132",
+    "19 : 342"
+   ],
+   "hi": [
+    "14 : 210",
+    "25 : 650",
+    "11 : 132",
+    "19 : 342"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Pairs",
+   "en": "Others second=first×(first+1); 19×20=380 not 342.",
+   "hi": "अन्य में दूसरी=पहली×(पहली+1); 19×20=380, 342 नहीं।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four letter-clusters are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार अक्षर-समूहों में से तीन समान हैं और समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "BEF",
+    "SUV",
+    "KNO",
+    "XAB"
+   ],
+   "hi": [
+    "BEF",
+    "SUV",
+    "KNO",
+    "XAB"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Letter Group",
+   "en": "Others follow +3,+1; SUV follows +2,+1.",
+   "hi": "अन्य में +3,+1; SUV में +2,+1 है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four triads of numbers have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "संख्याओं के चार त्रिक दिए गए हैं, जिनमें तीन समान हैं और एक भिन्न है। भिन्न को चुनिए।"
+  },
+  "options": {
+   "en": [
+    "14-44-29",
+    "36-66-51",
+    "29-44-14",
+    "21-51-36"
+   ],
+   "hi": [
+    "14-44-29",
+    "36-66-51",
+    "29-44-14",
+    "21-51-36"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Triads",
+   "en": "Others: second=first+30, third=first+15; 29-44-14 breaks it.",
+   "hi": "अन्य में दूसरी=पहली+30, तीसरी=पहली+15; 29-44-14 भिन्न है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. 61:133, 40:69, 52:93, 38:65",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें तीन समान हैं और एक भिन्न है। भिन्न को चुनिए। 61:133, 40:69, 52:93, 38:65"
+  },
+  "options": {
+   "en": [
+    "52 : 93",
+    "40 : 69",
+    "38 : 65",
+    "61 : 133"
+   ],
+   "hi": [
+    "52 : 93",
+    "40 : 69",
+    "38 : 65",
+    "61 : 133"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Pairs",
+   "en": "Others second=2×first-11; 61×2-11=111 not 133.",
+   "hi": "अन्य में दूसरी=2×पहली-11; 61 के लिए 111, 133 नहीं।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. 9:720, 5:134, 7:334, 11:1322",
+   "hi": "चार संख्या-युग्मों में तीन समान हैं और एक भिन्न है। भिन्न चुनिए। 9:720, 5:134, 7:334, 11:1322"
+  },
+  "options": {
+   "en": [
+    "7 : 334",
+    "5 : 134",
+    "9 : 720",
+    "11 : 1322"
+   ],
+   "hi": [
+    "7 : 334",
+    "5 : 134",
+    "9 : 720",
+    "11 : 1322"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Pairs",
+   "en": "Others second=n³-9; 5³-9=116 not 134.",
+   "hi": "अन्य में दूसरी=n³-9; 5 के लिए 116, 134 नहीं।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following number pairs are alike in some manner and one is different. Select the odd number pair.",
+   "hi": "तीन संख्या-युग्म समान हैं और एक भिन्न है। विषम युग्म चुनिए।"
+  },
+  "options": {
+   "en": [
+    "297 : 33",
+    "189 : 21",
+    "100 : 12",
+    "63 : 7"
+   ],
+   "hi": [
+    "297 : 33",
+    "189 : 21",
+    "100 : 12",
+    "63 : 7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Pairs",
+   "en": "Others first=9×second; 100≠108.",
+   "hi": "अन्य में पहली=9×दूसरी; 100≠108।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर तीन अक्षर-समूह समान हैं। कौन-सा समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "PSR",
+    "TUX",
+    "MPO",
+    "YBA"
+   ],
+   "hi": [
+    "PSR",
+    "TUX",
+    "MPO",
+    "YBA"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Letter Group",
+   "en": "Others follow +3,-1 pattern (with wrap); TUX follows +1,+3.",
+   "hi": "अन्य में +3,-1; TUX में +1,+3 है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four triads of numbers have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार संख्या त्रिकों में तीन समान हैं, एक भिन्न है। भिन्न चुनिए।"
+  },
+  "options": {
+   "en": [
+    "19-37-73",
+    "14-29-59",
+    "23-47-95",
+    "3-7-15"
+   ],
+   "hi": [
+    "19-37-73",
+    "14-29-59",
+    "23-47-95",
+    "3-7-15"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Triads",
+   "en": "Others: ×2+1, ×2+1; 19-37 breaks (should 39).",
+   "hi": "अन्य में ×2+1; 19-37 भिन्न है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following number triads are alike in some manner and one is different. Select the odd number triad.",
+   "hi": "तीन संख्या त्रिक समान हैं, एक भिन्न है। विषम त्रिक चुनिए।"
+  },
+  "options": {
+   "en": [
+    "20 : 400 : 200",
+    "9 : 81 : 45",
+    "13 : 169 : 84.5",
+    "25 : 625 : 312.5"
+   ],
+   "hi": [
+    "20 : 400 : 200",
+    "9 : 81 : 45",
+    "13 : 169 : 84.5",
+    "25 : 625 : 312.5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Number Triads",
+   "en": "Others second=n², third=n²/2; 9 triad third should 40.5 not 45.",
+   "hi": "अन्य में तीसरी=n²/2; 9 वाला भिन्न है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "तीन समान हैं और समूह बनाते हैं। कौन-सा समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "RUY",
+    "GJN",
+    "BEI",
+    "NQV"
+   ],
+   "hi": [
+    "RUY",
+    "GJN",
+    "BEI",
+    "NQV"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept and eliminate other options.",
+   "keyConcept": "Letter Group",
+   "en": "Others +3,+4; NQV +3,+5.",
+   "hi": "अन्य में +3,+4; NQV में +3,+5।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "अंग्रेज़ी वर्णमाला क्रम के आधार पर, निम्नलिखित चार में से तीन किसी प्रकार से समान हैं और एक समूह बनाते हैं। वह कौन-सा है जो उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "CYF",
+    "OJL",
+    "LGI",
+    "UPR"
+   ],
+   "hi": [
+    "CYF",
+    "OJL",
+    "LGI",
+    "UPR"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Odd One Out method and eliminate the other options.",
+   "keyConcept": "Odd One Out",
+   "en": "In OJL, LGI and UPR the second letter is 5 places before and the third 2 places after the second; CYF does not follow this.",
+   "hi": "OJL, LGI और UPR में दूसरा अक्षर पहले से 5 स्थान पहले और तीसरा दूसरे से 2 स्थान बाद है; CYF इसका पालन नहीं करता।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.) 37 : 152, 61 : 248, 39 : 160, 53 : 208",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार से समान हैं और एक भिन्न है। भिन्न युग्म का चयन करें। (नोट: संक्रियाएँ पूरी संख्याओं पर की जानी चाहिए।) 37 : 152, 61 : 248, 39 : 160, 53 : 208"
+  },
+  "options": {
+   "en": [
+    "61 : 248",
+    "39 : 160",
+    "37 : 152",
+    "53 : 208"
+   ],
+   "hi": [
+    "61 : 248",
+    "39 : 160",
+    "37 : 152",
+    "53 : 208"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Odd One Out method and eliminate the other options.",
+   "keyConcept": "Odd One Out",
+   "en": "First three follow $\\times4+4$; $53\\times4+4=216\\ne208$, so 53 : 208 is different.",
+   "hi": "पहले तीन $\\times4+4$ का पालन करते हैं; $53\\times4+4=216\\ne208$, अतः 53 : 208 भिन्न है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "निम्नलिखित चार में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "153 - 17",
+    "261 - 29",
+    "94 - 11",
+    "207 - 23"
+   ],
+   "hi": [
+    "153 - 17",
+    "261 - 29",
+    "94 - 11",
+    "207 - 23"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "153=9×17, 261=9×29, 207=9×23, but 94 is not 9×11.",
+   "hi": "153=9×17, 261=9×29, 207=9×23, परंतु 94, 9×11 नहीं है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four-letter clusters have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+   "hi": "चार अक्षर-समूह दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न को चुनिए।"
+  },
+  "options": {
+   "en": [
+    "TVZB",
+    "OPRS",
+    "GIMO",
+    "JLPR"
+   ],
+   "hi": [
+    "TVZB",
+    "OPRS",
+    "GIMO",
+    "JLPR"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Others follow +2,+4,+6 letter jumps; OPRS follows +1,+2,+1.",
+   "hi": "अन्य में +2,+4,+6 का क्रम है; OPRS में +1,+2,+1 है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "KMQ",
+    "BDH",
+    "YAE",
+    "JLN"
+   ],
+   "hi": [
+    "KMQ",
+    "BDH",
+    "YAE",
+    "JLN"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Others follow +2,+4; JLN follows +2,+2.",
+   "hi": "अन्य में +2,+4 है; JLN में +2,+2 है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (1) 4 - 27 (2) 6 - 125 (3) 7 - 216 (4) 5 - 63",
+   "hi": "निम्नलिखित चार में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (1) 4 - 27 (2) 6 - 125 (3) 7 - 216 (4) 5 - 63"
+  },
+  "options": {
+   "en": [
+    "1",
+    "2",
+    "4",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "2",
+    "4",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Others are (n) - (n-1)³; 5-63 is not 5-64, so pair (4) is odd.",
+   "hi": "अन्य (n)-(n-1)³ हैं; 5-63, 5-64 नहीं है, अतः युग्म (4) भिन्न है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair. (NOTE: Operations should be performed on whole numbers, without breaking down the numbers into their constituent digits.)",
+   "hi": "दिए गए संख्या-युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया(ओं) द्वारा प्राप्त की जाती है। एक को छोड़कर सभी संख्या-युग्मों में वही संक्रिया(एँ) लागू होती हैं। वह विषम संख्या-युग्म ज्ञात कीजिए। (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "31 : 215",
+    "29 : 201",
+    "21 : 145",
+    "25 : 177"
+   ],
+   "hi": [
+    "31 : 215",
+    "29 : 201",
+    "21 : 145",
+    "25 : 177"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Second=7×first-2 in others; 25:177 breaks it.",
+   "hi": "अन्य में दूसरी=7×पहली-2; 25:177 भिन्न है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "QMS",
+    "HDC",
+    "VRX",
+    "DZF"
+   ],
+   "hi": [
+    "QMS",
+    "HDC",
+    "VRX",
+    "DZF"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Others follow -4,+6; HDC follows -4,-1.",
+   "hi": "अन्य में -4,+6 है; HDC में -4,-1 है।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Four number-pairs have been given, out of which three are alike in some manner and one is different. Select the one that is different. 216 : 40; 72 : 22; 112 : 32; 312 : 82 (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "चार संख्या-युग्म दिए गए हैं, जिनमें से तीन किसी प्रकार समान हैं और एक भिन्न है। भिन्न को चुनिए। 216 : 40; 72 : 22; 112 : 32; 312 : 82 (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "216 : 40",
+    "112 : 32",
+    "312 : 82",
+    "72 : 22"
+   ],
+   "hi": [
+    "216 : 40",
+    "112 : 32",
+    "312 : 82",
+    "72 : 22"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Others: second=first/4+4; 216:40 breaks it (should be 58).",
+   "hi": "अन्य में दूसरी=पहली/4+4; 216:40 भिन्न है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following number triads are alike in some manner and one is different. Select the odd number triads. (NOTE: The second and third numbers in the given number triads are formed by performing a certain operation on the first number. The same operation is followed in all the number triads except one. Find that odd number triads.)",
+   "hi": "निम्नलिखित संख्या त्रिकों में से तीन किसी प्रकार समान हैं और एक भिन्न है। विषम संख्या त्रिक चुनिए। (नोट: दिए गए संख्या त्रिकों में दूसरी और तीसरी संख्या पहली संख्या पर एक निश्चित संक्रिया करके बनाई जाती हैं। एक को छोड़कर सभी त्रिकों में वही संक्रिया लागू होती है।)"
+  },
+  "options": {
+   "en": [
+    "4 : 16 : 12",
+    "15 : 225 : 210",
+    "11 : 121 : 110",
+    "7 : 49 : 40"
+   ],
+   "hi": [
+    "4 : 16 : 12",
+    "15 : 225 : 210",
+    "11 : 121 : 110",
+    "7 : 49 : 40"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Second=square, third=square-first; 7:49:40 breaks it (42 expected).",
+   "hi": "7:49:40 भिन्न है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following number triads are alike in some manner and one is different. Select the odd number triad. (NOTE: The second and third numbers in the given number triads are formed by performing a certain operation on the first number. The same operation is followed in all the number triads except one. Find that odd number triad.)",
+   "hi": "निम्नलिखित संख्या त्रिकों में से तीन किसी प्रकार समान हैं और एक भिन्न है। विषम संख्या त्रिक चुनिए। (नोट: दिए गए संख्या त्रिकों में दूसरी और तीसरी संख्या पहली संख्या पर एक निश्चित संक्रिया करके बनाई जाती हैं। एक को छोड़कर सभी त्रिकों में वही संक्रिया लागू होती है।)"
+  },
+  "options": {
+   "en": [
+    "3 : 21 : 147",
+    "8 : 56 : 3100",
+    "1 : 7 : 49",
+    "10 : 70 : 490"
+   ],
+   "hi": [
+    "3 : 21 : 147",
+    "8 : 56 : 3100",
+    "1 : 7 : 49",
+    "10 : 70 : 490"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Second=first×7, third=second×7; 8:56:3100 breaks it.",
+   "hi": "8:56:3100 भिन्न है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित प्रकार से समान हैं और एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "SVT",
+    "KML",
+    "DGE",
+    "NQO"
+   ],
+   "hi": [
+    "SVT",
+    "KML",
+    "DGE",
+    "NQO"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Odd One Out",
+   "keyConcept": "Odd One Out",
+   "en": "Others follow +3,-2; KML follows +2,-1.",
+   "hi": "KML भिन्न है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "SUT",
+    "DGE",
+    "WYX",
+    "FHG"
+   ],
+   "hi": [
+    "SUT",
+    "DGE",
+    "WYX",
+    "FHG"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "SUT, WYX, FHG follow $+2,-1$; DGE follows $+3,-2$, so DGE is odd.",
+   "hi": "SUT, WYX, FHG में $+2,-1$ है; DGE में $+3,-2$ है, अतः DGE भिन्न है।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (1) 7 − 19 (2) 11 − 30 (3) 14 − 39 (4) 17 − 48",
+   "hi": "निम्नलिखित चार में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (1) 7 − 19 (2) 11 − 30 (3) 14 − 39 (4) 17 − 48"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "For (2),(3),(4): second $=3\\times$first $-3$. For (1): $3\\times7-3=18\\ne19$. So (1) is odd.",
+   "hi": "(2),(3),(4) में: दूसरी $=3\\times$पहली $-3$। (1) में: $3\\times7-3=18\\ne19$। अतः (1) भिन्न है।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair. (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into their constituent digits.)",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया/संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी संख्या युग्मों में वही संक्रिया/संक्रियाएँ अपनाई जाती हैं। वह विषम संख्या युग्म ज्ञात कीजिए। (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "32 : 99",
+    "42 : 123",
+    "24 : 75",
+    "64 : 195"
+   ],
+   "hi": [
+    "32 : 99",
+    "42 : 123",
+    "24 : 75",
+    "64 : 195"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "Second $=3\\times$first $+3$ in all except $42:123$ ($3\\times42+3=129$).",
+   "hi": "$42:123$ को छोड़कर सभी में दूसरी $=3\\times$पहली $+3$ है ($3\\times42+3=129$)।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया/संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी संख्या युग्मों में वही संक्रिया/संक्रियाएँ अपनाई जाती हैं। वह विषम संख्या युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "9 : 26",
+    "5 : 17",
+    "3 : 13",
+    "8 : 23"
+   ],
+   "hi": [
+    "9 : 26",
+    "5 : 17",
+    "3 : 13",
+    "8 : 23"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "Second numbers 17, 13, 23 are prime; 26 is not prime.",
+   "hi": "दूसरी संख्याएँ 17, 13, 23 अभाज्य हैं; 26 अभाज्य नहीं है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group?",
+   "hi": "निम्नलिखित चार में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "SRP",
+    "JIG",
+    "HGE",
+    "FCB"
+   ],
+   "hi": [
+    "SRP",
+    "JIG",
+    "HGE",
+    "FCB"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "SRP, JIG, HGE follow $-1,-2$; FCB follows $-3,-1$.",
+   "hi": "SRP, JIG, HGE में $-1,-2$ है; FCB में $-3,-1$ है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया/संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी संख्या युग्मों में वही संक्रिया/संक्रियाएँ अपनाई जाती हैं। वह विषम संख्या युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "4 : 36",
+    "2 : 10",
+    "5 : 55",
+    "3 : 23"
+   ],
+   "hi": [
+    "4 : 36",
+    "2 : 10",
+    "5 : 55",
+    "3 : 23"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "Second $=$ first $\\times(2\\times$first $+1)$ except $3:23$ (should be 21).",
+   "hi": "$3:23$ को छोड़कर दूसरी $=$ पहली $\\times(2\\times$पहली $+1)$ है (21 होना चाहिए)।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair. (NOTE: Operations should be performed on whole numbers, without breaking down the numbers into their constituent digits.)",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया/संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी संख्या युग्मों में वही संक्रिया/संक्रियाएँ अपनाई जाती हैं। वह विषम संख्या युग्म ज्ञात कीजिए। (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "21 : 100",
+    "19 : 88",
+    "13 : 64",
+    "17 : 80"
+   ],
+   "hi": [
+    "21 : 100",
+    "19 : 88",
+    "13 : 64",
+    "17 : 80"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "Second $=4\\times($first $+3)$ except $21:100$ (should be 96).",
+   "hi": "$21:100$ को छोड़कर दूसरी $=4\\times($पहली $+3)$ है (96 होना चाहिए)।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four options are alike in a certain way and thus form a group. Which is the option that does NOT belong to this group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार विकल्पों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा विकल्प इस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "TSQ",
+    "YWU",
+    "FEC",
+    "MLJ"
+   ],
+   "hi": [
+    "TSQ",
+    "YWU",
+    "FEC",
+    "MLJ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "TSQ, FEC, MLJ follow $-1,-2$; YWU follows $-2,-2$.",
+   "hi": "TSQ, FEC, MLJ में $-1,-2$ है; YWU में $-2,-2$ है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "TVY",
+    "QSV",
+    "YAC",
+    "CEH"
+   ],
+   "hi": [
+    "TVY",
+    "QSV",
+    "YAC",
+    "CEH"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "TVY, QSV, CEH follow $+2,+3$; YAC follows $+2,+2$ (wrapping).",
+   "hi": "TVY, QSV, CEH में $+2,+3$ है; YAC में $+2,+2$ है (चक्र में)।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three of the following four are alike in a certain way and thus form a group. Which is the one that does NOT belong to that group? (NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits.)",
+   "hi": "निम्नलिखित चार में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। कौन-सा उस समूह से संबंधित नहीं है? (नोट: संक्रियाएँ पूर्ण संख्याओं पर की जानी चाहिए, संख्याओं को उनके घटक अंकों में तोड़े बिना।)"
+  },
+  "options": {
+   "en": [
+    "2 − 6",
+    "4 − 20",
+    "5 − 30",
+    "8 − 75"
+   ],
+   "hi": [
+    "2 − 6",
+    "4 − 20",
+    "5 − 30",
+    "8 − 75"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "Second $=$ first$\\times($first$+1)$ except 8−75 (should be 72).",
+   "hi": "8−75 को छोड़कर दूसरी $=$ पहली$\\times($पहली$+1)$ है (72 होना चाहिए)।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The second number in the given number pairs is obtained by performing certain mathematical operation(s) on the first number. The same operation(s) are followed in all the number pairs except one. Find that odd number pair.",
+   "hi": "दिए गए संख्या युग्मों में दूसरी संख्या पहली संख्या पर कुछ गणितीय संक्रिया/संक्रियाएँ करके प्राप्त की जाती है। एक को छोड़कर सभी संख्या युग्मों में वही संक्रिया/संक्रियाएँ अपनाई जाती हैं। वह विषम संख्या युग्म ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5 : 20",
+    "4 : 12",
+    "7 : 42",
+    "6 : 36"
+   ],
+   "hi": [
+    "5 : 20",
+    "4 : 12",
+    "7 : 42",
+    "6 : 36"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "Second $=$ first$\\times($first$-1)$ except 6:36 (should be 30).",
+   "hi": "6:36 को छोड़कर दूसरी $=$ पहली$\\times($पहली$-1)$ है (30 होना चाहिए)।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Odd One Out",
+  "chapter": "Odd One Out & Classification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Based on the alphabetical order, three of the following four letter-clusters are alike in a certain way and thus form a group. Which of the following does NOT belong to that group?",
+   "hi": "वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूहों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक समूह बनाते हैं। निम्नलिखित में से कौन-सा उस समूह से संबंधित नहीं है?"
+  },
+  "options": {
+   "en": [
+    "WZB",
+    "UWX",
+    "ORT",
+    "GJL"
+   ],
+   "hi": [
+    "WZB",
+    "UWX",
+    "ORT",
+    "GJL"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Odd One Out concept step by step and verify against the options.",
+   "keyConcept": "Odd One Out",
+   "en": "WZB, ORT, GJL follow $+3,+2$ (wrapping); UWX follows $+2,+1$.",
+   "hi": "WZB, ORT, GJL में $+3,+2$ है (चक्र में); UWX में $+2,+1$ है।"
+  }
+ }
+]
