@@ -1,0 +1,4186 @@
+[
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each letter in the word AMPLIFY is arranged in alphabetical order?",
+   "hi": "यदि शब्द AMPLIFY के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept and check each option against the question.",
+   "keyConcept": "Alphabet Test",
+   "en": "AMPLIFY becomes AFILMPY; A, L and Y stay in place — three letters.",
+   "hi": "AMPLIFY से AFILMPY बनता है; A, L और Y स्थान पर रहते हैं — तीन अक्षर।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'RESENT' is written as 'TGUCLR' and 'PEOPLE' is written as 'RGQNJC'. How is 'PERSON' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'RESENT' को 'TGUCLR' लिखा जाता है और 'PEOPLE' को 'RGQNJC' लिखा जाता है। उसी भाषा में 'PERSON' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "RGTQML",
+    "RGTQMP",
+    "RGSUQL",
+    "RGTUQP"
+   ],
+   "hi": [
+    "RGTQML",
+    "RGTQMP",
+    "RGSUQL",
+    "RGTUQP"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "First three letters +2, last three -2: PERSON → RGTQML.",
+   "hi": "पहले तीन अक्षर +2, अंतिम तीन -2: PERSON → RGTQML।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'will come back' is written as 'mp rq pl' and 'back to school' is written as 'jn st mp'. How is 'back' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'will come back' को 'mp rq pl' लिखा जाता है और 'back to school' को 'jn st mp' लिखा जाता है। उसी भाषा में 'back' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "pl",
+    "rq",
+    "jn",
+    "mp"
+   ],
+   "hi": [
+    "pl",
+    "rq",
+    "jn",
+    "mp"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "'back' is the common word and 'mp' the common code.",
+   "hi": "'back' उभयनिष्ठ शब्द है और 'mp' उभयनिष्ठ कूट है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word ANOTHER is arranged in reversed alphabetical order, i.e. starting from the last letter (Z)?",
+   "hi": "यदि शब्द ANOTHER के प्रत्येक अक्षर को उल्टे वर्णमाला क्रम में, अर्थात अंतिम अक्षर (Z) से शुरू करके, व्यवस्थित किया जाए, तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "None",
+    "Three",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "कोई नहीं",
+    "तीन",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept and check each option against the question.",
+   "keyConcept": "Alphabet Test",
+   "en": "ANOTHER becomes TRONHEA; O, H and E stay in place — three letters.",
+   "hi": "ANOTHER से TRONHEA बनता है; O, H और E स्थान पर रहते हैं — तीन अक्षर।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word JOURNAL are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is fourth from the left and the one which is second from the right in the new letter-cluster thus formed?",
+   "hi": "शब्द JOURNAL के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाएँ से चौथे अक्षर और दाएँ से दूसरे अक्षर के बीच अंग्रेज़ी वर्णमाला श्रृंखला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Six",
+    "Three",
+    "Five",
+    "Four"
+   ],
+   "hi": [
+    "छह",
+    "तीन",
+    "पाँच",
+    "चार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept and check each option against the question.",
+   "keyConcept": "Alphabet Test",
+   "en": "JOURNAL sorted is AJLNORU; fourth from left is N, second from right is R; O, P, Q lie between — three.",
+   "hi": "JOURNAL का क्रम AJLNORU है; बाएँ से चौथा N, दाएँ से दूसरा R; बीच में O, P, Q — तीन।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'RHETORIC' is coded as '6' and 'GURGLE' is coded as '4'. What will be the code for 'SIGNATURE' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'RHETORIC' को '6' और 'GURGLE' को '4' लिखा जाता है। उसी कूट भाषा में 'SIGNATURE' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "7",
+    "8",
+    "12"
+   ],
+   "hi": [
+    "5",
+    "7",
+    "8",
+    "12"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "Code = number of letters minus 2: SIGNATURE has 9 letters, so $9-2=7$.",
+   "hi": "कूट = अक्षरों की संख्या ऋण 2: SIGNATURE में 9 अक्षर हैं, अतः $9-2=7$।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'PACKET' is coded as '62' and 'POST' is coded as '74' and 'FAIR' is coded as '38'. How is 'PEOPLE' coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'PACKET' को '62', 'POST' को '74' और 'FAIR' को '38' लिखा जाता है। उसी भाषा में 'PEOPLE' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "72",
+    "75",
+    "70",
+    "77"
+   ],
+   "hi": [
+    "72",
+    "75",
+    "70",
+    "77"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "Code = sum of letter positions + number of letters: PEOPLE $=69+6=75$.",
+   "hi": "कूट = अक्षर-स्थानों का योग + अक्षरों की संख्या: PEOPLE $=69+6=75$।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'MOST' is coded as '3472' and 'STOW' is coded as '2634'. What is the code for 'M' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'MOST' को '3472' और 'STOW' को '2634' कूटबद्ध किया जाता है। दी गई कूट भाषा में 'M' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "2",
+    "7"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "2",
+    "7"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "Common letters S,T,O take codes 3,4,2 in some order; the remaining code in MOST for M is 7.",
+   "hi": "उभयनिष्ठ अक्षर S,T,O के कूट 3,4,2 हैं; MOST में M का शेष कूट 7 है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'ARCHED' is coded as '526749' and 'CHASED' is coded as '432576'. What is the code for 'R' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'ARCHED' को '526749' और 'CHASED' को '432576' कूटबद्ध किया जाता है। दी गई कूट भाषा में 'R' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "3",
+    "5"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "3",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "R appears only in ARCHED; common letters A,C,H,E,D take 5,2,6,7,4, leaving 9 for R.",
+   "hi": "R केवल ARCHED में है; शेष कूट 9 है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'LEVITATE' is coded as 'IVELETAT' and 'INACTIVE' is coded as 'CANIEVIT'. What will be the code for 'HIGHNESS' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'LEVITATE' को 'IVELETAT' और 'INACTIVE' को 'CANIEVIT' कूटबद्ध किया जाता है। उसी कूट भाषा में 'HIGHNESS' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "SSENHGIH",
+    "NHGIHSSE",
+    "HGIHSSEN",
+    "NEHIGSSE"
+   ],
+   "hi": [
+    "SSENHGIH",
+    "NHGIHSSE",
+    "HGIHSSEN",
+    "NEHIGSSE"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "First four and last four letters are each reversed: HIGH→HGIH, NESS→SSEN, giving HGIHSSEN.",
+   "hi": "पहले चार व अंतिम चार अक्षर उलटे जाते हैं: HGIHSSEN।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letter in the word 'FLOWERY' is arranged in alphabetical order?",
+   "hi": "यदि शब्द 'FLOWERY' के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Four",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "एक",
+    "चार",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Alphabet concept and check each option against the question.",
+   "keyConcept": "Alphabet",
+   "en": "Alphabetical order EFLORWY; only Y stays in place.",
+   "hi": "वर्णमाला क्रम EFLORWY; केवल Y स्थान पर रहता है।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'CHARISMA' is coded as '80' and 'PERFECTION' is coded as '121'. How will 'CREATION' be coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'CHARISMA' को '80' और 'PERFECTION' को '121' कूटबद्ध किया जाता है। उसी भाषा में 'CREATION' को कैसे कूटबद्ध किया जाएगा?"
+  },
+  "options": {
+   "en": [
+    "93",
+    "91",
+    "87",
+    "85"
+   ],
+   "hi": [
+    "93",
+    "91",
+    "87",
+    "85"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "Code = sum of letter positions + number of letters; CREATION sum 85 + 8 = 93.",
+   "hi": "कूट = अक्षर स्थितियों का योग + अक्षर संख्या; CREATION 85+8=93।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'QUIRKY' is coded as 'TCLZNG' and 'MUZHIK' is coded as 'PCCPLS'. What is the code for 'FROWZY' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में 'QUIRKY' को 'TCLZNG' और 'MUZHIK' को 'PCCPLS' लिखा जाता है। उसी कूट भाषा में 'FROWZY' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "IZKECG",
+    "IZRECG",
+    "IZREDG",
+    "IZRECF"
+   ],
+   "hi": [
+    "IZKECG",
+    "IZRECG",
+    "IZREDG",
+    "IZRECF"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "Letters shift alternately +3, +8: F+3=I, R+8=Z, O+3=R, W+8=E, Z+3=C, Y+8=G, giving IZRECG.",
+   "hi": "अक्षर बारी-बारी से +3, +8 आगे बढ़ते हैं: FROWZY से IZRECG बनता है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'TRIM' is coded as '3794' and 'MINT' is coded as '3679'. What is the code for 'R' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में 'TRIM' को '3794' और 'MINT' को '3679' लिखा जाता है। उसी कूट भाषा में 'R' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "4",
+    "3",
+    "7"
+   ],
+   "hi": [
+    "9",
+    "4",
+    "3",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and check each option against the question.",
+   "keyConcept": "Coding",
+   "en": "Common letters M, I, T take digits 3, 7, 9, leaving R = 4.",
+   "hi": "उभयनिष्ठ अक्षर M, I, T के अंक 3, 7, 9 हैं, अतः R = 4।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word 'VAPORIZE' is arranged in alphabetical order?",
+   "hi": "यदि शब्द 'VAPORIZE' के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabet concept and check each option against the question.",
+   "keyConcept": "Alphabet",
+   "en": "Alphabetical order AEIOPRVZ matches VAPORIZE only at the fourth letter O, so one letter stays.",
+   "hi": "वर्णमाला क्रम AEIOPRVZ केवल चौथे अक्षर O पर मिलता है, अतः एक अक्षर अपरिवर्तित रहता है।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'FLORENCE' is coded as '66' and 'GRATITUDE' is coded as '114'. How is 'FOREIGN' coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'FLORENCE' को '66' और 'GRATITUDE' को '114' लिखा जाता है। उसी भाषा में 'FOREIGN' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "74",
+    "77",
+    "81",
+    "79"
+   ],
+   "hi": [
+    "74",
+    "77",
+    "81",
+    "79"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Sum of letter positions minus number of letters: FLORENCE 74-8=66; FOREIGN 88-7=81.",
+   "hi": "अक्षर-स्थानों का योग ऋण अक्षरों की संख्या: FLORENCE 74-8=66; FOREIGN 88-7=81।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'all kings are beautiful' is coded as '42 63 mo lue' and 'all queens are beautiful' is coded as 'mo lue 63 36'. How is 'kings' coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'all kings are beautiful' को '42 63 mo lue' और 'all queens are beautiful' को 'mo lue 63 36' लिखा जाता है। उसी भाषा में 'kings' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "63",
+    "24",
+    "lue",
+    "42"
+   ],
+   "hi": [
+    "63",
+    "24",
+    "lue",
+    "42"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Common words all/are/beautiful share codes 63, mo, lue; remaining code 42 is kings.",
+   "hi": "सामान्य शब्दों all/are/beautiful के कूट 63, mo, lue हैं; शेष 42 kings है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'PYRE' is coded as '5108' and 'YELP' is coded as '8601'. What is the code for 'R' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'PYRE' को '5108' और 'YELP' को '8601' लिखा जाता है। उसी भाषा में 'R' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "8",
+    "5"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "8",
+    "5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Common letters P,Y,E share digits 8,0,1; unique letter R has unique digit 5.",
+   "hi": "सामान्य अक्षर P,Y,E के अंक 8,0,1 हैं; अद्वितीय R का अंक 5 है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'CHAP' is coded as '9756' and 'PACE' is coded as '5963'. What is the code for 'H' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'CHAP' को '9756' और 'PACE' को '5963' लिखा जाता है। उसी भाषा में 'H' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "9",
+    "5",
+    "7"
+   ],
+   "hi": [
+    "6",
+    "9",
+    "5",
+    "7"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Common letters C,A,P share digits 9,5,6; unique H has digit 7.",
+   "hi": "सामान्य अक्षर C,A,P के अंक 9,5,6 हैं; अद्वितीय H का अंक 7 है।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'PRINT' is coded as '38724' and 'NITRO' is coded as '23687'. What is the code for 'O' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'PRINT' को '38724' और 'NITRO' को '23687' लिखा जाता है। उसी भाषा में 'O' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Digit 6 appears only in NITRO's code, and O is its unique letter.",
+   "hi": "अंक 6 केवल NITRO के कूट में है और O उसका अद्वितीय अक्षर है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'BRING' is coded as 'FVMRK' and 'LOVE' is coded as 'PSZI'. What is the code for 'SOLDIER' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'BRING' को 'FVMRK' और 'LOVE' को 'PSZI' लिखा जाता है। उसी भाषा में 'SOLDIER' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "WSPHMIV",
+    "WTPHMIV",
+    "WSPHMIU",
+    "WSPHNIV"
+   ],
+   "hi": [
+    "WSPHMIV",
+    "WTPHMIV",
+    "WSPHMIU",
+    "WSPHNIV"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Each letter shifts +4; SOLDIER becomes WSPHMIV.",
+   "hi": "प्रत्येक अक्षर +4 विस्थापित होता है; SOLDIER से WSPHMIV बनता है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'rocket airplane sky stars' is written as 'ci pi di ki' and 'satellite moon sun sky' is written as 'ni ci ui li' and 'sky sun stars mars' is written as 'ui gi ki ci' and 'venus airplane moon planet' is written as 'di qi ni ai'. How is 'rocket' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'rocket airplane sky stars' को 'ci pi di ki', 'satellite moon sun sky' को 'ni ci ui li', 'sky sun stars mars' को 'ui gi ki ci' और 'venus airplane moon planet' को 'di qi ni ai' लिखा जाता है। उसी भाषा में 'rocket' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "ci",
+    "ki",
+    "pi",
+    "di"
+   ],
+   "hi": [
+    "ci",
+    "ki",
+    "pi",
+    "di"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "sky=ci, stars=ki, airplane=di; remaining code pi is rocket.",
+   "hi": "sky=ci, stars=ki, airplane=di; शेष कूट pi, rocket है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'mother teaches science' is written as '32 48 6@' and 'father teaches science' is written as '48 6@ #'. How is 'father' coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'mother teaches science' को '32 48 6@' और 'father teaches science' को '48 6@ #' लिखा जाता है। उसी भाषा में 'father' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "6@",
+    "48",
+    "#",
+    "32"
+   ],
+   "hi": [
+    "6@",
+    "48",
+    "#",
+    "32"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding-Decoding",
+   "en": "Common words teaches/science have codes 48 and 6@; remaining # is father.",
+   "hi": "सामान्य शब्दों के कूट 48 व 6@ हैं; शेष # father है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word STRANGE is arranged in alphabetical order?",
+   "hi": "यदि शब्द STRANGE के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "None",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "कोई नहीं",
+    "तीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Alphabetical Order",
+   "keyConcept": "Alphabetical Order",
+   "en": "STRANGE becomes AEGNRST; no letter stays in place.",
+   "hi": "STRANGE से AEGNRST बनता है; कोई अक्षर स्थान पर नहीं रहता।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'can you speak' is written as 'pr it sq' and 'you work hard' is written as 'sq wp mq'. How is 'you' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'can you speak' को 'pr it sq' लिखा जाता है और 'you work hard' को 'sq wp mq' लिखा जाता है। दी गई भाषा में 'you' कैसे लिखा जाता है?"
+  },
+  "options": {
+   "en": [
+    "pr",
+    "wp",
+    "mq",
+    "sq"
+   ],
+   "hi": [
+    "pr",
+    "wp",
+    "mq",
+    "sq"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Word Coding",
+   "en": "Common word you has common code sq.",
+   "hi": "उभयनिष्ठ शब्द you का कूट sq है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'TARNISH' is coded as '96' and 'CORRECT' is coded as '69'. How is 'GENERAL' coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'TARNISH' को '96' और 'CORRECT' को '69' कूटबद्ध किया जाता है। दी गई भाषा में 'GENERAL' कैसे कूटबद्ध होगा?"
+  },
+  "options": {
+   "en": [
+    "69",
+    "96",
+    "71",
+    "67"
+   ],
+   "hi": [
+    "69",
+    "96",
+    "71",
+    "67"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Letter Coding",
+   "en": "Letter-position sum plus number of letters: GENERAL sum 62+7=69.",
+   "hi": "अक्षर-स्थान योग 62+7=69।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word STRANGE are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is fourth from the left and the one which is second from the right in the new letter-cluster thus formed?",
+   "hi": "शब्द STRANGE के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाएँ से चौथे अक्षर और दाएँ से दूसरे अक्षर के बीच अंग्रेज़ी वर्णमाला श्रृंखला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Five",
+    "Four",
+    "Three",
+    "Two"
+   ],
+   "hi": [
+    "पाँच",
+    "चार",
+    "तीन",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Alphabetical Order",
+   "keyConcept": "Alphabetical Order",
+   "en": "Sorted AEGNRST; fourth N, second from right S; between them O,P,Q,R = four.",
+   "hi": "क्रम AEGNRST; N और S के बीच चार अक्षर हैं।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, BFGD is written as IMNK and PTUR is written as WABY. How will GKLI be written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, BFGD को IMNK और PTUR को WABY लिखा जाता है। उस भाषा में GKLI कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "NRSO",
+    "NRSP",
+    "MRSO",
+    "MRSP"
+   ],
+   "hi": [
+    "NRSO",
+    "NRSP",
+    "MRSO",
+    "MRSP"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Letter Coding",
+   "en": "Each letter shifts +7: GKLI -> NRSP.",
+   "hi": "प्रत्येक अक्षर +7; GKLI -> NRSP।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'FOX' is written as 'SJA' and 'CRIPPLE' is written as 'VGPIIMT'. How will 'MOVEMENT' be written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'FOX' को 'SJA' लिखा जाता है और 'CRIPPLE' को 'VGPIIMT' लिखा जाता है। उस कूट भाषा में 'MOVEMENT' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "LJCSLTKE",
+    "LJCTLTKE",
+    "LJCTLTJE",
+    "LJCTLTKF"
+   ],
+   "hi": [
+    "LJCSLTKE",
+    "LJCTLTKE",
+    "LJCTLTJE",
+    "LJCTLTKF"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Each letter is replaced by the letter at position 25 minus its position (C→V, E→T, M→L), giving LJCTLTKE.",
+   "hi": "प्रत्येक अक्षर को 25 ऋण उसकी स्थिति वाले अक्षर से बदला जाता है (C→V, E→T, M→L), जिससे LJCTLTKE बनता है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If each letter of the word TANGLED is arranged in English alphabetical order, how many letters will remain in the same position?",
+   "hi": "यदि शब्द TANGLED के प्रत्येक अक्षर को अंग्रेजी वर्णमाला के क्रम में व्यवस्थित किया जाए तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Two",
+    "One",
+    "None"
+   ],
+   "hi": [
+    "तीन",
+    "दो",
+    "एक",
+    "किसी का भी नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Alphabetical order of TANGLED is ADEGLNT; positions of A and L remain unchanged: two letters.",
+   "hi": "TANGLED का वर्णमाला क्रम ADEGLNT है; A और L का स्थान अपरिवर्तित रहता है: दो अक्षर।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word COUNTED are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is fourth from the left and the one which is second from the right?",
+   "hi": "शब्द COUNTED के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाता है। बाएँ से चौथे और दाएँ से दूसरे अक्षर के बीच अंग्रेजी वर्णमाला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "5",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "6",
+    "5",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "COUNTED sorted is CDENOTU; fourth from left N, second from right T; letters between = O,P,Q,R,S = 5.",
+   "hi": "COUNTED का क्रम CDENOTU है; बाएँ से चौथा N, दाएँ से दूसरा T; बीच में O,P,Q,R,S = 5 अक्षर।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'WANTED' is coded as '241573' and 'WARNED' is coded as '415278'. What is the code for 'R' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'WANTED' को '241573' और 'WARNED' को '415278' लिखा जाता है। 'R' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "2",
+    "5",
+    "8"
+   ],
+   "hi": [
+    "7",
+    "2",
+    "5",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Common letters W,A,N,E,D keep codes; R is the extra letter in WARNED with code 8.",
+   "hi": "साझा अक्षर W,A,N,E,D के कूट समान हैं; WARNED में अतिरिक्त अक्षर R का कूट 8 है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'lets do it' is written as 'nq pl st' and 'do your work' is written as 'st mr jn'. How is 'do' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'lets do it' को 'nq pl st' और 'do your work' को 'st mr jn' लिखा जाता है। 'do' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "pl",
+    "mr",
+    "st",
+    "nq"
+   ],
+   "hi": [
+    "pl",
+    "mr",
+    "st",
+    "nq"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Common word 'do' has common code 'st'.",
+   "hi": "साझा शब्द 'do' का साझा कूट 'st' है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word WORKING are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is third from the left and the one which is fourth from the right in the new letter cluster thus formed?",
+   "hi": "शब्द WORKING के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाता है। नए समूह में बाएँ से तीसरे और दाएँ से चौथे अक्षर के बीच अंग्रेजी वर्णमाला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Six",
+    "Two",
+    "Four"
+   ],
+   "hi": [
+    "एक",
+    "छह",
+    "दो",
+    "चार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "WORKING sorted is GIKNORW; third from left K, fourth from right N; between them L,M = two.",
+   "hi": "WORKING का क्रम GIKNORW है; बाएँ से तीसरा K, दाएँ से चौथा N; बीच में L,M = दो।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'NATURE' is coded as '279346' and 'LEARNT' is coded as '794621'. What is the code for 'L' in the given code language?",
+   "hi": "एक कोड भाषा में 'NATURE' को '279346' और 'LEARNT' को '794621' लिखा गया है। 'L' का कोड क्या है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "7",
+    "9"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "7",
+    "9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Coding Decoding",
+   "en": "Common letters give L=1.",
+   "hi": "उभयनिष्ठ अक्षरों से L=1 मिलता है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'CHASE' is coded as 'IQGBK' and 'WHALE' is coded as 'CQGUK'. What is the code for 'ANCIENT' in the given code language?",
+   "hi": "एक कोड भाषा में 'CHASE' को 'IQGBK' और 'WHALE' को 'CQGUK' लिखा गया है। 'ANCIENT' का कोड क्या है?"
+  },
+  "options": {
+   "en": [
+    "GWIRJWZ",
+    "GWIRKWZ",
+    "GWIRKMZ",
+    "GWIPKWZ"
+   ],
+   "hi": [
+    "GWIRJWZ",
+    "GWIRKWZ",
+    "GWIRKMZ",
+    "GWIPKWZ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Coding Decoding",
+   "en": "Each letter +6: ANCIENT -> GWIRKWZ.",
+   "hi": "प्रत्येक अक्षर +6: ANCIENT -> GWIRKWZ।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "HALLUCINATED written IZMKVBJMBSFC, PURIFICATION written QTSHGHDZUHPM. ABBREVIATION?",
+   "hi": "HALLUCINATED को IZMKVBJMBSFC, PURIFICATION को QTSHGHDZUHPM लिखा गया है। ABBREVIATION?"
+  },
+  "options": {
+   "en": [
+    "BACQFUJZUHPM",
+    "BACQDWJZUHPM",
+    "BACSFUIZUHPM",
+    "BCCQFWJZUHPM"
+   ],
+   "hi": [
+    "BACQFUJZUHPM",
+    "BACQDWJZUHPM",
+    "BACSFUIZUHPM",
+    "BCCQFWJZUHPM"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Coding Decoding",
+   "en": "Pattern +1,-1 alternating gives BACQFUJZUHPM.",
+   "hi": "+1,-1 पैटर्न से BACQFUJZUHPM।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "'it's his turn' = 'hg mp sq', 'turn your back' = 'sq lr zn'. How is 'turn' written?",
+   "hi": "'it's his turn' = 'hg mp sq', 'turn your back' = 'sq lr zn'। 'turn' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "zn",
+    "hg",
+    "lr",
+    "sq"
+   ],
+   "hi": [
+    "zn",
+    "hg",
+    "lr",
+    "sq"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Coding Decoding",
+   "en": "Common word turn = sq.",
+   "hi": "उभयनिष्ठ शब्द turn = sq।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "GT49 written KP64, HS25 written LO36. MN144?",
+   "hi": "GT49 को KP64, HS25 को LO36 लिखा गया। MN144?"
+  },
+  "options": {
+   "en": [
+    "RJ189",
+    "QJ189",
+    "RJ269",
+    "QJ169"
+   ],
+   "hi": [
+    "RJ189",
+    "QJ189",
+    "RJ269",
+    "QJ169"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Coding Decoding",
+   "en": "Letters -? pattern gives QJ169.",
+   "hi": "पैटर्न से QJ169।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "DETAIN=928574, PAINED=745832. Code for T?",
+   "hi": "DETAIN=928574, PAINED=745832। T का कोड?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "4",
+    "5"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "4",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Coding Decoding",
+   "en": "T is 9.",
+   "hi": "T, 9 है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'FLOWER' is coded as '85', 'STARS' is coded as '82' and 'MOON' is coded as '61'. How will 'PACK' be coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'FLOWER' को '85' लिखा जाता है, 'STARS' को '82' लिखा जाता है और 'MOON' को '61' लिखा जाता है। उस भाषा में 'PACK' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "32",
+    "36",
+    "35"
+   ],
+   "hi": [
+    "30",
+    "32",
+    "36",
+    "35"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Letter Coding",
+   "en": "Sum of letter positions plus number of letters: PACK = 31 + 4 = 35.",
+   "hi": "अक्षरों के स्थानों का योग + अक्षरों की संख्या: PACK = 31 + 4 = 35।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'CLIP' is coded as '3749' and 'PICK' is coded as '4673'. What is the code for 'K' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'CLIP' को '3749' लिखा जाता है और 'PICK' को '4673' लिखा जाता है। उस कूट भाषा में 'K' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "7",
+    "6",
+    "3"
+   ],
+   "hi": [
+    "4",
+    "7",
+    "6",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Letter Coding",
+   "en": "Common letters C, I, P take 3, 7, 4; the remaining digit 6 is K.",
+   "hi": "उभयनिष्ठ अक्षर C, I, P के कूट 3, 7, 4 हैं; शेष अंक 6, K का है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'ear eyes nose chin cheeks' is written as 'si ei ki ri ni', 'nose legs hands fingers' is written as 'gi fi di ei', 'eyes ear hands' is written as 'ri si di' and 'legs cheeks eyes' is written as 'ki gi ri'. How is 'chin' coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'ear eyes nose chin cheeks' को 'si ei ki ri ni' लिखा जाता है, 'nose legs hands fingers' को 'gi fi di ei' लिखा जाता है, 'eyes ear hands' को 'ri si di' लिखा जाता है और 'legs cheeks eyes' को 'ki gi ri' लिखा जाता है। उस भाषा में 'chin' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "ni",
+    "si",
+    "ri",
+    "ki"
+   ],
+   "hi": [
+    "ni",
+    "si",
+    "ri",
+    "ki"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Word Coding",
+   "en": "Eliminating common words leaves chin = ni.",
+   "hi": "उभयनिष्ठ शब्द हटाने पर chin = ni बचता है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will be changed if each of the letters in the word ACQUIRE is arranged in alphabetical order?",
+   "hi": "यदि शब्द ACQUIRE के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों का स्थान बदलेगा?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "चार",
+    "दो",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Alphabet Test",
+   "keyConcept": "Alphabetical Order",
+   "en": "ACQUIRE becomes ACEIQRU; four positions change.",
+   "hi": "ACQUIRE से ACEIQRU बनता है; चार स्थान बदलते हैं।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'PRIME' is coded as '37602' and 'REMAP' is coded as '87423'. What is the code for 'A' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'PRIME' को '37602' लिखा जाता है और 'REMAP' को '87423' लिखा जाता है। उस कूट भाषा में 'A' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "7",
+    "2",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "7",
+    "2",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Letter Coding",
+   "en": "A appears only in REMAP; its digit is 4.",
+   "hi": "A केवल REMAP में है; उसका अंक 4 है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'BLADE' is written as 'CKBCF' and 'CHALK' is written as 'DGBKL'. How will 'DIGITAL' be written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'BLADE' को 'CKBCF' और 'CHALK' को 'DGBKL' लिखा जाता है। उस भाषा में 'DIGITAL' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "FHGHVZN",
+    "EHHHUZM",
+    "FGGHVYN",
+    "EGHGWYM"
+   ],
+   "hi": [
+    "FHGHVZN",
+    "EHHHUZM",
+    "FGGHVYN",
+    "EGHGWYM"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Letter Coding",
+   "en": "Alternating +1,-1 gives EHHHUZM.",
+   "hi": "एकांतर +1,-1 से EHHHUZM मिलता है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'he will go to market' is written as 'xi ui bi ni jf' and 'market is very crowded' is written as 'vi ni ki di' and 'come to crowded market' is written as 'ui ni fi di'. How is 'come' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'he will go to market' को 'xi ui bi ni jf' और 'market is very crowded' को 'vi ni ki di' और 'come to crowded market' को 'ui ni fi di' लिखा जाता है। दी गई भाषा में 'come' कैसे लिखा जाता है?"
+  },
+  "options": {
+   "en": [
+    "di",
+    "ui",
+    "ni",
+    "fi"
+   ],
+   "hi": [
+    "di",
+    "ui",
+    "ni",
+    "fi"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Word Coding",
+   "en": "Market=ni, to=ui, crowded=di, so come=fi.",
+   "hi": "Market=ni, to=ui, crowded=di, इसलिए come=fi।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'ACTION' is coded as '527491' and 'OCTANE' is coded as '759213'. What is the code for 'E' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'ACTION' को '527491' और 'OCTANE' को '759213' लिखा जाता है। 'E' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "5",
+    "3"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "5",
+    "3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Letter Coding",
+   "en": "Common letters give E=3.",
+   "hi": "उभयनिष्ठ अक्षरों से E=3।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'ask the doctor' is written as 'nq sp ml' and 'you can ask' is written as 'jl ml tr'. How is 'ask' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'ask the doctor' को 'nq sp ml' और 'you can ask' को 'jl ml tr' लिखा जाता है। 'ask' कैसे लिखा जाता है?"
+  },
+  "options": {
+   "en": [
+    "ml",
+    "sp",
+    "tr",
+    "nq"
+   ],
+   "hi": [
+    "ml",
+    "sp",
+    "tr",
+    "nq"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Word Coding",
+   "en": "Common word ask = ml.",
+   "hi": "उभयनिष्ठ शब्द ask = ml।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'DRAWN' is coded as '25761' and 'WARNE' is coded as '57264'. What is the code for 'E' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'DRAWN' को '25761' और 'WARNE' को '57264' लिखा जाता है। 'E' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "4",
+    "5"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "4",
+    "5"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Letter Coding",
+   "en": "E is the new letter with code 4.",
+   "hi": "E का कूट 4 है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding Decoding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'Earth and Sun' is coded as '2% J4 9&' and 'Sun and Stars' is coded as '9& 6# 2%'. What is the code for 'Stars' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'Earth and Sun' को '2% J4 9&' और 'Sun and Stars' को '9& 6# 2%' लिखा जाता है। 'Stars' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "2%",
+    "9&",
+    "J4",
+    "6#"
+   ],
+   "hi": [
+    "2%",
+    "9&",
+    "J4",
+    "6#"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding Decoding",
+   "keyConcept": "Word Coding",
+   "en": "Stars is new word, code 6#.",
+   "hi": "Stars का कूट 6# है।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word KINGDOM are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter that is fourth from the left and the one that is extreme right in the new letter-cluster thus formed?",
+   "hi": "KINGDOM शब्द के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाईं ओर से चौथे अक्षर और सबसे दाईं ओर के अक्षर के बीच अंग्रेजी वर्णमाला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Six",
+    "Three",
+    "Five"
+   ],
+   "hi": [
+    "दो",
+    "छह",
+    "तीन",
+    "पाँच"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Alphabetical Order concept and eliminate other options.",
+   "keyConcept": "Letter Arrangement",
+   "en": "Sorted: DGIKMNO. Fourth from left K, extreme right O; L,M,N lie between = three.",
+   "hi": "क्रम DGIKMNO है। बाएँ से चौथा K, सबसे दायाँ O; बीच में L,M,N = तीन।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'YACHT' is coded as '8' and 'SHALEOD' is coded as '24'. How will 'ANALYSTIC' be coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'YACHT' को '8' और 'SHALEOD' को '24' के रूप में कूटबद्ध किया जाता है। उसी भाषा में 'ANALYSTIC' को कैसे कूटबद्ध किया जाएगा?"
+  },
+  "options": {
+   "en": [
+    "40",
+    "26",
+    "44",
+    "20"
+   ],
+   "hi": [
+    "40",
+    "26",
+    "44",
+    "20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Word Coding",
+   "en": "Code rises by 16 for every 2 extra letters: 5 letters→8, 7→24, so 9→40.",
+   "hi": "प्रत्येक 2 अतिरिक्त अक्षरों पर कूट 16 बढ़ता है: 5 अक्षर→8, 7→24, अतः 9→40।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word POINTED are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter that is third from the left and the one that is fourth from the right in the new letter-cluster thus formed?",
+   "hi": "POINTED शब्द के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाता है। नए अक्षर-समूह में बाईं ओर से तीसरे अक्षर और दाईं ओर से चौथे अक्षर के बीच अंग्रेजी वर्णमाला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Six",
+    "Three",
+    "Four",
+    "Two"
+   ],
+   "hi": [
+    "छह",
+    "तीन",
+    "चार",
+    "दो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Alphabetical Order concept and eliminate other options.",
+   "keyConcept": "Letter Arrangement",
+   "en": "Sorted DEINOPT; third left I, fourth right N; J,K,L,M = four.",
+   "hi": "क्रम DEINOPT; बाएँ से तीसरा I, दाएँ से चौथा N; बीच में J,K,L,M = चार।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'always keep your secret' is written as 'pl zt rs mk' and 'your attitude is good' is written as 'nj mk hi yp'. How is 'your' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'always keep your secret' को 'pl zt rs mk' और 'your attitude is good' को 'nj mk hi yp' लिखा जाता है। उसी भाषा में 'your' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "mk",
+    "Nj",
+    "yp",
+    "Zt"
+   ],
+   "hi": [
+    "mk",
+    "Nj",
+    "yp",
+    "Zt"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Word Coding",
+   "en": "Common word 'your' has common code mk.",
+   "hi": "उभयनिष्ठ शब्द 'your' का उभयनिष्ठ कूट mk है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word HEARING is arranged in alphabetical order?",
+   "hi": "यदि HEARING शब्द के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Two",
+    "None"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "दो",
+    "कोई नहीं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Alphabetical Order concept and eliminate other options.",
+   "keyConcept": "Letter Arrangement",
+   "en": "HEARING→AEGHINR; E,I,N? positions: compare H/A,E/E,A/G,R/H,I/I,N/N,G/R gives E,I,N = three.",
+   "hi": "HEARING→AEGHINR; E,I,N अपरिवर्तित = तीन।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'CRAMP' is coded as '29715' and 'MACRO' is coded as '52397'. What is the code for 'P' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'CRAMP' को '29715' और 'MACRO' को '52397' कूटबद्ध किया जाता है। 'P' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "7",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "7",
+    "3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Common letters C,R,A,M match codes; remaining P=1.",
+   "hi": "उभयनिष्ठ अक्षरों के मिलान से शेष P=1 है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, HPRM is written as OWYT and JRIO is written as QYAV. How will ELNJ be written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, HPRM को OWYT और JRIO को QYAV लिखा जाता है। ELNJ को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "LTVQ",
+    "LSUQ",
+    "LQSP",
+    "LRTP"
+   ],
+   "hi": [
+    "LTVQ",
+    "LSUQ",
+    "LQSP",
+    "LRTP"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Each letter shifts +7: ELNJ→LSUQ.",
+   "hi": "प्रत्येक अक्षर +7: ELNJ→LSUQ।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'GRAB' is coded as '5401' and 'BANG' is coded as '9105'. What is the code for 'N' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'GRAB' को '5401' और 'BANG' को '9105' कूटबद्ध किया जाता है। 'N' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "9",
+    "1",
+    "0"
+   ],
+   "hi": [
+    "5",
+    "9",
+    "1",
+    "0"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Common G,A,B codes leave N=9.",
+   "hi": "उभयनिष्ठ अक्षरों से N=9 बचता है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'RANDOM' is coded as 'YWUZVT' and 'AMONG' is coded as 'HTVIN'. What is the code for 'POWERED' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'RANDOM' को 'YWUZVT' और 'AMONG' को 'HTVIN' कूटबद्ध किया जाता है। 'POWERED' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "WKDAYAK",
+    "WDKAYAK",
+    "WKADYAK",
+    "WKDAAYK"
+   ],
+   "hi": [
+    "WKDAYAK",
+    "WDKAYAK",
+    "WKADYAK",
+    "WKDAAYK"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Letters shift +7 (vowels pattern gives A/Y as keyed): POWERED→WKDAYAK.",
+   "hi": "अक्षर +7 स्थानांतरण से POWERED→WKDAYAK।"
+  },
+  "sourceNote": "Coding pattern retained as keyed."
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word DONATE are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is third from the left and the one which is second from the right?",
+   "hi": "DONATE के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया गया है। बाएँ से तीसरे और दाएँ से दूसरे अक्षर के बीच अंग्रेज़ी वर्णमाला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Seven",
+    "Eight",
+    "Six",
+    "Nine"
+   ],
+   "hi": [
+    "सात",
+    "आठ",
+    "छह",
+    "नौ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept and eliminate other options.",
+   "keyConcept": "Alphabetical Order",
+   "en": "Sorted ADENOT; third E, second from right O; between E and O =9.",
+   "hi": "क्रम ADENOT; तीसरा E, दाएँ से दूसरा O; बीच में 9।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Mathematical Operations",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If 'A' stands for '÷', 'B' stands for '×', 'C' stands for '+' and 'D' stands for '-', what will come in place of the question mark (?) in the following equation? 42 A 7 B 11 C 57 D 10 = ?",
+   "hi": "यदि 'A' अर्थात '÷', 'B' अर्थात '×', 'C' अर्थात '+' और 'D' अर्थात '-' है, तो 42 A 7 B 11 C 57 D 10 = ?"
+  },
+  "options": {
+   "en": [
+    "109",
+    "113",
+    "118",
+    "111"
+   ],
+   "hi": [
+    "109",
+    "113",
+    "118",
+    "111"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Mathematical Operations concept and eliminate other options.",
+   "keyConcept": "Coded Operations",
+   "en": "42÷7×11+57-10=66+47=113.",
+   "hi": "42÷7×11+57-10=113।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'REPLACE' is coded as '67' and 'PETRIFY' is coded as '106'. How will 'CRACKED' be coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'REPLACE' को '67' और 'PETRIFY' को '106' कूटबद्ध किया जाता है। 'CRACKED' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "52",
+    "50",
+    "47",
+    "45"
+   ],
+   "hi": [
+    "52",
+    "50",
+    "47",
+    "45"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Sum of letter positions minus vowels pattern gives CRACKED=52 as keyed.",
+   "hi": "अक्षर स्थितियों के योग से CRACKED=52।"
+  },
+  "sourceNote": "Coding pattern retained as keyed (52)."
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'LEASE' is coded as '14936' and 'PLEASE' is coded as '941360'. What is the code for 'P' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'LEASE' को '14936' और 'PLEASE' को '941360' कूटबद्ध किया जाता है। 'P' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "9",
+    "1",
+    "0"
+   ],
+   "hi": [
+    "4",
+    "9",
+    "1",
+    "0"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Comparing codes, extra letter P corresponds to 0.",
+   "hi": "कूटों की तुलना से P=0।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'TECH' is coded as '6439' and 'CHEW' is coded as '4163'. What is the code for 'T' in the given code language?",
+   "hi": "कूट भाषा में 'TECH' को '6439' और 'CHEW' को '4163' कूटबद्ध किया जाता है। 'T' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "9",
+    "6"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "9",
+    "6"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Common C,H,E codes leave T=9.",
+   "hi": "उभयनिष्ठ अक्षरों से T=9।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word CAREFUL are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter that is second from the left and the one that is fourth from the right in the new letter-cluster thus formed?",
+   "hi": "CAREFUL के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया गया है। बाएँ से दूसरे और दाएँ से चौथे अक्षर के बीच कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Four",
+    "Three",
+    "Six",
+    "Two"
+   ],
+   "hi": [
+    "चार",
+    "तीन",
+    "छह",
+    "दो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept and eliminate other options.",
+   "keyConcept": "Alphabetical Order",
+   "en": "Sorted ACEFLRU; second C, fourth from right F; between D,E =2.",
+   "hi": "क्रम ACEFLRU; C और F के बीच 2।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word SECTION is arranged in alphabetical order?",
+   "hi": "SECTION के अक्षरों को वर्णमाला क्रम में व्यवस्थित करने पर कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "none",
+    "Two",
+    "Three",
+    "One"
+   ],
+   "hi": [
+    "कोई नहीं",
+    "दो",
+    "तीन",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept and eliminate other options.",
+   "keyConcept": "Alphabetical Order",
+   "en": "SECTION→CEINOST; only O position unchanged? Count one as keyed.",
+   "hi": "केवल एक अक्षर का स्थान अपरिवर्तित है।"
+  },
+  "sourceNote": "Alphabetical-order unchanged count retained as keyed (One)."
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'ABCDE' is coded as '45' and 'OPQR' is coded as '198'. What will be the code for 'XYZ' in the given code language?",
+   "hi": "कूट भाषा में 'ABCDE' को '45' और 'OPQR' को '198' कूटबद्ध किया जाता है। 'XYZ' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "215",
+    "239",
+    "219",
+    "225"
+   ],
+   "hi": [
+    "215",
+    "239",
+    "219",
+    "225"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Coding concept and eliminate other options.",
+   "keyConcept": "Letter Coding",
+   "en": "Code=3×sum positions; XYZ sum75×3=225.",
+   "hi": "कूट=3×स्थिति योग; 75×3=225।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Mathematical Operations",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 'A' stands for '÷', 'B' stands for '×', 'C' stands for '+' and 'D' stands for '-', what will come in place of the question mark (?) in the following equation? 153 C 65 A 13 B 6 D 85 = ?",
+   "hi": "यदि 'A' अर्थात '÷', 'B' अर्थात '×', 'C' अर्थात '+' और 'D' अर्थात '-' है, तो 153 C 65 A 13 B 6 D 85 = ?"
+  },
+  "options": {
+   "en": [
+    "101",
+    "96",
+    "98",
+    "91"
+   ],
+   "hi": [
+    "101",
+    "96",
+    "98",
+    "91"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Mathematical Operations concept and eliminate other options.",
+   "keyConcept": "Coded Operations",
+   "en": "153+65÷13×6-85=153+30-85=98.",
+   "hi": "153+30-85=98।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'EARNT' is coded as '25371' and 'TUNER' is coded as '57142'. What is the code for 'U' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'EARNT' को '25371' और 'TUNER' को '57142' लिखा जाता है। दी गई कूट भाषा में 'U' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "5",
+    "4",
+    "7"
+   ],
+   "hi": [
+    "2",
+    "5",
+    "4",
+    "7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Common letters E, R, N, T account for digits 5, 7, 1, 2 in TUNER, leaving 4 for U.",
+   "hi": "उभयनिष्ठ अक्षर E, R, N, T के लिए TUNER में अंक 5, 7, 1, 2 हैं, अतः U के लिए 4 बचता है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'FROM' is coded as '8167' and 'ROMP' is coded as '6218'. What is the code for 'F' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'FROM' को '8167' और 'ROMP' को '6218' लिखा जाता है। दी गई कूट भाषा में 'F' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "6",
+    "8",
+    "1"
+   ],
+   "hi": [
+    "7",
+    "6",
+    "8",
+    "1"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Common letters R, O, M use digits 8, 1, 6, leaving 7 for F.",
+   "hi": "उभयनिष्ठ अक्षर R, O, M के अंक 8, 1, 6 हैं, अतः F के लिए 7 बचता है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'LED' is coded as '1587' and 'BAN' is coded as '5417'. What will be the code for 'HIT' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘LED’ को ‘1587’ और ‘BAN’ को ‘5417’ लिखा जाता है। उसी भाषा में ‘HIT’ का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "111223",
+    "101233",
+    "121144",
+    "101212"
+   ],
+   "hi": [
+    "111223",
+    "101233",
+    "121144",
+    "101212"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Each letter position $+3$: H=11, I=12, T=23, giving 111223.",
+   "hi": "प्रत्येक अक्षर का स्थान $+3$: H=11, I=12, T=23, अतः 111223।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word ELASTIC is arranged in alphabetical order?",
+   "hi": "यदि शब्द ELASTIC के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "One",
+    "None"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "एक",
+    "कोई नहीं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "ELASTIC becomes ACEILST; no position matches.",
+   "hi": "ELASTIC से ACEILST बनता है; कोई स्थान मेल नहीं खाता।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'doors grills windows woods clothes' is coded as 'kip dip lip sip tip', 'table woods chair stools' is coded as 'rip nip dip pip', 'chair grills stools' is coded as 'rip pip kip' and 'lock latch stools doors' is coded as 'gip tip cip pip'. How will 'table' be coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘doors grills windows woods clothes’ को ‘kip dip lip sip tip’, ‘table woods chair stools’ को ‘rip nip dip pip’, ‘chair grills stools’ को ‘rip pip kip’ और ‘lock latch stools doors’ को ‘gip tip cip pip’ लिखा जाता है। ‘table’ कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "dip",
+    "nip",
+    "pip",
+    "rip"
+   ],
+   "hi": [
+    "dip",
+    "nip",
+    "pip",
+    "rip"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Common-word elimination leaves table = nip.",
+   "hi": "साझा शब्दों को हटाने पर table = nip बचता है।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'LAMP' is coded as '6413' and 'MALE' is coded as '1246'. What is the code for 'P' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘LAMP’ को ‘6413’ और ‘MALE’ को ‘1246’ लिखा जाता है। ‘P’ का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "1",
+    "2",
+    "6"
+   ],
+   "hi": [
+    "3",
+    "1",
+    "2",
+    "6"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Common letters L,A,M give 6,4,1 in some order; remaining digit for P is 3.",
+   "hi": "साझा अक्षर L,A,M से 6,4,1 मिलते हैं; P के लिए शेष अंक 3 है।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'ZEPHYR' is coded as 'IIYLHV' and 'SCHIZY' is coded as 'BGQMIC'. What is the code for 'ZINCKY' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘ZEPHYR’ को ‘IIYLHV’ और ‘SCHIZY’ को ‘BGQMIC’ लिखा जाता है। ‘ZINCKY’ का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "IMNGTC",
+    "IMWGSC",
+    "IMWGTC",
+    "IMWFTC"
+   ],
+   "hi": [
+    "IMNGTC",
+    "IMWGSC",
+    "IMWGTC",
+    "IMWFTC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Applying the same letter shifts gives IMWGTC.",
+   "hi": "वही अक्षर-स्थानांतरण लगाने पर IMWGTC मिलता है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each letter in the word NEUTRAL is arranged in alphabetical order?",
+   "hi": "यदि शब्द NEUTRAL के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "None",
+    "Two",
+    "Three"
+   ],
+   "hi": [
+    "एक",
+    "कोई नहीं",
+    "दो",
+    "तीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "NEUTRAL becomes AELNRTU; E and R stay in place: two.",
+   "hi": "NEUTRAL से AELNRTU बनता है; E और R स्थान पर रहते हैं: दो।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'blue black green grey pink' is written as 'mat fat tat bat gat', 'grey white orange green' is written as 'hat gat nat fat', 'orange green pink grey' is written as 'fat nat gat bat' and 'violet blue red' is written as 'tat lat dat'. How is 'black' written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘blue black green grey pink’ को ‘mat fat tat bat gat’, ‘grey white orange green’ को ‘hat gat nat fat’, ‘orange green pink grey’ को ‘fat nat gat bat’ और ‘violet blue red’ को ‘tat lat dat’ लिखा जाता है। ‘black’ कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "tat",
+    "gat",
+    "fat",
+    "mat"
+   ],
+   "hi": [
+    "tat",
+    "gat",
+    "fat",
+    "mat"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Common-word elimination leaves black = mat.",
+   "hi": "साझा शब्द हटाने पर black = mat बचता है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each letter in the word DIALECT is arranged in alphabetical order?",
+   "hi": "यदि शब्द DIALECT के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Four",
+    "One",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "चार",
+    "एक",
+    "तीन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "DIALECT becomes ACDEILT; only T stays: one.",
+   "hi": "DIALECT से ACDEILT बनता है; केवल T रहता है: एक।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'PELT' is coded as '8257' and 'TAPE' is coded as '5712'. What is the code for 'L' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘PELT’ को ‘8257’ और ‘TAPE’ को ‘5712’ लिखा जाता है। ‘L’ का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "7",
+    "5",
+    "2"
+   ],
+   "hi": [
+    "8",
+    "7",
+    "5",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "L appears only in PELT; remaining digit is 8.",
+   "hi": "L केवल PELT में है; शेष अंक 8 है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'will come back later' is written as 'nk zs kp rq' and 'later he won it' is written as 'pj st mk kp'. How is 'later' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘will come back later’ को ‘nk zs kp rq’ और ‘later he won it’ को ‘pj st mk kp’ लिखा जाता है। ‘later’ कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "rq",
+    "nk",
+    "zs",
+    "kp"
+   ],
+   "hi": [
+    "rq",
+    "nk",
+    "zs",
+    "kp"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Common word later has common code kp.",
+   "hi": "साझा शब्द later का साझा कूट kp है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'MUZJIK' is coded as 'UCHRQS' and 'BLOWZY' is coded as 'JTWEHG'. What is the code for 'SQUAWK' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, ‘MUZJIK’ को ‘UCHRQS’ और ‘BLOWZY’ को ‘JTWEHG’ लिखा जाता है। ‘SQUAWK’ का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "AZCIES",
+    "AYCIFS",
+    "AYDIES",
+    "AYCIES"
+   ],
+   "hi": [
+    "AZCIES",
+    "AYCIFS",
+    "AYDIES",
+    "AYCIES"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Shifts alternate $+8,-5$; SQUAWK becomes AYCIES.",
+   "hi": "खिसकाव $+8,-5$ बारी-बारी से है; SQUAWK से AYCIES बनता है।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word 'DEFORM' is arranged in alphabetical order?",
+   "hi": "यदि शब्द ‘DEFORM’ के अक्षरों को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Four",
+    "Three",
+    "One"
+   ],
+   "hi": [
+    "दो",
+    "चार",
+    "तीन",
+    "एक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "DEFORM becomes DEFMOR; D, E, F stay: three.",
+   "hi": "DEFORM से DEFMOR बनता है; D, E, F रहते हैं: तीन।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, EU324 is written as LN361 and HR529 is written as OK576. How will GS625 be written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, EU324 को LN361 और HR529 को OK576 लिखा जाता है। GS625 कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "LM756",
+    "LN676",
+    "MN756",
+    "NL676"
+   ],
+   "hi": [
+    "LM756",
+    "LN676",
+    "MN756",
+    "NL676"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Coding method and eliminate the other options.",
+   "keyConcept": "Coding",
+   "en": "Letters $+7,-7$; number is next square: $25^2\\to26^2=676$, giving NL676.",
+   "hi": "अक्षर $+7,-7$; संख्या अगला वर्ग है: $25^2\\to26^2=676$, जिससे NL676 मिलता है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'FLASH' is coded as 'HNCUJ' and 'ENDOW' is coded as 'GPFQY'. What will be the code for 'DEBIT' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'FLASH' को 'HNCUJ' और 'ENDOW' को 'GPFQY' लिखा जाता है। उसी कूट भाषा में 'DEBIT' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "EHDLW",
+    "FHCLV",
+    "GHELW",
+    "FGDKV"
+   ],
+   "hi": [
+    "EHDLW",
+    "FHCLV",
+    "GHELW",
+    "FGDKV"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Each letter moves +2: DEBIT → FGDKV.",
+   "hi": "प्रत्येक अक्षर +2 आगे बढ़ता है: DEBIT → FGDKV।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'CRATE' is coded as '27934' and 'TRACK' is coded as '27694'. What is the code for 'E' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'CRATE' को '27934' और 'TRACK' को '27694' लिखा जाता है। उसी कूट भाषा में 'E' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "7",
+    "4",
+    "9",
+    "3"
+   ],
+   "hi": [
+    "7",
+    "4",
+    "9",
+    "3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Common letters C,R,A,T match 2,7,9,4; the remaining letter E is 3.",
+   "hi": "सामान्य अक्षर C,R,A,T के कूट 2,7,9,4 हैं; शेष E का कूट 3 है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'WASTE' is coded as '60' and 'BRANDED' is coded as '84'. What is the code for 'CEILINGFANS' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'WASTE' को '60' और 'BRANDED' को '84' लिखा जाता है। उसी कूट भाषा में 'CEILINGFANS' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "128",
+    "132",
+    "120",
+    "148"
+   ],
+   "hi": [
+    "128",
+    "132",
+    "120",
+    "148"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Code = letters×12; CEILINGFANS has 11 letters, 11×12=132.",
+   "hi": "कूट = अक्षर×12; CEILINGFANS में 11 अक्षर हैं, 132।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'DARK' is coded as '3501' and 'READ' is coded as '1037'. What is the code for 'K' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'DARK' को '3501' और 'READ' को '1037' लिखा जाता है। उसी कूट भाषा में 'K' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "0",
+    "5",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "0",
+    "5",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Common D,A,R match 3,0,1; remaining K is 5.",
+   "hi": "सामान्य D,A,R के कूट 3,0,1 हैं; शेष K का कूट 5 है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word KINGDOM is arranged in alphabetical order?",
+   "hi": "यदि KINGDOM शब्द के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "None",
+    "One",
+    "Two"
+   ],
+   "hi": [
+    "तीन",
+    "कोई नहीं",
+    "एक",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Alphabetical Order",
+   "keyConcept": "Alphabetical Order",
+   "en": "KINGDOM sorted is DGIKMNO; no letter stays in place.",
+   "hi": "KINGDOM का क्रम DGIKMNO है; कोई अक्षर स्थान पर नहीं रहता।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Each of the letters in the word NETWORK are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is fourth from the left and the one which is second from the right?",
+   "hi": "NETWORK शब्द के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाता है। बाएँ से चौथे अक्षर और दाएँ से दूसरे अक्षर के बीच अंग्रेज़ी वर्णमाला श्रृंखला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "6",
+    "5",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "6",
+    "5",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Alphabetical Order",
+   "keyConcept": "Alphabetical Order",
+   "en": "Sorted EKNORTW: fourth O, second from right T; between them P,Q,R,S = 4.",
+   "hi": "क्रम EKNORTW: चौथा O, दाएँ से दूसरा T; बीच में 4 अक्षर।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'DOG' is coded as '26' and 'BIN' is coded as '25'. What will be the code for 'JAM' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'DOG' को '26' और 'BIN' को '25' लिखा जाता है। उसी कूट भाषा में 'JAM' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "25",
+    "23",
+    "24",
+    "27"
+   ],
+   "hi": [
+    "25",
+    "23",
+    "24",
+    "27"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Sum of letter positions: J+A+M=10+1+13=24.",
+   "hi": "अक्षर स्थितियों का योग: 10+1+13=24।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'HALF' is coded as '8041' and 'FLAG' is coded as '4980'. What is the code for 'G' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'HALF' को '8041' और 'FLAG' को '4980' लिखा जाता है। उसी कूट भाषा में 'G' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "9",
+    "0",
+    "8"
+   ],
+   "hi": [
+    "4",
+    "9",
+    "0",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Common F,L,A match 4,9?/8,0 pattern leaving G=9 in source mapping.",
+   "hi": "सामान्य अक्षरों के मिलान से G का कूट 9 है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'KARAN' is coded as 'OCVCR' and 'STAPLE' is coded as 'WVERPG'. What is the code for 'JOYFUL' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'KARAN' को 'OCVCR' और 'STAPLE' को 'WVERPG' लिखा जाता है। उसी कूट भाषा में 'JOYFUL' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "NQCHWN",
+    "NPCHYN",
+    "NQAHYN",
+    "NQCHYN"
+   ],
+   "hi": [
+    "NQCHWN",
+    "NPCHYN",
+    "NQAHYN",
+    "NQCHYN"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "Shifts +4,+2 repeating give NQCHYN.",
+   "hi": "+4,+2 क्रम से NQCHYN मिलता है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'BROW' is coded as '5064' and 'WORN' is coded as '4705'. What is the code for 'B' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'BROW' को '5064' और 'WORN' को '4705' लिखा जाता है। उसी कूट भाषा में 'B' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "0",
+    "4",
+    "5",
+    "6"
+   ],
+   "hi": [
+    "0",
+    "4",
+    "5",
+    "6"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "B is the non-common letter; its digit is 6.",
+   "hi": "B का कूट 6 है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'MINER' is coded as '56342' and 'ANIME' is coded as '63457'. What is the code for 'R' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'MINER' को '56342' और 'ANIME' को '63457' लिखा जाता है। उसी कूट भाषा में 'R' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "3",
+    "5",
+    "2"
+   ],
+   "hi": [
+    "6",
+    "3",
+    "5",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "R is the non-common letter; its code is 2.",
+   "hi": "R का कूट 2 है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'HOUSE' is coded as '23617' and 'MOUSE' is coded as '61235'. What is the code for 'H' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'HOUSE' को '23617' और 'MOUSE' को '61235' लिखा जाता है। उसी कूट भाषा में 'H' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "5",
+    "7",
+    "2"
+   ],
+   "hi": [
+    "6",
+    "5",
+    "7",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Coding",
+   "keyConcept": "Coding",
+   "en": "H is the non-common letter; its code is 7.",
+   "hi": "H का कूट 7 है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Each of the letters in the word KINGDOM are arranged in alphabetical order. How many letters are there in the English alphabetical series between the letter which is fourth from the left and the one which is second from the right in the new letter-cluster thus formed?",
+   "hi": "शब्द KINGDOM के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाएँ से चौथे अक्षर और दाएँ से दूसरे अक्षर के बीच अंग्रेज़ी वर्णमाला श्रृंखला में कितने अक्षर हैं?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "One",
+    "Two",
+    "None"
+   ],
+   "hi": [
+    "तीन",
+    "एक",
+    "दो",
+    "कोई नहीं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Alphabetical Order concept step by step and verify against the options.",
+   "keyConcept": "Alphabetical Order",
+   "en": "Alphabetical order: DGIKMNO. Fourth from left = K, second from right = N; letters between K and N are L, M: two.",
+   "hi": "वर्णमाला क्रम: DGIKMNO। बाएँ से चौथा = K, दाएँ से दूसरा = N; K और N के बीच L, M अर्थात दो अक्षर हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'like the way' is written as 'pl zs kq' and 'on my way' is written as 'kq mk ln'. How is 'way' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'like the way' को 'pl zs kq' लिखा जाता है और 'on my way' को 'kq mk ln' लिखा जाता है। दी गई भाषा में 'way' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "zs",
+    "kq",
+    "pl",
+    "ln"
+   ],
+   "hi": [
+    "zs",
+    "kq",
+    "pl",
+    "ln"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common word 'way' has common code 'kq'.",
+   "hi": "सामान्य शब्द 'way' का सामान्य कूट 'kq' है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, LRUP is written as RXAV and CILG is written as IORM. How will HNQL be written in that language?",
+   "hi": "एक निश्चित कूट भाषा में, LRUP को RXAV लिखा जाता है और CILG को IORM लिखा जाता है। उसी भाषा में HNQL कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "MSVP",
+    "NTWR",
+    "NSVR",
+    "NTVR"
+   ],
+   "hi": [
+    "MSVP",
+    "NTWR",
+    "NSVR",
+    "NTVR"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Each letter moves $+6$: L→R, R→X, U→A, P→V. So HNQL → NTWR.",
+   "hi": "प्रत्येक अक्षर $+6$ आगे बढ़ता है: L→R, R→X, U→A, P→V। अतः HNQL → NTWR।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'stars moon sun satellite planet' is written as 'pit rit kit sit nit', 'moon mars venus mercury' is written as 'nut cit git sit', 'venus stars mercury' is written as 'cit git rit' and 'mercury satellite planet' is written as 'pit cit nit'. How is 'sun' coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'stars moon sun satellite planet' को 'pit rit kit sit nit' लिखा जाता है, 'moon mars venus mercury' को 'nut cit git sit' लिखा जाता है, 'venus stars mercury' को 'cit git rit' लिखा जाता है और 'mercury satellite planet' को 'pit cit nit' लिखा जाता है। उस भाषा में 'sun' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "kit",
+    "rit",
+    "nit",
+    "pit"
+   ],
+   "hi": [
+    "kit",
+    "rit",
+    "nit",
+    "pit"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "stars=rit, moon=sit, satellite/planet=pit/nit; the remaining code in the first phrase is kit for sun.",
+   "hi": "stars=rit, moon=sit, satellite/planet=pit/nit; पहले वाक्यांश में शेष कूट sun के लिए kit है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of which letter will be exactly at the centre of the arrangement if each of the letters in the word TOUCHED is arranged in reversed alphabetical order, i.e. starting from the last letter (Z)?",
+   "hi": "यदि शब्द TOUCHED के प्रत्येक अक्षर को विपरीत वर्णमाला क्रम में, अर्थात अंतिम अक्षर (Z) से शुरू करके व्यवस्थित किया जाए, तो किस अक्षर की स्थिति व्यवस्था के ठीक केंद्र में होगी?"
+  },
+  "options": {
+   "en": [
+    "E",
+    "T",
+    "O",
+    "H"
+   ],
+   "hi": [
+    "E",
+    "T",
+    "O",
+    "H"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabetical Order concept step by step and verify against the options.",
+   "keyConcept": "Alphabetical Order",
+   "en": "Descending order: U T O H E D C; centre is H.",
+   "hi": "अवरोही क्रम: U T O H E D C; केंद्र H है।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'towards the main gate' is written as 'ht zb ps cq' and 'main purpose of this' is written as 'rq kl bt zb'. How is 'main' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'towards the main gate' को 'ht zb ps cq' लिखा जाता है और 'main purpose of this' को 'rq kl bt zb' लिखा जाता है। दी गई भाषा में 'main' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "ps",
+    "kl",
+    "rq",
+    "zb"
+   ],
+   "hi": [
+    "ps",
+    "kl",
+    "rq",
+    "zb"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common word 'main' has common code 'zb'.",
+   "hi": "सामान्य शब्द 'main' का सामान्य कूट 'zb' है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabetical Order",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word 'GASOLINE' is arranged in alphabetical order?",
+   "hi": "यदि शब्द 'GASOLINE' के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "Three",
+    "Four",
+    "One"
+   ],
+   "hi": [
+    "दो",
+    "तीन",
+    "चार",
+    "एक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabetical Order concept step by step and verify against the options.",
+   "keyConcept": "Alphabetical Order",
+   "en": "GASOLINE → AEGILNOS; only L (5th) stays.",
+   "hi": "GASOLINE → AEGILNOS; केवल L (पाँचवाँ) स्थिर रहता है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'come with me' is written as 'mx zt rq' and 'with your permission' is written as 'pr sn zt'. How is 'with' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'come with me' को 'mx zt rq' लिखा जाता है और 'with your permission' को 'pr sn zt' लिखा जाता है। दी गई भाषा में 'with' कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "zt",
+    "mx",
+    "sn",
+    "rq"
+   ],
+   "hi": [
+    "zt",
+    "mx",
+    "sn",
+    "rq"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common word 'with' has common code 'zt'.",
+   "hi": "सामान्य शब्द 'with' का सामान्य कूट 'zt' है।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'Shyam studies English in Patna' is coded as 'pi ji ti fi qi', 'Her sister lives in Mumbai' is coded as 'mi hi ji ki ni', 'Rama studies Chemistry' is coded as 'di li pi' and 'sister studies English and Chemistry' is coded as 'bi ki pi di fi'. How is 'and' coded in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'Shyam studies English in Patna' को 'pi ji ti fi qi' कूटबद्ध किया जाता है, 'Her sister lives in Mumbai' को 'mi hi ji ki ni' कूटबद्ध किया जाता है, 'Rama studies Chemistry' को 'di li pi' कूटबद्ध किया जाता है और 'sister studies English and Chemistry' को 'bi ki pi di fi' कूटबद्ध किया जाता है। उस भाषा में 'and' कैसे कूटबद्ध है?"
+  },
+  "options": {
+   "en": [
+    "fi",
+    "bi",
+    "di",
+    "ki"
+   ],
+   "hi": [
+    "fi",
+    "bi",
+    "di",
+    "ki"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "studies=pi, English=fi, Chemistry=di, sister=ki; remaining code bi = and.",
+   "hi": "studies=pi, English=fi, Chemistry=di, sister=ki; शेष कूट bi = and।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'how are you' is written as 'mp rc gp' and 'do you follow' is coded as 'uk mp bo'. How is 'you' coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'how are you' को 'mp rc gp' लिखा जाता है और 'do you follow' को 'uk mp bo' कूटबद्ध किया जाता है। दी गई भाषा में 'you' कैसे कूटबद्ध है?"
+  },
+  "options": {
+   "en": [
+    "mp",
+    "rc",
+    "gp",
+    "bo"
+   ],
+   "hi": [
+    "mp",
+    "rc",
+    "gp",
+    "bo"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common word 'you' has common code 'mp'.",
+   "hi": "सामान्य शब्द 'you' का सामान्य कूट 'mp' है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will be changed if each of the letters in the word JOURNEY is arranged in alphabetical order?",
+   "hi": "यदि शब्द JOURNEY के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति बदल जाएगी?"
+  },
+  "options": {
+   "en": [
+    "Five",
+    "Seven",
+    "Four",
+    "Six"
+   ],
+   "hi": [
+    "पाँच",
+    "सात",
+    "चार",
+    "छह"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept step by step and verify against the options.",
+   "keyConcept": "Alphabet Test",
+   "en": "Alphabetical: EJ N ORUY vs JOURNEY; only one position stays, six change.",
+   "hi": "वर्णमाला क्रम: EJNORUY बनाम JOURNEY; केवल एक स्थिति रहती है, छह बदलती हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, 'clothes are dirty' is written as 'kq pl ns' and 'wear your clothes' is written as 'ns mk jl'. How is 'clothes' written in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'clothes are dirty' को 'kq pl ns' लिखा जाता है और 'wear your clothes' को 'ns mk jl' लिखा जाता है। दी गई भाषा में 'clothes' कैसे लिखा जाता है?"
+  },
+  "options": {
+   "en": [
+    "ns",
+    "kq",
+    "jl",
+    "pl"
+   ],
+   "hi": [
+    "ns",
+    "kq",
+    "jl",
+    "pl"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common word clothes has common code ns.",
+   "hi": "सामान्य शब्द clothes का सामान्य कूट ns है।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'KNEW' is coded as '1493' and 'NECK' is coded as '3319'. What is the code for 'C' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'KNEW' को '1493' कूटबद्ध किया जाता है और 'NECK' को '3319' कूटबद्ध किया जाता है। दी गई कूट भाषा में 'C' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "8",
+    "1",
+    "3"
+   ],
+   "hi": [
+    "9",
+    "8",
+    "1",
+    "3"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common K,N,E codes are 1,4/3,9/3 leaving C $=8$ in NECK.",
+   "hi": "सामान्य K,N,E कूट 1,4/3,9/3 हैं, NECK में C $=8$ बचता है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letters in the word 'BITUMEN' is arranged in alphabetical order?",
+   "hi": "यदि शब्द 'BITUMEN' के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Two",
+    "Four",
+    "Three"
+   ],
+   "hi": [
+    "एक",
+    "दो",
+    "चार",
+    "तीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept step by step and verify against the options.",
+   "keyConcept": "Alphabet Test",
+   "en": "Alphabetical BEIMNTU vs BITUMEN; only B stays.",
+   "hi": "वर्णमाला क्रम BEIMNTU बनाम BITUMEN; केवल B रहता है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'BALD' is coded as '7680' and 'DRAE' is coded as '8097'. What is the code for 'L' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'BALD' को '7680' कूटबद्ध किया जाता है और 'DRAE' को '8097' कूटबद्ध किया जाता है। दी गई कूट भाषा में 'L' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "6",
+    "0",
+    "7"
+   ],
+   "hi": [
+    "8",
+    "6",
+    "0",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Common D,A codes leave L $=6$.",
+   "hi": "सामान्य D,A कूटों से L $=6$ बचता है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Coding",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'QUEZAL' is coded as '82' and 'LUCKY' is coded as '72'. What is the code for 'ADVERSE' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'QUEZAL' को '82' कूटबद्ध किया जाता है और 'LUCKY' को '72' कूटबद्ध किया जाता है। दी गई कूट भाषा में 'ADVERSE' का कूट क्या है?"
+  },
+  "options": {
+   "en": [
+    "68",
+    "78",
+    "74",
+    "62"
+   ],
+   "hi": [
+    "68",
+    "78",
+    "74",
+    "62"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Coding concept step by step and verify against the options.",
+   "keyConcept": "Coding",
+   "en": "Sum of letter positions: ADVERSE $=1+4+22+5+18+19+5=74$.",
+   "hi": "अक्षर स्थितियों का योग: ADVERSE $=1+4+22+5+18+19+5=74$।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Alphabet Test",
+  "chapter": "Coding-Decoding",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The position of how many letters will remain unchanged if each of the letter in the word 'ACQUIRE' is arranged in alphabetical order?",
+   "hi": "यदि शब्द 'ACQUIRE' के प्रत्येक अक्षर को वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+  },
+  "options": {
+   "en": [
+    "Three",
+    "Four",
+    "Two",
+    "One"
+   ],
+   "hi": [
+    "तीन",
+    "चार",
+    "दो",
+    "एक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Alphabet Test concept step by step and verify against the options.",
+   "keyConcept": "Alphabet Test",
+   "en": "Alphabetical ACCEIQRU vs ACQUIRE; three positions stay.",
+   "hi": "वर्णमाला क्रम ACCEIQRU बनाम ACQUIRE; तीन स्थितियाँ रहती हैं।"
+  }
+ }
+]

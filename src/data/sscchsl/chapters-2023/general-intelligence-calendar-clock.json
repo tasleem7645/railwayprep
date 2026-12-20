@@ -1,0 +1,1630 @@
+[
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 17 April 1992 is Friday, then what will be the day of the week on 10 October 1993?",
+   "hi": "यदि 17 अप्रैल 1992 को शुक्रवार है, तो 10 अक्टूबर 1993 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Wednesday",
+    "Monday",
+    "Tuesday"
+   ],
+   "hi": [
+    "रविवार",
+    "बुधवार",
+    "सोमवार",
+    "मंगलवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Calendar concept and check each option against the question.",
+   "keyConcept": "Calendar",
+   "en": "17 April 1993 is Saturday; 176 more days (1 odd day) to 10 October gives Sunday.",
+   "hi": "17 अप्रैल 1993 शनिवार है; 10 अक्टूबर तक 176 दिन (1 विषम दिन) और, अतः रविवार।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it was Friday on 8 March 1996, then what will be the day of the week on 7 April 2006?",
+   "hi": "यदि 8 मार्च 1996 को शुक्रवार था, तो 7 अप्रैल 2006 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+   ],
+   "hi": [
+    "शनिवार",
+    "बुधवार",
+    "गुरुवार",
+    "शुक्रवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Calendar concept and check each option against the question.",
+   "keyConcept": "Calendar",
+   "en": "10 years (2 leap) = 5 odd days plus 30 days = 2, total 7, so Friday again.",
+   "hi": "10 वर्ष (2 लीप) = 5 विषम दिन + 30 दिन के 2 = 7, पुनः शुक्रवार।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it is Wednesday on 13 September 2023, then what will be the day of the week on 30 August 2030?",
+   "hi": "यदि 13 सितंबर 2023 को बुधवार है, तो 30 अगस्त 2030 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Thursday",
+    "Wednesday",
+    "Saturday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "गुरुवार",
+    "बुधवार",
+    "शनिवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Calendar concept and check each option against the question.",
+   "keyConcept": "Calendar",
+   "en": "13 Sep 2030 is Friday (7 years, 2 leap years = 9 odd days); 14 days earlier, 30 Aug 2030, is also Friday.",
+   "hi": "13 सितंबर 2030 शुक्रवार है; 14 दिन पहले 30 अगस्त भी शुक्रवार।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 11 August 2004 is Wednesday, then what will be the day of the week on 11 February 2006?",
+   "hi": "यदि 11 अगस्त 2004 को बुधवार है, तो 11 फरवरी 2006 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Sunday",
+    "Thursday",
+    "Saturday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "रविवार",
+    "गुरुवार",
+    "शनिवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Calendar concept and check each option against the question.",
+   "keyConcept": "Calendar",
+   "en": "From 11 Aug 2004 to 11 Feb 2006 is 549 days, 3 odd days; Wednesday + 3 = Saturday.",
+   "hi": "11 अगस्त 2004 से 11 फरवरी 2006 तक 549 दिन, अर्थात 3 विषम दिन; बुधवार + 3 = शनिवार।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 6 November 1925 is Friday, then what will be the day of the week on 16 December 1933?",
+   "hi": "यदि 6 नवंबर 1925 को शुक्रवार है, तो 16 दिसंबर 1933 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Monday",
+    "Friday",
+    "Thursday",
+    "Saturday"
+   ],
+   "hi": [
+    "सोमवार",
+    "शुक्रवार",
+    "गुरुवार",
+    "शनिवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "8 years to 6 Nov 1933 include leap years 1928, 1932: shift 10 days = Friday+3=Monday; plus 40 days to 16 Dec (+5) = Saturday.",
+   "hi": "6 नवंबर 1933 तक 8 वर्ष, लीप वर्ष 1928, 1932: शुक्रवार+3=सोमवार; 16 दिसंबर तक 40 दिन (+5) = शनिवार।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 5 May 1911 is Friday, then what will be the day of the week on 11 September 1919?",
+   "hi": "यदि 5 मई 1911 को शुक्रवार है, तो 11 सितंबर 1919 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Monday",
+    "Friday",
+    "Thursday"
+   ],
+   "hi": [
+    "रविवार",
+    "सोमवार",
+    "शुक्रवार",
+    "गुरुवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "8 years to 5 May 1919 (leap 1912,1916) shift +10=Friday+3=Monday; 5 May to 11 Sep =129 days (+3) = Thursday.",
+   "hi": "8 वर्ष में शुक्रवार+3=सोमवार; 5 मई से 11 सितंबर 129 दिन (+3)=गुरुवार।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it will be Monday day after tomorrow, then what was the day of the week 50 days ago from today?",
+   "hi": "यदि परसों सोमवार होगा, तो आज से 50 दिन पहले सप्ताह का कौन-सा दिन था?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Thursday",
+    "Saturday",
+    "Sunday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "गुरुवार",
+    "शनिवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Today is Saturday; 50 days ago = 1 day before Saturday in week cycle = Friday.",
+   "hi": "आज शनिवार है; 50 दिन पहले शुक्रवार था।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If the 20th day of the month falls on the 4th day before Monday, then what will be the day of the week on the 1st of that month?",
+   "hi": "यदि महीने का 20वाँ दिन सोमवार से 4 दिन पहले पड़ता है, तो उस महीने की 1 तारीख को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Tuesday",
+    "Wednesday",
+    "Friday"
+   ],
+   "hi": [
+    "शनिवार",
+    "मंगलवार",
+    "बुधवार",
+    "शुक्रवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "20th is Thursday; 1st is 19 days earlier, i.e. 5 weekdays back: Saturday.",
+   "hi": "20वाँ दिन गुरुवार है; 1 तारीख 19 दिन पहले अर्थात शनिवार है।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "John bought a puppy on Friday, 21 January 2022. The puppy became an adult dog on the 380th day since John bought him. On which day did the puppy become an adult?",
+   "hi": "जॉन ने शुक्रवार, 21 जनवरी 2022 को एक पिल्ला खरीदा। पिल्ला खरीदने के 380वें दिन वयस्क कुत्ता बना। पिल्ला किस दिन वयस्क बना?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Wednesday",
+    "Monday",
+    "Sunday"
+   ],
+   "hi": [
+    "शनिवार",
+    "बुधवार",
+    "सोमवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "380 days = 54 weeks + 2 days; Friday + 2 = Sunday.",
+   "hi": "380 दिन = 54 सप्ताह + 2 दिन; शुक्रवार + 2 = रविवार।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If it will be Tuesday tomorrow, then what day of the week will it be 100 days from today?",
+   "hi": "यदि कल मंगलवार होगा, तो आज से 100 दिन बाद सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Wednesday",
+    "Monday",
+    "Thursday",
+    "Tuesday"
+   ],
+   "hi": [
+    "बुधवार",
+    "सोमवार",
+    "गुरुवार",
+    "मंगलवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Today Monday; 100 days = 2 odd days, Monday+2=Wednesday.",
+   "hi": "आज सोमवार है; 100 दिन में 2 विषम दिन, सोमवार+2=बुधवार।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 14 May 1953 is Thursday, then what will be the day of the week on 27 July 1963?",
+   "hi": "यदि 14 मई 1953 गुरुवार है, तो 27 जुलाई 1963 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Wednesday",
+    "Saturday",
+    "Monday"
+   ],
+   "hi": [
+    "रविवार",
+    "बुधवार",
+    "शनिवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Elapsed days leave remainder 2, Thursday+2=Saturday.",
+   "hi": "शेष 2 दिन; गुरुवार+2=शनिवार।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 11 October 1969 is a Saturday, what day of the week will it be on 29 November 1977?",
+   "hi": "यदि 11 अक्टूबर 1969 को शनिवार है, तो 29 नवंबर 1977 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Friday",
+    "Tuesday",
+    "Monday"
+   ],
+   "hi": [
+    "रविवार",
+    "शुक्रवार",
+    "मंगलवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "From 11 Oct 1969 to 29 Nov 1977 is 8 years 49 days; odd days shift Saturday to Tuesday.",
+   "hi": "11 अक्टूबर 1969 से 29 नवंबर 1977 तक 8 वर्ष 49 दिन हैं; विषम दिनों से शनिवार मंगलवार बनता है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it was Thursday yesterday, then what was the day of the week 73 days ago from today?",
+   "hi": "यदि कल गुरुवार था, तो आज से 73 दिन पहले सप्ताह का कौन-सा दिन था?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Wednesday",
+    "Sunday",
+    "Thursday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "बुधवार",
+    "रविवार",
+    "गुरुवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Yesterday Thursday, today Friday; 73 days ago = 3 days before Friday = Tuesday.",
+   "hi": "कल गुरुवार, आज शुक्रवार; 73 दिन पहले = शुक्रवार से 3 दिन पहले = मंगलवार।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 15 January 1997 is Wednesday, day on 5 January 2000?",
+   "hi": "यदि 15 जनवरी 1997 बुधवार है, तो 5 जनवरी 2000 को कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Sunday",
+    "Wednesday",
+    "Thursday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "रविवार",
+    "बुधवार",
+    "गुरुवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Offset gives Wednesday.",
+   "hi": "अंतर से बुधवार मिलता है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Sheela birthday Wednesday 10 April 2019, day in 2023?",
+   "hi": "शीला जन्मदिन बुधवार 10 अप्रैल 2019, 2023 में दिन?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Saturday",
+    "Monday",
+    "Sunday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "शनिवार",
+    "सोमवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Shift +5 days gives Monday.",
+   "hi": "+5 दिन से सोमवार।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "11 Aug 1918 Sunday, day 4 Dec 1925?",
+   "hi": "11 अगस्त 1918 रविवार, 4 दिसंबर 1925 दिन?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Thursday",
+    "Friday",
+    "Monday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "गुरुवार",
+    "शुक्रवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Offset gives Friday.",
+   "hi": "अंतर से शुक्रवार।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 28 May 2015 is Thursday, then what will be the day of the week on 24 April 2023?",
+   "hi": "यदि 28 मई 2015 को गुरुवार था, तो 24 अप्रैल 2023 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Wednesday",
+    "Monday",
+    "Sunday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "बुधवार",
+    "सोमवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days from 28 May 2015 to 24 April 2023 shift Thursday by 4 days to Monday.",
+   "hi": "28 मई 2015 से 24 अप्रैल 2023 तक विषम दिनों से गुरुवार 4 दिन आगे बढ़कर सोमवार होता है।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 20 March 2001 is Tuesday, then what will be the day of the week on 23 April 2021?",
+   "hi": "यदि 20 मार्च 2001 को मंगलवार है, तो 23 अप्रैल 2021 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Tuesday",
+    "Monday",
+    "Wednesday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "मंगलवार",
+    "सोमवार",
+    "बुधवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days in the interval shift Tuesday by 3 days to Friday.",
+   "hi": "इस अंतराल के विषम दिन मंगलवार को 3 दिन आगे शुक्रवार कर देते हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 21 May 2009 is Thursday, then what will be the day of the week on 15 July 2017?",
+   "hi": "यदि 21 मई 2009 को गुरुवार है, तो 15 जुलाई 2017 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Tuesday",
+    "Monday",
+    "Sunday"
+   ],
+   "hi": [
+    "शनिवार",
+    "मंगलवार",
+    "सोमवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days shift Thursday by 2 to Saturday.",
+   "hi": "विषम दिन गुरुवार को 2 दिन आगे शनिवार कर देते हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 15th January 1996 is Monday, then what will be the day of the week on 30th March 1997?",
+   "hi": "यदि 15 जनवरी 1996 सोमवार है, तो 30 मार्च 1997 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Sunday",
+    "Wednesday",
+    "Monday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "रविवार",
+    "बुधवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days calculation gives Sunday.",
+   "hi": "विषम दिनों की गणना से रविवार मिलता है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 19 December 1992 is Saturday, then what will be the day of the week on 22 December 2009?",
+   "hi": "यदि 19 दिसंबर 1992 शनिवार है, तो 22 दिसंबर 2009 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Sunday",
+    "Thursday",
+    "Tuesday"
+   ],
+   "hi": [
+    "शनिवार",
+    "रविवार",
+    "गुरुवार",
+    "मंगलवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days over 17 years +3 days gives Tuesday.",
+   "hi": "17 वर्ष +3 दिन के विषम दिनों से मंगलवार मिलता है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If the 5th of the month falls on the third day after Sunday, what will be the day on the 15th of that month?",
+   "hi": "यदि महीने की 5 तारीख रविवार के तीसरे दिन पड़ती है, तो उस महीने की 15 तारीख को कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Sunday",
+    "Saturday",
+    "Monday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "रविवार",
+    "शनिवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "5th is Wednesday; 15th is Saturday.",
+   "hi": "5 तारीख बुधवार; 15 शनिवार।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it was Tuesday on 21 February 2017, then what will be the day of the week on 5 February 2025? (2020 and 2024 are leap years.)",
+   "hi": "यदि 21 फरवरी 2017 को मंगलवार था, तो 5 फरवरी 2025 को सप्ताह का कौन-सा दिन होगा? (2020 और 2024 अधिवर्ष हैं।)"
+  },
+  "options": {
+   "en": [
+    "Thursday",
+    "Tuesday",
+    "Monday",
+    "Wednesday"
+   ],
+   "hi": [
+    "गुरुवार",
+    "मंगलवार",
+    "सोमवार",
+    "बुधवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days give Wednesday.",
+   "hi": "विषम दिनों से बुधवार मिलता है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 11 August 1918 is Sunday, then what will be the day of the week on 4 December 1925?",
+   "hi": "यदि 11 अगस्त 1918 रविवार है, तो 4 दिसंबर 1925 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Tuesday",
+    "Monday",
+    "Friday"
+   ],
+   "hi": [
+    "शनिवार",
+    "मंगलवार",
+    "सोमवार",
+    "शुक्रवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "Odd days give Friday.",
+   "hi": "विषम दिनों से शुक्रवार मिलता है।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 1 September 2002 is Sunday, then what will be the day of the week on 14 February 2003?",
+   "hi": "यदि 1 सितंबर 2002 रविवार है, तो 14 फरवरी 2003 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Saturday",
+    "Friday",
+    "Wednesday"
+   ],
+   "hi": [
+    "रविवार",
+    "शनिवार",
+    "शुक्रवार",
+    "बुधवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Day of Week",
+   "en": "166 days later is Friday.",
+   "hi": "166 दिन बाद शुक्रवार है।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 16 June 2001 is Saturday, then what will be the day of the week on 21 June 2009?",
+   "hi": "यदि 16 जून 2001 को शनिवार है, तो 21 जून 2009 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Monday",
+    "Sunday",
+    "Friday"
+   ],
+   "hi": [
+    "शनिवार",
+    "सोमवार",
+    "रविवार",
+    "शुक्रवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Calendar concept and eliminate other options.",
+   "keyConcept": "Day Calculation",
+   "en": "16 June 2009 is Tuesday (10 odd days in 8 years); +5 days gives Sunday 21 June 2009.",
+   "hi": "16 जून 2009 मंगलवार है; +5 दिन = रविवार 21 जून 2009।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 22 September 1982 is Wednesday, then what will be the day of the week on 7 December 1991?",
+   "hi": "यदि 22 सितंबर 1982 को बुधवार है, तो 7 दिसंबर 1991 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Saturday",
+    "Monday",
+    "Tuesday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "शनिवार",
+    "सोमवार",
+    "मंगलवार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Calendar concept and eliminate other options.",
+   "keyConcept": "Day Calculation",
+   "en": "Odd-days calculation from 22 Sep 1982 to 7 Dec 1991 gives Saturday.",
+   "hi": "विषम दिनों की गणना से शनिवार आता है।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 21 July 2000 is Friday, then what will be the day of the week on 15 July 2012?",
+   "hi": "यदि 21 जुलाई 2000 को शुक्रवार है, तो 15 जुलाई 2012 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Monday",
+    "Saturday",
+    "Friday"
+   ],
+   "hi": [
+    "रविवार",
+    "सोमवार",
+    "शनिवार",
+    "शुक्रवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Calendar concept and eliminate other options.",
+   "keyConcept": "Day Calculation",
+   "en": "21 July 2012 is Saturday (12 years, 3 leap days); 15 July is 6 days earlier: Sunday.",
+   "hi": "21 जुलाई 2012 शनिवार है; 15 जुलाई 6 दिन पहले रविवार है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 13 December 1969 is Saturday, then what will be the day of the week on 9 July 1978?",
+   "hi": "यदि 13 दिसंबर 1969 को शनिवार है, तो 9 जुलाई 1978 को कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Friday",
+    "Sunday",
+    "Monday"
+   ],
+   "hi": [
+    "शनिवार",
+    "शुक्रवार",
+    "रविवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Calendar concept and eliminate other options.",
+   "keyConcept": "Day Calculation",
+   "en": "Odd-days calculation gives Sunday.",
+   "hi": "विषम दिनों से रविवार आता है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it was Friday three days ago, then what was the day of the week 150 days ago from today?",
+   "hi": "यदि तीन दिन पहले शुक्रवार था, तो आज से 150 दिन पहले सप्ताह का कौन-सा दिन था?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Wednesday",
+    "Sunday",
+    "Thursday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "बुधवार",
+    "रविवार",
+    "गुरुवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Calendar method and eliminate the other options.",
+   "keyConcept": "Calendar",
+   "en": "Today is Monday. $150=21\\times7+3$, so 150 days ago was 3 days before Monday, i.e. Friday.",
+   "hi": "आज सोमवार है। $150=21\\times7+3$, अतः 150 दिन पहले सोमवार से 3 दिन पहले, अर्थात शुक्रवार था।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 11 October 1965 is Monday, then what will be the day of the week on 15 July 1973?",
+   "hi": "यदि 11 अक्टूबर 1965 को सोमवार है, तो 15 जुलाई 1973 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Monday",
+    "Friday",
+    "Tuesday",
+    "Sunday"
+   ],
+   "hi": [
+    "सोमवार",
+    "शुक्रवार",
+    "मंगलवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Calendar method and eliminate the other options.",
+   "keyConcept": "Calendar",
+   "en": "Counting odd days including leap years 1968 and 1972 gives Sunday.",
+   "hi": "1968 और 1972 अधिवर्षों सहित विषम दिन गिनने पर रविवार मिलता है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 12 January 2004 is Monday, then what will be the day of the week on 26 February 2011?",
+   "hi": "यदि 12 जनवरी 2004 को सोमवार है, तो 26 फरवरी 2011 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Monday",
+    "Thursday",
+    "Wednesday"
+   ],
+   "hi": [
+    "शनिवार",
+    "सोमवार",
+    "गुरुवार",
+    "बुधवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Calendar method and eliminate the other options.",
+   "keyConcept": "Calendar",
+   "en": "Counting odd days including leap years 2004 and 2008 gives Saturday.",
+   "hi": "2004 और 2008 अधिवर्षों सहित विषम दिन गिनने पर शनिवार मिलता है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 29 November 2009 is Sunday, then what will be the day of the week on 30 May 2010?",
+   "hi": "यदि 29 नवंबर 2009 रविवार है, तो 30 मई 2010 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Monday",
+    "Sunday",
+    "Tuesday",
+    "Saturday"
+   ],
+   "hi": [
+    "सोमवार",
+    "रविवार",
+    "मंगलवार",
+    "शनिवार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Calendar method and eliminate the other options.",
+   "keyConcept": "Calendar",
+   "en": "Gap is 182 days, a multiple of 7, so Sunday again.",
+   "hi": "अंतर 182 दिन है, 7 का गुणज, अतः पुनः रविवार।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 20 June of a particular year falls on the 6th day after Tuesday, then what will be the day on 11 August of the same year?",
+   "hi": "यदि किसी विशेष वर्ष की 20 जून मंगलवार के बाद छठे दिन पड़ती है, तो उसी वर्ष 11 अगस्त को कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Wednesday",
+    "Tuesday",
+    "Friday",
+    "Thursday"
+   ],
+   "hi": [
+    "बुधवार",
+    "मंगलवार",
+    "शुक्रवार",
+    "गुरुवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "20 June is Monday; 52 days later is Thursday (52 mod 7 = 3).",
+   "hi": "20 जून सोमवार है; 52 दिन बाद गुरुवार होगा (52 mod 7 = 3)।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 18 September 1998 is Friday, then what will be the day of the week on 15 September 2009?",
+   "hi": "यदि 18 सितंबर 1998 को शुक्रवार है, तो 15 सितंबर 2009 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Wednesday",
+    "Monday",
+    "Tuesday",
+    "Sunday"
+   ],
+   "hi": [
+    "बुधवार",
+    "सोमवार",
+    "मंगलवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "11 years with 3 leap days shift +14 days, minus 3 days = +11 ≡ +4, Friday+4=Tuesday.",
+   "hi": "11 वर्षों में 3 लीप दिन सहित +14 दिन, घटा 3 दिन = +11 ≡ +4, शुक्रवार+4=मंगलवार।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 19 June 2001 is Tuesday, then what will be the day of the week on 14 August 2007?",
+   "hi": "यदि 19 जून 2001 को मंगलवार है, तो 14 अगस्त 2007 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Friday"
+   ],
+   "hi": [
+    "रविवार",
+    "सोमवार",
+    "मंगलवार",
+    "शुक्रवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "6 years (1 leap) to 19 June 2007 shifts +7; 56 more days to 14 Aug, so Tuesday again.",
+   "hi": "19 जून 2007 तक +7 दिन और आगे 56 दिन, अतः पुनः मंगलवार।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 12 April 2004 is Monday, then what will be the day of the week on 24 May 2012?",
+   "hi": "यदि 12 अप्रैल 2004 को सोमवार है, तो 24 मई 2012 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Friday",
+    "Thursday",
+    "Monday"
+   ],
+   "hi": [
+    "रविवार",
+    "शुक्रवार",
+    "गुरुवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "8 years with 2 leap days to 12 Apr 2012 shifts +10≡+3; 42 more days, so Thursday.",
+   "hi": "12 अप्रैल 2012 तक +3 दिन और आगे 42 दिन, अतः गुरुवार।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 14 March 2007 is Wednesday, then what will be the day of the week on 17 June 2013?",
+   "hi": "यदि 14 मार्च 2007 को बुधवार है, तो 17 जून 2013 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Thursday",
+    "Friday",
+    "Monday",
+    "Saturday"
+   ],
+   "hi": [
+    "गुरुवार",
+    "शुक्रवार",
+    "सोमवार",
+    "शनिवार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Day count gives Monday on 17 June 2013.",
+   "hi": "17 जून 2013 को सोमवार होगा।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 19 June 2001 is Tuesday, then what will be the day of the week on 21 August 2009?",
+   "hi": "यदि 19 जून 2001 को मंगलवार है, तो 21 अगस्त 2009 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Sunday",
+    "Friday",
+    "Thursday",
+    "Monday"
+   ],
+   "hi": [
+    "रविवार",
+    "शुक्रवार",
+    "गुरुवार",
+    "सोमवार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "Day count gives Friday on 21 August 2009.",
+   "hi": "21 अगस्त 2009 को शुक्रवार होगा।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a month of 29 days, the second Thursday falls on the 13th day of the month. What day of the week will be the second last day of the month?",
+   "hi": "29 दिनों के महीने में, दूसरा गुरुवार महीने के 13वें दिन पड़ता है। महीने के दूसरे अंतिम दिन सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Friday",
+    "Wednesday",
+    "Sunday",
+    "Saturday"
+   ],
+   "hi": [
+    "शुक्रवार",
+    "बुधवार",
+    "रविवार",
+    "शनिवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Calendar",
+   "keyConcept": "Calendar",
+   "en": "13th,20th,27th Thursdays; 28th is Friday.",
+   "hi": "28वाँ दिन शुक्रवार होगा।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If it was Tuesday on 22 July 1969, then what will be the day of the week on 6 August 1985?",
+   "hi": "यदि 22 जुलाई 1969 को मंगलवार था, तो 6 अगस्त 1985 को सप्ताह का कौन-सा दिन होगा?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Thursday",
+    "Monday",
+    "Wednesday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "गुरुवार",
+    "सोमवार",
+    "बुधवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Calendar concept step by step and verify against the options.",
+   "keyConcept": "Calendar",
+   "en": "16 years to 22 July 1985 contain 4 leap years, odd days $16+4=20\\equiv6$; plus 15 days to 6 Aug $\\equiv1$; total $7\\equiv0$, so Tuesday.",
+   "hi": "22 जुलाई 1985 तक 16 वर्षों में 4 लीप वर्ष हैं, विषम दिन $16+4=20\\equiv6$; 6 अगस्त तक 15 दिन $\\equiv1$; कुल $7\\equiv0$, अतः मंगलवार।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 2 June 1995 is Friday, then what will be the day of the week on 16 June 1996?",
+   "hi": "यदि 2 जून 1995 शुक्रवार है, तो 16 जून 1996 को सप्ताह का दिन क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Monday",
+    "Sunday",
+    "Tuesday",
+    "Wednesday"
+   ],
+   "hi": [
+    "सोमवार",
+    "रविवार",
+    "मंगलवार",
+    "बुधवार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Calendar concept step by step and verify against the options.",
+   "keyConcept": "Calendar",
+   "en": "1996 is leap and Feb is included: 2 June 1996 is Sunday ($+2$), plus 14 days = Sunday.",
+   "hi": "1996 लीप वर्ष है और फरवरी शामिल है: 2 जून 1996 रविवार है ($+2$), जमा 14 दिन = रविवार।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 14 March 2007 is Wednesday, then what will be the day of the week on 12 April 2013?",
+   "hi": "यदि 14 मार्च 2007 बुधवार है, तो 12 अप्रैल 2013 को सप्ताह का दिन क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Tuesday",
+    "Friday",
+    "Monday",
+    "Sunday"
+   ],
+   "hi": [
+    "मंगलवार",
+    "शुक्रवार",
+    "सोमवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Calendar concept step by step and verify against the options.",
+   "keyConcept": "Calendar",
+   "en": "14 Mar 2013 is Thursday (leap years 2008, 2012); 12 Apr is 29 days later, Friday.",
+   "hi": "14 मार्च 2013 गुरुवार है (लीप वर्ष 2008, 2012); 12 अप्रैल 29 दिन बाद, शुक्रवार।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Calendar",
+  "chapter": "Calendar & Clock",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If 9 July 1978 is Sunday, then what will be the day of the week on 19 September 1983?",
+   "hi": "यदि 9 जुलाई 1978 रविवार है, तो 19 सितंबर 1983 को सप्ताह का दिन क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "Monday",
+    "Friday",
+    "Tuesday",
+    "Sunday"
+   ],
+   "hi": [
+    "सोमवार",
+    "शुक्रवार",
+    "मंगलवार",
+    "रविवार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Calendar concept step by step and verify against the options.",
+   "keyConcept": "Calendar",
+   "en": "9 July 1983 is Saturday (leap 1980); 19 Sep is 72 days later, Monday.",
+   "hi": "9 जुलाई 1983 शनिवार है (लीप 1980); 19 सितंबर 72 दिन बाद, सोमवार।"
+  }
+ }
+]
