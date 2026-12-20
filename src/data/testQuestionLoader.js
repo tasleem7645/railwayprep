@@ -34,6 +34,7 @@ const questionModules = import.meta.glob([
   './sscchsl/*.json',
   './sscchsl/chapters/*.json',
   './sscchsl/chapters-2024/*.json',
+  './sscchsl/chapters-2023/*.json',
   './sscchsl/chapters-tier2-2025/*.json',
   // SSC CHSL Tier-II paper files (in sscchsl/) + pooled chapter files.
   './sscchsl/chapters-tier2/*.json',
