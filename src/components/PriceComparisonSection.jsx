@@ -37,7 +37,7 @@ export default function PassProValueSection({
 
   const passProPoints = [
     `Railway: 3,110+ mocks, 15 ITI trades, CBAT — unlocked for ${validityDays} days`,
-    'SSC: 4,832 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 808 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187)',
+    'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187)',
     `${PYQ_COUNT_LABEL} previous-year questions with solutions`,
     'Complete smart notes, formula vault & reading progress',
     'Answer-key analysis: marks distribution, top 10 & PDF export',

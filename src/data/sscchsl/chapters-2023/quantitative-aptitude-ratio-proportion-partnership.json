@@ -1,0 +1,1927 @@
+[
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the third proportional of 25 and 45.",
+   "hi": "25 और 45 का तृतीयानुपाती ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "85",
+    "65",
+    "81",
+    "76"
+   ],
+   "hi": [
+    "85",
+    "65",
+    "81",
+    "76"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Ratio and Proportion concept and check each option against the question.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Third proportional $=45^2/25=81$.",
+   "hi": "तृतीयानुपाती $=45^2/25=81$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Partnership",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A is a working partner and B is a sleeping partner in a business. A invested ₹30,000 and B invested ₹50,000. A receives 20% of the profit for managing the business and the rest is divided in proportion to their capital. What does B get out of the profit of ₹10,000?",
+   "hi": "A एक व्यवसाय में कार्यकारी साझेदार है और B निष्क्रिय साझेदार है। A ने ₹30,000 और B ने ₹50,000 निवेश किए। A व्यवसाय के प्रबंधन के लिए लाभ का 20% प्राप्त करता है और शेष उनकी पूँजी के अनुपात में बाँटा जाता है। ₹10,000 के लाभ में से B को क्या मिलता है?"
+  },
+  "options": {
+   "en": [
+    "₹5,500",
+    "₹5,000",
+    "₹4,500",
+    "₹4,000"
+   ],
+   "hi": [
+    "₹5,500",
+    "₹5,000",
+    "₹4,500",
+    "₹4,000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Partnership concept and check each option against the question.",
+   "keyConcept": "Partnership",
+   "en": "Remaining profit ₹8,000 split 3:5, so B gets $8000\\times5/8=₹5,000$.",
+   "hi": "शेष लाभ ₹8,000, 3:5 में बँटता है, अतः B को $8000\\times5/8=₹5,000$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If $x:y:z=3:4:5$, then what will be the ratio of $\\left(\\frac{x}{y}\\right):\\left(\\frac{y}{z}\\right):\\left(\\frac{z}{x}\\right)$?",
+   "hi": "यदि $x:y:z=3:4:5$ है, तो $\\left(\\frac{x}{y}\\right):\\left(\\frac{y}{z}\\right):\\left(\\frac{z}{x}\\right)$ का अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "49 : 37 : 100",
+    "45 : 48 : 100",
+    "41 : 37 : 100",
+    "37 : 47 : 100"
+   ],
+   "hi": [
+    "49 : 37 : 100",
+    "45 : 48 : 100",
+    "41 : 37 : 100",
+    "37 : 47 : 100"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Ratio concept and check each option against the question.",
+   "keyConcept": "Ratio",
+   "en": "$\\frac34:\\frac45:\\frac53$ multiplied by 60 gives 45:48:100.",
+   "hi": "$\\frac34:\\frac45:\\frac53$ को 60 से गुणा करने पर 45:48:100।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Partnership",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Kapil initiated a business with an investment of ₹30,00,000 in April 2022. After six months, his friend Kunal joined him with an investment of ₹25,00,000. In February 2023, Kapil's Ex-Class fellow Sakshi also invested an amount equal to the total investment made by the earlier two partners. In what ratio the profit earned after 3 years from the date on which Kapil initiated the business, will be distributed?",
+   "hi": "कपिल ने अप्रैल 2022 में ₹30,00,000 के निवेश से व्यवसाय शुरू किया। छह महीने बाद उसका मित्र कुणाल ₹25,00,000 के निवेश से जुड़ा। फरवरी 2023 में कपिल की पूर्व सहपाठी साक्षी ने भी पहले दो भागीदारों द्वारा किए गए कुल निवेश के बराबर राशि निवेश की। कपिल द्वारा व्यवसाय शुरू करने की तिथि से 3 वर्षों बाद अर्जित लाभ किस अनुपात में वितरित होगा?"
+  },
+  "options": {
+   "en": [
+    "332 : 200 : 50",
+    "108 : 75 : 143",
+    "432 : 300 : 55",
+    "432 : 400 : 55"
+   ],
+   "hi": [
+    "332 : 200 : 50",
+    "108 : 75 : 143",
+    "432 : 300 : 55",
+    "432 : 400 : 55"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Partnership concept and check each option against the question.",
+   "keyConcept": "Partnership",
+   "en": "Capital×months: Kapil 30×36, Kunal 25×30, Sakshi 55×26 = 1080:750:1430 = 108:75:143.",
+   "hi": "पूँजी×माह: 1080:750:1430 = 108:75:143।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A sum of money is divided among A, B, C in the ratio 3 : 2 : 5, respectively. If the share of C is ₹300 more than B, then how much more money will A get than B?",
+   "hi": "धनराशि A, B, C में क्रमशः 3 : 2 : 5 के अनुपात में बाँटी जाती है। यदि C का हिस्सा B से ₹300 अधिक है, तो A को B से कितना अधिक धन मिलेगा?"
+  },
+  "options": {
+   "en": [
+    "₹150",
+    "₹75",
+    "₹100",
+    "₹125"
+   ],
+   "hi": [
+    "₹150",
+    "₹75",
+    "₹100",
+    "₹125"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Ratio concept and check each option against the question.",
+   "keyConcept": "Ratio",
+   "en": "C−B is 3 units = ₹300, so 1 unit = ₹100; A−B is 1 unit = ₹100.",
+   "hi": "C−B = 3 इकाई = ₹300, अतः 1 इकाई = ₹100; A−B = ₹100।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the fourth proportion to 0.24, 0.6 and 20.",
+   "hi": "0.24, 0.6 और 20 का चतुर्थ समानुपाती ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "50",
+    "24",
+    "54",
+    "48"
+   ],
+   "hi": [
+    "50",
+    "24",
+    "54",
+    "48"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Fourth Proportion",
+   "en": "Fourth = 0.6x20/0.24=50.",
+   "hi": "चतुर्थ = 0.6x20/0.24=50।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The fourth proportional of 1.4, 8.4 and 4.2 is:",
+   "hi": "1.4, 8.4 और 4.2 का चतुर्थ समानुपाती है:"
+  },
+  "options": {
+   "en": [
+    "2.8",
+    "0.7",
+    "25.2",
+    "6.4"
+   ],
+   "hi": [
+    "2.8",
+    "0.7",
+    "25.2",
+    "6.4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Fourth Proportion",
+   "en": "Fourth=8.4x4.2/1.4=25.2.",
+   "hi": "चतुर्थ=8.4x4.2/1.4=25.2।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the fourth proportion for 15, 55 and 81.",
+   "hi": "15, 55 और 81 का चतुर्थ समानुपाती ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "231",
+    "297",
+    "335",
+    "313"
+   ],
+   "hi": [
+    "231",
+    "297",
+    "335",
+    "313"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Fourth Proportion",
+   "en": "Fourth=55x81/15=297.",
+   "hi": "चतुर्थ=55x81/15=297।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The compound ratio of 3 : 4 and 6 : 7 is 36 : x. Find x.",
+   "hi": "3 : 4 और 6 : 7 का मिश्र अनुपात 36 : x है। x ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "64",
+    "75",
+    "56",
+    "48"
+   ],
+   "hi": [
+    "64",
+    "75",
+    "56",
+    "48"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Compound Ratio",
+   "en": "Compound ratio=18:28=36:56, so x=56.",
+   "hi": "मिश्र अनुपात=18:28=36:56, अतः x=56।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The third proportion of 1.8 and 9 is:",
+   "hi": "1.8 और 9 का तृतीय समानुपाती है:"
+  },
+  "options": {
+   "en": [
+    "7.5",
+    "35",
+    "81",
+    "45"
+   ],
+   "hi": [
+    "7.5",
+    "35",
+    "81",
+    "45"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Third Proportion",
+   "en": "Third proportion=9²/1.8=45.",
+   "hi": "तृतीय समानुपाती=81/1.8=45।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If a map of a city was drawn on a scale of 0.2 cm to a km, what area would represent a country if it has an area of 22500 km²?",
+   "hi": "यदि किसी शहर का मानचित्र 0.2 cm प्रति km के पैमाने पर बनाया गया था, तो 22500 km² क्षेत्रफल वाले देश को कौन-सा क्षेत्रफल दर्शाएगा?"
+  },
+  "options": {
+   "en": [
+    "2500 km²",
+    "2250 km²",
+    "5625 km²",
+    "900 km²"
+   ],
+   "hi": [
+    "2500 km²",
+    "2250 km²",
+    "5625 km²",
+    "900 km²"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Map Scale",
+   "en": "Area scale=(0.2)² per km²; 22500×0.04=900.",
+   "hi": "क्षेत्रफल पैमाना 0.04; 22500×0.04=900।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Partnership",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Anam and Bikash invest in a business in the ratio 3 : 2. If in a particular month, Anam gets ₹3,840 as profit, the total profit is:",
+   "hi": "अनम और बिकाश एक व्यवसाय में 3 : 2 के अनुपात में निवेश करते हैं। यदि एक विशेष महीने में अनम को ₹3,840 लाभ मिलता है, तो कुल लाभ है:"
+  },
+  "options": {
+   "en": [
+    "₹5,800",
+    "₹6,300",
+    "₹6,550",
+    "₹6,400"
+   ],
+   "hi": [
+    "₹5,800",
+    "₹6,300",
+    "₹6,550",
+    "₹6,400"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Partnership",
+   "keyConcept": "Partnership",
+   "en": "Anam share 3/5=3840, total=6400.",
+   "hi": "अनम हिस्सा 3/5=3840, कुल 6400।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If $3:8::x:12$, find the value of x.",
+   "hi": "यदि $3:8::x:12$ है, तो x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "$\\frac{9}{2}$",
+    "$\\frac{5}{2}$",
+    "9"
+   ],
+   "hi": [
+    "5",
+    "$\\frac{9}{2}$",
+    "$\\frac{5}{2}$",
+    "9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Ratio and Proportion",
+   "en": "$3/8=x/12$, so $x=9/2$.",
+   "hi": "$3/8=x/12$, अतः $x=9/2$।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Third proportion of 15 and 120 is:",
+   "hi": "15 और 120 का तृतीय अनुपात है:"
+  },
+  "options": {
+   "en": [
+    "880",
+    "960",
+    "900",
+    "-860"
+   ],
+   "hi": [
+    "880",
+    "960",
+    "900",
+    "-860"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Third proportion $=120^2/15=960$.",
+   "hi": "तृतीय अनुपात $=120^2/15=960$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find 2 numbers such that their mean proportional is 25 and their third proportional is 25.",
+   "hi": "2 संख्याएँ ज्ञात कीजिए जिनका मध्यानुपाती 25 और तृतीयानुपाती 25 है।"
+  },
+  "options": {
+   "en": [
+    "5 and 5",
+    "5 and 25",
+    "25 and 125",
+    "25 and 25"
+   ],
+   "hi": [
+    "5 और 5",
+    "5 और 25",
+    "25 और 125",
+    "25 और 25"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Mean proportional 25 and third proportional 25 gives both numbers 25.",
+   "hi": "मध्यानुपाती 25 और तृतीयानुपाती 25 से दोनों संख्याएँ 25 हैं।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two numbers ratio1:2, add7 ratio3:5. Larger?",
+   "hi": "दो संख्या अनुपात1:2, 7 जोड़ने पर3:5। बड़ी?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "18",
+    "28",
+    "14"
+   ],
+   "hi": [
+    "30",
+    "18",
+    "28",
+    "14"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Ratio",
+   "en": "Numbers14,28 larger28.",
+   "hi": "संख्या14,28 बड़ी28।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Sunaina Rajan sum₹23 diff₹7 ratio?",
+   "hi": "सुनैना राजन योग₹23 अंतर₹7 अनुपात?"
+  },
+  "options": {
+   "en": [
+    "7 : 15",
+    "2 : 17",
+    "5 : 3",
+    "15 : 8"
+   ],
+   "hi": [
+    "7 : 15",
+    "2 : 17",
+    "5 : 3",
+    "15 : 8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Ratio",
+   "en": "Amounts15,8 ratio15:8.",
+   "hi": "राशि15,8 अनुपात15:8।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Mathematical Operations",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Replace + by ÷, - by ×, ÷ by -, × by +: 87 × 256 + 16 - 77 ÷ 1359",
+   "hi": "'+' को ÷, '-' को ×, '÷' को -, '×' को +: 87 × 256 + 16 - 77 ÷ 1359"
+  },
+  "options": {
+   "en": [
+    "-20",
+    "40",
+    "20",
+    "-40"
+   ],
+   "hi": [
+    "-20",
+    "40",
+    "20",
+    "-40"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Mathematical Operations",
+   "keyConcept": "Mathematical Operations",
+   "en": "87+256÷16×77-1359=87+1232-1359=-40.",
+   "hi": "87+256÷16×77-1359=-40।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The difference between 24 and the mean proportional of 7 and 63 is:",
+   "hi": "24 और 7 तथा 63 के मध्यानुपाती के बीच अंतर है:"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "5",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "5",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Mean Proportional",
+   "en": "Mean proportional = √(7×63) = 21; difference = 24-21 = 3.",
+   "hi": "मध्यानुपाती = √(7×63) = 21; अंतर = 24-21 = 3।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "What is the mean proportional between 3 and 27?",
+   "hi": "3 और 27 के बीच मध्यानुपाती क्या है?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "81",
+    "15",
+    "9"
+   ],
+   "hi": [
+    "30",
+    "81",
+    "15",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Mean Proportional",
+   "en": "√(3×27) = 9.",
+   "hi": "√(3×27) = 9।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a camp of 70 boys, there are food provisions for 36 days. If 50 more boys join the camp, then how many days will the provisions last?",
+   "hi": "70 लड़कों के एक शिविर में 36 दिनों के लिए खाद्य प्रावधान हैं। यदि 50 और लड़के शिविर में शामिल हो जाएँ, तो प्रावधान कितने दिनों तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "25 days",
+    "24 days",
+    "21 days",
+    "18 days"
+   ],
+   "hi": [
+    "25 दिन",
+    "24 दिन",
+    "21 दिन",
+    "18 दिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Direct Proportion",
+   "en": "70×36/120 = 21 days.",
+   "hi": "70×36/120 = 21 दिन।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If 2 : 9 :: 4 : x, then the value of x is:",
+   "hi": "यदि 2 : 9 :: 4 : x है, तो x का मान है:"
+  },
+  "options": {
+   "en": [
+    "42",
+    "18",
+    "36",
+    "22"
+   ],
+   "hi": [
+    "42",
+    "18",
+    "36",
+    "22"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Proportion",
+   "en": "x=9×4/2=18.",
+   "hi": "x=18।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In an army camp, there is food provision for 500 cadets for 25 days. If 125 more persons join the army camp on the first day itself, then for how many days will the provision last?",
+   "hi": "एक सेना शिविर में 500 कैडेटों के लिए 25 दिनों का खाद्य प्रावधान है। यदि पहले ही दिन 125 और व्यक्ति सेना शिविर में शामिल हो जाते हैं, तो प्रावधान कितने दिनों तक चलेगा?"
+  },
+  "options": {
+   "en": [
+    "20",
+    "15",
+    "10",
+    "25"
+   ],
+   "hi": [
+    "20",
+    "15",
+    "10",
+    "25"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Direct Proportion",
+   "en": "500×25/625=20 days.",
+   "hi": "20 दिन चलेगा।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the fourth proportion of the numbers $\\frac13$rd of 15, $\\frac45$th of 25, $\\frac37$th of 35:",
+   "hi": "15 के $\\frac13$, 25 के $\\frac45$, 35 के $\\frac37$ का चतुर्थ समानुपाती ज्ञात कीजिए:"
+  },
+  "options": {
+   "en": [
+    "65",
+    "55",
+    "60",
+    "50"
+   ],
+   "hi": [
+    "65",
+    "55",
+    "60",
+    "50"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Ratio and Proportion concept and eliminate other options.",
+   "keyConcept": "Fourth Proportion",
+   "en": "Numbers are 5,20,15; fourth =20×15/5=60.",
+   "hi": "संख्याएँ 5,20,15 हैं; चतुर्थ =20×15/5=60।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The mean proportion of 6 and 54 is:",
+   "hi": "6 और 54 का मध्य समानुपाती है:"
+  },
+  "options": {
+   "en": [
+    "6",
+    "9",
+    "12",
+    "18"
+   ],
+   "hi": [
+    "6",
+    "9",
+    "12",
+    "18"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Ratio and Proportion concept and eliminate other options.",
+   "keyConcept": "Mean Proportion",
+   "en": "√(6×54)=√324=18.",
+   "hi": "√(6×54)=18।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The ratio of Ram's salary to Shyam's salary is 3 : 4. The ratio of Shyam's salary to Ghanshyam's salary is 5 : 6. What will be the ratio of Ram's salary to Ghanshyam's salary?",
+   "hi": "राम के वेतन का श्याम के वेतन से अनुपात 3:4 है। श्याम का घनश्याम से अनुपात 5:6 है। राम का घनश्याम से अनुपात क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "3 : 5",
+    "5 : 8",
+    "4 : 5",
+    "3 : 8"
+   ],
+   "hi": [
+    "3 : 5",
+    "5 : 8",
+    "4 : 5",
+    "3 : 8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Ratio concept and eliminate other options.",
+   "keyConcept": "Ratio Chain",
+   "en": "Ram:Ghanshyam=(3/4)×(5/6)=15/24=5:8.",
+   "hi": "राम:घनश्याम=15:24=5:8।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the fourth proportional of $3\\sqrt{5}$, $5\\sqrt{8}$ and $3\\sqrt{10}$?",
+   "hi": "$3\\sqrt{5}$, $5\\sqrt{8}$ और $3\\sqrt{10}$ का चतुर्थ समानुपाती क्या है?"
+  },
+  "options": {
+   "en": [
+    "$10\\sqrt{5}$",
+    "$40\\sqrt{2}$",
+    "30",
+    "20"
+   ],
+   "hi": [
+    "$10\\sqrt{5}$",
+    "$40\\sqrt{2}$",
+    "30",
+    "20"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Ratio concept and eliminate other options.",
+   "keyConcept": "Fourth Proportional",
+   "en": "Fourth = (5√8×3√10)/(3√5)=20.",
+   "hi": "चतुर्थ समानुपाती=20।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The mean proportion of number 0.049 and 0.9 is:",
+   "hi": "0.049 और 0.9 का मध्य समानुपाती है:"
+  },
+  "options": {
+   "en": [
+    "0.021",
+    "0.21",
+    "0.63",
+    "21"
+   ],
+   "hi": [
+    "0.021",
+    "0.21",
+    "0.63",
+    "21"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Ratio concept and eliminate other options.",
+   "keyConcept": "Mean Proportion",
+   "en": "√(0.049×0.9)=√0.0441=0.21.",
+   "hi": "√0.0441=0.21।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a mixture, the ratio of a chemical X and water is 15 : 9. When 48 litres of this mixture is replaced with water, the ratio becomes 11 : 13. Find the quantity of water after replacement.",
+   "hi": "एक मिश्रण में, रसायन X और पानी का अनुपात 15 : 9 है। जब इस मिश्रण के 48 लीटर को पानी से बदल दिया जाता है, तो अनुपात 11 : 13 हो जाता है। प्रतिस्थापन के बाद पानी की मात्रा ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "97.5 litres",
+    "99 litres",
+    "92 litres",
+    "102.5 litres"
+   ],
+   "hi": [
+    "97.5 लीटर",
+    "99 लीटर",
+    "92 लीटर",
+    "102.5 लीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Let total be $24x$. After replacement X $=15x-30$, water $=9x+30$; ratio 11:13 gives $x=7.5$, water $=97.5$ litres.",
+   "hi": "कुल $24x$ मानें। प्रतिस्थापन के बाद X $=15x-30$, पानी $=9x+30$; अनुपात 11:13 से $x=7.5$, पानी $=97.5$ लीटर।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three partners P, Q and R invest ₹1,000, ₹1,200 and ₹1,500, respectively, in a business. What should be the share of Q if the total profit is ₹666?",
+   "hi": "तीन साझेदार P, Q और R एक व्यवसाय में क्रमशः ₹1,000, ₹1,200 और ₹1,500 निवेश करते हैं। यदि कुल लाभ ₹666 है, तो Q का हिस्सा क्या होना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "₹216",
+    "₹275",
+    "₹252",
+    "₹284"
+   ],
+   "hi": [
+    "₹216",
+    "₹275",
+    "₹252",
+    "₹284"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Ratio $10:12:15$; Q share $=666\\times12/37=₹216$.",
+   "hi": "अनुपात $10:12:15$; Q का हिस्सा $=666\\times12/37=₹216$।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A grocer mixes two varieties of tea priced at ₹80/kg and ₹85/kg in a certain ratio to produce a new variety priced at ₹82/kg. What is the ratio in which the two varieties were mixed to obtain the new variety?",
+   "hi": "एक दुकानदार ₹80/किग्रा और ₹85/किग्रा वाली दो प्रकार की चाय को एक निश्चित अनुपात में मिलाकर ₹82/किग्रा वाली नई किस्म बनाता है। दोनों किस्में किस अनुपात में मिलाई गईं?"
+  },
+  "options": {
+   "en": [
+    "1 : 3",
+    "2 : 5",
+    "4 : 4",
+    "3 : 2"
+   ],
+   "hi": [
+    "1 : 3",
+    "2 : 5",
+    "4 : 4",
+    "3 : 2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Alligation: $(85-82):(82-80)=3:2$.",
+   "hi": "मिश्रण नियम: $(85-82):(82-80)=3:2$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A, B and C started a business by investing ₹9,000, ₹18,000 and ₹21,000, respectively. If B's share in the profit earned by them is ₹759, then the total profit earned by them together is:",
+   "hi": "A, B और C ने क्रमशः ₹9,000, ₹18,000 और ₹21,000 निवेश करके व्यवसाय शुरू किया। यदि लाभ में B का हिस्सा ₹759 है, तो कुल लाभ है:"
+  },
+  "options": {
+   "en": [
+    "₹2,808",
+    "₹2,024",
+    "₹2,504",
+    "₹2,208"
+   ],
+   "hi": [
+    "₹2,808",
+    "₹2,024",
+    "₹2,504",
+    "₹2,208"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Ratio $3:6:7$; total $=759\\times16/6=₹2,024$.",
+   "hi": "अनुपात $3:6:7$; कुल $=759\\times16/6=₹2,024$।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A blended tea in a barrel contains Assam, Darjeeling and Nilgiri Hills in the ratio 2 : 3 : 1. Another barrel contains Darjeeling, Nilgiri Hills and Kangra Valley in the ratio 5 : 4 : 3. If equal weights of both blended tea mix together to make a new brand, then the weight of Kangra Valley per kilogram in the new brand is:",
+   "hi": "एक बैरल में मिश्रित चाय में असम, दार्जिलिंग और नीलगिरि हिल्स 2 : 3 : 1 अनुपात में हैं। दूसरे बैरल में दार्जिलिंग, नीलगिरि हिल्स और कांगड़ा वैली 5 : 4 : 3 अनुपात में हैं। यदि दोनों मिश्रित चाय समान भार में मिलाई जाएँ, तो नए ब्रांड में प्रति किलोग्राम कांगड़ा वैली का भार है:"
+  },
+  "options": {
+   "en": [
+    "500 gm",
+    "100 gm",
+    "250 gm",
+    "125 gm"
+   ],
+   "hi": [
+    "500 ग्राम",
+    "100 ग्राम",
+    "250 ग्राम",
+    "125 ग्राम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Kangra is $3/12$ of half the mix $=1/8$ kg $=125$ gm.",
+   "hi": "कांगड़ा मिश्रण के आधे का $3/12$ है $=1/8$ किग्रा $=125$ ग्राम।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Rice worth ₹504 per kg and ₹540 per kg are mixed with the third variety in the ratio 1 : 1 : 2. If the mixture is worth ₹612 per kg, find the price (per kg in ₹) of the third variety.",
+   "hi": "₹504 प्रति किग्रा और ₹540 प्रति किग्रा वाले चावल को तीसरी किस्म के साथ 1 : 1 : 2 अनुपात में मिलाया जाता है। यदि मिश्रण ₹612 प्रति किग्रा है, तो तीसरी किस्म का मूल्य (प्रति किग्रा ₹ में) ज्ञात करें।"
+  },
+  "options": {
+   "en": [
+    "630",
+    "702",
+    "764",
+    "522"
+   ],
+   "hi": [
+    "630",
+    "702",
+    "764",
+    "522"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "$(504+540+2t)/4=612$ gives $t=₹702$.",
+   "hi": "$(504+540+2t)/4=612$ से $t=₹702$।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Hard",
+  "question": {
+   "en": "When P is subtracted from each of the numbers 8, 6, 2 and 9, the numbers so obtained in this order are in proportion. What is the mean proportional between (3P - 6) and (9P - 4)?",
+   "hi": "जब संख्या 8, 6, 2 और 9 में से प्रत्येक से P घटाया जाता है, तो इस क्रम में प्राप्त संख्याएँ समानुपात में होती हैं। (3P - 6) और (9P - 4) के बीच मध्य समानुपाती क्या है?"
+  },
+  "options": {
+   "en": [
+    "26",
+    "28",
+    "29",
+    "24"
+   ],
+   "hi": [
+    "26",
+    "28",
+    "29",
+    "24"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Proportion gives $P=20/3$; numbers are 14 and 56, mean proportional $\\sqrt{784}=28$.",
+   "hi": "समानुपात से $P=20/3$; संख्याएँ 14 और 56 हैं, मध्य समानुपाती $\\sqrt{784}=28$।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The ratio of the father's age to his son's age is 5 : 3. The product of the numbers representing their ages is 960. The ratio of their ages after 6 years will be:",
+   "hi": "पिता की आयु और पुत्र की आयु का अनुपात 5 : 3 है। उनकी आयु दर्शाने वाली संख्याओं का गुणनफल 960 है। 6 वर्ष बाद उनकी आयु का अनुपात होगा:"
+  },
+  "options": {
+   "en": [
+    "23 : 15",
+    "23 : 17",
+    "21 : 15",
+    "21 : 17"
+   ],
+   "hi": [
+    "23 : 15",
+    "23 : 17",
+    "21 : 15",
+    "21 : 17"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Ages are 40 and 24; after 6 years 46 : 30 = 23 : 15.",
+   "hi": "आयु 40 और 24 हैं; 6 वर्ष बाद 46 : 30 = 23 : 15।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the third proportional to 8 and 20.",
+   "hi": "8 और 20 का तृतीयानुपाती ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25",
+    "50",
+    "40",
+    "64"
+   ],
+   "hi": [
+    "25",
+    "50",
+    "40",
+    "64"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Third proportional $=20^2/8=50$.",
+   "hi": "तृतीयानुपाती $=20^2/8=50$।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Find the third proportion of P and 12, when 8, P, 16 and 18 are in proportion.",
+   "hi": "P और 12 का तृतीयानुपाती ज्ञात कीजिए, जब 8, P, 16 और 18 अनुपात में हैं।"
+  },
+  "options": {
+   "en": [
+    "16",
+    "8",
+    "18",
+    "12"
+   ],
+   "hi": [
+    "16",
+    "8",
+    "18",
+    "12"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Ratio and Proportion method and eliminate the other options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "$P=8\\times18/16=9$; third proportional $=12^2/9=16$.",
+   "hi": "$P=8\\times18/16=9$; तृतीयानुपाती $=12^2/9=16$।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The total number of workers in a company is 960. If the number of female workers in the company is 420, then the respective ratio of the total number of male workers to the total number of female workers in the company is:",
+   "hi": "एक कंपनी में कर्मचारियों की कुल संख्या 960 है। यदि कंपनी में महिला कर्मचारियों की संख्या 420 है, तो कंपनी में पुरुष कर्मचारियों की कुल संख्या का महिला कर्मचारियों की कुल संख्या से संबंधित अनुपात है:"
+  },
+  "options": {
+   "en": [
+    "7 : 9",
+    "16 : 9",
+    "16 : 7",
+    "9 : 7"
+   ],
+   "hi": [
+    "7 : 9",
+    "16 : 9",
+    "16 : 7",
+    "9 : 7"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Male=960-420=540; 540:420=9:7.",
+   "hi": "पुरुष=540; 540:420=9:7।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Three persons A, B and C invested some money in a business. The share of A is twice the share of B, and the share of B is thrice the share of C. After 1 year, they earned ₹6,000. Find the money A received.",
+   "hi": "तीन व्यक्तियों A, B और C ने एक व्यवसाय में कुछ धन निवेश किया। A का हिस्सा B के हिस्से का दोगुना है, और B का हिस्सा C के हिस्से का तिगुना है। 1 वर्ष बाद, उन्होंने ₹6,000 कमाए। A को प्राप्त धन ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹3,200",
+    "₹3,000",
+    "₹3,600",
+    "₹3,500"
+   ],
+   "hi": [
+    "₹3,200",
+    "₹3,000",
+    "₹3,600",
+    "₹3,500"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio and Proportion",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Ratio A:B:C=6:3:1; A=6/10×6000=₹3,600.",
+   "hi": "अनुपात 6:3:1; A=₹3,600।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a show room, the ratio of TVs and rice cookers is 2 : 3. Find the percentage of rice cookers in the show room.",
+   "hi": "एक शो रूम में, टीवी और राइस कुकर का अनुपात 2 : 3 है। शो रूम में राइस कुकर का प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "40%",
+    "30%",
+    "60%",
+    "50%"
+   ],
+   "hi": [
+    "40%",
+    "30%",
+    "60%",
+    "50%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Ratio",
+   "en": "3/5×100=60%.",
+   "hi": "3/5×100=60%।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the third proportional of $2\\sqrt{3}$ and $6\\sqrt{5}$?",
+   "hi": "$2\\sqrt{3}$ और $6\\sqrt{5}$ का तृतीय समानुपाती क्या है?"
+  },
+  "options": {
+   "en": [
+    "$50\\sqrt{6}$",
+    "$40\\sqrt{3}$",
+    "$20\\sqrt{6}$",
+    "$30\\sqrt{3}$"
+   ],
+   "hi": [
+    "$50\\sqrt{6}$",
+    "$40\\sqrt{3}$",
+    "$20\\sqrt{6}$",
+    "$30\\sqrt{3}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Ratio",
+   "en": "Third=(6√5)²/(2√3)=180/(2√3)=30√3.",
+   "hi": "तृतीय समानुपाती 30√3।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the mean proportional of 8.41 and 16.81?",
+   "hi": "8.41 और 16.81 का मध्य समानुपाती क्या है?"
+  },
+  "options": {
+   "en": [
+    "13.69",
+    "9.88",
+    "11.89",
+    "12.79"
+   ],
+   "hi": [
+    "13.69",
+    "9.88",
+    "11.89",
+    "12.79"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Ratio",
+   "en": "√(8.41×16.81)=11.89.",
+   "hi": "मध्य समानुपाती 11.89।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The fourth proportion of number 8, 20 and 15 is:",
+   "hi": "संख्या 8, 20 और 15 का चतुर्थ समानुपाती है:"
+  },
+  "options": {
+   "en": [
+    "37.5",
+    "10",
+    "10.6",
+    "200"
+   ],
+   "hi": [
+    "37.5",
+    "10",
+    "10.6",
+    "200"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ratio",
+   "keyConcept": "Ratio",
+   "en": "20×15/8=37.5.",
+   "hi": "चतुर्थ समानुपाती 37.5।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "What is the third proportional to 12 and 6√5?",
+   "hi": "12 और 6√5 का तृतीय समानुपाती क्या है?"
+  },
+  "options": {
+   "en": [
+    "12",
+    "15",
+    "18",
+    "21"
+   ],
+   "hi": [
+    "12",
+    "15",
+    "18",
+    "21"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Ratio and Proportion concept step by step and verify against the options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "Third proportional $=(6\\sqrt5)^2/12=180/12=15$.",
+   "hi": "तृतीय समानुपाती $=(6\\sqrt5)^2/12=180/12=15$।"
+  }
+ },
+ {
+  "id": 73,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q73",
+  "shiftQuestionNo": 73,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio and Proportion",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Given that x varies directly as y and x = 45 when y = 9. What is the value of x when y = 50?",
+   "hi": "दिया गया है कि x, y के अनुक्रमानुपाती है और x = 45 जब y = 9 है। x का मान क्या है जब y = 50 है?"
+  },
+  "options": {
+   "en": [
+    "225",
+    "190",
+    "175",
+    "250"
+   ],
+   "hi": [
+    "225",
+    "190",
+    "175",
+    "250"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Ratio and Proportion concept step by step and verify against the options.",
+   "keyConcept": "Ratio and Proportion",
+   "en": "$x=5y$; at $y=50$, $x=250$.",
+   "hi": "$x=5y$; $y=50$ पर, $x=250$।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If a : b = 3 : 7, then (2a + 3b) : (3a + 2b) is:",
+   "hi": "यदि a : b = 3 : 7 है, तो (2a + 3b) : (3a + 2b) है:"
+  },
+  "options": {
+   "en": [
+    "27 : 23",
+    "23 : 29",
+    "21 : 29",
+    "21 : 23"
+   ],
+   "hi": [
+    "27 : 23",
+    "23 : 29",
+    "21 : 29",
+    "21 : 23"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Ratio concept step by step and verify against the options.",
+   "keyConcept": "Ratio",
+   "en": "$a=3,b=7$: $(6+21):(9+14)=27:23$.",
+   "hi": "$a=3,b=7$: $(6+21):(9+14)=27:23$।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The fourth proportional to 6, 8 and 12 is:",
+   "hi": "6, 8 और 12 का चौथा समानुपाती है:"
+  },
+  "options": {
+   "en": [
+    "15",
+    "12",
+    "18",
+    "16"
+   ],
+   "hi": [
+    "15",
+    "12",
+    "18",
+    "16"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Ratio concept step by step and verify against the options.",
+   "keyConcept": "Ratio",
+   "en": "$6:8::12:x$, $x=16$.",
+   "hi": "$6:8::12:x$, $x=16$।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A mixture contains liquid A and B in the ratio 5 : 3, respectively. If 3 litres of liquid B is added to it, the ratio of liquid A to liquid B becomes 7 : 6. What is the quantity of liquid A in the mixture?",
+   "hi": "एक मिश्रण में तरल A और B क्रमशः 5 : 3 के अनुपात में हैं। यदि इसमें 3 लीटर तरल B मिलाया जाता है, तो तरल A से तरल B का अनुपात 7 : 6 हो जाता है। मिश्रण में तरल A की मात्रा क्या है?"
+  },
+  "options": {
+   "en": [
+    "$7\\frac{2}{3}$ litres",
+    "$9\\frac{1}{3}$ litres",
+    "$11\\frac{2}{3}$ litres",
+    "$13\\frac{1}{3}$ litres"
+   ],
+   "hi": [
+    "$7\\frac{2}{3}$ लीटर",
+    "$9\\frac{1}{3}$ लीटर",
+    "$11\\frac{2}{3}$ लीटर",
+    "$13\\frac{1}{3}$ लीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Ratio concept step by step and verify against the options.",
+   "keyConcept": "Ratio",
+   "en": "$5x/(3x+3)=7/6$, $x=7/3$; A $=35/3=11\\frac23$ litres.",
+   "hi": "$5x/(3x+3)=7/6$, $x=7/3$; A $=35/3=11\\frac23$ लीटर।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Divide ₹1,488 among X, Y and Z. If the shares are in the ratio X : Y = 4 : 5, Y : Z = 7 : 6, then find out the share of Z.",
+   "hi": "₹1,488 को X, Y और Z में विभाजित कीजिए। यदि हिस्से X : Y = 4 : 5, Y : Z = 7 : 6 के अनुपात में हैं, तो Z का हिस्सा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹460",
+    "₹450",
+    "₹470",
+    "₹480"
+   ],
+   "hi": [
+    "₹460",
+    "₹450",
+    "₹470",
+    "₹480"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Ratio concept step by step and verify against the options.",
+   "keyConcept": "Ratio",
+   "en": "X:Y:Z $=28:35:30$; Z $=1408\\times30/93$? Source total likely 1488 giving 480. Stem corrected to ₹1,488.",
+   "hi": "X:Y:Z $=28:35:30$; ₹1,488 पर Z $=480$। मूल पाठ संशोधित।"
+  },
+  "sourceNote": "Defective in source; same-concept replacement by RailwayPrep"
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A 40-litre mixture of milk and water contains milk and water in the ratio of 7 : 3. How many litres of water should be added to the mixture so that the resulting mixture has 60% of water in it?",
+   "hi": "दूध और पानी के 40 लीटर मिश्रण में दूध और पानी 7 : 3 के अनुपात में हैं। मिश्रण में कितने लीटर पानी मिलाया जाना चाहिए ताकि परिणामी मिश्रण में 60% पानी हो?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "35",
+    "20",
+    "25"
+   ],
+   "hi": [
+    "30",
+    "35",
+    "20",
+    "25"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Ratio concept step by step and verify against the options.",
+   "keyConcept": "Ratio",
+   "en": "Milk 28, water 12; $(12+x)/(40+x)=0.6$, $x=30$.",
+   "hi": "दूध 28, पानी 12; $(12+x)/(40+x)=0.6$, $x=30$।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Ratio",
+  "chapter": "Ratio, Proportion & Partnership",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A certain sum was to be divided between A and B in the ratio 8 : 5. However, by mistake, it was divided in the ratio 5 : 8. Thus, A gets ₹300 less than his original share. Find the sum.",
+   "hi": "एक निश्चित राशि A और B के बीच 8 : 5 के अनुपात में विभाजित की जानी थी। हालांकि, गलती से, इसे 5 : 8 के अनुपात में विभाजित कर दिया गया। इस प्रकार, A को उसके मूल हिस्से से ₹300 कम मिलते हैं। राशि ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,600",
+    "₹1,500",
+    "₹1,300",
+    "₹600"
+   ],
+   "hi": [
+    "₹2,600",
+    "₹1,500",
+    "₹1,300",
+    "₹600"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Ratio concept step by step and verify against the options.",
+   "keyConcept": "Ratio",
+   "en": "Difference $3/13$ of sum $=300$; sum $=₹1,300$.",
+   "hi": "राशि का $3/13$ अंतर $=300$; राशि $=₹1,300$।"
+  }
+ }
+]

@@ -1,0 +1,4738 @@
+[
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the father of B', A - B means 'A is the wife of B', A × B means 'A is the brother of B', A ÷ B means 'A is the mother of B'. Based on the above, how is G related to K if 'G ÷ H × I - J + K'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का पिता है', A - B का अर्थ है 'A, B की पत्नी है', A × B का अर्थ है 'A, B का भाई है', A ÷ B का अर्थ है 'A, B की माँ है'। उपर्युक्त के आधार पर, यदि 'G ÷ H × I - J + K' है, तो G का K से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother's mother",
+    "Father's sister",
+    "Mother",
+    "Father's mother"
+   ],
+   "hi": [
+    "माँ की माँ",
+    "पिता की बहन",
+    "माँ",
+    "पिता की माँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "G is mother of H and I; I is wife of J and mother of K, so G is K's mother's mother.",
+   "hi": "G, H और I की माँ है; I, J की पत्नी और K की माँ है, अतः G, K की माँ की माँ है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All elephants are tigers. All tigers are horses. No horse is a camel. Conclusion (I): Some horses are elephants. Conclusion (II): Some camels are tigers.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों को सत्य मानना है भले ही वे सामान्य ज्ञात तथ्यों से भिन्न लगें। निर्णय कीजिए कि कौन-सा निष्कर्ष कथनों से तार्किक रूप से निकलता है। कथन: सभी हाथी बाघ हैं। सभी बाघ घोड़े हैं। कोई घोड़ा ऊँट नहीं है। निष्कर्ष (I): कुछ घोड़े हाथी हैं। निष्कर्ष (II): कुछ ऊँट बाघ हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows.",
+    "Both conclusions I and II follow.",
+    "Only conclusion II follows.",
+    "Neither conclusion I nor II follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष I निकलता है।",
+    "निष्कर्ष I और II दोनों निकलते हैं।",
+    "केवल निष्कर्ष II निकलता है।",
+    "न तो निष्कर्ष I और न ही II निकलता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Syllogism concept and check each option against the question.",
+   "keyConcept": "Syllogism",
+   "en": "Elephants are inside tigers inside horses, so some horses are elephants; camels are outside horses, so II does not follow.",
+   "hi": "हाथी बाघों के अंदर और बाघ घोड़ों के अंदर हैं, अतः कुछ घोड़े हाथी हैं; ऊँट घोड़ों के बाहर हैं, अतः II नहीं निकलता।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "L is the sister of G. G is the son of M. M is married to D. D is the sister of E. E is the son of C. C is married to S. S is the sister of P. How is L related to E?",
+   "hi": "L, G की बहन है। G, M का पुत्र है। M का विवाह D से हुआ है। D, E की बहन है। E, C का पुत्र है। C का विवाह S से हुआ है। S, P की बहन है। L का E से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Wife's sister",
+    "Brother's daughter",
+    "Sister's daughter",
+    "Daughter"
+   ],
+   "hi": [
+    "पत्नी की बहन",
+    "भाई की पुत्री",
+    "बहन की पुत्री",
+    "पुत्री"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "L is the daughter of M and D; D is E's sister, so L is E's sister's daughter.",
+   "hi": "L, M और D की पुत्री है; D, E की बहन है, अतः L, E की बहन की पुत्री है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + Z means 'A is the mother of Z', A - Z means 'A is the brother of Z', A × Z means 'A is the sister of Z', A ÷ Z means 'A is the daughter of Z'. Based on the above, how is J related to L, if 'J + K ÷ L - T × R'?",
+   "hi": "एक निश्चित कूट भाषा में, A + Z का अर्थ है 'A, Z की माँ है', A - Z का अर्थ है 'A, Z का भाई है', A × Z का अर्थ है 'A, Z की बहन है', A ÷ Z का अर्थ है 'A, Z की पुत्री है'। उपर्युक्त के आधार पर, यदि 'J + K ÷ L - T × R' है, तो J का L से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother",
+    "Husband's sister",
+    "Wife",
+    "Sister"
+   ],
+   "hi": [
+    "माँ",
+    "पति की बहन",
+    "पत्नी",
+    "बहन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "J is mother of K and K is daughter of L, so J is L's wife.",
+   "hi": "J, K की माँ है और K, L की पुत्री है, अतः J, L की पत्नी है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some mangoes are apples. All apples are grapes. No pears are mangoes. Conclusions: (I) Some grapes are mangoes. (II) No grapes are pears.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही वह सामान्य ज्ञात तथ्यों से भिन्न लगे, निर्णय कीजिए कि कौन-सा निष्कर्ष तार्किक रूप से निकलता है। कथन: कुछ आम सेब हैं। सभी सेब अंगूर हैं। कोई नाशपाती आम नहीं है। निष्कर्ष: (I) कुछ अंगूर आम हैं। (II) कोई अंगूर नाशपाती नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं",
+    "न तो निष्कर्ष (I) और न ही (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept and check each option against the question.",
+   "keyConcept": "Syllogism",
+   "en": "Some mangoes are apples and all apples are grapes, so some grapes are mangoes; II need not follow.",
+   "hi": "कुछ आम सेब हैं और सभी सेब अंगूर हैं, अतः कुछ अंगूर आम हैं; II आवश्यक नहीं।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "M is the brother of N. N is the father of O. O is the mother of P who is married to Q. Q is the son of R. S is the father of N and married to T. How is T related to O?",
+   "hi": "M, N का भाई है। N, O का पिता है। O, P की माँ है जिसका विवाह Q से हुआ है। Q, R का पुत्र है। S, N का पिता है और T से विवाहित है। T का O से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother's father",
+    "Mother's mother",
+    "Father's mother",
+    "Father"
+   ],
+   "hi": [
+    "माँ का पिता",
+    "माँ की माँ",
+    "पिता की माँ",
+    "पिता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "S and T are parents of N, and N is O's father, so T is O's father's mother.",
+   "hi": "S और T, N के माता-पिता हैं और N, O का पिता है, अतः T, O के पिता की माँ है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some aprons are chopsticks. Some chopsticks are forks. All forks are knives. Conclusion: (I) Some chopsticks are aprons. (II) No forks are knives.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: कुछ एप्रन चॉपस्टिक हैं। कुछ चॉपस्टिक कांटे (फोर्क) हैं। सभी कांटे चाकू हैं। निष्कर्ष: (I) कुछ चॉपस्टिक एप्रन हैं। (II) कोई कांटा चाकू नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) अनुसरण करते हैं",
+    "न तो निष्कर्ष (I) न (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "केवल निष्कर्ष (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept and check each option against the question.",
+   "keyConcept": "Syllogism",
+   "en": "Some aprons are chopsticks implies some chopsticks are aprons; II contradicts all forks are knives.",
+   "hi": "कुछ एप्रन चॉपस्टिक हैं से कुछ चॉपस्टिक एप्रन हैं; II विरोधाभासी है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "V is the mother of P. P is the brother of K. N, the brother of K, has only one child T. K is the only granddaughter of H. How is K related to T?",
+   "hi": "V, P की माता है। P, K का भाई है। N, K का भाई है, उसका केवल एक बच्चा T है। K, H की इकलौती पोती है। K का T से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's mother",
+    "Mother",
+    "Sister",
+    "Father's sister"
+   ],
+   "hi": [
+    "पिता की माता",
+    "माता",
+    "बहन",
+    "पिता की बहन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "N is K's brother and T's father, so K is T's father's sister.",
+   "hi": "N, K का भाई और T का पिता है, अतः K, T के पिता की बहन है।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, U @ H means 'U is the son of H', U % H means 'U is the daughter of H', U & H means 'U is the mother of H', U # H means 'U is the father of H'. If N % M # R @ L & K, then how is N related to K?",
+   "hi": "एक निश्चित कूट भाषा में, U @ H का अर्थ है 'U, H का पुत्र है', U % H का अर्थ है 'U, H की पुत्री है', U & H का अर्थ है 'U, H की माता है', U # H का अर्थ है 'U, H का पिता है'। यदि N % M # R @ L & K है, तो N का K से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother",
+    "Daughter",
+    "Son",
+    "Sister"
+   ],
+   "hi": [
+    "भाई",
+    "पुत्री",
+    "पुत्र",
+    "बहन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "N is M's daughter and K is also M and L's child, so N is K's sister.",
+   "hi": "N, M की पुत्री है और K भी M व L का बच्चा है, अतः N, K की बहन है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'M × N' means 'M is the father of N', 'M + N' means 'M is the wife of N', 'M ÷ N' means 'M is the daughter of N', 'M - N' means 'M is the son of N'. Based on the above, how is P related to T, if P - Q × R + S × T?",
+   "hi": "एक निश्चित कूट भाषा में, 'M × N' का अर्थ है 'M, N का पिता है', 'M + N' का अर्थ है 'M, N की पत्नी है', 'M ÷ N' का अर्थ है 'M, N की पुत्री है', 'M - N' का अर्थ है 'M, N का पुत्र है'। उपरोक्त के आधार पर, P का T से क्या संबंध है, यदि P - Q × R + S × T है?"
+  },
+  "options": {
+   "en": [
+    "Mother's brother",
+    "Sister's son",
+    "Brother",
+    "Mother's father"
+   ],
+   "hi": [
+    "माता का भाई",
+    "बहन का पुत्र",
+    "भाई",
+    "माता का पिता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "P is Q's son, R is Q's child and T's mother, so P is T's mother's brother.",
+   "hi": "P, Q का पुत्र है, R, T की माता है, अतः P, T की माता का भाई है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some Ducks are Chickens. Some Chickens are Eggs. All Eggs are Omelettes. Conclusions: (I) Some Ducks are Eggs. (II) Some Chickens are Omelettes.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: कुछ बत्तख मुर्गियाँ हैं। कुछ मुर्गियाँ अंडे हैं। सभी अंडे ऑमलेट हैं। निष्कर्ष: (I) कुछ बत्तख अंडे हैं। (II) कुछ मुर्गियाँ ऑमलेट हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) definitely follow.",
+    "Only conclusion (I) definitely follows.",
+    "Both conclusions (I) and (II) definitely do not follow.",
+    "Only conclusion (II) definitely follows."
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) निश्चित रूप से अनुसरण करते हैं।",
+    "केवल निष्कर्ष (I) निश्चित रूप से अनुसरण करता है।",
+    "दोनों निष्कर्ष (I) और (II) निश्चित रूप से अनुसरण नहीं करते।",
+    "केवल निष्कर्ष (II) निश्चित रूप से अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Syllogism concept and check each option against the question.",
+   "keyConcept": "Syllogism",
+   "en": "Some chickens are eggs and all eggs are omelettes, so II follows; I does not definitely follow.",
+   "hi": "कुछ मुर्गियाँ अंडे हैं और सभी अंडे ऑमलेट हैं, अतः II अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "P is the wife of Q. P is the mother of S. S and T are sisters. L is the brother of T. T is the wife of M. D is the mother of Q. How is D related to L?",
+   "hi": "P, Q की पत्नी है। P, S की माता है। S और T बहनें हैं। L, T का भाई है। T, M की पत्नी है। D, Q की माता है। D का L से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's mother",
+    "Mother",
+    "Sister",
+    "Mother's father"
+   ],
+   "hi": [
+    "पिता की माता",
+    "माता",
+    "बहन",
+    "माता का पिता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "L is Q's child and D is Q's mother, so D is L's father's mother.",
+   "hi": "L, Q का बच्चा है और D, Q की माता है, अतः D, L के पिता की माता है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some apples are oranges. All oranges are bananas. All bananas are mangoes. Conclusion (I): Some mangoes are oranges. Conclusion (II): Some bananas are apples.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: कुछ सेब संतरे हैं। सभी संतरे केले हैं। सभी केले आम हैं। निष्कर्ष (I): कुछ आम संतरे हैं। निष्कर्ष (II): कुछ केले सेब हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) is true.",
+    "Both conclusions (I) and (II) are true.",
+    "Neither conclusion (I) nor (II) is true.",
+    "Only conclusion (II) is true."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) सत्य है।",
+    "निष्कर्ष (I) और (II) दोनों सत्य हैं।",
+    "न तो निष्कर्ष (I) न (II) सत्य है।",
+    "केवल निष्कर्ष (II) सत्य है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Syllogism concept and check each option against the question.",
+   "keyConcept": "Syllogism",
+   "en": "Some apples are oranges, which are bananas and mangoes, so both conclusions follow.",
+   "hi": "कुछ सेब संतरे हैं, जो केले और आम हैं, अतः दोनों निष्कर्ष निकलते हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A − B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is M related to P if 'M + N ÷ O × P − Q'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की माँ है', A − B का अर्थ है 'A, B का भाई है', A × B का अर्थ है 'A, B की पत्नी है', A ÷ B का अर्थ है 'A, B का पिता है'। इसके आधार पर, 'M + N ÷ O × P − Q' में M का P से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Wife's Father's Mother",
+    "Mother's husband",
+    "Brother's wife",
+    "Daughter"
+   ],
+   "hi": [
+    "पत्नी के पिता की माँ",
+    "माँ का पति",
+    "भाई की पत्नी",
+    "पुत्री"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "M is mother of N, N is father of O, O is wife of P; so M is P's wife's father's mother.",
+   "hi": "M, N की माँ है, N, O का पिता है, O, P की पत्नी है; अतः M, P की पत्नी के पिता की माँ है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Pointing towards a photo, Mahesh said, \"She is the daughter of the only son of my grandfather.\" How is the girl in the photo related to Mahesh?",
+   "hi": "एक फोटो की ओर इशारा करते हुए महेश ने कहा, \"वह मेरे दादा के इकलौते बेटे की पुत्री है।\" फोटो में लड़की का महेश से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Daughter",
+    "Mother's sister",
+    "Mother"
+   ],
+   "hi": [
+    "बहन",
+    "पुत्री",
+    "माँ की बहन",
+    "माँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and check each option against the question.",
+   "keyConcept": "Blood Relation",
+   "en": "Grandfather's only son is Mahesh's father, so his daughter is Mahesh's sister.",
+   "hi": "दादा का इकलौता बेटा महेश का पिता है, अतः उसकी पुत्री महेश की बहन है।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the son of B', A - B means 'A is the sister of B', A x B means 'A is the mother of B', A ÷ B means 'A is the brother of B'. Based on the above, how is P related to S if 'P x Q ÷ R - T + S'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का पुत्र है', A - B का अर्थ है 'A, B की बहन है', A x B का अर्थ है 'A, B की माता है', A ÷ B का अर्थ है 'A, B का भाई है'। उपर्युक्त के आधार पर, यदि 'P x Q ÷ R - T + S' है तो P, S से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father's mother",
+    "Sister",
+    "Wife",
+    "Mother"
+   ],
+   "hi": [
+    "पिता की माता",
+    "बहन",
+    "पत्नी",
+    "माता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "P is mother of Q; Q brother of R; R sister of T; T son of S. So P is wife of S.",
+   "hi": "P, Q की माता है; Q, R का भाई; R, T की बहन; T, S का पुत्र। अतः P, S की पत्नी है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the wife of B', A - B means 'A is the brother of B', A x B means 'A is the sister of B' and A ÷ B means 'A is the father of B'. Based on the above, how is P related to N if 'P - B x V ÷ N + E'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की पत्नी है', A - B का अर्थ है 'A, B का भाई है', A x B का अर्थ है 'A, B की बहन है' और A ÷ B का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'P - B x V ÷ N + E' है तो P, N से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Husband's son",
+    "Mother's brother",
+    "Father's brother",
+    "Husband's brother"
+   ],
+   "hi": [
+    "पति का पुत्र",
+    "माता का भाई",
+    "पिता का भाई",
+    "पति का भाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "V is father of N; B is V's sister and P is B's brother, so P is N's father's brother.",
+   "hi": "V, N का पिता है; B, V की बहन और P, B का भाई है, अतः P, N के पिता का भाई है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some keys are scales. All books are papers. All scales are papers. Conclusions: (I) No books are keys. (II) Some papers are keys.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथनों की जानकारी को सत्य मानते हुए निर्णय कीजिए कि कौन-सा निष्कर्ष तार्किक रूप से निकलता है। कथन: कुछ चाबियाँ स्केल हैं। सभी पुस्तकें कागज हैं। सभी स्केल कागज हैं। निष्कर्ष: (I) कोई पुस्तक चाबी नहीं है। (II) कुछ कागज चाबियाँ हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (I) follows",
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं",
+    "केवल निष्कर्ष (I) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है",
+    "न (I) न (II) निकलता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some keys are scales and all scales are papers, so some papers are keys; (I) is not forced.",
+   "hi": "कुछ चाबियाँ स्केल हैं और सभी स्केल कागज हैं, अतः कुछ कागज चाबियाँ हैं; (I) अनिवार्य नहीं।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, decide which conclusions logically follow. Statements: Some pencils are cartoons. All cartoons are rivers. All rivers are shadows. Conclusions: (I) All pencils are shadows. (II) All cartoons are shadows. (III) Some shadows are pencils.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए और निर्णय कीजिए कि कौन-से निष्कर्ष तार्किक रूप से निकलते हैं। कथन: कुछ पेंसिलें कार्टून हैं। सभी कार्टून नदियाँ हैं। सभी नदियाँ छायाएँ हैं। निष्कर्ष: (I) सभी पेंसिलें छायाएँ हैं। (II) सभी कार्टून छायाएँ हैं। (III) कुछ छायाएँ पेंसिलें हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions II and III follow",
+    "Both conclusions I and II follow",
+    "Only conclusion III follows",
+    "Only conclusion II follows"
+   ],
+   "hi": [
+    "निष्कर्ष II और III दोनों निकलते हैं",
+    "निष्कर्ष I और II दोनों निकलते हैं",
+    "केवल निष्कर्ष III निकलता है",
+    "केवल निष्कर्ष II निकलता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Cartoons are inside rivers inside shadows (II); some pencils are cartoons hence shadows (III); not all pencils (I).",
+   "hi": "कार्टून नदियों में, नदियाँ छायाओं में हैं (II); कुछ पेंसिलें कार्टून अतः छायाएँ हैं (III); सभी पेंसिलें नहीं (I)।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some Bagels are Eggs. Some Bagels are Cheese. Some Cheese are Smiles. Conclusions: (I) Some Cheese are Eggs. (II) Some Bagels are Smiles.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथन: कुछ बैगल अंडे हैं। कुछ बैगल चीज़ हैं। कुछ चीज़ मुस्कान हैं। निष्कर्ष: (I) कुछ चीज़ अंडे हैं। (II) कुछ बैगल मुस्कान हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) do not follow.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) निकलता है।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "दोनों निष्कर्ष (I) और (II) नहीं निकलते।",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "No definite overlap is forced in either conclusion.",
+   "hi": "किसी भी निष्कर्ष में निश्चित अतिव्यापन अनिवार्य नहीं है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "T is the mother of S's father. U is the wife of S. V is the only son of W who is married to T. X is the daughter of U. Y is the brother of X and married to Z. How is S related to Z?",
+   "hi": "T, S के पिता की माता है। U, S की पत्नी है। V, W का इकलौता पुत्र है जिसका विवाह T से हुआ है। X, U की पुत्री है। Y, X का भाई है और उसका विवाह Z से हुआ है। S, Z से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Husband's mother",
+    "Husband's father",
+    "Wife's mother",
+    "Wife's brother"
+   ],
+   "hi": [
+    "पति की माता",
+    "पति का पिता",
+    "पत्नी की माता",
+    "पत्नी का भाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "Y is son of S and U; Z is Y's wife, so S is husband's father.",
+   "hi": "Y, S और U का पुत्र है; Z, Y की पत्नी है, अतः S पति का पिता है।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift3-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All magnets are poles. All poles are telescopes. Some telescopes are computers. Conclusion (I): All telescopes are magnets. Conclusion (II): Some poles are computers.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथन: सभी चुंबक ध्रुव हैं। सभी ध्रुव दूरबीन हैं। कुछ दूरबीन कंप्यूटर हैं। निष्कर्ष (I): सभी दूरबीन चुंबक हैं। निष्कर्ष (II): कुछ ध्रुव कंप्यूटर हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) are true.",
+    "Only conclusion (I) is true.",
+    "Only conclusion (II) is true.",
+    "Neither conclusion (I) nor (II) is true."
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) सत्य हैं।",
+    "केवल निष्कर्ष (I) सत्य है।",
+    "केवल निष्कर्ष (II) सत्य है।",
+    "न (I) न (II) सत्य है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Neither conclusion is forced by the statements.",
+   "hi": "कोई भी निष्कर्ष कथनों से अनिवार्य नहीं है।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, P # Q means P is the wife of Q, P - Q means P is the mother of Q, P + Q means P is the father of Q, P & Q means P is the son of Q. Based on the above, how is E related to L in C # D + E # G + L?",
+   "hi": "एक निश्चित कूट भाषा में, P # Q का अर्थ है P, Q की पत्नी है, P - Q का अर्थ है P, Q की माता है, P + Q का अर्थ है P, Q का पिता है, P & Q का अर्थ है P, Q का पुत्र है। उपरोक्त के आधार पर, C # D + E # G + L में E, L से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother",
+    "Father",
+    "Sister",
+    "Mother's mother"
+   ],
+   "hi": [
+    "माता",
+    "पिता",
+    "बहन",
+    "माता की माता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Blood Relation",
+   "en": "E is wife of G and G is father of L, so E is L's mother.",
+   "hi": "E, G की पत्नी है और G, L का पिता है, अतः E, L की माता है।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. Statements: Some Chips are Potatoes. All Potatoes are Fries. All Fries are Snacks. Conclusions: (I) All Potatoes are Snacks. (II) Some Snacks are Chips.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथन: कुछ चिप्स आलू हैं। सभी आलू फ्राइज़ हैं। सभी फ्राइज़ स्नैक्स हैं। निष्कर्ष: (I) सभी आलू स्नैक्स हैं। (II) कुछ स्नैक्स चिप्स हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) नहीं निकलते।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं।",
+    "केवल निष्कर्ष (II) निकलता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Potatoes are inside Fries inside Snacks; some Chips are Potatoes, hence Snacks.",
+   "hi": "आलू फ्राइज़ के अंदर और फ्राइज़ स्नैक्स के अंदर हैं; कुछ चिप्स आलू हैं।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the father of B', A x B means 'A is the husband of B' and A ÷ B means 'A is the sister of B'. Based on the above, how is Q related to L if 'Q x C + R ÷ G - L'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की माता है', A - B का अर्थ है 'A, B का पिता है', A x B का अर्थ है 'A, B का पति है' और A ÷ B का अर्थ है 'A, B की बहन है'। उपरोक्त के आधार पर, यदि 'Q x C + R ÷ G - L' है तो Q, L से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's father",
+    "Father's father",
+    "Father's son",
+    "Father's brother"
+   ],
+   "hi": [
+    "माता का पिता",
+    "पिता का पिता",
+    "पिता का पुत्र",
+    "पिता का भाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Blood Relation",
+   "en": "Q is husband of C, mother of R and G; G is father of L, so Q is father's father.",
+   "hi": "Q, C का पति है; C, R व G की माता है; G, L का पिता है, अतः Q पिता का पिता है।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'X + Y' means 'X is the sister of Y', 'X # Y' means 'X is the husband of Y', 'X $ Y' means 'X is the daughter of Y', 'X % Y' means 'X is the mother of Y', 'X @ Y' means 'X is the brother of Y'. Based on the above, which of the following expressions denotes that 'D is the wife of F'?",
+   "hi": "एक निश्चित कूट भाषा में, 'X + Y' का अर्थ है 'X, Y की बहन है', 'X # Y' का अर्थ है 'X, Y का पति है', 'X $ Y' का अर्थ है 'X, Y की पुत्री है', 'X % Y' का अर्थ है 'X, Y की माता है', 'X @ Y' का अर्थ है 'X, Y का भाई है'। उपरोक्त के आधार पर, निम्नलिखित में से कौन-सा व्यंजक दर्शाता है कि 'D, F की पत्नी है'?"
+  },
+  "options": {
+   "en": [
+    "D % P # K + R % F",
+    "F @ R + K + P % D",
+    "P $ D % R + K % F",
+    "D % P + K @ R $ F"
+   ],
+   "hi": [
+    "D % P # K + R % F",
+    "F @ R + K + P % D",
+    "P $ D % R + K % F",
+    "D % P + K @ R $ F"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Blood Relation",
+   "en": "D mother of P, P sister of K, K brother of R, R daughter of F; hence D is wife of F.",
+   "hi": "D, P की माता है; P, K की बहन; K, R का भाई; R, F की पुत्री; अतः D, F की पत्नी है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some editors are journalists. All journalists are writers. No writer is a reporter. Conclusion (I): Some writers are editors. Conclusion (II): No reporter is a journalist.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथन: कुछ संपादक पत्रकार हैं। सभी पत्रकार लेखक हैं। कोई लेखक रिपोर्टर नहीं है। निष्कर्ष (I): कुछ लेखक संपादक हैं। निष्कर्ष (II): कोई रिपोर्टर पत्रकार नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows.",
+    "Only conclusion II follows.",
+    "Both conclusions I and II follow.",
+    "Neither conclusion I nor II follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष I निकलता है।",
+    "केवल निष्कर्ष II निकलता है।",
+    "दोनों निष्कर्ष I और II निकलते हैं।",
+    "न निष्कर्ष I न II निकलता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some editors are journalists hence writers; journalists are writers, none reporters.",
+   "hi": "कुछ संपादक पत्रकार अतः लेखक हैं; पत्रकार लेखक हैं, कोई रिपोर्टर नहीं।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "D is the son of E. M is the husband of E. A is the mother of E. A is married to T. How is T related to D?",
+   "hi": "D, E का बेटा है। M, E का पति है। A, E की माँ है। A की शादी T से हुई है। T का D से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother's mother",
+    "Father's father",
+    "Father's mother",
+    "Mother's father"
+   ],
+   "hi": [
+    "माँ की माँ",
+    "पिता के पिता",
+    "पिता की माँ",
+    "माँ के पिता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "A and T are parents of E; D is E's son, so T is mother's father.",
+   "hi": "A और T, E के माता-पिता हैं; D, E का पुत्र है, अतः T माँ के पिता हैं।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All bags are pots. All keys are pots. No lamps are pots. Conclusions: (I) Some bags are keys. (II) No keys are lamps.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथनों की जानकारी को सत्य मानते हुए निर्णय कीजिए कि कौन-सा निष्कर्ष तार्किक रूप से निकलता है। कथन: सभी बैग बर्तन हैं। सभी चाबियाँ बर्तन हैं। कोई लैंप बर्तन नहीं है। निष्कर्ष: (I) कुछ बैग चाबियाँ हैं। (II) कोई चाबी लैंप नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "न तो निष्कर्ष (I) न (II) निकलता है",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Keys are pots and no lamps are pots, so no keys are lamps; bags-keys overlap not certain.",
+   "hi": "चाबियाँ बर्तन हैं और कोई लैंप बर्तन नहीं, अतः केवल II निकलता है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the wife of B', A - B means 'A is the father of B', A × B means 'A is the sister of B', A ÷ B means 'A is the brother of B'. Based on the above, how is V related to Z if 'V ÷ W + X - Y × Z'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की पत्नी है', A - B का अर्थ है 'A, B का पिता है', A × B का अर्थ है 'A, B की बहन है', A ÷ B का अर्थ है 'A, B का भाई है'। उपर्युक्त के आधार पर, यदि 'V ÷ W + X - Y × Z' है तो V, Z से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Brother",
+    "Father's brother",
+    "Mother's brother",
+    "Father's father"
+   ],
+   "hi": [
+    "भाई",
+    "पिता का भाई",
+    "माँ का भाई",
+    "पिता के पिता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Coded Relations",
+   "en": "V is brother of W; W is wife of X and mother of Y and Z, so V is mother's brother.",
+   "hi": "V, W का भाई है; W, Y व Z की माँ है, अतः V माँ का भाई है।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically and definitely follow/s from the given statements. Statements: All Dances are Art. Some Walls are Art. Some Dances are Groups. Conclusions: (I) Some Walls are Dances. (II) Some Groups are Art.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़िए। कथनों को सत्य मानना है भले ही वे सामान्य तथ्यों से भिन्न लगें। निर्णय कीजिए कि कौन-सा निष्कर्ष तार्किक और निश्चित रूप से निकलता है। कथन: सभी नृत्य कला हैं। कुछ दीवारें कला हैं। कुछ नृत्य समूह हैं। निष्कर्ष: (I) कुछ दीवारें नृत्य हैं। (II) कुछ समूह कला हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) नहीं निकलते।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं।",
+    "केवल निष्कर्ष (II) निकलता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Some dances are groups and all dances are art, so some groups are art; walls-dances not certain.",
+   "hi": "कुछ नृत्य समूह हैं और सभी नृत्य कला हैं, अतः केवल II निकलता है।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'A + B' means 'A is the mother of B', 'A - B' means 'A is the brother of B', 'A × B' means 'A is the wife of B' and 'A ÷ B' means 'A is the father of B'. Based on the above, if 'K × L ÷ M + N - O', how is K related to N?",
+   "hi": "एक निश्चित कूट भाषा में, 'A + B' का अर्थ है 'A, B की माँ है', 'A - B' का अर्थ है 'A, B का भाई है', 'A × B' का अर्थ है 'A, B की पत्नी है' और 'A ÷ B' का अर्थ है 'A, B का पिता है'। उपरोक्त के आधार पर, यदि 'K × L ÷ M + N - O' है, तो K का N से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother's wife",
+    "Wife's father",
+    "Mother's mother",
+    "Father's brother"
+   ],
+   "hi": [
+    "भाई की पत्नी",
+    "पत्नी के पिता",
+    "मां की मां",
+    "पिता के भाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "K is wife of L, L is father of M, M is mother of N, so K is mother of M, i.e. N's mother's mother.",
+   "hi": "K, L की पत्नी है; L, M का पिता है; M, N की माँ है, अतः K, N की माँ की माँ है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "M is married to N. N is the daughter of U. U is married to S. S is the sister of P. P is the son of Q. R is the mother of S. How is N related to Q?",
+   "hi": "M का विवाह N से हुआ है। N, U की बेटी है। U का विवाह S से हुआ है। S, P की बहन है। P, Q का बेटा है। R, S की माँ है। N का Q से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Daughter's daughter",
+    "Sister's daughter",
+    "Son's daughter",
+    "Daughter"
+   ],
+   "hi": [
+    "बेटी की बेटी",
+    "बहन की बेटी",
+    "बेटे की बेटी",
+    "बेटी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "N is daughter of U; U is wife of S; S is sister of P and daughter of Q, so N is Q's daughter's daughter.",
+   "hi": "N, U की बेटी है; U, S की पत्नी है; S, P का भाई है; P, Q का बेटा है, अतः N, Q की बेटी की बेटी है।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the statements and conclusions carefully. Assuming the statements are true, decide which conclusion(s) logically follow. Statements: Some erasers are papers. Some papers are clips. All clips are balls. Conclusions: (I) All papers are balls. (II) Some erasers are clips.",
+   "hi": "नीचे दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको मानना है कि दिए गए कथन सत्य हैं चाहे वे सामान्यतः ज्ञात तथ्यों से अलग प्रतीत होते हों। आपको निश्चय करना है कि कौन-सा/कौन-से निष्कर्ष तार्किक रूप से दिए गए कथनों के अनुसार है/हैं। कथन: कुछ इरेज़र, पेपर हैं। कुछ पेपर, क्लिप हैं। सभी क्लिप, बाल हैं। निष्कर्ष: (I) सभी पेपर, बाल हैं। (II) कुछ इरेज़र, क्लिप हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) कथनों के अनुसार है।",
+    "केवल निष्कर्ष (I) कथनों के अनुसार है।",
+    "न तो निष्कर्ष (I) और न ही (II) कथनों के अनुसार है।",
+    "दोनों निष्कर्ष (I) और (II) कथनों के अनुसार हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some papers are clips and all clips are balls does not make all papers balls; erasers may not overlap clips. Neither conclusion follows.",
+   "hi": "कुछ पेपर क्लिप हैं और सभी क्लिप बाल हैं, इससे सभी पेपर बाल नहीं होते; इरेज़र का क्लिप से अतिव्यापन निश्चित नहीं। कोई निष्कर्ष नहीं निकलता।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some books are horses. All horses are animals. Some animals are oceans. Conclusion (I): Some horses are oceans. Conclusion (II): Some animals are books.",
+   "hi": "कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: कुछ किताबें, घोड़े हैं। सभी घोड़े, जानवर हैं। कुछ जानवर, महासागर हैं। निष्कर्ष (I): कुछ घोड़े, महासागर हैं। निष्कर्ष (II): कुछ जानवर, किताबें हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) are true.",
+    "Only conclusion (I) is true.",
+    "Only conclusion (II) is true.",
+    "Neither conclusion (I) nor (II) is true."
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) सत्य हैं।",
+    "केवल निष्कर्ष (I) सत्य है।",
+    "केवल निष्कर्ष (II) सत्य है।",
+    "न तो निष्कर्ष (I) और न ही (II) सत्य है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some books are horses and all horses are animals, so some animals are books; oceans link is not certain.",
+   "hi": "कुछ किताबें घोड़े हैं और सभी घोड़े जानवर हैं, अतः कुछ जानवर किताबें हैं; महासागर का संबंध निश्चित नहीं।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the father of B', A - B means 'A is the mother of B', A × B means 'A is the sister of B' and A ÷ B means 'A is the daughter of B'. Based on the above, how is T related to R if 'T × Y + E ÷ S - R'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का पिता है', A - B का अर्थ है 'A, B की माँ है', A × B का अर्थ है 'A, B की बहन है' और A ÷ B का अर्थ है 'A, B की बेटी है'। यदि 'T × Y + E ÷ S - R' है तो T का R से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's sister",
+    "Sister's mother",
+    "Brother's daughter",
+    "Mother's sister"
+   ],
+   "hi": [
+    "पिता की बहन",
+    "बहन की माँ",
+    "भाई की बेटी",
+    "माँ की बहन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "T is sister of Y, Y is father of E and of R, so T is R's father's sister.",
+   "hi": "T, Y की बहन है; Y, E और R का पिता है, अतः T, R के पिता की बहन है।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is D related to F if 'B + C × D - E ÷ F'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की माँ है', A - B का अर्थ है 'A, B का भाई है', A × B का अर्थ है 'A, B की पत्नी है', A ÷ B का अर्थ है 'A, B का पिता है'। यदि 'B + C × D - E ÷ F' है तो D का F से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother's brother",
+    "Mother's husband",
+    "Wife's father",
+    "Father's brother"
+   ],
+   "hi": [
+    "भाई का भाई",
+    "माँ के पति",
+    "पत्नी के पिता",
+    "पिता के भाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "D is brother of E, E is father of F, so D is F's father's brother.",
+   "hi": "D, E का भाई है; E, F का पिता है, अतः D, F के पिता का भाई है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the son of B', A - B means 'A is the wife of B', A × B means 'A is the brother of B', A ÷ B means 'A is the mother of B'. Based on the above, if 'P - Q × R + S ÷ T', which of the following is true?",
+   "hi": "एक कोड भाषा में, A + B का अर्थ 'A, B का पुत्र है', A - B का अर्थ 'A, B की पत्नी है', A × B का अर्थ 'A, B का भाई है', A ÷ B का अर्थ 'A, B की माँ है'। यदि 'P - Q × R + S ÷ T', तो कौन-सा सत्य है?"
+  },
+  "options": {
+   "en": [
+    "Q is the son of S.",
+    "S is the mother of P.",
+    "P is the daughter of T.",
+    "T is the son of S."
+   ],
+   "hi": [
+    "Q, S का पुत्र है।",
+    "S, P की माँ है।",
+    "P, T की पुत्री है।",
+    "T, S का पुत्र है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "P wife of Q, Q brother of R, R son of S, so Q is son of S.",
+   "hi": "P, Q की पत्नी; Q, R का भाई; R, S का पुत्र, अतः Q, S का पुत्र है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, N + V means 'N is the daughter of V', N - V means 'N is the father of V', N @ V means 'N is the wife of V', N × V means 'N is the son of V'. If B + R × M - P, then how is B related to M?",
+   "hi": "एक कोड भाषा में, N + V का अर्थ 'N, V की पुत्री है', N - V का अर्थ 'N, V का पिता है', N @ V का अर्थ 'N, V की पत्नी है', N × V का अर्थ 'N, V का पुत्र है'। यदि B + R × M - P, तो B, M से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Daughter",
+    "Daughter's daughter",
+    "Son's daughter"
+   ],
+   "hi": [
+    "बहन",
+    "पुत्री",
+    "पुत्री की पुत्री",
+    "पुत्र की पुत्री"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "B daughter of R, R son of M, so B is son's daughter of M.",
+   "hi": "B, R की पुत्री; R, M का पुत्र, अतः B, M के पुत्र की पुत्री है।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: All flags are symbols. All symbols are prides. Some prides are bright. Conclusions: (I) All flags are prides. (II) Some flags are bright is a possibility. (III) Some symbols are bright is a possibility.",
+   "hi": "कथन: सभी झंडे प्रतीक हैं। सभी प्रतीक गर्व हैं। कुछ गर्व चमकीले हैं। निष्कर्ष: (I) सभी झंडे गर्व हैं। (II) कुछ झंडों का चमकीला होना संभव है। (III) कुछ प्रतीकों का चमकीला होना संभव है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows",
+    "Only conclusion II follows",
+    "All conclusions I, II and III follow",
+    "Both conclusions I and II follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष I अनुसरण करता है",
+    "केवल निष्कर्ष II अनुसरण करता है",
+    "सभी निष्कर्ष I, II और III अनुसरण करते हैं",
+    "निष्कर्ष I और II दोनों अनुसरण करते हैं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "All flags are prides; bright possibilities for flags/symbols follow.",
+   "hi": "सभी झंडे गर्व हैं; झंडों/प्रतीकों के चमकीले होने की संभावना है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some tickets are clocks. All buttons are tickets. No stamps are clocks. Conclusions: (I) No tickets are stamps. (II) Some buttons are clocks.",
+   "hi": "कथन: कुछ टिकट घड़ियाँ हैं। सभी बटन टिकट हैं। कोई स्टाम्प घड़ी नहीं है। निष्कर्ष: (I) कोई टिकट स्टाम्प नहीं है। (II) कुछ बटन घड़ियाँ हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "न निष्कर्ष (I) न (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Neither conclusion definitely follows.",
+   "hi": "कोई निष्कर्ष निश्चित रूप से अनुसरण नहीं करता।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Q brother of L. L sister of N. N father of R. R married to P. P brother of T. T mother of X. Y daughter of R. How is Y related to T?",
+   "hi": "Q, L का भाई है। L, N की बहन है। N, R का पिता है। R का विवाह P से है। P, T का भाई है। T, X की माँ है। Y, R की पुत्री है। Y, T से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Daughter's daughter",
+    "Brother's daughter",
+    "Daughter",
+    "Sister's daughter"
+   ],
+   "hi": [
+    "पुत्री की पुत्री",
+    "भाई की पुत्री",
+    "पुत्री",
+    "बहन की पुत्री"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "Y daughter of R, R married P brother of T, so brother's daughter (in-law relation as per key).",
+   "hi": "Y, R की पुत्री है; कुंजी अनुसार भाई की पुत्री।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: All rocks are mountains. All stones are pebbles. Some pebbles are mountains. Conclusions: (I) Some rocks are stones. (II) No pebbles are rocks.",
+   "hi": "कथन: सभी चट्टानें पर्वत हैं। सभी पत्थर कंकड़ हैं। कुछ कंकड़ पर्वत हैं। निष्कर्ष: (I) कुछ चट्टानें पत्थर हैं। (II) कोई कंकड़ चट्टान नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I)",
+    "न (I) न (II)",
+    "(I) और (II) दोनों",
+    "केवल निष्कर्ष (II)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Neither follows.",
+   "hi": "कोई अनुसरण नहीं करता।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A+B A mother of B; A-B A sister of B; A×B A husband of B; A÷B A daughter of B. P+Q×R-S÷T, Q related to T?",
+   "hi": "A+B A, B की माँ; A-B A, B की बहन; A×B A, B का पति; A÷B A, B की पुत्री। P+Q×R-S÷T, Q का T से संबंध?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Mother",
+    "Mother-in-law",
+    "Daughter's husband"
+   ],
+   "hi": [
+    "बहन",
+    "माँ",
+    "सास",
+    "पुत्री का पति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "S daughter of T, R sister of S, Q husband of R, so daughter's husband.",
+   "hi": "S, T की पुत्री, R, S की बहन, Q, R का पति, अतः पुत्री का पति।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: All squares are tools. Some tools are nails. No nail is square. Conclusions I Some squares nails II All tools squares III Some nails tools.",
+   "hi": "कथन: सभी वर्ग उपकरण हैं। कुछ उपकरण कीलें हैं। कोई कील वर्ग नहीं है। निष्कर्ष I कुछ वर्ग कीलें II सभी उपकरण वर्ग III कुछ कीलें उपकरण।"
+  },
+  "options": {
+   "en": [
+    "I, II and III follow",
+    "Only I follows",
+    "I and II follow",
+    "Only III follows"
+   ],
+   "hi": [
+    "I, II और III अनुसरण",
+    "केवल I अनुसरण",
+    "I और II अनुसरण",
+    "केवल III अनुसरण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Only III follows.",
+   "hi": "केवल III अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relations",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A+B brother, A-B mother, A×B father, A÷B wife. P÷Q×R+S-T, P related to T?",
+   "hi": "A+B भाई, A-B माँ, A×B पिता, A÷B पत्नी। P÷Q×R+S-T, P का T से संबंध?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Mother's mother",
+    "Daughter's son",
+    "Mother's sister"
+   ],
+   "hi": [
+    "बहन",
+    "माँ की माँ",
+    "पुत्री का पुत्र",
+    "माँ की बहन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Blood Relations",
+   "keyConcept": "Blood Relations",
+   "en": "P wife of Q father of R, S brother R, S mother of T, P mother's mother.",
+   "hi": "P, Q की पत्नी, Q, R का पिता, S, R का भाई, S, T की माँ, P माँ की माँ।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift3-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some clothes are curtains. Some sheets are clothes. All clothes are threads. Conclusions I Some threads sheets II Some sheets curtains.",
+   "hi": "कथन: कुछ वस्त्र पर्दे हैं। कुछ चादरें वस्त्र हैं। सभी वस्त्र धागे हैं। निष्कर्ष I कुछ धागे चादरें II कुछ चादरें पर्दे।"
+  },
+  "options": {
+   "en": [
+    "Both I and II follow",
+    "Only II follows",
+    "Only I follows",
+    "Neither I nor II follows"
+   ],
+   "hi": [
+    "I और II दोनों अनुसरण",
+    "केवल II अनुसरण",
+    "केवल I अनुसरण",
+    "न I न II अनुसरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Only I follows.",
+   "hi": "केवल I अनुसरण करता है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the sister of B', A - B means 'A is the mother of B', A × B means 'A is the husband of B' and A ÷ B means 'A is the father of B'. Based on the above, how is S related to U if 'M + U - H ÷ S × N'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B की बहन है', A - B का अर्थ 'A, B की माँ है', A × B का अर्थ 'A, B का पति है' और A ÷ B का अर्थ 'A, B का पिता है'। उपरोक्त के आधार पर, यदि 'M + U - H ÷ S × N' है, तो S का U से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Wife's father",
+    "Sister's son",
+    "Father's son",
+    "Son's son"
+   ],
+   "hi": [
+    "पत्नी के पिता",
+    "बहन का बेटा",
+    "पिता का बेटा",
+    "बेटे का बेटा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Relation",
+   "en": "U is mother of H and H is father of S, so S is U's son's son.",
+   "hi": "U, H की माँ है और H, S का पिता है, इसलिए S, U के बेटे का बेटा है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, P + Q means P is the wife of Q, P - Q means P is the brother of Q, P / Q means P is the son of Q, P × Q means P is the daughter of Q. Based on the above, how is T related to B in B - D × L + T?",
+   "hi": "एक निश्चित कूट भाषा में, P + Q का अर्थ P, Q की पत्नी है, P - Q का अर्थ P, Q का भाई है, P / Q का अर्थ P, Q का बेटा है, P × Q का अर्थ P, Q की बेटी है। उपरोक्त के आधार पर, B - D × L + T में T का B से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Brother",
+    "Mother",
+    "Father"
+   ],
+   "hi": [
+    "बहन",
+    "भाई",
+    "माँ",
+    "पिता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Relation",
+   "en": "D is daughter of L, L is wife of T, so T is father of D and of D's brother B.",
+   "hi": "D, L की बेटी है, L, T की पत्नी है, इसलिए T, D और उसके भाई B का पिता है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All cranes are mixers. Some mixers are trucks. All trucks are vans. Conclusion (I): No crane is a van. Conclusion (II): Some vans are mixers.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। आपको दिए गए कथनों को सत्य मानना है, भले ही वे सामान्य ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय लेना है कि कौन-सा/से निष्कर्ष दिए गए कथनों से तार्किक रूप से निकलता/निकलते है/हैं। कथन: सभी क्रेन मिक्सर हैं। कुछ मिक्सर ट्रक हैं। सभी ट्रक वैन हैं। निष्कर्ष (I): कोई क्रेन वैन नहीं है। निष्कर्ष (II): कुछ वैन मिक्सर हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows.",
+    "Both conclusions I and II follow.",
+    "Neither conclusion I nor II follows.",
+    "Only conclusion I follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष II निकलता है।",
+    "निष्कर्ष I और II दोनों निकलते हैं।",
+    "न तो निष्कर्ष I और न ही II निकलता है।",
+    "केवल निष्कर्ष I निकलता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Some mixers are trucks and all trucks are vans, so some vans are mixers; I is not forced.",
+   "hi": "कुछ मिक्सर ट्रक हैं और सभी ट्रक वैन हैं, इसलिए कुछ वैन मिक्सर हैं; I अनिवार्य नहीं है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All tankers are ships. Some ships are rockets. Some tankers are guns. Conclusion (I): Some guns are ships. Conclusion (II): Some tankers are rockets.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। कथन: सभी टैंकर जहाज हैं। कुछ जहाज रॉकेट हैं। कुछ टैंकर बंदूकें हैं। निष्कर्ष (I): कुछ बंदूकें जहाज हैं। निष्कर्ष (II): कुछ टैंकर रॉकेट हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) is true.",
+    "Only conclusion (II) is true.",
+    "Both conclusions (I) and (II) are true.",
+    "Only conclusion (I) is true."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) सत्य है।",
+    "केवल निष्कर्ष (II) सत्य है।",
+    "निष्कर्ष (I) और (II) दोनों सत्य हैं।",
+    "केवल निष्कर्ष (I) सत्य है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Some tankers are guns and all tankers are ships, so some guns are ships; II is not forced.",
+   "hi": "कुछ टैंकर बंदूकें हैं और सभी टैंकर जहाज हैं, इसलिए कुछ बंदूकें जहाज हैं; II अनिवार्य नहीं।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "B is the father of C. C is the brother of Q. Q is the son of M's son. M is married to T. B is the only son of T. T is the mother of U. How is T related to Q?",
+   "hi": "B, C का पिता है। C, Q का भाई है। Q, M के बेटे का बेटा है। M का विवाह T से हुआ है। B, T का इकलौता बेटा है। T, U की माँ है। T का Q से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Mother's brother",
+    "Mother's mother",
+    "Father's mother"
+   ],
+   "hi": [
+    "पिता",
+    "माँ का भाई",
+    "माँ की माँ",
+    "पिता की माँ"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Family Relation",
+   "en": "B is Q's father and T is B's mother, so father's mother.",
+   "hi": "B, Q का पिता है और T, B की माँ है, इसलिए पिता की माँ।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Q is married to L. L is the sister of T. T is the daughter of R. R is the brother of P. P is married to N. N is the father of Q. How is P related to L?",
+   "hi": "Q का विवाह L से हुआ है। L, T की बहन है। T, R की बेटी है। R, P का भाई है। P का विवाह N से हुआ है। N, Q का पिता है। P का L से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother's mother",
+    "Mother's sister",
+    "Father's mother",
+    "Father's sister"
+   ],
+   "hi": [
+    "माँ की माँ",
+    "माँ की बहन",
+    "पिता की माँ",
+    "पिता की बहन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Family Relation",
+   "en": "R is L's father and P is R's sister, so father's sister.",
+   "hi": "R, L का पिता है और P, R की बहन है, इसलिए पिता की बहन।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is B related to E if 'A - B × C ÷ D + E'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B की माँ है', A - B का अर्थ 'A, B का भाई है', A × B का अर्थ 'A, B की पत्नी है', A ÷ B का अर्थ 'A, B का पिता है'। उपरोक्त के आधार पर, यदि 'A - B × C ÷ D + E' है तो B, E से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's mother",
+    "Brother's mother",
+    "Mother's husband",
+    "Daughter's husband"
+   ],
+   "hi": [
+    "माँ की माँ",
+    "भाई की माँ",
+    "माँ का पति",
+    "बेटी का पति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Relation",
+   "en": "B is wife of C, C father of D, D mother of E, so B is mother's mother of E.",
+   "hi": "B, C की पत्नी, C, D का पिता, D, E की माँ, इसलिए B माँ की माँ है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All tulips are lilies. All orchids are lilies. No lily is a rose. Conclusion (I): Some tulips are orchids. Conclusion (II): No orchid is a rose.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथन: सभी ट्यूलिप लिली हैं। सभी ऑर्किड लिली हैं। कोई लिली गुलाब नहीं है। निष्कर्ष (I): कुछ ट्यूलिप ऑर्किड हैं। निष्कर्ष (II): कोई ऑर्किड गुलाब नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows.",
+    "Only conclusion I follows.",
+    "Neither conclusion I nor II follows.",
+    "Both conclusions I and II follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष II अनुसरण करता है।",
+    "केवल निष्कर्ष I अनुसरण करता है।",
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है।",
+    "निष्कर्ष I और II दोनों अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Orchids are lilies and no lily is rose, so II follows; I need not.",
+   "hi": "ऑर्किड लिली हैं और कोई लिली गुलाब नहीं, इसलिए II सही है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the wife of B', A - B means 'A is the brother of B', A × B means 'A is the father of B', A ÷ B means 'A is the mother of B'. Based on the above, if 'P × Q + R - S ÷ T', which of the following is true?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B की पत्नी है', A - B का अर्थ 'A, B का भाई है', A × B का अर्थ 'A, B का पिता है', A ÷ B का अर्थ 'A, B की माँ है'। उपरोक्त के आधार पर, यदि 'P × Q + R - S ÷ T' है, तो निम्नलिखित में से कौन-सा सत्य है?"
+  },
+  "options": {
+   "en": [
+    "T is the son of S.",
+    "Q is the sister of S.",
+    "R is T's mother's brother.",
+    "P is the father of R."
+   ],
+   "hi": [
+    "T, S का बेटा है।",
+    "Q, S की बहन है।",
+    "R, T की माँ का भाई है।",
+    "P, R का पिता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Relation",
+   "en": "S is mother of T and R is brother of S.",
+   "hi": "S, T की माँ है और R, S का भाई है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All directors are actors. Some actors are writers. No writer is a producer. Conclusion (I): Some directors are writers. Conclusion (II): No producer is a director.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथन: सभी निर्देशक अभिनेता हैं। कुछ अभिनेता लेखक हैं। कोई लेखक निर्माता नहीं है। निष्कर्ष (I): कुछ निर्देशक लेखक हैं। निष्कर्ष (II): कोई निर्माता निर्देशक नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion I nor II follows.",
+    "Only conclusion I follows.",
+    "Both conclusions I and II follow.",
+    "Only conclusion II follows."
+   ],
+   "hi": [
+    "न तो निष्कर्ष I और न ही II अनुसरण करता है।",
+    "केवल निष्कर्ष I अनुसरण करता है।",
+    "निष्कर्ष I और II दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष II अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Neither conclusion necessarily follows.",
+   "hi": "कोई भी निष्कर्ष आवश्यक रूप से नहीं निकलता।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: Some goats are eagles. All eagles are snakes. No duck is an eagle. Conclusions: (I) No snake is a goat. (II) Some ducks are snakes is a possibility. (III) Some ducks are not goats.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथन: कुछ बकरियाँ चील हैं। सभी चील साँप हैं। कोई बत्तख चील नहीं है। निष्कर्ष: (I) कोई साँप बकरी नहीं है। (II) कुछ बत्तखों का साँप होना संभव है। (III) कुछ बत्तख बकरियाँ नहीं हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows",
+    "Both conclusions II and III follow",
+    "Only conclusion III follows",
+    "Both conclusions I and II follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष II अनुसरण करता है",
+    "निष्कर्ष II और III दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष III अनुसरण करता है",
+    "निष्कर्ष I और II दोनों अनुसरण करते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Only possibility II follows.",
+   "hi": "केवल संभावना II सही है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All flowers are trees. All branches are leaves. No flowers are leaves. Conclusions: (I) No branches are flowers. (II) No trees are leaves.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथन: सभी फूल पेड़ हैं। सभी शाखाएँ पत्तियाँ हैं। कोई फूल पत्ती नहीं है। निष्कर्ष: (I) कोई शाखा फूल नहीं है। (II) कोई पेड़ पत्ती नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "न तो (I) न (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Branches are leaves, flowers are not leaves, so I follows.",
+   "hi": "शाखाएँ पत्तियाँ हैं, फूल पत्ती नहीं, इसलिए I सही है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "P is the father of E, E is the sister of A, A has only one brother L, T is the only grandson of P, M is the wife of A. Only one child of P is married. How is L related to T?",
+   "hi": "P, E का पिता है, E, A की बहन है, A का केवल एक भाई L है, T, P का इकलौता पोता है, M, A की पत्नी है। P का केवल एक बच्चा विवाहित है। L, T से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Son",
+    "Father's brother",
+    "Mother's brother"
+   ],
+   "hi": [
+    "पिता",
+    "बेटा",
+    "पिता का भाई",
+    "माँ का भाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Family Relation",
+   "en": "T is A's son; L is A's brother, so father's brother.",
+   "hi": "T, A का बेटा है; L पिता का भाई है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: All Shoes are Feet. Some Shoes are Boxes. All Boxes are Houses. Conclusions: (I) Some Houses are Shoes. (II) Some Feet are Boxes.",
+   "hi": "कथन: सभी जूते पैर हैं। कुछ जूते डिब्बे हैं। सभी डिब्बे घर हैं। निष्कर्ष: (I) कुछ घर जूते हैं। (II) कुछ पैर डिब्बे हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "दोनों निष्कर्ष अनुसरण नहीं करते।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "दोनों निष्कर्ष अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Statements Conclusions",
+   "en": "Both conclusions follow.",
+   "hi": "दोनों निष्कर्ष सही हैं।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, L + B means L is the father of B, L - B means L is the mother of B, L × B means L is the son of B, L ÷ B means L is the daughter of B. Based on the above, if Z ÷ Y + S × V - U, then how is Z related to V?",
+   "hi": "एक निश्चित कूट भाषा में, L + B अर्थात L, B का पिता है, L - B अर्थात L, B की माँ है, L × B अर्थात L, B का बेटा है, L ÷ B अर्थात L, B की बेटी है। यदि Z ÷ Y + S × V - U है, तो Z, V से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Wife",
+    "Mother",
+    "Husband",
+    "Daughter"
+   ],
+   "hi": [
+    "पत्नी",
+    "माँ",
+    "पति",
+    "बेटी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Relation",
+   "en": "Z is daughter of Y, Y father of S, S son of V, so Z is V's daughter.",
+   "hi": "Z, V की बेटी है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, 'W + V' means 'W is the sister of V', 'W # V' means 'W is the husband of V', 'W $ V' means 'W is the daughter of V', 'W % V' means 'W is the mother of V', 'W @ V' means 'W is the brother of V'. Based on the above, which of the following expressions denotes that 'Y is the wife of Z'?",
+   "hi": "एक निश्चित कूट भाषा में, 'W + V' अर्थात 'W, V की बहन है', 'W # V' अर्थात 'W, V का पति है', 'W $ V' अर्थात 'W, V की बेटी है', 'W % V' अर्थात 'W, V की माँ है', 'W @ V' अर्थात 'W, V का भाई है'। निम्नलिखित में से कौन-सा व्यंजक दर्शाता है कि 'Y, Z की पत्नी है'?"
+  },
+  "options": {
+   "en": [
+    "Z @ R + K + P % Y",
+    "P $ Y % R + K % Z",
+    "Y % P # K + R % Z",
+    "Y % P + K @ R $ Z"
+   ],
+   "hi": [
+    "Z @ R + K + P % Y",
+    "P $ Y % R + K % Z",
+    "Y % P # K + R % Z",
+    "Y % P + K @ R $ Z"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Coded Relation",
+   "en": "Option D makes Y mother of P, P sister of K, K brother of R, R daughter of Z, so Y is Z's wife.",
+   "hi": "विकल्प D से Y, Z की पत्नी है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the father of B', A - B means 'A is the brother of B', A × B means 'A is the mother of B', A ÷ B means 'A is the sister of B'. Based on the above, how is I related to M if 'I + J ÷ K × L - M'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का पिता है', A - B का अर्थ है 'A, B का भाई है', A × B का अर्थ है 'A, B की माता है', A ÷ B का अर्थ है 'A, B की बहन है'। उपर्युक्त के आधार पर, यदि 'I + J ÷ K × L - M' है तो I, M से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Father's brother",
+    "Mother's father",
+    "Father's father"
+   ],
+   "hi": [
+    "पिता",
+    "पिता के भाई",
+    "माता के पिता",
+    "पिता के पिता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "I is father of J and K; K is mother of L and M, so I is mother's father.",
+   "hi": "I, J और K का पिता है; K, L और M की माता है, अतः I माता के पिता हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some papers are buttons. All papers are flowers. All buttons are stamps. Conclusions: (I) Some flowers are stamps. (II) Some buttons are flowers.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों की जानकारी को सत्य मानते हुए निर्णय कीजिए कि कौन-सा निष्कर्ष तार्किक रूप से निकलता है। कथन: कुछ पेपर, बटन हैं। सभी पेपर, फूल हैं। सभी बटन, स्टैम्प हैं। निष्कर्ष: (I) कुछ फूल, स्टैम्प हैं। (II) कुछ बटन, फूल हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) निकलता है",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं",
+    "केवल निष्कर्ष (II) निकलता है",
+    "न तो निष्कर्ष (I) और न ही (II) निकलता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Syllogism concept and eliminate other options.",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Some papers are both flowers and buttons/stamps, so both follow.",
+   "hi": "कुछ पेपर फूल भी हैं और बटन/स्टैम्प भी, अतः दोनों निकलते हैं।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the son of B', A - B means 'A is the wife of B', A × B means 'A is the brother of B', A ÷ B means 'A is the mother of B'. Based on the above, how is R related to T if 'P × Q ÷ R - S + T'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का पुत्र है', A - B का अर्थ है 'A, B की पत्नी है', A × B का अर्थ है 'A, B का भाई है', A ÷ B का अर्थ है 'A, B की माता है'। उपर्युक्त के आधार पर, यदि 'P × Q ÷ R - S + T' है तो R, T से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Son's wife",
+    "Daughter",
+    "Mother's brother",
+    "Brother"
+   ],
+   "hi": [
+    "पुत्र की पत्नी",
+    "पुत्री",
+    "माता के भाई",
+    "भाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "S is son of T and R is wife of S, so R is son's wife of T.",
+   "hi": "S, T का पुत्र है और R, S की पत्नी है, अतः R, T के पुत्र की पत्नी है।"
+  }
+ },
+ {
+  "id": 31,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q31",
+  "shiftQuestionNo": 31,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is K related to M if 'J × K - L ÷ M + N'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B की माता है', A - B का अर्थ 'A, B का भाई है', A × B का अर्थ 'A, B की पत्नी है', A ÷ B का अर्थ 'A, B का पिता है'। यदि 'J × K - L ÷ M + N' है तो K, M से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's husband",
+    "Wife's father",
+    "Father's brother",
+    "Brother's wife"
+   ],
+   "hi": [
+    "माता के पति",
+    "पत्नी के पिता",
+    "पिता के भाई",
+    "भाई की पत्नी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "K is brother of L, and L is father of M, so K is father's brother.",
+   "hi": "K, L का भाई है और L, M का पिता है, अतः K पिता के भाई हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A & B means A is the wife of B, A / B means A is the brother of B, A × B means A is the sister of B, A - B means A is the father of B. Based on the above, how is L related to K in L / M × D - K?",
+   "hi": "एक निश्चित कूट भाषा में, A & B का अर्थ A, B की पत्नी है, A / B का अर्थ A, B का भाई है, A × B का अर्थ A, B की बहन है, A - B का अर्थ A, B का पिता है। L / M × D - K में L, K से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Mother's sister",
+    "Mother",
+    "Father's brother"
+   ],
+   "hi": [
+    "पिता",
+    "माता की बहन",
+    "माता",
+    "पिता के भाई"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "L is brother of M and D; D is father of K, so L is father's brother.",
+   "hi": "L, M और D का भाई है; D, K का पिता है, अतः L पिता के भाई हैं।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All napkins are whisks. Some whisks are kettles. No kettle is a bowl. Conclusions: (I) Some napkins are whisks. (II) Some kettles are whisks.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: सभी नैपकिन, व्हिस्क हैं। कुछ व्हिस्क, केतली हैं। कोई केतली, कटोरा नहीं है। निष्कर्ष: (I) कुछ नैपकिन, व्हिस्क हैं। (II) कुछ केतली, व्हिस्क हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (I) follows",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "न तो (I) न (II)",
+    "दोनों (I) और (II)",
+    "केवल (I)",
+    "केवल (II)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Syllogism concept and eliminate other options.",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Both directly follow from statements.",
+   "hi": "दोनों कथनों से सीधे निकलते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the daughter of B', A - B means 'A is the brother of B', A × B means 'A is the son of B' and A ÷ B means 'A is the husband of B'. Based on the above, how is M related to O if 'H ÷ O + A - M + N'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B की पुत्री है', A - B का अर्थ 'A, B का भाई है', A × B का अर्थ 'A, B का पुत्र है' और A ÷ B का अर्थ 'A, B का पति है'। यदि 'H ÷ O + A - M + N' है तो M, O से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father's wife",
+    "Father's mother",
+    "Father's sister",
+    "Brother's mother"
+   ],
+   "hi": [
+    "पिता की पत्नी",
+    "पिता की माता",
+    "पिता की बहन",
+    "भाई की माता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "O is daughter of A; M is daughter of N and sister of A, so M is father's sister of O.",
+   "hi": "O, A की पुत्री है; M, A की बहन है, अतः M, O के पिता की बहन है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All spoons are forks. Some forks are sticks. No stick is a knife. Conclusion (I): Some knives are forks. Conclusion (II): No stick is a spoon.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: सभी चम्मच, कांटे हैं। कुछ कांटे, छड़ियाँ हैं। कोई छड़ी, चाकू नहीं है। निष्कर्ष (I): कुछ चाकू, कांटे हैं। निष्कर्ष (II): कोई छड़ी, चम्मच नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows.",
+    "Both conclusions I and II follow.",
+    "Only conclusion I follows.",
+    "Neither conclusion I nor II follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष II निकलता है।",
+    "दोनों निष्कर्ष I और II निकलते हैं।",
+    "केवल निष्कर्ष I निकलता है।",
+    "न तो निष्कर्ष I न II निकलता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Syllogism concept and eliminate other options.",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Neither conclusion necessarily follows.",
+   "hi": "कोई भी निष्कर्ष आवश्यक रूप से नहीं निकलता।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All cars are yellow. Some yellow are flowers. Some flowers are brown. Conclusions: (I) Some yellow are brown. (II) All yellow are cars.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथन: सभी कारें पीली हैं। कुछ पीली, फूल हैं। कुछ फूल भूरे हैं। निष्कर्ष: (I) कुछ पीली भूरी हैं। (II) सभी पीली कारें हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "न तो (I) न (II)",
+    "केवल (II)",
+    "केवल (I)",
+    "दोनों (I) और (II)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Syllogism concept and eliminate other options.",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Neither conclusion necessarily follows.",
+   "hi": "कोई भी निष्कर्ष आवश्यक रूप से नहीं निकलता।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, G + T means 'G is the father of T', G - T means 'G is the sister of T', G × T means 'G is the brother of T', G ÷ T means 'G is the daughter of T'. Based on the above, if P ÷ Q - L + N × M, then how is N related to Q?",
+   "hi": "एक निश्चित कूट भाषा में, G + T अर्थात G, T का पिता; G - T अर्थात बहन; G × T अर्थात भाई; G ÷ T अर्थात पुत्री। यदि P ÷ Q - L + N × M है, तो N, Q से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Son",
+    "Brother",
+    "Father",
+    "Brother's son"
+   ],
+   "hi": [
+    "पुत्र",
+    "भाई",
+    "पिता",
+    "भाई का पुत्र"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "Q is sister of L; L father of N, so N is brother's son of Q.",
+   "hi": "Q, L की बहन; L, N का पिता, अतः N भाई का पुत्र है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All blue are dogs. No dog is silver. All pink are dogs. Conclusions: (I) Some pink are silver. (II) No blue is pink is a possibility. (III) Some blue are silver.",
+   "hi": "कथन: सभी नीले, कुत्ते हैं। कोई कुत्ता चांदी नहीं है। सभी गुलाबी, कुत्ते हैं। निष्कर्ष: (I) कुछ गुलाबी चांदी हैं। (II) कोई नीला गुलाबी न होना संभव है। (III) कुछ नीले चांदी हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions II and III follow",
+    "Only conclusion III follows",
+    "Only conclusion II follows",
+    "Both conclusions I and II follow"
+   ],
+   "hi": [
+    "निष्कर्ष II और III दोनों",
+    "केवल III",
+    "केवल II",
+    "I और II दोनों"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept and eliminate other options.",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Only possibility conclusion II follows.",
+   "hi": "केवल संभावना निष्कर्ष II निकलता है।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is S related to U if 'Q × R - S ÷ T + U'?",
+   "hi": "कूट भाषा में A + B अर्थात माता, A - B अर्थात भाई, A × B अर्थात पत्नी, A ÷ B अर्थात पिता। यदि 'Q × R - S ÷ T + U' है, तो S, U से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Daughter",
+    "Brother's wife",
+    "Mother's father",
+    "Mother's husband"
+   ],
+   "hi": [
+    "पुत्री",
+    "भाई की पत्नी",
+    "माता के पिता",
+    "माता के पति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "S father of T; T mother of U, so S is mother's father.",
+   "hi": "S, T के पिता; T, U की माता, अतः S माता के पिता हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "K is the daughter of S. S is married to G. A is the only grandson of M. G is the son of M. A has one daughter H, who is the only granddaughter of S. How is K related to A?",
+   "hi": "K, S की पुत्री है। S का विवाह G से हुआ है। A, M का इकलौता पोता है। G, M का पुत्र है। A की एक पुत्री H है, जो S की इकलौती पोती है। K, A से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Mother's mother",
+    "Daughter",
+    "Mother's sister"
+   ],
+   "hi": [
+    "बहन",
+    "माता की माता",
+    "पुत्री",
+    "माता की बहन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Blood Relation",
+   "en": "K and A are children of S/G, so K is sister of A.",
+   "hi": "K और A भाई-बहन हैं।"
+  }
+ },
+ {
+  "id": 29,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q29",
+  "shiftQuestionNo": 29,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Statements: All summers are hot. Some hot is water. No water is ice. Conclusions: (I) Some hot is summer. (II) No ice is water.",
+   "hi": "कथन: सभी गर्मियाँ गर्म हैं। कुछ गर्म, पानी है। कोई पानी बर्फ नहीं है। निष्कर्ष: (I) कुछ गर्म, गर्मी है। (II) कोई बर्फ पानी नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल (II)",
+    "न तो (I) न (II)",
+    "केवल (I)",
+    "दोनों (I) और (II)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Syllogism concept and eliminate other options.",
+   "keyConcept": "Statements and Conclusions",
+   "en": "Both conclusions follow.",
+   "hi": "दोनों निष्कर्ष निकलते हैं।"
+  }
+ },
+ {
+  "id": 50,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q50",
+  "shiftQuestionNo": 50,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the husband of B', A × B means 'A is the father of B', A ÷ B means 'A is the brother of B'. Based on the above, how is T related to X if 'T × U - V + W ÷ X'?",
+   "hi": "कूट भाषा में A + B अर्थात माता, A - B अर्थात पति, A × B अर्थात पिता, A ÷ B अर्थात भाई। यदि 'T × U - V + W ÷ X' है, तो T, X से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's father",
+    "Brother",
+    "Father",
+    "Father's father"
+   ],
+   "hi": [
+    "माता के पिता",
+    "भाई",
+    "पिता",
+    "पिता के पिता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Blood Relation concept and eliminate other options.",
+   "keyConcept": "Coded Blood Relation",
+   "en": "T father of U; U husband of V; V mother of W/X, so T is father's father.",
+   "hi": "T, U के पिता; U, X के पिता, अतः T दादा हैं।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, E + M means 'E is the father of M', E − M means 'E is the husband of M', E @ M means 'E is the daughter of M', E $ M means 'E is the mother of M'. If R $ A − F $ H, then how is R related to F?",
+   "hi": "एक निश्चित कूट भाषा में, E + M का अर्थ है 'E, M का पिता है', E − M का अर्थ है 'E, M का पति है', E @ M का अर्थ है 'E, M की पुत्री है', E $ M का अर्थ है 'E, M की माता है'। यदि R $ A − F $ H है, तो R, F से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother",
+    "Husband's mother",
+    "Sister",
+    "Father's sister"
+   ],
+   "hi": [
+    "माता",
+    "पति की माता",
+    "बहन",
+    "पिता की बहन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "R is mother of A and A is husband of F, so R is F's husband's mother.",
+   "hi": "R, A की माता है और A, F का पति है, अतः R, F के पति की माता है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. Decide which conclusion/s logically and definitely follow/s from the given statements. Statements: Some Hats are Caps. Some Hats are Turbans. All Caps are Monkeys. Conclusions: (I) Some Turbans are Caps. (II) All Hats are Monkeys.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। कथनों को सत्य मानना है भले ही वे सामान्य ज्ञात तथ्यों से भिन्न लगें। तय करें कि कौन-सा/से निष्कर्ष कथनों से तार्किक रूप से निश्चित रूप से निकलता/निकलते है/हैं। कथन: कुछ टोपियाँ कैप हैं। कुछ टोपियाँ पगड़ियाँ हैं। सभी कैप बंदर हैं। निष्कर्ष: (I) कुछ पगड़ियाँ कैप हैं। (II) सभी टोपियाँ बंदर हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों नहीं निकलते।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "केवल निष्कर्ष (II) निकलता है।",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Only some hats are caps, so neither some turbans are caps nor all hats are monkeys is definite.",
+   "hi": "केवल कुछ टोपियाँ कैप हैं, अतः न कुछ पगड़ियाँ कैप होना और न सभी टोपियाँ बंदर होना निश्चित है।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "In a certain code language, P + Q means P is the mother of Q, P − Q means P is the brother of Q, P × Q means P is the wife of Q, P / Q means P is the father of Q. Based on the above, how is B related to D in A × B / C − D?",
+   "hi": "एक निश्चित कूट भाषा में, P + Q का अर्थ है P, Q की माता है, P − Q का अर्थ है P, Q का भाई है, P × Q का अर्थ है P, Q की पत्नी है, P / Q का अर्थ है P, Q का पिता है। उपरोक्त के आधार पर, A × B / C − D में B, D से किस प्रकार संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Brother",
+    "Father's brother",
+    "Father",
+    "Mother"
+   ],
+   "hi": [
+    "भाई",
+    "पिता का भाई",
+    "पिता",
+    "माता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "B is father of C and C is brother of D, so B is father of D.",
+   "hi": "B, C का पिता है और C, D का भाई है, अतः B, D का पिता है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, Z + B means 'Z is the mother of B', Z - B means 'Z is the brother of B', Z @ B means 'Z is the sister of B', Z # B means 'Z is the father of B'. If D - E # F - G, then how is D related to G?",
+   "hi": "एक निश्चित कूट भाषा में, Z + B का अर्थ है ‘Z, B की माता है’, Z - B का अर्थ है ‘Z, B का भाई है’, Z @ B का अर्थ है ‘Z, B की बहन है’, Z # B का अर्थ है ‘Z, B का पिता है’। यदि D - E # F - G है, तो D, G से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father's father",
+    "Father's brother",
+    "Son",
+    "Brother"
+   ],
+   "hi": [
+    "पिता के पिता",
+    "पिता के भाई",
+    "पुत्र",
+    "भाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "D is brother of E; E is father of F and G, so D is father's brother of G.",
+   "hi": "D, E का भाई है; E, F और G का पिता है, अतः D, G के पिता का भाई है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: All seeds are pots. Some leaves are flowers. No flowers are seeds. Conclusions: (I) Some seeds are leaves. (II) No pots are flowers. Which conclusion(s) logically follow?",
+   "hi": "कथन: सभी बीज गमले हैं। कुछ पत्तियाँ फूल हैं। कोई फूल बीज नहीं है। निष्कर्ष: (I) कुछ बीज पत्तियाँ हैं। (II) कोई गमला फूल नहीं है। कौन-सा/से निष्कर्ष तार्किक रूप से निकलता है?"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows"
+   ],
+   "hi": [
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं",
+    "न निष्कर्ष (I) न (II) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Neither conclusion is forced by the statements.",
+   "hi": "कोई भी निष्कर्ष कथनों से अनिवार्य नहीं है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the wife of B', A - B means 'A is the father of B', A × B means 'A is the brother of B' and A ÷ B means 'A is the sister of B'. Based on the above, how is F related to S if 'F ÷ L × C + A - S'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है ‘A, B की पत्नी है’, A - B का अर्थ है ‘A, B का पिता है’, A × B का अर्थ है ‘A, B का भाई है’ और A ÷ B का अर्थ है ‘A, B की बहन है’। ‘F ÷ L × C + A - S’ हो तो F, S से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Brother's daughter",
+    "Mother's mother",
+    "Mother's sister",
+    "Father's sister"
+   ],
+   "hi": [
+    "भाई की पुत्री",
+    "माता की माता",
+    "माता की बहन",
+    "पिता की बहन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "F is sister of L and C; C is wife of A and mother of S, so F is mother's sister.",
+   "hi": "F, L और C की बहन है; C, A की पत्नी और S की माता है, अतः F माता की बहन है।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some tables are caps. All caps are bikes. All bikes are pins. Conclusion (I): Some pins are tables. Conclusion (II): Some caps are not pins. Which conclusion(s) follow?",
+   "hi": "कथन: कुछ मेज़ टोपियाँ हैं। सभी टोपियाँ बाइक हैं। सभी बाइक पिन हैं। निष्कर्ष (I): कुछ पिन मेज़ हैं। निष्कर्ष (II): कुछ टोपियाँ पिन नहीं हैं। कौन-सा/से निष्कर्ष निकलता है?"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) is true.",
+    "Only conclusion (I) is true.",
+    "Neither conclusion (I) nor (II) is true.",
+    "Both conclusions (I) and (II) are true."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) सत्य है।",
+    "केवल निष्कर्ष (I) सत्य है।",
+    "न निष्कर्ष (I) न (II) सत्य है।",
+    "दोनों निष्कर्ष (I) और (II) सत्य हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Tables that are caps are also pins, so only (I) follows.",
+   "hi": "जो मेज़ टोपियाँ हैं वे पिन भी हैं, अतः केवल (I) निकलता है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some mangoes are oranges. Some kiwis are guavas. All oranges are kiwis. Conclusions: (I) Some kiwis are mangoes. (II) Some guavas are oranges. Which conclusion(s) follow?",
+   "hi": "कथन: कुछ आम संतरे हैं। कुछ कीवी अमरूद हैं। सभी संतरे कीवी हैं। निष्कर्ष: (I) कुछ कीवी आम हैं। (II) कुछ अमरूद संतरे हैं। कौन-सा/से निष्कर्ष निकलता है?"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) निकलता है",
+    "न निष्कर्ष (I) न (II) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Mangoes that are oranges are kiwis, so only (I) follows.",
+   "hi": "जो आम संतरे हैं वे कीवी हैं, अतः केवल (I) निकलता है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the husband of B', A × B means 'A is the father of B', A ÷ B means 'A is the sister of B'. Based on the above, how is D related to H if 'D × E - F + G ÷ H'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है ‘A, B की माता है’, A - B का अर्थ है ‘A, B का पति है’, A × B का अर्थ है ‘A, B का पिता है’, A ÷ B का अर्थ है ‘A, B की बहन है’। ‘D × E - F + G ÷ H’ हो तो D, H से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Father's brother",
+    "Mother's father",
+    "Father's father"
+   ],
+   "hi": [
+    "पिता",
+    "पिता के भाई",
+    "माता के पिता",
+    "पिता के पिता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "D is father of E; E is husband of F, mother of G and H, so D is father's father.",
+   "hi": "D, E का पिता है; E, F का पति है जो G और H की माता है, अतः D पिता के पिता हैं।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means A is the father of B, A - B means A is the mother of B, A / B means A is the wife of B, A × B means A is the husband of B. Based on the above, how is D related to L in L / C + D × P?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है A, B का पिता है, A - B का अर्थ है A, B की माता है, A / B का अर्थ है A, B की पत्नी है, A × B का अर्थ है A, B का पति है। L / C + D × P में D, L से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother",
+    "Father",
+    "Daughter",
+    "Son"
+   ],
+   "hi": [
+    "माता",
+    "पिता",
+    "पुत्री",
+    "पुत्र"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "L is wife of C, father of D; D is husband of P, so D is son of L.",
+   "hi": "L, C की पत्नी है जो D का पिता है; D, P का पति है, अतः D, L का पुत्र है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some daisies are lilies. All roses are lilies. Some tulips are daisies. Conclusions: (I) Some lilies are tulips. (II) Some roses are daisies. Which conclusion(s) follow?",
+   "hi": "कथन: कुछ डेज़ी लिली हैं। सभी गुलाब लिली हैं। कुछ ट्यूलिप डेज़ी हैं। निष्कर्ष: (I) कुछ लिली ट्यूलिप हैं। (II) कुछ गुलाब डेज़ी हैं। कौन-सा/से निष्कर्ष निकलता है?"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "दोनों निष्कर्ष (I) और (II) निकलते हैं",
+    "न निष्कर्ष (I) न (II) निकलता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Neither conclusion is forced.",
+   "hi": "कोई भी निष्कर्ष अनिवार्य नहीं है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Looking at a woman sitting next to him, Gaurav said, \"She is the sister of the husband of my wife.\" How is the woman related to Gaurav?",
+   "hi": "अपने पास बैठी महिला को देखकर गौरव ने कहा, “वह मेरी पत्नी के पति की बहन है।” महिला गौरव से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Daughter",
+    "Mother",
+    "Wife's sister",
+    "Sister"
+   ],
+   "hi": [
+    "पुत्री",
+    "माता",
+    "पत्नी की बहन",
+    "बहन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "Husband of Gaurav's wife is Gaurav himself; woman is his sister.",
+   "hi": "गौरव की पत्नी का पति स्वयं गौरव है; महिला उसकी बहन है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is M related to O if 'K ÷ L × M - N + O'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है ‘A, B की माता है’, A - B का अर्थ है ‘A, B का भाई है’, A × B का अर्थ है ‘A, B की पत्नी है’, A ÷ B का अर्थ है ‘A, B का पिता है’। ‘K ÷ L × M - N + O’ हो तो M, O से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's husband",
+    "Mother's brother",
+    "Wife's father",
+    "Daughter's husband"
+   ],
+   "hi": [
+    "माता का पति",
+    "माता का भाई",
+    "पत्नी के पिता",
+    "पुत्री का पति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "M is brother of N; N is mother of O, so M is mother's brother.",
+   "hi": "M, N का भाई है; N, O की माता है, अतः M माता का भाई है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Statements: Some hockeys are bats. All bats are racquets. No stick is a racquet. Conclusions: (I) Some sticks are bats. (II) Some sticks are hockeys is a possibility. (III) All hockeys are racquets. Which conclusion(s) follow?",
+   "hi": "कथन: कुछ हॉकी बल्ले हैं। सभी बल्ले रैकेट हैं। कोई स्टिक रैकेट नहीं है। निष्कर्ष: (I) कुछ स्टिक बल्ले हैं। (II) कुछ स्टिक हॉकी होना संभव है। (III) सभी हॉकी रैकेट हैं। कौन-सा/से निष्कर्ष निकलता है?"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows",
+    "Both conclusions I and II follow",
+    "Both conclusions II and III follow",
+    "Only conclusion I follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष II निकलता है",
+    "दोनों निष्कर्ष I और II निकलते हैं",
+    "दोनों निष्कर्ष II और III निकलते हैं",
+    "केवल निष्कर्ष I निकलता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Only the possibility conclusion II follows.",
+   "hi": "केवल संभावना निष्कर्ष II निकलता है।"
+  }
+ },
+ {
+  "id": 38,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q38",
+  "shiftQuestionNo": 38,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some dietitians are surgeons. All surgeons are therapists. No therapist is a physician. Conclusion (I): Some therapists are dietitians. Conclusion (II): No dietitian is a physician. Which conclusion(s) follow?",
+   "hi": "कथन: कुछ आहार विशेषज्ञ शल्य चिकित्सक हैं। सभी शल्य चिकित्सक चिकित्सक (थेरेपिस्ट) हैं। कोई थेरेपिस्ट चिकित्सक (फिज़िशियन) नहीं है। निष्कर्ष (I): कुछ थेरेपिस्ट आहार विशेषज्ञ हैं। निष्कर्ष (II): कोई आहार विशेषज्ञ फिज़िशियन नहीं है। कौन-सा/से निष्कर्ष निकलता है?"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows.",
+    "Only conclusion II follows.",
+    "Both conclusions I and II follow.",
+    "Neither conclusion I nor II follows."
+   ],
+   "hi": [
+    "केवल निष्कर्ष I निकलता है।",
+    "केवल निष्कर्ष II निकलता है।",
+    "दोनों निष्कर्ष I और II निकलते हैं।",
+    "न निष्कर्ष I न II निकलता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Syllogism method and eliminate the other options.",
+   "keyConcept": "Syllogism",
+   "en": "Only conclusion I is forced.",
+   "hi": "केवल निष्कर्ष I अनिवार्य है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the sister of B', A - B means 'A is the brother of B', A × B means 'A is the mother of B', A ÷ B means 'A is the father of B'. Based on the above, how is P related to S if 'P × Q - R ÷ S + T'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है ‘A, B की बहन है’, A - B का अर्थ है ‘A, B का भाई है’, A × B का अर्थ है ‘A, B की माता है’, A ÷ B का अर्थ है ‘A, B का पिता है’। ‘P × Q - R ÷ S + T’ हो तो P, S से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father's mother",
+    "Father's brother",
+    "Brother",
+    "Son's daughter"
+   ],
+   "hi": [
+    "पिता की माता",
+    "पिता का भाई",
+    "भाई",
+    "पुत्र की पुत्री"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "P is mother of R; R is father of S, so P is father's mother.",
+   "hi": "P, R की माता है; R, S का पिता है, अतः P पिता की माता है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A - B means 'A is the wife of B', A × B means 'A is the son of B', A ÷ B means 'A is the brother of B'. Based on the above, how is S related to L if 'L × K + D - S ÷ T'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है ‘A, B की माता है’, A - B का अर्थ है ‘A, B की पत्नी है’, A × B का अर्थ है ‘A, B का पुत्र है’, A ÷ B का अर्थ है ‘A, B का भाई है’। ‘L × K + D - S ÷ T’ हो तो S, L से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Husband's brother",
+    "Sister's husband",
+    "Mother's son",
+    "Father's brother"
+   ],
+   "hi": [
+    "पति का भाई",
+    "बहन का पति",
+    "माता का पुत्र",
+    "पिता का भाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Blood Relation method and eliminate the other options.",
+   "keyConcept": "Blood Relation",
+   "en": "D is L's sister and wife of S, so S is sister's husband.",
+   "hi": "D, L की बहन और S की पत्नी है, अतः S बहन का पति है।"
+  }
+ },
+ {
+  "id": 32,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q32",
+  "shiftQuestionNo": 32,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "P is the son of C. C is married to D. D is the sister of O. O is the daughter of M. X is the mother of C and married to W. How is P related to W?",
+   "hi": "P, C का पुत्र है। C का विवाह D से हुआ है। D, O की बहन है। O, M की पुत्री है। X, C की माता है और उसका विवाह W से हुआ है। P का W से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Son's son",
+    "Brother's son",
+    "Sister's son",
+    "Daughter's son"
+   ],
+   "hi": [
+    "पुत्र का पुत्र",
+    "भाई का पुत्र",
+    "बहन का पुत्र",
+    "पुत्री का पुत्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "X and W are C's parents, so P, C's son, is W's son's son.",
+   "hi": "X और W, C के माता-पिता हैं, अतः C का पुत्र P, W के पुत्र का पुत्र है।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. Decide which conclusions logically follow. Statements: All movies are bottles. Some bottles are steel. All steel are cupboards. Conclusions: (I) Some movies are bottles. (II) Some cupboards are steel.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों को सत्य मानिए भले ही वे सामान्य तथ्यों से भिन्न लगें। निर्णय कीजिए कि कौन-से निष्कर्ष तार्किक रूप से निकलते हैं। कथन: सभी movies, bottles हैं। कुछ bottles, steel हैं। सभी steel, cupboards हैं। निष्कर्ष: (I) कुछ movies, bottles हैं। (II) कुछ cupboards, steel हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) निकलता है",
+    "न तो निष्कर्ष (I) और न ही (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "All movies are bottles gives I; all steel are cupboards gives some cupboards are steel (II).",
+   "hi": "सभी movies, bottles हैं से I मिलता है; सभी steel, cupboards हैं से II मिलता है।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, C + F means 'C is the father of F', C - F means 'C is the sister of F', C @ F means 'C is the brother of F', C # F means 'C is the mother of F'. If A # K + J @ T, then how is J related to A?",
+   "hi": "एक निश्चित कूट भाषा में, C + F का अर्थ है 'C, F का पिता है', C - F का अर्थ है 'C, F की बहन है', C @ F का अर्थ है 'C, F का भाई है', C # F का अर्थ है 'C, F की माता है'। यदि A # K + J @ T है, तो J का A से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother",
+    "Son",
+    "Father's brother",
+    "Son's son"
+   ],
+   "hi": [
+    "भाई",
+    "पुत्र",
+    "पिता का भाई",
+    "पुत्र का पुत्र"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "A is K's mother and K is J's father, so J is A's son's son.",
+   "hi": "A, K की माता है और K, J का पिता है, अतः J, A के पुत्र का पुत्र है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which conclusions logically follow. Statements: Some stars are buttons. No buttons are clips. All buttons are ribbons. Conclusions: (I) Some stars are ribbons. (II) Some ribbons are buttons.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों की जानकारी को सत्य मानते हुए, भले ही वह सामान्य तथ्यों से भिन्न लगे, निर्णय कीजिए कि कौन-से निष्कर्ष तार्किक रूप से निकलते हैं। कथन: कुछ stars, buttons हैं। कोई buttons, clips नहीं हैं। सभी buttons, ribbons हैं। निष्कर्ष: (I) कुछ stars, ribbons हैं। (II) कुछ ribbons, buttons हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं",
+    "केवल निष्कर्ष (I) निकलता है",
+    "न तो निष्कर्ष (I) और न ही (II) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some stars are buttons and all buttons are ribbons gives I; II is the converse of all buttons are ribbons.",
+   "hi": "कुछ stars, buttons हैं और सभी buttons, ribbons हैं से I मिलता है; II भी निकलता है।"
+  }
+ },
+ {
+  "id": 26,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q26",
+  "shiftQuestionNo": 26,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "H is the father of M. M is the brother of C. C is the daughter of I and married to F. D is the daughter of C. Z is the daughter of M. How is H related to I?",
+   "hi": "H, M का पिता है। M, C का भाई है। C, I की पुत्री है और उसका विवाह F से हुआ है। D, C की पुत्री है। Z, M की पुत्री है। H का I से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Husband",
+    "Sister",
+    "Brother",
+    "Son"
+   ],
+   "hi": [
+    "पति",
+    "बहन",
+    "भाई",
+    "पुत्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "H is father of M and C; I is C's mother, so H is I's husband.",
+   "hi": "H, M और C का पिता है; I, C की माता है, अतः H, I का पति है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which conclusions logically follow. Statements: All Indians are Americans. Some Chinese are Americans. All Chinese are Russians. Conclusions: (I) Some Chinese are Indians is a possibility. (II) No Russian is an Indian. (III) Some Americans are Russians.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों की जानकारी को सत्य मानते हुए निर्णय कीजिए कि कौन-से निष्कर्ष तार्किक रूप से निकलते हैं। कथन: सभी Indians, Americans हैं। कुछ Chinese, Americans हैं। सभी Chinese, Russians हैं। निष्कर्ष: (I) कुछ Chinese का Indians होना संभव है। (II) कोई Russian, Indian नहीं है। (III) कुछ Americans, Russians हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions I and II follow",
+    "Only conclusion III follows",
+    "Both conclusions I and III follow",
+    "Only conclusion I follows"
+   ],
+   "hi": [
+    "निष्कर्ष I और II दोनों निकलते हैं",
+    "केवल निष्कर्ष III निकलता है",
+    "निष्कर्ष I और III दोनों निकलते हैं",
+    "केवल निष्कर्ष I निकलता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "I is possible and some Chinese (Americans) are Russians gives III; II does not follow.",
+   "hi": "I संभव है और III निकलता है; II नहीं निकलता।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "R is the father of P. P is the sister of Q. Q is the grandson of T. S is the only child of M. M is married to T. R is married to S. How is S related to P?",
+   "hi": "R, P का पिता है। P, Q की बहन है। Q, T का पोता है। S, M की इकलौती संतान है। M का विवाह T से हुआ है। R का विवाह S से हुआ है। S का P से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Daughter",
+    "Mother's mother",
+    "Mother"
+   ],
+   "hi": [
+    "बहन",
+    "पुत्री",
+    "माता की माता",
+    "माता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "R and S are P and Q's parents, so S is P's mother.",
+   "hi": "R और S, P और Q के माता-पिता हैं, अतः S, P की माता है।"
+  }
+ },
+ {
+  "id": 30,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q30",
+  "shiftQuestionNo": 30,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the brother of B', A - B means 'A is the father of B', A × B means 'A is the mother of B', A ÷ B means 'A is the wife of B'. Based on the above, if 'P × Q - R ÷ S + T', which of the following is true?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का भाई है', A - B का अर्थ है 'A, B का पिता है', A × B का अर्थ है 'A, B की माता है', A ÷ B का अर्थ है 'A, B की पत्नी है'। उपर्युक्त के आधार पर, यदि 'P × Q - R ÷ S + T' है, तो निम्नलिखित में से कौन-सा सत्य है?"
+  },
+  "options": {
+   "en": [
+    "T is the brother of R.",
+    "P is the mother of R.",
+    "T is the sister of S.",
+    "Q is the son of P."
+   ],
+   "hi": [
+    "T, R का भाई है।",
+    "P, R की माता है।",
+    "T, S की बहन है।",
+    "Q, P का पुत्र है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "P is Q's mother and Q is R's father, so Q is P's son.",
+   "hi": "P, Q की माता है और Q, R का पिता है, अतः Q, P का पुत्र है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "L is the daughter of H. H is married to K. K is the mother of I. I is the father of J. J is married to M. M is the sister of N. How is J related to H?",
+   "hi": "L, H की पुत्री है। H का विवाह K से हुआ है। K, I की माता है। I, J का पिता है। J का विवाह M से हुआ है। M, N की बहन है। J का H से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Brother's son",
+    "Daughter's son",
+    "Son's son",
+    "Son"
+   ],
+   "hi": [
+    "भाई का पुत्र",
+    "पुत्री का पुत्र",
+    "पुत्र का पुत्र",
+    "पुत्र"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "H and K are I's parents; J is I's son, so J is H's son's son.",
+   "hi": "H और K, I के माता-पिता हैं; J, I का पुत्र है, अतः H के पुत्र का पुत्र है।"
+  }
+ },
+ {
+  "id": 37,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q37",
+  "shiftQuestionNo": 37,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which conclusions logically follow. Statements: Some buses are motorbikes. All motorbikes are vans. All buses are cars. Conclusions: (I) Some cars are vans. (II) Some vans are buses. (III) Some vans are motorbikes.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। कथनों की जानकारी को सत्य मानते हुए निर्णय कीजिए कि कौन-से निष्कर्ष तार्किक रूप से निकलते हैं। कथन: कुछ buses, motorbikes हैं। सभी motorbikes, vans हैं। सभी buses, cars हैं। निष्कर्ष: (I) कुछ cars, vans हैं। (II) कुछ vans, buses हैं। (III) कुछ vans, motorbikes हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows",
+    "All conclusions I, II and III follow",
+    "Only conclusion I follows",
+    "Both conclusions I and II follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष II निकलता है",
+    "निष्कर्ष I, II और III सभी निकलते हैं",
+    "केवल निष्कर्ष I निकलता है",
+    "निष्कर्ष I और II दोनों निकलते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some buses are motorbikes/vans and all buses are cars gives all three conclusions.",
+   "hi": "तीनों निष्कर्ष निकलते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: Some Salts are Baths. All Tubs are Drums. Some Baths are Tubs. Conclusions: (I) Some Salts are Tubs. (II) Some Drums are Baths.",
+   "hi": "कथन: कुछ Salts, Baths हैं। सभी Tubs, Drums हैं। कुछ Baths, Tubs हैं। निष्कर्ष: (I) कुछ Salts, Tubs हैं। (II) कुछ Drums, Baths हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं।",
+    "निष्कर्ष (I) और (II) दोनों नहीं निकलते।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "केवल निष्कर्ष (II) निकलता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some Baths are Tubs/Drums, so II follows; I does not.",
+   "hi": "केवल निष्कर्ष II निकलता है।"
+  }
+ },
+ {
+  "id": 40,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q40",
+  "shiftQuestionNo": 40,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the sister of B', A - B means 'A is the mother of B', A × B means 'A is the husband of B' and A ÷ B means 'A is the father of B'. Based on the above, how is Q related to R if 'S + Q ÷ L × H - R'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की बहन है', A - B का अर्थ है 'A, B की माता है', A × B का अर्थ है 'A, B का पति है' और A ÷ B का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'S + Q ÷ L × H - R' है तो Q का R से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's father",
+    "Father's son",
+    "Mother's father",
+    "Brother's father"
+   ],
+   "hi": [
+    "पिता के पिता",
+    "पिता का पुत्र",
+    "माता के पिता",
+    "भाई के पिता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "Q is L's father, L is R's father, so Q is father's father.",
+   "hi": "Q पिता के पिता हैं।"
+  }
+ },
+ {
+  "id": 47,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q47",
+  "shiftQuestionNo": 47,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Statements: All forests are deserts. Some deserts are valleys. All valleys are hills. Conclusion (I): No hill is a forest. Conclusion (II): Some deserts are hills.",
+   "hi": "कथन: सभी forests, deserts हैं। कुछ deserts, valleys हैं। सभी valleys, hills हैं। निष्कर्ष (I): कोई hill, forest नहीं है। निष्कर्ष (II): कुछ deserts, hills हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion II follows.",
+    "Neither conclusion I nor II follows.",
+    "Only conclusion I follows.",
+    "Both conclusions I and II follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष II निकलता है।",
+    "न निष्कर्ष I न II निकलता है।",
+    "केवल निष्कर्ष I निकलता है।",
+    "निष्कर्ष I और II दोनों निकलते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some deserts are valleys/hills, so II follows; I does not.",
+   "hi": "केवल निष्कर्ष II निकलता है।"
+  }
+ },
+ {
+  "id": 48,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q48",
+  "shiftQuestionNo": 48,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "F is the father of G's father. G is married to H. H is the mother of I. J is the sister of G. K is the father of J. J is married to L. M is the brother of I and married to N. How is J related to I?",
+   "hi": "F, G के पिता के पिता हैं। G का विवाह H से हुआ है। H, I की माता है। J, G की बहन है। K, J के पिता हैं। J का विवाह L से हुआ है। M, I का भाई है और उसका विवाह N से हुआ है। J का I से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father's sister",
+    "Sister",
+    "Father's brother",
+    "Mother's mother"
+   ],
+   "hi": [
+    "पिता की बहन",
+    "बहन",
+    "पिता के भाई",
+    "माता की माता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "J is sister of I's father G, so father's sister.",
+   "hi": "J पिता की बहन है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the daughter of B', A - B means 'A is the wife of B', A × B means 'A is the brother of B', A ÷ B means 'A is the father of B'. Based on the above, how is P related to T if 'P + Q - R ÷ S × T'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की पुत्री है', A - B का अर्थ है 'A, B की पत्नी है', A × B का अर्थ है 'A, B का भाई है', A ÷ B का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'P + Q - R ÷ S × T' है तो P का T से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Sister",
+    "Mother's sister",
+    "Daughter",
+    "Mother"
+   ],
+   "hi": [
+    "बहन",
+    "माता की बहन",
+    "पुत्री",
+    "माता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "P and T are siblings, so P is T's sister.",
+   "hi": "P, T की बहन है।"
+  }
+ },
+ {
+  "id": 41,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q41",
+  "shiftQuestionNo": 41,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, 'A × B' means 'A is the sister of B', 'A # B' means 'A is the mother of B', 'A $ B' means 'A is the father of B'. Based on the above, how is X related to R if 'X # P $ Q × R'?",
+   "hi": "एक निश्चित कूट भाषा में, 'A × B' का अर्थ है 'A, B की बहन है', 'A # B' का अर्थ है 'A, B की माता है', 'A $ B' का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'X # P $ Q × R' है तो X का R से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Father's mother",
+    "Father's father",
+    "Son's son"
+   ],
+   "hi": [
+    "पिता",
+    "पिता की माता",
+    "पिता के पिता",
+    "पुत्र का पुत्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Blood Relation",
+   "keyConcept": "Blood Relation",
+   "en": "X is mother of R's father P, so father's mother.",
+   "hi": "X पिता की माता है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Statements: Some tables are green. All green is lawn. All lawn is soft. Conclusions: (I) All tables are green. (II) Some green is lawn.",
+   "hi": "कथन: कुछ tables, green हैं। सभी green, lawn है। सभी lawn, soft है। निष्कर्ष: (I) सभी tables, green हैं। (II) कुछ green, lawn है।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "न निष्कर्ष (I) न (II) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "All green is lawn gives II; I does not follow.",
+   "hi": "केवल निष्कर्ष II निकलता है।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Statements: All rubbers are folders. Some folders are computers. All computers are envelopes. Conclusions: (I) All folders are rubbers. (II) Some computers are folders.",
+   "hi": "कथन: सभी rubbers, folders हैं। कुछ folders, computers हैं। सभी computers, envelopes हैं। निष्कर्ष: (I) सभी folders, rubbers हैं। (II) कुछ computers, folders हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow"
+   ],
+   "hi": [
+    "न निष्कर्ष (I) न (II) निकलता है",
+    "केवल निष्कर्ष (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Syllogism",
+   "keyConcept": "Syllogism",
+   "en": "Some folders are computers gives II; I does not follow.",
+   "hi": "केवल निष्कर्ष II निकलता है।"
+  }
+ },
+ {
+  "id": 43,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q43",
+  "shiftQuestionNo": 43,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the husband of B', A − B means 'A is the mother of B', A × B means 'A is the sister of B', A ÷ B means 'A is the brother of B'. Based on the above, how is S related to W if 'S × T + U − V ÷ W'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B का पति है', A − B का अर्थ है 'A, B की माँ है', A × B का अर्थ है 'A, B की बहन है', A ÷ B का अर्थ है 'A, B का भाई है'। उपर्युक्त के आधार पर, यदि 'S × T + U − V ÷ W' है तो S, W से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father's sister",
+    "Mother's sister",
+    "Brother's wife",
+    "Sister"
+   ],
+   "hi": [
+    "पिता की बहन",
+    "माँ की बहन",
+    "भाई की पत्नी",
+    "बहन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "S is sister of T; T is husband of U and father of V and W. So S is W's father's sister.",
+   "hi": "S, T की बहन है; T, U का पति और V व W का पिता है। अतः S, W के पिता की बहन है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically and definitely follow/s from the given statements. Statements: All Eagles are Predators. All Tigers are Predators. Some Tigers are Cats. Conclusions: (I) All Cats are Predators. (II) All Eagles are Tigers.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय करना है कि कौन-सा/से निष्कर्ष दिए गए कथनों से तार्किक और निश्चित रूप से निकलता/निकलते है/हैं। कथन: सभी बाज़ शिकारी हैं। सभी बाघ शिकारी हैं। कुछ बाघ बिल्लियाँ हैं। निष्कर्ष: (I) सभी बिल्लियाँ शिकारी हैं। (II) सभी बाज़ बाघ हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों नहीं निकलते।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "केवल निष्कर्ष (II) निकलता है।",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "Only some cats (the tiger ones) are known predators, and eagles and tigers are separate subsets of predators. Neither conclusion follows.",
+   "hi": "केवल कुछ बिल्लियों (बाघ वाली) के शिकारी होने का पता है, और बाज़ व बाघ शिकारियों के अलग उपसमुच्चय हैं। कोई निष्कर्ष नहीं निकलता।"
+  }
+ },
+ {
+  "id": 49,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q49",
+  "shiftQuestionNo": 49,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the daughter of B', A − B means 'A is the husband of B', A × B means 'A is the brother of B' and A ÷ B means 'A is the father of B'. Based on the above, how is P related to G if 'V ÷ P − F + G × C'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की पुत्री है', A − B का अर्थ है 'A, B का पति है', A × B का अर्थ है 'A, B का भाई है' और A ÷ B का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'V ÷ P − F + G × C' है तो P, G से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Brother's son",
+    "Wife's brother",
+    "Daughter's husband",
+    "Daughter's brother"
+   ],
+   "hi": [
+    "भाई का पुत्र",
+    "पत्नी का भाई",
+    "पुत्री का पति",
+    "पुत्री का भाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "P is husband of F; F is daughter of G. So P is G's daughter's husband.",
+   "hi": "P, F का पति है; F, G की पुत्री है। अतः P, G की पुत्री का पति है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statement: Some clowns are scary. All scary are ghosts. Some ghosts are friendly. Conclusion (I): All ghosts are friendly. Conclusion (II): All clowns are ghosts.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय करना है कि कौन-सा/से निष्कर्ष दिए गए कथनों से तार्किक रूप से निकलता/निकलते है/हैं। कथन: कुछ जोकर डरावने हैं। सभी डरावने भूत हैं। कुछ भूत मित्रवत हैं। निष्कर्ष (I): सभी भूत मित्रवत हैं। निष्कर्ष (II): सभी जोकर भूत हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follow.",
+    "Only conclusion (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) निकलता है।",
+    "न तो निष्कर्ष (I) और न ही (II) निकलता है।",
+    "केवल निष्कर्ष (II) निकलता है।",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "Only some clowns are scary/ghosts and only some ghosts are friendly; neither 'all' conclusion follows.",
+   "hi": "केवल कुछ जोकर डरावने/भूत हैं और केवल कुछ भूत मित्रवत हैं; कोई 'सभी' वाला निष्कर्ष नहीं निकलता।"
+  }
+ },
+ {
+  "id": 35,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q35",
+  "shiftQuestionNo": 35,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A − B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is F related to J if 'F + G × H ÷ I − J'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की माँ है', A − B का अर्थ है 'A, B का भाई है', A × B का अर्थ है 'A, B की पत्नी है', A ÷ B का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'F + G × H ÷ I − J' है तो F, J से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Mother's mother",
+    "Daughter",
+    "Wife's Father",
+    "Mother's husband"
+   ],
+   "hi": [
+    "माँ की माँ",
+    "पुत्री",
+    "पत्नी के पिता",
+    "माँ के पति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "F is mother of G; G is mother of I and J. So F is J's mother's mother.",
+   "hi": "F, G की माँ है; G, I और J की माँ है। अतः F, J की माँ की माँ है।"
+  }
+ },
+ {
+  "id": 45,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q45",
+  "shiftQuestionNo": 45,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the mother of B', A − B means 'A is the brother of B', A × B means 'A is the wife of B', A ÷ B means 'A is the father of B'. Based on the above, how is Q related to T if 'P + Q − R × S ÷ T'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की माँ है', A − B का अर्थ है 'A, B का भाई है', A × B का अर्थ है 'A, B की पत्नी है', A ÷ B का अर्थ है 'A, B का पिता है'। उपर्युक्त के आधार पर, यदि 'P + Q − R × S ÷ T' है तो Q, T से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Wife's father",
+    "Brother's wife",
+    "Mother's brother",
+    "Daughter"
+   ],
+   "hi": [
+    "पत्नी के पिता",
+    "भाई की पत्नी",
+    "माँ का भाई",
+    "पुत्री"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "Q is brother of R; R is mother of T. So Q is T's mother's brother.",
+   "hi": "Q, R का भाई है; R, T की माँ है। अतः Q, T की माँ का भाई है।"
+  }
+ },
+ {
+  "id": 34,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q34",
+  "shiftQuestionNo": 34,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusions logically follows from the given statements. Statements: All papers are scissors. Some scissors are books. All books are animals. Conclusions: (I): Some animals are books. (II): Some scissors are papers.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय करना है कि कौन-से निष्कर्ष दिए गए कथनों से तार्किक रूप से निकलते हैं। कथन: सभी कागज़ कैंची हैं। कुछ कैंची किताबें हैं। सभी किताबें जानवर हैं। निष्कर्ष: (I): कुछ जानवर किताबें हैं। (II): कुछ कैंची कागज़ हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Both conclusions (I) and (II) follow",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (II) निकलता है",
+    "केवल निष्कर्ष (I) निकलता है",
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं",
+    "न तो निष्कर्ष (I) और न ही (II) निकलता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "All books are animals gives some animals are books; all papers are scissors gives some scissors are papers.",
+   "hi": "सभी किताबें जानवर हैं से कुछ जानवर किताबें हैं; सभी कागज़ कैंची हैं से कुछ कैंची कागज़ हैं।"
+  }
+ },
+ {
+  "id": 46,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q46",
+  "shiftQuestionNo": 46,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically and definitely follow/s from the given statements. Statements: All Fingers are Hands. Some Hands are Seconds. All Seconds are Clocks. Conclusions: (I) Some Clocks are Hands. (II) Some Fingers are Clocks.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय करना है कि कौन-सा/से निष्कर्ष दिए गए कथनों से तार्किक और निश्चित रूप से निकलता/निकलते है/हैं। कथन: सभी उंगलियाँ हाथ हैं। कुछ हाथ सेकंड हैं। सभी सेकंड घड़ियाँ हैं। निष्कर्ष: (I) कुछ घड़ियाँ हाथ हैं। (II) कुछ उंगलियाँ घड़ियाँ हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Both conclusions (I) and (II) do not follow.",
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों निकलते हैं।",
+    "निष्कर्ष (I) और (II) दोनों नहीं निकलते हैं।",
+    "केवल निष्कर्ष (I) निकलता है।",
+    "केवल निष्कर्ष (II) निकलता है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "Some Hands are Seconds and all Seconds are Clocks, so some Clocks are Hands; fingers link is not definite.",
+   "hi": "कुछ हाथ सेकंड हैं और सभी सेकंड घड़ियाँ हैं, अतः कुछ घड़ियाँ हाथ हैं; उंगलियों का संबंध निश्चित नहीं है।"
+  }
+ },
+ {
+  "id": 28,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q28",
+  "shiftQuestionNo": 28,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, P − Q means 'P is the wife of Q', P ÷ Q means 'P is the husband of Q', P × Q means 'P is the son of Q', P + Q means 'P is the daughter of Q'. Based on the above, if H − I × J ÷ K + G, then how is I related to G?",
+   "hi": "एक निश्चित कूट भाषा में, P − Q का अर्थ है 'P, Q की पत्नी है', P ÷ Q का अर्थ है 'P, Q का पति है', P × Q का अर्थ है 'P, Q का पुत्र है', P + Q का अर्थ है 'P, Q की पुत्री है'। उपरोक्त के आधार पर, यदि H − I × J ÷ K + G है, तो I, G से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Daughter's son",
+    "Mother's father",
+    "Mother's mother",
+    "Son"
+   ],
+   "hi": [
+    "पुत्री का पुत्र",
+    "माता के पिता",
+    "माता की माता",
+    "पुत्र"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "K is daughter of G; J husband of K; I son of J, so I is G's daughter's son.",
+   "hi": "K, G की पुत्री है; J, K का पति है; I, J का पुत्र है, अतः I, G की पुत्री का पुत्र है।"
+  }
+ },
+ {
+  "id": 33,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q33",
+  "shiftQuestionNo": 33,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All triangles are squares. Some squares are circles. Some triangles are pyramids. Conclusion (I): Some circles are pyramids. Conclusion (II): All pyramids are triangles.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय करना है कि कौन-सा/से निष्कर्ष दिए गए कथनों से तार्किक रूप से निकलता/निकलते है/हैं। कथन: सभी त्रिभुज वर्ग हैं। कुछ वर्ग वृत्त हैं। कुछ त्रिभुज पिरामिड हैं। निष्कर्ष (I): कुछ वृत्त पिरामिड हैं। निष्कर्ष (II): सभी पिरामिड त्रिभुज हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) is true.",
+    "Both conclusions (I) and (II) are true.",
+    "Neither conclusion (I) nor (II) is true.",
+    "Only conclusion (II) is true."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) सत्य है।",
+    "निष्कर्ष (I) और (II) दोनों सत्य हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) सत्य है।",
+    "केवल निष्कर्ष (II) सत्य है।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "Neither link is definite.",
+   "hi": "कोई भी संबंध निश्चित नहीं है।"
+  }
+ },
+ {
+  "id": 36,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q36",
+  "shiftQuestionNo": 36,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "K is married to L. M is the son of L. N is the brother of M. O is the daughter of M and married to P. Q is the mother of M's mother who has only one daughter L. R is married to Q. How is R related to K?",
+   "hi": "K का विवाह L से हुआ है। M, L का पुत्र है। N, M का भाई है। O, M की पुत्री है और P से विवाहित है। Q, M की माता की माता है जिसकी केवल एक पुत्री L है। R का विवाह Q से हुआ है। R, K से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Father",
+    "Wife's father",
+    "Wife's mother",
+    "Mother's brother"
+   ],
+   "hi": [
+    "पिता",
+    "पत्नी के पिता",
+    "पत्नी की माता",
+    "माता का भाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "Q is L's mother; R married to Q is L's father, i.e. K's wife's father.",
+   "hi": "Q, L की माता है; Q से विवाहित R, L के पिता हैं, अर्थात K की पत्नी के पिता।"
+  }
+ },
+ {
+  "id": 44,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q44",
+  "shiftQuestionNo": 44,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements. Statements: All bottles are medicines. Some doctors are bottles. Some medicines are capsules. Conclusion (I): Some doctors are medicines. Conclusion (II): Some bottles are capsules.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना है भले ही वे सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको निर्णय करना है कि कौन-सा/से निष्कर्ष दिए गए कथनों से तार्किक रूप से निकलता/निकलते है/हैं। कथन: सभी बोतलें दवाएँ हैं। कुछ डॉक्टर बोतलें हैं। कुछ दवाएँ कैप्सूल हैं। निष्कर्ष (I): कुछ डॉक्टर दवाएँ हैं। निष्कर्ष (II): कुछ बोतलें कैप्सूल हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) is true.",
+    "Only conclusion (II) is true.",
+    "Both conclusions (I) and (II) are true.",
+    "Neither conclusion (I) nor (II) is true."
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) सत्य है।",
+    "केवल निष्कर्ष (II) सत्य है।",
+    "निष्कर्ष (I) और (II) दोनों सत्य हैं।",
+    "न तो निष्कर्ष (I) और न ही (II) सत्य है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "Some doctors are bottles and all bottles are medicines, so I follows; II is not definite.",
+   "hi": "कुछ डॉक्टर बोतलें हैं और सभी बोतलें दवाएँ हैं, अतः I निकलता है; II निश्चित नहीं है।"
+  }
+ },
+ {
+  "id": 27,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q27",
+  "shiftQuestionNo": 27,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Syllogism",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some houses are trees. All flowers are houses. No vegetable is a flower. Conclusions: (I) Some vegetables are houses is a possibility. (II) Some flowers are trees is a possibility. (III) No vegetable is a house.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से कथनों से तार्किक रूप से निकलता/निकलते है/हैं। कथन: कुछ घर पेड़ हैं। सभी फूल घर हैं। कोई सब्जी फूल नहीं है। निष्कर्ष: (I) कुछ सब्जियाँ घर हैं यह संभावना है। (II) कुछ फूल पेड़ हैं यह संभावना है। (III) कोई सब्जी घर नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions II and III follow",
+    "Only conclusion II follows",
+    "Both conclusions I and II follow",
+    "Only conclusion III follows"
+   ],
+   "hi": [
+    "निष्कर्ष II और III दोनों निकलते हैं",
+    "केवल निष्कर्ष II निकलता है",
+    "निष्कर्ष I और II दोनों निकलते हैं",
+    "केवल निष्कर्ष III निकलता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Syllogism concept step by step and verify against the options.",
+   "keyConcept": "Syllogism",
+   "en": "Both possibilities I and II are consistent; III is not definite.",
+   "hi": "संभावनाएँ I और II दोनों संगत हैं; III निश्चित नहीं है।"
+  }
+ },
+ {
+  "id": 39,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q39",
+  "shiftQuestionNo": 39,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "In a certain code language, A + B means 'A is the sister of B', A − B means 'A is the husband of B', A × B means 'A is the son of B', A ÷ B means 'A is the mother of B'. Based on the above, how is F related to J if 'F × G − H ÷ I + J'?",
+   "hi": "एक निश्चित कूट भाषा में, A + B का अर्थ है 'A, B की बहन है', A − B का अर्थ है 'A, B का पति है', A × B का अर्थ है 'A, B का पुत्र है', A ÷ B का अर्थ है 'A, B की माता है'। उपरोक्त के आधार पर, यदि 'F × G − H ÷ I + J' है तो F, J से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Brother",
+    "Mother's brother",
+    "Father",
+    "Father's brother"
+   ],
+   "hi": [
+    "भाई",
+    "माता का भाई",
+    "पिता",
+    "पिता का भाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "I sister of J, H mother of I, G husband of H, F son of G, so F is J's brother.",
+   "hi": "I, J की बहन है, H, I की माता है, G, H का पति है, F, G का पुत्र है, अतः F, J का भाई है।"
+  }
+ },
+ {
+  "id": 42,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q42",
+  "shiftQuestionNo": 42,
+  "partDVariant": null,
+  "section": "General Intelligence",
+  "subject": "General Intelligence",
+  "topic": "Blood Relation",
+  "chapter": "Blood Relations, Syllogism & Logic",
+  "difficulty": "Hard",
+  "question": {
+   "en": "N is the brother of X. X is the wife of M. S is the daughter of M. K is the brother of S. P is the mother of N. How is K related to P?",
+   "hi": "N, X का भाई है। X, M की पत्नी है। S, M की पुत्री है। K, S का भाई है। P, N की माता है। K, P से कैसे संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "Son's Son",
+    "Daughter's son",
+    "Mother's brother",
+    "Sister's Son"
+   ],
+   "hi": [
+    "पुत्र का पुत्र",
+    "पुत्री का पुत्र",
+    "माता का भाई",
+    "बहन का पुत्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Blood Relation concept step by step and verify against the options.",
+   "keyConcept": "Blood Relation",
+   "en": "X is P's daughter; K is X's son, so daughter's son.",
+   "hi": "X, P की पुत्री है; K, X का पुत्र है, अतः पुत्री का पुत्र।"
+  }
+ }
+]

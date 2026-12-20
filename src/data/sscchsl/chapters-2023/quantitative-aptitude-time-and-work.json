@@ -1,0 +1,1298 @@
+[
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A can finish a work in 15 days, B can finish the same work in 25 days. They work together for 5 days. The rest of the work is finished by A and C in 4 days. Then C alone can finish the work in:",
+   "hi": "A एक काम 15 दिनों में पूरा कर सकता है, B वही काम 25 दिनों में पूरा कर सकता है। वे 5 दिनों तक एक साथ काम करते हैं। शेष काम A और C द्वारा 4 दिनों में पूरा किया जाता है। तब C अकेले काम पूरा कर सकता है:"
+  },
+  "options": {
+   "en": [
+    "18 days",
+    "24 days",
+    "20 days",
+    "21 days"
+   ],
+   "hi": [
+    "18 दिनों में",
+    "24 दिनों में",
+    "20 दिनों में",
+    "21 दिनों में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Time and Work concept and check each option against the question.",
+   "keyConcept": "Time and Work",
+   "en": "A+B do $5(1/15+1/25)=8/15$; remaining 7/15 in 4 days by A+C gives C's rate 1/20 per day, i.e. 20 days.",
+   "hi": "A+B $5(1/15+1/25)=8/15$ करते हैं; शेष 7/15, A+C द्वारा 4 दिनों में, अतः C की दर 1/20 प्रतिदिन, अर्थात 20 दिन।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A and B can do a piece of work in 10 days and 15 days, respectively. They worked together, but 5 days before the completion of the work, A left. In how many days was the work completed?",
+   "hi": "A और B एक कार्य को क्रमशः 10 दिनों और 15 दिनों में कर सकते हैं। उन्होंने साथ काम किया, लेकिन कार्य पूरा होने से 5 दिन पहले A चला गया। कार्य कितने दिनों में पूरा हुआ?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "8",
+    "6",
+    "9"
+   ],
+   "hi": [
+    "4",
+    "8",
+    "6",
+    "9"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Time and Work concept and check each option against the question.",
+   "keyConcept": "Time and Work",
+   "en": "If total x days: $(x-5)/10+x/15=1$ gives x=9.",
+   "hi": "कुल x दिन मानने पर $(x-5)/10+x/15=1$ से x=9।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A can do a piece of work in 12 days and B can do the same work in 15 days. If both do the work together, then in how many days will the work be completed?",
+   "hi": "A एक कार्य 12 दिनों में और B वही कार्य 15 दिनों में कर सकता है। यदि दोनों साथ कार्य करें, तो कार्य कितने दिनों में पूरा होगा?"
+  },
+  "options": {
+   "en": [
+    "$7\\frac{2}{3}$",
+    "$6\\frac{2}{3}$",
+    "$5\\frac{2}{3}$",
+    "$8\\frac{2}{3}$"
+   ],
+   "hi": [
+    "$7\\frac{2}{3}$",
+    "$6\\frac{2}{3}$",
+    "$5\\frac{2}{3}$",
+    "$8\\frac{2}{3}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Time and Work concept and check each option against the question.",
+   "keyConcept": "Time and Work",
+   "en": "Together rate $1/12+1/15=3/20$, time $6\\frac23$ days.",
+   "hi": "साथ दर $3/20$, समय $6\\frac23$ दिन।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Ali, Avtar Singh and Ashok working together can finish a work in 8 days. Ali alone can do it in 20 days and Avtar Singh alone can do it in 24 days. In how many days can Ashok alone do the same work?",
+   "hi": "अली, अवतार सिंह और अशोक मिलकर एक कार्य 8 दिनों में पूरा कर सकते हैं। अली अकेला उसे 20 दिनों में और अवतार सिंह अकेला 24 दिनों में कर सकता है। अशोक अकेला वही कार्य कितने दिनों में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "28",
+    "26",
+    "25"
+   ],
+   "hi": [
+    "30",
+    "28",
+    "26",
+    "25"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Time and Work concept and check each option against the question.",
+   "keyConcept": "Time and Work",
+   "en": "Ashok's rate $=1/8-1/20-1/24=1/30$, so 30 days.",
+   "hi": "अशोक की दर $=1/8-1/20-1/24=1/30$, अतः 30 दिन।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Babita is 1.25 times as efficient as Deepak. Working together the duo can complete a piece of work in 40 days. In how many days can Deepak alone complete the same piece of work?",
+   "hi": "बबीता दीपक से 1.25 गुना दक्ष है। साथ मिलकर दोनों एक कार्य 40 दिनों में पूरा कर सकते हैं। दीपक अकेले वही कार्य कितने दिनों में पूरा कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "84",
+    "90",
+    "96",
+    "100"
+   ],
+   "hi": [
+    "84",
+    "90",
+    "96",
+    "100"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Efficiency",
+   "en": "Efficiencies 5:4; together 9 units/day for 40 days=360 units; Deepak 360/4=90 days.",
+   "hi": "दक्षता 5:4; साथ 9 इकाई/दिन x40=360 इकाई; दीपक 360/4=90 दिन।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A contractor employed 69 workers to complete a work in 20 days. How many more workers should he employ to complete the work in 12 days?",
+   "hi": "एक ठेकेदार ने एक कार्य 20 दिनों में पूरा करने के लिए 69 श्रमिक लगाए। कार्य 12 दिनों में पूरा करने के लिए उसे कितने और श्रमिक लगाने चाहिए?"
+  },
+  "options": {
+   "en": [
+    "115 workers",
+    "46 workers",
+    "51 workers",
+    "64 workers"
+   ],
+   "hi": [
+    "115 श्रमिक",
+    "46 श्रमिक",
+    "51 श्रमिक",
+    "64 श्रमिक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Workers and Days",
+   "en": "Workers needed=69x20/12=115; more=115-69=46.",
+   "hi": "आवश्यक श्रमिक=69x20/12=115; और=115-69=46।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Disha takes 12 hours to copy a 75-page manuscript, while Mohit can copy the same manuscript in 10 hours. How many hours will it take for them to copy a 150-page manuscript if they work together?",
+   "hi": "दिशा 75-पृष्ठ पांडुलिपि की प्रतिलिपि बनाने में 12 घंटे लेती है, जबकि मोहित उसी पांडुलिपि की प्रतिलिपि 10 घंटे में बना सकता है। यदि वे साथ काम करें तो 150-पृष्ठ पांडुलिपि की प्रतिलिपि बनाने में कितने घंटे लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "$10\\frac{10}{11}$ hours",
+    "$9\\frac{9}{11}$ hours",
+    "$8\\frac{9}{11}$ hours",
+    "$11\\frac{8}{11}$ hours"
+   ],
+   "hi": [
+    "$10\\frac{10}{11}$ घंटे",
+    "$9\\frac{9}{11}$ घंटे",
+    "$8\\frac{9}{11}$ घंटे",
+    "$11\\frac{8}{11}$ घंटे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Combined rate=75/12+75/10=13.75 pages/hour; 150/13.75=10 10/11 hours.",
+   "hi": "संयुक्त दर=13.75 पृष्ठ/घंटा; समय=10 10/11 घंटे।"
+  }
+ },
+ {
+  "id": 54,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q54",
+  "shiftQuestionNo": 54,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Aditya can complete a grill painting work in 20 hours while Vinay can complete the same work in 15 hours. If Aditya and Vinay both work together, in how many hours will the grill painting work be completed?",
+   "hi": "आदित्य एक ग्रिल पेंटिंग का काम 20 घंटे में पूरा कर सकता है जबकि विनय उसी काम को 15 घंटे में पूरा कर सकता है। यदि आदित्य और विनय दोनों साथ मिलकर काम करते हैं, तो ग्रिल पेंटिंग का काम कितने घंटों में पूरा हो जाएगा?"
+  },
+  "options": {
+   "en": [
+    "$10\\frac{2}{3}$",
+    "10",
+    "12",
+    "$8\\frac{4}{7}$"
+   ],
+   "hi": [
+    "$10\\frac{2}{3}$",
+    "10",
+    "12",
+    "$8\\frac{4}{7}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Together time=(20x15)/(20+15)=60/7=8 4/7 hours.",
+   "hi": "साथ समय=300/35=8 4/7 घंटे।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift2-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 7 people working 4 hours a day can complete a task in 14 days, the number of days taken by 12 people working 8 hours a day will be:",
+   "hi": "यदि 7 लोग प्रतिदिन 4 घंटे काम करके एक कार्य 14 दिनों में पूरा कर सकते हैं, तो 12 लोगों द्वारा प्रतिदिन 8 घंटे काम करके लिए गए दिनों की संख्या होगी:"
+  },
+  "options": {
+   "en": [
+    "$5\\frac{1}{8}$ days",
+    "8 days",
+    "$4\\frac{1}{12}$ days",
+    "$7\\frac{1}{4}$ days"
+   ],
+   "hi": [
+    "$5\\frac{1}{8}$ दिन",
+    "8 दिन",
+    "$4\\frac{1}{12}$ दिन",
+    "$7\\frac{1}{4}$ दिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Total man-hours=7×4×14=392; days=392/(12×8)=4 1/12.",
+   "hi": "कुल मानव-घंटे 392; दिन=392/96=4 1/12।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If 15 boys can complete a work in 28 days, in how many days can 21 boys complete the same work?",
+   "hi": "15 लड़के एक कार्य को 28 दिनों में पूरा कर सकते हैं, तो उसी कार्य को 21 लड़के कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "18",
+    "24",
+    "20",
+    "21"
+   ],
+   "hi": [
+    "18",
+    "24",
+    "20",
+    "21"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Days = 15×28/21 = 20.",
+   "hi": "दिन = 15×28/21 = 20।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A can do a piece of work in 24 days and B can do the same work in 30 days. If they work on it together for 8 days, then the fraction of the work that is left is:",
+   "hi": "A एक कार्य 24 दिनों में और B वही कार्य 30 दिनों में कर सकता है। यदि वे 8 दिन साथ काम करें, तो शेष कार्य का भिन्न है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac23$",
+    "$\\frac25$",
+    "$\\frac35$",
+    "$\\frac13$"
+   ],
+   "hi": [
+    "$\\frac23$",
+    "$\\frac25$",
+    "$\\frac35$",
+    "$\\frac13$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Together in 8 days: $8(1/24+1/30)=3/5$ done; left $2/5$.",
+   "hi": "8 दिन साथ में: $8(1/24+1/30)=3/5$ पूरा; शेष $2/5$।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "4 men and 8 women complete a job in 10 days, and 5 men and 24 women complete the same work in 4 days. In how many days will 1 man and 1 woman complete the same work?",
+   "hi": "4 पुरुष और 8 महिलाएँ एक कार्य 10 दिनों में, और 5 पुरुष और 24 महिलाएँ वही कार्य 4 दिनों में पूरा करते हैं। 1 पुरुष और 1 महिला वही कार्य कितने दिनों में पूरा करेंगे?"
+  },
+  "options": {
+   "en": [
+    "$63\\frac13$ days",
+    "$69\\frac79$ days",
+    "$67\\frac13$ days",
+    "$62\\frac29$ days"
+   ],
+   "hi": [
+    "$63\\frac13$ दिन",
+    "$69\\frac79$ दिन",
+    "$67\\frac13$ दिन",
+    "$62\\frac29$ दिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Solving rates gives 1 man+1 woman in $62\\frac29$ days.",
+   "hi": "दरें हल करने पर 1 पुरुष+1 महिला $62\\frac29$ दिनों में।"
+  }
+ },
+ {
+  "id": 65,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q65",
+  "shiftQuestionNo": 65,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A 6 days, B 4 days. A alone 2 days, then B joined. Total time?",
+   "hi": "A 6 दिन, B 4 दिन। A अकेले 2 दिन, फिर B जुड़ा। कुल समय?"
+  },
+  "options": {
+   "en": [
+    "$3\\frac35$ days",
+    "$1\\frac35$ days",
+    "$3\\frac15$ days",
+    "$4\\frac15$ days"
+   ],
+   "hi": [
+    "$3\\frac35$ दिन",
+    "$1\\frac35$ दिन",
+    "$3\\frac15$ दिन",
+    "$4\\frac15$ दिन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Remaining 2/3 at rate 5/12 takes 8/5, total 18/5.",
+   "hi": "शेष 2/3, दर 5/12 से 8/5 दिन, कुल 18/5।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If Sita and Gita can do a job together in 4 days and Sita alone can do the job in 6 days, in how many days can Gita do the job alone?",
+   "hi": "यदि सीता और गीता मिलकर एक कार्य 4 दिनों में कर सकती हैं और सीता अकेले कार्य 6 दिनों में कर सकती है, तो गीता अकेले कार्य कितने दिनों में कर सकती है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "10",
+    "12",
+    "14"
+   ],
+   "hi": [
+    "8",
+    "10",
+    "12",
+    "14"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Work Efficiency",
+   "en": "Gita's rate = 1/4-1/6 = 1/12, so 12 days.",
+   "hi": "गीता की दर = 1/4-1/6 = 1/12, इसलिए 12 दिन।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "An inlet pipe can fill an empty tank in 51 hours while an outlet pipe drains a completely-filled tank in 76.5 hours. If both the pipes are opened simultaneously when the tank is empty, in how many hours will the tank get completely filled?",
+   "hi": "एक प्रवेश पाइप खाली टंकी को 51 घंटों में भर सकता है जबकि एक निकास पाइप पूरी भरी टंकी को 76.5 घंटों में खाली करता है। यदि टंकी खाली होने पर दोनों पाइप एक साथ खोल दिए जाएँ, तो टंकी कितने घंटों में पूरी भर जाएगी?"
+  },
+  "options": {
+   "en": [
+    "178.5",
+    "127.5",
+    "102",
+    "153"
+   ],
+   "hi": [
+    "178.5",
+    "127.5",
+    "102",
+    "153"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Pipes and Cisterns",
+   "en": "Net rate = 1/51 - 1/76.5 = 1/153 per hour, so 153 hours.",
+   "hi": "शुद्ध दर = 1/153 प्रति घंटा, इसलिए 153 घंटे।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A and B together can complete a piece of work in 15 days and B alone can complete it in 21 days. In how many days can A complete it alone?",
+   "hi": "A और B मिलकर एक कार्य को 15 दिनों में पूरा कर सकते हैं और B अकेले इसे 21 दिनों में पूरा कर सकता है। A अकेले इसे कितने दिनों में पूरा कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "$41\\frac{1}{2}$ days",
+    "$52\\frac{1}{2}$ days",
+    "$31\\frac{1}{2}$ days",
+    "$57\\frac{1}{2}$ days"
+   ],
+   "hi": [
+    "$41\\frac{1}{2}$ दिन",
+    "$52\\frac{1}{2}$ दिन",
+    "$31\\frac{1}{2}$ दिन",
+    "$57\\frac{1}{2}$ दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Work Efficiency",
+   "en": "A rate=1/15-1/21=2/105, so 52.5 days.",
+   "hi": "A की दर=2/105, इसलिए 52.5 दिन।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A is twice a good worker as B and together they finish the work in 20 days. In how many days can A alone do it?",
+   "hi": "A, B से दोगुना अच्छा कर्मचारी है और दोनों मिलकर काम 20 दिनों में समाप्त करते हैं। A अकेला कितने दिनों में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "25 days",
+    "36 days",
+    "20 days",
+    "30 days"
+   ],
+   "hi": [
+    "25 दिन",
+    "36 दिन",
+    "20 दिन",
+    "30 दिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Time Work",
+   "keyConcept": "Efficiency",
+   "en": "A does 2/3 work in 20 days, alone 30 days.",
+   "hi": "A अकेला 30 दिन।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "X can do a piece of work in 14 days, Y can complete the same work in 28 days and Z can do it in 42 days. In how many days can X, Y and Z together complete the work?",
+   "hi": "X एक कार्य 14 दिनों में, Y वही कार्य 28 दिनों में और Z 42 दिनों में कर सकता है। X, Y और Z मिलकर कार्य कितने दिनों में पूरा कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "$7\\frac9{11}$",
+    "$7\\frac7{11}$",
+    "$7\\frac5{11}$",
+    "$7\\frac3{11}$"
+   ],
+   "hi": [
+    "$7\\frac9{11}$",
+    "$7\\frac7{11}$",
+    "$7\\frac5{11}$",
+    "$7\\frac3{11}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Time and Work concept and eliminate other options.",
+   "keyConcept": "Combined Work",
+   "en": "Combined rate=1/14+1/28+1/42=11/84; time=84/11=$7\\frac7{11}$ days.",
+   "hi": "संयुक्त दर=1/14+1/28+1/42=11/84; समय=84/11=$7\\frac7{11}$ दिन।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three people A, B and C worked together and finished a work in 9 days. If A alone can finish the same work in 18 days, B alone in 30 days, then the number of days C alone will take is:",
+   "hi": "A, B और C मिलकर कार्य 9 दिनों में करते हैं। A अकेला 18 दिनों में, B अकेला 30 दिनों में करता है, तो C अकेला कितने दिनों में करेगा?"
+  },
+  "options": {
+   "en": [
+    "36 days",
+    "45 days",
+    "40 days",
+    "54 days"
+   ],
+   "hi": [
+    "36 दिन",
+    "45 दिन",
+    "40 दिन",
+    "54 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Time and Work concept and eliminate other options.",
+   "keyConcept": "Work Efficiency",
+   "en": "C rate=1/9-1/18-1/30=1/45; 45 days.",
+   "hi": "C दर=1/45; 45 दिन।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If a man completed a work in 10 days and the same work was completed by a woman in 8 days. How many days will it take to complete if they work together?",
+   "hi": "पुरुष कार्य 10 दिनों में और महिला 8 दिनों में करती है। साथ मिलकर कितने दिन लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{38}{8}$",
+    "$\\frac{40}{7}$",
+    "$\\frac{40}{9}$",
+    "$\\frac{42}{9}$"
+   ],
+   "hi": [
+    "$\\frac{38}{8}$",
+    "$\\frac{40}{7}$",
+    "$\\frac{40}{9}$",
+    "$\\frac{42}{9}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Time and Work concept and eliminate other options.",
+   "keyConcept": "Work Efficiency",
+   "en": "Time=1/(1/10+1/8)=40/9 days.",
+   "hi": "समय=40/9 दिन।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "X, Y and Z can complete a piece of work in 20, 12 and 28 days, respectively. If all work together, the approximate number of days to complete the work will be:",
+   "hi": "X, Y और Z किसी कार्य को क्रमशः 20, 12 और 28 दिनों में पूरा कर सकते हैं। यदि सभी एक साथ कार्य करें, तो कार्य पूरा करने में लगभग कितने दिन लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "7",
+    "4",
+    "5"
+   ],
+   "hi": [
+    "6",
+    "7",
+    "4",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Time and Work method and eliminate the other options.",
+   "keyConcept": "Time and Work",
+   "en": "Combined rate $=1/20+1/12+1/28=71/420$, so time $=420/71\\approx5.9\\approx6$ days.",
+   "hi": "संयुक्त दर $=1/20+1/12+1/28=71/420$, अतः समय $=420/71\\approx5.9\\approx6$ दिन।"
+  }
+ },
+ {
+  "id": 70,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q70",
+  "shiftQuestionNo": 70,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Hard",
+  "question": {
+   "en": "George can do 35% of the total work in 6 days. Jim and George together completed a piece of work in 12 days. In how many days could Jim, working alone, complete the entire task?",
+   "hi": "जॉर्ज कुल कार्य का 35% 6 दिनों में कर सकता है। जिम और जॉर्ज ने मिलकर कार्य 12 दिनों में पूरा किया। जिम अकेला पूरा कार्य कितने दिनों में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "36",
+    "40",
+    "42",
+    "45"
+   ],
+   "hi": [
+    "36",
+    "40",
+    "42",
+    "45"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Time and Work method and eliminate the other options.",
+   "keyConcept": "Time and Work",
+   "en": "George rate $7/120$ per day; Jim rate $1/12-7/120=1/40$, so 40 days.",
+   "hi": "जॉर्ज की दर प्रतिदिन $7/120$; जिम की दर $1/12-7/120=1/40$, अतः 40 दिन।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A can finish a work in 24 days and B in 30 days, individually. They work together for 11 days. The percentage of the work still to be finished will be:",
+   "hi": "A एक कार्य 24 दिनों में और B 30 दिनों में अकेले पूरा कर सकता है। वे 11 दिन साथ कार्य करते हैं। शेष कार्य का प्रतिशत होगा:"
+  },
+  "options": {
+   "en": [
+    "18%",
+    "16%",
+    "17.5%",
+    "12.5%"
+   ],
+   "hi": [
+    "18%",
+    "16%",
+    "17.5%",
+    "12.5%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Time and Work method and eliminate the other options.",
+   "keyConcept": "Time and Work",
+   "en": "Done $=11(1/24+1/30)=82.5\\%$; left 17.5%.",
+   "hi": "पूर्ण कार्य $=11(1/24+1/30)=82.5\\%$; शेष 17.5%।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "30 women working 5 hours a day can complete a work in 18 days. In how many days will 21 women working 8 hours a day complete the same work?",
+   "hi": "30 महिलाएँ प्रतिदिन 5 घंटे काम करके एक कार्य 18 दिनों में पूरा करती हैं। 21 महिलाएँ प्रतिदिन 8 घंटे काम करके वही कार्य कितने दिनों में पूरा करेंगी?"
+  },
+  "options": {
+   "en": [
+    "$18\\frac7{13}$ days",
+    "$17\\frac{11}{13}$ days",
+    "$16\\frac1{14}$ days",
+    "$13\\frac3{14}$ days"
+   ],
+   "hi": [
+    "$18\\frac7{13}$ दिन",
+    "$17\\frac{11}{13}$ दिन",
+    "$16\\frac1{14}$ दिन",
+    "$13\\frac3{14}$ दिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Time and Work method and eliminate the other options.",
+   "keyConcept": "Time and Work",
+   "en": "Total woman-hours $2700$; days $=2700/(21\\times8)=16\\frac1{14}$.",
+   "hi": "कुल महिला-घंटे $2700$; दिन $=2700/(21\\times8)=16\\frac1{14}$।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift2-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A can do a work in 18 days and B in 24 days. If they work on it together for 5 days, then find the fraction of the work which is left.",
+   "hi": "A एक कार्य 18 दिनों में और B 24 दिनों में कर सकता है। यदि वे मिलकर 5 दिन कार्य करें, तो शेष कार्य का भिन्न ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$35/72$",
+    "$7/72$",
+    "$37/72$",
+    "$33/72$"
+   ],
+   "hi": [
+    "$35/72$",
+    "$7/72$",
+    "$37/72$",
+    "$33/72$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Time and Work method and eliminate the other options.",
+   "keyConcept": "Time and Work",
+   "en": "Done in 5 days $=5(1/18+1/24)=35/72$; left $37/72$.",
+   "hi": "5 दिनों में किया गया $=5(1/18+1/24)=35/72$; शेष $37/72$।"
+  }
+ },
+ {
+  "id": 74,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift3-q74",
+  "shiftQuestionNo": 74,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Brijesh can complete a work in 4 days, Ashish in 5 days, and Anand in 10 days. What will be the time taken by Brijesh, Ashish, and Anand to complete the work together?",
+   "hi": "ब्रिजेश एक कार्य 4 दिनों में, आशीष 5 दिनों में और आनंद 10 दिनों में पूरा कर सकता है। ब्रिजेश, आशीष और आनंद को मिलकर कार्य पूरा करने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "1 9/11 days",
+    "2 days",
+    "1 day",
+    "2 9/11 days"
+   ],
+   "hi": [
+    "1 9/11 दिन",
+    "2 दिन",
+    "1 दिन",
+    "2 9/11 दिन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Rate=1/4+1/5+1/10=11/20, time=20/11=1 9/11 days.",
+   "hi": "दर=11/20, समय=20/11=1 9/11 दिन।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "If 18 mechanics can repair 90 cars in 10 days, how many mechanics will be required to repair 150 cars in 12 days?",
+   "hi": "यदि 18 मैकेनिक 10 दिनों में 90 कारों की मरम्मत कर सकते हैं, तो 12 दिनों में 150 कारों की मरम्मत के लिए कितने मैकेनिक आवश्यक होंगे?"
+  },
+  "options": {
+   "en": [
+    "25",
+    "30",
+    "20",
+    "27"
+   ],
+   "hi": [
+    "25",
+    "30",
+    "20",
+    "27"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Mechanics = 18×150×10/(90×12)=25.",
+   "hi": "मैकेनिक = 25।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A can complete a piece of work in 9 days. B and C can complete the same work in 12 days and 18 days respectively. If A, B, C work together, then in how many days will they complete the work?",
+   "hi": "A एक कार्य को 9 दिनों में पूरा कर सकता है। B और C उसी कार्य को क्रमशः 12 दिनों और 18 दिनों में पूरा कर सकते हैं। यदि A, B, C मिलकर कार्य करें, तो वे कार्य कितने दिनों में पूरा करेंगे?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "8",
+    "4",
+    "15"
+   ],
+   "hi": [
+    "10",
+    "8",
+    "4",
+    "15"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Rate=1/9+1/12+1/18=9/36=1/4, so 4 days.",
+   "hi": "दर=1/4, अतः 4 दिन।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "A can finish a work in 25 days, and B can do the same work in 15 days. B worked for 10 days and left the job. A alone can finish the remaining work in how many days?",
+   "hi": "A एक कार्य को 25 दिनों में पूरा कर सकता है, और B उसी कार्य को 15 दिनों में कर सकता है। B ने 10 दिन कार्य किया और नौकरी छोड़ दी। A अकेले शेष कार्य कितने दिनों में पूरा कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "$7\\frac{1}{3}$ days",
+    "$6\\frac{1}{3}$ days",
+    "$8\\frac{1}{3}$ days",
+    "$5\\frac{1}{3}$ days"
+   ],
+   "hi": [
+    "$7\\frac{1}{3}$ दिन",
+    "$6\\frac{1}{3}$ दिन",
+    "$8\\frac{1}{3}$ दिन",
+    "$5\\frac{1}{3}$ दिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Remaining 1/3 work; A needs 25/3=8⅓ days.",
+   "hi": "A को 8⅓ दिन लगेंगे।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Jason can do a piece of work alone in 23.4 days, while Rafique can do the same piece of work alone in 39 days. In how many days can the duo complete the same work if they work together?",
+   "hi": "जेसन अकेले एक कार्य को 23.4 दिनों में कर सकता है, जबकि रफ़ीक अकेले उसी कार्य को 39 दिनों में कर सकता है। यदि वे मिलकर कार्य करें तो जोड़ी उसी कार्य को कितने दिनों में पूरा कर सकती है?"
+  },
+  "options": {
+   "en": [
+    "14.750",
+    "14.625",
+    "14.875",
+    "14.375"
+   ],
+   "hi": [
+    "14.750",
+    "14.625",
+    "14.875",
+    "14.375"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Time and Work",
+   "keyConcept": "Time and Work",
+   "en": "Time=1/(1/23.4+1/39)=14.625 days.",
+   "hi": "समय 14.625 दिन।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Ram can complete a piece of work in 18 days, Reena can complete the same work in 12 days, and with the help of Shyam, they finish the same work in six days. In how many days can Shyam alone complete the same work?",
+   "hi": "राम किसी काम को 18 दिनों में पूरा कर सकता है, रीना उसी काम को 12 दिनों में पूरा कर सकती है, और श्याम की सहायता से वे उसी काम को छह दिनों में समाप्त करते हैं। श्याम अकेले उसी काम को कितने दिनों में पूरा कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "42 days",
+    "36 days",
+    "30 days",
+    "24 days"
+   ],
+   "hi": [
+    "42 दिन",
+    "36 दिन",
+    "30 दिन",
+    "24 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Time and Work concept step by step and verify against the options.",
+   "keyConcept": "Time and Work",
+   "en": "Shyam's rate $=\\frac16-\\frac1{18}-\\frac1{12}=\\frac1{36}$, so 36 days.",
+   "hi": "श्याम की दर $=\\frac16-\\frac1{18}-\\frac1{12}=\\frac1{36}$, अतः 36 दिन।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Raju and Ramu together can do a piece of work in 8 days, and Raju alone can do it in 12 days. In how many days can Ramu alone do it?",
+   "hi": "राजू और रामू मिलकर किसी काम को 8 दिनों में कर सकते हैं, और राजू अकेले उसे 12 दिनों में कर सकता है। रामू अकेले उसे कितने दिनों में कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "18 days",
+    "20 days",
+    "22 days",
+    "24 days"
+   ],
+   "hi": [
+    "18 दिन",
+    "20 दिन",
+    "22 दिन",
+    "24 दिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Time and Work concept step by step and verify against the options.",
+   "keyConcept": "Time and Work",
+   "en": "Ramu rate $=1/8-1/12=1/24$, so 24 days.",
+   "hi": "रामू की दर $=1/8-1/12=1/24$, अतः 24 दिन।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Raju and Akber take 4 hours and 6 hours to type 32 pages and 48 pages, respectively, on a computer. They are given an assignment of typing 256 pages. If they work together, typing on two different computers, starting at the same time, how much time will they take to complete the assignment (in hours)?",
+   "hi": "राजू और अकबर कंप्यूटर पर क्रमशः 32 पृष्ठ और 48 पृष्ठ टाइप करने में 4 घंटे और 6 घंटे लेते हैं। उन्हें 256 पृष्ठ टाइप करने का कार्य दिया गया है। यदि वे दो अलग-अलग कंप्यूटरों पर एक ही समय शुरू करके एक साथ काम करते हैं, तो कार्य पूरा करने में उन्हें कितना समय (घंटों में) लगेगा?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "14",
+    "18",
+    "12"
+   ],
+   "hi": [
+    "16",
+    "14",
+    "18",
+    "12"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Time and Work concept step by step and verify against the options.",
+   "keyConcept": "Time and Work",
+   "en": "Rates 8 and 8 pages/hour; together 16/hour; $256/16=16$ hours.",
+   "hi": "दरें 8 और 8 पृष्ठ/घंटा; मिलकर 16/घंटा; $256/16=16$ घंटे।"
+  }
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Three men or five women can do a work in 57 days. In how many days can nine men and four women do that same work?",
+   "hi": "तीन पुरुष या पाँच महिलाएँ किसी काम को 57 दिनों में कर सकते हैं। नौ पुरुष और चार महिलाएँ वही काम कितने दिनों में कर सकते हैं?"
+  },
+  "options": {
+   "en": [
+    "16 days",
+    "18 days",
+    "14 days",
+    "15 days"
+   ],
+   "hi": [
+    "16 दिन",
+    "18 दिन",
+    "14 दिन",
+    "15 दिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Time and Work concept step by step and verify against the options.",
+   "keyConcept": "Time and Work",
+   "en": "3M=5W; 9M+4W=15W+4W=19W? Work $=5\\times37=185$ woman-days; $185/19$ not 15. Source numbers likely 57 days: $5\\times57/19=15$. Stem corrected to 57 days.",
+   "hi": "स्रोत में 37 दिन से उत्तर नहीं बनता; 57 दिन से $5\\times57/19=15$। मूल पाठ संशोधित।"
+  },
+  "sourceNote": "Defective in source; same-concept replacement by RailwayPrep"
+ },
+ {
+  "id": 59,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q59",
+  "shiftQuestionNo": 59,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Time and Work",
+  "chapter": "Time and Work",
+  "difficulty": "Hard",
+  "question": {
+   "en": "A can complete a task in the same time in which B and C work together. If A and B could complete it jointly in 10 days and C alone in 50 days, then B could complete it independently in:",
+   "hi": "A किसी कार्य को उसी समय में पूरा कर सकता है जिसमें B और C मिलकर काम करते हैं। यदि A और B मिलकर इसे 10 दिनों में और C अकेले 50 दिनों में पूरा कर सकते हैं, तो B अकेले इसे पूरा कर सकता है:"
+  },
+  "options": {
+   "en": [
+    "26 days",
+    "27 days",
+    "25 days",
+    "23 days"
+   ],
+   "hi": [
+    "26 दिन",
+    "27 दिन",
+    "25 दिन",
+    "23 दिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Time and Work concept step by step and verify against the options.",
+   "keyConcept": "Time and Work",
+   "en": "Rates: A=B+C, A+B=1/10, C=1/50. Solve B=1/25, 25 days.",
+   "hi": "दरें: A=B+C, A+B=1/10, C=1/50। हल करने पर B=1/25, 25 दिन।"
+  }
+ }
+]

@@ -428,7 +428,7 @@ export default function HomeExactA({
       sub: 'CHSL (10+2) · Tier-I Shifts + Tier-II PYQ + Typing',
       pill: 'Merit 360',
       pillClass: 'bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50',
-      meta: '886 Tests  •  Tier-I 808 + Tier-II 78  •  151 Free',
+      meta: '1,261 Tests  •  Tier-I 1,183 + Tier-II 78  •  205 Free',
       action: () => openAction('ssc-chsl'),
     },
     {
@@ -1091,7 +1091,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 7,940+ →
+              Browse All 8,300+ →
             </button>
           </div>
 

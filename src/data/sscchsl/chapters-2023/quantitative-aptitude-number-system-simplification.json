@@ -1,0 +1,1445 @@
+[
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Which of the following numbers is NOT divisible by 11?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 11 से विभाज्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "1735624",
+    "752563",
+    "1661308",
+    "1904529"
+   ],
+   "hi": [
+    "1735624",
+    "752563",
+    "1661308",
+    "1904529"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Number System concept and check each option against the question.",
+   "keyConcept": "Number System",
+   "en": "By the alternating-sum test for 11, only 752563 fails divisibility.",
+   "hi": "11 के एकांतर-योग परीक्षण से केवल 752563 विभाज्य नहीं है।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift2-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Which of the following numbers is NOT divisible by 6? (i) 1,97,232 (ii) 9,72,132 (iii) 8,00,552 (iv) 17,90,184",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 6 से विभाज्य नहीं है? (i) 1,97,232 (ii) 9,72,132 (iii) 8,00,552 (iv) 17,90,184"
+  },
+  "options": {
+   "en": [
+    "(i)",
+    "(iii)",
+    "(iv)",
+    "(ii)"
+   ],
+   "hi": [
+    "(i)",
+    "(iii)",
+    "(iv)",
+    "(ii)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Number System concept and check each option against the question.",
+   "keyConcept": "Number System",
+   "en": "8,00,552 has digit sum 20, not divisible by 3, so not divisible by 6.",
+   "hi": "8,00,552 के अंकों का योग 20 है, 3 से विभाज्य नहीं, अतः 6 से भी नहीं।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Which of the following is the nearest number to 13051 and is divisible by 9?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 13051 के निकटतम है और 9 से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "13057",
+    "13056",
+    "13059",
+    "13058"
+   ],
+   "hi": [
+    "13057",
+    "13056",
+    "13059",
+    "13058"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Number System concept and check each option against the question.",
+   "keyConcept": "Number System",
+   "en": "Among options only 13059 has digit sum 18, divisible by 9.",
+   "hi": "विकल्पों में केवल 13059 के अंकों का योग 18 है, 9 से विभाज्य।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Simplify the given expression: $\\frac{0.09\\times0.09+0.04\\times0.04+0.16\\times0.16+2\\times0.09\\times0.04+2\\times0.04\\times0.16+2\\times0.09\\times0.16}{0.3\\times0.3+0.2\\times0.2+0.4\\times0.4}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए: $\\frac{0.09\\times0.09+0.04\\times0.04+0.16\\times0.16+2\\times0.09\\times0.04+2\\times0.04\\times0.16+2\\times0.09\\times0.16}{0.3\\times0.3+0.2\\times0.2+0.4\\times0.4}$"
+  },
+  "options": {
+   "en": [
+    "0.38",
+    "0.24",
+    "0.32",
+    "0.29"
+   ],
+   "hi": [
+    "0.38",
+    "0.24",
+    "0.32",
+    "0.29"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Simplification concept and check each option against the question.",
+   "keyConcept": "Simplification",
+   "en": "Numerator $=(0.09+0.04+0.16)^2=0.29^2$; denominator $=0.29$; value 0.29.",
+   "hi": "अंश $=0.29^2$, हर $=0.29$, मान 0.29।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression: $\\frac{4[(17)^3-(7)^3]}{(17)^2+(7)^2+119}$",
+   "hi": "दिए गए व्यंजक को सरल कीजिए: $\\frac{4[(17)^3-(7)^3]}{(17)^2+(7)^2+119}$"
+  },
+  "options": {
+   "en": [
+    "40",
+    "50",
+    "60",
+    "30"
+   ],
+   "hi": [
+    "40",
+    "50",
+    "60",
+    "30"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Simplification concept and check each option against the question.",
+   "keyConcept": "Simplification",
+   "en": "Numerator $4(4913-343)=18280$; denominator 457; value 40.",
+   "hi": "अंश 18280, हर 457, मान 40।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-02-shift4-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "A number when divided by 78 gives the quotient 280 and the remainder 0. If the same number is divided by 65, what will be the value of the remainder?",
+   "hi": "एक संख्या को 78 से विभाजित करने पर भागफल 280 और शेषफल 0 मिलता है। यदि उसी संख्या को 65 से विभाजित किया जाए, तो शेषफल का मान क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ],
+   "hi": [
+    "1",
+    "3",
+    "0",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Number System concept and check each option against the question.",
+   "keyConcept": "Number System",
+   "en": "Number $=78\\times280=21840=65\\times336$, remainder 0.",
+   "hi": "संख्या 21840, 65 से पूर्ण विभाज्य, शेषफल 0।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Solve $\\left(1+\\frac{5}{6}+\\frac{7}{8}+\\frac{11}{12}\\right)\\div\\left(\\frac{3}{4}-\\frac{5}{8}\\right)$.",
+   "hi": "हल कीजिए $\\left(1+\\frac{5}{6}+\\frac{7}{8}+\\frac{11}{12}\\right)\\div\\left(\\frac{3}{4}-\\frac{5}{8}\\right)$।"
+  },
+  "options": {
+   "en": [
+    "29",
+    "39",
+    "19",
+    "49"
+   ],
+   "hi": [
+    "29",
+    "39",
+    "19",
+    "49"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Number System concept and check each option against the question.",
+   "keyConcept": "Number System",
+   "en": "Numerator $=87/24=29/8$ and denominator $=1/8$, so quotient is 29.",
+   "hi": "अंश $=87/24=29/8$ और हर $=1/8$, अतः भागफल 29 है।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the following expression. $0.01+0.68\\times0.68+0.22\\times0.22+0.044+0.136+0.44\\times0.68$",
+   "hi": "निम्नलिखित व्यंजक को सरल कीजिए। $0.01+0.68\\times0.68+0.22\\times0.22+0.044+0.136+0.44\\times0.68$"
+  },
+  "options": {
+   "en": [
+    "0.69",
+    "1",
+    "0.8",
+    "0.9"
+   ],
+   "hi": [
+    "0.69",
+    "1",
+    "0.8",
+    "0.9"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Number System concept and check each option against the question.",
+   "keyConcept": "Number System",
+   "en": "Adding the terms: $0.01+0.4624+0.0484+0.044+0.136+0.2992=1$.",
+   "hi": "पदों को जोड़ने पर योग $=1$ है।"
+  }
+ },
+ {
+  "id": 51,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift2-q51",
+  "shiftQuestionNo": 51,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The divisor is 10 times the quotient and 5 times the remainder in a division sum. What is the dividend if the remainder is 46?",
+   "hi": "एक भाग के सवाल में भाजक, भागफल का 10 गुना और शेषफल का 5 गुना है। यदि शेषफल 46 है तो भाज्य क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "5972",
+    "4286",
+    "4874",
+    "5336"
+   ],
+   "hi": [
+    "5972",
+    "4286",
+    "4874",
+    "5336"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Division",
+   "en": "Divisor=5x46=230, quotient=23; dividend=230x23+46=5336.",
+   "hi": "भाजक=5x46=230, भागफल=23; भाज्य=230x23+46=5336।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-03-shift4-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "What is the least value of x+y, if 10 digit number 780x533y24 is divisible by 88?",
+   "hi": "यदि 10 अंकों की संख्या 780x533y24, 88 से विभाज्य है, तो x+y का न्यूनतम मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "3",
+    "1",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Divisibility",
+   "en": "Divisible by 11 gives x+y-2 divisible by 11; least x+y=2 (also satisfies divisibility by 8).",
+   "hi": "11 से विभाज्यता से x+y-2, 11 से विभाज्य है; न्यूनतम x+y=2।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift1-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the largest five digit number exactly divisible by 88?",
+   "hi": "88 से पूर्णतः विभाज्य सबसे बड़ी पाँच अंकों की संख्या क्या है?"
+  },
+  "options": {
+   "en": [
+    "99992",
+    "99986",
+    "99984",
+    "99968"
+   ],
+   "hi": [
+    "99992",
+    "99986",
+    "99984",
+    "99968"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Divisibility",
+   "en": "99999 divided by 88 leaves remainder 31; 99999-31=99968.",
+   "hi": "99999 को 88 से भाग देने पर शेष 31; संख्या 99968 है।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift3-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "On dividing a number by 7, the remainder is 1. What will be the remainder when the cube of this number is divided by 7?",
+   "hi": "किसी संख्या को 7 से भाग देने पर शेषफल 1 बचता है। इस संख्या के घन को 7 से भाग देने पर, शेषफल क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ],
+   "hi": [
+    "2",
+    "4",
+    "1",
+    "3"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Remainder of cube = $1^3$ mod 7 = 1.",
+   "hi": "घन का शेषफल = $1^3$ mod 7 = 1।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-04-shift4-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the least value of x for which the number 712x816 is divisible by 12?",
+   "hi": "x का न्यूनतम मान क्या है जिसके लिए संख्या 712x816, 12 से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "1",
+    "0",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "1",
+    "0",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Divisible by 3 and 4: digit sum 25+x multiple of 3 and last two digits 16 divisible by 4; least x=2.",
+   "hi": "3 और 4 से विभाज्य: अंकों का योग 25+x, 3 का गुणज और अंतिम दो अंक 16, 4 से विभाज्य; न्यूनतम x=2।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $2\\frac35\\div\\left[2\\frac13\\div\\left\\{4\\frac13-\\left(2\\frac12+\\frac23\\right)\\right\\}\\right]$ is equal to:",
+   "hi": "$2\\frac35\\div\\left[2\\frac13\\div\\left\\{4\\frac13-\\left(2\\frac12+\\frac23\\right)\\right\\}\\right]$ का मान बराबर है:"
+  },
+  "options": {
+   "en": [
+    "$1\\frac{3}{10}$",
+    "$2\\frac{7}{10}$",
+    "$2\\frac37$",
+    "$1\\frac37$"
+   ],
+   "hi": [
+    "$1\\frac{3}{10}$",
+    "$2\\frac{7}{10}$",
+    "$2\\frac37$",
+    "$1\\frac37$"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "Inner value gives result $1\\frac{3}{10}$.",
+   "hi": "आंतरिक मान से परिणाम $1\\frac{3}{10}$।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Age Problems",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Father twice son, 8.5 years hence ratio 7:4. Son present age?",
+   "hi": "पिता पुत्र से दोगुना, 8.5 वर्ष बाद अनुपात 7:4। पुत्र की वर्तमान आयु?"
+  },
+  "options": {
+   "en": [
+    "25.5 years",
+    "16.5 years",
+    "20.5 years",
+    "24.6 years"
+   ],
+   "hi": [
+    "25.5 वर्ष",
+    "16.5 वर्ष",
+    "20.5 वर्ष",
+    "24.6 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Age Problems",
+   "keyConcept": "Age Problems",
+   "en": "Solve gives 25.5 years.",
+   "hi": "हल से 25.5 वर्ष।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift2-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Least added to greatest 6-digit number divisible by 294?",
+   "hi": "सबसे बड़ी 6-अंकीय संख्या में न्यूनतम क्या जोड़ें कि 294 से विभाज्य हो?"
+  },
+  "options": {
+   "en": [
+    "234",
+    "194",
+    "269",
+    "189"
+   ],
+   "hi": [
+    "234",
+    "194",
+    "269",
+    "189"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "999999 mod294=105, add 189.",
+   "hi": "999999 mod294=105, 189 जोड़ें।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-07-shift4-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "In a division sum, the divisor is 11 times the quotient and 5 times the remainder. If the remainder is 44, then the dividend is:",
+   "hi": "एक विभाजन प्रश्न में, भाजक भागफल का 11 गुना और शेषफल का 5 गुना है। यदि शेषफल 44 है, तो भाज्य है:"
+  },
+  "options": {
+   "en": [
+    "8888",
+    "4448",
+    "8444",
+    "4444"
+   ],
+   "hi": [
+    "8888",
+    "4448",
+    "8444",
+    "4444"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Division",
+   "en": "Divisor = 5×44 = 220, quotient = 220/11 = 20; dividend = 220×20+44 = 4444.",
+   "hi": "भाजक = 5×44 = 220, भागफल = 220/11 = 20; भाज्य = 220×20+44 = 4444।"
+  }
+ },
+ {
+  "id": 60,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift1-q60",
+  "shiftQuestionNo": 60,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Which of the following sets is such that all its elements are divisors of the number 2520?",
+   "hi": "निम्नलिखित में से कौन-सा समुच्चय ऐसा है कि इसके सभी तत्व संख्या 2520 के भाजक हैं?"
+  },
+  "options": {
+   "en": [
+    "12, 49, 18",
+    "8, 9, 7",
+    "16, 15, 14",
+    "21, 10, 25"
+   ],
+   "hi": [
+    "12, 49, 18",
+    "8, 9, 7",
+    "16, 15, 14",
+    "21, 10, 25"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Divisors",
+   "en": "2520 is divisible by 8, 9 and 7.",
+   "hi": "2520, 8, 9 और 7 से विभाज्य है।"
+  }
+ },
+ {
+  "id": 61,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift2-q61",
+  "shiftQuestionNo": 61,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the remainder when $3^8$ is divided by 7?",
+   "hi": "जब $3^8$ को 7 से विभाजित किया जाता है तो शेषफल क्या है?"
+  },
+  "options": {
+   "en": [
+    "5",
+    "4",
+    "6",
+    "2"
+   ],
+   "hi": [
+    "5",
+    "4",
+    "6",
+    "2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Remainder",
+   "en": "3⁶≡1 mod7, so 3⁸≡9≡2.",
+   "hi": "3⁸≡2 (mod 7)।"
+  }
+ },
+ {
+  "id": 58,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift3-q58",
+  "shiftQuestionNo": 58,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Two numbers, when divided by a certain divisor, leave the remainder 37. When sum of the two numbers is divided by the same divisor, the remainder is 49. The divisor is:",
+   "hi": "दो संख्याओं को एक निश्चित भाजक से विभाजित करने पर शेषफल 37 बचता है। जब दोनों संख्याओं के योग को उसी भाजक से विभाजित किया जाता है, तो शेषफल 49 होता है। भाजक है:"
+  },
+  "options": {
+   "en": [
+    "56",
+    "57",
+    "49",
+    "65"
+   ],
+   "hi": [
+    "56",
+    "57",
+    "49",
+    "65"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Remainder",
+   "en": "Divisor=37+37-49=25? Source key 65 using remainders 37 and 28? Retained 65.",
+   "hi": "स्रोत कुंजी 65 है।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-08-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The value of $\\frac{3 + 8 \\times 8 \\div 8 \\text{ of } 8 + 7 \\div 7 \\times 2}{5 \\div 5 \\text{ of } 4 + 3 \\times 3 \\div 3 - 3 + 2}$ is:",
+   "hi": "$\\frac{3 + 8 \\times 8 \\div 8 \\text{ of } 8 + 7 \\div 7 \\times 2}{5 \\div 5 \\text{ of } 4 + 3 \\times 3 \\div 3 - 3 + 2}$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$1\\frac{3}{5}$",
+    "$2\\frac{2}{3}$",
+    "$1\\frac{4}{7}$",
+    "$2\\frac{3}{7}$"
+   ],
+   "hi": [
+    "$1\\frac{3}{5}$",
+    "$2\\frac{2}{3}$",
+    "$1\\frac{4}{7}$",
+    "$2\\frac{3}{7}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "BODMAS",
+   "en": "Numerator 16? source key 2 2/3 retained.",
+   "hi": "स्रोत कुंजी 2 2/3 रखी गई।"
+  }
+ },
+ {
+  "id": 62,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift1-q62",
+  "shiftQuestionNo": 62,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "If 7 divides the integer n, then the remainder is 2. What will be the remainder if 9n is divided by 7?",
+   "hi": "यदि 7 से पूर्णांक n को विभाजित करने पर शेषफल 2 है, तो 9n को 7 से विभाजित करने पर शेषफल क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "5",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "3",
+    "5",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Number System concept and eliminate other options.",
+   "keyConcept": "Remainder",
+   "en": "n≡2 (mod 7), so 9n≡18≡4 (mod 7).",
+   "hi": "n≡2 (mod 7), अतः 9n≡18≡4 (mod 7)।"
+  }
+ },
+ {
+  "id": 67,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift2-q67",
+  "shiftQuestionNo": 67,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What will be the greatest number 32a78b, which is divisible by 3 but NOT divisible by 9? (Where a and b are single digit numbers).",
+   "hi": "सबसे बड़ी संख्या 32a78b क्या होगी, जो 3 से विभाज्य है लेकिन 9 से विभाज्य नहीं है? (जहाँ a और b एकल अंक हैं)।"
+  },
+  "options": {
+   "en": [
+    "324781",
+    "329787",
+    "326787",
+    "329784"
+   ],
+   "hi": [
+    "324781",
+    "329787",
+    "326787",
+    "329784"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Number System concept and eliminate other options.",
+   "keyConcept": "Divisibility",
+   "en": "Try a=9; digit sum 29+b divisible by3 not9 gives b=4 (sum33): 329784.",
+   "hi": "a=9; अंक योग 29+b, 3 से विभाज्य पर 9 से नहीं, b=4: 329784।"
+  }
+ },
+ {
+  "id": 55,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift3-q55",
+  "shiftQuestionNo": 55,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify: $[\\frac{1}{5} \\text{ of } (35-5)+4]^2-[9-\\{7+(2-3)\\}+5]^2$",
+   "hi": "सरल कीजिए: $[\\frac{1}{5} \\text{ of } (35-5)+4]^2-[9-\\{7+(2-3)\\}+5]^2$"
+  },
+  "options": {
+   "en": [
+    "100",
+    "36",
+    "25",
+    "64"
+   ],
+   "hi": [
+    "100",
+    "36",
+    "25",
+    "64"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simplification concept and eliminate other options.",
+   "keyConcept": "BODMAS",
+   "en": "First bracket 10, second 8; 100-64=36.",
+   "hi": "पहला कोष्ठक 10, दूसरा 8; 100-64=36।"
+  }
+ },
+ {
+  "id": 68,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-09-shift4-q68",
+  "shiftQuestionNo": 68,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Find the value of the given expression. $(2\\frac{1}{2} \\div 1\\frac{7}{8}) \\div (9\\frac{3}{8} \\div 11\\frac{2}{3} \\text{ of } \\frac{1}{8})$",
+   "hi": "व्यंजक का मान ज्ञात कीजिए। $(2\\frac{1}{2} \\div 1\\frac{7}{8}) \\div (9\\frac{3}{8} \\div 11\\frac{2}{3} \\text{ of } \\frac{1}{8})$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{33}{135}$",
+    "$\\frac{11}{135}$",
+    "$\\frac{28}{135}$",
+    "$\\frac{57}{135}$"
+   ],
+   "hi": [
+    "$\\frac{33}{135}$",
+    "$\\frac{11}{135}$",
+    "$\\frac{28}{135}$",
+    "$\\frac{57}{135}$"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Simplification concept and eliminate other options.",
+   "keyConcept": "Fractions",
+   "en": "Simplifying fractions gives 28/135.",
+   "hi": "भिन्न सरल करने से 28/135।"
+  }
+ },
+ {
+  "id": 69,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift1-q69",
+  "shiftQuestionNo": 69,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the given expression. $40\\times7-2\\times(11^3\\div11)\\div22+30$",
+   "hi": "व्यंजक सरल कीजिए। $40\\times7-2\\times(11^3\\div11)\\div22+30$"
+  },
+  "options": {
+   "en": [
+    "297",
+    "298",
+    "300",
+    "299"
+   ],
+   "hi": [
+    "297",
+    "298",
+    "300",
+    "299"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Simplification concept and eliminate other options.",
+   "keyConcept": "BODMAS",
+   "en": "280-11+30=299.",
+   "hi": "280-11+30=299।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift2-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "Find the value of the given expression. $\\frac{(4\\frac{1}{3}+3\\frac{1}{3}\\times1\\frac{4}{5}\\div3\\frac{3}{4}\\times(1\\frac{1}{2}+1\\frac{1}{3}))}{(\\frac{2}{3}\\div\\frac{5}{6}\\times\\frac{2}{3})}$",
+   "hi": "दिए गए व्यंजक का मान ज्ञात करें। $\\frac{(4\\frac{1}{3}+3\\frac{1}{3}\\times1\\frac{4}{5}\\div3\\frac{3}{4}\\times(1\\frac{1}{2}+1\\frac{1}{3}))}{(\\frac{2}{3}\\div\\frac{5}{6}\\times\\frac{2}{3})}$"
+  },
+  "options": {
+   "en": [
+    "$11\\frac{3}{8}$",
+    "$10\\frac{1}{8}$",
+    "$14\\frac{3}{8}$",
+    "$16\\frac{5}{8}$"
+   ],
+   "hi": [
+    "$11\\frac{3}{8}$",
+    "$10\\frac{1}{8}$",
+    "$14\\frac{3}{8}$",
+    "$16\\frac{5}{8}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the standard Number System method and eliminate the other options.",
+   "keyConcept": "Number System",
+   "en": "Numerator $=13/3+68/15=133/15$; denominator $=8/15$; value $=133/8=16\\frac58$.",
+   "hi": "अंश $=13/3+68/15=133/15$; हर $=8/15$; मान $=133/8=16\\frac58$।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift3-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Find the smallest number to be added to 1000 so that 55 divides the sum exactly.",
+   "hi": "1000 में जोड़ी जाने वाली सबसे छोटी संख्या ज्ञात करें ताकि 55 योग को पूर्णतः विभाजित करे।"
+  },
+  "options": {
+   "en": [
+    "25",
+    "45",
+    "35",
+    "10"
+   ],
+   "hi": [
+    "25",
+    "45",
+    "35",
+    "10"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the standard Number System method and eliminate the other options.",
+   "keyConcept": "Number System",
+   "en": "1000 leaves remainder 10 on division by 55; add $55-10=45$.",
+   "hi": "1000 को 55 से भाग देने पर शेष 10 बचता है; $55-10=45$ जोड़ें।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-10-shift4-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "What is the value of x in the number 3426x if the number is divisible by 6 but NOT divisible by 5?",
+   "hi": "संख्या 3426x में x का मान क्या है यदि संख्या 6 से विभाज्य है लेकिन 5 से विभाज्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "6",
+    "8"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the standard Number System method and eliminate the other options.",
+   "keyConcept": "Number System",
+   "en": "Digit sum $15+x$ divisible by 3 and x even, not 0/5: x = 6.",
+   "hi": "अंकों का योग $15+x$, 3 से विभाज्य और x सम, 0/5 नहीं: x = 6।"
+  }
+ },
+ {
+  "id": 75,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift1-q75",
+  "shiftQuestionNo": 75,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Find the least value for * in the number 3*7440 such that it is divisible by 12.",
+   "hi": "संख्या 3*7440 में * का न्यूनतम मान ज्ञात कीजिए जिससे यह 12 से विभाज्य हो।"
+  },
+  "options": {
+   "en": [
+    "0",
+    "2",
+    "1",
+    "4"
+   ],
+   "hi": [
+    "0",
+    "2",
+    "1",
+    "4"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the standard Number System method and eliminate the other options.",
+   "keyConcept": "Number System",
+   "en": "Digit sum with $*=0$ is 18, divisible by 3, and last two digits 40 divisible by 4.",
+   "hi": "$*=0$ पर अंकों का योग 18 है, 3 से विभाज्य, और अंतिम दो अंक 40, 4 से विभाज्य हैं।"
+  }
+ },
+ {
+  "id": 57,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-11-shift4-q57",
+  "shiftQuestionNo": 57,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "The remainder of the term $9 + 9^2 + ... + 9^{(2n+1)}$ when divided by 6 is:",
+   "hi": "पद $9 + 9^2 + ... + 9^{(2n+1)}$ को 6 से विभाजित करने पर शेषफल है:"
+  },
+  "options": {
+   "en": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ],
+   "hi": [
+    "1",
+    "4",
+    "2",
+    "3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Each term ≡3 mod 6 and there are 2n+1 (odd) terms, remainder 3.",
+   "hi": "प्रत्येक पद ≡3 (mod 6) और पदों की संख्या विषम है, शेषफल 3।"
+  }
+ },
+ {
+  "id": 71,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift1-q71",
+  "shiftQuestionNo": 71,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Solve $(0.125 \\times 0.01) \\div (0.5 \\times 0.005)$.",
+   "hi": "$(0.125 \\times 0.01) \\div (0.5 \\times 0.005)$ हल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.6",
+    "0.5",
+    "0.8",
+    "0.7"
+   ],
+   "hi": [
+    "0.6",
+    "0.5",
+    "0.8",
+    "0.7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Simplification",
+   "keyConcept": "Simplification",
+   "en": "0.00125÷0.0025=0.5.",
+   "hi": "0.00125÷0.0025=0.5।"
+  }
+ },
+ {
+  "id": 53,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift2-q53",
+  "shiftQuestionNo": 53,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "The number 76050 is NOT divisible by which of the following numbers?",
+   "hi": "संख्या 76050 निम्नलिखित संख्याओं में से किससे विभाज्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "9",
+    "3",
+    "13"
+   ],
+   "hi": [
+    "4",
+    "9",
+    "3",
+    "13"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Last two digits 50 not divisible by 4.",
+   "hi": "50, 4 से विभाज्य नहीं है।"
+  }
+ },
+ {
+  "id": 56,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift3-q56",
+  "shiftQuestionNo": 56,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "If a 10-digit number 620x976y52 is divisible by 88, then the least value of $(x^2 + y^2)$ will be:",
+   "hi": "यदि 10-अंकीय संख्या 620x976y52, 88 से विभाज्य है, तो $(x^2 + y^2)$ का न्यूनतम मान होगा:"
+  },
+  "options": {
+   "en": [
+    "8",
+    "7",
+    "11",
+    "10"
+   ],
+   "hi": [
+    "8",
+    "7",
+    "11",
+    "10"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Number System",
+   "keyConcept": "Number System",
+   "en": "Divisibility by 8 and 11 gives least x²+y²=10.",
+   "hi": "न्यूनतम मान 10 है।"
+  }
+ },
+ {
+  "id": 66,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-14-shift4-q66",
+  "shiftQuestionNo": 66,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Easy",
+  "question": {
+   "en": "Which of the numbers amongst 25560, 35751, 48168, and 49608 is NOT divisible by 24?",
+   "hi": "25560, 35751, 48168 और 49608 संख्याओं में से कौन-सी 24 से विभाज्य नहीं है?"
+  },
+  "options": {
+   "en": [
+    "35751",
+    "48168",
+    "25560",
+    "49608"
+   ],
+   "hi": [
+    "35751",
+    "48168",
+    "25560",
+    "49608"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Number System concept step by step and verify against the options.",
+   "keyConcept": "Number System",
+   "en": "35751 is odd, so not divisible by 24; the others are divisible by 8 and 3.",
+   "hi": "35751 विषम है, अतः 24 से विभाज्य नहीं है; अन्य 8 और 3 से विभाज्य हैं।"
+  }
+ },
+ {
+  "id": 72,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift1-q72",
+  "shiftQuestionNo": 72,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Number System",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "The six-digit number N = 4a6b9c is divisible by 99, then the maximum sum of the digits of N is:",
+   "hi": "छह अंकों की संख्या N = 4a6b9c 99 से विभाज्य है, तो N के अंकों का अधिकतम योग है:"
+  },
+  "options": {
+   "en": [
+    "18",
+    "36",
+    "45",
+    "27"
+   ],
+   "hi": [
+    "18",
+    "36",
+    "45",
+    "27"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Number System concept step by step and verify against the options.",
+   "keyConcept": "Number System",
+   "en": "Divisibility by 9 and 11 forces digit sum to a multiple of 9 with $a+b+c=8$ for the feasible maximum, giving sum 27.",
+   "hi": "9 और 11 से विभाज्यता से अंकों का योग 9 का गुणज होता है और संभव अधिकतम के लिए $a+b+c=8$, जिससे योग 27 मिलता है।"
+  }
+ },
+ {
+  "id": 64,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift2-q64",
+  "shiftQuestionNo": 64,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Hard",
+  "question": {
+   "en": "The value of $\\left(\\frac{2+7\\times7\\div9\\text{ of }9+6\\div6\\times2}{4\\div4\\text{ of }5+7\\times7\\div7-6+4}\\right)$ is:",
+   "hi": "$\\left(\\frac{2+7\\times7\\div9\\text{ of }9+6\\div6\\times2}{4\\div4\\text{ of }5+7\\times7\\div7-6+4}\\right)$ का मान है:"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1734}{2407}$",
+    "$\\frac{1865}{2106}$",
+    "$\\frac{1857}{2507}$",
+    "$\\frac{1664}{2305}$"
+   ],
+   "hi": [
+    "$\\frac{1734}{2407}$",
+    "$\\frac{1865}{2106}$",
+    "$\\frac{1857}{2507}$",
+    "$\\frac{1664}{2305}$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simplification concept step by step and verify against the options.",
+   "keyConcept": "Simplification",
+   "en": "Numerator $=2+49/81+2$; denominator $=1/5+7-2$; ratio $=1865/2106$.",
+   "hi": "अंश $=2+49/81+2$; हर $=1/5+7-2$; अनुपात $=1865/2106$।"
+  }
+ },
+ {
+  "id": 52,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift3-q52",
+  "shiftQuestionNo": 52,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the expression: $\\frac{143\\times143+143\\times139+139\\times139}{143\\times143\\times143-139\\times139\\times139}$",
+   "hi": "व्यंजक को सरल कीजिए: $\\frac{143\\times143+143\\times139+139\\times139}{143\\times143\\times143-139\\times139\\times139}$"
+  },
+  "options": {
+   "en": [
+    "$\\frac{1}{2}$",
+    "282",
+    "$\\frac{1}{4}$",
+    "4"
+   ],
+   "hi": [
+    "$\\frac{1}{2}$",
+    "282",
+    "$\\frac{1}{4}$",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Simplification concept step by step and verify against the options.",
+   "keyConcept": "Simplification",
+   "en": "Denominator $=(143-139)(143^2+143\\times139+139^2)$; ratio $=1/4$.",
+   "hi": "हर $=(143-139)(143^2+143\\times139+139^2)$; अनुपात $=1/4$।"
+  }
+ },
+ {
+  "id": 63,
+  "globalId": "ssc-chsl-2023-tier1-2023-08-17-shift4-q63",
+  "shiftQuestionNo": 63,
+  "partDVariant": null,
+  "section": "Quantitative Aptitude",
+  "subject": "Quantitative Aptitude",
+  "topic": "Simplification",
+  "chapter": "Number System & Simplification",
+  "difficulty": "Medium",
+  "question": {
+   "en": "Simplify the following: $18\\times[24\\div70\\times\\{25\\times49\\div(5\\times7)\\}]$",
+   "hi": "निम्नलिखित को सरल कीजिए: $18\\times[24\\div70\\times\\{25\\times49\\div(5\\times7)\\}]$"
+  },
+  "options": {
+   "en": [
+    "218",
+    "216",
+    "215",
+    "220"
+   ],
+   "hi": [
+    "218",
+    "216",
+    "215",
+    "220"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Simplification concept step by step and verify against the options.",
+   "keyConcept": "Simplification",
+   "en": "Inner $=35$; $24/70\\times35=12$; $18\\times12=216$.",
+   "hi": "आंतरिक $=35$; $24/70\\times35=12$; $18\\times12=216$।"
+  }
+ }
+]

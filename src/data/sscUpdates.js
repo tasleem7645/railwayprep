@@ -171,7 +171,7 @@ export const SSC_UPDATES = [
       { label: 'Answer key & result', value: 'After the exam ends — no official date yet', status: 'expected' },
     ],
     faqs: [],
-    funnel: { mockHref: '/ssc-chsl', mockLabel: 'SSC CHSL mock tests — 886 tests (151 free)', checkerRoute: 'tools/ssc-chsl-answer-key-calculator' },
+    funnel: { mockHref: '/ssc-chsl', mockLabel: 'SSC CHSL mock tests — 1,261 tests (205 free)', checkerRoute: 'tools/ssc-chsl-answer-key-calculator' },
   },
   {
     id: 'ssc-cgl-tier1-result-awaited-2026',
