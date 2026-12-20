@@ -9,7 +9,7 @@ import BreadcrumbBar from './components/navigation/BreadcrumbBar';
 const SidePanel = lazyWithRetry(() => import('./components/SidePanel'), lazy);
 const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo'), lazy);
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
-import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences } from './utils/examPreferences';
+import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, prefIdToMockExamKey } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
@@ -701,7 +701,8 @@ export default function App() {
         };
       }
     }
-    return mapTrackKeyToNestedState(null);
+    const prefKey = prefIdToMockExamKey(loadExamPreferences()[0]);
+    return prefKey ? normalizeSelection({ examKey: prefKey }) : mapTrackKeyToNestedState(null);
   });
 
   const handleNestedSelectionChange = (nextSel) => {
@@ -2875,6 +2876,7 @@ export default function App() {
           {activeTab === 'mock-tests' && (
             <TestSeriesExplorer
               railwayTests={railwayTests}
+              examPreferences={examPreferences}
               selection={nestedTestSelection}
               onChangeSelection={handleNestedSelectionChange}
               getTestAccess={getTestAccess}

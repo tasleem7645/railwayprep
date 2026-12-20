@@ -58,6 +58,45 @@ export function examById(id) {
   return EXAM_CATALOG.find((e) => e.id === id) || null;
 }
 
+const PREF_TO_MOCK_EXAM_KEY = {
+  'rrb-alp': 'alp',
+  'rrb-ntpc-grad': 'ntpc-grad',
+  'rrb-ntpc-ug': 'ntpc-ug',
+  'rrb-group-d': 'groupd',
+  'rrb-technician': 'tech3',
+  'rrb-je': 'je',
+  'rrb-rpf': 'rpf',
+  'ssc-gd': 'ssc-gd',
+  'ssc-mts': 'ssc-mts',
+  'ssc-cgl': 'ssc-cgl',
+  'ssc-chsl': 'ssc-chsl',
+  'ssc-delhi-police': 'ssc-dp-constable',
+  'ssc-dp-constable': 'ssc-dp-constable',
+  'ssc-selection-post': 'ssc-selection-post',
+  'ssc-stenographer': 'ssc-stenographer',
+  'ssc-je': 'ssc-je',
+  'ssc-si-dp-capf': 'ssc-si-dp-capf',
+  'ssc-jht': 'ssc-jht',
+  'ssc-dp-head-constable': 'ssc-dp-head-constable',
+  'ssc-dp-driver': 'ssc-dp-driver',
+};
+
+export function prefIdToMockExamKey(prefId) {
+  return PREF_TO_MOCK_EXAM_KEY[String(prefId || '').trim()] || null;
+}
+
+export function prefIdToHomeCardId(prefId) {
+  const id = String(prefId || '').trim();
+  if (id === 'rrb-alp') return 'alp';
+  if (id === 'rrb-ntpc-grad') return 'ntpc-grad';
+  if (id === 'rrb-ntpc-ug') return 'ntpc-ug';
+  if (id === 'rrb-group-d') return 'groupd';
+  if (id === 'rrb-technician') return 'technician';
+  if (id === 'rrb-je' || id === 'rrb-rpf') return 'rpf-je';
+  if (id === 'ssc-delhi-police') return 'ssc-dp-constable';
+  return id;
+}
+
 // Migrate the old single-goal storage into a one-item preference list.
 function migrateLegacyGoal() {
   try {

@@ -30,6 +30,12 @@ import {
   buildAnnotatedCatalog,
   normalizeSelection,
 } from '../utils/testSeriesHierarchy';
+import {
+  EXAM_BOARDS,
+  EXAM_CATALOG,
+  prefIdToMockExamKey,
+  saveExamPreferences,
+} from '../utils/examPreferences';
 
 const JE_CBT2_BRANCHES = [
   { key: 'civil', name: 'Civil Engineering' },
@@ -70,6 +76,7 @@ const pillCls = (active) =>
 
 export default function TestSeriesExplorer({
   railwayTests = [],
+  examPreferences = [],
   selection = null,
   onChangeSelection,
   getTestAccess,
@@ -98,6 +105,9 @@ export default function TestSeriesExplorer({
   const [participantsCounts, setParticipantsCounts] = useState({});
   const fetchedCountIdsRef = useRef(new Set());
   const [customTests, setCustomTests] = useState([]);
+  const [showAllExamGroups, setShowAllExamGroups] = useState(false);
+  const [showExamPrefEditor, setShowExamPrefEditor] = useState(false);
+  const [prefEditorBoard, setPrefEditorBoard] = useState('Railway (RRB)');
 
   const currentSel = useMemo(() => normalizeSelection(selection), [selection]);
   const updateSel = (patch, { scroll = false } = {}) => {
@@ -418,6 +428,35 @@ export default function TestSeriesExplorer({
   const selectedYearObj = yearOptions.find((y) => y.key === effectiveYearKey) || null;
   const annualPrice = MONETIZATION_CONFIG.payments?.plans?.pass_pro_annual?.price || 99;
 
+  // Map user's chosen examPreferences to EXAM_CATALOG_DEFS keys (preserving order).
+  const pinnedExams = useMemo(() => {
+    if (!Array.isArray(examPreferences) || !examPreferences.length) return [];
+    const seen = new Set();
+    const list = [];
+    for (const prefId of examPreferences) {
+      const key = prefIdToMockExamKey(prefId);
+      if (!key || seen.has(key)) continue;
+      const def = EXAM_CATALOG_DEFS.find((e) => e.key === key);
+      if (def) {
+        seen.add(key);
+        list.push(def);
+      }
+    }
+    return list;
+  }, [examPreferences]);
+
+  const isActiveExamPinned = pinnedExams.some((e) => e.key === effectiveExam?.key);
+  const shouldShowAllExamGroups =
+    pinnedExams.length === 0 || showAllExamGroups || !isActiveExamPinned;
+
+  const togglePrefExam = (prefId) => {
+    const cur = Array.isArray(examPreferences) ? examPreferences : [];
+    const next = cur.includes(prefId)
+      ? cur.filter((id) => id !== prefId)
+      : [...cur, prefId];
+    saveExamPreferences(next);
+  };
+
   // Railway and SSC exams are separate sections (user rule 2026-12-17):
   // same flow/design, but the two boards' lists never mix.
   const examGroups = [
@@ -520,7 +559,85 @@ export default function TestSeriesExplorer({
                   Exam
                 </span>
                 <div className="flex-1 min-w-0 space-y-2">
-                  {examGroups.map((group) => (
+                  {pinnedExams.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pb-1.5 border-b border-[#E2E8F0] dark:border-[#252B3B]">
+                      <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] sm:mr-1">
+                        My Exams
+                      </span>
+                      {pinnedExams.map(renderExamPill)}
+                      <button
+                        type="button"
+                        onClick={() => setShowExamPrefEditor((v) => !v)}
+                        className="min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold border border-dashed border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#CBD5E1] hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C] cursor-pointer transition-colors"
+                      >
+                        {showExamPrefEditor ? 'Done' : 'Edit'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowAllExamGroups((v) => !v)}
+                        className="min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+                      >
+                        {shouldShowAllExamGroups ? 'Hide Other Exams' : `+ All Exams (${EXAM_CATALOG_DEFS.length})`}
+                      </button>
+                    </div>
+                  )}
+
+                  {pinnedExams.length === 0 && (
+                    <div className="flex items-center justify-between gap-2 pb-1">
+                      <span className="text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+                        Showing all exams — pin only the ones you prepare for:
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setShowExamPrefEditor((v) => !v)}
+                        className="min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40 cursor-pointer shrink-0"
+                      >
+                        {showExamPrefEditor ? 'Close' : 'Pin My Exams'}
+                      </button>
+                    </div>
+                  )}
+
+                  {showExamPrefEditor && (
+                    <div className="rounded-lg border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF]/60 dark:bg-[#1A1512] p-2.5 space-y-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {EXAM_BOARDS.filter((b) => b !== 'Other Exams').map((board) => (
+                          <button
+                            key={board}
+                            type="button"
+                            onClick={() => setPrefEditorBoard(board)}
+                            className={`px-2.5 py-1 rounded-md text-[10.5px] font-extrabold cursor-pointer transition ${
+                              prefEditorBoard === board
+                                ? 'bg-[#181B22] text-white dark:bg-[#EA580C]'
+                                : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border border-[#DFE3E8] dark:border-[#252B3B]'
+                            }`}
+                          >
+                            {board}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {EXAM_CATALOG.filter((item) => item.board === prefEditorBoard && prefIdToMockExamKey(item.id)).map((item) => {
+                          const checked = Array.isArray(examPreferences) && examPreferences.includes(item.id);
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => togglePrefExam(item.id)}
+                              className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer transition ${
+                                checked
+                                  ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                  : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                              }`}
+                            >
+                              {checked ? '✓ ' : '+ '}{item.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {shouldShowAllExamGroups && examGroups.map((group) => (
                     <div key={group.label} className="flex flex-wrap items-center gap-1.5">
                       <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:mr-1">
                         {group.label}

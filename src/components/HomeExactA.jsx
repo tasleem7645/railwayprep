@@ -38,6 +38,13 @@ import {
   DEFAULT_LEADERBOARD_REWARDS_CONFIG,
   formatLeaderboardCycleTag,
 } from '../utils/leaderboardRewardsConfig';
+import {
+  EXAM_BOARDS,
+  EXAM_CATALOG,
+  examById,
+  prefIdToHomeCardId,
+  saveExamPreferences,
+} from '../utils/examPreferences';
 import { getLightCardBadgeClass } from '../utils/promoBadges';
 import { NtpcHomeStrip } from './NtpcExamWindow';
 
@@ -78,6 +85,7 @@ function classifySubjectBucket(rawName = '') {
 export default function HomeExactA({
   selectedGoal,
   onSelectGoal,
+  examPreferences = [],
   attemptSummaries = [],
   railwayTests = [],
   savedSession = null,
@@ -97,6 +105,10 @@ export default function HomeExactA({
   const [quickAnswerUrl, setQuickAnswerUrl] = useState('');
   const [activeSlide, setActiveSlide] = useState(0);
   const [slidePaused, setSlidePaused] = useState(false);
+  const [showAllExams, setShowAllExams] = useState(false);
+  const [showPrefEditor, setShowPrefEditor] = useState(false);
+  const [prefBoardTab, setPrefBoardTab] = useState('Railway (RRB)');
+  const [guestBoardTab, setGuestBoardTab] = useState('railway');
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [cmsHome, setCmsHome] = useState({
     announcement: '',
@@ -600,7 +612,62 @@ export default function HomeExactA({
     },
   ];
 
-  const popularTests = FEATURED_HOME_TESTS.slice(0, 4);
+  const activePrefIds = Array.isArray(examPreferences) ? examPreferences : [];
+  const allExamCardsById = {};
+  for (const c of examCards) allExamCardsById[c.id] = { ...c, boardType: 'railway' };
+  for (const c of sscExamCards) allExamCardsById[c.id] = { ...c, boardType: 'ssc' };
+
+  const personalizedExamCards = (() => {
+    if (!activePrefIds.length) return [];
+    const seen = new Set();
+    const out = [];
+    for (const prefId of activePrefIds) {
+      const cardId = prefIdToHomeCardId(prefId);
+      if (cardId && allExamCardsById[cardId] && !seen.has(cardId)) {
+        seen.add(cardId);
+        out.push(allExamCardsById[cardId]);
+        continue;
+      }
+      const meta = examById(prefId);
+      if (meta && !seen.has(prefId)) {
+        seen.add(prefId);
+        out.push({
+          id: meta.id,
+          title: meta.label,
+          sub: meta.sub,
+          pill: meta.board === 'SSC' ? 'SSC Tool' : 'Answer Key',
+          pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+          meta: meta.mockSearch ? 'Mock Series & PYQs' : 'Free Answer Key Checker & Guide',
+          boardType: meta.board === 'SSC' ? 'ssc' : 'other',
+          action: () => openAction(meta.landing || meta.checker),
+        });
+      }
+    }
+    return out;
+  })();
+
+  const toggleHomeExamPref = (prefId) => {
+    const next = activePrefIds.includes(prefId)
+      ? activePrefIds.filter((id) => id !== prefId)
+      : [...activePrefIds, prefId];
+    saveExamPreferences(next);
+  };
+
+  const popularTests = useMemo(() => {
+    if (!activePrefIds.length) return FEATURED_HOME_TESTS.slice(0, 4);
+    const wanted = activePrefIds.map((p) => prefIdToHomeCardId(p) || p);
+    const score = (t) => {
+      const hay = `${t.id || ''} ${t.exam || ''} ${t.title || ''}`.toLowerCase();
+      for (const w of wanted) {
+        const token = w.replace(/-/g, ' ');
+        if (hay.includes(w) || hay.includes(token)) return 0;
+        if (w.startsWith('ntpc') && hay.includes('ntpc')) return 0;
+        if (w === 'groupd' && hay.includes('group d')) return 0;
+      }
+      return 1;
+    };
+    return [...FEATURED_HOME_TESTS].sort((a, b) => score(a) - score(b)).slice(0, 4);
+  }, [activePrefIds]);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-6 space-y-6">
@@ -1010,46 +1077,103 @@ export default function HomeExactA({
         </div>
       </section>
 
-      {/* 5. Target Railway Exams + Popular Free Mock Tests */}
+      {/* 5. Personalized Target Exams + Popular Free Mock Tests */}
       <section ref={liveCatalogRef} aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Target className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Target className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
             <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-              Target Railway Exams
+              {personalizedExamCards.length > 0
+                ? `My Target Exams (${personalizedExamCards.length})`
+                : 'Choose Your Target Exams'}
             </h2>
+            {personalizedExamCards.length > 0 && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+                Custom
+              </span>
+            )}
           </div>
-          <button
-            type="button"
-            onClick={() => openAction('mock-tests')}
-            className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
-          >
-            View All Railway Exams →
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowPrefEditor((v) => !v)}
+              className="min-h-[34px] px-3 rounded-lg text-[12px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] hover:text-[#C24E0A] dark:hover:text-[#FB923C] cursor-pointer transition"
+            >
+              {showPrefEditor ? 'Done' : personalizedExamCards.length > 0 ? 'Edit My Exams' : 'Customize Exams'}
+            </button>
+            <button
+              type="button"
+              onClick={() => openAction('mock-tests')}
+              className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+            >
+              All Mocks →
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {examCards.map((card) => {
-            const isSelected =
-              selectedGoal &&
-              ((card.id === 'alp' && selectedGoal.includes('ALP')) ||
-                (card.id.startsWith('ntpc') && selectedGoal.includes('NTPC')) ||
-                (card.id === 'groupd' && selectedGoal.includes('Group D')) ||
-                (card.id === 'technician' && selectedGoal.includes('Technician')) ||
-                (card.id === 'rpf-je' && (selectedGoal.includes('JE') || selectedGoal.includes('RPF'))));
+        {/* Inline 1-Tap Exam Preference Picker (always shown for new guests when toggled or compact strip below) */}
+        {(showPrefEditor || personalizedExamCards.length === 0) && (
+          <div className="bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#EA580C]/40 rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[12.5px] font-semibold text-[#334155] dark:text-[#CBD5E1]">
+                {personalizedExamCards.length === 0
+                  ? 'Select only the exams you prepare for — your homepage will stay clean & custom (no login needed).'
+                  : 'Add or remove exams from your personalized dashboard:'}
+              </p>
+              <div className="flex items-center gap-1.5">
+                {EXAM_BOARDS.map((board) => (
+                  <button
+                    key={board}
+                    type="button"
+                    onClick={() => setPrefBoardTab(board)}
+                    className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-bold cursor-pointer transition ${
+                      prefBoardTab === board
+                        ? 'bg-[#181B22] text-white dark:bg-[#EA580C]'
+                        : 'bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#475569] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B]'
+                    }`}
+                  >
+                    {board === 'Railway (RRB)' ? 'Railway' : board === 'Other Exams' ? 'Other' : board}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {EXAM_CATALOG.filter((item) => item.board === prefBoardTab).map((item) => {
+                const picked = activePrefIds.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => toggleHomeExamPref(item.id)}
+                    className={`min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-bold border cursor-pointer transition ${
+                      picked
+                        ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
+                        : 'bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                    }`}
+                  >
+                    {picked ? '✓ ' : '+ '}{item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
-            return (
+        {/* Personalized Selected Exams Grid */}
+        {personalizedExamCards.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {personalizedExamCards.map((card) => (
               <button
                 key={card.id}
                 type="button"
                 onClick={() => {
-                  onSelectGoal?.(card.goal);
+                  if (card.goal) onSelectGoal?.(card.goal);
                   card.action();
                 }}
                 className={`text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 ${
-                  isSelected
-                    ? 'border-[#EA580C] ring-1 ring-[#EA580C]/20'
-                    : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                  card.boardType === 'ssc'
+                    ? 'border-[#DDD6FE] dark:border-violet-800/60 hover:border-[#7C3AED]'
+                    : 'border-[#EA580C]/50 hover:border-[#EA580C]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -1073,11 +1197,91 @@ export default function HomeExactA({
                   <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
                 </div>
               </button>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : (
+          /* First-time Guest: Clean Tabbed View (Railway OR SSC — never dump 18 cards at once) */
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setGuestBoardTab('railway')}
+                className={`min-h-[36px] px-4 rounded-xl text-[12.5px] font-extrabold border cursor-pointer transition ${
+                  guestBoardTab === 'railway'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                    : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B]'
+                }`}
+              >
+                Railway (RRB) ({examCards.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setGuestBoardTab('ssc')}
+                className={`min-h-[36px] px-4 rounded-xl text-[12.5px] font-extrabold border cursor-pointer transition ${
+                  guestBoardTab === 'ssc'
+                    ? 'bg-[#7C3AED] text-white border-[#7C3AED]'
+                    : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B]'
+                }`}
+              >
+                SSC Exams ({sscExamCards.length})
+              </button>
+            </div>
 
-        {/* Popular Free Demo Mock Tests (1-click instant start) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {(guestBoardTab === 'railway' ? examCards : sscExamCards).map((card) => {
+                const isSelected =
+                  guestBoardTab === 'railway' &&
+                  selectedGoal &&
+                  ((card.id === 'alp' && selectedGoal.includes('ALP')) ||
+                    (card.id.startsWith('ntpc') && selectedGoal.includes('NTPC')) ||
+                    (card.id === 'groupd' && selectedGoal.includes('Group D')) ||
+                    (card.id === 'technician' && selectedGoal.includes('Technician')) ||
+                    (card.id === 'rpf-je' && (selectedGoal.includes('JE') || selectedGoal.includes('RPF'))));
+
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => {
+                      if (card.goal) onSelectGoal?.(card.goal);
+                      card.action();
+                    }}
+                    className={`text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 ${
+                      isSelected
+                        ? 'border-[#EA580C] ring-1 ring-[#EA580C]/20'
+                        : guestBoardTab === 'ssc'
+                          ? 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#7C3AED]/60'
+                          : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                          {card.title}
+                        </div>
+                        <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                          {card.sub}
+                        </div>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                        {card.pill}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
+                      <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
+                        {card.meta}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Popular Free Demo Mock Tests (1-click instant start, prioritized by user exams) */}
         <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
@@ -1091,7 +1295,7 @@ export default function HomeExactA({
               onClick={() => openAction('mock-tests')}
               className="text-[12px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
             >
-              Browse All 8,300+ →
+              Browse All {TEST_COUNT_LABEL} →
             </button>
           </div>
 
@@ -1129,51 +1333,110 @@ export default function HomeExactA({
             })}
           </div>
         </div>
-      </section>
 
-      {/* 5a. SSC Exams — separate labeled section, same card design */}
-      <section aria-label="SSC Exams" className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Target className="w-4 h-4 text-[#7C3AED]" aria-hidden="true" />
-          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-            SSC Exams
-          </h2>
-          <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50">
-            Separate Section
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {sscExamCards.map((card) => (
+        {/* Collapsible Full Directory Toggle (for personalized users who want to explore other exams) */}
+        {personalizedExamCards.length > 0 && (
+          <div className="space-y-4">
             <button
-              key={card.id}
               type="button"
-              onClick={card.action}
-              className="text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#7C3AED]/60"
+              onClick={() => setShowAllExams((v) => !v)}
+              className="w-full min-h-[42px] px-4 py-2.5 rounded-xl border border-dashed border-[#CBD5E1] dark:border-[#334155] bg-white/70 dark:bg-[#141822]/70 hover:border-[#EA580C] text-[12.5px] font-bold text-[#334155] dark:text-[#CBD5E1] flex items-center justify-between cursor-pointer transition"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                    {card.title}
+              <span>
+                {showAllExams
+                  ? 'Hide Other Railway & SSC Exams'
+                  : `Browse All Railway (${examCards.length}) & SSC (${sscExamCards.length}) Exams`}
+              </span>
+              <span className="text-[#EA580C]">{showAllExams ? '▲' : '▼'}</span>
+            </button>
+
+            {showAllExams && (
+              <div className="space-y-5 pt-1">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                      Railway (RRB) Exams
+                    </h3>
                   </div>
-                  <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
-                    {card.sub}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    {examCards.map((card) => (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectGoal?.(card.goal);
+                          card.action();
+                        }}
+                        className="text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                              {card.title}
+                            </div>
+                            <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                              {card.sub}
+                            </div>
+                          </div>
+                          <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                            {card.pill}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
+                          <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
+                            {card.meta}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                        </div>
+                      </button>
+                    ))}
                   </div>
                 </div>
-                <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
-                  {card.pill}
-                </span>
-              </div>
 
-              <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
-                <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
-                  {card.meta}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                      SSC Exams
+                    </h3>
+                    <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/50">
+                      Separate Section
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    {sscExamCards.map((card) => (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={card.action}
+                        className="text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#7C3AED]/60"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                              {card.title}
+                            </div>
+                            <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                              {card.sub}
+                            </div>
+                          </div>
+                          <span className={`px-2 py-0.5 rounded-md text-[10.5px] font-bold border shrink-0 ${card.pillClass}`}>
+                            {card.pill}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#232938]">
+                          <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
+                            {card.meta}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </button>
-          ))}
-        </div>
+            )}
+          </div>
+        )}
       </section>
 
       {/* 5b. Live Topper Leaderboard & Wallet Cash Spotlight */}
