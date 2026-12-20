@@ -93,7 +93,7 @@ export default function HomeExactA({
   selectedGoal,
   onSelectGoal,
   examPreferences = [],
-  attemptSummaries = [],
+  attemptSummaries = {},
   railwayTests = [],
   savedSession = null,
   savedSessions = [],
@@ -232,7 +232,9 @@ export default function HomeExactA({
   const progressData = useMemo(() => {
     const pyqState = loadPyqProgress();
     const pyqList = Object.values(pyqState?.attempts || {});
-    const attempts = Array.isArray(attemptSummaries) ? attemptSummaries : [];
+    const attempts = Array.isArray(attemptSummaries)
+      ? attemptSummaries
+      : Object.values(attemptSummaries || {}).filter(Boolean);
 
     const buckets = {
       math: { correct: 0, total: 0 },
@@ -1434,6 +1436,44 @@ export default function HomeExactA({
                 );
               })}
             </div>
+
+            {/* Cross-Exam Common Topics Strip (only when user prepares for BOTH RRB & SSC) */}
+            {needsRrbUpdates && needsSscUpdates && activeFocusedId === 'all' && (
+              <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="min-w-0 space-y-0.5">
+                  <div className="text-[13px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <Layers className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] shrink-0" aria-hidden="true" />
+                    <span>Common High-Weightage Topics (RRB + SSC)</span>
+                  </div>
+                  <p className="text-[12px] text-[#5B6570] dark:text-[#94A3B8]">
+                    Quant, Reasoning, Static GK &amp; General Science — study once and score across both boards.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => openAction('pyq-explorer')}
+                    className="min-h-[34px] px-3 rounded-lg text-[11.5px] font-bold bg-[#181B22] hover:bg-[#0F172A] text-white dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] cursor-pointer transition"
+                  >
+                    Topic PYQs →
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAction('daily-quiz')}
+                    className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                  >
+                    Daily Quiz
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAction('free-pdfs')}
+                    className="min-h-[34px] px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition"
+                  >
+                    Formula PDFs
+                  </button>
+                </div>
+              </div>
+            )}
 
             {/* Filtered Official Updates Strip (STRICTLY for user's chosen/focused exams) */}
             {filteredExamUpdates.length > 0 && (

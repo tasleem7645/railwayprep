@@ -335,6 +335,14 @@ export default function TestSeriesExplorer({
     return scopedItems;
   }, [effectiveStage, effectiveModeKey, tradeItems.length, tradeModeItems, effectiveTradeKey, fullItems, subjectFilterItems, effectiveSectionKey, scopedItems]);
 
+  const pausedTestIds = useMemo(() => {
+    const set = new Set();
+    for (const s of Array.isArray(savedSessions) ? savedSessions : []) {
+      if (s?.testId) set.add(s.testId);
+    }
+    return set;
+  }, [savedSessions]);
+
   const displayedItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return baseContentItems.filter(({ test }) => {
@@ -343,6 +351,10 @@ export default function TestSeriesExplorer({
         if (acc !== 'open' && !isGuestDemoTest?.(test)) return false;
       } else if (statusFilter === 'attempted') {
         if (!attemptSummaries?.[test.id]) return false;
+      } else if (statusFilter === 'pending') {
+        if (attemptSummaries?.[test.id] || pausedTestIds.has(test.id)) return false;
+      } else if (statusFilter === 'paused') {
+        if (!pausedTestIds.has(test.id)) return false;
       }
       if (q) {
         const hay = `${test.title || ''} ${test.shiftDate || ''} ${test.shiftName || ''} ${test.badge || ''}`.toLowerCase();
@@ -350,7 +362,7 @@ export default function TestSeriesExplorer({
       }
       return true;
     });
-  }, [baseContentItems, statusFilter, searchQuery, getTestAccess, isGuestDemoTest, attemptSummaries]);
+  }, [baseContentItems, statusFilter, searchQuery, getTestAccess, isGuestDemoTest, attemptSummaries, pausedTestIds]);
 
   // Fetch participant counts lazily for displayed cards
   const countFetchIds = useMemo(
@@ -859,6 +871,36 @@ export default function TestSeriesExplorer({
                           </span>
                           Attempted
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => setStatusFilter((prev) => (prev === 'pending' ? 'all' : 'pending'))}
+                          className={`h-9 px-3 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                            statusFilter === 'pending'
+                              ? 'bg-[#181B22] text-white border-[#181B22] dark:bg-[#2563EB] dark:border-[#2563EB]'
+                              : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                          }`}
+                        >
+                          <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[10px] ${statusFilter === 'pending' ? 'bg-white text-[#181B22] border-white' : 'border-[#CBD5E1] dark:border-[#475569]'}`}>
+                            {statusFilter === 'pending' ? '✓' : ''}
+                          </span>
+                          Not Started
+                        </button>
+                        {pausedTestIds.size > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setStatusFilter((prev) => (prev === 'paused' ? 'all' : 'paused'))}
+                            className={`h-9 px-3 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                              statusFilter === 'paused'
+                                ? 'bg-amber-600 text-white border-amber-600'
+                                : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-amber-500/60'
+                            }`}
+                          >
+                            <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[10px] ${statusFilter === 'paused' ? 'bg-white text-amber-700 border-white' : 'border-[#CBD5E1] dark:border-[#475569]'}`}>
+                              {statusFilter === 'paused' ? '✓' : ''}
+                            </span>
+                            In Progress ({pausedTestIds.size})
+                          </button>
+                        )}
                       </div>
                     )}
                   </div>
