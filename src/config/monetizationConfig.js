@@ -102,7 +102,7 @@ export const MONETIZATION_CONFIG = {
         regularPrice: 350,
         validityDays: 547,
         tagNote: '[NEW YEAR 18M]',
-        tagline: '1 Year + 6 Months FREE (547 Days) · 7,940+ Mocks, 21,483+ PYQs, NCERT Labs & PDFs',
+        tagline: '1 Year + 6 Months FREE (547 Days) · 8,300+ Mocks, 21,483+ PYQs, NCERT Labs & PDFs',
       },
       maha_pack_vip: {
         key: 'maha_pack_vip',

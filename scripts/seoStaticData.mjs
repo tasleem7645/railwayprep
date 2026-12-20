@@ -400,7 +400,7 @@ EXAM_LANDING_STATIC['ssc-gd'] = {
     ['What is the SSC GD Constable exam pattern?', 'The CBT has 80 questions for 160 marks in 60 minutes: Reasoning, GK & Awareness, Elementary Maths and English/Hindi — 20 questions (40 marks) each. Every correct answer gives +2 marks and every wrong answer deducts 0.25 marks.'],
     ['Is Part-D English or Hindi in SSC GD?', 'You choose one. Part-D English and Part-D Hindi are different question sets, not translations of each other. On RailwayPrep you pick your Part-D language on the test start screen and it stays locked for that attempt, like the real exam; Parts A–C can still be switched between Hindi and English.'],
     ['How many SSC GD shifts are available here?', '102 shifts (2026 cycle 60 + 2025 cycle 42) — 965 tests in total. 11 shifts are not publicly available, so this is not every shift of the cycle.'],
-    ['Which SSC GD tests are free?', '67 tests are free: the full papers and sectional tests of 28 April Shift 1, 28 April Shift 3 and 29 April Shift 3, plus Part 1 of every chapter-wise set. The remaining shifts and parts unlock with Pass Pro.'],
+    ['Which SSC GD tests are free?', '121 tests are free: the free full papers and their sectional tests from the 2026 and 2025 cycles (including 28 April Shift 1, 28 April Shift 3 and 29 April Shift 3), plus Part 1 of every chapter-wise set. The remaining shifts and parts unlock with Pass Pro.'],
     ['What are the SSC GD qualifying marks?', 'As per the official notice, the minimum qualifying percentage in the CBT is 30% for UR, 25% for OBC/EWS and 20% for all other categories. Final selection also includes PET/PST, medical examination and document verification.'],
   ],
 };
@@ -427,7 +427,7 @@ EXAM_LANDING_STATIC['hi/ssc-gd'] = {
     ['SSC GD कांस्टेबल का परीक्षा पैटर्न क्या है?', 'CBT में 60 मिनट में 160 अंकों के 80 प्रश्न होते हैं: Reasoning, GK व जागरूकता, प्रारंभिक गणित और English/हिंदी — प्रत्येक 20 प्रश्न (40 अंक)। हर सही उत्तर पर +2 अंक और हर गलत उत्तर पर 0.25 अंक कटते हैं।'],
     ['SSC GD में Part-D English होता है या हिंदी?', 'आप एक चुनते हैं। Part-D English और Part-D हिंदी अलग-अलग प्रश्न सेट हैं, एक-दूसरे का अनुवाद नहीं। RailwayPrep पर आप टेस्ट शुरू करने वाली स्क्रीन पर Part-D भाषा चुनते हैं और वह उस प्रयास के लिए लॉक रहती है, असली परीक्षा की तरह; Part A–C हिंदी और English के बीच बदले जा सकते हैं।'],
     ['यहाँ SSC GD की कितनी शिफ्ट उपलब्ध हैं?', '2026 चक्र (अप्रैल–मई 2026 में आयोजित) की 60 शिफ्ट — 60 फुल मॉक, 408 सेक्शनल टेस्ट और 455 अध्यायवार सेट के रूप में, कुल 567 टेस्ट। 11 शिफ्ट सार्वजनिक रूप से उपलब्ध नहीं हैं, इसलिए यह चक्र की हर शिफ्ट नहीं है।'],
-    ['कौन-से SSC GD टेस्ट मुफ़्त हैं?', '67 टेस्ट मुफ़्त हैं: 28 अप्रैल शिफ्ट 1, 28 अप्रैल शिफ्ट 3 और 29 अप्रैल शिफ्ट 3 के फुल पेपर व सेक्शनल टेस्ट, साथ ही हर अध्यायवार सेट का Part 1। शेष शिफ्ट और भाग Pass Pro से खुलते हैं।'],
+    ['कौन-से SSC GD टेस्ट मुफ़्त हैं?', '121 टेस्ट मुफ़्त हैं: 28 अप्रैल शिफ्ट 1, 28 अप्रैल शिफ्ट 3 और 29 अप्रैल शिफ्ट 3 के फुल पेपर व सेक्शनल टेस्ट, साथ ही हर अध्यायवार सेट का Part 1। शेष शिफ्ट और भाग Pass Pro से खुलते हैं।'],
     ['SSC GD में न्यूनतम अर्हक अंक कितने हैं?', 'आधिकारिक नोटिस के अनुसार CBT में न्यूनतम अर्हक प्रतिशत UR के लिए 30%, OBC/EWS के लिए 25% और अन्य सभी श्रेणियों के लिए 20% है। अंतिम चयन में PET/PST, चिकित्सा परीक्षा और दस्तावेज़ सत्यापन भी शामिल हैं।'],
   ],
 };
@@ -643,7 +643,7 @@ EXAM_LANDING_STATIC['hi/ssc-cgl-tier-1'] = {
 EXAM_LANDING_STATIC['ssc-chsl'] = {
   board: 'ssc',
   crumb: 'SSC CHSL Tier-I + Tier-II',
-  heading: 'SSC CHSL Mock Tests — Tier-I 50 Shifts + Tier-II PYQ Papers & Typing',
+  heading: 'SSC CHSL Mock Tests — Tier-I 126 Shifts + Tier-II PYQ Papers & Typing',
   syllabusIds: [],
   mockLinks: [
     { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I free full mocks (29 & 30 Nov 2025 shifts)' },
@@ -670,15 +670,15 @@ EXAM_LANDING_STATIC['ssc-chsl'] = {
   faqs: [
     ['What is the SSC CHSL Tier-I pattern?', '100 questions in four sections of 25: English Language, General Intelligence, Quantitative Aptitude and General Awareness, each with a 15-minute hard sectional timer (60 minutes total). Marking is +2 for correct and −0.50 for wrong, total 200 marks.'],
     ['Do Tier-I marks count in final merit?', 'No. Tier-I is shortlisting only. Final merit is Tier-II out of 360, with Computer Knowledge and Typing/Skill qualifying separately.'],
-    ['Which shifts, papers and how many tests are available here?', 'Tier-I: 86 shifts (2025 cycle 50 + 2024 cycle 36) as 808 tests (12 Nov Shift 1 not included — 50 shifts, not all shifts). Tier-II: 5 previous-year papers including the 2025 cycle — as 78 tests, plus free typing practice. Total 886 tests, 151 free.'],
-    ['Which SSC CHSL tests are free?', '81 tests are free: Tier-I latest full papers, their sectional tests and chapter Part 1 sets, the Tier-II 2024 full paper with its 5 sectional tests, 8 popular Tier-II chapter Part 1 sets, and the typing practice tool.'],
+    ['Which shifts, papers and how many tests are available here?', 'Tier-I: 126 shifts (2025 cycle 50 + 2024 cycle 36 + 2023 cycle 40) as 1,183 tests (12 Nov 2025 Shift 1 not included). Tier-II: 5 previous-year papers including the 2025 cycle — as 78 tests, plus free typing practice. Total 1,261 tests, 205 free.'],
+    ['Which SSC CHSL tests are free?', '205 tests are free: Tier-I latest and last-date full papers of the 2025, 2024 and 2023 cycles, their sectional tests and chapter Part 1 sets, the Tier-II 2024 full paper with its 5 sectional tests, 8 popular Tier-II chapter Part 1 sets, and the typing practice tool.'],
     ['What is the SSC CHSL Tier-II pattern?', '135 questions: Maths 30 + Reasoning 30 + English 40 + General Awareness 20 for merit 360 at +3/−1, plus Computer Knowledge 15 qualifying. Sectional timer 30/30/40/20/15. Every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%) and Typing/Skill is qualifying.'],
   ],
 };
 EXAM_LANDING_STATIC['hi/ssc-chsl'] = {
   ...EXAM_LANDING_STATIC['ssc-chsl'], lang: 'hi',
   crumb: 'SSC CHSL Tier-I + Tier-II',
-  heading: 'SSC CHSL मॉक टेस्ट — Tier-I 50 शिफ्ट + Tier-II PYQ पेपर व टाइपिंग',
+  heading: 'SSC CHSL मॉक टेस्ट — Tier-I 126 शिफ्ट + Tier-II PYQ पेपर व टाइपिंग',
   mockLinks: [
     { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I मुफ़्त फुल मॉक (29 व 30 नवंबर 2025 शिफ्ट)' },
     { href: '/mock-tests?exam=ssc-chsl', label: 'SSC CHSL Tier-I सेक्शनल व अध्यायवार टेस्ट' },
@@ -689,7 +689,7 @@ EXAM_LANDING_STATIC['hi/ssc-chsl'] = {
   answerKey: { href: '/tools/ssc-chsl-answer-key-calculator', label: 'SSC CHSL आंसर की स्कोर चेकर' },
   otherExam: { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
   patternTitle: 'SSC CHSL Tier-I + Tier-II परीक्षा पैटर्न',
-  patternNote: 'Tier-I: 25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न — English Language, सामान्य बुद्धिमत्ता, मात्रात्मक योग्यता और सामान्य जागरूकता — वर्तमान पैटर्न में हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (15+15+15+15 = 60 मिनट); +2 / −0.50, कुल 200 अंक। Tier-I केवल शॉर्टलिस्टिंग है; अंतिम मेरिट Tier-II में 360 में से तय होती है (गणित 30 + तर्कशक्ति 30 + English 40 + GA 20), Computer Knowledge (15 प्रश्न) और Typing/Skill अलग से अर्हक हैं। न्यूनतम अर्हक अंक: UR 30%, OBC/EWS 25%, अन्य 20%। English अनुभाग केवल English में होता है। यहाँ Tier-I की 86 शिफ्ट 808 टेस्ट के रूप में और Tier-II के 5 पिछले वर्ष के पेपर 78 टेस्ट के रूप में उपलब्ध हैं — कुल 886 टेस्ट, 151 मुफ़्त, मुफ़्त टाइपिंग अभ्यास सहित। Tier-II पैटर्न: 135 प्रश्न, गणित 30 + तर्कशक्ति 30 + English 40 + GA 20 से मेरिट 360 (+3/−1), Computer 15 अर्हक, सेक्शनल टाइमर 30/30/40/20/15, English अनुभाग केवल English। 12 नवंबर 2025 Shift 1 का Tier-I पेपर शामिल नहीं है। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं।',
+  patternNote: 'Tier-I: 25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न — English Language, सामान्य बुद्धिमत्ता, मात्रात्मक योग्यता और सामान्य जागरूकता — वर्तमान पैटर्न में हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (15+15+15+15 = 60 मिनट); +2 / −0.50, कुल 200 अंक। Tier-I केवल शॉर्टलिस्टिंग है; अंतिम मेरिट Tier-II में 360 में से तय होती है (गणित 30 + तर्कशक्ति 30 + English 40 + GA 20), Computer Knowledge (15 प्रश्न) और Typing/Skill अलग से अर्हक हैं। न्यूनतम अर्हक अंक: UR 30%, OBC/EWS 25%, अन्य 20%। English अनुभाग केवल English में होता है। यहाँ Tier-I की 86 शिफ्ट 808 टेस्ट के रूप में और Tier-II के 5 पिछले वर्ष के पेपर 78 टेस्ट के रूप में उपलब्ध हैं — कुल 1,261 टेस्ट, 205 मुफ़्त, मुफ़्त टाइपिंग अभ्यास सहित। Tier-II पैटर्न: 135 प्रश्न, गणित 30 + तर्कशक्ति 30 + English 40 + GA 20 से मेरिट 360 (+3/−1), Computer 15 अर्हक, सेक्शनल टाइमर 30/30/40/20/15, English अनुभाग केवल English। 12 नवंबर 2025 Shift 1 का Tier-I पेपर शामिल नहीं है। अभ्यास के लिए संकलित पिछले वर्ष के प्रश्न, SSC का आधिकारिक प्रकाशन नहीं।',
   patternRows: [
     ['अनुभाग 1 (15 मिनट)', 'English Language (केवल English)', '25', '50'],
     ['अनुभाग 2 (15 मिनट)', 'सामान्य बुद्धिमत्ता (तर्कशक्ति)', '25', '50'],
@@ -704,8 +704,8 @@ EXAM_LANDING_STATIC['hi/ssc-chsl'] = {
   faqs: [
     ['SSC CHSL Tier-I का पैटर्न क्या है?', '25-25 प्रश्नों के चार अनुभागों में 100 प्रश्न: English Language, सामान्य बुद्धिमत्ता, मात्रात्मक योग्यता और सामान्य जागरूकता, हर अनुभाग का 15 मिनट का निश्चित सेक्शनल टाइमर (कुल 60 मिनट)। सही पर +2 और गलत पर −0.50 है, कुल 200 अंक।'],
     ['क्या Tier-I के अंक अंतिम मेरिट में जुड़ते हैं?', 'नहीं। Tier-I केवल शॉर्टलिस्टिंग है। अंतिम मेरिट Tier-II में 360 में से तय होती है, Computer Knowledge और Typing/Skill अलग से अर्हक हैं।'],
-    ['यहाँ कौन-सी शिफ्ट और कितने टेस्ट उपलब्ध हैं?', 'Tier-I: 86 शिफ्ट, 808 टेस्ट। Tier-II: 5 पेपर, 78 टेस्ट, मुफ़्त टाइपिंग अभ्यास सहित। कुल 886 टेस्ट, 151 मुफ़्त।'],
-    ['कौन-से SSC CHSL टेस्ट मुफ़्त हैं?', '81 टेस्ट मुफ़्त हैं: Tier-I नवीनतम फुल पेपर, उनके सेक्शनल टेस्ट व अध्याय Part 1 सेट, Tier-II 2024 फुल पेपर व उसके 5 सेक्शनल टेस्ट, 8 लोकप्रिय Tier-II अध्याय Part 1 सेट और टाइपिंग अभ्यास टूल।'],
+    ['यहाँ कौन-सी शिफ्ट और कितने टेस्ट उपलब्ध हैं?', 'Tier-I: 126 शिफ्ट (2025 चक्र 50 + 2024 चक्र 36 + 2023 चक्र 40), 1,183 टेस्ट। Tier-II: 5 पेपर, 78 टेस्ट, मुफ़्त टाइपिंग अभ्यास सहित। कुल 1,261 टेस्ट, 205 मुफ़्त।'],
+    ['कौन-से SSC CHSL टेस्ट मुफ़्त हैं?', '205 टेस्ट मुफ़्त हैं: Tier-I के 2025, 2024 व 2023 चक्रों के नवीनतम/अंतिम तिथि फुल पेपर, उनके सेक्शनल टेस्ट व अध्याय Part 1 सेट, Tier-II 2024 फुल पेपर व उसके सेक्शनल टेस्ट, और मुफ़्त टाइपिंग अभ्यास।'],
   ],
 };
 

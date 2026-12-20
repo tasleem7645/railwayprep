@@ -47,7 +47,7 @@ test('PYQExplorerView implements Option 1+4+5 Bento Hierarchy Control Hub, Navig
     'MultiMethodSolutionBox',
     'AiTrickTutorBox',
     'tools/rrb-answer-key-calculator',
-    '7,940+ CBT Mock',
+    '8,300+ CBT Mock',
   ]) {
     assert.ok(src.includes(feature), `Missing PYQ Explorer feature: ${feature}`);
   }

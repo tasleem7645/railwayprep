@@ -45,7 +45,7 @@ const SSC_CARDS = [
   },
   {
     href: '/hi/ssc-chsl', route: 'hi/ssc-chsl', title: 'SSC CHSL (Tier-I + Tier-II)',
-    desc: 'Tier-I 86 शिफ्ट के 808 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 78 टेस्ट — कुल 886 टेस्ट हिंदी + English में, 151 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
+    desc: 'Tier-I 126 शिफ्ट के 1,183 टेस्ट और Tier-II पिछले वर्ष के पेपरों के 78 टेस्ट — कुल 886 टेस्ट हिंदी + English में, 151 टेस्ट मुफ़्त, टाइपिंग अभ्यास सहित।',
   },
   {
     href: '/hi/ssc-delhi-police-constable', route: 'hi/ssc-delhi-police-constable', title: 'SSC Delhi Police Constable',
@@ -106,7 +106,7 @@ export default function HindiHomeView({ onNavigateTab }) {
 
         <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 tabular-nums" aria-label="RailwayPrep की सामग्री">
           {[
-            ['7,940+', 'द्विभाषी CBT मॉक टेस्ट'],
+            ['8,300+', 'द्विभाषी CBT मॉक टेस्ट'],
             ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
             ['₹99 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
