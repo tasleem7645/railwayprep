@@ -224,7 +224,7 @@ export function NtpcQuickAnswerBox({ lang = 'en', onNavigate = null }) {
         {
           icon: IdCard,
           label: 'City intimation slip',
-          value: 'Out for 23, 24, 28 & 29 December exams (29 Dec slip live 19 Dec); 30–31 Dec about 10 days before each date',
+          value: 'Out for 23, 24, 28, 29 & 30 December exams (30 Dec slip live 20 Dec); 31 Dec about 10 days before the exam',
         },
         {
           icon: BellRing,
@@ -325,7 +325,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
             Exam Alert
           </span>
           <p className="min-w-0 text-[13px] sm:text-[13.5px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
-            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 · City slip out till 29 Dec exam · Admit card out for 23 Dec exam
+            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 · City slip out till 30 Dec exam · Admit card out for 23 Dec exam
           </p>
         </div>
         <div className="flex gap-2 shrink-0">
