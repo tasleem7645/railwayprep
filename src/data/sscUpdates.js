@@ -1,4 +1,4 @@
-// Single source of truth for SSC OFFICIAL UPDATES (18 Dec 2026).
+// Single source of truth for SSC OFFICIAL UPDATES (21 Dec 2026).
 // SSC stays fully separate from Railway updates — this file feeds only
 // the SSC section (/ssc-updates and SSC result pages), never the
 // Railway Latest Updates page.
@@ -8,8 +8,8 @@
 // never shown as out, and old-cycle vacancy numbers are never shown
 // as a new notification.
 
-export const SSC_UPDATES_VERIFIED_ON = '18 December 2026';
-export const SSC_UPDATES_VERIFIED_ISO = '2026-12-18';
+export const SSC_UPDATES_VERIFIED_ON = '21 December 2026';
+export const SSC_UPDATES_VERIFIED_ISO = '2026-12-21';
 
 const SSC_HOME = 'https://ssc.gov.in/home/notice-board';
 
@@ -64,39 +64,41 @@ export const SSC_UPDATES = [
   {
     id: 'delhi-police-constable-dv-advisory-2025',
     route: 'ssc-delhi-police-constable-result', detail: true,
-    status: 'expected', statusLabel: 'Final Result Awaited — DV Advisory Out',
-    headline: 'Delhi Police Constable (Exe) 2025: Final Result Awaited, DV Reporting Advisory — Keep Documents Ready',
-    title: 'Delhi Police Constable (Exe) 2025 Result & DV Advisory: 7,201 Posts, Kingsway Camp Reporting',
-    description: 'Delhi Police Constable (Executive) 2025 final result (7,201 posts) is awaited — not out yet. As per the Delhi Police advisory dated 17 Dec 2026, provisionally selected candidates will report at Recruitment Cell, New Police Lines, Kingsway Camp, Delhi at short notice, with 3–4 days stay and original documents ready.',
-    noticeDate: '2026-12-17', updatedAt: '2026-12-18', vacancy: '7,201 posts',
+    status: 'out', statusLabel: 'Final Result Out — 6,907 Selected, DV/Medical Schedule 23–27 Dec',
+    headline: 'Delhi Police Constable (Exe) 2025 Final Result: 6,907 Selected, DV & Medical Venue Schedule 23–27 Dec 2026',
+    title: 'Delhi Police Constable (Exe) 2025 Final Result: 6,907 Selected, UR Cutoff Male 87.61788, Female 71.41803',
+    description: 'SSC declared the Delhi Police Constable (Executive) 2025 final result on 21 Dec 2026: 6,907 candidates provisionally selected against 7,201 vacancies (Male 4,189 + Male ESM 223 + Male ESM-Commando 139 + Female 2,356). UR cutoff: Male 87.61788, Female 71.41803. Codal formalities, DV and medical venue allocation: 23–27 Dec 2026, 7 AM, Sports Ground, New Police Lines, Kingsway Camp, Delhi (6,657 candidates called as per schedule annexures).',
+    noticeDate: '2026-12-21', updatedAt: '2026-12-21', vacancy: '7,201 posts',
     officialUrl: 'https://delhipolice.gov.in/recruitments',
     officialPdfUrl: null,
-    sourceNote: 'Source: Delhi Police recruitment advisory dated 17 December 2026 (delhipolice.gov.in/recruitments). The final result is awaited from SSC — it is not out yet. Follow only the official Delhi Police and SSC websites for the result and reporting schedule.',
-    quickAnswerEn: 'The Delhi Police Constable (Executive) 2025 final result for 7,201 posts is awaited — it is not out yet. As per the Delhi Police advisory dated 17 December 2026, provisionally selected candidates will have to report to the Recruitment Cell, New Police Lines, Kingsway Camp, Delhi at short notice for document verification, with a possible 3–4 day stay. Keep all original documents ready now so short-notice reporting does not catch you unprepared.',
-    quickAnswerHi: 'Delhi Police Constable (Executive) 2025 का final result (7,201 पद) awaited है — अभी जारी नहीं हुआ है। 17 दिसंबर 2026 की Delhi Police advisory के अनुसार, provisionally selected अभ्यर्थियों को document verification के लिए Recruitment Cell, New Police Lines, Kingsway Camp, Delhi में short notice पर report करना होगा, जहाँ 3–4 दिन रुकना पड़ सकता है। सभी original documents अभी से तैयार रखें।',
+    sourceNote: 'Source: SSC final result write-up No. HQ-C-3020/1/2026-C-3 dated 21 December 2026 — 6,907 provisionally selected against 7,201 vacancies, with category-wise cutoff of the last selected candidate; cross-checked with same-day result reports. The earlier Delhi Police advisory dated 17 December 2026 (delhipolice.gov.in/recruitments) asked selected candidates to stay ready for short-notice reporting at Recruitment Cell, New Police Lines, Kingsway Camp, Delhi. Confirm your roll number only in the official SSC result lists on ssc.gov.in and Delhi Police schedule notice dated 21 December 2026 (listed on delhipolice.gov.in/recruitments) calls candidates for codal formalities, DV and medical venue allocation on 23–27 December 2026 at 7:00 AM at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009 — Annexure A (23 Dec) to E (27 Dec), 1,500 candidates each on 23–26 Dec and 657 on 27 Dec, total 6,657 called. Confirm your roll number only in the official SSC result lists on ssc.gov.in and your annexure/date in the official Delhi Police schedule.',
+    quickAnswerEn: 'SSC declared the Delhi Police Constable (Executive) 2025 final result on 21 December 2026. Against 7,201 vacancies, 6,907 candidates are provisionally selected — Male 4,189, Male ESM 223, Male ESM-Commando 139 and Female 2,356 (20 female vacancies remain unfilled due to temporary-unfit cases). UR cutoff of the last selected candidate: Male 87.61788 and Female 71.41803; full category cutoff is given below. Results of 231 candidates are withheld and 45 are in sealed cover; a 15% reserve panel is kept with Delhi Police. Delhi Police has issued the schedule for codal formalities, Document Verification and allocation of medical examination venue: 23–27 December 2026, reporting 7:00 AM sharp at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009. Annexure A candidates report on 23 Dec, B on 24 Dec, C on 25 Dec, D on 26 Dec (1,500 each: 1,000 male + 500 female) and E on 27 Dec (657: 341 male + 316 female) — 6,657 candidates called in the schedule. Bring original documents (educational, category, LMV licence for male candidates, etc.) and the prescribed forms as per the official notice. Marks will be uploaded later.',
+    quickAnswerHi: 'SSC ने 21 दिसंबर 2026 को Delhi Police Constable (Executive) 2025 का final result घोषित किया। 7,201 रिक्तियों के विरुद्ध 6,907 अभ्यर्थी provisionally selected हैं — Male 4,189, Male ESM 223, Male ESM-Commando 139 और Female 2,356 (temporary-unfit मामलों के कारण 20 female रिक्तियाँ unfilled हैं)। अंतिम चयनित अभ्यर्थी का UR cutoff: Male 87.61788 और Female 71.41803; पूरा category cutoff नीचे दिया है। 231 अभ्यर्थियों का परिणाम withheld है और 45 sealed cover में हैं; 15% reserve panel Delhi Police के पास है। Delhi Police ने codal formalities, Document Verification और medical examination venue allocation का schedule जारी किया है: 23–27 दिसंबर 2026, सुबह 7:00 बजे reporting, Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009। Annexure A के अभ्यर्थी 23 Dec, B 24 Dec, C 25 Dec, D 26 Dec (प्रत्येक 1,500: 1,000 male + 500 female) और E 27 Dec (657: 341 male + 316 female) को report करेंगे — schedule में कुल 6,657 अभ्यर्थी बुलाए गए हैं। Original documents और निर्धारित forms साथ लाएँ। Marks बाद में upload होंगे।',
     keyDates: [
-      { label: 'Final result', value: 'Awaited from SSC — not out yet (7,201 posts)', status: 'expected' },
-      { label: 'DV advisory', value: 'Delhi Police advisory dated 17 December 2026', status: 'out' },
-      { label: 'Reporting place (after selection)', value: 'Recruitment Cell, New Police Lines, Kingsway Camp, Delhi — at short notice', status: 'expected' },
-      { label: 'Stay preparation', value: 'Be ready for a 3–4 day stay in Delhi', status: 'expected' },
+      { label: 'Final result declared', value: '21 December 2026 (SSC write-up No. HQ-C-3020/1/2026-C-3) — 6,907 provisionally selected against 7,201 vacancies', status: 'out' },
+      { label: 'Selected breakup', value: 'Male 4,189 + Male ESM 223 + Male ESM-Commando 139 + Female 2,356 = 6,907; 20 female vacancies unfilled (temporary-unfit)', status: 'out' },
+      { label: 'Withheld / sealed cover', value: '231 withheld, 45 sealed cover; 15% reserve panel with Delhi Police', status: 'live' },
+      { label: 'DV / codal / medical venue schedule', value: '23–27 December 2026 — Annexure A: 23 Dec, B: 24 Dec, C: 25 Dec, D: 26 Dec (1,500 each), E: 27 Dec (657); total 6,657 called', status: 'out' },
+      { label: 'Reporting place & time', value: 'Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009 — 7:00 AM sharp on your annexure date, with original documents and prescribed forms', status: 'out' },
+      { label: 'Marks', value: 'To be uploaded later on ssc.gov.in', status: 'expected' },
     ],
     detailTable: {
-      title: 'DV document checklist — keep originals ready',
-      columns: ['Document', 'What to keep ready'],
+      title: 'Final result cutoff — last selected candidate (SSC write-up, 21 Dec 2026)',
+      columns: ['Category', 'Male cutoff · Female cutoff'],
       rows: [
-        ['Photo ID + admit card', 'Original government photo ID and exam admit card'],
-        ['Education certificates', 'Class 12 marksheet and certificate (originals + photocopies)'],
-        ['Category certificate', 'SC/ST/OBC/EWS certificate in the prescribed format, if applicable'],
-        ['Driving licence', 'Valid LMV driving licence where required for the post'],
-        ['NCC / sports certificates', 'Originals if you claimed bonus marks'],
-        ['Photographs', 'Recent passport-size photographs'],
-        ['Character / domicile', 'As specified in the official advisory list on delhipolice.gov.in'],
+        ['UR', 'Male 87.61788 · Female 71.41803'],
+        ['OBC', 'Male 79.60194 · Female 68.45926'],
+        ['EWS', 'Male 78.63303 · Female 68.78350'],
+        ['SC', 'Male 70.65167 · Female 63.24835'],
+        ['ST', 'Male 68.85587 · Female 60.11983'],
+        ['Selected total', '6,907 provisionally selected against 7,201 vacancies (Male 4,189 + Male ESM 223 + Male ESM-Commando 139 + Female 2,356)'],
       ],
-      note: 'This is a preparation checklist. The exact 18-item document list is in the official advisory on delhipolice.gov.in/recruitments — follow that list for reporting.',
+      note: 'Cutoff is of the last selected candidate in each category as per the SSC final result write-up dated 21 December 2026. Confirm your roll number only in the official SSC result lists on ssc.gov.in. Keep originals ready for DME/reporting: photo ID + admit card, Class 12 marksheet/certificate, category certificate, valid LMV driving licence where required, NCC/sports originals if bonus marks were claimed, and recent photographs — follow the exact document list in the official advisory on delhipolice.gov.in/recruitments.',
     },
     faqs: [
-      { q: 'Is the Delhi Police Constable (Exe) 2025 final result out?', a: 'No. The final result for 7,201 posts is awaited from SSC. The 17 December 2026 Delhi Police advisory only asks candidates to stay ready for short-notice document verification reporting at Kingsway Camp, Delhi.' },
-      { q: 'Where will Delhi Police Constable DV reporting happen?', a: 'Provisionally selected candidates will report to the Recruitment Cell, New Police Lines, Kingsway Camp, Delhi, at short notice, and should be prepared for a 3–4 day stay with all original documents.' },
+      { q: 'Is the Delhi Police Constable (Exe) 2025 final result out?', a: 'Yes. SSC declared the final result on 21 December 2026: 6,907 candidates are provisionally selected against 7,201 vacancies (Male 4,189, Male ESM 223, Male ESM-Commando 139, Female 2,356). UR cutoff is Male 87.61788 and Female 71.41803. The next stage is the Detailed Medical Examination (DME) by Delhi Police.' },
+      { q: 'What is the Delhi Police Constable 2025 final cutoff?', a: 'Last-selected cutoff: Male — UR 87.61788, OBC 79.60194, EWS 78.63303, SC 70.65167, ST 68.85587. Female — UR 71.41803, EWS 68.78350, OBC 68.45926, SC 63.24835, ST 60.11983. The full table is given above.' },
+      { q: 'When and where is Delhi Police Constable DV / medical reporting?', a: 'Delhi Police schedule notice dated 21 December 2026: codal formalities, Document Verification and medical venue allocation on 23–27 December 2026, reporting 7:00 AM sharp at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009. Annexure A reports 23 Dec, B 24 Dec, C 25 Dec, D 26 Dec (1,500 each) and E 27 Dec (657) — 6,657 candidates called. Check your annexure/date in the official schedule on delhipolice.gov.in/recruitments and bring original documents and prescribed forms.' },
     ],
     funnel: { mockHref: '/ssc-delhi-police-constable', mockLabel: 'Delhi Police Constable mock tests — 383 tests (60 free)', checkerRoute: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
   },
@@ -268,8 +270,8 @@ export function isSscUpdateRoute(routeKey = '') {
 // llms.txt lines — SSC section only, kept separate from Railway updates.
 export function sscUpdatesLlmsLines() {
   const lines = [
-    '## Latest SSC updates (checked 18 December 2026, official SSC / Delhi Police sources only; SSC is a separate section from Railway updates)',
-    '- [Latest SSC Updates](https://railwayprep.com/ssc-updates): All current official SSC updates in one place — MTS & Havaldar FRTA result, Delhi Police Constable DV advisory, JHT Paper-I result and awaited-result status. Hindi version: https://railwayprep.com/hi/ssc-updates',
+    '## Latest SSC updates (checked 21 December 2026, official SSC / Delhi Police sources only; SSC is a separate section from Railway updates)',
+    '- [Latest SSC Updates](https://railwayprep.com/ssc-updates): All current official SSC updates in one place — Delhi Police Constable final result (6,907 selected), MTS & Havaldar FRTA result, JHT Paper-I result and awaited-result status. Hindi version: https://railwayprep.com/hi/ssc-updates',
   ];
   for (const u of LATEST_SSC_UPDATES) {
     const url = u.detail ? `https://railwayprep.com/${u.route}` : 'https://railwayprep.com/ssc-updates';

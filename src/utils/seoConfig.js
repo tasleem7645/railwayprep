@@ -843,7 +843,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     path: '/railway-updates',
     title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
     description:
-      'All current official RRB updates in one place, verified 20 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Jammu-Srinagar 32, Siliguri 21), NTPC city slip out for 23, 24, 28, 29 & 30 Dec exams (30 Dec slip live 20 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+      'All current official RRB updates in one place, verified 21 Dec 2026: RRB JE CBT-1 result CEN 04/2026 (12 RRBs out, 37,093 shortlisted for CBT-2), NTPC Graduate DV result CEN 06/2025 (Chandigarh 199, Chennai 186, Jammu-Srinagar 32, Siliguri 21), NTPC city slip out for all exam dates including 31 Dec, RRC Chennai Group D Part Panel-I 1,867, Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
     keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
     changefreq: 'daily',
     priority: '0.95',
@@ -856,7 +856,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     lang: 'hi',
     title: 'नवीनतम रेलवे अपडेट 2026: RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि व उत्तर कुंजी | RailwayPrep PRO',
     description:
-      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 20 दिसंबर 2026 को सत्यापित: NTPC Graduate DV परिणाम CEN 06/2025 (Chennai 186, Jammu-Srinagar 32, Siliguri 21), NTPC सिटी स्लिप 23, 24, 28, 29 व 30 दिसंबर परीक्षा के लिए लाइव, Section Controller परिणाम 813 reported, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
+      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 21 दिसंबर 2026 को सत्यापित: RRB JE CBT-1 परिणाम CEN 04/2026 (Ahmedabad 2,122 CBT-2 के लिए शॉर्टलिस्ट), NTPC Graduate DV परिणाम CEN 06/2025 (Chandigarh 199, Chennai 186, Jammu-Srinagar 32, Siliguri 21), NTPC सिटी स्लिप सभी परीक्षा तिथियों के लिए लाइव, RRC Chennai Group D Part Panel-I 1,867, Section Controller परिणाम 813 reported, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
     keywords: 'नवीनतम रेलवे अपडेट, RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि, उत्तर कुंजी',
     changefreq: 'daily',
     priority: '0.95',
@@ -870,9 +870,9 @@ export const SSC_UPDATES_SEO_ROUTES = [
   {
     routeKey: 'ssc-updates',
     path: '/ssc-updates',
-    title: 'Latest SSC Updates 2026: MTS FRTA Result, Delhi Police DV Advisory, JHT Result | RailwayPrep PRO',
+    title: 'Latest SSC Updates 2026: Delhi Police Final Result, MTS FRTA Result, JHT Result | RailwayPrep PRO',
     description:
-      'All current official SSC updates in one place, checked 18 Dec 2026: MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), Delhi Police Constable DV advisory, JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL/GD/MTS results and notifications awaited.',
+      'All current official SSC updates in one place, checked 21 Dec 2026: Delhi Police Constable (Exe) 2025 final result out (6,907 provisionally selected), MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL/GD/MTS results and notifications awaited.',
     keywords: 'latest SSC updates, SSC MTS result, SSC result today, Delhi Police Constable result, SSC JHT result',
     changefreq: 'daily',
     priority: '0.95',
@@ -885,7 +885,7 @@ export const SSC_UPDATES_SEO_ROUTES = [
     lang: 'hi',
     title: 'नवीनतम SSC अपडेट 2026: MTS FRTA परिणाम, Delhi Police DV Advisory, JHT परिणाम | RailwayPrep PRO',
     description:
-      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 18 दिसंबर 2026 को जाँचे गए: MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), Delhi Police Constable DV advisory, JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL/GD/MTS परिणाम व notification awaited।',
+      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 21 दिसंबर 2026 को जाँचे गए: Delhi Police Constable (Exe) 2025 final result जारी (6,907 provisionally selected), MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL/GD/MTS परिणाम व notification awaited।',
     keywords: 'नवीनतम SSC अपडेट, SSC MTS परिणाम, SSC परिणाम, Delhi Police Constable परिणाम',
     changefreq: 'daily',
     priority: '0.95',
