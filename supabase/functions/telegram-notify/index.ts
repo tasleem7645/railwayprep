@@ -18,6 +18,7 @@ import {
   toIstString,
   type SheetsSyncConfig,
 } from '../_shared/ledgerSync.ts';
+import { buildAbandonedDigestSection } from '../_shared/ownerAlert.ts';
 
 async function registerAdminTelegramWebhook(
   adminBotToken: string,
@@ -272,6 +273,39 @@ async function buildStatsMessage(adminClient: SupabaseClient) {
   const settledInr = approvedPays.reduce((s, p) => s + Number(p.amount || 0), 0);
   const todayUsers = profList.filter((u) => toIstString(u.created_at).slice(0, 10) === todayIst).length;
 
+  // Owner reporting (21 Dec 2026 preview): abandoned-checkout scene in the
+  // same nightly digest / /stats message. Skipped silently before the
+  // owner-reporting migration is applied (converted_at column missing).
+  let abandonedSection = '';
+  try {
+    const since = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+    const [{ data: leads, error: leadsErr }, { data: tickets }] = await Promise.all([
+      adminClient.from('abandoned_checkout_leads')
+        .select('user_id, status, checkout_at, first_sent_at, second_sent_at, converted_at')
+        .limit(5000),
+      adminClient.from('support_tickets')
+        .select('user_id, created_at').gte('created_at', since).limit(1000),
+    ]);
+    if (!leadsErr && Array.isArray(leads)) {
+      const istDay = (v: unknown) => (v ? toIstString(v as string).slice(0, 10) : '');
+      const yesterdayIst = istDay(new Date(Date.now() - 24 * 3600 * 1000).toISOString());
+      const dayStats = (day: string) => ({
+        newLeads: leads.filter((l) => istDay(l.checkout_at) === day).length,
+        messagesSent: leads.filter((l) => istDay(l.first_sent_at) === day).length
+          + leads.filter((l) => istDay(l.second_sent_at) === day).length,
+        replies: (tickets || []).filter((t) => istDay(t.created_at) === day
+          && leads.some((l) => l.user_id === t.user_id
+            && new Date(t.created_at).getTime() >= new Date(l.checkout_at).getTime())).length,
+        conversions: leads.filter((l) => istDay(l.converted_at) === day).length,
+      });
+      abandonedSection = buildAbandonedDigestSection(
+        dayStats(todayIst),
+        dayStats(yesterdayIst),
+        leads.filter((l) => l.status === 'open').length,
+      );
+    }
+  } catch (_e) { /* digest must never fail because of this section */ }
+
   return (
     `📊 <b>RailwayPrep PRO Live Admin Stats</b>\n` +
     `• Today's Signups (IST): <b>${todayUsers}</b>\n` +
@@ -280,8 +314,9 @@ async function buildStatsMessage(adminClient: SupabaseClient) {
     `• Settled Income: <b>₹${settledInr}</b> (${approvedPays.length} txns)\n` +
     `• Pending UTR Queue: <b>${pendingPays.length}</b>\n` +
     `• Open Question Reports: <b>${(openReports || []).length}</b>\n` +
-    `• AI Cached Bank: <b>${cacheList.length} Qs</b> (${aiTotalHits} total serves)\n` +
-    `🕒 <i>${escHtml(toIstString(new Date().toISOString()))} IST</i>`
+    `• AI Cached Bank: <b>${cacheList.length} Qs</b> (${aiTotalHits} total serves)` +
+    abandonedSection +
+    `\n🕒 <i>${escHtml(toIstString(new Date().toISOString()))} IST</i>`
   );
 }
 

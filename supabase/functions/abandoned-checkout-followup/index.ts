@@ -12,8 +12,50 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { jsonRes } from '../_shared/cors.ts';
 import { buildAbandonedCheckoutEmail } from '../_shared/abandonedCheckoutEmail.ts';
+import { buildOwnerAlert } from '../_shared/ownerAlert.ts';
 
 const FROM = 'RailwayPrep Support <support@railwayprep.com>';
+
+// Owner reporting (21 Dec 2026 preview): instant Telegram alerts to the
+// owner via the EXISTING admin bot secrets (same ones telegram-notify
+// uses; edge-function secrets are project-wide). Runs only AFTER student
+// messages and never throws — an alert failure must not block a student
+// follow-up. Failed alerts stay pending and retry next hourly run.
+async function sendOwnerAlerts(admin: ReturnType<typeof createClient>) {
+  const botToken = (Deno.env.get('TELEGRAM_ADMIN_BOT_TOKEN') || Deno.env.get('TELEGRAM_BOT_TOKEN') || '').trim();
+  const chatId = (Deno.env.get('TELEGRAM_ADMIN_CHAT_ID') || '').trim();
+  let alerted = 0;
+  try {
+    await admin.rpc('owner_alert_collect');
+    if (!botToken || !chatId) return alerted;
+    const { data: pending } = await admin.rpc('owner_alert_claim_pending', { p_limit: 20 });
+    for (const ev of pending || []) {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: buildOwnerAlert(ev),
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || body?.ok === false) throw new Error(`Telegram ${res.status}`);
+        await admin.rpc('owner_alert_mark', { p_event_key: ev.event_key, p_ok: true });
+        alerted++;
+      } catch (e) {
+        await admin.rpc('owner_alert_mark', {
+          p_event_key: ev.event_key, p_ok: false, p_error: String(e),
+        }).catch(() => {});
+      }
+    }
+  } catch (e) {
+    console.warn('Owner alerts failed (student follow-up unaffected):', String(e));
+  }
+  return alerted;
+}
 
 async function sendEmail(apiKey: string, to: string, mail: { subject: string; html: string; text: string }) {
   const res = await fetch('https://api.resend.com/emails', {
@@ -94,6 +136,14 @@ Deno.serve(async (req) => {
           p_lead_id: c.lead_id,
           p_stage: stage,
         });
+        // Owner alert for this message (unique event_key, test accounts
+        // filtered in SQL). Failure here never undoes the student send.
+        await admin.rpc('owner_alert_enqueue', {
+          p_event_key: `message_sent:${c.lead_id}:stage${stage}`,
+          p_event_type: 'message_sent',
+          p_lead_id: c.lead_id,
+          p_stage: stage,
+        }).catch(() => {});
         sent++;
       } catch (e) {
         console.warn('Abandoned follow-up failed:', c.lead_id, String(e));
@@ -105,8 +155,12 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Owner alerts last: new leads / conversions / replies collected from
+    // state changes + message_sent events enqueued above.
+    const ownerAlerts = await sendOwnerAlerts(admin);
+
     return jsonRes(
-      { ok: true, candidates: (candidates || []).length, sent, skipped, failed },
+      { ok: true, candidates: (candidates || []).length, sent, skipped, failed, ownerAlerts },
       200,
       {},
     );

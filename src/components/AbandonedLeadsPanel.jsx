@@ -68,6 +68,33 @@ export default function AbandonedLeadsPanel({ cardCls, ghostCls, act }) {
         </span>
       </div>
 
+      {leads && !unavailable && leads.length > 0 && (() => {
+        // Owner reporting: today's scene at a glance (IST), computed from
+        // the same leads list — no extra query.
+        const istDay = (v) => (v
+          ? new Date(v).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })
+          : '');
+        const today = istDay(new Date().toISOString());
+        const tiles = [
+          ['Aaj payment adhoora chhoda', leads.filter((l) => istDay(l.checkout_at) === today).length],
+          ['Aaj reminder gaye',
+            leads.filter((l) => istDay(l.first_sent_at) === today).length
+            + leads.filter((l) => istDay(l.second_sent_at) === today).length],
+          ['Aaj sale hui', leads.filter((l) => istDay(l.converted_at) === today).length],
+          ['Follow-up chal raha hai', leads.filter((l) => l.status === 'open').length],
+        ];
+        return (
+          <div className="grid grid-cols-4 gap-2">
+            {tiles.map(([label, value]) => (
+              <div key={label} className="rounded-xl bg-[#FFF7ED] dark:bg-[#1E293B] px-2 py-2 text-center">
+                <p className="text-lg font-black text-[#111827] dark:text-[#F8FAFC]">{value}</p>
+                <p className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">{label}</p>
+              </div>
+            ))}
+          </div>
+        );
+      })()}
+
       {leads === null && (
         <p className="text-[13px] text-[#64748B] dark:text-[#94A3B8]">Loading leads…</p>
       )}
