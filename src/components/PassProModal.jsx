@@ -143,6 +143,12 @@ export default function PassProModal({
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [successExpiry, setSuccessExpiry] = useState('');
+  // Just-paid guard: once a payment succeeds (or is being verified) the
+  // checkout + Pay button are replaced entirely, so a student who returns
+  // from PhonePe/GPay can never tap Pay a second time on this screen.
+  const [justPaid, setJustPaid] = useState(false);
+  const [verifyingPayment, setVerifyingPayment] = useState(false);
+  const [verifyTimedOut, setVerifyTimedOut] = useState(false);
   // Active paid PRO buying again must confirm first (renewal extends expiry).
   const [renewConfirm, setRenewConfirm] = useState(false);
   // Synchronous re-entry guard: state updates are async, so a fast double
@@ -341,6 +347,73 @@ export default function PassProModal({
     }
   };
 
+  // Auto status polling: after paying in a UPI app the student may land
+  // back here unsure whether it worked. Poll the payment row + profile
+  // every 4s (max ~2 min) and flip to the success screen ourselves —
+  // the student never has to guess or pay again to "check".
+  const pollPaymentStatus = React.useCallback(async () => {
+    if (!user?.id) return false;
+    try {
+      const [{ data: rows }, { data: prof }] = await Promise.all([
+        supabase
+          .from('pass_pro_payments')
+          .select('id, status, amount, plan_key, utr_or_payment_id, user_email, payment_method, created_at, verified_at')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(5),
+        supabase
+          .from('profiles')
+          .select('is_pass_pro, pass_pro_plan, paid_until, pass_pro_expires_at')
+          .eq('id', user.id)
+          .maybeSingle(),
+      ]);
+      if (rows?.length) {
+        const chosen = rows.find(isRecentRealPendingPayment) || rows[0];
+        setPendingPayment(chosen);
+      }
+      const approvedRow = (rows || []).find(
+        (r) => ['approved', 'verified'].includes(String(r.status || '').toLowerCase())
+          && Date.now() - new Date(r.created_at || 0).getTime() < 24 * 60 * 60 * 1000
+      );
+      const passActive = Boolean(prof?.is_pass_pro) || Boolean(approvedRow);
+      if (passActive) {
+        const expiry = prof?.paid_until || prof?.pass_pro_expires_at || '';
+        if (expiry) setSuccessExpiry(expiry);
+        setSuccessMsg('Payment successful — your Pass Pro is now active.');
+        setJustPaid(true);
+        setVerifyingPayment(false);
+        try { localStorage.removeItem('railwayprep_checkout_started_ts'); } catch {}
+        if (onUnlockSuccess) { try { await onUnlockSuccess(); } catch {} }
+        return true;
+      }
+    } catch (pollErr) {
+      console.warn('Payment status poll failed:', pollErr);
+    }
+    return false;
+  }, [user?.id, onUnlockSuccess]);
+
+  // Poll while a real pay_ payment is pending activation (incl. when the
+  // student reopens this page after paying in their UPI app).
+  const pendingIsReal = isRecentRealPendingPayment(pendingPayment);
+  useEffect(() => {
+    if (!user?.id || justPaid) return undefined;
+    if (!verifyingPayment && !pendingIsReal) return undefined;
+    let live = true;
+    let tries = 0;
+    const tick = async () => {
+      tries += 1;
+      const done = await pollPaymentStatus();
+      if (!live || done) return;
+      if (tries >= 30) {
+        setVerifyingPayment(false);
+        setVerifyTimedOut(true);
+      }
+    };
+    tick();
+    const id = setInterval(tick, 4000);
+    return () => { live = false; clearInterval(id); };
+  }, [user?.id, justPaid, verifyingPayment, pendingIsReal, pollPaymentStatus]);
+
   const handleCopyRef = () => {
     trackEvent('referral_share', { channel: 'copy' });
     navigator.clipboard?.writeText(refLink);
@@ -369,6 +442,8 @@ export default function PassProModal({
     setErrorMsg('');
     setSuccessMsg('');
     setSuccessExpiry('');
+    setJustPaid(false);
+    setVerifyTimedOut(false);
     if (!user) {
       if (onOpenAuth) onOpenAuth('Please sign in to your free account to unlock Pass Pro.');
       return;
@@ -507,6 +582,8 @@ export default function PassProModal({
                   'Payment successful — your Pass Pro is now active' +
                     (expiry ? '.' : ' for 18 months (547 days).')
                 );
+                setJustPaid(true);
+                setVerifyingPayment(false);
                 fetchLatestPayment().catch(() => {});
                 // Await the profile refresh so the rest of the app already
                 // shows PRO when the student taps Start Practising.
@@ -550,10 +627,10 @@ export default function PassProModal({
               } else if (insErr) {
                 console.warn('Pending payment record insert failed:', insErr);
               }
-              setErrorMsg(
-                `Payment received (Payment ID: ${response.razorpay_payment_id}) and activation is being completed automatically. ` +
-                  `Please wait a minute and tap Check Activation Status; if Pass Pro is still not active, email ${SUPPORT_EMAIL} with this Payment ID. Please do not pay again.`
-              );
+              // Money may already be taken — switch to the verifying
+              // screen (no Pay button) and let polling confirm activation.
+              setVerifyingPayment(true);
+              setVerifyTimedOut(false);
               fetchLatestPayment().catch(() => {});
             }
           } finally {
@@ -671,7 +748,56 @@ export default function PassProModal({
         </div>
 
         <div className="p-4 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        {isPaidPro && !referralIntent && !forceCheckout ? (
+        {justPaid ? (
+          <div className="text-center py-6 space-y-4" role="status" aria-live="polite">
+            <div className="w-16 h-16 rounded-2xl bg-[#ECFDF5] dark:bg-[#0F2419] text-[#16A34A] dark:text-[#4ADE80] border border-[#86EFAC] dark:border-[#1E4631] flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
+            </div>
+            <h2 id="passpro-modal-title" className="font-display text-2xl sm:text-3xl font-black text-[#111827] dark:text-[#F8FAFC]">
+              Payment Successful
+            </h2>
+            <p className="text-sm font-bold text-[#15803D] dark:text-[#4ADE80] leading-relaxed max-w-md mx-auto">
+              Your Pass Pro is now active{(successExpiry || activeExpiryLabel) ? <> until <b>{successExpiry ? new Date(successExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : activeExpiryLabel}</b></> : ' for 18 months (547 days)'}.
+            </p>
+            <div className="max-w-md mx-auto p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border-2 border-orange-300 dark:border-orange-700/60 text-left space-y-1.5">
+              <p className="text-sm font-black text-[#9A3412] dark:text-[#FDBA74] flex items-start gap-2">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Please do not pay again.</span>
+              </p>
+              <p className="text-[13px] font-semibold text-[#9A3412] dark:text-[#FED7AA] leading-relaxed">
+                Your payment is complete. If your UPI app (PhonePe, GPay or Paytm) still shows a Pay button, that is only the old payment screen — close the UPI app and come back here. Tapping Pay again can charge you twice.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="w-full max-w-md min-h-[50px] py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-extrabold text-sm cursor-pointer transition-colors"
+            >
+              Start Practising
+            </button>
+          </div>
+        ) : verifyingPayment ? (
+          <div className="text-center py-6 space-y-4" role="status" aria-live="polite">
+            <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
+              <Clock className="w-8 h-8 animate-pulse" aria-hidden="true" />
+            </div>
+            <h2 id="passpro-modal-title" className="font-display text-2xl font-black text-[#111827] dark:text-[#F8FAFC]">
+              Checking Your Payment
+            </h2>
+            <p className="text-sm font-semibold text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-md mx-auto">
+              We are confirming your payment automatically — this usually takes a few seconds. Please stay on this page.
+            </p>
+            <div className="max-w-md mx-auto p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border-2 border-orange-300 dark:border-orange-700/60 text-left">
+              <p className="text-sm font-black text-[#9A3412] dark:text-[#FDBA74] flex items-start gap-2">
+                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>Please do not pay again while we check.</span>
+              </p>
+              <p className="text-[13px] font-semibold text-[#9A3412] dark:text-[#FED7AA] leading-relaxed mt-1">
+                If your UPI app still shows a Pay button, close the UPI app — do not tap Pay again, or you may be charged twice.
+              </p>
+            </div>
+          </div>
+        ) : isPaidPro && !referralIntent && !forceCheckout ? (
           <div className="text-center py-6 space-y-4">
             <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
               <Crown className="w-8 h-8" aria-hidden="true" />
@@ -747,7 +873,7 @@ export default function PassProModal({
               Activating Your Pass Pro
             </h2>
             <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-sm mx-auto">
-              We have received your payment reference <b className="text-[#111827] dark:text-white font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}). Activation is automatic and usually completes within a minute — please do not pay again. Tap Check Activation Status to refresh, or email{' '}
+              We have received your payment reference <b className="text-[#111827] dark:text-white font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}). We are checking your payment status automatically every few seconds — please do not pay again, even if your UPI app still shows a Pay button. {verifyTimedOut ? 'It is taking longer than usual; ' : ''}You can also tap Check Activation Status, or email{' '}
               <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#EA580C] font-bold hover:underline">{SUPPORT_EMAIL}</a>{' '}
               with this Payment ID if it stays inactive.
             </p>
@@ -1303,27 +1429,6 @@ export default function PassProModal({
                     </p>
                   )}
                 </div>
-
-                {successMsg && (
-                  <div className="p-4 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#1E4631] text-[#15803D] dark:text-[#4ADE80] text-xs font-bold space-y-3">
-                    <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
-                      <span>
-                        {successMsg}
-                        {successExpiry
-                          ? ` Valid until ${new Date(successExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.`
-                          : ''}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={onClose}
-                      className="w-full min-h-[44px] py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-extrabold text-xs sm:text-sm cursor-pointer transition-colors"
-                    >
-                      Start Practising
-                    </button>
-                  </div>
-                )}
 
                 {errorMsg && (
                   <div
