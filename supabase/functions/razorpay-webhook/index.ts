@@ -56,7 +56,15 @@ Deno.serve(async (req) => {
         const svc = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
         await svc
           .from('pass_pro_payments')
-          .update({ status: 'failed' })
+          .update({
+            status: 'failed',
+            // Failure detail drives the abandoned-checkout follow-up
+            // advice (e.g. bank-account UPI retry). Columns added by
+            // 20261221_abandoned_checkout_followup.sql.
+            failure_reason:
+              failedPayment?.error_reason || failedPayment?.error_code || null,
+            failure_description: failedPayment?.error_description || null,
+          })
           .eq('razorpay_order_id', failedOrderId)
           .eq('status', 'pending')
           .like('utr_or_payment_id', 'order_%');

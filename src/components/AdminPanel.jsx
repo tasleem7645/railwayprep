@@ -19,6 +19,7 @@ import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
 import AdminVerifiedBadge from './AdminVerifiedBadge';
+import AbandonedLeadsPanel from './AbandonedLeadsPanel';
 import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference, findDuplicateSuspectIds } from '../utils/paymentState';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
@@ -1388,6 +1389,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     </div>
                   </div>
                 )}
+
+                <AbandonedLeadsPanel cardCls={cardCls} ghostCls={ghostCls} act={act} />
 
                 {filteredPayments.map((p) => {
                   const utrKey = String(p.utr_or_payment_id || '').trim().toUpperCase();
