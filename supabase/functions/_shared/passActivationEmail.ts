@@ -64,7 +64,7 @@ export function buildActivationEmail(data: ActivationEmailData): {
     'Please do not pay again. If your UPI app (PhonePe, GPay or Paytm) still shows a Pay button, that is only the old payment screen — close the UPI app. Tapping Pay again can charge you twice.',
     '',
     'Start practising: https://railwayprep.com/mock-tests',
-    'Need help? https://railwayprep.com/support?cat=payment',
+    'Need help with this payment? Contact us: https://railwayprep.com/support?cat=payment',
     '',
     'RailwayPrep',
     'One-time payment. No auto-debit. Your pass will not renew automatically.',
@@ -72,46 +72,45 @@ export function buildActivationEmail(data: ActivationEmailData): {
 
   const html = `<!doctype html>
 <html lang="en">
-<body style="margin:0;padding:0;background:#FAF9F6;font-family:Arial,Helvetica,sans-serif;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF9F6;padding:24px 12px;">
+<body style="margin:0;padding:0;background:#ffffff;font-family:-apple-system,'Segoe UI',Roboto,Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff;padding:40px 16px;">
     <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #DFE3E8;border-radius:16px;overflow:hidden;">
-        <tr><td style="background:#181B22;padding:18px 24px;">
-          <span style="color:#ffffff;font-size:18px;font-weight:bold;">RailwayPrep</span>
-          <span style="color:#FDBA74;font-size:12px;font-weight:bold;"> &nbsp;PASS PRO</span>
-        </td></tr>
-        <tr><td style="padding:24px;">
-          <p style="margin:0 0 8px;color:#111827;font-size:16px;">${esc(greeting)}</p>
-          <h1 style="margin:0 0 8px;color:#111827;font-size:22px;line-height:1.25;">Your Pass Pro is now active</h1>
-          <p style="margin:0 0 18px;color:#475569;font-size:14px;line-height:1.6;">
-            Your payment was successful. All mock tests, PYQs and study material included in your plan are now unlocked on your account.
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;">
+        <tr><td align="center" style="padding-bottom:24px;">
+          <span style="display:inline-block;width:72px;height:72px;line-height:72px;border-radius:50%;background:#15803D;color:#ffffff;font-size:34px;font-weight:bold;text-align:center;">&#10003;</span>
+          <div style="margin-top:24px;color:#111827;font-size:34px;font-weight:800;letter-spacing:-0.5px;">${esc(amount)}.00</div>
+          <div style="margin-top:4px;color:#64748B;font-size:15px;">Paid successfully</div>
+          <p style="margin:18px 0 0;color:#111827;font-size:15px;line-height:1.6;">
+            ${esc(greeting)} Your ${esc(data.planLabel)} is active until ${esc(expiryLabel)}.
           </p>
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF9F6;border:1px solid #DFE3E8;border-radius:12px;">
-            <tr><td style="padding:14px 16px;color:#475569;font-size:13px;">Plan</td>
-                <td align="right" style="padding:14px 16px;color:#111827;font-size:13px;font-weight:bold;">${esc(data.planLabel)} — ${esc(data.planDuration)}</td></tr>
-            <tr><td style="padding:0 16px 14px;color:#475569;font-size:13px;">Amount paid</td>
-                <td align="right" style="padding:0 16px 14px;color:#111827;font-size:13px;font-weight:bold;">${esc(amount)}</td></tr>
-            <tr><td style="padding:0 16px 14px;color:#475569;font-size:13px;">Pass valid until</td>
-                <td align="right" style="padding:0 16px 14px;color:#15803D;font-size:13px;font-weight:bold;">${esc(expiryLabel)}</td></tr>
-            <tr><td style="padding:0 16px 14px;color:#475569;font-size:13px;">Payment ID</td>
-                <td align="right" style="padding:0 16px 14px;color:#111827;font-size:12px;font-family:monospace;">${esc(data.paymentId)}</td></tr>
+        </td></tr>
+        <tr><td>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #E5E7EB;">
+            <tr><td style="padding:16px 0;color:#64748B;font-size:14px;border-bottom:1px solid #E5E7EB;">Plan</td>
+                <td align="right" style="padding:16px 0;color:#111827;font-size:14px;font-weight:600;border-bottom:1px solid #E5E7EB;">${esc(data.planLabel)} (${esc(data.planDuration)})</td></tr>
+            <tr><td style="padding:16px 0;color:#64748B;font-size:14px;border-bottom:1px solid #E5E7EB;">Valid until</td>
+                <td align="right" style="padding:16px 0;color:#111827;font-size:14px;font-weight:600;border-bottom:1px solid #E5E7EB;">${esc(expiryLabel)}</td></tr>
+            <tr><td style="padding:16px 0;color:#64748B;font-size:14px;border-bottom:1px solid #E5E7EB;">Payment ID</td>
+                <td align="right" style="padding:16px 0;color:#111827;font-size:13px;font-weight:600;font-family:ui-monospace,Menlo,Consolas,monospace;border-bottom:1px solid #E5E7EB;">${esc(data.paymentId)}</td></tr>
+            <tr><td style="padding:16px 0;color:#64748B;font-size:14px;border-bottom:1px solid #E5E7EB;">Status</td>
+                <td align="right" style="padding:16px 0;color:#15803D;font-size:14px;font-weight:700;border-bottom:1px solid #E5E7EB;">Active</td></tr>
           </table>
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:16px;background:#FFF7ED;border:2px solid #FDBA74;border-radius:12px;">
-            <tr><td style="padding:14px 16px;color:#9A3412;font-size:13px;line-height:1.6;">
-              <strong>Please do not pay again.</strong> If your UPI app (PhonePe, GPay or Paytm) still shows a Pay button, that is only the old payment screen — close the UPI app. Tapping Pay again can charge you twice.
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;background:#FFF4E8;border-radius:12px;">
+            <tr><td style="padding:18px 20px;color:#7C4A2D;font-size:14px;line-height:1.65;">
+              Please do not pay again. If your UPI app still shows a Pay button, that is only the old payment screen. Close the UPI app and return to RailwayPrep. Paying again can charge you twice.
             </td></tr>
           </table>
-          <p style="margin:20px 0 0;text-align:center;">
-            <a href="https://railwayprep.com/mock-tests" style="display:inline-block;background:#EA580C;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;padding:13px 28px;border-radius:12px;">Start Practising</a>
+          <p style="margin:28px 0 0;">
+            <a href="https://railwayprep.com/mock-tests" style="display:block;background:#0F1B2D;color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;text-align:center;padding:16px 28px;border-radius:12px;">Start Practising</a>
           </p>
-          <p style="margin:16px 0 0;color:#64748B;font-size:12px;line-height:1.6;text-align:center;">
+          <p style="margin:18px 0 0;color:#64748B;font-size:13px;line-height:1.6;text-align:center;">
             Need help with this payment?
-            <a href="https://railwayprep.com/support?cat=payment" style="color:#EA580C;font-weight:bold;">Contact RailwayPrep Support</a>
+            <a href="https://railwayprep.com/support?cat=payment" style="color:#0F1B2D;font-weight:600;text-decoration:underline;">Contact us</a>
             and share your Payment ID.
           </p>
-        </td></tr>
-        <tr><td style="padding:16px 24px;border-top:1px solid #DFE3E8;color:#64748B;font-size:11px;line-height:1.6;">
-          RailwayPrep · One-time payment. No auto-debit — your pass will not renew automatically.
+          <p style="margin:32px 0 0;padding-top:20px;border-top:1px solid #EEF0F3;color:#94A3B8;font-size:12px;line-height:1.6;text-align:center;">
+            RailwayPrep &middot; One-time payment. No auto-debit &mdash; your pass will not renew automatically.
+          </p>
         </td></tr>
       </table>
     </td></tr>

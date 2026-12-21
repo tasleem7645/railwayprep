@@ -721,7 +721,7 @@ export default function PassProModal({
         }
       >
         {/* Sticky Charcoal Masthead (Option 4 Flagship) */}
-        <div className="rp-keep-dark sticky top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-r from-[#181B22] to-[#242936] px-4 sm:px-6 py-3.5 border-b border-[#2A303E] text-white">
+        <div className={`rp-keep-dark sticky top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-r from-[#181B22] to-[#242936] px-4 sm:px-6 py-3.5 border-b border-[#2A303E] text-white ${justPaid || verifyingPayment ? 'hidden' : ''}`}>
           <div className="flex items-center gap-2.5 min-w-0">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#EA580C]">
               <Crown className="w-4 h-4" aria-hidden="true" />
@@ -749,53 +749,117 @@ export default function PassProModal({
 
         <div className="p-4 sm:p-6 pb-[calc(1rem+env(safe-area-inset-bottom))]">
         {justPaid ? (
-          <div className="text-center py-6 space-y-4" role="status" aria-live="polite">
-            <div className="w-16 h-16 rounded-2xl bg-[#ECFDF5] dark:bg-[#0F2419] text-[#16A34A] dark:text-[#4ADE80] border border-[#86EFAC] dark:border-[#1E4631] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-9 h-9" aria-hidden="true" />
-            </div>
-            <h2 id="passpro-modal-title" className="font-display text-2xl sm:text-3xl font-black text-[#111827] dark:text-[#F8FAFC]">
-              Payment Successful
-            </h2>
-            <p className="text-sm font-bold text-[#15803D] dark:text-[#4ADE80] leading-relaxed max-w-md mx-auto">
-              Your Pass Pro is now active{(successExpiry || activeExpiryLabel) ? <> until <b>{successExpiry ? new Date(successExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : activeExpiryLabel}</b></> : ' for 18 months (547 days)'}.
-            </p>
-            <div className="max-w-md mx-auto p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border-2 border-orange-300 dark:border-orange-700/60 text-left space-y-1.5">
-              <p className="text-sm font-black text-[#9A3412] dark:text-[#FDBA74] flex items-start gap-2">
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Please do not pay again.</span>
-              </p>
-              <p className="text-[13px] font-semibold text-[#9A3412] dark:text-[#FED7AA] leading-relaxed">
-                Your payment is complete. If your UPI app (PhonePe, GPay or Paytm) still shows a Pay button, that is only the old payment screen — close the UPI app and come back here. Tapping Pay again can charge you twice.
+          <div className="py-8 sm:py-10 max-w-md mx-auto px-1" role="status" aria-live="polite">
+            <div className="text-center">
+              <div className="w-[72px] h-[72px] mx-auto rounded-full bg-[#15803D] text-white rp-keep-white flex items-center justify-center">
+                <Check className="w-9 h-9" strokeWidth={3} aria-hidden="true" />
+              </div>
+              <h2 id="passpro-modal-title" className="text-[34px] leading-tight font-extrabold tracking-tight text-[#111827] dark:text-white mt-6">
+                ₹{Number(effectivePrice).toFixed(2)}
+              </h2>
+              <p className="text-[15px] font-medium text-[#64748B] dark:text-[#94A3B8] mt-1">Paid successfully</p>
+              <p className="text-[15px] font-medium text-[#111827] dark:text-[#E2E8F0] leading-relaxed mt-4">
+                Your Pass Pro is active{(successExpiry || activeExpiryLabel) ? <> until {successExpiry ? new Date(successExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : activeExpiryLabel}</> : ' for 18 months (547 days)'}.
               </p>
             </div>
+
+            <dl className="mt-8 border-t border-[#E5E7EB] dark:border-[#252B3B] divide-y divide-[#E5E7EB] dark:divide-[#252B3B] text-left">
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-sm text-[#64748B] dark:text-[#94A3B8]">Plan</dt>
+                <dd className="text-sm font-semibold text-[#111827] dark:text-white text-right">Pass Pro (18 months)</dd>
+              </div>
+              {(successExpiry || activeExpiryLabel) && (
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <dt className="text-sm text-[#64748B] dark:text-[#94A3B8]">Valid until</dt>
+                  <dd className="text-sm font-semibold text-[#111827] dark:text-white text-right">{successExpiry ? new Date(successExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : activeExpiryLabel}</dd>
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-sm text-[#64748B] dark:text-[#94A3B8]">Status</dt>
+                <dd className="text-sm font-semibold text-[#15803D] dark:text-[#4ADE80]">Active</dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 rounded-xl bg-[#FFF4E8] dark:bg-orange-950/25 px-5 py-4 text-left">
+              <p className="text-sm font-medium text-[#7C4A2D] dark:text-[#FED7AA] leading-relaxed">
+                Please do not pay again. If your UPI app still shows a Pay button, that is only the old payment screen. Close the UPI app and return here. Paying again can charge you twice.
+              </p>
+            </div>
+
             <button
               type="button"
               onClick={onClose}
-              className="w-full max-w-md min-h-[50px] py-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-extrabold text-sm cursor-pointer transition-colors"
+              className="mt-8 w-full min-h-[54px] py-3.5 rounded-xl bg-[#0F1B2D] hover:bg-[#1B2C44] dark:bg-white dark:hover:bg-[#E2E8F0] text-white dark:text-[#0F1B2D] font-semibold text-[15px] cursor-pointer transition-colors"
             >
               Start Practising
             </button>
+            <p className="mt-4 text-center text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+              A confirmation email with your receipt has been sent to you.
+            </p>
+            <p className="mt-3 text-center text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+              Need help with this payment?{' '}
+              <a
+                href="https://railwayprep.com/support?cat=payment"
+                className="font-semibold text-[#0F1B2D] dark:text-white underline underline-offset-2"
+              >
+                Contact us
+              </a>
+            </p>
           </div>
         ) : verifyingPayment ? (
-          <div className="text-center py-6 space-y-4" role="status" aria-live="polite">
-            <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
-              <Clock className="w-8 h-8 animate-pulse" aria-hidden="true" />
+          <div className="py-8 sm:py-10 max-w-md mx-auto px-1" role="status" aria-live="polite">
+            <div className="text-center">
+              <div className="relative w-[72px] h-[72px] mx-auto" aria-hidden="true">
+                <div className="absolute inset-0 rounded-full border-[5px] border-[#E5E7EB] dark:border-[#252B3B]" />
+                <div className="absolute inset-0 rounded-full border-[5px] border-transparent border-t-[#0F1B2D] dark:border-t-white animate-spin" />
+              </div>
+              <h2 id="passpro-modal-title" className="text-[34px] leading-tight font-extrabold tracking-tight text-[#111827] dark:text-white mt-6">
+                ₹{Number(effectivePrice).toFixed(2)}
+              </h2>
+              <p className="text-[15px] font-medium text-[#64748B] dark:text-[#94A3B8] mt-1">Confirming your payment</p>
+              <p className="text-[15px] font-medium text-[#111827] dark:text-[#E2E8F0] leading-relaxed mt-4 max-w-sm mx-auto">
+                We are confirming your payment automatically. This usually takes a few seconds. Please stay on this page.
+              </p>
             </div>
-            <h2 id="passpro-modal-title" className="font-display text-2xl font-black text-[#111827] dark:text-[#F8FAFC]">
-              Checking Your Payment
-            </h2>
-            <p className="text-sm font-semibold text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-md mx-auto">
-              We are confirming your payment automatically — this usually takes a few seconds. Please stay on this page.
+
+            <ol className="mt-8 border-t border-[#E5E7EB] dark:border-[#252B3B] divide-y divide-[#E5E7EB] dark:divide-[#252B3B] text-left">
+              <li className="flex items-center gap-3 py-4">
+                <span className="w-6 h-6 shrink-0 rounded-full bg-[#15803D] text-white rp-keep-white flex items-center justify-center">
+                  <Check className="w-3.5 h-3.5" strokeWidth={3} aria-hidden="true" />
+                </span>
+                <span className="text-sm font-medium text-[#111827] dark:text-white">Payment received from your UPI app</span>
+              </li>
+              <li className="flex items-center gap-3 py-4">
+                <span className="w-6 h-6 shrink-0 flex items-center justify-center" aria-hidden="true">
+                  <span className="w-5 h-5 rounded-full border-2 border-[#E5E7EB] dark:border-[#334155] border-t-[#0F1B2D] dark:border-t-white animate-spin" />
+                </span>
+                <span className="text-sm font-semibold text-[#111827] dark:text-white">Confirming with the bank</span>
+              </li>
+              <li className="flex items-center gap-3 py-4">
+                <span className="w-6 h-6 shrink-0 flex items-center justify-center" aria-hidden="true">
+                  <span className="w-5 h-5 rounded-full border-2 border-[#E5E7EB] dark:border-[#334155]" />
+                </span>
+                <span className="text-sm text-[#94A3B8] dark:text-[#64748B]">Activating your Pass Pro</span>
+              </li>
+            </ol>
+
+            <div className="mt-6 rounded-xl bg-[#FFF4E8] dark:bg-orange-950/25 px-5 py-4 text-left">
+              <p className="text-sm font-medium text-[#7C4A2D] dark:text-[#FED7AA] leading-relaxed">
+                Please do not pay again while we check. If your UPI app still shows a Pay button, close the UPI app. Paying again can charge you twice.
+              </p>
+            </div>
+            <p className="mt-6 text-center text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+              This page updates automatically. You do not need to refresh.
             </p>
-            <div className="max-w-md mx-auto p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border-2 border-orange-300 dark:border-orange-700/60 text-left">
-              <p className="text-sm font-black text-[#9A3412] dark:text-[#FDBA74] flex items-start gap-2">
-                <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Please do not pay again while we check.</span>
-              </p>
-              <p className="text-[13px] font-semibold text-[#9A3412] dark:text-[#FED7AA] leading-relaxed mt-1">
-                If your UPI app still shows a Pay button, close the UPI app — do not tap Pay again, or you may be charged twice.
-              </p>
-            </div>
+            <p className="mt-3 text-center text-[13px] text-[#64748B] dark:text-[#94A3B8]">
+              Need help with this payment?{' '}
+              <a
+                href="https://railwayprep.com/support?cat=payment"
+                className="font-semibold text-[#0F1B2D] dark:text-white underline underline-offset-2"
+              >
+                Contact us
+              </a>
+            </p>
           </div>
         ) : isPaidPro && !referralIntent && !forceCheckout ? (
           <div className="text-center py-6 space-y-4">
