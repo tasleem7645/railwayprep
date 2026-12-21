@@ -49,3 +49,9 @@ where p.status in ('approved', 'verified')
       and prev.created_at < p.created_at
       and prev.created_at >= p.created_at - interval '7 days'
   );
+
+-- Activation email duplicate guard: set when RailwayPrep's own
+-- "Your Pass Pro is now active" email (Resend) has been claimed/sent for
+-- this payment, so verify + webhook racing can never send it twice.
+alter table public.pass_pro_payments
+  add column if not exists activation_email_sent_at timestamptz;

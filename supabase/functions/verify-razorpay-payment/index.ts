@@ -4,6 +4,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { sendPassActivationEmailOnce } from '../_shared/passActivationEmail.ts';
 
 async function computeHmacHex(secret: string, payload: string): Promise<string> {
   const enc = new TextEncoder();
@@ -248,6 +249,13 @@ Deno.serve(async (req) => {
       try {
         await adminClient.rpc('_deduct_wallet_for_payment', { p_payment_id: payRow.id });
       } catch {}
+    }
+
+    // RailwayPrep's own activation email (Resend, railwayprep.com sender).
+    // Claim-guarded against the webhook path, so it is sent exactly once;
+    // a failure here never fails the payment response.
+    if (payRow?.id) {
+      await sendPassActivationEmailOnce(adminClient, payRow.id, expiryIso);
     }
 
     return new Response(
