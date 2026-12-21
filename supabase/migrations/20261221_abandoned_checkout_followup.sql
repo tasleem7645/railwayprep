@@ -115,7 +115,7 @@ begin
     and pp.status in ('pending', 'expired', 'failed')
     and pp.created_at >= now() - interval '14 days'
     and pp.created_at <= now() - interval '3 hours'
-  on conflict (payment_id) do update
+  on conflict on constraint abandoned_checkout_leads_payment_id_key do update
     set failure_reason = coalesce(excluded.failure_reason,
                                   public.abandoned_checkout_leads.failure_reason),
         updated_at = now();
