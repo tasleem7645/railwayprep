@@ -3,6 +3,7 @@
 // Required Secrets: RAZORPAY_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { sendPassActivationEmailOnce } from '../_shared/passActivationEmail.ts';
 
 async function computeHmacHex(secret: string, rawBody: string): Promise<string> {
   const enc = new TextEncoder();
@@ -168,6 +169,11 @@ Deno.serve(async (req) => {
         try {
           await adminClient.rpc('_deduct_wallet_for_payment', { p_payment_id: orderRow.id });
         } catch {}
+      }
+      // RailwayPrep's own activation email (Resend). Claim-guarded
+      // against the verify path — sent exactly once per payment.
+      if (orderRow?.id) {
+        await sendPassActivationEmailOnce(adminClient, orderRow.id, expiryIso);
       }
     }
 

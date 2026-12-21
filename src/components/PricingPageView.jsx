@@ -139,12 +139,12 @@ export default function PricingPageView({
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-1 text-[10.5px] font-black uppercase tracking-wider text-white">
                   <Tag className="w-3 h-3" aria-hidden="true" />
-                  1 Yr + 6M FREE · ₹{annualPrice} → Pay ₹49
+                  {isPaidAdFree ? 'Your Pass Pro Is Active' : <>1 Yr + 6M FREE · ₹{annualPrice} → Pay ₹49</>}
                 </span>
               </div>
 
               <h1 className="mt-4 font-display text-[28px] sm:text-[38px] font-black tracking-tight text-white leading-[1.12]">
-                1 Year + 6 Months FREE — Pay ₹49 <span className="text-slate-400 text-[18px] sm:text-[22px]">(base ₹{annualPrice})</span>
+                {isPaidAdFree ? 'Your Pass Pro Is Active — Nothing More to Pay' : <>1 Year + 6 Months FREE — Pay ₹49 <span className="text-slate-400 text-[18px] sm:text-[22px]">(base ₹{annualPrice})</span></>}
               </h1>
               <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-300 max-w-2xl">
                 Limited-Time New Year Offer: unlock Railway: 3,110+ mocks, 15 ITI trades, CBAT and SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29), plus {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
@@ -193,7 +193,7 @@ export default function PricingPageView({
 
               <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Estimator plan selection">
                 {[
-                  { key: 'pass_pro_annual', title: 'Pass Pro (18M)', price: annualPrice, tag: 'Pay ₹49' },
+                  { key: 'pass_pro_annual', title: 'Pass Pro (18M)', price: annualPrice, tag: isPaidAdFree ? 'Active' : 'Pay ₹49' },
                   { key: 'maha_pack_vip', title: 'Maha Pack VIP', price: mahaPrice, tag: 'Unlimited AI' },
                 ].map((opt) => {
                   const active = calcPlanKey === opt.key;
@@ -216,7 +216,7 @@ export default function PricingPageView({
                       </div>
                       <div className="mt-1 text-[18px] font-black text-[#111827] dark:text-[#F8FAFC] flex items-baseline gap-1">
                         <span>₹{opt.price}</span>
-                        {opt.key === 'pass_pro_annual' && (
+                        {opt.key === 'pass_pro_annual' && !isPaidAdFree && (
                           <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">→ pay ₹49</span>
                         )}
                       </div>
@@ -393,7 +393,7 @@ export default function PricingPageView({
                 </h2>
                 <div className="mt-3 flex items-baseline gap-2 tabular-nums">
                   <span className="text-[36px] font-black tracking-tight text-[#111827] dark:text-[#F8FAFC]">
-                    Pay ₹49
+                    {isPaidAdFree ? 'Active' : 'Pay ₹49'}
                   </span>
                   <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                     / 18 Months ({annualValidity} days)

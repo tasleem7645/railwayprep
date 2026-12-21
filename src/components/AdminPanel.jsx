@@ -19,7 +19,7 @@ import { AdminRoleManagementPanel } from './ContributorPanels';
 import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, formatIstDateTime } from '../utils/incomeLedgerExport';
 import { isAdFreeUser } from '../utils/passType';
 import AdminVerifiedBadge from './AdminVerifiedBadge';
-import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference } from '../utils/paymentState';
+import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference, findDuplicateSuspectIds } from '../utils/paymentState';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white rp-keep-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -352,14 +352,20 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     [payments]
   );
 
+  // Second approved payment for same user+plan within 7 days = likely
+  // accidental double charge (student tapped Pay again in the UPI app).
+  const duplicateSuspectIds = useMemo(() => findDuplicateSuspectIds(payments), [payments]);
+
   const filteredPayments = useMemo(() => {
     const q = payQuery.trim().toLowerCase();
     return payments.filter((p) => {
-      if (payFilter !== 'all' && paymentFilterBucket(p) !== payFilter) return false;
+      if (payFilter === 'duplicates') {
+        if (!duplicateSuspectIds.has(String(p.id))) return false;
+      } else if (payFilter !== 'all' && paymentFilterBucket(p) !== payFilter) return false;
       if (!q) return true;
       return `${p.user_email || ''} ${p.utr_or_payment_id || ''} ${p.razorpay_order_id || ''} ${p.plan_key || ''}`.toLowerCase().includes(q);
     });
-  }, [payments, payFilter, payQuery]);
+  }, [payments, payFilter, payQuery, duplicateSuspectIds]);
 
   const quickModuleMatches = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
@@ -1285,6 +1291,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <Stat label="Pending Approvals" value={pendingPayCount} sub="Manual UTR / paid, activation pending" accent="text-[#EA580C]" />
                   <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${settledPayments.length} paid transactions${payments.length >= 500 ? ' (latest 500 loaded)' : ''}`} accent="text-[#16A34A] dark:text-[#4ADE80]" />
                   <Stat label="Live Telemetry" value="15m Pulse" sub="Active students & today earnings" accent="text-[#0284C7] dark:text-[#38BDF8]" onClick={() => open('live')} hint="Open Live Pulse →" />
+                  <Stat label="Possible Duplicate Charges" value={duplicateSuspectIds.size} sub={duplicateSuspectIds.size ? 'Second approved payment within 7 days — refund check needed' : 'No double-charge suspects'} accent={duplicateSuspectIds.size ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[#16A34A] dark:text-[#4ADE80]'} onClick={() => setPayFilter('duplicates')} hint="View duplicates →" />
                 </div>
 
                 <div className={cardCls + ' space-y-3'}>
@@ -1296,6 +1303,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         ['approved', 'Approved'],
                         ['incomplete', `Incomplete (${incompletePayCount})`],
                         ['rejected', 'Rejected'],
+                        ['duplicates', `Duplicates (${duplicateSuspectIds.size})`],
                       ].map(([k, lbl]) => (
                         <button
                           key={k}
@@ -1392,6 +1400,11 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">₹{p.amount} • {p.plan_key || 'Pass Pro'}</h3>
+                            {duplicateSuspectIds.has(String(p.id)) && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black uppercase text-white">
+                                <AlertTriangle className="w-3 h-3" />Possible Duplicate — Refund Check
+                              </span>
+                            )}
                             {dupCount > 1 && (
                               <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-[#3A1616] px-2 py-0.5 text-[10px] font-black uppercase text-[#DC2626] dark:text-[#F87171]">
                                 <AlertTriangle className="w-3 h-3" />Duplicate UTR ({dupCount}x)
@@ -1408,6 +1421,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           )}
                           {payState.kind === 'failed' && (
                             <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Payment failed at Razorpay — no action needed. Any deducted amount is auto-refunded by the bank.</p>
+                          )}
+                          {duplicateSuspectIds.has(String(p.id)) && (
+                            <p className="text-[12px] font-bold text-[#DC2626] dark:text-[#F87171] mt-0.5">This student already had an approved payment for the same plan within 7 days. If this was not a deliberate renewal, refund this payment from Razorpay and mark it refunded here.</p>
                           )}
                           {payState.kind === 'pending_activation' && (
                             <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Payment received but Pass is not active yet. Approve to activate now, or it will auto-activate via webhook.</p>

@@ -83,3 +83,28 @@ export function paymentFilterBucket(payment, now = Date.now()) {
   if (kind === 'rejected') return 'rejected';
   return 'incomplete';
 }
+
+// Possible duplicate charge: two APPROVED payments for the same user + plan
+// within 7 days. A genuine renewal is normally months apart, so a second
+// approved payment days after the first usually means the student paid
+// twice by mistake (e.g. tapped Pay again in the UPI app) and needs a
+// refund check. Returns a Set of payment ids flagged as the later duplicate.
+export const DUPLICATE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+export function findDuplicateSuspectIds(payments) {
+  const approved = (payments || [])
+    .filter((p) => ['approved', 'verified'].includes(String(p.status || '').toLowerCase()))
+    .slice()
+    .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+  const lastByUserPlan = new Map();
+  const suspects = new Set();
+  for (const p of approved) {
+    const key = `${p.user_id || p.user_email || ''}|${p.plan_key || ''}`;
+    const prev = lastByUserPlan.get(key);
+    const t = new Date(p.created_at || 0).getTime();
+    if (prev && Number.isFinite(t) && t - prev <= DUPLICATE_WINDOW_MS) {
+      suspects.add(String(p.id));
+    }
+    if (Number.isFinite(t)) lastByUserPlan.set(key, t);
+  }
+  return suspects;
+}
