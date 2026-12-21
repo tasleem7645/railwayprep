@@ -843,7 +843,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     path: '/railway-updates',
     title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
     description:
-      'All current official RRB updates in one place, verified 20 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Siliguri 21), NTPC city slip out for 23, 24, 28, 29 & 30 Dec exams (30 Dec slip live 20 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+      'All current official RRB updates in one place, verified 20 Dec 2026: NTPC Graduate DV result CEN 06/2025 (Chennai 186, Jammu-Srinagar 32, Siliguri 21), NTPC city slip out for 23, 24, 28, 29 & 30 Dec exams (30 Dec slip live 20 Dec), Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
     keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
     changefreq: 'daily',
     priority: '0.95',
@@ -856,7 +856,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     lang: 'hi',
     title: 'नवीनतम रेलवे अपडेट 2026: RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि व उत्तर कुंजी | RailwayPrep PRO',
     description:
-      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 19 दिसंबर 2026 को सत्यापित: NTPC Graduate DV परिणाम CEN 06/2025 (Chennai 186, Siliguri 21), NTPC सिटी स्लिप लाइव (परीक्षा 23–31 दिसंबर), Section Controller परिणाम 813 reported, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
+      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 20 दिसंबर 2026 को सत्यापित: NTPC Graduate DV परिणाम CEN 06/2025 (Chennai 186, Jammu-Srinagar 32, Siliguri 21), NTPC सिटी स्लिप 23, 24, 28, 29 व 30 दिसंबर परीक्षा के लिए लाइव, Section Controller परिणाम 813 reported, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
     keywords: 'नवीनतम रेलवे अपडेट, RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि, उत्तर कुंजी',
     changefreq: 'daily',
     priority: '0.95',
