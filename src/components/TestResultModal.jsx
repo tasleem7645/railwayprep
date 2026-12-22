@@ -1119,6 +1119,26 @@ export default function TestResultModal({
                 </section>
               )}
 
+              {/* Shift-level note (full mocks with shift-wise difficulty):
+                  revealed only after submit, like a real shift's level is
+                  known only after the paper. */}
+              {test.shiftLevel && (
+                <section
+                  aria-label="Shift level"
+                  className="p-4 sm:p-5 rounded-2xl border bg-[#FFF8EC] dark:bg-[#1F1A10] border-[#F0D9AE] dark:border-[#B45309]/40"
+                >
+                  <h2 className="font-bold text-sm sm:text-[15px] text-[#102A43] dark:text-[#F8FAFC]">
+                    Shift Level: {test.shiftLevel.charAt(0).toUpperCase() + test.shiftLevel.slice(1)}
+                    {test.toughPortion ? ` — ${test.toughPortion} portion was the toughest in this shift` : ''}
+                  </h2>
+                  <p className="mt-1 text-xs sm:text-[13px] text-[#5B6570] dark:text-[#CBD5E1]">
+                    Judge your score keeping this shift level in mind. In the real exam too, some shifts are easy,
+                    some moderate and some tough — and in every shift a different portion carries the toughest
+                    questions.
+                  </p>
+                </section>
+              )}
+
               {/* ROW 1 (OPTION 1 BENTO TOP): 60% Score & Cutoff Progress | 40% Live Rank & Benchmark */}
               <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 {/* Left 60% Score Card */}

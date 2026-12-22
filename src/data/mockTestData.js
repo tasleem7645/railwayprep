@@ -1,4 +1,5 @@
 import { ALP2024_CBT2_PART_A_TESTS } from './alp2024Cbt2TestsData';
+import { ALP2026_CBT2_FULL_MOCK_TESTS } from './alp2026Cbt2FullMockTestsData';
 import { JE2024_CBT1_TESTS } from './je2024Cbt1TestsData';
 import { JE2025_CBT1_TESTS } from './je2025Cbt1TestsData';
 import { JE2024_CBT2_TESTS } from './je2024Cbt2TestsData';
@@ -2420,6 +2421,9 @@ export const RAILWAY_TESTS = [
   },
 
   // RRB ALP 2024 CBT-2 PART A: 4 full shifts + sectionals + chapter-wise sets
+  // ALP CBT-2 Full Mocks (2026 Pattern): Mock 01 pilot + 3 sectionals
+  ...ALP2026_CBT2_FULL_MOCK_TESTS,
+
   ...ALP2024_CBT2_PART_A_TESTS,
 
   // RRB JE 2024 CBT-1: 9 full shifts + 36 sectionals + chapter-wise sets

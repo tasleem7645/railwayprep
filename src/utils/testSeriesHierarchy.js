@@ -93,8 +93,8 @@ export const EXAM_CATALOG_DEFS = [
         key: 'cbt2-a',
         label: 'CBT-2 Part A (Merit Decider)',
         shortLabel: 'CBT-2 Part A',
-        patternInfo: '100 Qs • 90 Mins • Basic Science & Engg + Maths + Reasoning + GA',
-        years: ['2025', '2024'],
+        patternInfo: '100 Qs • 90 Mins • Basic Science & Engg + Maths + Reasoning',
+        years: ['2026', '2025', '2024'],
         modes: ['full', 'sectional', 'chapter', 'subject'],
       },
       {
@@ -121,7 +121,7 @@ export const EXAM_CATALOG_DEFS = [
         key: '2026',
         label: '2026 Exam Cycle (CEN 01/2026)',
         shortLabel: '2026 (CEN 01/26)',
-        subtitle: 'Held in Nov 2026 • CBT-1 Official Shifts & Sectionals',
+        subtitle: 'CBT-1 held in Nov 2026 • CBT-2 Full Mocks (2026 Pattern)',
       },
       {
         key: '2025',
@@ -990,6 +990,13 @@ export function classifyCatalogTest(test) {
     return { examKey: 'je', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
   }
 
+  // ALP CBT-2 Full Mocks (2026 Pattern) — exam-pattern mocks for the
+  // CEN 01/2026 CBT-2 Part A paper; kept in the 2026 cycle under CBT-2
+  // Part A, separate from the 2024/2025 previous-paper shifts.
+  if (ey === 'alp-2026-cbt2-full-mock' || String(test.id || '').startsWith('rrb-alp-cbt2-full-mock-')) {
+    return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt2-a', modeKey, sectionKey };
+  }
+
   // CEN 01/2024 CBT-1 (held 25-29 Nov 2024) stays in the 2024 cycle.
   if (ey === 'alp-2024-cbt1' || String(test.id || '').startsWith('rrb-alp-2024-cbt1-')) {
     return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
@@ -1333,7 +1340,7 @@ export function normalizeSelection(raw) {
   if (def.key === 'je' && cbtKey === 'cbt2' && yearKey && yearKey !== '2024') {
     yearKey = null;
   }
-  if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
+  if (cbtKey === 'cbt2-a' && yearKey && !['2026', '2024', '2025'].includes(yearKey)) {
     yearKey = null;
   }
   if (!yearKey && def.years.length === 1 && !def.forceYearStep) {
