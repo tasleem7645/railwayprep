@@ -515,7 +515,22 @@ export default function UserDashboardModal({
         .order('created_at', { ascending: false })
         .limit(30);
       if (!error && data) {
-        setAttempts(data);
+        // Sealed live rows are hidden by RLS until result time; merge the
+        // score-free receipts so history still shows Result Awaiting.
+        let merged = data;
+        try {
+          const { data: sealed } = await supabase.rpc('get_my_sealed_live_attempts');
+          if (Array.isArray(sealed) && sealed.length > 0) {
+            const known = new Set(data.map((r) => r.id));
+            merged = [
+              ...sealed
+                .filter((r) => !known.has(r.id))
+                .map((r) => ({ ...r, answers_json: null, score: null, accuracy: null })),
+              ...data,
+            ].sort((x, y) => new Date(y.created_at) - new Date(x.created_at));
+          }
+        } catch {}
+        setAttempts(merged);
       }
     } catch (e) {
       console.warn('Error fetching history:', e);
@@ -1724,7 +1739,9 @@ export default function UserDashboardModal({
                     const isOfficialOrLive =
                       officialTestIds.has(a.test_id) || tId.startsWith('live_');
                     const lockInfo = getLiveLockState(a);
-                    const canReopen = Boolean(onReopenAttempt && isOfficialOrLive && a.answers_json);
+                    const canReopen = Boolean(
+                      onReopenAttempt && isOfficialOrLive && (a.answers_json || lockInfo.locked)
+                    );
                     const isOpeningThis = reopeningAttemptId === a.id;
                     return (
                       <div key={a.id} className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 flex flex-col justify-between gap-3 min-w-0">

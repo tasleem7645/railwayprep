@@ -131,6 +131,19 @@ export default function PassProModal({
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponMsg, setCouponMsg] = useState('');
   const [useWallet, setUseWallet] = useState(true);
+  const [entitlementMonths, setEntitlementMonths] = useState(null);
+  useEffect(() => {
+    if (!user?.id) return undefined;
+    let live = true;
+    (async () => {
+      try {
+        const { supabase: sb } = await import('../lib/supabaseClient');
+        const { data } = await sb.rpc('get_my_pass_duration_entitlement');
+        if (live && data?.duration_months) setEntitlementMonths(Number(data.duration_months));
+      } catch {}
+    })();
+    return () => { live = false; };
+  }, [user?.id]);
   const [abandonedCheckout, setAbandonedCheckout] = useState(() => {
     try {
       const ts = Number(localStorage.getItem('railwayprep_checkout_started_ts') || 0);
@@ -202,6 +215,7 @@ export default function PassProModal({
     useWallet: Boolean(useWallet),
     referralCount: Number(profile?.referral_count || 0),
     autoCheckoutOffer: activeTab === 'paid',
+    minPayableFloorInr: entitlementMonths ? 49 : 0,
   });
   const effectivePrice = checkoutQuote.finalPayable;
   const orderCode = generateOrderCode(user, profile?.referral_code || 'VIP99');
