@@ -11,6 +11,7 @@ const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
 import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, prefIdToMockExamKey } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
+import FirstFreeTestSection from './components/FirstFreeTestSection';
 import {
   ensureAdSenseScriptLoaded,
   ensureClarityLoaded,
@@ -2637,6 +2638,18 @@ export default function App() {
           fallback={<RouteLoadingFallback route={activeTab} />}
         >
           {activeTab === 'home' && (
+            <>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
+              <FirstFreeTestSection
+                railwayTests={railwayTests}
+                examPreferences={examPreferences}
+                attemptSummaries={attemptSummaries}
+                getTestAccess={getTestAccess}
+                loadingTestId={loadingTestId}
+                onStartMock={handleStartMock}
+                onBrowseAll={() => setActiveTab('mock-tests', '')}
+              />
+            </div>
             <HomePageView
               selectedGoal={selectedGoal}
               onSelectGoal={setSelectedGoal}
@@ -2673,6 +2686,7 @@ export default function App() {
               getTestAccess={getTestAccess}
               isGuestDemoTest={isGuestDemoTest}
             />
+            </>
           )}
           {activeTab === 'hi' && (
             <>

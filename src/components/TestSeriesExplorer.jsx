@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import TestCard from './TestCard';
 import ContinueTestsSection from './ContinueTestsSection';
+import FirstFreeTestSection from './FirstFreeTestSection';
 import AdBanner from './AdBanner';
 import ProgressBar from './ProgressBar';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../constants';
@@ -523,6 +524,16 @@ export default function TestSeriesExplorer({
           onDiscardSavedSession={onDiscardSavedSession}
           onDiscardAllSavedSessions={onDiscardAllSavedSessions}
           loadingTestId={loadingTestId}
+        />
+
+        {/* First-test funnel: one free test for the student's exam, one tap */}
+        <FirstFreeTestSection
+          railwayTests={railwayTests}
+          examPreferences={examPreferences}
+          attemptSummaries={attemptSummaries}
+          getTestAccess={getTestAccess}
+          loadingTestId={loadingTestId}
+          onStartMock={onStartMock}
         />
 
         {/* NTPC exam-week strip: Graduate CBT-1 23–31 Dec 2026 */}
