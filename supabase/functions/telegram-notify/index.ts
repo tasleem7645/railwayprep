@@ -944,12 +944,12 @@ Deno.serve(async (req) => {
     // Secret vault me hai, uska hash site_settings me — value kahin print nahi.
     if (mode === 'bot_cron') {
       const recv = (req.headers.get('x-bot-cron-secret') || '').trim();
-      const { data: hashRow, error: hashErr } = await adminClient.from('site_settings').select('key,value').eq('key', 'bot_cron_secret_hash').maybeSingle();
+      const { data: hashRow } = await adminClient.from('site_settings').select('key,value').eq('key', 'bot_cron_secret_hash').maybeSingle();
       const digestBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(recv));
       const recvHash = Array.from(new Uint8Array(digestBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
       const storedHash = String(hashRow?.value || '').replace(/^"|"$/g, '').trim();
       if (!recv || !storedHash || recvHash !== storedHash) {
-        return jsonRes({ ok: false, error: 'Unauthorized bot cron', has_recv: Boolean(recv), recv_len: recv.length, has_hash: Boolean(storedHash), hash_len: storedHash.length, hash_err: hashErr?.message || null, row_key: hashRow?.key || null }, 403);
+        return jsonRes({ ok: false, error: 'Unauthorized bot cron' }, 403);
       }
       const action = String(payload.action || '');
       if (action === 'morning_digest') {
