@@ -72,12 +72,17 @@ export function computeWalletCheckoutQuote({
   useWallet = true,
   referralCount = 0,
   autoCheckoutOffer = false,
+  minPayableFloorInr = 0,
 } = {}) {
   const { basePrice: base, maxDiscountInr, minPayableInr } = getWalletPlanCap(planKey, basePrice);
   const availWallet = Math.max(0, Number(walletBalance || 0));
 
   if (autoCheckoutOffer && planKey === 'pass_pro_annual') {
-    const tier = resolveSilentCheckoutTier(referralCount, base);
+    // Pending duration entitlement: payable floor Rs49 (extra duration
+    // condition), referral tier does not apply. Mirrors create-razorpay-order.
+    const tier = minPayableFloorInr >= 49
+      ? resolveSilentCheckoutTier(0, base)
+      : resolveSilentCheckoutTier(referralCount, base);
     const rawCoupon = tier.tierMaxDiscountInr > 0 ? Math.max(0, Number(couponDiscountInr || 0)) : 0;
     const manualCouponApplied = Number(Math.min(rawCoupon, tier.tierMaxDiscountInr).toFixed(2));
     const remainingHeadroom = Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied);
@@ -89,7 +94,7 @@ export function computeWalletCheckoutQuote({
     // without deducting more wallet than the user actually owns.
     const autoCouponApplied = useWallet
       ? Number(Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied - walletApplied).toFixed(2))
-      : (referralCount <= 0 && manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
+      : ((referralCount <= 0 || minPayableFloorInr >= 49) && manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
 
     const couponApplied = Number((manualCouponApplied + autoCouponApplied).toFixed(2));
     const totalDiscount = Number(Math.min(tier.tierMaxDiscountInr, couponApplied + walletApplied).toFixed(2));

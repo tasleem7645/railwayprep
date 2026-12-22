@@ -159,10 +159,29 @@ Deno.serve(async (req) => {
 
     const rawCouponDiscount = plan.maxDiscountInr > 0 ? (COUPON_DISCOUNTS_INR[rawCoupon] || 0) : 0;
 
+    // Pending pass-duration entitlement (prize add-on): minimum Rs49 actual
+    // payment is a condition of the extra duration, referral tier cannot
+    // take payable below Rs49 for these students.
+    let hasPendingEntitlement = false;
+    if (planKey === 'pass_pro_annual') {
+      const { data: entRow } = await adminClient
+        .from('pass_duration_entitlements')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('status', 'pending')
+        .limit(1)
+        .maybeSingle();
+      hasPendingEntitlement = Boolean(entRow);
+    }
+
     let tierMinPayable = plan.minPayableInr;
     let tierMaxDiscount = plan.maxDiscountInr;
     let maxWalletRedeem = plan.maxDiscountInr;
-    if (planKey === 'pass_pro_annual') {
+    if (planKey === 'pass_pro_annual' && hasPendingEntitlement) {
+      tierMinPayable = 49;
+      tierMaxDiscount = Math.max(0, plan.amountInr - 49);
+      maxWalletRedeem = Math.min(40, tierMaxDiscount);
+    } else if (planKey === 'pass_pro_annual') {
       if (referralCount >= 2) {
         tierMinPayable = 29;
         tierMaxDiscount = Math.max(0, plan.amountInr - 29);
@@ -187,7 +206,7 @@ Deno.serve(async (req) => {
       planKey === 'pass_pro_annual'
         ? (useWallet
             ? Number(Math.max(0, tierMaxDiscount - couponApplied - walletUsedInr).toFixed(2))
-            : (referralCount <= 0 && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
+            : ((referralCount <= 0 || hasPendingEntitlement) && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
         : 0;
     const totalDiscount = Math.min(tierMaxDiscount, couponApplied + autoCouponInr + walletUsedInr);
     const effectiveInr = Math.max(tierMinPayable, Number((plan.amountInr - totalDiscount).toFixed(2)));

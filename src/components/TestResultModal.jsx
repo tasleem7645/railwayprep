@@ -738,7 +738,12 @@ export default function TestResultModal({
       : null);
 
   if (liveLock.locked) {
-    const sealedAttempted = Object.keys(answers || {}).length;
+    const sealedAttempted =
+      typeof result.sealedAttempted === 'number'
+        ? result.sealedAttempted
+        : Object.keys(answers || {}).length;
+    const ringFraction = Math.max(0, Math.min(1, liveLock.remainingMs / (12 * 3600 * 1000)));
+    const ringCircumference = 2 * Math.PI * 52;
     const sealedUnattempted = Math.max(0, (test.questions?.length || 0) - sealedAttempted);
     const liveInviteText = `I just submitted "${test.title}" on RailwayPrep!\n\nEvery question is mixed from multiple official shifts. Scorecard, All-India Rank & 9 PM Mystery Gift unlock at ${liveLock.unlockLabel} — attempt before closing:\n${window.location.origin}/live-tests`;
 
@@ -782,48 +787,61 @@ export default function TestResultModal({
 
         <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="max-w-2xl mx-auto space-y-5">
-            <div className="rounded-2xl bg-white dark:bg-[#141822] border-2 border-[#EA580C]/45 p-5 sm:p-7 text-center shadow-sm space-y-4">
-              <div className="mx-auto w-14 h-14 rounded-2xl bg-[#FFF3EC] dark:bg-[#231912] border border-[#F3C9A8] dark:border-[#EA580C]/40 text-[#EA580C] flex items-center justify-center">
-                <Lock className="w-7 h-7" aria-hidden="true" />
-              </div>
-
-              <div>
-                <p className="text-[11px] font-black uppercase tracking-wider text-[#16A34A] dark:text-[#4ADE80]">
-                  Submission Recorded Safely · Anti-Cheat Fairness Active
-                </p>
-                <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                  Scorecard &amp; Question Paper Sealed Until {liveLock.unlockLabel}
+            {/* Result Awaiting — Option 1 Hero Countdown (Stitch, user-approved) */}
+            <div className="rounded-3xl overflow-hidden shadow-lg border border-[#1E2A4A]">
+              <div className="bg-gradient-to-br from-[#0B1F4B] via-[#102A5E] to-[#1D3A7A] text-white px-5 sm:px-8 py-7 text-center">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-[10px] font-black uppercase tracking-widest text-[#FDBA74]">
+                  <Lock className="w-3 h-3" /> Result Awaiting
+                </span>
+                <h2 className="mt-3 text-xl sm:text-2xl font-extrabold leading-snug">
+                  Your result will be declared at {liveLock.unlockLabel}
                 </h2>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                  To keep Today&rsquo;s All-India Live Test fair for all aspirants, marks, accuracy, rank list,
-                  solutions and question paper unlock automatically once the live window ends.
+                <p className="mt-2 text-[13px] leading-relaxed text-slate-300 max-w-md mx-auto">
+                  Your submission is recorded safely. To keep the Live Test fair for every
+                  aspirant, your score, rank, solutions and analysis stay sealed until the
+                  result time. One official attempt only — no reattempt.
                 </p>
-              </div>
-
-              <div className="mx-auto max-w-sm rounded-2xl bg-[#181B22] text-white px-5 py-4 border border-[#2A303E]">
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#FDBA74]">
-                  RESULTS &amp; PAPER UNLOCK IN
-                </p>
-                <p className="mt-1 text-3xl font-black tabular-nums tracking-tight text-white">
-                  {formatLockCountdown(liveLock.remainingMs)}
-                </p>
-                <p className="mt-1 text-[11px] text-slate-300">
-                  Window closes: {liveLock.unlockLabel}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2.5 pt-2 text-center">
-                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-                  <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Attempted</div>
-                  <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{sealedAttempted}</div>
+                <div className="relative mx-auto mt-5 w-[132px] h-[132px]">
+                  <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="9" />
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="#F97316" strokeWidth="9"
+                      strokeLinecap="round"
+                      strokeDasharray={ringCircumference}
+                      strokeDashoffset={ringCircumference * (1 - ringFraction)} />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-[9px] font-black uppercase tracking-widest text-[#FDBA74]">Result in</span>
+                    <span className="text-xl font-black tabular-nums">{formatLockCountdown(liveLock.remainingMs)}</span>
+                  </div>
                 </div>
-                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-                  <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Skipped</div>
-                  <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{sealedUnattempted}</div>
+                {String(test.id || '').startsWith('live_daily_') && (
+                  <p className="mt-3 text-[11px] font-bold text-slate-300">
+                    Rank #1 wins ₹100 Wallet · Rank #2 wins ₹50 Wallet
+                  </p>
+                )}
+              </div>
+              <div className="bg-white dark:bg-[#141822] p-4 sm:p-5 space-y-4">
+                <div className="grid grid-cols-2 gap-2.5 text-center">
+                  {['Score', 'All-India Rank', 'Solutions', 'Analysis'].map((label) => (
+                    <div key={label} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                      <Lock className="w-4 h-4 mx-auto text-[#EA580C]" aria-hidden="true" />
+                      <div className="mt-1 text-[11px] font-extrabold text-[#475569] dark:text-[#94A3B8]">{label} Locked</div>
+                    </div>
+                  ))}
                 </div>
-                <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-                  <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Time Taken</div>
-                  <div className="text-lg font-black text-[#EA580C] tabular-nums">{formatTime(timeTakenSeconds)}</div>
+                <div className="grid grid-cols-3 gap-2.5 text-center">
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                    <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Attempted</div>
+                    <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{sealedAttempted}</div>
+                  </div>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                    <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Skipped</div>
+                    <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{sealedUnattempted}</div>
+                  </div>
+                  <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
+                    <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Time Taken</div>
+                    <div className="text-lg font-black text-[#EA580C] tabular-nums">{formatTime(timeTakenSeconds)}</div>
+                  </div>
                 </div>
               </div>
             </div>

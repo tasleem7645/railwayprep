@@ -1877,6 +1877,33 @@ export default function App() {
       openPassProModal(null);
       return;
     }
+    // Live Test one-official-attempt guard (server-side, any device):
+    // already submitted -> Result Awaiting page, never a second start.
+    if (isLivePortalTest(test) && session?.user && !test?.isPractice) {
+      try {
+        const sb = await getSupabase();
+        const { data: liveStatus } = await sb.rpc('get_my_live_attempt_status', {
+          p_test_id: test.id,
+        });
+        if (liveStatus?.submitted) {
+          if (liveStatus.sealed) {
+            setTestResult({
+              test,
+              answers: {},
+              timeTakenSeconds: liveStatus.time_taken_seconds || 0,
+              sealedAttempted: liveStatus.attempted,
+              isSealedReceipt: true,
+            });
+          } else {
+            showAppToast('You have already submitted this Live Test. Open it from your dashboard to view your scorecard, or use Practice Mode.');
+          }
+          return;
+        }
+      } catch {
+        // Status check failure must not block a first attempt; the database
+        // unique guard still prevents a second official attempt record.
+      }
+    }
     // A saved session for this exact test resumes instead of restarting.
     const existingSaved = test?.id ? getSavedSession(test.id) : null;
     if (existingSaved && !test?.forceRestart) {
@@ -2234,6 +2261,7 @@ export default function App() {
         questionTimes: speedProfile?.questionTimes || {},
         confidence: attempt.confidence || {},
         attemptSyncedAt: attempt.created_at ? new Date(attempt.created_at).getTime() : Date.now(),
+        sealedAttempted: typeof attempt.attempted === 'number' ? attempt.attempted : undefined,
         isHistoricalReview: true,
       });
     } catch (err) {
