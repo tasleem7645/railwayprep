@@ -2138,6 +2138,299 @@ export function isHindiRoute(routeKey = '') {
   return k === 'hi' || k.startsWith('hi/');
 }
 
+
+// --- Internal linking (SEO Batch 2, 22 Dec 2026) ---
+// Single source of truth for contextual internal links, shared by the SPA
+// (RelatedLinksSection) and the static generator so crawlers/AI assistants
+// and students see the same link graph. Railway and SSC links are always in
+// separate labelled groups; a page never links into the other board's
+// section (homepage/nav-level general links aside).
+const ROUTE_BY_KEY = new Map(SEO_ROUTES.map((r) => [r.routeKey, r]));
+
+const LINK_LABELS = {
+  home: ['Home', 'होम'],
+  hi: ['हिंदी होम', 'हिंदी होम'],
+  'mock-tests': ['Free Mock Tests', 'मुफ़्त मॉक टेस्ट'],
+  'pyq-explorer': ['Railway PYQ Bank', 'रेलवे PYQ बैंक'],
+  notes: ['NCERT Science Notes', 'NCERT विज्ञान नोट्स'],
+  guides: ['Study Guides', 'स्टडी गाइड'],
+  syllabus: ['Railway Syllabus', 'रेलवे सिलेबस'],
+  'daily-quiz': ['Daily Quiz', 'डेली क्विज़'],
+  'hi/daily-quiz': ['डेली क्विज़', 'डेली क्विज़'],
+  'current-affairs': ['Current Affairs', 'करंट अफेयर्स'],
+  'hi/current-affairs': ['करंट अफेयर्स', 'करंट अफेयर्स'],
+  'railway-updates': ['Latest Railway Updates', 'नवीनतम रेलवे अपडेट'],
+  'hi/railway-updates': ['नवीनतम रेलवे अपडेट', 'नवीनतम रेलवे अपडेट'],
+  'ssc-updates': ['Latest SSC Updates', 'नवीनतम SSC अपडेट'],
+  'hi/ssc-updates': ['नवीनतम SSC अपडेट', 'नवीनतम SSC अपडेट'],
+  tools: ['All Free Tools', 'सभी मुफ़्त टूल'],
+  'tools/free-railway-tools': ['Free Railway Tools', 'मुफ़्त रेलवे टूल'],
+  'hi/tools/free-railway-tools': ['मुफ़्त रेलवे टूल', 'मुफ़्त रेलवे टूल'],
+  'cutoff-predictor': ['Cutoff Predictor', 'कटऑफ प्रेडिक्टर'],
+  'ai-personal-mock': ['AI Personal Mock', 'AI पर्सनल मॉक'],
+  'group-test': ['Friends Group Test', 'फ्रेंड्स ग्रुप टेस्ट'],
+  'live-tests': ['Daily Live Test', 'डेली लाइव टेस्ट'],
+  'shift-wise-marks-analysis': ['Shift-Wise Marks Analysis', 'शिफ्ट-वार अंक विश्लेषण'],
+  'toughest-questions': ['Toughest Questions', 'सबसे कठिन प्रश्न'],
+  'shift-questions': ['Shift Questions', 'शिफ्ट प्रश्न'],
+  contribute: ['Contribute & Earn Points', 'योगदान करें, पॉइंट पाएँ'],
+  'hi/contribute': ['योगदान करें, पॉइंट पाएँ', 'योगदान करें, पॉइंट पाएँ'],
+  'open-question-bank': ['Open Question Bank', 'खुला प्रश्न बैंक'],
+  'hi/open-question-bank': ['खुला प्रश्न बैंक', 'खुला प्रश्न बैंक'],
+  'dmca-policy': ['DMCA & Copyright', 'DMCA व कॉपीराइट'],
+  'about-us': ['About Us', 'हमारे बारे में'],
+  support: ['Help & Support', 'सहायता व सपोर्ट'],
+  'contact-us': ['Contact Us', 'संपर्क करें'],
+  pricing: ['Pass Pro Pricing', 'Pass Pro मूल्य'],
+  rrb: ['All 21 RRB Zones', 'सभी 21 RRB ज़ोन'],
+  'rrb-ntpc-cutoff': ['NTPC Expected Cutoff', 'NTPC अपेक्षित कटऑफ'],
+  'rrb-alp-cutoff': ['ALP Expected Cutoff', 'ALP अपेक्षित कटऑफ'],
+  'rrb-group-d-cutoff': ['Group D Expected Cutoff', 'Group D अपेक्षित कटऑफ'],
+  'rrb-technician-cutoff': ['Technician Expected Cutoff', 'Technician अपेक्षित कटऑफ'],
+  'rrb-je-cutoff': ['JE Expected Cutoff', 'JE अपेक्षित कटऑफ'],
+  'rrb-rpf-cutoff': ['RPF Expected Cutoff', 'RPF अपेक्षित कटऑफ'],
+  'study-plan/rrb-ntpc': ['NTPC Study Plan', 'NTPC स्टडी प्लान'],
+  'hi/study-plan/rrb-ntpc': ['NTPC स्टडी प्लान', 'NTPC स्टडी प्लान'],
+  'study-plan/rrb-alp': ['ALP Study Plan', 'ALP स्टडी प्लान'],
+  'hi/study-plan/rrb-alp': ['ALP स्टडी प्लान', 'ALP स्टडी प्लान'],
+};
+
+function linkLabelFor(routeKey, hi) {
+  const curated = LINK_LABELS[routeKey];
+  if (curated) return hi ? curated[1] : curated[0];
+  const route = ROUTE_BY_KEY.get(routeKey);
+  if (!route) return routeKey;
+  return route.title.replace(/\s*\|\s*RailwayPrep.*$/i, '').trim();
+}
+
+export function getInternalLinkGroups(routeKey = '') {
+  const key = String(routeKey || '').toLowerCase() || 'home';
+  const hi = isHindiRoute(key);
+  const base = key.replace(/^hi\//, '');
+  const selfPath = ROUTE_BY_KEY.get(key)?.path || `/${key}`;
+  const groups = [];
+  const seenHrefs = new Set([selfPath]);
+
+  const hrefFor = (k) => {
+    if (k === 'home') return '/';
+    return ROUTE_BY_KEY.get(k)?.path || null;
+  };
+  // Prefer the Hindi variant of a page on Hindi pages when it exists.
+  const localKey = (k) => (hi && ROUTE_BY_KEY.has(`hi/${k}`) ? `hi/${k}` : k);
+  const addGroup = (label, items) => {
+    const links = [];
+    for (const item of items) {
+      if (!item) continue;
+      const { href, label: text } = typeof item === 'string'
+        ? { href: hrefFor(item), label: linkLabelFor(item, hi) }
+        : item;
+      if (!href || seenHrefs.has(href)) continue;
+      seenHrefs.add(href);
+      links.push({ href, label: text });
+    }
+    if (links.length) groups.push({ label, links });
+  };
+  const L = {
+    language: hi ? 'भाषा' : 'Language',
+    updates: hi ? 'परीक्षा अपडेट' : 'Exam updates',
+    practice: hi ? 'अभ्यास करें' : 'Practice',
+    railwayPractice: hi ? 'रेलवे अभ्यास' : 'Railway practice',
+    sscUpdates: hi ? 'SSC अपडेट व परिणाम' : 'SSC updates & results',
+    tools: hi ? 'मुफ़्त टूल' : 'Free tools',
+    railwayTools: hi ? 'रेलवे टूल' : 'Railway tools',
+    sscTools: hi ? 'SSC टूल' : 'SSC tools',
+    otherTools: hi ? 'अन्य परीक्षा चेकर' : 'Other exam checkers',
+    hindiTools: hi ? 'हिंदी टूल' : 'Hindi tools',
+    zones: hi ? 'RRB ज़ोन व कटऑफ' : 'RRB zones & cutoff',
+    posts: hi ? 'NTPC पद-वार जानकारी' : 'NTPC post-wise pages',
+    papers: hi ? 'शिफ्ट-वार पिछले वर्ष के पेपर' : 'Shift-wise previous year papers',
+    explore: hi ? 'और देखें' : 'Explore more',
+    community: hi ? 'समुदाय व योगदान' : 'Community & contribution',
+  };
+
+  // 1) Visible language counterpart (not just head hreflang).
+  const counterpart = hi
+    ? (base === '' ? 'home' : base)
+    : (key === 'home' ? 'hi' : `hi/${key}`);
+  if (ROUTE_BY_KEY.has(counterpart)) {
+    addGroup(L.language, [{
+      href: hrefFor(counterpart),
+      label: hi ? 'Read in English' : 'हिंदी में पढ़ें',
+    }]);
+  }
+
+  const railwayHubs = ['rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-technician', 'rrb-je', 'rrb-rpf'];
+  const sscHubs = EXAM_LANDING_ROUTE_KEYS.filter((k) => k.startsWith('ssc-'));
+  const convertPages = ['ai-personal-mock', 'group-test', 'live-tests', 'shift-wise-marks-analysis', 'toughest-questions', 'shift-questions'];
+  const railwayTools = [
+    'tools/rrb-answer-key-calculator', 'tools/railway-salary-calculator',
+    'tools/railway-marks-normalisation-calculator', 'tools/rrb-zone-finder',
+    'tools/railway-eligibility-checker', 'tools/railway-typing-test',
+    'tools/rrb-admit-card-links', 'tools/free-railway-tools',
+  ];
+  const sscSkillTools = [
+    'tools/ssc-cgl-dest-typing-test', 'tools/ssc-chsl-typing-test',
+    'tools/ssc-stenographer-skill-test', 'tools/ssc-jht-descriptive-practice',
+    'tools/ssc-dp-head-constable-skill-test',
+  ];
+  const KIND_LABELS = {
+    vacancy: ['Vacancy', 'रिक्ति'], notification: ['Notification', 'अधिसूचना'],
+    'apply-online': ['Apply Online', 'ऑनलाइन आवेदन'],
+    'application-status': ['Application Status', 'आवेदन स्थिति'],
+    'exam-date': ['Exam Date', 'परीक्षा तिथि'],
+    'city-intimation-slip': ['City Intimation Slip', 'सिटी स्लिप'],
+    'admit-card': ['Admit Card', 'एडमिट कार्ड'], result: ['Result', 'परिणाम'],
+    'answer-key': ['Answer Key', 'उत्तर कुंजी'],
+  };
+  const statusLinks = (e) => EXAM_INFO_KINDS.map((k) => {
+    const rk = localKey(`${e.slugBase}-${k.kind}`);
+    return { href: hrefFor(rk), label: `${e.name} ${KIND_LABELS[k.kind][hi ? 1 : 0]}` };
+  });
+  const exam = EXAM_INFO_EXAMS.find((e) => e.landingRoute === base);
+  const infoPage = EXAM_INFO_EXAMS.flatMap((e) => EXAM_INFO_KINDS.map((k) => ({ exam: e, ...k })))
+    .find((p) => `${p.exam.slugBase}-${p.kind}` === base);
+  const isSsc = base.startsWith('ssc-') || base.startsWith('tools/ssc-');
+  const sscResultRoutes = ['ssc-mts-result', 'ssc-delhi-police-constable-result', 'ssc-jht-result'];
+
+  if (key === 'home' || key === 'hi' || base === 'mock-tests') {
+    addGroup(L.railwayPractice, [
+      ...convertPages, localKey('daily-quiz'), localKey('current-affairs'),
+      localKey('railway-updates'), 'pyq-explorer', 'notes',
+      localKey('study-plan/rrb-ntpc'), localKey('study-plan/rrb-alp'),
+    ]);
+    addGroup(L.sscUpdates, [localKey('ssc-updates'), ...sscResultRoutes.map(localKey)]);
+    addGroup(L.tools, ['tools', ...railwayTools.slice(0, 4)]);
+    addGroup(L.community, [localKey('contribute'), localKey('open-question-bank'), 'dmca-policy']);
+  } else if (exam) {
+    // Railway exam hub -> its status pages, practice, tools.
+    addGroup(`${exam.name} ${hi ? 'अपडेट' : 'updates'}`, statusLinks(exam));
+    addGroup(L.practice, [
+      { href: exam.mockHref, label: hi ? `${exam.name} मॉक टेस्ट` : exam.mockLabel },
+      'pyq-explorer',
+      ...(exam.key === 'ntpc' || exam.key === 'alp' ? [localKey(`study-plan/rrb-${exam.key}`)] : []),
+      localKey('daily-quiz'), localKey('current-affairs'),
+    ]);
+    addGroup(L.tools, [exam.cutoffRoute, 'cutoff-predictor', exam.answerKeyRoute, 'tools'].filter(Boolean));
+    if (exam.key === 'ntpc') {
+      addGroup(L.posts, NTPC_POSTS.map((p) => p.slug));
+    }
+    addGroup(L.updates, [localKey('railway-updates'), 'rrb']);
+  } else if (infoPage) {
+    const e = infoPage.exam;
+    addGroup(`${e.name} ${hi ? 'अपडेट' : 'updates'}`, [
+      localKey(e.landingRoute),
+      ...statusLinks(e),
+    ]);
+    addGroup(L.practice, [
+      { href: e.mockHref, label: hi ? `${e.name} मॉक टेस्ट` : e.mockLabel },
+      'pyq-explorer', localKey('daily-quiz'),
+    ]);
+    addGroup(L.tools, [e.cutoffRoute, 'cutoff-predictor', e.answerKeyRoute, 'rrb'].filter(Boolean));
+    addGroup(L.updates, [localKey('railway-updates')]);
+  } else if (isCutoffRoute(base)) {
+    const cutoffExam = EXAM_INFO_EXAMS.find((e) => e.cutoffRoute === base);
+    addGroup(L.zones, ['cutoff-predictor', 'rrb', 'tools/rrb-zone-finder',
+      ...CUTOFF_ROUTE_KEYS]);
+    if (cutoffExam) {
+      addGroup(L.practice, [
+        localKey(cutoffExam.landingRoute),
+        { href: cutoffExam.mockHref, label: hi ? `${cutoffExam.name} मॉक टेस्ट` : cutoffExam.mockLabel },
+        cutoffExam.answerKeyRoute,
+        localKey(`${cutoffExam.slugBase}-result`),
+      ]);
+    }
+  } else if (base === 'rrb' || base.startsWith('rrb/')) {
+    addGroup(L.zones, ['rrb', 'cutoff-predictor', 'tools/rrb-zone-finder', ...CUTOFF_ROUTE_KEYS]);
+    addGroup(L.updates, [...railwayHubs.map(localKey), localKey('railway-updates')]);
+    addGroup(L.tools, ['tools/rrb-answer-key-calculator', 'tools/rrb-admit-card-links', 'tools']);
+  } else if (base === 'tools') {
+    const allTools = SEO_ROUTES.map((r) => r.routeKey).filter((k) => k.startsWith('tools/'));
+    addGroup(L.railwayTools, allTools.filter((k) => /^tools\/(rrb|railway|alp)-/.test(k) || k === 'tools/free-railway-tools'));
+    addGroup(L.sscTools, allTools.filter((k) => k.startsWith('tools/ssc-')));
+    addGroup(L.otherTools, allTools.filter((k) => !/^tools\/(rrb|railway|alp|ssc)-/.test(k) && k !== 'tools/free-railway-tools'));
+    addGroup(L.hindiTools, SEO_ROUTES.map((r) => r.routeKey).filter((k) => k.startsWith('hi/tools/')));
+  } else if (base.startsWith('tools/')) {
+    if (base.startsWith('tools/ssc-')) {
+      addGroup(L.sscTools, ['tools', ...sscSkillTools.map(localKey),
+        'tools/ssc-gd-answer-key-calculator', 'tools/ssc-mts-answer-key-calculator',
+        'tools/ssc-cgl-answer-key-calculator', 'tools/ssc-chsl-answer-key-calculator']);
+      addGroup(L.sscUpdates, [localKey('ssc-updates'), ...sscResultRoutes.map(localKey)]);
+    } else if (/^tools\/(rrb|railway|alp)-/.test(base)) {
+      addGroup(L.railwayTools, ['tools', ...railwayTools.map(localKey)]);
+      addGroup(L.practice, [...railwayHubs.slice(0, 3).map(localKey), 'mock-tests', 'pyq-explorer']);
+    } else {
+      addGroup(L.otherTools, ['tools',
+        ...SEO_ROUTES.map((r) => r.routeKey).filter((k) => k.startsWith('tools/')
+          && !/^tools\/(rrb|railway|alp|ssc)-/.test(k) && k !== 'tools/free-railway-tools')]);
+    }
+  } else if (base === 'pyq-explorer') {
+    addGroup(`${L.papers} — RRB NTPC`, PYQ_PAPERS.filter((p) => p.examKey === 'ntpc').map((p) => pyqPaperRouteKey(p)));
+    addGroup(`${L.papers} — RRB Group D`, PYQ_PAPERS.filter((p) => p.examKey !== 'ntpc').map((p) => pyqPaperRouteKey(p)));
+    addGroup(L.practice, ['mock-tests', ...railwayHubs.slice(0, 3).map(localKey), localKey('daily-quiz')]);
+  } else if (base.startsWith('pyq/')) {
+    const paper = PYQ_PAPERS.find((p) => pyqPaperRouteKey(p) === base);
+    if (paper) {
+      addGroup(L.papers, PYQ_PAPERS.filter((p) => p.examKey === paper.examKey).map((p) => pyqPaperRouteKey(p)));
+    }
+    addGroup(L.practice, ['pyq-explorer', 'mock-tests', ...railwayHubs.slice(0, 3).map(localKey), 'notes']);
+  } else if (base === 'railway-updates') {
+    addGroup(hi ? 'परिणाम पृष्ठ' : 'Result pages',
+      EXAM_INFO_EXAMS.map((e) => localKey(`${e.slugBase}-result`)));
+    addGroup(L.updates, [...railwayHubs.map(localKey), localKey('current-affairs'), localKey('daily-quiz')]);
+  } else if (base === 'ssc-updates') {
+    addGroup(hi ? 'परिणाम पृष्ठ' : 'Result pages', sscResultRoutes.map(localKey));
+    addGroup(hi ? 'SSC परीक्षा' : 'SSC exams', sscHubs.map(localKey));
+  } else if (sscResultRoutes.includes(base)) {
+    const hub = base.replace(/-result$/, '');
+    addGroup(L.sscUpdates, [localKey('ssc-updates'), ...sscResultRoutes.map(localKey)]);
+    addGroup(L.practice, [localKey(hub), 'mock-tests']);
+  } else if (sscHubs.includes(base)) {
+    const resultRoute = `${base}-result`;
+    addGroup(L.sscUpdates, [
+      localKey('ssc-updates'),
+      ...(ROUTE_BY_KEY.has(resultRoute) ? [localKey(resultRoute)] : []),
+      ...sscResultRoutes.map(localKey),
+    ]);
+    addGroup(L.sscTools, ['tools', ...sscSkillTools.map(localKey),
+      ...SEO_ROUTES.map((r) => r.routeKey).filter((k) => k.startsWith('tools/ssc-') && k.includes('answer-key')).slice(0, 6)]);
+    addGroup(L.practice, ['mock-tests', ...sscHubs.filter((k) => k !== base).slice(0, 6).map(localKey)]);
+  } else if (base === 'daily-quiz' || base === 'current-affairs') {
+    addGroup(L.practice, [
+      localKey('daily-quiz'), localKey('current-affairs'), 'mock-tests',
+      ...railwayHubs.slice(0, 3).map(localKey), localKey('railway-updates'), 'notes',
+    ]);
+  } else if (base.startsWith('notes') || base.startsWith('guides') || base.startsWith('study-plan/') || base === 'syllabus' || base === 'super-coaching') {
+    addGroup(L.practice, [
+      'notes', 'guides', 'pyq-explorer', 'mock-tests',
+      localKey('study-plan/rrb-ntpc'), localKey('study-plan/rrb-alp'),
+      ...railwayHubs.slice(0, 3).map(localKey),
+    ]);
+  } else if (convertPages.includes(base) || base === 'cutoff-predictor' || base === 'leaderboard' || base === 'challenge') {
+    addGroup(L.railwayPractice, [...convertPages, 'mock-tests', 'pyq-explorer', localKey('daily-quiz')]);
+    if (base === 'cutoff-predictor') {
+      addGroup(L.zones, ['rrb', ...CUTOFF_ROUTE_KEYS]);
+    }
+  } else if (LEGAL_PAGE_KEYS.includes(base) || ['about-us', 'contact-us', 'pricing', 'support', 'contribute', 'open-question-bank', 'books', 'free-pdfs'].includes(base)) {
+    addGroup(L.community, [
+      localKey('contribute'), localKey('open-question-bank'),
+      'dmca-policy', 'about-us', 'support', 'contact-us', 'pricing',
+    ]);
+    addGroup(L.explore, ['mock-tests', 'pyq-explorer', 'notes', 'tools', localKey('daily-quiz')]);
+  } else if (NTPC_POSTS.some((p) => p.slug === base)) {
+    addGroup(L.posts, NTPC_POSTS.map((p) => p.slug));
+    addGroup(L.practice, [localKey('rrb-ntpc'), 'mock-tests', localKey('rrb-ntpc-result'), localKey('railway-updates')]);
+  }
+
+  if (!groups.length || (groups.length === 1 && groups[0].label === L.language)) {
+    if (isSsc) {
+      addGroup(L.sscUpdates, [localKey('ssc-updates'), ...sscHubs.slice(0, 6).map(localKey), 'mock-tests']);
+    } else {
+      addGroup(L.explore, [...railwayHubs.map(localKey), 'mock-tests', 'pyq-explorer', 'tools', localKey('daily-quiz')]);
+    }
+  }
+  return groups;
+}
+
 export const CUTOFF_ROUTE_KEYS = [
   'rrb-ntpc-cutoff', 'rrb-alp-cutoff', 'rrb-group-d-cutoff', 'rrb-technician-cutoff', 'rrb-je-cutoff', 'rrb-rpf-cutoff',
 ];

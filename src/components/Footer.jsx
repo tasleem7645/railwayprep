@@ -75,6 +75,9 @@ const LEGAL_LINKS = [
   { label: 'Current Affairs', tab: 'current-affairs', href: '/current-affairs' },
   { label: 'Smart Notes', tab: 'super-coaching', href: '/notes' },
   { label: 'All RRB Zones', tab: 'rrb', href: '/rrb' },
+  { label: 'Contribute & Earn Points', tab: 'contribute', href: '/contribute' },
+  { label: 'Open Question Bank', tab: 'open-question-bank', href: '/open-question-bank' },
+  { label: 'Latest SSC Updates', tab: 'ssc-updates', href: '/ssc-updates' },
 ];
 
 export default function Footer({ onNavigateTab }) {

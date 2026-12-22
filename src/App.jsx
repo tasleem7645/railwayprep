@@ -176,6 +176,7 @@ function hasStoredSupabaseAuth() {
 const HomePageView = lazyWithRetry(() => import('./components/HomePageView'), lazy);
 const ExploreSheet = lazyWithRetry(() => import('./components/navigation/ExploreSheet'), lazy);
 const CoreStrengthsBanner = lazyWithRetry(() => import('./components/CoreStrengthsBanner'), lazy);
+const RelatedLinksSection = lazyWithRetry(() => import('./components/RelatedLinksSection'), lazy);
 const Footer = lazyWithRetry(() => import('./components/Footer'), lazy);
 const CookieConsentBanner = lazyWithRetry(() => import('./components/CookieConsentBanner'), lazy);
 const AppDownloadPopup = lazyWithRetry(() => import('./components/AppDownloadPopup'), lazy);
@@ -3240,6 +3241,11 @@ export default function App() {
             />
           )}
         </Suspense>
+        {!['login', 'signup', 'pricing', 'admin', 'pass-pro'].includes(activeTab) && (
+          <Suspense fallback={null}>
+            <RelatedLinksSection routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
+          </Suspense>
+        )}
         {activeTab !== 'home' && activeTab !== 'hi' && (
           <Suspense fallback={null}>
             <CoreStrengthsBanner
