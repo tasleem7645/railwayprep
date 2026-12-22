@@ -67,8 +67,19 @@ const QUERY_SYNONYMS = {
 };
 
 const RECENT_KEY = 'railwayprep_recent_searches';
-const TRENDING_TERMS = [
+const TRENDING_RAILWAY_TERMS = [
   'NTPC CBT 1 mock test',
+  'ALP CBT-1 mock test',
+  'ALP CBT-2 full mock test',
+  'Group D mock test',
+  'RRB JE mock test',
+  'Technician mock test',
+  'RPF Constable mock test',
+  'Answer Key Checker',
+  'Railway salary calculator',
+  'Current affairs today',
+];
+const TRENDING_SSC_TERMS = [
   'SSC GD mock test',
   'SSC CGL Tier-II mock test',
   'SSC CHSL Tier-I mock test',
@@ -83,9 +94,6 @@ const TRENDING_TERMS = [
   'SSC JE Electrical mock test',
   'SSC JE Paper-II Civil previous year paper',
   'SSC Stenographer dictation skill test',
-  'Answer Key Checker',
-  'Railway salary calculator',
-  'Current affairs today',
 ];
 const GROUP_ORDER = ['Exams', 'Tests', 'Notes', 'Tools'];
 
@@ -471,9 +479,9 @@ export default function QuickSearchModal({
 
           {!queryActive && (
             <section>
-              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-2">Trending</h3>
+              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-2">Trending — Railway</h3>
               <div className="flex flex-wrap gap-1.5">
-                {TRENDING_TERMS.map((term) => (
+                {TRENDING_RAILWAY_TERMS.map((term) => (
                   <button
                     key={term}
                     type="button"
@@ -481,6 +489,25 @@ export default function QuickSearchModal({
                     className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
                   >
                     <TrendingUp className="w-3.5 h-3.5 text-[#C24E0A]" />
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {!queryActive && (
+            <section>
+              <h3 className="text-[15px] font-extrabold text-[#102A43] mb-2">Trending — SSC</h3>
+              <div className="flex flex-wrap gap-1.5">
+                {TRENDING_SSC_TERMS.map((term) => (
+                  <button
+                    key={term}
+                    type="button"
+                    onClick={() => setQuery(term)}
+                    className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
+                  >
+                    <TrendingUp className="w-3.5 h-3.5 text-[#1D6FB8]" />
                     {term}
                   </button>
                 ))}

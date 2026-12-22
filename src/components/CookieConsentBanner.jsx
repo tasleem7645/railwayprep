@@ -142,14 +142,14 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
     >
       <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_10px_30px_rgba(15,23,42,0.16)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.55)] overflow-hidden text-[#111827] dark:text-[#F8FAFC]">
         <div className="h-[3px] bg-gradient-to-r from-[#181B22] via-[#EA580C] to-[#16A34A]" />
-        <div className="p-3 sm:px-4 sm:py-3">
+        <div className="p-2.5 sm:px-4 sm:py-3">
           {!managing ? (
-            <div className="space-y-2.5">
-              <div className="flex items-start gap-2.5">
+            <div className="space-y-2">
+              <div className="flex items-start gap-2">
                 <span className="w-7 h-7 rounded-lg bg-[#FFF3EC] dark:bg-[#2E180B] border border-[#FED7AA] dark:border-[#EA580C]/30 text-[#C24E0A] dark:text-[#FB923C] flex items-center justify-center shrink-0 mt-0.5">
                   <Cookie className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <p className="min-w-0 flex-1 text-[12px] sm:text-[12.5px] leading-snug text-[#475569] dark:text-[#CBD5E1]">
+                <p className="min-w-0 flex-1 text-[11.5px] sm:text-[12.5px] leading-snug text-[#475569] dark:text-[#CBD5E1]">
                   <strong className="text-[#111827] dark:text-[#F8FAFC] font-extrabold">Cookies &amp; Privacy:</strong>{' '}
                   We use essential and analytics cookies to save your tests and keep RailwayPrep free.{' '}
                   <a

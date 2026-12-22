@@ -320,10 +320,10 @@ export default function AiSaarthiWidget({ minimised = false, ...props }) {
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
-          className={`rp-ai-pill rp-navy-chrome rp-keep-white fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden rounded-full text-white border border-white/15 shadow-[0_10px_28px_rgba(11,30,51,0.45),0_2px_8px_rgba(11,30,51,0.35)] flex items-center select-none ${
-            minimised
-              ? 'w-[52px] h-[52px] justify-center'
-              : 'min-h-[56px] pl-2 pr-4 py-2 gap-2.5'
+          className={`rp-ai-pill rp-navy-chrome rp-keep-white fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden rounded-full text-white border border-white/15 shadow-[0_10px_28px_rgba(11,30,51,0.45),0_2px_8px_rgba(11,30,51,0.35)] flex items-center select-none transition-all ${
+            // Mobile: compact edge icon only, so it never covers card
+            // buttons (Bug 23). Desktop keeps the full labelled pill.
+            'w-[52px] h-[52px] justify-center md:w-auto md:h-auto md:min-h-[56px] md:pl-2 md:pr-4 md:py-2 md:gap-2.5'
           } ${
             isDragging ? 'cursor-grabbing ring-2 ring-[#F59E0B]/70 transition-none' : 'cursor-grab hover:shadow-[0_14px_34px_rgba(11,30,51,0.5),0_2px_8px_rgba(11,30,51,0.35)]'
           }`}
@@ -336,7 +336,7 @@ export default function AiSaarthiWidget({ minimised = false, ...props }) {
             </span>
           </span>
           {!minimised && (
-            <span className="flex flex-col items-start leading-tight">
+            <span className="hidden md:flex flex-col items-start leading-tight">
               <span className="rp-ai-pill-label flex items-center gap-1.5 text-[15px] font-extrabold tracking-tight">
                 AI Saarthi
                 <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">24×7</span>

@@ -37,7 +37,10 @@ export function shouldPlaceNoticeBoardBelowContent(activeTab = 'home') {
     baseRoute === 'mock-tests' ||
     baseRoute === 'rrb' ||
     baseRoute.startsWith('rrb/') ||
-    baseRoute === 'rrb-ntpc-city-intimation-slip'
+    baseRoute === 'rrb-ntpc-city-intimation-slip' ||
+    // Checker/cutoff tools first (Bug 24): banners stay, below the tool.
+    baseRoute === 'cutoff-predictor' ||
+    baseRoute.includes('answer-key')
   );
 }
 

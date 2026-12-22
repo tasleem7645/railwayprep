@@ -352,7 +352,16 @@ export default function SidePanel({
             badge="⚡ TRENDING"
             onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })}
           />
-          {/* SSC is its own section, separate from Railway exams */}
+          {/* Railway first, SSC its own section — never mixed (Bug 22) */}
+          <p className="px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+            Railway Exams
+          </p>
+          <NavItem icon={ClipboardList} label="RRB NTPC Mock Tests" tab="rrb-ntpc" onClick={() => go({ tab: 'rrb-ntpc', search: '' })} />
+          <NavItem icon={ClipboardList} label="RRB ALP Mock Tests" tab="rrb-alp" onClick={() => go({ tab: 'rrb-alp', search: '' })} />
+          <NavItem icon={ClipboardList} label="RRB Group D Mock Tests" tab="rrb-group-d" onClick={() => go({ tab: 'rrb-group-d', search: '' })} />
+          <NavItem icon={ClipboardList} label="RRB JE Mock Tests" tab="rrb-je" onClick={() => go({ tab: 'rrb-je', search: '' })} />
+          <NavItem icon={ClipboardList} label="RRB Technician Mock Tests" tab="rrb-technician" onClick={() => go({ tab: 'rrb-technician', search: '' })} />
+          <NavItem icon={ShieldCheck} label="RPF Constable & SI Mock Tests" tab="rrb-rpf" onClick={() => go({ tab: 'rrb-rpf', search: '' })} />
           <p className="px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
             SSC Exams
           </p>
