@@ -11,6 +11,7 @@ import {
 import { RRB_ZONES } from '../utils/cutoffCalculator';
 import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
+import { parseRouteTarget } from '../utils/routeNavigation';
 import { PYQ_COUNT_LABEL } from '../constants';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
 import ToolSeoSection from './ToolSeoSection';
@@ -466,7 +467,17 @@ export default function AspirantToolsHub({
 
       {activeTool === 'cutoff-predictor' && (
         <Suspense fallback={ToolPanelSkeleton}>
-          <CutoffPredictorView onNavigateTab={(tab) => onNavigateRoute?.(tab)} user={user} profile={profile} hasPassPro={hasPassPro} onOpenAuth={onOpenAuth} onOpenPassPro={onOpenPassPro} />
+          <CutoffPredictorView
+            onNavigateTab={(tab, opts) => {
+              const { tab: cleanTab, search } = parseRouteTarget(tab, opts);
+              onNavigateRoute?.(search ? `${cleanTab}${search}` : cleanTab);
+            }}
+            user={user}
+            profile={profile}
+            hasPassPro={hasPassPro}
+            onOpenAuth={onOpenAuth}
+            onOpenPassPro={onOpenPassPro}
+          />
         </Suspense>
       )}
 

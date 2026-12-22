@@ -41,6 +41,7 @@ import { isGuestDemoTest, isLoginFreeTest } from './utils/testAccess';
 import { computeTestScore } from './utils/testScoring';
 import { isLivePortalTest } from './utils/liveClockConfig';
 import { parseChallengeParam } from './utils/challengeLinkHelper';
+import { normalizeSearchQuery, parseRouteTarget } from './utils/routeNavigation';
 import {
   loadAttemptSummaries,
   saveAttemptSummary,
@@ -640,10 +641,22 @@ export default function App() {
   }, []);
 
   const setActiveTab = (tab, customSearch = undefined) => {
-    const cleanTab = tab || 'home';
+    const { tab: parsedTab, search: parsedSearch, hasExplicitSearch } = parseRouteTarget(tab, customSearch);
+    const cleanTab = parsedTab || 'home';
+    const nextSearch =
+      hasExplicitSearch
+        ? parsedSearch
+        : cleanTab === 'mock-tests' && typeof window !== 'undefined' && window.location.pathname === '/mock-tests'
+        ? normalizeSearchQuery(window.location.search || '')
+        : '';
+    if (cleanTab === 'pass-pro' && nextSearch) {
+      const sp = new URLSearchParams(nextSearch.replace(/^\?/, ''));
+      setPassProInitialTab(sp.get('tab') === 'referral' ? 'referral' : 'paid');
+      setPassProInitialPlanKey(sp.get('plan') || 'pass_pro_annual');
+    }
     try {
       if (cleanTab !== 'home' && cleanTab !== 'not-found') {
-        localStorage.setItem('railwayprep_last_section_v1', JSON.stringify({ tab: cleanTab, search: customSearch || '', at: Date.now() }));
+        localStorage.setItem('railwayprep_last_section_v1', JSON.stringify({ tab: cleanTab, search: nextSearch, at: Date.now() }));
       }
     } catch {}
     _setActiveTab(cleanTab);
@@ -651,16 +664,12 @@ export default function App() {
     applySpecialRouteSeo(cleanTab);
     if (typeof window !== 'undefined') {
       const targetPath = cleanTab === 'home' ? '/' : `/${cleanTab}`;
-      const nextSearch =
-        customSearch !== undefined
-          ? customSearch
-          : cleanTab === 'mock-tests'
-          ? window.location.search || ''
-          : '';
-      if (window.location.pathname !== targetPath || window.location.hash || (customSearch !== undefined && window.location.search !== nextSearch)) {
-        window.history.pushState({ tab: cleanTab }, '', `${targetPath}${nextSearch}`);
+      const targetUrl = `${targetPath}${nextSearch}`;
+      const currentUrl = `${window.location.pathname}${window.location.search || ''}`;
+      if (currentUrl !== targetUrl || window.location.hash) {
+        window.history.pushState({ tab: cleanTab }, '', targetUrl);
       }
-      trackPageView(`${targetPath}${nextSearch}`, document.title, MONETIZATION_CONFIG.analytics?.gaMeasurementId);
+      trackPageView(targetUrl, document.title, MONETIZATION_CONFIG.analytics?.gaMeasurementId);
     }
   };
 
@@ -730,10 +739,19 @@ export default function App() {
   // Sync Clean Path Routing + Legacy Hash Compatibility + Dynamic Document SEO
   useEffect(() => {
     const syncFromBrowserLocation = () => {
+      const rawSearch = window.location.search || '';
+      const cleanSearch = normalizeSearchQuery(rawSearch);
+      if (rawSearch && cleanSearch !== rawSearch) {
+        window.history.replaceState(
+          window.history.state,
+          '',
+          `${window.location.pathname}${cleanSearch}${window.location.hash || ''}`
+        );
+      }
       const resolved = resolveAppRoute(window.location.pathname, window.location.hash);
       const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (ROUTE_ALIASES[cleanPath]) {
-        window.history.replaceState({ tab: resolved }, '', `/${resolved}${window.location.search || ''}`);
+        window.history.replaceState({ tab: resolved }, '', `/${resolved}${cleanSearch}`);
       }
       _setActiveTab(resolved);
       applyDocumentSeo(resolved);
@@ -806,42 +824,46 @@ export default function App() {
   };
 
   const handleNavigateFromFooter = (tab, opts = {}) => {
+    const { tab: cleanTab, search: parsedSearch, hasExplicitSearch } = parseRouteTarget(tab, opts);
     const safeOpts = opts && typeof opts === 'object' ? opts : {};
     if (safeOpts.examId) {
       setActiveExamId(safeOpts.examId);
     }
-    if (tab === 'cutoff-predictor' && safeOpts.search) {
-      setActiveTab('cutoff-predictor', safeOpts.search);
-      return;
-    }
-    if (tab === 'shift-wise-marks-analysis') {
-      setActiveTab('shift-wise-marks-analysis', safeOpts.search || '');
-      return;
-    }
-    if (tab === 'toughest-questions') {
-      setActiveTab('toughest-questions', safeOpts.search || '');
-      return;
-    }
-    if (tab === 'pyq-explorer' && safeOpts.search) {
-      setActiveTab('pyq-explorer', safeOpts.search);
+    if (cleanTab === 'pyq-explorer' && parsedSearch) {
+      setActiveTab('pyq-explorer', parsedSearch);
       window.dispatchEvent(new PopStateEvent('popstate'));
       return;
     }
-    if (tab === 'mock-tests') {
-      const nextSel = safeOpts.year ? mapTrackKeyToNestedState(safeOpts.year) : mapTrackKeyToNestedState(null);
-      if (safeOpts.filter === 'sectional' && nextSel.cbtKey) {
+    if (cleanTab === 'mock-tests') {
+      const spIn = parsedSearch ? new URLSearchParams(parsedSearch.replace(/^\?/, '')) : null;
+      const ex = spIn?.get('exam');
+      const nextSel = ex
+        ? normalizeSelection({
+            examKey: ex,
+            yearKey: spIn.get('year') || null,
+            cbtKey: spIn.get('cbt') || null,
+            modeKey: spIn.get('mode') || null,
+            sectionKey: spIn.get('sec') || null,
+            tradeKey: spIn.get('trade') || null,
+          })
+        : safeOpts.year
+        ? mapTrackKeyToNestedState(safeOpts.year)
+        : mapTrackKeyToNestedState(null);
+      if (!ex && safeOpts.filter === 'sectional' && nextSel.cbtKey) {
         nextSel.modeKey = 'sectional';
       }
       setNestedTestSelection(nextSel);
-      const sp = new URLSearchParams();
-      if (nextSel.examKey) sp.set('exam', nextSel.examKey);
-      if (nextSel.yearKey) sp.set('year', nextSel.yearKey);
-      if (nextSel.cbtKey) sp.set('cbt', nextSel.cbtKey);
-      if (nextSel.modeKey) sp.set('mode', nextSel.modeKey);
-      setActiveTab('mock-tests', sp.toString() ? `?${sp.toString()}` : '');
+      const spOut = new URLSearchParams();
+      if (nextSel.examKey) spOut.set('exam', nextSel.examKey);
+      if (nextSel.yearKey) spOut.set('year', nextSel.yearKey);
+      if (nextSel.cbtKey) spOut.set('cbt', nextSel.cbtKey);
+      if (nextSel.modeKey) spOut.set('mode', nextSel.modeKey);
+      if (nextSel.sectionKey) spOut.set('sec', nextSel.sectionKey);
+      if (nextSel.tradeKey) spOut.set('trade', nextSel.tradeKey);
+      setActiveTab('mock-tests', spOut.toString() ? `?${spOut.toString()}` : '');
       return;
     }
-    setActiveTab(tab);
+    setActiveTab(cleanTab, hasExplicitSearch ? parsedSearch : '');
   };
 
   // Homepage exam cards: every exam opens its landing page (pattern,
@@ -3131,8 +3153,7 @@ export default function App() {
                 onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onOpenPassPro={(tab) => openPassProModal(tab)}
                 onNavigateRoute={(routeKey) => {
-                  const [tab, search] = String(routeKey || '').split('?');
-                  setActiveTab(tab, search ? `?${search}` : '');
+                  handleNavigateFromFooter(routeKey);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />
@@ -3207,7 +3228,7 @@ export default function App() {
                 activeGuideSlug={extractGuideSlug(activeTab)}
                 onSelectGuide={(slug) => setActiveTab(slug ? `guides/${slug}` : 'guides', '')}
                 onNavigateTab={(tab, customSearch) => {
-                  setActiveTab(tab, customSearch || '');
+                  handleNavigateFromFooter(tab, customSearch || '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />
@@ -3227,7 +3248,7 @@ export default function App() {
                 onStartMock={() => handleStartMock(railwayTests[0])}
                 onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onNavigateTab={(tab, customSearch) => {
-                  setActiveTab(tab, customSearch || '');
+                  handleNavigateFromFooter(tab, customSearch || '');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
               />

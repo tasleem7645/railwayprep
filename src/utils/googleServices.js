@@ -1,6 +1,7 @@
 // Google AdSense, Google Analytics 4 (gtag.js) & Search Console plug-and-play loaders
 
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../lib/supabaseConfig.js';
+import { normalizeSearchQuery } from './routeNavigation.js';
 
 // Cookie-consent storage written by CookieConsentBanner.jsx:
 // JSON { status: 'accepted' | 'essential_only' | 'custom', prefs, ts }.
@@ -213,17 +214,50 @@ export function trackSiteVisit(pagePath = '') {
   }
 }
 
+export function buildGaPageViewPayload(pagePath = '', pageTitle = '') {
+  const origin =
+    typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : 'https://railwayprep.com';
+  const currentPathname =
+    typeof window !== 'undefined' && window.location?.pathname
+      ? window.location.pathname
+      : '/';
+  const currentSearch =
+    typeof window !== 'undefined' && window.location?.search
+      ? window.location.search
+      : '';
+  const rawTarget = pagePath || `${currentPathname}${currentSearch}`;
+
+  let pathname = currentPathname;
+  let search = '';
+  try {
+    const parsed = new URL(rawTarget, origin);
+    pathname = parsed.pathname || '/';
+    search = normalizeSearchQuery(parsed.search);
+  } catch {
+    const str = String(rawTarget);
+    const qIdx = str.indexOf('?');
+    pathname = (qIdx === -1 ? str : str.slice(0, qIdx)).split('#')[0] || '/';
+    if (!pathname.startsWith('/')) pathname = `/${pathname}`;
+    search = qIdx === -1 ? '' : normalizeSearchQuery(str.slice(qIdx).split('#')[0]);
+  }
+
+  return {
+    page_location: `${origin}${pathname}${search}`,
+    page_path: pathname,
+    page_title: pageTitle || (typeof document !== 'undefined' ? document.title : ''),
+  };
+}
+
 export function trackPageView(pagePath, pageTitle, gaId = '') {
   try {
     if (typeof window === 'undefined') return;
-    const resolvedPath = pagePath || window.location.pathname;
-    trackSiteVisit(resolvedPath);
+    const payload = buildGaPageViewPayload(pagePath, pageTitle);
+    trackSiteVisit(payload.page_path);
     if (typeof window.gtag !== 'function') return;
     if (gaId && !isValidGaMeasurementId(gaId)) return;
-    window.gtag('event', 'page_view', {
-      page_path: resolvedPath,
-      page_title: pageTitle || document.title,
-    });
+    window.gtag('event', 'page_view', payload);
   } catch {}
 }
 

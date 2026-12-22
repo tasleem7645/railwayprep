@@ -71,10 +71,21 @@
       })();
       gtag('js', new Date());
       gtag('config', 'G-QZ0E3GB70N', { send_page_view: false, anonymize_ip: true });
-      gtag('event', 'page_view', {
-        page_path: window.location.pathname + window.location.search,
-        page_title: document.title
-      });
+      (function () {
+        var search = window.location.search || '';
+        if (search.indexOf('?') === 0 && search.length > 2 && search.length % 2 === 0) {
+          var half = search.slice(0, search.length / 2);
+          if (half.indexOf('?') === 0 && search.slice(search.length / 2) === half) {
+            search = half;
+          }
+        }
+        var pathname = window.location.pathname || '/';
+        gtag('event', 'page_view', {
+          page_location: window.location.origin + pathname + search,
+          page_path: pathname,
+          page_title: document.title
+        });
+      })();
     </script>
     <script async data-rp-gtag="1" src="https://www.googletagmanager.com/gtag/js?id=G-QZ0E3GB70N"></script>
     <script>
