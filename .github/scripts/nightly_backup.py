@@ -18,12 +18,32 @@ dump = f"/tmp/railwayprep-{stamp}.dump"
 enc = dump + ".enc"
 
 db_url = os.environ["SUPABASE_DB_URL"].strip()
+
+def annotate(msg):
+    # GitHub annotation: logs admin-only hain, annotation API se dikhta hai.
+    # Sirf sanitized stage/error jata hai — secret value kabhi nahi.
+    safe = msg.replace("%", "%25").replace("\r", " ").replace("\n", " | ")[:900]
+    print(f"::error title=Nightly Backup::{safe}", flush=True)
+
+# URL ki shape check (host/port/user public hain; password kabhi print nahi)
+from urllib.parse import urlparse, unquote
+try:
+    u = urlparse(db_url)
+    shape = (f"scheme={u.scheme} host={u.hostname} port={u.port} "
+             f"user={u.username} db={u.path} password_set={bool(u.password)} "
+             f"placeholder={'YOUR-PASSWORD' in db_url or 'PASSWORD@' in db_url} "
+             f"brackets={'[' in db_url or ']' in db_url} "
+             f"inner_space={any(c.isspace() for c in db_url)}")
+except Exception as e:
+    shape = f"url_parse_error={type(e).__name__}"
+print("db_url shape:", shape, flush=True)
 print("stage: pg_dump start", flush=True)
 r = subprocess.run(["pg_dump", db_url, "-Fc", "-n", "public", "-n", "auth", "-f", dump],
                    capture_output=True, text=True)
 if r.returncode:
     # stderr me host/user aa sakta hai, password kabhi nahi (URL print nahi karte)
     print("pg_dump failed:", r.stderr.strip()[-500:], flush=True)
+    annotate(f"pg_dump failed | {shape} | {r.stderr.strip()[-500:]}")
     raise SystemExit(1)
 print("stage: pg_dump done", os.path.getsize(dump), "bytes", flush=True)
 
@@ -51,16 +71,20 @@ print("backup ready", stamp, counts, manifest["encrypted_bytes"], "bytes")
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
-print("stage: drive upload start", flush=True)
-creds = service_account.Credentials.from_service_account_info(
-    json.loads(os.environ["DRIVE_SA_JSON"].strip()),
-    scopes=["https://www.googleapis.com/auth/drive"])
-drive = build("drive", "v3", credentials=creds)
-folder = os.environ["DRIVE_BACKUP_FOLDER_ID"]
-for path in (enc, mpath):
-    drive.files().create(body={"name": os.path.basename(path), "parents": [folder]},
-                         media_body=MediaFileUpload(path), fields="id").execute()
-print("uploaded to Drive folder")
+try:
+    print("stage: drive upload start", flush=True)
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(os.environ["DRIVE_SA_JSON"].strip()),
+        scopes=["https://www.googleapis.com/auth/drive"])
+    drive = build("drive", "v3", credentials=creds)
+    folder = os.environ["DRIVE_BACKUP_FOLDER_ID"]
+    for path in (enc, mpath):
+        drive.files().create(body={"name": os.path.basename(path), "parents": [folder]},
+                             media_body=MediaFileUpload(path), fields="id").execute()
+    print("uploaded to Drive folder")
+except Exception as e:
+    annotate(f"drive stage failed | {type(e).__name__}: {str(e)[:500]}")
+    raise
 
 # retention: sirf is script ka pattern; interim/purani file kabhi nahi mitegi
 pat = re.compile(r"^railwayprep-\d{4}-\d{2}-\d{2}-\d{4}\.dump\.enc$")
