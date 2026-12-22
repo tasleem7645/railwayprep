@@ -843,7 +843,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     path: '/railway-updates',
     title: 'Latest Railway Updates 2026: RRB Result, Admit Card, Exam Date & Answer Key | RailwayPrep PRO',
     description:
-      'All current official RRB updates in one place, verified 22 Dec 2026: RRB JE CBT-1 result CEN 04/2026 (13 RRBs out, 42,211 shortlisted for CBT-2), NTPC Graduate DV result CEN 06/2025 (Bilaspur 864, Ranchi 651, Mumbai 596, Ajmer 345, Bengaluru 241, Chandigarh 199, Chennai 186, Prayagraj 110, Jammu-Srinagar 32, Siliguri 21; 3,245 in 10 zones), NTPC city slip out for all exam dates including 31 Dec, RRC Chennai Group D Part Panel-I 1,867, Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
+      'All current official RRB updates in one place, verified 22 Dec 2026: RRB JE CBT-1 result CEN 04/2026 (13 RRBs out, 42,211 shortlisted for CBT-2), NTPC Graduate DV result CEN 06/2025 (Bilaspur 864, Ranchi 651, Mumbai 596, Ajmer 345, Bengaluru 241, Chandigarh 199, Chennai 186, Prayagraj 110, Ahmedabad 79, Thiruvananthapuram 58, Jammu-Srinagar 32, Siliguri 21; 3,382 in 12 zones), NTPC city slip out for all exam dates including 31 Dec, RRC Chennai Group D Part Panel-I 1,867, Section Controller result 813 reported, Station Master CBT first week of Feb 2027, Isolated Categories CBT 11–12 Jan 2027, ALP CBAT scorecard live, answer key status and open Sports Quota vacancies.',
     keywords: 'latest railway updates, RRB result today, RRB admit card, railway exam date, RRB answer key, NTPC city slip',
     changefreq: 'daily',
     priority: '0.95',
@@ -856,7 +856,7 @@ export const OFFICIAL_UPDATES_SEO_ROUTES = [
     lang: 'hi',
     title: 'नवीनतम रेलवे अपडेट 2026: RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि व उत्तर कुंजी | RailwayPrep PRO',
     description:
-      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 22 दिसंबर 2026 को सत्यापित: RRB JE CBT-1 परिणाम CEN 04/2026 (13 RRB आउट, 42,211 CBT-2 के लिए शॉर्टलिस्ट), NTPC Graduate DV परिणाम CEN 06/2025 (Bilaspur 864, Ranchi 651, Mumbai 596, Ajmer 345, Bengaluru 241, Chandigarh 199, Chennai 186, Prayagraj 110, Jammu-Srinagar 32, Siliguri 21; 10 zones में 3,245), NTPC सिटी स्लिप सभी परीक्षा तिथियों के लिए लाइव, RRC Chennai Group D Part Panel-I 1,867, Section Controller परिणाम 813 reported, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
+      'सभी वर्तमान आधिकारिक RRB अपडेट एक जगह, 22 दिसंबर 2026 को सत्यापित: RRB JE CBT-1 परिणाम CEN 04/2026 (13 RRB आउट, 42,211 CBT-2 के लिए शॉर्टलिस्ट), NTPC Graduate DV परिणाम CEN 06/2025 (Bilaspur 864, Ranchi 651, Mumbai 596, Ajmer 345, Bengaluru 241, Chandigarh 199, Chennai 186, Prayagraj 110, Ahmedabad 79, Thiruvananthapuram 58, Jammu-Srinagar 32, Siliguri 21; 12 zones में 3,382), NTPC सिटी स्लिप सभी परीक्षा तिथियों के लिए लाइव, RRC Chennai Group D Part Panel-I 1,867, Section Controller परिणाम 813 reported, Station Master CBT फरवरी 2027 के पहले सप्ताह में, Isolated Categories CBT 11–12 जनवरी 2027, ALP CBAT स्कोरकार्ड लाइव।',
     keywords: 'नवीनतम रेलवे अपडेट, RRB परिणाम, एडमिट कार्ड, परीक्षा तिथि, उत्तर कुंजी',
     changefreq: 'daily',
     priority: '0.95',

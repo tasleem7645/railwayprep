@@ -194,7 +194,7 @@ export function getLegalPolicySections() {
           paragraphs: [
             'You are eligible for a full refund in the following verified situations:',
             '• Duplicate Payment: Amount was debited more than once for the same Pass Pro order.',
-            '• Failed / Pending Debit Without Activation: Payment was deducted from your bank account/UPI/card, you submitted your UTR / payment reference, and Pass Pro access was still not activated within 24 hours of reporting.',
+            '• Failed / Pending Debit Without Activation: Payment was deducted from your bank account/UPI/card, you shared your Razorpay Payment ID, and Pass Pro access was still not activated within 24 hours of reporting.',
             '• Unresolved Service Outage: Verified technical inability to access paid Pass Pro features reported within 48 hours of purchase that our support engineers cannot resolve.',
           ],
         },
@@ -207,7 +207,7 @@ export function getLegalPolicySections() {
         {
           heading: '4. How to Request Activation Support or a Refund',
           paragraphs: [
-            `Write to ${meta.supportEmail} with your registered account email, UTR / Payment ID / transaction reference, payment date, and brief issue note. Our team verifies and responds within 24 business hours.`,
+            `Write to ${meta.supportEmail} with your registered account email, Razorpay Payment ID, payment date, and brief issue note. Our team verifies and responds within 24 business hours.`,
           ],
         },
       ],
@@ -238,7 +238,7 @@ export function getLegalPolicySections() {
         {
           heading: '3. Non-Delivery Troubleshooting',
           paragraphs: [
-            `If your account still shows Free status after your payment has been verified, sign out and log back in to refresh your profile. If it is still not active, email your UTR / Payment ID and registered email to ${meta.supportEmail} and our team will check the verification status.`,
+            `If your account still shows Free status after your payment has been verified, sign out and log back in to refresh your profile. If it is still not active, email your Razorpay Payment ID and registered email to ${meta.supportEmail} and our team will check the verification status.`,
           ],
         },
       ],

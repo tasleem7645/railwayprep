@@ -27,10 +27,12 @@ assert.equal(classifyPayment(paidPending, now).kind, 'pending_activation');
 assert.equal(classifyPayment(paidPending, now).actionable, true);
 assert.deepEqual(paymentReference(paidPending), { label: 'Payment ID', value: 'pay_ABC123' });
 
-// Genuine manual UPI awaiting verification is actionable, labelled UTR.
+// Manual UPI/UTR was removed 2026-12-22: a pending row without a Razorpay
+// pay_ id is never actionable and its reference is never labelled UTR.
 const manual = { status: 'pending', payment_method: 'manual_upi', utr_or_payment_id: '123456789012', razorpay_order_id: null, created_at: '2026-12-17T12:43:11+05:30' };
-assert.equal(classifyPayment(manual, now).kind, 'pending_manual');
-assert.deepEqual(paymentReference(manual), { label: 'UTR', value: '123456789012' });
+assert.equal(classifyPayment(manual, now).kind, 'pending_no_payment_id');
+assert.equal(classifyPayment(manual, now).actionable, false);
+assert.deepEqual(paymentReference(manual), { label: 'Reference', value: '123456789012' });
 
 // Terminal states.
 assert.equal(classifyPayment({ status: 'approved', utr_or_payment_id: 'pay_UCeRAk0ZibQU2E' }, now).kind, 'approved');
@@ -40,6 +42,6 @@ assert.equal(classifyPayment({ status: 'rejected', utr_or_payment_id: '999' }, n
 
 // Screenshot state: 2 abandoned + 1 approved => pending approvals must be 0.
 assert.equal(countActionablePending([abandoned1, abandoned2, { status: 'approved' }], now), 0);
-assert.equal(countActionablePending([abandoned1, manual, paidPending], now), 2);
+assert.equal(countActionablePending([abandoned1, manual, paidPending], now), 1);
 
 console.log('test_payment_state: all assertions passed');
