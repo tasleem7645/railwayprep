@@ -203,6 +203,31 @@ export default function CBTMockTestModal({
   // from the submitted section is never carried forward.
   const isSectionalTest = Boolean(sectionRanges && sectionRanges.length > 1);
   const isLastSection = !isSectionalTest || sectionIdx >= sectionRanges.length - 1;
+  // Finish boundary: the last question of the whole test, or — in a
+  // sectional-timer test — the last question of the current section.
+  // Save/Mark/swipe/ArrowRight here must open the existing submit
+  // summary (or Submit Section warning), never silently do nothing.
+  const sectionEndIndex = sectionRanges ? sectionRanges[sectionIdx].end : questions.length - 1;
+  const isFinishBoundary = currentIndex >= sectionEndIndex;
+  const openFinishModal = () => {
+    if (isSectionalTest && !isLastSection) {
+      setShowSectionSubmit(true);
+    } else {
+      setShowConfirmSubmit(true);
+    }
+  };
+
+  // Every question change starts at the top of the scroll area, so a
+  // long question scrolled down never leaves the next (short) question
+  // showing a blank area with the header/footer seemingly gone.
+  const mainScrollRef = useRef(null);
+  useEffect(() => {
+    const el = mainScrollRef.current;
+    if (el) {
+      el.scrollTop = 0;
+      el.scrollLeft = 0;
+    }
+  }, [currentIndex]);
   const advanceToNextSection = (reason) => {
     if (!isSectionalTest || sectionIdx >= sectionRanges.length - 1) return;
     const next = sectionIdx + 1;
@@ -420,6 +445,11 @@ export default function CBTMockTestModal({
       const nextIdx = currentIndex + 1;
       setCurrentIndex(nextIdx);
       setVisitedStatus(prev => ({ ...prev, [questions[nextIdx].id]: true }));
+    } else {
+      // Last question (or last of the current sectional-timer section):
+      // open the submit summary / Submit Section warning instead of a
+      // dead Save & Next. Never submits directly.
+      openFinishModal();
     }
   };
 
@@ -594,6 +624,24 @@ export default function CBTMockTestModal({
   const visitedCount = Object.keys(visitedStatus).length;
   const notVisitedCount = Math.max(0, questions.length - visitedCount);
   const notAnsweredCount = Math.max(0, visitedCount - answeredCount);
+  const unattemptedCount = Math.max(0, questions.length - answeredCount);
+  const markedCount = markedOnlyCount + answeredAndMarkedCount;
+  // "Review Unattempted / Marked" target inside the submit summary:
+  // first such question the student can still open (in a sectional
+  // test, only the current section is reachable).
+  const reviewRangeStart = sectionRanges ? sectionRanges[sectionIdx].start : 0;
+  const reviewRangeEnd = sectionRanges ? sectionRanges[sectionIdx].end : questions.length - 1;
+  const firstUnattemptedIdx = questions.findIndex(
+    (q, idx) => idx >= reviewRangeStart && idx <= reviewRangeEnd && answers[q.id] === undefined
+  );
+  const firstMarkedIdx = questions.findIndex(
+    (q, idx) => idx >= reviewRangeStart && idx <= reviewRangeEnd && reviewStatus[q.id]
+  );
+  const reviewTarget = firstUnattemptedIdx >= 0
+    ? { idx: firstUnattemptedIdx, label: 'Review Unattempted' }
+    : firstMarkedIdx >= 0
+      ? { idx: firstMarkedIdx, label: 'Review Marked' }
+      : null;
 
   const resolvedCandidateName = (candidateName || '').trim() || 'Railway Aspirant';
   const candidateInitials = resolvedCandidateName
@@ -949,7 +997,7 @@ export default function CBTMockTestModal({
   // ACTIVE CBT EXAM INTERFACE (TCS Option 2 Final + Mobile Slider)
   // -------------------------------------------------------------
   return (
-    <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col overflow-hidden select-none`}>
+    <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col overflow-hidden overflow-x-clip max-w-full touch-pan-y select-none`}>
       {/* 1. DISTRACTION-FREE DARK SLATE TOP BAR (#181B22) */}
       <header className="bg-[#181B22] border-b border-[#2A303E] px-2.5 sm:px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 z-30 text-white">
         
@@ -1137,16 +1185,17 @@ export default function CBTMockTestModal({
       </div>
 
       {/* 3. MAIN WORKSPACE: Dynamic Full-Width Question View + Collapsible Right Palette */}
-      <div className="flex-1 flex overflow-hidden relative">
-        
+      <div className="flex-1 flex overflow-hidden overflow-x-clip max-w-full relative">
+
         {/* LEFT COLUMN: Scrollable Question Area above Fixed Action Footer */}
-        <div className="flex-1 min-w-0 flex flex-col overflow-hidden bg-[#F5F8FC] dark:bg-[#0B0E14] text-[#1C2733] dark:text-[#F8FAFC]">
+        <div className="flex-1 min-w-0 max-w-full flex flex-col overflow-hidden overflow-x-clip bg-[#F5F8FC] dark:bg-[#0B0E14] text-[#1C2733] dark:text-[#F8FAFC]">
           <main
-            className="flex-1 min-w-0 overflow-y-auto overscroll-contain p-3 pr-7 pb-6 sm:p-5 sm:pb-6 lg:pr-5 touch-pan-y"
+            ref={mainScrollRef}
+            className="flex-1 min-w-0 max-w-full overflow-y-auto overflow-x-hidden overscroll-contain p-3 pr-7 pb-6 sm:p-5 sm:pb-6 lg:pr-5 touch-pan-y"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden shrink-0">
+            <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-clip shrink-0">
               {/* SUBHEADER: Question X of Y | Timer | +1 -0.33 | View in Language | Report | Bookmark */}
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-3 text-xs">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -1230,7 +1279,7 @@ export default function CBTMockTestModal({
               </div>
 
               {/* STRICT SINGLE-LANGUAGE QUESTION CONTENT */}
-              <div className="mb-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] dark:shadow-none p-4 sm:p-6 min-w-0 break-words [overflow-wrap:anywhere]">
+              <div className="mb-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] dark:shadow-none p-4 sm:p-6 min-w-0 max-w-full overflow-x-clip break-words [overflow-wrap:anywhere]">
                 <QuestionContentRenderer
                   text={currentQ.question[currentQLang] || currentQ.question['en'] || currentQ.question['hi']}
                   image={getQuestionImage(currentQ, currentQLang)}
@@ -1250,7 +1299,7 @@ export default function CBTMockTestModal({
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
                       aria-pressed={isSelected}
-                      className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[58px] sm:min-h-[64px] min-w-0 ${
+                      className={`w-full max-w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[58px] sm:min-h-[64px] min-w-0 overflow-x-clip ${
                         isSelected
                           ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/15 border-[#EA580C] text-[#102A43] dark:text-white'
                           : 'bg-white dark:bg-[#141822] border-[#D7E2EE] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F5F8FC] dark:hover:bg-[#1B2230] hover:border-[#B9C9DA] dark:hover:border-[#364156]'
@@ -1271,7 +1320,7 @@ export default function CBTMockTestModal({
               </div>
 
               {/* UNCLIPPED CONFIDENCE BAR */}
-              <div data-no-swipe className="mt-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <div data-no-swipe className="mt-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 min-w-0 max-w-full overflow-x-clip">
                 <span className="text-xs sm:text-sm font-semibold text-[#5B6B7C] dark:text-[#94A3B8]">Confidence</span>
                 <div className="inline-flex rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] p-1" role="group" aria-label="Mark confidence for this question">
                   <button
@@ -1324,7 +1373,11 @@ export default function CBTMockTestModal({
                 onClick={handleMarkForReviewAndNext}
                 className="min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#7C3AED]/40 dark:border-[#7C3AED]/60 bg-white dark:bg-[#1B2230] hover:bg-[#7C3AED]/10 text-[#6D28D9] dark:text-[#C4B5FD] font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
               >
-                Mark<span className="hidden sm:inline"> for Review</span><span className="sm:hidden"> &amp; Next</span>
+                {isFinishBoundary ? (
+                  <span>Mark &amp; Finish</span>
+                ) : (
+                  <>Mark<span className="hidden sm:inline"> for Review</span><span className="sm:hidden"> &amp; Next</span></>
+                )}
               </button>
 
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -1349,8 +1402,8 @@ export default function CBTMockTestModal({
                 onClick={handleSaveAndNext}
                 className="min-h-[44px] sm:min-h-[46px] flex-1 min-w-0 sm:flex-none px-3 sm:px-8 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer flex items-center justify-center gap-1"
               >
-                <span>Save &amp; Next</span>
-                <ChevronRight className="w-4 h-4 hidden sm:inline" />
+                <span>{isFinishBoundary ? 'Save & Finish' : 'Save & Next'}</span>
+                {!isFinishBoundary && <ChevronRight className="w-4 h-4 hidden sm:inline" />}
               </button>
             </div>
           </footer>
@@ -1573,17 +1626,45 @@ export default function CBTMockTestModal({
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Unattempted</div>
-                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{questions.length - answeredCount} Qs</div>
+                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{unattemptedCount} Qs</div>
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Marked for Review</div>
-                <div className="text-[#7C3AED] dark:text-[#C4B5FD] font-bold mt-0.5 tabular-nums">{markedOnlyCount + answeredAndMarkedCount} Qs</div>
+                <div className="text-[#7C3AED] dark:text-[#C4B5FD] font-bold mt-0.5 tabular-nums">{markedCount} Qs</div>
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Time Left</div>
                 <div className="text-[#EA580C] dark:text-[#FB923C] font-bold mt-0.5 font-mono">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
+
+            {(unattemptedCount > 0 || markedCount > 0) && (
+              <div className="rounded-2xl border border-[#FDBA74] dark:border-[#7C4A1E] bg-[#FFF7ED] dark:bg-[#221709] p-3.5 mb-3 text-xs leading-relaxed text-[#7C4A1E] dark:text-[#FDBA74] text-left">
+                <p>
+                  <strong>Please check before submitting:</strong>{' '}
+                  {unattemptedCount > 0 && (
+                    <>{unattemptedCount} question{unattemptedCount === 1 ? ' is' : 's are'} still unattempted</>
+                  )}
+                  {unattemptedCount > 0 && markedCount > 0 && ' and '}
+                  {markedCount > 0 && (
+                    <>{markedCount} question{markedCount === 1 ? ' is' : 's are'} marked for review</>
+                  )}
+                  . Once submitted, answers cannot be changed.
+                </p>
+              </div>
+            )}
+
+            {reviewTarget && (
+              <button
+                onClick={() => {
+                  setShowConfirmSubmit(false);
+                  handleJumpToQuestion(reviewTarget.idx);
+                }}
+                className="w-full min-h-[48px] mb-2 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/15 hover:bg-[#FFE7D6] dark:hover:bg-[#EA580C]/25 text-[#B34700] dark:text-[#FB923C] font-bold text-sm border border-[#F5C6A8] dark:border-[#EA580C]/40 cursor-pointer"
+              >
+                {reviewTarget.label} (Q.{reviewTarget.idx + 1})
+              </button>
+            )}
 
             <div className="flex gap-2">
               <button
