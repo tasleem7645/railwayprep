@@ -1,9 +1,15 @@
 // RRB Group D Full Mocks (2026 Pattern) — exam-pattern full mocks on the
-// last held Level-1 pattern (CEN 09/2025): Reasoning 30, Mathematics 25,
-// General Science 25, General Awareness & Current Affairs 20 (100 Qs,
+// last held Level-1 pattern (CEN 09/2025): General Science 25,
+// Mathematics 25, Reasoning 30, General Awareness & Current Affairs 20
+// (100 Qs,
 // 90 mins, -1/3 negative marking). Current affairs questions cover only
 // the latest months and are refreshed as the exam approaches.
 // 15-mock series: Mock 01 pilot (preview-first, 2026-12-22).
+// SECTION-WISE ORDER RULE (user, 2026-12-22): Group D papers are NOT
+// mixed like ALP — questions stay in section blocks in the real paper
+// order (verified on all 149 site shift papers, 2024+2025 cycles):
+// General Science 25 -> Mathematics 25 -> Reasoning 30 -> GA 20.
+// Every mock in this series must follow this block order.
 const BASE = {
   examYear: 'groupd-2026-full-mock',
   examCycle: '2026',
@@ -15,9 +21,9 @@ const BASE = {
 };
 
 const SECTIONALS = [
-  { key: 'reasoning', label: 'General Intelligence & Reasoning', questions: 30, minutes: 27, badgeColor: 'purple' },
-  { key: 'maths', label: 'Mathematics', questions: 25, minutes: 23, badgeColor: 'indigo' },
   { key: 'science', label: 'General Science', questions: 25, minutes: 22, badgeColor: 'emerald' },
+  { key: 'maths', label: 'Mathematics', questions: 25, minutes: 23, badgeColor: 'indigo' },
+  { key: 'reasoning', label: 'General Intelligence & Reasoning', questions: 30, minutes: 27, badgeColor: 'purple' },
   { key: 'ga', label: 'General Awareness & Current Affairs', questions: 20, minutes: 18, badgeColor: 'amber' },
 ];
 
@@ -41,7 +47,7 @@ function mockTests({ no, accessTier, shiftLevel, toughPortion }) {
       title: `RRB Group D Full Mock Test ${no}`,
       subTitle: '100 Questions • 90 Minutes • Exam Pattern • Bilingual with solutions',
       description:
-        'Full mock set on the latest Group D Level-1 pattern and the topic weightage of previous papers: Reasoning 30, Mathematics 25, General Science 25 and General Awareness & Current Affairs 20, with current affairs from the latest months.',
+        'Full mock set on the latest Group D Level-1 pattern and the topic weightage of previous papers: General Science 25, Mathematics 25, Reasoning 30 and General Awareness & Current Affairs 20, section-wise like the real paper, with current affairs from the latest months.',
       category: 'full-mock',
       badge: 'Full Mocks • 2026 Pattern',
       badgeColor: 'teal',
@@ -49,12 +55,12 @@ function mockTests({ no, accessTier, shiftLevel, toughPortion }) {
       totalQuestions: 100,
       maxMarks: 100,
       sections: [
-        'General Intelligence & Reasoning',
-        'Mathematics',
         'General Science',
+        'Mathematics',
+        'General Intelligence & Reasoning',
         'General Awareness & Current Affairs',
       ],
-      sectionSummary: 'Level-1 Pattern: 30 Reasoning • 25 Maths • 25 Science • 20 GA & Current Affairs',
+      sectionSummary: 'Level-1 Pattern: 25 Science • 25 Maths • 30 Reasoning • 20 GA & Current Affairs',
       shiftLevel,
       toughPortion,
       questionSource: { file },
