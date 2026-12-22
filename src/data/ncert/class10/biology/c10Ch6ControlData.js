@@ -905,7 +905,7 @@ export const C10_CH6_CONTROL_DATA = {
       },
       options: {
         en: ['Frederick Sanger', 'Eduard Buchner', 'Carl Neuberg', 'Rosalind Franklin'],
-        hi: ['फ्रेडरिक सेंगर (Frederick Sanger)', 'एडवर्ड बुचनर (Eduard Buchner)', 'कार्ल न्यूबर्ग (Carl Neuberg)', 'रोज़ालिंड फ्रैं कलिन (Rosalind Franklin)'],
+        hi: ['फ्रेडरिक सेंगर (Frederick Sanger)', 'एडवर्ड बुचनर (Eduard Buchner)', 'कार्ल न्यूबर्ग (Carl Neuberg)', 'रोज़ालिंड फ्रैंकलिन (Rosalind Franklin)'],
       },
       correctIndex: 0,
       solution: {

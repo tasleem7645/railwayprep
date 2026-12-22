@@ -815,7 +815,7 @@ export const CH6_FORCES_DATA = {
       },
       options: {
         en: ['Kilogram meter per second squared', 'Kilogram per meter per second', 'Kilogram meter per second', 'Meter per kilogram per second squared'],
-        hi: ['किलोग्राम मीटर प्रति वर्ग सेकं ड', 'किलोग्राम प्रति मीटर प्रति सेकं ड', 'किलोग्राम मीटर प्रति सेकं ड', 'मीटर प्रति किलोग्राम प्रति वर्ग सेकं ड'],
+        hi: ['किलोग्राम मीटर प्रति वर्ग सेकंड', 'किलोग्राम प्रति मीटर प्रति सेकंड', 'किलोग्राम मीटर प्रति सेकंड', 'मीटर प्रति किलोग्राम प्रति वर्ग सेकंड'],
       },
       correctIndex: 0,
       solution: {
