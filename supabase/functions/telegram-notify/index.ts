@@ -37,16 +37,8 @@ async function registerAdminTelegramWebhook(
       allowed_updates: ['message', 'callback_query'],
       drop_pending_updates: false,
     }),
-    tgCall(adminBotToken, 'setMyCommands', {
-      commands: [
-        { command: 'pending', description: 'Paid on Razorpay, activation pending' },
-        { command: 'stats', description: 'Live Users, VIP & Settled Income stats' },
-        { command: 'reports', description: 'Resolve open question error reports' },
-        { command: 'sync', description: 'Sync all data to Google Sheet now' },
-        { command: 'grant', description: 'Grant Pass Pro: /grant email@gmail.com' },
-        { command: 'help', description: 'Show admin bot commands' },
-      ],
-    }),
+    tgCall(adminBotToken, 'setMyCommands', { commands: PHASE1_COMMANDS }),
+    tgCall(adminBotToken, 'setChatMenuButton', { menu_button: { type: 'commands' } }),
   ]);
 
   return {
@@ -128,10 +120,7 @@ function buildPaymentCard(p: Record<string, unknown>, studentName = '') {
             [
               { text: '✅ Activate Pass Pro', callback_data: `pay_ok:${pid}` },
             ],
-            [
-              { text: '🔄 Sync Google Sheet', callback_data: 'sync_sheets' },
-              { text: '🌐 Admin Queue', url: 'https://railwayprep.com' },
-            ],
+            [{ text: '🌐 Admin Queue', url: 'https://railwayprep.com' }],
           ],
         }
       : {
@@ -152,20 +141,7 @@ function buildReportCard(r: Record<string, unknown>) {
     `• Note: ${escHtml(r.issue_note || '-')}` +
     (preview ? `\n• Preview: <i>${escHtml(preview)}</i>` : '');
 
-  const reply_markup =
-    r.status === 'open' && rid
-      ? {
-          inline_keyboard: [
-            [
-              { text: '✅ Mark Resolved', callback_data: `rep_ok:${rid}` },
-              { text: '🗑️ Dismiss Report', callback_data: `rep_no:${rid}` },
-            ],
-            ...(r.reporter_id
-              ? [[{ text: '🏆 Resolve + 7d Bounty VIP', callback_data: `rep_bounty:${rid}` }]]
-              : []),
-          ],
-        }
-      : undefined;
+  const reply_markup = undefined; // Phase 1 read-only: resolve website admin se
 
   return { text, reply_markup };
 }
@@ -307,6 +283,232 @@ async function buildStatsMessage(adminClient: SupabaseClient) {
   );
 }
 
+
+// ---- Phase 1 (22 Dec 2026): read-only screens + notifications, Style B ----
+// No data-changing action in Phase 1 (grant/report/sync band; Phase 2 me
+// confirm+audit ke sath). Sirf emergency Activate (paid Razorpay pay_ guard)
+// purana wala rakha hai, preview approval ke hisab se.
+const PHASE1_COMMANDS = [
+  { command: 'menu', description: 'Home kholo' },
+  { command: 'dashboard', description: 'Aaj ka hisaab' },
+  { command: 'users', description: 'Student search' },
+  { command: 'payments', description: 'Razorpay payments aur revenue' },
+  { command: 'growth', description: 'Growth funnel' },
+  { command: 'support', description: 'Tickets aur reports' },
+  { command: 'content', description: 'Quiz / Current Affairs freshness' },
+  { command: 'health', description: 'System health' },
+  { command: 'alerts', description: 'Notification settings' },
+  { command: 'pending', description: 'Activation pending payments' },
+  { command: 'help', description: 'Madad' },
+];
+type BotScreen = 'home'|'dashboard'|'users'|'payments'|'growth'|'support'|'content'|'health'|'alerts';
+const CALLBACK_TTL_MS = 30 * 60 * 1000;
+function stampData(prefix: string, value: string): string {
+  return `${prefix}:${value}:${Math.floor(Date.now() / 60000).toString(36)}`;
+}
+function parseStamped(data: string, prefix: string): string | 'expired' | null {
+  const m = new RegExp(`^${prefix}:([A-Za-z0-9_-]+):([0-9a-z]+)$`).exec(data);
+  if (!m) return null;
+  if (Date.now() - parseInt(m[2], 36) * 60000 > CALLBACK_TTL_MS) return 'expired';
+  return m[1];
+}
+const ALERT_KINDS: Record<string, string> = {
+  sale: '🎉 Sale', payment_failed: '⚠️ Payment fail', abandoned: '🛒 Adhoora payment',
+  ticket: '💬 Naya ticket', ticket_reply: '💬 Student reply', question_report: '❓ Question report',
+  signup: '🆕 Naya signup', fraud: '🚨 Fraud signal', pass_expiry: '⏰ Pass expiry',
+  official_update: '📢 Official update', site_down: '🔴 Site down',
+};
+async function alertEnabled(adminClient: SupabaseClient, kind: string): Promise<boolean> {
+  try {
+    const { data } = await adminClient.from('bot_alert_settings').select('enabled').eq('kind', kind).maybeSingle();
+    return data ? Boolean(data.enabled) : true;
+  } catch { return true; }
+}
+function homeKeyboard(b: { payments: number; support: number; content: number }) {
+  const badge = (n: number) => (n > 0 ? ` (${n})` : '');
+  return { inline_keyboard: [
+    [{ text: '📊 Dashboard', callback_data: stampData('nav', 'dashboard') },
+     { text: '👥 Users', callback_data: stampData('nav', 'users') }],
+    [{ text: `💰 Payments${badge(b.payments)}`, callback_data: stampData('nav', 'payments') },
+     { text: '📈 Growth', callback_data: stampData('nav', 'growth') }],
+    [{ text: `🎧 Support${badge(b.support)}`, callback_data: stampData('nav', 'support') },
+     { text: `📝 Content${badge(b.content)}`, callback_data: stampData('nav', 'content') }],
+    [{ text: '🩺 System Health', callback_data: stampData('nav', 'health') },
+     { text: '🔔 Alerts', callback_data: stampData('nav', 'alerts') }],
+    [{ text: '♻️ Refresh', callback_data: stampData('nav', 'home') }],
+  ]};
+}
+function screenKeyboard(screen: BotScreen) {
+  return { inline_keyboard: [[
+    { text: '⬅️ Back', callback_data: stampData('nav', 'home') },
+    { text: '🏠 Home', callback_data: stampData('nav', 'home') },
+    { text: '♻️ Refresh', callback_data: stampData('nav', screen) },
+  ]]};
+}
+const istDay = (v: unknown) => (v ? toIstString(v as string).slice(0, 10) : '');
+async function getBadges(adminClient: SupabaseClient) {
+  const [pay, tick, rep, cms] = await Promise.all([
+    adminClient.from('pass_pro_payments').select('id,status,utr_or_payment_id').eq('status', 'pending').limit(500),
+    adminClient.from('support_tickets').select('id').in('status', ['open', 'pending', 'new']).limit(500),
+    adminClient.from('question_reports').select('id').eq('status', 'open').limit(500),
+    adminClient.from('cms_content').select('kind,publish_date,status').eq('status', 'published').order('publish_date', { ascending: false }).limit(50),
+  ]);
+  const payments = (pay.data || []).filter((p) => isActivationPending(p)).length;
+  const support = (tick.data || []).length + (rep.data || []).length;
+  const today = istDay(new Date().toISOString());
+  const kinds = new Set((cms.data || []).filter((c) => istDay(c.publish_date) === today).map((c) => c.kind));
+  const content = Math.max(0, 2 - kinds.size);
+  return { payments, support, content };
+}
+async function buildScreen(adminClient: SupabaseClient, screen: BotScreen, arg = ''): Promise<{ text: string; reply_markup: unknown }> {
+  const now = `\n🕒 <i>${escHtml(toIstString(new Date().toISOString()))} IST</i>`;
+  if (screen === 'home') {
+    const b = await getBadges(adminClient);
+    const stats = await buildStatsMessage(adminClient);
+    return { text: `🟣 <b>RailwayPrep Admin</b>\n${stats}\n\nNeeche se chuno 👇`, reply_markup: homeKeyboard(b) };
+  }
+  if (screen === 'dashboard') {
+    return { text: await buildStatsMessage(adminClient), reply_markup: screenKeyboard(screen) };
+  }
+  if (screen === 'users') {
+    let q = adminClient.from('profiles').select('id,full_name,target_exam,pass_pro_plan,is_pass_pro,created_at').order('created_at', { ascending: false }).limit(10);
+    if (arg) q = adminClient.from('profiles').select('id,full_name,target_exam,pass_pro_plan,is_pass_pro,created_at').ilike('full_name', `%${arg}%`).limit(10);
+    const { data } = await q;
+    const rows = data || [];
+    const lines = rows.map((u) => `• <b>${escHtml(u.full_name || 'Student')}</b> — ${escHtml(u.target_exam || 'exam nahi chuna')} · ${u.is_pass_pro ? '👑 PRO' : 'Free'} · ${istDay(u.created_at)}`);
+    const kb = rows.map((u) => [{ text: `👤 ${String(u.full_name || 'Student').slice(0, 30)}`, callback_data: stampData('user', String(u.id)) }]);
+    kb.push(screenKeyboard(screen).inline_keyboard[0]);
+    return { text: `👥 <b>Students</b>${arg ? ` — "${escHtml(arg)}" search` : ' (naye pehle)'}\n${lines.join('\n') || 'Koi student nahi mila.'}\n\nSearch: <code>/users naam</code>${now}`, reply_markup: { inline_keyboard: kb } };
+  }
+  if (screen === 'payments') {
+    const { data } = await adminClient.from('pass_pro_payments').select('amount,status,created_at,utr_or_payment_id,user_id').order('created_at', { ascending: false }).limit(5000);
+    const pays = data || [];
+    const today = istDay(new Date().toISOString());
+    const month = today.slice(0, 7); const year = today.slice(0, 4);
+    const sum = (f: (p: Record<string, unknown>) => boolean) => pays.filter(f).reduce((s, p) => s + Number(p.amount || 0), 0);
+    const approved = (p: Record<string, unknown>) => p.status === 'approved';
+    const failed = pays.filter((p) => ['failed', 'expired', 'abandoned'].includes(String(p.status))).length;
+    const pendingAct = pays.filter((p) => isActivationPending(p)).length;
+    return { text: `💰 <b>Payments (sirf Razorpay)</b>\n• Aaj revenue: <b>₹${sum((p) => approved(p) && istDay(p.created_at) === today)}</b>\n• Is mahine: <b>₹${sum((p) => approved(p) && istDay(p.created_at).startsWith(month))}</b>\n• Is saal: <b>₹${sum((p) => approved(p) && istDay(p.created_at).startsWith(year))}</b>\n• Kul sale: <b>${pays.filter(approved).length}</b>\n• Fail/adhoore: <b>${failed}</b>\n• Activation pending: <b>${pendingAct}</b>${pendingAct ? '\n👉 /pending dabao' : ''}${now}`, reply_markup: screenKeyboard(screen) };
+  }
+  if (screen === 'growth') {
+    const since7 = new Date(Date.now() - 7 * 86400 * 1000).toISOString();
+    const [prof, att, leads] = await Promise.all([
+      adminClient.from('profiles').select('created_at,is_pass_pro').limit(5000),
+      adminClient.from('test_attempts').select('created_at').gte('created_at', since7).limit(5000),
+      adminClient.from('abandoned_checkout_leads').select('status').eq('status', 'open').limit(1000),
+    ]);
+    const profs = prof.data || []; const today = istDay(new Date().toISOString());
+    const signToday = profs.filter((p) => istDay(p.created_at) === today).length;
+    const sign7 = profs.filter((p) => String(p.created_at) >= since7).length;
+    const pro = profs.filter((p) => p.is_pass_pro).length;
+    return { text: `📈 <b>Growth</b>\n• Aaj signup: <b>${signToday}</b> · 7 din: <b>${sign7}</b>\n• Kul students: <b>${profs.length}</b> · PRO: <b>${pro}</b>\n• 7 din test attempts: <b>${(att.data || []).length}</b>\n• Adhoore checkout (open): <b>${(leads.data || []).length}</b>${now}`, reply_markup: screenKeyboard(screen) };
+  }
+  if (screen === 'support') {
+    const [tick, rep] = await Promise.all([
+      adminClient.from('support_tickets').select('subject,status,created_at').in('status', ['open', 'pending', 'new']).order('created_at', { ascending: false }).limit(8),
+      adminClient.from('question_reports').select('id').eq('status', 'open').limit(500),
+    ]);
+    const lines = (tick.data || []).map((t) => `• ${escHtml(String(t.subject || 'Ticket').slice(0, 60))} — ${escHtml(t.status)} · ${istDay(t.created_at)}`);
+    return { text: `🎧 <b>Support</b>\n• Open tickets: <b>${(tick.data || []).length}</b>\n${lines.join('\n') || 'Koi open ticket nahi ✅'}\n• Open question reports: <b>${(rep.data || []).length}</b>\nReply website admin se hoga (bot Phase 2 me).${now}`, reply_markup: screenKeyboard(screen) };
+  }
+  if (screen === 'content') {
+    const { data } = await adminClient.from('cms_content').select('kind,title,publish_date,status').eq('status', 'published').order('publish_date', { ascending: false }).limit(30);
+    const seen = new Map<string, Record<string, unknown>>();
+    for (const c of data || []) if (!seen.has(String(c.kind))) seen.set(String(c.kind), c);
+    const lines = [...seen.values()].map((c) => `• ${escHtml(c.kind)}: ${escHtml(String(c.title || '').slice(0, 50))} — ${istDay(c.publish_date)}`);
+    return { text: `📝 <b>Content freshness</b>\n${lines.join('\n') || 'Published content nahi mila.'}${now}`, reply_markup: screenKeyboard(screen) };
+  }
+  if (screen === 'health') {
+    let site = '❓ check nahi hua';
+    try {
+      const t0 = Date.now();
+      const r = await fetch('https://railwayprep.com', { method: 'HEAD' });
+      site = r.ok ? `✅ Live (${Date.now() - t0}ms)` : `⚠️ HTTP ${r.status}`;
+    } catch { site = '🔴 Jawab nahi de rahi'; }
+    const [prof, ev] = await Promise.all([
+      adminClient.from('profiles').select('id', { count: 'exact', head: true }),
+      adminClient.from('payment_events').select('created_at').order('created_at', { ascending: false }).limit(1),
+    ]);
+    const lastEv = ev.data?.[0]?.created_at ? toIstString(ev.data[0].created_at) + ' IST' : 'koi event nahi';
+    return { text: `🩺 <b>System Health</b>\n• Website: ${site}\n• Database: ${prof.error ? '🔴 dikkat' : `✅ chal raha hai (${prof.count ?? '?'} students)`}\n• Payment webhook aakhri event: ${escHtml(lastEv)}\n• Backup: roz raat 2:30, fail ho toh alag alert ata hai${now}`, reply_markup: screenKeyboard(screen) };
+  }
+  // alerts
+  const { data } = await adminClient.from('bot_alert_settings').select('kind,enabled');
+  const map = new Map((data || []).map((r) => [r.kind, Boolean(r.enabled)]));
+  const kb = Object.entries(ALERT_KINDS).map(([kind, label]) => [
+    { text: `${map.get(kind) === false ? '🔕' : '🔔'} ${label}`, callback_data: stampData('alttog', kind) },
+  ]);
+  kb.push(screenKeyboard(screen).inline_keyboard[0]);
+  return { text: `🔔 <b>Notification settings</b>\nTap karke on/off karo. Digest subah 8 + raat 9 IST hamesha ayega.${now}`, reply_markup: { inline_keyboard: kb } };
+}
+async function buildStudentCard(adminClient: SupabaseClient, userId: string) {
+  const { data: u } = await adminClient.from('profiles')
+    .select('full_name,target_exam,rrb_zone,is_pass_pro,pass_pro_plan,pass_pro_expires_at,created_at,referral_count,wallet_balance_inr')
+    .eq('id', userId).maybeSingle();
+  if (!u) return { text: 'Student nahi mila.', reply_markup: screenKeyboard('users') };
+  const [att, pay] = await Promise.all([
+    adminClient.from('test_attempts').select('id', { count: 'exact', head: true }).eq('user_id', userId),
+    adminClient.from('pass_pro_payments').select('amount,status').eq('user_id', userId).eq('status', 'approved'),
+  ]);
+  const paid = (pay.data || []).reduce((s, p) => s + Number(p.amount || 0), 0);
+  return {
+    text: `👤 <b>${escHtml(u.full_name || 'Student')}</b>\n• Exam: ${escHtml(u.target_exam || '-')} · Zone: ${escHtml(u.rrb_zone || '-')}\n• Pass: ${u.is_pass_pro ? `👑 PRO (${escHtml(u.pass_pro_plan || '')})` : 'Free'}${u.pass_pro_expires_at ? ` · expiry ${istDay(u.pass_pro_expires_at)}` : ''}\n• Tests diye: <b>${att.count ?? 0}</b> · Kul paid: <b>₹${paid}</b>\n• Referral: ${u.referral_count ?? 0} · Wallet: ₹${u.wallet_balance_inr ?? 0}\n• Joined: ${istDay(u.created_at)}`,
+    reply_markup: screenKeyboard('users'),
+  };
+}
+async function sendAlertOnce(adminClient: SupabaseClient, botToken: string, chatId: string, kind: string, key: string, text: string) {
+  if (!(await alertEnabled(adminClient, kind))) return false;
+  const { data: already } = await adminClient.from('admin_activity_log').select('id')
+    .eq('action', 'bot_alert_sent').eq('detail->>key', key).limit(1);
+  if (already?.length) return false;
+  const res = await tgCall(botToken, 'sendMessage', { chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true });
+  if (res?.ok) {
+    await adminClient.from('admin_activity_log').insert({ action: 'bot_alert_sent', detail: { kind, key }, actor: null });
+    return true;
+  }
+  return false;
+}
+async function runAlertScan(adminClient: SupabaseClient, botToken: string, chatId: string) {
+  const sent: string[] = [];
+  const since = new Date(Date.now() - 20 * 60 * 1000).toISOString();
+  const today = istDay(new Date().toISOString());
+  // Naye signup (din me pehle 10 instant, baaki digest me)
+  const { data: signups } = await adminClient.from('profiles').select('id,full_name,target_exam,created_at').gte('created_at', since).limit(20);
+  const { data: sentToday } = await adminClient.from('admin_activity_log').select('id')
+    .eq('action', 'bot_alert_sent').eq('detail->>kind', 'signup').gte('created_at', new Date(Date.now() - 86400 * 1000).toISOString()).limit(50);
+  let signupCount = (sentToday || []).length;
+  for (const u of signups || []) {
+    if (signupCount >= 10) break;
+    if (await sendAlertOnce(adminClient, botToken, chatId, 'signup', `signup:${u.id}`,
+      `🆕 <b>Naya signup</b>\nKya hua: ${escHtml(u.full_name || 'Student')} (${escHtml(u.target_exam || 'exam nahi chuna')}) jud gaya.\nTumhe kya karna hai: kuch nahi, digest me hisaab ayega.`)) { sent.push('signup'); signupCount++; }
+  }
+  // Naye support ticket
+  const { data: tickets } = await adminClient.from('support_tickets').select('id,subject,created_at').gte('created_at', since).limit(20);
+  for (const t of tickets || []) {
+    if (await sendAlertOnce(adminClient, botToken, chatId, 'ticket', `ticket:${t.id}`,
+      `💬 <b>Naya support ticket</b>\nKya hua: "${escHtml(String(t.subject || 'Ticket').slice(0, 80))}"\nTumhe kya karna hai: website admin me kholkar reply karo.`)) sent.push('ticket');
+  }
+  // Pass expiry 7 din ke andar (roz ek baar per student)
+  const in7 = new Date(Date.now() + 7 * 86400 * 1000).toISOString();
+  const { data: expiring } = await adminClient.from('profiles').select('id,full_name,pass_pro_expires_at')
+    .eq('is_pass_pro', true).lte('pass_pro_expires_at', in7).gte('pass_pro_expires_at', new Date().toISOString()).limit(50);
+  for (const u of expiring || []) {
+    if (await sendAlertOnce(adminClient, botToken, chatId, 'pass_expiry', `expiry:${u.id}:${today}`,
+      `⏰ <b>Pass expiry paas hai</b>\nKya hua: ${escHtml(u.full_name || 'Student')} ka Pass ${istDay(u.pass_pro_expires_at)} ko khatm hoga.\nTumhe kya karna hai: renewal reminder gaya hai ya nahi, admin me dekho.`)) sent.push('pass_expiry');
+  }
+  // Site down check
+  try {
+    const r = await fetch('https://railwayprep.com', { method: 'HEAD' });
+    if (!r.ok) throw new Error(String(r.status));
+  } catch {
+    const hourKey = new Date().toISOString().slice(0, 13);
+    if (await sendAlertOnce(adminClient, botToken, chatId, 'site_down', `sitedown:${hourKey}`,
+      `🔴 <b>Site/system me dikkat</b>\nKya hua: railwayprep.com jawab nahi de rahi.\nTumhe kya karna hai: Cloudflare dashboard me deployment dekho.`)) sent.push('site_down');
+  }
+  return sent;
+}
+
 async function handleTelegramWebhookUpdate(
   update: Record<string, unknown>,
   adminClient: SupabaseClient,
@@ -332,6 +534,36 @@ async function handleTelegramWebhookUpdate(
         show_alert: true,
       });
       return jsonRes({ ok: true, ignored: 'unauthorized' });
+    }
+
+    const navTarget = parseStamped(data, 'nav');
+    const userTarget = parseStamped(data, 'user');
+    const altTarget = parseStamped(data, 'alttog');
+    if (navTarget || userTarget || altTarget) {
+      const target = navTarget || userTarget || altTarget;
+      if (target === 'expired') {
+        await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId, text: 'Ye button purana ho gaya hai — /menu dabakar naya kholo.', show_alert: true });
+        return jsonRes({ ok: true, expired: true });
+      }
+      let scr: { text: string; reply_markup: unknown };
+      if (altTarget) {
+        const kind = String(altTarget);
+        const cur = await alertEnabled(adminClient, kind);
+        await adminClient.from('bot_alert_settings').upsert({ kind, enabled: !cur, updated_at: new Date().toISOString() });
+        scr = await buildScreen(adminClient, 'alerts');
+      } else if (userTarget) {
+        scr = await buildStudentCard(adminClient, String(userTarget));
+      } else {
+        scr = await buildScreen(adminClient, String(navTarget) as BotScreen);
+      }
+      if (chatId && msgId) {
+        const editRes = await tgCall(botToken, 'editMessageText', { chat_id: chatId, message_id: msgId, text: scr.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: scr.reply_markup });
+        if (!editRes?.ok) {
+          await tgCall(botToken, 'sendMessage', { chat_id: chatId, text: scr.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: scr.reply_markup });
+        }
+      }
+      await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId });
+      return jsonRes({ ok: true, action: 'nav' });
     }
 
     if (data.startsWith('pay_ok:')) {
@@ -384,86 +616,13 @@ async function handleTelegramWebhookUpdate(
     }
 
     if (data.startsWith('rep_ok:') || data.startsWith('rep_no:') || data.startsWith('rep_bounty:')) {
-      const isBounty = data.startsWith('rep_bounty:');
-      const isResolve = data.startsWith('rep_ok:') || isBounty;
-      const rid = (isBounty ? data.slice(11) : data.slice(7)).trim();
-      const nextStatus = isResolve ? 'resolved' : 'dismissed';
-      const nowIso = new Date().toISOString();
-
-      const { data: rRow, error: upErr } = await adminClient
-        .from('question_reports')
-        .update({
-          status: nextStatus,
-          resolved_at: nowIso,
-          ...(isBounty ? { admin_notes: 'Resolved with +7 Days Error Bounty Pass Pro' } : {}),
-        })
-        .eq('id', rid)
-        .select('*')
-        .single();
-
-      if (upErr || !rRow) {
-        await tgCall(botToken, 'answerCallbackQuery', {
-          callback_query_id: cqId,
-          text: `❌ Report update failed`,
-          show_alert: true,
-        });
-        return jsonRes({ ok: false, error: upErr?.message || 'Not found' });
-      }
-
-      let bountyAwarded = false;
-      if (isBounty && rRow.reporter_id) {
-        const { data: repProf } = await adminClient
-          .from('profiles')
-          .select('id, pass_pro_plan, pass_pro_expires_at')
-          .eq('id', rRow.reporter_id)
-          .single();
-        if (repProf) {
-          const baseMs = Math.max(
-            Date.now(),
-            repProf.pass_pro_expires_at ? new Date(repProf.pass_pro_expires_at).getTime() : 0
-          );
-          const nextExp = new Date(baseMs + 7 * 86400 * 1000).toISOString();
-          await adminClient
-            .from('profiles')
-            .update({
-              is_pass_pro: true,
-              pass_pro_plan: repProf.pass_pro_plan === 'paid' ? 'paid' : 'referral_trial',
-              pass_pro_expires_at: nextExp,
-              updated_at: nowIso,
-            })
-            .eq('id', repProf.id);
-          await syncSingleProfileToGoogleSheets(adminClient, sheetsCfg, String(repProf.id)).catch(() => {});
-          bountyAwarded = true;
-        }
-      }
-
-      const doneText =
-        `${isBounty ? '🏆 <b>RESOLVED + 7d BOUNTY AWARDED</b>' : isResolve ? '✅ <b>REPORT RESOLVED</b>' : '🗑️ <b>REPORT DISMISSED</b>'}\n` +
-        `• Shift: ${escHtml(rRow.shift_title || 'PYQ')} (Q.${escHtml(rRow.question_no ?? '-')})\n` +
-        `• Issue: ${escHtml(rRow.issue_type)}\n` +
-        (bountyAwarded ? `• Reporter: <code>${escHtml(rRow.reporter_email)}</code> (+7 Days VIP)\n` : '') +
-        `🕒 <i>${escHtml(toIstString(nowIso))} IST</i>`;
-
-      if (chatId && msgId) {
-        await tgCall(botToken, 'editMessageText', {
-          chat_id: chatId,
-          message_id: msgId,
-          text: doneText,
-          parse_mode: 'HTML',
-        });
-      }
-      await tgCall(botToken, 'answerCallbackQuery', {
-        callback_query_id: cqId,
-        text: bountyAwarded
-          ? '🏆 Resolved & +7d Pass Pro Bounty awarded!'
-          : isResolve
-          ? '✅ Marked Resolved!'
-          : '🗑️ Report Dismissed',
-      });
-      return jsonRes({ ok: true, action: nextStatus, rid, bountyAwarded });
+      await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId, text: 'Report resolve abhi website admin se hoga — bot Phase 2 me confirm ke sath ayega.', show_alert: true });
+      return jsonRes({ ok: true, action: 'rep_phase2' });
     }
 
     if (data === 'sync_sheets') {
+      await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId, text: 'Sheet sync abhi band hai — raat ko apne aap refresh hota hai.', show_alert: true });
+      return jsonRes({ ok: true, action: 'sync_phase2' });
       const syncRes = await syncFullLedgerToGoogleSheets(adminClient, sheetsCfg);
       const sr = (syncRes as Record<string, unknown>).sheet_response as Record<string, unknown> | undefined;
       const summary = syncRes.ok
@@ -485,14 +644,7 @@ async function handleTelegramWebhookUpdate(
           message_id: msgId,
           text: statsText,
           parse_mode: 'HTML',
-          reply_markup: {
-            inline_keyboard: [
-              [
-                { text: '🔄 Sync Google Sheet', callback_data: 'sync_sheets' },
-                { text: '♻️ Refresh Stats', callback_data: 'stats_refresh' },
-              ],
-            ],
-          },
+          reply_markup: screenKeyboard('dashboard'),
         });
       }
       await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId, text: 'Stats updated!' });
@@ -523,19 +675,19 @@ async function handleTelegramWebhookUpdate(
   const cmd = rawCmd.toLowerCase().split('@')[0];
   const arg = rest.join(' ').trim();
 
-  if (cmd === '/start' || cmd === '/help') {
-    await tgCall(botToken, 'sendMessage', {
-      chat_id: chatId,
-      parse_mode: 'HTML',
-      text:
-        `🛡️ <b>RailwayPrep Private Admin Control Bot</b>\n\n` +
-        `Payment sirf Razorpay se hota hai aur Pass apne aap activate hota hai. Yahan stats aur activation-pending payments milenge:\n\n` +
-        `• /pending — Paid hai lekin Pass active nahi, wo payments dekhein &amp; Activate karein\n` +
-        `• /stats — Live Users, Paid VIP &amp; Total Income dekhein\n` +
-        `• /reports — Open Question Error Reports resolve karein\n` +
-        `• /sync — Google Sheet (Income + CRM) तुरंत sync karein\n` +
-        `• <code>/grant email@gmail.com</code> — Kisi bhi student ko Pass Pro unlock dein`,
-    });
+  const screenCmds: Record<string, BotScreen> = {
+    '/menu': 'home', '/start': 'home', '/dashboard': 'dashboard', '/users': 'users',
+    '/payments': 'payments', '/growth': 'growth', '/support': 'support',
+    '/content': 'content', '/health': 'health', '/alerts': 'alerts',
+  };
+  if (cmd === '/help') {
+    await tgCall(botToken, 'sendMessage', { chat_id: chatId, parse_mode: 'HTML',
+      text: '🛡️ <b>RailwayPrep Admin Bot</b>\n/menu — Home\n/dashboard — Aaj ka hisaab\n/users naam — Student search\n/payments · /growth · /support · /content · /health · /alerts\n/pending — Activation pending\nDigest subah 8 + raat 9 IST.' });
+    return jsonRes({ ok: true, cmd });
+  }
+  if (screenCmds[cmd]) {
+    const scr = await buildScreen(adminClient, screenCmds[cmd], cmd === '/users' ? arg : '');
+    await tgCall(botToken, 'sendMessage', { chat_id: chatId, text: scr.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: scr.reply_markup });
     return jsonRes({ ok: true, cmd });
   }
 
@@ -589,35 +741,14 @@ async function handleTelegramWebhookUpdate(
   }
 
   if (cmd === '/reports') {
-    const { data: reps } = await adminClient
-      .from('question_reports')
-      .select('*')
-      .eq('status', 'open')
-      .order('created_at', { ascending: false })
-      .limit(5);
-
-    if (!reps || reps.length === 0) {
-      await tgCall(botToken, 'sendMessage', {
-        chat_id: chatId,
-        text: '✅ Koi open question error report nahi hai.',
-      });
-      return jsonRes({ ok: true, cmd, count: 0 });
-    }
-
-    for (const r of reps) {
-      const card = buildReportCard(r);
-      await tgCall(botToken, 'sendMessage', {
-        chat_id: chatId,
-        text: card.text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-        reply_markup: card.reply_markup,
-      });
-    }
-    return jsonRes({ ok: true, cmd, count: reps.length });
+    const scr = await buildScreen(adminClient, 'support');
+    await tgCall(botToken, 'sendMessage', { chat_id: chatId, text: scr.text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup: scr.reply_markup });
+    return jsonRes({ ok: true, cmd });
   }
 
   if (cmd === '/sync') {
+    await tgCall(botToken, 'sendMessage', { chat_id: chatId, text: 'Sheet roz raat ko apne aap refresh hoti hai — manual sync Phase 2 me ayega.' });
+    return jsonRes({ ok: true, cmd, phase2: true });
     const syncRes = await syncFullLedgerToGoogleSheets(adminClient, sheetsCfg);
     const sr = (syncRes as Record<string, unknown>).sheet_response as Record<string, unknown> | undefined;
     await tgCall(botToken, 'sendMessage', {
@@ -631,6 +762,8 @@ async function handleTelegramWebhookUpdate(
   }
 
   if (cmd === '/grant') {
+    await tgCall(botToken, 'sendMessage', { chat_id: chatId, text: 'Grant Pass abhi website admin se karo — bot Phase 2 me confirm ke sath ayega.' });
+    return jsonRes({ ok: true, cmd, phase2: true });
     const tokens = arg.trim().split(/\s+/).filter(Boolean);
     const targetEmail = (tokens[0] || '').toLowerCase();
     const flag = (tokens[1] || '').toLowerCase();
@@ -707,7 +840,7 @@ Deno.serve(async (req) => {
   const BOT_TOKEN = ADMIN_BOT_TOKEN || FALLBACK_BOT_TOKEN;
   const ADMIN_CHAT_ID = (Deno.env.get('TELEGRAM_ADMIN_CHAT_ID') || '').trim();
   const EXPLICIT_WH_SECRET = (Deno.env.get('TELEGRAM_ADMIN_WEBHOOK_SECRET') || '').trim();
-  const ADMIN_EMAIL = (Deno.env.get('ADMIN_EMAIL') || 'mdtasleem7645@gmail.com').toLowerCase();
+  const ADMIN_EMAIL_ENV = (Deno.env.get('ADMIN_EMAIL') || '').trim().toLowerCase();
   const GSHEETS_WEBHOOK_URL = (Deno.env.get('GSHEETS_WEBHOOK_URL') || '').trim();
   const GSHEETS_WEBHOOK_SECRET = (Deno.env.get('GSHEETS_WEBHOOK_SECRET') || '').trim();
 
@@ -768,6 +901,11 @@ Deno.serve(async (req) => {
 
   try {
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    let ADMIN_EMAIL = ADMIN_EMAIL_ENV;
+    if (!ADMIN_EMAIL) {
+      const { data: adm } = await adminClient.from('profiles').select('email').eq('is_admin', true).limit(1).maybeSingle();
+      ADMIN_EMAIL = String(adm?.email || '').toLowerCase();
+    }
     const sheetsCfg: SheetsSyncConfig = {
       webhookUrl: GSHEETS_WEBHOOK_URL,
       webhookSecret: GSHEETS_WEBHOOK_SECRET,
@@ -802,6 +940,34 @@ Deno.serve(async (req) => {
       );
     }
 
+    // 1A. Bot cron (Supabase pg_cron): subah 8 IST digest + har 15 min alert scan.
+    // Secret vault me hai, uska hash site_settings me — value kahin print nahi.
+    if (mode === 'bot_cron') {
+      const recv = (req.headers.get('x-bot-cron-secret') || '').trim();
+      const { data: hashRow } = await adminClient.from('site_settings').select('value').eq('key', 'bot_cron_secret_hash').maybeSingle();
+      const digestBuf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(recv));
+      const recvHash = Array.from(new Uint8Array(digestBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (!recv || !hashRow?.value || recvHash !== String(hashRow.value)) {
+        return jsonRes({ ok: false, error: 'Unauthorized bot cron' }, 403);
+      }
+      const action = String(payload.action || '');
+      if (action === 'morning_digest') {
+        const statsText = await buildStatsMessage(adminClient);
+        const tgRes = await tgCall(BOT_TOKEN, 'sendMessage', {
+          chat_id: ADMIN_CHAT_ID,
+          text: statsText.replace('Live Admin Stats', 'Subah ka Hisaab'),
+          parse_mode: 'HTML', disable_web_page_preview: true,
+          reply_markup: screenKeyboard('dashboard'),
+        });
+        return jsonRes({ ok: Boolean(tgRes?.ok), mode, action });
+      }
+      if (action === 'alert_scan') {
+        const sent = await runAlertScan(adminClient, BOT_TOKEN, ADMIN_CHAT_ID);
+        return jsonRes({ ok: true, mode, action, sent });
+      }
+      return jsonRes({ ok: false, error: 'Unknown bot_cron action' }, 400);
+    }
+
     // 1B. Nightly Business Digest Push (verified via TELEGRAM_ADMIN_WEBHOOK_SECRET or BOT_TOKEN SHA256 digest)
     if (mode === 'send_digest') {
       const expectedWh = await computeWebhookSecret(ADMIN_BOT_TOKEN || BOT_TOKEN, SUPABASE_SERVICE_ROLE_KEY, EXPLICIT_WH_SECRET);
@@ -817,15 +983,10 @@ Deno.serve(async (req) => {
       const statsText = await buildStatsMessage(adminClient);
       const tgRes = await tgCall(BOT_TOKEN, 'sendMessage', {
         chat_id: ADMIN_CHAT_ID,
-        text: statsText.replace('Live Admin Stats', 'Nightly Business Digest'),
+        text: statsText.replace('Live Admin Stats', payload.kind === 'morning' ? 'Subah ka Hisaab' : 'Nightly Business Digest'),
         parse_mode: 'HTML',
         disable_web_page_preview: true,
-        reply_markup: {
-          inline_keyboard: [[
-            { text: '🔄 Sync Google Sheet', callback_data: 'sync_sheets' },
-            { text: '♻️ Refresh Stats', callback_data: 'stats_refresh' },
-          ]],
-        },
+        reply_markup: screenKeyboard('dashboard'),
       });
       return jsonRes({ ok: Boolean(tgRes?.ok), mode: 'send_digest', telegram_response: tgRes });
     }
@@ -1002,6 +1163,9 @@ Deno.serve(async (req) => {
         return jsonRes({ ok: false, error: 'Forbidden' }, 403);
       }
 
+      if (!(await alertEnabled(adminClient, isActivationPending(pRow) ? 'sale' : 'payment_failed'))) {
+        return jsonRes({ ok: true, ignored: 'alert_off' });
+      }
       const { data: uRow } = await adminClient.from('profiles').select('full_name').eq('id', pRow.user_id).single();
       const card = buildPaymentCard(pRow, uRow?.full_name || '');
       const tgRes = await tgCall(BOT_TOKEN, 'sendMessage', {
@@ -1055,6 +1219,9 @@ Deno.serve(async (req) => {
         return jsonRes({ ok: true, ignored: 'already_alerted' });
       }
 
+      if (!(await alertEnabled(adminClient, 'question_report'))) {
+        return jsonRes({ ok: true, ignored: 'alert_off' });
+      }
       const card = buildReportCard(rRow);
       const tgRes = await tgCall(BOT_TOKEN, 'sendMessage', {
         chat_id: ADMIN_CHAT_ID,
