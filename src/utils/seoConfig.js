@@ -2183,6 +2183,12 @@ const LINK_LABELS = {
   'contact-us': ['Contact Us', 'संपर्क करें'],
   pricing: ['Pass Pro Pricing', 'Pass Pro मूल्य'],
   rrb: ['All 21 RRB Zones', 'सभी 21 RRB ज़ोन'],
+  'rrb-ntpc-cutoff': ['NTPC Expected Cutoff', 'NTPC अपेक्षित कटऑफ'],
+  'rrb-alp-cutoff': ['ALP Expected Cutoff', 'ALP अपेक्षित कटऑफ'],
+  'rrb-group-d-cutoff': ['Group D Expected Cutoff', 'Group D अपेक्षित कटऑफ'],
+  'rrb-technician-cutoff': ['Technician Expected Cutoff', 'Technician अपेक्षित कटऑफ'],
+  'rrb-je-cutoff': ['JE Expected Cutoff', 'JE अपेक्षित कटऑफ'],
+  'rrb-rpf-cutoff': ['RPF Expected Cutoff', 'RPF अपेक्षित कटऑफ'],
   'study-plan/rrb-ntpc': ['NTPC Study Plan', 'NTPC स्टडी प्लान'],
   'hi/study-plan/rrb-ntpc': ['NTPC स्टडी प्लान', 'NTPC स्टडी प्लान'],
   'study-plan/rrb-alp': ['ALP Study Plan', 'ALP स्टडी प्लान'],
@@ -2267,6 +2273,19 @@ export function getInternalLinkGroups(routeKey = '') {
     'tools/ssc-stenographer-skill-test', 'tools/ssc-jht-descriptive-practice',
     'tools/ssc-dp-head-constable-skill-test',
   ];
+  const KIND_LABELS = {
+    vacancy: ['Vacancy', 'रिक्ति'], notification: ['Notification', 'अधिसूचना'],
+    'apply-online': ['Apply Online', 'ऑनलाइन आवेदन'],
+    'application-status': ['Application Status', 'आवेदन स्थिति'],
+    'exam-date': ['Exam Date', 'परीक्षा तिथि'],
+    'city-intimation-slip': ['City Intimation Slip', 'सिटी स्लिप'],
+    'admit-card': ['Admit Card', 'एडमिट कार्ड'], result: ['Result', 'परिणाम'],
+    'answer-key': ['Answer Key', 'उत्तर कुंजी'],
+  };
+  const statusLinks = (e) => EXAM_INFO_KINDS.map((k) => {
+    const rk = localKey(`${e.slugBase}-${k.kind}`);
+    return { href: hrefFor(rk), label: `${e.name} ${KIND_LABELS[k.kind][hi ? 1 : 0]}` };
+  });
   const exam = EXAM_INFO_EXAMS.find((e) => e.landingRoute === base);
   const infoPage = EXAM_INFO_EXAMS.flatMap((e) => EXAM_INFO_KINDS.map((k) => ({ exam: e, ...k })))
     .find((p) => `${p.exam.slugBase}-${p.kind}` === base);
@@ -2284,8 +2303,7 @@ export function getInternalLinkGroups(routeKey = '') {
     addGroup(L.community, [localKey('contribute'), localKey('open-question-bank'), 'dmca-policy']);
   } else if (exam) {
     // Railway exam hub -> its status pages, practice, tools.
-    addGroup(`${exam.name} ${hi ? 'अपडेट' : 'updates'}`,
-      EXAM_INFO_KINDS.map((k) => localKey(`${exam.slugBase}-${k.kind}`)));
+    addGroup(`${exam.name} ${hi ? 'अपडेट' : 'updates'}`, statusLinks(exam));
     addGroup(L.practice, [
       { href: exam.mockHref, label: hi ? `${exam.name} मॉक टेस्ट` : exam.mockLabel },
       'pyq-explorer',
@@ -2301,7 +2319,7 @@ export function getInternalLinkGroups(routeKey = '') {
     const e = infoPage.exam;
     addGroup(`${e.name} ${hi ? 'अपडेट' : 'updates'}`, [
       localKey(e.landingRoute),
-      ...EXAM_INFO_KINDS.map((k) => localKey(`${e.slugBase}-${k.kind}`)),
+      ...statusLinks(e),
     ]);
     addGroup(L.practice, [
       { href: e.mockHref, label: hi ? `${e.name} मॉक टेस्ट` : e.mockLabel },
