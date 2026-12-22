@@ -1340,7 +1340,7 @@ export function normalizeSelection(raw) {
   if (def.key === 'je' && cbtKey === 'cbt2' && yearKey && yearKey !== '2024') {
     yearKey = null;
   }
-  if (cbtKey === 'cbt2-a' && yearKey && !['2024', '2025'].includes(yearKey)) {
+  if (cbtKey === 'cbt2-a' && yearKey && !['2026', '2024', '2025'].includes(yearKey)) {
     yearKey = null;
   }
   if (!yearKey && def.years.length === 1 && !def.forceYearStep) {
