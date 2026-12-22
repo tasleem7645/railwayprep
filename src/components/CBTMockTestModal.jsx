@@ -1295,22 +1295,23 @@ export default function CBTMockTestModal({
                   </div>
                 </div>
 
-                {/* Right Controls: View in: [Lang] + Report + Bookmark */}
-                <div className="flex items-center gap-1.5 text-[#5B6B7C] dark:text-[#94A3B8]">
-                  <span className="hidden sm:inline text-[11px] font-semibold">View in:</span>
-                  <div className="relative">
-                    <select
-                      aria-label="Question language"
-                      value={currentQ.partDVariant ? currentQLang : globalLang}
-                      disabled={Boolean(currentQ.partDVariant)}
-                      title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-') || test.examYear === 'ssc-stenographer' || test.examYear === 'ssc-si-p1' || test.examYear === 'ssc-si-p2') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
-                      onChange={(e) => handleGlobalLangToggle(e.target.value)}
-                      className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
-                    >
-                      <option value="hi">हिन्दी</option>
-                      <option value="en">English</option>
-                    </select>
-                  </div>
+                {/* Right Controls: one-tap language toggle + Report + Bookmark.
+                    ml-auto keeps this group right-aligned even when it wraps
+                    to its own row on mobile. */}
+                <div className="ml-auto flex items-center gap-1.5 text-[#5B6B7C] dark:text-[#94A3B8]">
+                  <button
+                    type="button"
+                    aria-label={currentQ.partDVariant ? 'Language locked for this section' : (globalLang === 'hi' ? 'Switch test to English' : 'Switch test to Hindi')}
+                    disabled={Boolean(currentQ.partDVariant)}
+                    title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-') || test.examYear === 'ssc-stenographer' || test.examYear === 'ssc-si-p1' || test.examYear === 'ssc-si-p2') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : (globalLang === 'hi' ? 'Switch to English' : 'हिन्दी में बदलें')}
+                    onClick={() => handleGlobalLangToggle(globalLang === 'hi' ? 'en' : 'hi')}
+                    className="h-9 px-3 rounded-full bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus-visible:border-[#EA580C] text-xs font-bold cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <Globe className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                    {currentQ.partDVariant
+                      ? (currentQLang === 'hi' ? 'हिन्दी' : 'English')
+                      : (globalLang === 'hi' ? 'English' : 'हिन्दी')}
+                  </button>
 
                   <button
                     type="button"
@@ -1452,21 +1453,22 @@ export default function CBTMockTestModal({
                 )}
               </button>
 
+              {/* TCS order: Mark & Next | Clear Response | Previous | Save & Next */}
               <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  onClick={handleClearResponse}
+                  className="min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] dark:border-[#2A3347] bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  Clear
+                </button>
+
                 <button
                   onClick={handlePrev}
                   disabled={currentIndex === (sectionRanges ? sectionRanges[sectionIdx].start : 0)}
                   className="flex min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] dark:border-[#2A3347] bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] disabled:opacity-40 text-xs sm:text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] items-center gap-0.5 sm:gap-1 whitespace-nowrap cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  <span className="hidden min-[420px]:inline">Prev</span>
-                </button>
-
-                <button
-                  onClick={handleClearResponse}
-                  className="min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#D7E2EE] dark:border-[#2A3347] bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
-                >
-                  Clear
+                  <span>Prev</span>
                 </button>
               </div>
 
