@@ -583,12 +583,8 @@ export function buildStructuredData(route, meta, extra = {}) {
         headline: g.title,
         description: g.description,
         mainEntityOfPage: fullUrl,
-        author: { '@type': 'Organization', name: meta.brandName },
-        publisher: {
-          '@type': 'Organization',
-          name: meta.brandName,
-          logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/logo.webp` },
-        },
+        author: { '@id': `${SITE_ORIGIN}/#organization` },
+publisher: { '@id': `${SITE_ORIGIN}/#organization` },
       });
       schemas.push({
         '@context': 'https://schema.org',
@@ -640,7 +636,7 @@ export function buildStructuredData(route, meta, extra = {}) {
         learningResourceType: 'Revision Notes & Practice PYQs',
         inLanguage: ['en', 'hi'],
         url: fullUrl,
-        provider: { '@type': 'Organization', name: meta.brandName, url: SITE_ORIGIN },
+        provider: { '@id': `${SITE_ORIGIN}/#organization` },
       });
       schemas.push({
         '@context': 'https://schema.org',
