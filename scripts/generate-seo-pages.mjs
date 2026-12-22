@@ -110,6 +110,15 @@ import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
 import { cleanReadableText, escapeHtml, buildZoneStaticFaqs, checkerSeoContent, relatedCheckerLinksHtml, buildStructuredData } from './seoCheckerContent.mjs';
 import { ZONE_SEO_CUTOFF_TRACKS, EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, SUBJECT_HI_STATIC, CUTOFF_STATIC_PAGES } from './seoStaticData.mjs';
+import {
+  getHubAeo,
+  statusPageQuickAnswer,
+  statusGenericFaqs,
+  HOME_FAQS,
+  pricingFaqs,
+  RRB_CHECKER_FAQS,
+  pyqPaperFaqs,
+} from '../src/data/aeoAnswerData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -473,6 +482,59 @@ function buildFreePageDetailsHtml(baseKey, hi) {
 }
 
 
+
+// AEO answer layer (Batch 3) — static twin of AeoAnswerBlock.jsx, same
+// shared source (src/data/aeoAnswerData.js): direct answer, key-facts
+// table, official source link and last-verified date for crawlers/AI.
+function faqStaticHtml(faqs = [], hi = false) {
+  if (!faqs.length) return '';
+  return `<section style="margin-top:26px;">
+          <h2 style="color:#102A43;">${hi ? 'आम प्रश्न (FAQs)' : 'Frequently asked questions'}</h2>
+          ${faqs.map((f) => {
+            const [q, a] = Array.isArray(f) ? f : [f.q, f.a];
+            return `<details style="border-top:1px solid #EEF1F4;padding:10px 0;"><summary><strong>${escapeHtml(q)}</strong></summary><p>${escapeHtml(a)}</p></details>`;
+          }).join('\n')}
+        </section>`;
+}
+
+function aeoHubStaticHtml(route) {
+  const aeo = getHubAeo(route.routeKey);
+  if (!aeo) return '';
+  const hi = route.routeKey.startsWith('hi/');
+  const statusHref = hi && aeo.board === 'ssc' ? `/hi/${aeo.statusRoute}` : `/${aeo.statusRoute}`;
+  return `<section aria-label="${hi ? 'त्वरित उत्तर' : 'Quick answer'}" style="margin-top:18px;border:1px solid #F0C9A8;border-left:4px solid #EA580C;background:#FFF7EF;border-radius:8px;padding:16px;">
+          <h2 style="color:#102A43;margin-top:0;">${escapeHtml(hi ? aeo.questionHi : aeo.questionEn)}</h2>
+          <p>${escapeHtml(hi ? aeo.answerHi : aeo.answerEn)}</p>
+          <h3 style="color:#102A43;">${hi ? 'मुख्य तथ्य' : 'Key facts'}</h3>
+          ${renderHtmlTable(
+            [hi ? 'विवरण' : 'Detail', hi ? 'स्थिति' : 'Status'],
+            aeo.facts.map(([labelEn, labelHi, valueEn, valueHi]) => [hi ? labelHi : labelEn, hi ? valueHi : valueEn])
+          )}
+          <p>
+            <a href="${escapeHtml(aeo.officialUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${escapeHtml(hi ? aeo.officialLabelHi : aeo.officialLabelEn)}</a>
+            <a href="${escapeHtml(statusHref)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${escapeHtml(hi ? aeo.statusLabelHi : aeo.statusLabelEn)}</a>
+          </p>
+          <p style="color:#68707A;font-size:13px;"><strong>${hi ? 'अंतिम सत्यापन' : 'Last verified'}: ${escapeHtml(aeo.lastVerified)}</strong></p>
+        </section>`;
+}
+
+// Status pages without an official-update entry still get a quick answer,
+// key-facts table and the generic FAQs that their FAQPage schema carries.
+function statusQuickStaticHtml(exam, kind, label) {
+  const { answerEn, facts } = statusPageQuickAnswer(exam, kind, label);
+  return `<section aria-label="Quick answer" style="border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;margin-top:18px;">
+          <h2 style="color:#102A43;margin-top:0;">Quick answer — ${escapeHtml(exam.name)} ${escapeHtml(label)} status</h2>
+          <p>${escapeHtml(answerEn)}</p>
+          <h3 style="color:#102A43;">Key facts</h3>
+          ${renderHtmlTable(['Detail', 'Status'], facts.map(([labelEn, , valueEn]) => [labelEn, valueEn]))}
+          <p>
+            <a href="https://rrb.indianrailways.gov.in/" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Official RRB website</a>
+            <a href="/${escapeHtml(exam.landingRoute)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${escapeHtml(exam.name)} hub</a>
+          </p>
+          ${faqStaticHtml(statusGenericFaqs(exam, label))}
+        </section>`;
+}
+
 // Static crawlable official-update block — same single source of truth as
 // the React page (src/data/officialUpdates.js), so Google/AI crawlers see
 // the current status, quick answer and FAQs without JavaScript.
@@ -626,7 +688,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p style="margin-top:0;"><a href="/" style="color:#1D6FB8;">Home</a> › <a href="/${exam.landingRoute}" style="color:#1D6FB8;">${escapeHtml(exam.name)}</a> › ${escapeHtml(info ? info.label : 'Previous Year Paper')}</p>
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
-        ${officialUpdateStaticHtml(getOfficialUpdate(route.routeKey), route.routeKey.startsWith('hi/'))}
+        ${officialUpdateStaticHtml(getOfficialUpdate(route.routeKey), route.routeKey.startsWith('hi/')) || (info ? statusQuickStaticHtml(exam, info.kind, info.label) : '')}
+        ${paper ? faqStaticHtml(pyqPaperFaqs(paper)) : ''}
         ${route.routeKey.endsWith('rrb-ntpc-city-intimation-slip') ? `<section style="margin-top:18px;border:1px solid #DFE3E8;border-radius:8px;padding:16px;">
           <h2 style="color:#102A43;margin-top:0;">Keep practising before your exam</h2>
           <p>
@@ -750,6 +813,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         ${counterpartHtml}
         <h1 style="color:#102A43;">${escapeHtml(landing.heading)}</h1>
         <p>${escapeHtml(route.description)}</p>
+        ${aeoHubStaticHtml(route)}
         <p>
           ${landing.mockLinks
             .map(
@@ -858,12 +922,13 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <section style="margin-top:26px;">
           <h2 style="color:#102A43;">${L.faq}</h2>
           ${landing.faqs
-            .map(
-              ([q, a]) => `<details style="border-top:1px solid #EEF1F4;padding:10px 0;">
+            .map((f) => {
+              const [q, a] = Array.isArray(f) ? f : [f.q, f.a];
+              return `<details style="border-top:1px solid #EEF1F4;padding:10px 0;">
             <summary><strong>${escapeHtml(q)}</strong></summary>
             <p>${escapeHtml(a)}</p>
-          </details>`
-            )
+          </details>`;
+            })
             .join('\n')}
           <p style="color:#68707A;font-size:13px;">${isSscLanding ? L.sscDisclaimer : L.disclaimer}</p>
         </section>
@@ -936,6 +1001,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
         )}
+        ${faqStaticHtml(pricingFaqs(meta.passProPrice, meta.passProValidityDays))}
         <p>Digital delivery activated immediately online with zero shipping fees. See <a href="/shipping-policy">Digital Delivery Policy</a>, <a href="/refund-policy">Refund Policy</a>, and <a href="/contact-us">Student Support</a> for UPI or Razorpay billing assistance.</p>
       </section>`;
   } else if (route.routeKey === 'guides') {
@@ -1923,6 +1989,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1>${escapeHtml(route.title)}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${specificHtml}
+        ${subTab === 'answer-key' && !checkerContent ? faqStaticHtml(RRB_CHECKER_FAQS) : ''}
         ${siblingLinksHtml}
       </article>`;
   } else if (route.routeKey === 'free-pdfs') {
@@ -2148,6 +2215,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="https://t.me/RailwayPrep_Official" rel="noopener noreferrer" style="color:#5eead4;">Daily quiz, GK capsule &amp; exam alerts on Telegram (@RailwayPrep_Official)</a> · <a href="/daily-quiz" style="color:#5eead4;">Today's Daily Quiz</a></li>
           </ul>
         </section>
+        ${faqStaticHtml(HOME_FAQS, true)}
       </article>`;
   }
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
+import { RRB_CHECKER_FAQS } from '../data/aeoAnswerData';
 import {
   Calculator, Scale, GraduationCap,
   Calendar, CheckCircle2, ArrowRight, Share2,
@@ -429,6 +430,19 @@ export default function AspirantToolsHub({
             initialRouteKey={initialRouteKey}
           />
         </Suspense>
+      )}
+      {activeTool === 'answer-key' && !String(initialRouteKey || '').startsWith('tools/ssc-') && !/up-police|ctet|ibps-|sbi-|rbi-assistant|upsc-|bihar-police|mp-police|rajasthan-police|upsssc-|bssc-|dsssb-/.test(String(initialRouteKey || '')) && (
+        <section className="mt-6" aria-label="Answer key checker FAQs">
+          <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#F8FAFC]">Answer key checker — common questions</h2>
+          <div className="mt-3 rounded-2xl border border-[#E5E7EB] dark:border-[#252B3B] bg-white dark:bg-[#12161F] divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden">
+            {RRB_CHECKER_FAQS.map((faq) => (
+              <details key={faq.q} className="px-4 sm:px-5 py-3.5">
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
       )}
 
       {activeTool === 'photo-resizer' && (
