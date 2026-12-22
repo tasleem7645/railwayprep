@@ -328,9 +328,11 @@ async function alertEnabled(adminClient: SupabaseClient, kind: string): Promise<
     return data ? Boolean(data.enabled) : true;
   } catch { return true; }
 }
+const ADMIN_PANEL_BUTTON = { text: 'Open Admin Panel', web_app: { url: 'https://railwayprep.com/#admin' } };
 function homeKeyboard(b: { payments: number; support: number; content: number }) {
   const badge = (n: number) => (n > 0 ? ` (${n})` : '');
   return { inline_keyboard: [
+    [ADMIN_PANEL_BUTTON],
     [{ text: '📊 Dashboard', callback_data: stampData('nav', 'dashboard') },
      { text: '👥 Users', callback_data: stampData('nav', 'users') }],
     [{ text: `💰 Payments${badge(b.payments)}`, callback_data: stampData('nav', 'payments') },
@@ -340,6 +342,12 @@ function homeKeyboard(b: { payments: number; support: number; content: number })
     [{ text: '🩺 System Health', callback_data: stampData('nav', 'health') },
      { text: '🔔 Alerts', callback_data: stampData('nav', 'alerts') }],
     [{ text: '♻️ Refresh', callback_data: stampData('nav', 'home') }],
+  ]};
+}
+function dashboardKeyboard() {
+  return { inline_keyboard: [
+    [ADMIN_PANEL_BUTTON],
+    screenKeyboard('dashboard').inline_keyboard[0],
   ]};
 }
 function screenKeyboard(screen: BotScreen) {
@@ -372,7 +380,7 @@ async function buildScreen(adminClient: SupabaseClient, screen: BotScreen, arg =
     return { text: `🟣 <b>RailwayPrep Admin</b>\n${stats}\n\nPlease select an option below.`, reply_markup: homeKeyboard(b) };
   }
   if (screen === 'dashboard') {
-    return { text: await buildStatsMessage(adminClient), reply_markup: screenKeyboard(screen) };
+    return { text: await buildStatsMessage(adminClient), reply_markup: dashboardKeyboard() };
   }
   if (screen === 'users') {
     let q = adminClient.from('profiles').select('id,full_name,target_exam,pass_pro_plan,is_pass_pro,created_at').order('created_at', { ascending: false }).limit(10);
@@ -828,10 +836,10 @@ async function sendDashboard(
 ): Promise<boolean> {
   const statsText = await buildStatsMessage(adminClient);
   const png = await dashboardCardPng(adminClient, subtitle);
-  if (png && await sendPhotoCard(botToken, chatId, png, statsText, screenKeyboard('dashboard'))) return true;
+  if (png && await sendPhotoCard(botToken, chatId, png, statsText, dashboardKeyboard())) return true;
   const res = await tgCall(botToken, 'sendMessage', {
     chat_id: chatId, text: statsText, parse_mode: 'HTML',
-    disable_web_page_preview: true, reply_markup: screenKeyboard('dashboard'),
+    disable_web_page_preview: true, reply_markup: dashboardKeyboard(),
   });
   return Boolean(res?.ok);
 }
@@ -1055,7 +1063,7 @@ async function handleTelegramWebhookUpdate(
           message_id: msgId,
           text: statsText,
           parse_mode: 'HTML',
-          reply_markup: screenKeyboard('dashboard'),
+          reply_markup: dashboardKeyboard(),
         });
       }
       await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId, text: 'Statistics updated.' });

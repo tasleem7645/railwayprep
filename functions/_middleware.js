@@ -2,7 +2,7 @@ const CANONICAL_HOST = 'railwayprep.com';
 const PROD_HOSTS = new Set([CANONICAL_HOST, `www.${CANONICAL_HOST}`]);
 const HSTS_HEADER = 'max-age=31536000; includeSubDomains; preload';
 const ENFORCED_CSP =
-  "upgrade-insecure-requests; object-src 'none'; base-uri 'self'; frame-ancestors 'self'";
+  "upgrade-insecure-requests; object-src 'none'; base-uri 'self'; frame-ancestors 'self' https://web.telegram.org";
 const PERMISSIONS_POLICY =
   'camera=(self), microphone=(self), geolocation=(), payment=(self "https://checkout.razorpay.com"), usb=(), bluetooth=(), serial=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), interest-cohort=()';
 

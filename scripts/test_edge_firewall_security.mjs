@@ -77,7 +77,7 @@ test('Edge firewall preserves AssetLinks, Answer Key query URLs, and injects sec
   assert.equal(akRes.headers.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(akRes.headers.get('X-Frame-Options'), 'SAMEORIGIN');
   assert.equal(akRes.headers.get('X-Permitted-Cross-Domain-Policies'), 'none');
-  assert.match(akRes.headers.get('Content-Security-Policy') || '', /frame-ancestors 'self'/);
+  assert.match(akRes.headers.get('Content-Security-Policy') || '', /frame-ancestors 'self' https:\/\/web\.telegram\.org/);
 
   const adminCtx = makeContext('https://railwayprep.com/admin');
   const adminRes = await onRequest(adminCtx.ctx);
@@ -95,7 +95,7 @@ test('Edge firewall preserves AssetLinks, Answer Key query URLs, and injects sec
 
 test('public/_headers and Supabase hardening migration carry expected security controls', () => {
   const headersFile = fs.readFileSync(path.join(rootDir, 'public', '_headers'), 'utf8');
-  assert.ok(headersFile.includes("frame-ancestors 'self'"));
+  assert.ok(headersFile.includes("frame-ancestors 'self' https://web.telegram.org"));
   assert.ok(headersFile.includes('X-Permitted-Cross-Domain-Policies: none'));
   assert.ok(headersFile.includes('/admin/*'));
 
