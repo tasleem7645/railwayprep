@@ -69,7 +69,7 @@ const EXAM_PAGES = {
       },
       {
         q: 'When is the RRB NTPC Graduate CBT-1 exam and admit card (CEN 06/2026)?',
-        a: 'Graduate CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative). The city intimation slip is live for 23–24 December candidates and opens phase-wise for later dates. The e-call letter is issued about 4 days before your exam date — around 19 December for the 23 December exam. Carry your original Aadhaar for biometric verification; there is no sectional time limit in the actual CBT-1.',
+        a: 'Graduate CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative). The city intimation slip is out for all six exam dates (31 December slip live 21 December). The e-call letter is out for the 23 December exam (reported 19 December) and 24 December exam (reported 20 December); for later dates it is issued about 4 days before your exam date. Carry your original Aadhaar for biometric verification; there is no sectional time limit in the actual CBT-1.',
       },
       {
         q: 'Where can I see the full NTPC syllabus and selection stages?',

@@ -10,7 +10,7 @@ export const RAILWAY_SYLLABUS = [
     payScale: 'Level-2 (7th CPC) • Initial Pay ₹19,900/-',
     ageLimit: '18 – 30 Years (as on 01-07-2026) [+3 yrs OBC, +5 yrs SC/ST]',
     qualification: 'Matric / SSLC + ITI (NCVT/SCVT) in eligible trades OR Course Completed Act Apprenticeship OR 3-Yr Diploma / Degree in Mechanical, Electrical, Electronics, Automobile Engg. (PwBD Not Suitable)',
-    meritFormula: '50% CBT-2 Part-A + 50% CBAT (Psycho) Score (CEN 01/2026 Official Formula!)',
+    meritFormula: '50% CBT-2 Part-A + 50% CBAT (Psycho) Score — CEN 01/2026 formula (previous CEN 01/2025 cycle was 70% Part-A + 30% CBAT)',
     meritRatio: '50% CBT-2 + 50% CBAT',
     dates: {
       indicativeNotice: '21.03.2026',

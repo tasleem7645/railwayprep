@@ -118,14 +118,14 @@ const CUTOFF_PAGES = {
     crumb: 'RRB JE Cutoff',
     heading: 'RRB JE Cutoff 2026 (CEN 04/2026) — Official Zone & Category Wise Cutoff With Result',
     intro:
-      'RRB JE CBT-1 under CEN 04/2026 (4,487 posts) was held on 27–28 October and 2 November 2026 and answer key objections closed on 20 November 2026. The CBT-1 result is awaited; the official category-wise cutoff is published by each RRB zone along with the result and scorecard. RailwayPrep does not publish invented JE cutoff numbers — check your score and rank with the Answer Key Checker and compare when your zone cutoff is out.',
+      'RRB JE CBT-1 under CEN 04/2026 (4,487 posts) was held on 27–28 October and 2 November 2026 and answer key objections closed on 20 November 2026. The CBT-1 result is out RRB-wise — 13 RRBs declared results on 21 December 2026 with 42,211 candidates shortlisted for CBT-2 (remaining zones awaited); the official category-wise cutoff is published by each RRB zone along with its result. The scorecard login is live till 5 January 2027 and CBT-2 is tentatively scheduled on 19 January 2027. RailwayPrep does not publish invented JE cutoff numbers — check your score and rank with the Answer Key Checker and compare with your zone cutoff.',
     examLink: { href: '/rrb-je', route: 'rrb-je', label: 'RRB JE pattern, syllabus & mock tests' },
     tracks: [],
-    note: 'Quick answer: the RRB JE CEN 04/2026 cutoff is not out yet because the CBT-1 result is awaited (verified 18 December 2026). Cutoff is decided zone-wise and category-wise (UR, OBC, EWS, SC, ST) by each Railway Recruitment Board and published with the result — there is no single All-India JE cutoff. CBT-1 is a screening stage for CBT-2 shortlisting, so prepare for CBT-2 while you wait.',
+    note: 'Quick answer: the RRB JE CEN 04/2026 CBT-1 result is out RRB-wise (13 RRBs, 42,211 shortlisted for CBT-2, verified 22 December 2026); each zone publishes its official category-wise cutoff with its result. Cutoff is decided zone-wise and category-wise (UR, OBC, EWS, SC, ST) by each Railway Recruitment Board — there is no single All-India JE cutoff. CBT-1 is a screening stage for CBT-2 shortlisting; CBT-2 is tentatively scheduled on 19 January 2027.',
     faqs: [
       {
         q: 'Is the RRB JE cutoff 2026 out?',
-        a: 'No. For CEN 04/2026 the CBT-1 result is awaited as of 18 December 2026, and the official category-wise cutoff is published by each RRB zone with the result. Any exact JE cutoff number circulating before the result is an estimate, not an official figure.',
+        a: 'Zone-wise, yes. 13 RRBs declared the CEN 04/2026 CBT-1 result on 21 December 2026 (42,211 shortlisted for CBT-2) and each publishes its official category-wise cutoff with its result; remaining zones are awaited. Any exact JE cutoff number for a zone whose result is not out yet is an estimate, not an official figure.',
       },
       {
         q: 'Is RRB JE cutoff zone-wise or All India?',

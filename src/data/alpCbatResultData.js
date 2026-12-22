@@ -27,7 +27,7 @@ export const ALP_CBAT_SCORECARD = {
   loginNeeds: 'Registration number + date of birth',
   shows: ['Test battery-wise T-score', 'Composite T-score', 'CBAT score out of 30', 'CBAT qualifying status'],
   minTScore: 42,
-  formula: 'Final score (out of 100) = 70% of CBT-2 Part A marks + CBAT score out of 30',
+  formula: 'CEN 01/2025 final score (out of 100) = 70% of CBT-2 Part A marks + CBAT score out of 30 (the newer CEN 01/2026 cycle uses 50% Part A + 50% CBAT)',
   totalVacancies: '10,970',
 };
 

@@ -116,12 +116,12 @@ function buildRrbZoneSeoTitle(linkItem) {
 
 function buildRrbZoneSeoDescription(linkItem, expectedCutoff) {
   if (linkItem.code === 'MAS') {
-    return 'RRB Chennai (MAS) NTPC Graduate CBT-1 23–31 Dec 2026: city slip live, admit card out for 23 Dec exam, official links, expected cutoff and free bilingual mock tests in English and Hindi.';
+    return 'RRB Chennai (MAS) NTPC Graduate CBT-1 23–31 Dec 2026: city slip out for all 6 dates, admit card out for 23 & 24 Dec exams, official links, expected cutoff and free bilingual mocks.';
   }
   const host = String(linkItem.url || '')
     .replace(/^https?:\/\/(www\.)?/i, '')
     .replace(/\/+$/, '');
-  const full = `${linkItem.name} official website link (${host}), today's notice, NTPC/ALP/Group D admit card, result, expected cutoff (${expectedCutoff}+) and free bilingual mock tests.`;
+  const full = `${linkItem.name} official website link (${host}), today’s notice, NTPC/ALP/Group D admit card, result, expected cutoff (${expectedCutoff}+) and free bilingual mock tests.`;
   if (full.length <= 160) return full;
   return `${linkItem.name} official website link (${host}), notice, admit card, result, expected cutoff and free bilingual mock tests.`;
 }

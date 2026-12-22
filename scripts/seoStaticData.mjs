@@ -25,7 +25,7 @@ export const EXAM_LANDING_STATIC = {
       ['What is the RRB NTPC CBT-1 exam pattern?', 'CBT-1 has 100 questions in 90 minutes: General Awareness 40, Mathematics 30 and General Intelligence & Reasoning 30. Each correct answer carries +1 mark and each wrong answer deducts 0.33 marks.'],
       ['How is NTPC CBT-2 different from CBT-1?', 'CBT-2 has 120 questions in 90 minutes: General Awareness 50, Mathematics 35 and General Intelligence & Reasoning 35. As per the syllabus data on this page, the 2nd Stage CBT score decides the final merit.'],
       ['Are NTPC mock tests available in Hindi and English?', 'Yes. The NTPC mock tests and previous-year questions on RailwayPrep are bilingual, so you can practise in Hindi or English and switch language while solving.'],
-      ['When is the RRB NTPC Graduate CBT-1 exam and admit card (CEN 06/2026)?', 'Graduate CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative). The city intimation slip is live for 23–24 December candidates and opens phase-wise for later dates. The e-call letter is issued about 4 days before your exam date — around 19 December for the 23 December exam. Carry your original Aadhaar for biometric verification; there is no sectional time limit in the actual CBT-1.'],
+      ['When is the RRB NTPC Graduate CBT-1 exam and admit card (CEN 06/2026)?', 'Graduate CBT-1 is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative). The city intimation slip is out for all six exam dates (31 December slip live 21 December). The e-call letter is out for the 23 December exam (reported 19 December) and 24 December exam (reported 20 December); for later dates it is issued about 4 days before your exam date. Carry your original Aadhaar for biometric verification; there is no sectional time limit in the actual CBT-1.'],
       ['Where can I see the full NTPC syllabus and selection stages?', 'The subject-wise summary is on this page, and the complete syllabus page covers eligibility, medical standards and the full selection pipeline for NTPC Graduate and UG.'],
     ],
   },
@@ -1177,9 +1177,9 @@ export const CUTOFF_STATIC_PAGES = {
   'rrb-je-cutoff': {
     crumb: 'RRB JE', examHref: '/rrb-je',
     tracks: [],
-    note: 'Quick answer: the RRB JE CEN 04/2026 (4,487 posts) cutoff is not out yet because the CBT-1 result is awaited (verified 18 December 2026). CBT-1 was held on 27–28 October and 2 November 2026 and answer key objections closed on 20 November 2026. Cutoff is decided zone-wise and category-wise by each Railway Recruitment Board and published with the result — there is no single All-India JE cutoff.',
+    note: 'Quick answer: the RRB JE CEN 04/2026 (4,487 posts) CBT-1 result is out RRB-wise — 13 RRBs, 42,211 shortlisted for CBT-2 (verified 22 December 2026); each zone publishes its official category-wise cutoff with its result. CBT-1 was held on 27–28 October and 2 November 2026 and answer key objections closed on 20 November 2026. Scorecard login is live till 5 January 2027; CBT-2 is tentatively scheduled on 19 January 2027. Cutoff is decided zone-wise and category-wise by each Railway Recruitment Board — there is no single All-India JE cutoff.',
     faqs: [
-      ['Is the RRB JE cutoff 2026 out?', 'No. For CEN 04/2026 the CBT-1 result is awaited as of 18 December 2026, and the official category-wise cutoff is published by each RRB zone with the result.'],
+      ['Is the RRB JE cutoff 2026 out?', 'Zone-wise, yes. 13 RRBs declared the CEN 04/2026 CBT-1 result on 21 December 2026 (42,211 shortlisted for CBT-2) and each publishes its official category-wise cutoff with its result; remaining zones are awaited.'],
       ['Is RRB JE cutoff zone-wise or All India?', 'Zone-wise and category-wise. Each Railway Recruitment Board shortlists candidates for CBT-2 against its own vacancies, so the cutoff differs by RRB zone and category.'],
     ],
   },
