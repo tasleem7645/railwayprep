@@ -69,13 +69,20 @@ json.dump(manifest, open(mpath, "w"), indent=1)
 print("backup ready", stamp, counts, manifest["encrypted_bytes"], "bytes")
 
 from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials as UserCredentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 try:
     print("stage: drive upload start", flush=True)
-    creds = service_account.Credentials.from_service_account_info(
-        json.loads(os.environ["DRIVE_SA_JSON"].strip()),
-        scopes=["https://www.googleapis.com/auth/drive"])
+    _info = json.loads(os.environ["DRIVE_SA_JSON"].strip())
+    # Service account ke paas Drive storage quota nahi hota (403) — isliye
+    # owner ke OAuth refresh-token wala JSON bhi chalega (file owner = user).
+    if _info.get("refresh_token"):
+        creds = UserCredentials.from_authorized_user_info(
+            _info, scopes=["https://www.googleapis.com/auth/drive"])
+    else:
+        creds = service_account.Credentials.from_service_account_info(
+            _info, scopes=["https://www.googleapis.com/auth/drive"])
     drive = build("drive", "v3", credentials=creds)
     folder = os.environ["DRIVE_BACKUP_FOLDER_ID"]
     for path in (enc, mpath):
