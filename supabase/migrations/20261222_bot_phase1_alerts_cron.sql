@@ -17,3 +17,5 @@ on conflict (kind) do nothing;
 --   railwayprep_bot_alert_scan      '*/15 * * * *'
 -- Dono telegram-notify mode=bot_cron ko x-bot-cron-secret header ke sath
 -- bulate hain. Raat 9 PM digest purana GitHub autopilot hi chalata hai.
+grant select, insert, update on public.bot_alert_settings to service_role;
+grant select on public.site_settings to service_role;
