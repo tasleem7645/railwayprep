@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   X, Clock, ChevronLeft, ChevronRight, ChevronDown, CheckCircle, AlertCircle, 
   RotateCcw, Bookmark, Send, Globe, HelpCircle, Shield, Award,
-  FileText, Info, Layers, Check, AlertTriangle, Menu, Pause, Play, AlertOctagon,
-  Maximize, Minimize, Star, Sun, Moon, Lock
+  FileText, Info, Layers, Check, AlertTriangle, Pause, Play, AlertOctagon,
+  Maximize, Minimize, Star, Sun, Moon, Lock, LayoutGrid
 } from 'lucide-react';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
@@ -71,11 +71,16 @@ export default function CBTMockTestModal({
   // Time spent per question: { [qId]: seconds }
   const [questionTimes, setQuestionTimes] = useState(() => savedSession?.questionTimes ?? {});
 
-  // Flexible Collapsible Right Palette Slider on BOTH Desktop & Mobile (defaults collapsed like Screenshot 2)
-  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  // TCS-style question palette: right panel default OPEN on desktop,
+  // closed on mobile/tablet where it opens as a drawer from the header
+  // palette button. No floating pull-tab over the options.
+  const [isPaletteOpen, setIsPaletteOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
+  );
   const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
   );
+  const [paletteView, setPaletteView] = useState('grid');
 
   useEffect(() => {
     const onResize = () => setIsDesktopViewport(window.innerWidth >= 1024);
@@ -203,6 +208,31 @@ export default function CBTMockTestModal({
   // from the submitted section is never carried forward.
   const isSectionalTest = Boolean(sectionRanges && sectionRanges.length > 1);
   const isLastSection = !isSectionalTest || sectionIdx >= sectionRanges.length - 1;
+  // Finish boundary: the last question of the whole test, or — in a
+  // sectional-timer test — the last question of the current section.
+  // Save/Mark/swipe/ArrowRight here must open the existing submit
+  // summary (or Submit Section warning), never silently do nothing.
+  const sectionEndIndex = sectionRanges ? sectionRanges[sectionIdx].end : questions.length - 1;
+  const isFinishBoundary = currentIndex >= sectionEndIndex;
+  const openFinishModal = () => {
+    if (isSectionalTest && !isLastSection) {
+      setShowSectionSubmit(true);
+    } else {
+      setShowConfirmSubmit(true);
+    }
+  };
+
+  // Every question change starts at the top of the scroll area, so a
+  // long question scrolled down never leaves the next (short) question
+  // showing a blank area with the header/footer seemingly gone.
+  const mainScrollRef = useRef(null);
+  useEffect(() => {
+    const el = mainScrollRef.current;
+    if (el) {
+      el.scrollTop = 0;
+      el.scrollLeft = 0;
+    }
+  }, [currentIndex]);
   const advanceToNextSection = (reason) => {
     if (!isSectionalTest || sectionIdx >= sectionRanges.length - 1) return;
     const next = sectionIdx + 1;
@@ -420,6 +450,11 @@ export default function CBTMockTestModal({
       const nextIdx = currentIndex + 1;
       setCurrentIndex(nextIdx);
       setVisitedStatus(prev => ({ ...prev, [questions[nextIdx].id]: true }));
+    } else {
+      // Last question (or last of the current sectional-timer section):
+      // open the submit summary / Submit Section warning instead of a
+      // dead Save & Next. Never submits directly.
+      openFinishModal();
     }
   };
 
@@ -591,17 +626,25 @@ export default function CBTMockTestModal({
   const answeredCount = Object.keys(answers).length;
   const markedOnlyCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] === undefined).length;
   const answeredAndMarkedCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] !== undefined).length;
-  const visitedCount = Object.keys(visitedStatus).length;
-  const notVisitedCount = Math.max(0, questions.length - visitedCount);
-  const notAnsweredCount = Math.max(0, visitedCount - answeredCount);
+  const unattemptedCount = Math.max(0, questions.length - answeredCount);
+  const markedCount = markedOnlyCount + answeredAndMarkedCount;
+  // "Review Unattempted / Marked" target inside the submit summary:
+  // first such question the student can still open (in a sectional
+  // test, only the current section is reachable).
+  const reviewRangeStart = sectionRanges ? sectionRanges[sectionIdx].start : 0;
+  const reviewRangeEnd = sectionRanges ? sectionRanges[sectionIdx].end : questions.length - 1;
+  const firstUnattemptedIdx = questions.findIndex(
+    (q, idx) => idx >= reviewRangeStart && idx <= reviewRangeEnd && answers[q.id] === undefined
+  );
+  const firstMarkedIdx = questions.findIndex(
+    (q, idx) => idx >= reviewRangeStart && idx <= reviewRangeEnd && reviewStatus[q.id]
+  );
+  const reviewTarget = firstUnattemptedIdx >= 0
+    ? { idx: firstUnattemptedIdx, label: 'Review Unattempted' }
+    : firstMarkedIdx >= 0
+      ? { idx: firstMarkedIdx, label: 'Review Marked' }
+      : null;
 
-  const resolvedCandidateName = (candidateName || '').trim() || 'Railway Aspirant';
-  const candidateInitials = resolvedCandidateName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('') || 'RA';
 
   const stemFontClass =
     fontScale <= -1
@@ -621,147 +664,189 @@ export default function CBTMockTestModal({
           ? 'text-[16.5px] sm:text-[18.5px]'
           : 'text-[14.5px] sm:text-[15.5px]';
 
-  // Styling for question palette buttons (Authentic TCS iON 5-State Standard)
-  const getPaletteClass = (q, idx) => {
-    const isCurrent = idx === currentIndex;
-    const isAnswered = answers[q.id] !== undefined;
-    const isMarked = reviewStatus[q.id];
-    const isVisited = visitedStatus[q.id];
+  // Clean professional palette (reference design): plain circles —
+  // blue = attempted, grey = unattempted (seen, no answer), white
+  // with grey border = unseen, pink star badge = marked for review.
+  const paletteQuestions = questions
+    .map((q, idx) => ({ q, idx }))
+    .filter(({ q }) => activeSectionFilter === 'All Sections' || q.section === activeSectionFilter);
+  const paletteAttempted = paletteQuestions.filter(({ q }) => answers[q.id] !== undefined).length;
+  const paletteVisited = Math.min(
+    paletteQuestions.length,
+    Math.max(paletteAttempted, paletteQuestions.filter(({ q }) => visitedStatus[q.id]).length)
+  );
+  const paletteUnattempted = Math.max(0, paletteVisited - paletteAttempted);
+  const paletteUnseen = Math.max(0, paletteQuestions.length - paletteVisited);
+  const paletteMarked = paletteQuestions.filter(({ q }) => reviewStatus[q.id]).length;
+  const paletteProgress = paletteQuestions.length
+    ? Math.round((paletteAttempted / paletteQuestions.length) * 100)
+    : 0;
 
-    let base = "h-10 rounded-xl text-xs font-bold flex items-center justify-center transition-colors cursor-pointer relative tabular-nums ";
+  const getQuestionStatus = (q) => {
+    if (answers[q.id] !== undefined) return 'attempted';
+    if (visitedStatus[q.id]) return 'unattempted';
+    return 'unseen';
+  };
 
-    if (isAnswered && isMarked) {
-      base += "bg-[#7C3AED] text-white border border-[#6D28D9]";
-    } else if (isMarked) {
-      base += "bg-[#7C3AED] text-white border border-[#6D28D9]";
-    } else if (isAnswered) {
-      base += "bg-[#16A34A] text-white border border-[#15803D]";
-    } else if (isVisited) {
-      base += "bg-[#DC2626] text-white border border-[#B91C1C]";
-    } else {
-      base += "bg-white dark:bg-[#1B2230] text-[#475569] dark:text-[#94A3B8] border border-[#D7E2EE] dark:border-[#2A3347] hover:bg-[#EEF4FB] dark:hover:bg-[#232B3E]";
-    }
-
-    if (isCurrent) {
-      base += " ring-2 ring-[#EA580C] ring-offset-2 ring-offset-[#F5F8FC] dark:ring-offset-[#141822] z-10";
-    }
-
-    // Sectional-timer tests: questions outside the current section
-    // (already submitted or not yet unlocked) are visibly locked.
-    if (sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end)) {
-      base += " opacity-45 saturate-50";
-    }
-
-    return base;
+  const renderStatusDot = (status) => {
+    if (status === 'marked') return <Star aria-hidden="true" className="w-4 h-4 shrink-0 fill-[#F43F5E] text-[#F43F5E]" />;
+    if (status === 'attempted') return <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-[#2F80ED] shrink-0" />;
+    if (status === 'unattempted') return <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-[#808A94] shrink-0" />;
+    return <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-white dark:bg-transparent border border-[#B6BEC7] shrink-0" />;
   };
 
   const availableSections = test.sections || ['All Sections'];
 
-  // Palette Inner Content Component (TCS Option 2 Final Drawer)
+  // Palette panel: Grid/List tabs, instructions, legend, section
+  // progress, counts, circles/list, submit — clean reference layout.
   const renderPaletteContent = () => (
-    <div className="flex flex-col flex-1 min-h-0 justify-between select-none">
-      <div className="overflow-y-auto overscroll-contain min-h-0 pr-0.5">
-        {/* Candidate Strip */}
-        <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] mb-3">
-          <span className="w-10 h-10 rounded-xl bg-[#EA580C] text-white text-xs font-extrabold flex items-center justify-center shrink-0 tracking-wide">
-            {candidateInitials}
-          </span>
-          <div className="text-xs min-w-0">
-            <div className="font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">{resolvedCandidateName}</div>
-            <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] truncate">{test.exam || 'RRB CBT Mock'}</div>
-          </div>
+    <div className="flex flex-col flex-1 min-h-0 select-none">
+      {/* Grid View / List View tabs */}
+      <div className="flex items-stretch border-b border-[#E5E9EE] dark:border-[#252B3B] shrink-0" role="tablist" aria-label="Question palette view">
+        {[['grid', 'Grid View'], ['list', 'List View']].map(([view, label]) => (
+          <button
+            key={view}
+            type="button"
+            role="tab"
+            aria-selected={paletteView === view}
+            onClick={() => setPaletteView(view)}
+            className={`flex-1 min-h-[44px] text-sm cursor-pointer transition-colors ${
+              paletteView === view
+                ? 'font-bold text-[#111827] dark:text-white shadow-[inset_0_-2px_0_#111827] dark:shadow-[inset_0_-2px_0_#F8FAFC]'
+                : 'font-medium text-[#8A94A6] dark:text-[#94A3B8] hover:text-[#334155] dark:hover:text-white'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setIsPaletteOpen(false)}
+          aria-label="Close question palette"
+          className="lg:hidden min-w-[40px] flex items-center justify-center text-[#64748B] dark:text-[#94A3B8] cursor-pointer"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* View Instructions + Question Paper */}
+      <div className="flex items-center gap-2 py-3 border-b border-[#E5E9EE] dark:border-[#252B3B] shrink-0">
+        <button
+          type="button"
+          onClick={() => setShowInstructions(true)}
+          className="flex items-center gap-2.5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] cursor-pointer min-h-[40px]"
+        >
+          <Info className="w-5 h-5 shrink-0" />
+          <span>View Instructions</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowQuestionPaper(true)}
+          className="ml-auto flex items-center gap-1 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] hover:text-[#2F80ED] cursor-pointer min-h-[40px] px-1"
+        >
+          <FileText className="w-3.5 h-3.5" />
+          <span>Paper</span>
+        </button>
+      </div>
+
+      {/* Legend */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 py-4 text-[13px] font-medium text-[#1F2937] dark:text-[#E2E8F0] shrink-0">
+        <span className="flex items-center gap-2.5">{renderStatusDot('marked')}Marked for Review</span>
+        <span className="flex items-center gap-2.5">{renderStatusDot('unattempted')}Unattempted</span>
+        <span className="flex items-center gap-2.5">{renderStatusDot('unseen')}Unseen</span>
+        <span className="flex items-center gap-2.5">{renderStatusDot('attempted')}Attempted</span>
+      </div>
+
+      {/* Section name + progress */}
+      <div className="shrink-0">
+        <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
+          {activeSectionFilter === 'All Sections' ? (test.title || 'All Sections') : activeSectionFilter}
         </div>
-
-        {/* 5 Distinct Counted TCS Status Legend Pills */}
-        <div className="grid grid-cols-2 gap-1.5 text-[11px] mb-3">
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#16A34A] shrink-0" />
-            <span className="truncate">{answeredCount} Answered</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
-            <span className="truncate">{notAnsweredCount} Not Answered</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED] shrink-0" />
-            <span className="truncate">{markedOnlyCount} Marked</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            <span className="w-2.5 h-2.5 rounded-full bg-white dark:bg-[#141822] border border-[#CBD5E1] dark:border-[#475569] shrink-0" />
-            <span className="truncate">{notVisitedCount} Not Visited</span>
-          </div>
-
-          <div className="col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            <span className="relative w-2.5 h-2.5 rounded-full bg-[#7C3AED] shrink-0">
-              <span className="absolute -bottom-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
-            </span>
-            <span className="truncate">{answeredAndMarkedCount} Answered &amp; Marked</span>
-          </div>
+        <div className="mt-2.5 h-[3px] rounded-full bg-[#E5E9EE] dark:bg-[#252B3B] overflow-hidden" aria-hidden="true">
+          <div className="h-full rounded-full bg-[#2F80ED] transition-all" style={{ width: `${paletteProgress}%` }} />
         </div>
-
-        {/* Section Title Banner in Palette */}
-        <div className="px-3 py-2 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] border border-transparent dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] mb-2 flex items-center justify-between">
-          <span className="truncate">SECTION : {activeSectionFilter}</span>
-          <span className="text-[#5B6B7C] dark:text-[#94A3B8] font-medium tabular-nums shrink-0 ml-1">
-            ({activeSectionFilter === 'All Sections' ? questions.length : questions.filter(q => q.section === activeSectionFilter).length} Qs)
-          </span>
-        </div>
-
-        {/* 5-Column Question Grid */}
-        <div className="grid grid-cols-5 gap-1.5 max-h-[40dvh] sm:max-h-[48vh] overflow-y-auto overscroll-contain pr-1 no-scrollbar p-1.5 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B]">
-          {questions.map((q, idx) => {
-            if (activeSectionFilter !== 'All Sections' && q.section !== activeSectionFilter) {
-              return null;
-            }
-            const isAnsAndMarked = answers[q.id] !== undefined && reviewStatus[q.id];
-            return (
-              <button
-                key={q.id}
-                onClick={() => handleJumpToQuestion(idx)}
-                className={getPaletteClass(q, idx)}
-                title={`Question ${idx + 1} (${q.section})`}
-              >
-                {idx + 1}
-                {isAnsAndMarked && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#22C55E] border-2 border-white dark:border-[#141822]"
-                  />
-                )}
-              </button>
-            );
-          })}
+        <div className="flex items-center gap-5 py-3 text-[13px] font-semibold text-[#111827] dark:text-[#F8FAFC] tabular-nums">
+          <span className="flex items-center gap-1.5">{renderStatusDot('marked')}{paletteMarked}</span>
+          <span className="flex items-center gap-1.5">{renderStatusDot('attempted')}{paletteAttempted}</span>
+          <span className="flex items-center gap-1.5">{renderStatusDot('unattempted')}{paletteUnattempted}</span>
+          <span className="flex items-center gap-1.5">{renderStatusDot('unseen')}{paletteUnseen}</span>
         </div>
       </div>
 
-      {/* Drawer Action Buttons: Paper + Instructions + Submit Test */}
-      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#E1E9F1] dark:border-[#252B3B] mt-2 space-y-2 shrink-0 bg-[#F5F8FC] dark:bg-[#141822]">
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => setShowQuestionPaper(true)}
-            className="min-h-[42px] px-2 rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Question Paper</span>
-          </button>
-          <button
-            onClick={() => setShowInstructions(true)}
-            className="min-h-[42px] px-2 rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
-          >
-            <Info className="w-3.5 h-3.5" />
-            <span>Instructions</span>
-          </button>
-        </div>
+      {/* Grid / List */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar">
+        {paletteView === 'grid' ? (
+          <div className="grid grid-cols-7 gap-x-1 gap-y-2.5 px-1 pb-2">
+            {paletteQuestions.map(({ q, idx }) => {
+              const status = getQuestionStatus(q);
+              const isCurrent = idx === currentIndex;
+              const isMarked = Boolean(reviewStatus[q.id]);
+              const isLocked = sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end);
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => handleJumpToQuestion(idx)}
+                  aria-current={isCurrent ? 'true' : undefined}
+                  aria-label={`Question ${idx + 1}, ${status}${isMarked ? ', marked for review' : ''}`}
+                  title={`Question ${idx + 1} (${q.section})`}
+                  className={`relative h-10 flex items-center justify-center cursor-pointer tabular-nums ${isLocked ? 'opacity-45 saturate-50' : ''}`}
+                >
+                  <span
+                    className={`relative w-[34px] h-[34px] rounded-full flex items-center justify-center text-[13px] font-semibold ${
+                      status === 'attempted'
+                        ? 'bg-[#2F80ED] text-white rp-keep-white'
+                        : status === 'unattempted'
+                          ? 'bg-[#808A94] text-white rp-keep-white'
+                          : 'bg-white dark:bg-transparent border-[1.5px] border-[#9AA5B1] dark:border-[#475569] text-[#111827] dark:text-[#E2E8F0]'
+                    } ${isCurrent ? 'ring-2 ring-[#2F80ED] ring-offset-2 ring-offset-white dark:ring-offset-[#141822]' : ''}`}
+                  >
+                    {idx + 1}
+                    {isMarked && (
+                      <Star aria-hidden="true" className="absolute -bottom-1 -right-1 w-3.5 h-3.5 fill-[#F43F5E] text-[#F43F5E] drop-shadow-[0_0_1.5px_rgba(255,255,255,0.95)]" />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="divide-y divide-[#EEF1F4] dark:divide-[#252B3B] pb-2">
+            {paletteQuestions.map(({ q, idx }) => {
+              const status = getQuestionStatus(q);
+              const isCurrent = idx === currentIndex;
+              const isMarked = Boolean(reviewStatus[q.id]);
+              const isLocked = sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end);
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => handleJumpToQuestion(idx)}
+                  aria-current={isCurrent ? 'true' : undefined}
+                  className={`w-full flex items-center gap-2.5 px-2 py-2.5 text-left cursor-pointer rounded-md ${isCurrent ? 'bg-[#EEF5FE] dark:bg-[#1B2230]' : 'hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]'} ${isLocked ? 'opacity-45 saturate-50' : ''}`}
+                >
+                  <span className="w-11 shrink-0 text-sm font-bold text-[#111827] dark:text-[#F8FAFC] tabular-nums">Q.{idx + 1}</span>
+                  <span className="flex-1 min-w-0 truncate text-[13px] text-[#64748B] dark:text-[#94A3B8]">{q.section}</span>
+                  {isMarked && <Star aria-hidden="true" className="w-3.5 h-3.5 shrink-0 fill-[#F43F5E] text-[#F43F5E]" />}
+                  <span className={`shrink-0 text-xs font-semibold capitalize ${
+                    status === 'attempted' ? 'text-[#2F80ED]' : status === 'unattempted' ? 'text-[#808A94]' : 'text-[#B6BEC7] dark:text-[#64748B]'
+                  }`}>
+                    {status}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
+      {/* Submit */}
+      <div className="pt-3 pb-[env(safe-area-inset-bottom)] shrink-0 bg-white dark:bg-[#141822]">
         <button
           onClick={handleSubmitClick}
-          className="w-full min-h-[46px] rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[50px] rounded-lg bg-[#7D9DAB] hover:bg-[#6E8C9A] text-white rp-keep-white font-bold text-sm tracking-[0.08em] uppercase transition-colors cursor-pointer"
         >
-          <Check className="w-4 h-4 stroke-[3]" />
-          <span>{isSectionalTest && !isLastSection ? 'Submit Section' : 'Submit Test'}</span>
+          {isSectionalTest && !isLastSection ? 'Submit Section' : 'Submit Test'}
         </button>
       </div>
     </div>
@@ -949,7 +1034,7 @@ export default function CBTMockTestModal({
   // ACTIVE CBT EXAM INTERFACE (TCS Option 2 Final + Mobile Slider)
   // -------------------------------------------------------------
   return (
-    <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col overflow-hidden select-none`}>
+    <div className={`fixed inset-0 z-[70] ${cbtDark ? 'dark bg-[#0B0E14] text-[#F8FAFC]' : 'bg-[#F5F8FC] text-[#1C2733]'} flex flex-col overflow-hidden overflow-x-clip max-w-full touch-pan-y select-none`}>
       {/* 1. DISTRACTION-FREE DARK SLATE TOP BAR (#181B22) */}
       <header className="bg-[#181B22] border-b border-[#2A303E] px-2.5 sm:px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 z-30 text-white">
         
@@ -1046,8 +1131,9 @@ export default function CBTMockTestModal({
             }`}
             title="Toggle Question Palette"
             aria-label="Toggle Question Palette"
+            aria-expanded={isPaletteOpen}
           >
-            <Menu className="w-4 h-4" />
+            <LayoutGrid className="w-4 h-4" />
             <span className="text-[11px] sm:text-xs font-bold tabular-nums">
               {answeredCount}/{questions.length}
             </span>
@@ -1137,12 +1223,13 @@ export default function CBTMockTestModal({
       </div>
 
       {/* 3. MAIN WORKSPACE: Dynamic Full-Width Question View + Collapsible Right Palette */}
-      <div className="flex-1 flex overflow-hidden relative">
-        
+      <div className="flex-1 flex overflow-hidden overflow-x-clip max-w-full relative">
+
         {/* LEFT COLUMN: Scrollable Question Area above Fixed Action Footer */}
-        <div className="flex-1 min-w-0 flex flex-col overflow-hidden bg-[#F5F8FC] dark:bg-[#0B0E14] text-[#1C2733] dark:text-[#F8FAFC]">
+        <div className="flex-1 min-w-0 max-w-full flex flex-col overflow-hidden overflow-x-clip bg-[#F5F8FC] dark:bg-[#0B0E14] text-[#1C2733] dark:text-[#F8FAFC]">
           <main
-            className="flex-1 min-w-0 overflow-y-auto overscroll-contain p-3 pr-7 pb-6 sm:p-5 sm:pb-6 lg:pr-5 touch-pan-y"
+            ref={mainScrollRef}
+            className="flex-1 min-w-0 max-w-full overflow-y-auto overflow-x-hidden overscroll-contain p-3 pb-6 sm:p-5 sm:pb-6 touch-pan-y"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -1324,7 +1411,11 @@ export default function CBTMockTestModal({
                 onClick={handleMarkForReviewAndNext}
                 className="min-h-[44px] sm:min-h-[46px] px-2.5 sm:px-4 rounded-full border border-[#7C3AED]/40 dark:border-[#7C3AED]/60 bg-white dark:bg-[#1B2230] hover:bg-[#7C3AED]/10 text-[#6D28D9] dark:text-[#C4B5FD] font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer"
               >
-                Mark<span className="hidden sm:inline"> for Review</span><span className="sm:hidden"> &amp; Next</span>
+                {isFinishBoundary ? (
+                  <span>Mark &amp; Finish</span>
+                ) : (
+                  <>Mark<span className="hidden sm:inline"> for Review</span><span className="sm:hidden"> &amp; Next</span></>
+                )}
               </button>
 
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -1349,70 +1440,52 @@ export default function CBTMockTestModal({
                 onClick={handleSaveAndNext}
                 className="min-h-[44px] sm:min-h-[46px] flex-1 min-w-0 sm:flex-none px-3 sm:px-8 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs sm:text-sm whitespace-nowrap transition-colors cursor-pointer flex items-center justify-center gap-1"
               >
-                <span>Save &amp; Next</span>
-                <ChevronRight className="w-4 h-4 hidden sm:inline" />
+                <span>{isFinishBoundary ? 'Save & Finish' : 'Save & Next'}</span>
+                {!isFinishBoundary && <ChevronRight className="w-4 h-4 hidden sm:inline" />}
               </button>
             </div>
           </footer>
         </div>
 
-        {/* RIGHT-EDGE SLIDER PULL TAB (Desktop & Mobile when closed) */}
+        {/* TCS-style slim expand arrow: the way back to the palette when
+            it is closed (header grid button is the second way). */}
         {!isPaletteOpen && (
           <button
             type="button"
             onClick={() => setIsPaletteOpen(true)}
-            aria-label="Open question palette slider"
+            aria-label="Open question palette"
+            title="Open palette"
             data-no-swipe
-            className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 w-11 sm:w-12 min-h-[128px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] cursor-pointer transition-all"
+            className="fixed right-0 top-1/2 -translate-y-1/2 z-30 w-7 h-14 rounded-l-lg bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border border-r-0 border-[#323949] shadow-[-4px_4px_14px_rgba(15,23,42,0.28)] flex items-center justify-center cursor-pointer transition-colors"
           >
-            <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
-            <span className="text-[10px] font-black tracking-[0.16em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
-              PALETTE
-            </span>
-            <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[11px] font-black tabular-nums leading-none">
-              {answeredCount}/{questions.length}
-            </span>
+            <ChevronLeft className="w-4 h-4 text-[#FB923C] shrink-0" />
           </button>
         )}
 
-        {/* RIGHT PALETTE DRAWER (Collapsible slider on Desktop & Mobile) */}
+        {/* RIGHT PALETTE PANEL (TCS style: desktop side panel, mobile drawer) */}
         <aside
           className={`
             fixed lg:relative top-0 right-0 bottom-0 z-40
             w-[min(21rem,82vw)] sm:w-88 lg:w-80 shrink-0
-            bg-[#F5F8FC] dark:bg-[#141822] border-l border-[#E1E9F1] dark:border-[#252B3B]
-            p-4 pt-[max(1rem,env(safe-area-inset-top))] lg:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
+            bg-white dark:bg-[#141822] border-l border-[#E1E9F1] dark:border-[#252B3B]
+            p-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] lg:pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] lg:pb-3.5
             flex flex-col justify-between
             transition-transform duration-300 ease-in-out shadow-[-8px_0_30px_rgba(11,14,20,0.25)] lg:shadow-none
             ${isPaletteOpen ? 'translate-x-0' : 'translate-x-full lg:hidden'}
           `}
         >
-          {/* Exterior Left-Edge Collapse Handle (Desktop & Mobile) */}
+          {/* TCS-style small collapse arrow on the panel's left edge */}
           {isPaletteOpen && (
             <button
               type="button"
               onClick={() => setIsPaletteOpen(false)}
-              aria-label="Collapse question palette slider"
-              className="absolute -left-11 top-1/2 -translate-y-1/2 w-11 h-24 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_20px_rgba(15,23,42,0.32)] flex flex-col items-center justify-center gap-1 cursor-pointer transition-all"
+              aria-label="Collapse question palette"
+              title="Collapse palette"
+              className="absolute -left-7 top-1/2 -translate-y-1/2 w-7 h-14 rounded-l-lg bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border border-r-0 border-[#323949] shadow-[-4px_4px_14px_rgba(15,23,42,0.28)] flex items-center justify-center cursor-pointer transition-colors z-10"
             >
-              <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" />
-              <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
-                HIDE
-              </span>
+              <ChevronRight className="w-4 h-4 text-[#FB923C] shrink-0" />
             </button>
           )}
-
-          {/* Mobile Close Header */}
-          <div className="lg:hidden flex justify-between items-center pb-2.5 mb-2.5 border-b border-[#E1E9F1] dark:border-[#252B3B]">
-            <span className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Question Palette</span>
-            <button
-              onClick={() => setIsPaletteOpen(false)}
-              aria-label="Close question palette"
-              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
 
           {renderPaletteContent()}
         </aside>
@@ -1573,17 +1646,45 @@ export default function CBTMockTestModal({
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Unattempted</div>
-                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{questions.length - answeredCount} Qs</div>
+                <div className="text-[#DC2626] dark:text-[#F87171] font-bold mt-0.5 tabular-nums">{unattemptedCount} Qs</div>
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Marked for Review</div>
-                <div className="text-[#7C3AED] dark:text-[#C4B5FD] font-bold mt-0.5 tabular-nums">{markedOnlyCount + answeredAndMarkedCount} Qs</div>
+                <div className="text-[#7C3AED] dark:text-[#C4B5FD] font-bold mt-0.5 tabular-nums">{markedCount} Qs</div>
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Time Left</div>
                 <div className="text-[#EA580C] dark:text-[#FB923C] font-bold mt-0.5 font-mono">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
+
+            {(unattemptedCount > 0 || markedCount > 0) && (
+              <div className="rounded-2xl border border-[#FDBA74] dark:border-[#7C4A1E] bg-[#FFF7ED] dark:bg-[#221709] p-3.5 mb-3 text-xs leading-relaxed text-[#7C4A1E] dark:text-[#FDBA74] text-left">
+                <p>
+                  <strong>Please check before submitting:</strong>{' '}
+                  {unattemptedCount > 0 && (
+                    <>{unattemptedCount} question{unattemptedCount === 1 ? ' is' : 's are'} still unattempted</>
+                  )}
+                  {unattemptedCount > 0 && markedCount > 0 && ' and '}
+                  {markedCount > 0 && (
+                    <>{markedCount} question{markedCount === 1 ? ' is' : 's are'} marked for review</>
+                  )}
+                  . Once submitted, answers cannot be changed.
+                </p>
+              </div>
+            )}
+
+            {reviewTarget && (
+              <button
+                onClick={() => {
+                  setShowConfirmSubmit(false);
+                  handleJumpToQuestion(reviewTarget.idx);
+                }}
+                className="w-full min-h-[48px] mb-2 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/15 hover:bg-[#FFE7D6] dark:hover:bg-[#EA580C]/25 text-[#B34700] dark:text-[#FB923C] font-bold text-sm border border-[#F5C6A8] dark:border-[#EA580C]/40 cursor-pointer"
+              >
+                {reviewTarget.label} (Q.{reviewTarget.idx + 1})
+              </button>
+            )}
 
             <div className="flex gap-2">
               <button
