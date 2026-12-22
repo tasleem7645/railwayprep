@@ -82,7 +82,7 @@ export default function LegalCompliancePage({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-[#C24E0A] dark:text-[#FB923C] text-xs font-bold hover:border-[#EA580C] transition-colors"
           >
             <Crown className="w-3.5 h-3.5" />
-            <span>View Plans &amp; 18M Offer (₹{meta.passProPrice})</span>
+            <span>View Plans &amp; 18M Offer (Pay ₹49)</span>
           </a>
         </div>
 
@@ -358,7 +358,7 @@ export default function LegalCompliancePage({
                   className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Crown className="w-3.5 h-3.5 fill-white" />
-                  <span>Explore Pass Pro (₹{meta.passProPrice} · 18M)</span>
+                  <span>Explore Pass Pro (Pay ₹49 · 18M)</span>
                 </button>
               )}
             </div>

@@ -37,7 +37,7 @@ export default function PassProValueSection({
 
   const passProPoints = [
     `Railway: 3,110+ mocks, 15 ITI trades, CBAT — unlocked for ${validityDays} days`,
-    'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187)',
+    'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29)',
     `${PYQ_COUNT_LABEL} previous-year questions with solutions`,
     'Complete smart notes, formula vault & reading progress',
     'Answer-key analysis: marks distribution, top 10 & PDF export',
@@ -60,7 +60,7 @@ export default function PassProValueSection({
               id="pass-pro-value-heading"
               className="mt-1.5 font-display text-[20px] sm:text-[24px] font-extrabold leading-snug tracking-tight text-[#111827] dark:text-[#F8FAFC]"
             >
-              Everything you need for railway and SSC exam preparation — 1 Year + 6 Months FREE for ₹{passProPrice} <span className="text-[#94A3B8] line-through text-[16px]">₹{regularPrice}</span>
+              Everything you need for railway and SSC exam preparation — 1 Year + 6 Months FREE — pay ₹49 (base ₹{passProPrice}) <span className="text-[#94A3B8] line-through text-[16px]">₹{regularPrice}</span>
             </h2>
             <p className="mt-2 text-[13.5px] leading-6 text-[#475569] dark:text-[#94A3B8]">
               Start free, and upgrade only when you are ready. Pass Pro is a single
@@ -114,8 +114,9 @@ export default function PassProValueSection({
             <h3 className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">Pass Pro (18 Months)</h3>
             <p className="mt-2 flex flex-wrap items-baseline gap-x-2 tabular-nums">
               <span className="text-[32px] font-black leading-none text-[#111827] dark:text-[#F8FAFC]">
-                ₹{passProPrice}
+                Pay ₹49
               </span>
+              <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">base ₹{passProPrice}</span>
               <span className="text-base font-bold text-[#94A3B8] line-through">
                 ₹{regularPrice}
               </span>
@@ -143,7 +144,7 @@ export default function PassProValueSection({
             onClick={handle('get_pass_pro', onGetPassPro)}
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-5 py-2.5 text-sm font-extrabold text-white cursor-pointer transition-colors"
           >
-            Get Pass Pro — ₹{passProPrice} (1 Yr + 6M Free)
+            Get Pass Pro — Pay ₹49 (1 Yr + 6M Free)
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
           <button

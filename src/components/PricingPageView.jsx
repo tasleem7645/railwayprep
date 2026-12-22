@@ -16,9 +16,9 @@ import DailyCrossPromoStrip from './DailyCrossPromoStrip';
 const FEATURE_MATRIX = [
   { name: 'Railway: Shift 1 Full Papers & NCERT Science Text Notes', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
   { name: 'Railway: Shifts 2 & 3 Practice Papers (Cloud Account)', free: 'Free After Login', pro: 'Unlocked Instantly', maha: 'Unlocked Instantly', freeCheck: true },
-  { name: 'SSC Free Starter Tests (GD 67 + MTS 72)', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
+  { name: 'SSC Free Starter Tests (GD 121 + MTS 72)', free: 'Included Free', pro: 'Included Forever', maha: 'Included Forever', freeCheck: true },
   { name: 'Railway: 3,110+ mocks, 15 ITI trades, CBAT', free: 'Shift 1–3 Only', pro: 'All 3,110+ Unlocked', maha: 'All 3,110+ Unlocked' },
-  { name: 'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29)', free: '121 GD + 72 MTS + 163 CGL + 151 CHSL + 60 Delhi Police + 61 Selection Post + 37 Stenographer + 32 JE Civil + 24 JE Electrical + 27 JE Mechanical + 38 SI Delhi Police + 44 JHT + 70 DP Head Constable + 9 DP Driver Free', pro: 'All 5,207 Unlocked', maha: 'All 5,207 Unlocked' },
+  { name: 'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29)', free: '121 GD + 72 MTS + 163 CGL + 205 CHSL + 60 Delhi Police + 61 Selection Post + 37 Stenographer + 32 JE Civil + 24 JE Electrical + 27 JE Mechanical + 38 SI Delhi Police + 44 JHT + 70 DP Head Constable + 9 DP Driver Free', pro: 'All 5,207 Unlocked', maha: 'All 5,207 Unlocked' },
   { name: `${PYQ_COUNT_LABEL} Topic-Wise PYQ Bank & Mini CBTs`, free: 'Demo Access', pro: 'Unlimited Custom Drills', maha: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs', maha: 'All Interactive Labs' },
   { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads', maha: 'Unlimited + Crash PDFs' },
@@ -86,7 +86,7 @@ export default function PricingPageView({
       planKey: calcPlanKey,
       basePrice: base,
       walletBalance: actualWallet,
-      couponDiscountInr: applyRail10 ? 10 : 0,
+      couponDiscountInr: calcPlanKey === 'maha_pack_vip' && applyRail10 ? 10 : 0,
       useWallet: applyWallet,
       referralCount: Number(profile?.referral_count || 0),
       autoCheckoutOffer: calcPlanKey === 'pass_pro_annual',
@@ -104,7 +104,7 @@ export default function PricingPageView({
     },
     {
       q: 'Can I unlock Pass Pro without paying?',
-      a: `Yes! Railway Shift 1 papers, complete NCERT Science chapter text notes, 67 SSC GD free tests (28 Apr Shift 1 & 3, 29 Apr Shift 3, plus every chapter Part 1) and 72 SSC MTS free tests (4 Feb Shift 3, 5 Feb Shift 1 & 2, plus every chapter Part 1) are permanently free. Inviting ${referral.requiredCount} verified friends unlocks a 90-day referral pass (first ${referral.maxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
+      a: `Yes! Railway Shift 1 papers, complete NCERT Science chapter text notes, 121 SSC GD free tests and 72 SSC MTS free tests (4 Feb Shift 3, 5 Feb Shift 1 & 2, plus every chapter Part 1) are permanently free. Inviting ${referral.requiredCount} verified friends unlocks a 90-day referral pass (first ${referral.maxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
     },
     {
       q: 'What happens if money is deducted and Pass Pro is not activated?',
@@ -194,7 +194,7 @@ export default function PricingPageView({
               <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Estimator plan selection">
                 {[
                   { key: 'pass_pro_annual', title: 'Pass Pro (18M)', price: annualPrice, tag: isPaidAdFree ? 'Active' : 'Pay ₹49' },
-                  { key: 'maha_pack_vip', title: 'Maha Pack VIP', price: mahaPrice, tag: 'Unlimited AI' },
+                  { key: 'maha_pack_vip', title: 'Maha Pack VIP', price: mahaPrice, tag: 'Pay ₹109' },
                 ].map((opt) => {
                   const active = calcPlanKey === opt.key;
                   return (
@@ -215,10 +215,8 @@ export default function PricingPageView({
                         </span>
                       </div>
                       <div className="mt-1 text-[18px] font-black text-[#111827] dark:text-[#F8FAFC] flex items-baseline gap-1">
-                        <span>₹{opt.price}</span>
-                        {opt.key === 'pass_pro_annual' && !isPaidAdFree && (
-                          <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">→ pay ₹49</span>
-                        )}
+                        <span>{opt.key === 'pass_pro_annual' ? 'Pay ₹49' : 'Pay ₹109'}</span>
+                        <span className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">base ₹{opt.price}</span>
                       </div>
                     </button>
                   );
@@ -226,19 +224,29 @@ export default function PricingPageView({
               </div>
 
               <div className="mt-3 space-y-2 text-[12px]">
-                <label className="flex items-center justify-between gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2 cursor-pointer">
-                  <span className="flex items-center gap-2 font-bold text-[#111827] dark:text-[#E2E8F0]">
-                    <input
-                      type="checkbox"
-                      checked={applyRail10}
-                      onChange={(e) => setApplyRail10(e.target.checked)}
-                      className="accent-[#EA580C] rounded"
-                    />
-                    <Ticket className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
-                    Coupon: RAIL10
-                  </span>
-                  <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">-₹10</span>
-                </label>
+                {calcPlanKey === 'pass_pro_annual' ? (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2">
+                    <span className="flex items-center gap-2 font-bold text-[#111827] dark:text-[#E2E8F0]">
+                      <Gift className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                      Auto gift (auto-applied)
+                    </span>
+                    <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">-₹{calcQuote.autoCouponApplied}</span>
+                  </div>
+                ) : (
+                  <label className="flex items-center justify-between gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2 cursor-pointer">
+                    <span className="flex items-center gap-2 font-bold text-[#111827] dark:text-[#E2E8F0]">
+                      <input
+                        type="checkbox"
+                        checked={applyRail10}
+                        onChange={(e) => setApplyRail10(e.target.checked)}
+                        className="accent-[#EA580C] rounded"
+                      />
+                      <Ticket className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                      Coupon: RAIL10
+                    </span>
+                    <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">{applyRail10 ? '-₹10' : '₹0'}</span>
+                  </label>
+                )}
 
                 <label className="flex items-center justify-between gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2 cursor-pointer">
                   <span className="flex items-center gap-2 font-bold text-[#111827] dark:text-[#E2E8F0]">
@@ -409,7 +417,7 @@ export default function PricingPageView({
                     `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Mini CBTs`,
                     'All 26 NCERT Class 9–10 Animated Pro Science Labs',
                     'Unlimited A4 Bilingual Solved PDF Exports',
-                    '100% Ad-Free experience (coupon RAIL10 accepted)',
+                    '100% Ad-Free experience',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80] shrink-0 mt-0.5" aria-hidden="true" />
@@ -442,12 +450,15 @@ export default function PricingPageView({
                 </h2>
                 <div className="mt-3 flex items-baseline gap-1.5 tabular-nums">
                   <span className="text-[36px] font-black tracking-tight text-[#111827] dark:text-[#F8FAFC]">
-                    ₹{mahaPrice}
+                    Pay ₹109
                   </span>
                   <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                     / 18 Months · {mahaValidity} Days
                   </span>
                 </div>
+                <p className="mt-1 text-[12px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
+                  Base ₹{mahaPrice} − ₹40 Study Wallet = Pay ₹109 · Zero auto-debit
+                </p>
                 <p className="mt-2 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                   A separate VIP pack (not included in Pass Pro) for aspirants who want unlimited AI guidance. CBAT practice is free inside Pass Pro.
                 </p>
@@ -471,7 +482,7 @@ export default function PricingPageView({
                 className="mt-6 w-full min-h-[46px] rounded-xl bg-[#181B22] hover:bg-[#242936] dark:bg-[#1C2230] dark:hover:bg-[#262E40] dark:border dark:border-[#334155] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Sparkles className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" />
-                <span>Unlock Maha Pack — ₹{mahaPrice}</span>
+                <span>Unlock Maha Pack — Pay ₹109</span>
               </a>
             </article>
           </section>
@@ -557,7 +568,7 @@ export default function PricingPageView({
                     Side-by-Side Feature Comparison
                   </h2>
                   <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
-                    Transparent INR plan breakdown across Free, Pass Pro (base ₹{annualPrice}, pay ₹49), and the separate Maha Pack VIP (₹{mahaPrice}).
+                    Transparent INR plan breakdown across Free, Pass Pro (base ₹{annualPrice}, pay ₹49), and the separate Maha Pack VIP (base ₹{mahaPrice}, pay ₹109).
                   </p>
                 </div>
               </div>
@@ -568,7 +579,7 @@ export default function PricingPageView({
                       <th className="py-3 px-4 sm:px-5">Platform Feature</th>
                       <th className="py-3 px-4 text-center">Free (₹0)</th>
                       <th className="py-3 px-4 text-center text-[#EA580C]">Pass Pro (Pay ₹49)</th>
-                      <th className="py-3 px-4 text-center">Maha Pack (₹{mahaPrice})</th>
+                      <th className="py-3 px-4 text-center">Maha Pack (Pay ₹109)</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#DFE3E8] dark:divide-[#252B3B]">

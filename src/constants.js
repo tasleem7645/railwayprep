@@ -2,13 +2,13 @@
 //
 // These are floor ("+") claims, deliberately at or below the real catalog
 // size so every surface can show the same number without overstating:
-// - Mock-test catalog currently holds 8,324 tests (recounted 2026-12-19:
-//   3,117 RRB — ALP 459, NTPC 1,079, Group D 775, Technician 164, JE 274,
-//   RPF 366 — plus 3,748 SSC: 567 GD, 409 MTS, 498 CGL Tier-I, 160 CGL
-//   Tier-II, 469 CHSL Tier-I, 63 CHSL Tier-II, 383 Delhi Police
-//   Constable, 201 Selection Post Phase-13, 187 Stenographer, 174 JE Civil,
-//   129 JE Electrical, 108 JE Mechanical, 294 SI Delhi Police & CAPF
-//   and 106 JHT; src/data/featuredHomeTests.js HOME_CATALOG_COUNTS.total).
+// - Mock-test catalog currently holds 8,368 tests (recounted 2026-12-22:
+//   3,161 RRB — ALP 503, NTPC 1,079, Group D 775, Technician 164, JE 274,
+//   RPF 366 — plus 5,207 SSC: GD 965, MTS 409, CGL 658, CHSL 1,261,
+//   Delhi Police Constable 383, Selection Post 201, Stenographer 187,
+//   SSC JE 411, SI Delhi Police & CAPF 294, JHT 106, DP Head Constable 303,
+//   DP Driver 29; src/data/featuredHomeTests.js HOME_CATALOG_COUNTS,
+//   guarded by scripts/test_catalog_counts.mjs).
 //   The 8,300+ label is RRB + SSC combined.
 // - PYQ weightage corpus currently holds 21,525 questions across 220 shifts
 //   (src/data/pyqWeightageStatsData.js summary.totalUniqueQuestions).

@@ -1,8 +1,9 @@
 // Lightweight homepage seed catalog (~3 KB) so `/` never preloads ~1 MB of test-series chunks.
 // Full 8,324-test catalog (3,117 RRB + 965 SSC GD + 409 SSC MTS + 498 SSC CGL Tier-I + 160 SSC CGL Tier-II + 1,183 SSC CHSL Tier-I + 78 SSC CHSL Tier-II + 383 SSC Delhi Police Constable + 201 SSC Selection Post + 187 SSC Stenographer + 174 SSC JE Civil + 129 SSC JE Electrical + 108 SSC JE Mechanical + 294 SSC SI Delhi Police & CAPF) loads lazily on first interaction, idle, or non-home navigation.
 
+// Per-examYear counts, recounted from the full catalog 2026-12-22 (scripts/test_catalog_counts.mjs guards drift).
 export const HOME_CATALOG_COUNTS = {
-  total: 5867,
+  total: 8368,
   'ssc-gd-2026': 567,
   'ssc-gd-2025': 398,
   'ssc-mts-2025': 409,
@@ -17,6 +18,7 @@ export const HOME_CATALOG_COUNTS = {
   'ssc-selection-post-hs': 70,
   'ssc-selection-post-grad': 61,
   'alp-2026-cbt1': 36,
+  'alp-2026-cbt2-full-mock': 44,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
   // Patched by scripts/generateGroupD2024Metadata.mjs as 2024 data lands.
@@ -32,8 +34,28 @@ export const HOME_CATALOG_COUNTS = {
   'ntpc-grad-cbt2-pool': 15,
   'ntpc-ug-cbt2-pool': 15,
   'ntpc-ug-2025': 225,
-  'alp-cbt2-a': 54,
-  'alp-cbt2-part-b': 77,
+  'alp-2025-cbt1': 40,
+  'alp-2025-cbt2': 10,
+  'alp-2024-cbt1': 104,
+  'alp-2024-cbt2': 44,
+  'alp-2025-cbt2-part-b': 30,
+  'alp-2024-cbt2-part-b': 195,
+  'je-2024-cbt1': 77,
+  'je-2025-cbt1': 68,
+  'je-2024-cbt2': 129,
+  'ssc-stenographer': 187,
+  'ssc-je-civil-p1': 172,
+  'ssc-je-civil-p2': 2,
+  'ssc-je-electrical-p1': 127,
+  'ssc-je-electrical-p2': 2,
+  'ssc-je-mechanical-p1': 106,
+  'ssc-je-mechanical-p2': 2,
+  'ssc-si-p1': 284,
+  'ssc-si-p2': 10,
+  'ssc-jht-p1': 106,
+  'ssc-dp-hc-ministerial': 239,
+  'ssc-dp-hc-awo': 64,
+  'ssc-dp-driver': 29,
   'rpf-2024-si': 113,
   'rpf-2024-constable': 253,
 };
@@ -46,7 +68,10 @@ export const HOME_CATALOG_COUNTS = {
 // Whoever merges another series next must recount, not just add.
 export const HOME_EXAM_TEST_COUNTS = {
   ntpc: 1079,
-  alp: 459,
+  'ntpc-grad': 459,
+  'ntpc-ug': 620,
+  tech3: 164,
+  alp: 503,
   groupd: 775,
   technician: 164,
   je: 274,
@@ -60,6 +85,9 @@ export const HOME_EXAM_TEST_COUNTS = {
   'ssc-stenographer': 187,
   'ssc-je': 411,
   'ssc-si-dp-capf': 294,
+  'ssc-jht': 106,
+  'ssc-dp-head-constable': 303,
+  'ssc-dp-driver': 29,
 };
 
 import { enrichTestsWithCycleMeta } from '../utils/testCycleMeta';
