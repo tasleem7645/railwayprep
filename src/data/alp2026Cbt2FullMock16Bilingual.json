@@ -601,28 +601,28 @@
   "topic": "Occupational Safety & Health",
   "chapter": "Occupational Safety & Health",
   "question": {
-   "en": "Compressed gas cylinders in a workshop should be stored ______.",
-   "hi": "कार्यशाला में संपीड़ित गैस सिलिंडर ______ रखे जाने चाहिए।"
+   "en": "While climbing a portable ladder in a workshop, the safest practice is to _______.",
+   "hi": "कार्यशाला में पोर्टेबल सीढ़ी पर चढ़ते समय सबसे सुरक्षित तरीका है _______।"
   },
   "options": {
    "en": [
-    "Lying flat near a heat source",
-    "Upright, chained or secured, with valve caps fitted",
-    "Without valve caps for quick use",
-    "Next to flammable oil drums"
+    "Carry heavy tools in both hands",
+    "Face the ladder and keep three points of contact",
+    "Stand on the topmost rung to reach higher",
+    "Lean far sideways instead of moving the ladder"
    ],
    "hi": [
-    "ऊष्मा स्रोत के पास लेटे हुए",
-    "सीधे खड़े, जंजीर से बंधे या सुरक्षित, वाल्व कैप लगे हुए",
-    "त्वरित उपयोग के लिए बिना वाल्व कैप के",
-    "ज्वलनशील तेल ड्रमों के पास"
+    "दोनों हाथों में भारी औज़ार पकड़ना",
+    "सीढ़ी की ओर मुँह करके तीन बिंदुओं का संपर्क बनाए रखना",
+    "ऊँचा पहुँचने के लिए सबसे ऊपरी पायदान पर खड़े होना",
+    "सीढ़ी हटाने के बजाय बहुत ज़्यादा बगल में झुकना"
    ]
   },
   "correctIndex": 1,
   "correctIndexHi": 1,
   "solution": {
-   "en": "Cylinders must stay upright and secured against falling, with valve protection caps fitted.",
-   "hi": "सिलिंडर सीधे खड़े और गिरने से सुरक्षित रहने चाहिए, वाल्व सुरक्षा कैप लगे होने चाहिए।"
+   "en": "Facing the ladder and keeping three points of contact (two hands and one foot, or two feet and one hand) prevents slipping and falling.",
+   "hi": "सीढ़ी की ओर मुँह करके तीन बिंदुओं का संपर्क (दो हाथ और एक पैर, या दो पैर और एक हाथ) बनाए रखने से फिसलने और गिरने से बचाव होता है।"
   },
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 16",
   "difficulty": "easy",
