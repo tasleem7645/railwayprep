@@ -7,7 +7,8 @@
  *   SUPABASE_SERVICE_ROLE_KEY=<service-role-key> \
  *   node scripts/payment-report.mjs [--send]
  *
- * Prints a markdown summary: pending UTR payments, activated today (IST),
+ * Prints a markdown summary: activation-pending payments (paid on
+ * Razorpay, Pass not active), activated today (IST),
  * Pass Pro expiring in 7 days. With --send AND both TELEGRAM_BOT_TOKEN and
  * TELEGRAM_ADMIN_CHAT_ID set, also sends it to that Telegram chat.
  * Without --send it never sends anything.
@@ -36,7 +37,7 @@ const istDayStart = () => {
 };
 
 const pending = await rest(
-  'pass_pro_payments?select=id,user_email,amount,plan_key,utr_or_payment_id,created_at&status=eq.pending&order=created_at.asc'
+  'pass_pro_payments?select=id,user_email,amount,plan_key,utr_or_payment_id,created_at&status=eq.pending&utr_or_payment_id=like.pay_*&order=created_at.asc'
 );
 const activated = await rest(
   `pass_pro_payments?select=id,user_email,amount,plan_key,verified_at&status=in.(approved,verified)&verified_at=gte.${istDayStart()}&order=verified_at.desc`
@@ -50,8 +51,8 @@ const sum = (rows) => rows.reduce((s, r) => s + Number(r.amount || 0), 0);
 const lines = [
   `# RailwayPrep payment report — ${new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
   '',
-  `## Pending UTR (${pending.length}, ₹${sum(pending)})`,
-  ...pending.map((p) => `- ${p.user_email} · ₹${p.amount} · ${p.plan_key || '-'} · UTR ${p.utr_or_payment_id || '-'} · ${p.created_at}`),
+  `## Activation Pending (${pending.length}, ₹${sum(pending)})`,
+  ...pending.map((p) => `- ${p.user_email} · ₹${p.amount} · ${p.plan_key || '-'} · Payment ID ${p.utr_or_payment_id || '-'} · ${p.created_at}`),
   '',
   `## Activated today (${activated.length}, ₹${sum(activated)})`,
   ...activated.map((p) => `- ${p.user_email} · ₹${p.amount} · ${p.plan_key || '-'} · ${p.verified_at}`),

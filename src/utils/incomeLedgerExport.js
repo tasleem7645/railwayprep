@@ -68,7 +68,7 @@ function triggerCsvDownload(filename, headers, rows) {
 export function exportIncomeProofCsv(payments = [], profiles = []) {
   const nameById = new Map((profiles || []).map((u) => [String(u.id), u.full_name || '']));
   const { payments: payCfg } = MONETIZATION_CONFIG;
-  const payeeLabel = payCfg.upiId ? `${payCfg.upiId} (RailwayPrep PRO)` : 'Razorpay Payment Gateway (RailwayPrep PRO)';
+  const payeeLabel = 'Razorpay Payment Gateway (RailwayPrep PRO)';
 
   const headers = [
     'Receipt No',
@@ -82,7 +82,16 @@ export function exportIncomeProofCsv(payments = [], profiles = []) {
     'Currency',
     'Payment Method',
     'Payee Account',
-    'Reference (Payment ID / Order ID / UTR)',
+    'Reference (Payment ID / Order ID)',
+    'List Price (INR)',
+    'Wallet Discount (INR)',
+    'Coupon Code',
+    'Coupon Discount (INR)',
+    'Razorpay Fee (INR)',
+    'GST on Fee (INR)',
+    'Refund (INR)',
+    'Net to Bank (INR)',
+    'Settlement Date (IST)',
     'Verification Status',
   ];
 
@@ -98,9 +107,20 @@ export function exportIncomeProofCsv(payments = [], profiles = []) {
     planLabel(p),
     Number(p.amount || 0),
     'INR',
-    p.payment_method || 'manual_upi',
+    p.payment_method || 'razorpay',
     payeeLabel,
     `${paymentReference(p).label}: ${paymentReference(p).value}`,
+    p.list_price_inr ?? '',
+    Number(p.wallet_used_inr || 0),
+    p.coupon_code || '',
+    p.coupon_discount_inr ?? '',
+    p.razorpay_fee_inr ?? '',
+    p.razorpay_tax_inr ?? '',
+    p.refund_amount_inr ?? '',
+    (p.razorpay_fee_inr == null && p.razorpay_tax_inr == null && p.refund_amount_inr == null)
+      ? ''
+      : Number(p.amount || 0) - Number(p.razorpay_fee_inr || 0) - Number(p.razorpay_tax_inr || 0) - Number(p.refund_amount_inr || 0),
+    formatIstDateTime(p.settled_at),
     classifyPayment(p).label.toUpperCase(),
   ]);
 
@@ -144,15 +164,14 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
   const win = window.open('', '_blank', 'width=940,height=920');
   if (!win) return false;
 
-  const { business, payments: payCfg } = MONETIZATION_CONFIG;
+  const { business } = MONETIZATION_CONFIG;
   const nameById = new Map((profiles || []).map((u) => [String(u.id), u.full_name || '']));
   const approved = (payments || []).filter((p) => SETTLED.includes(p.status));
   const pending = (payments || []).filter((p) => classifyPayment(p).actionable);
   const totalApprovedInr = approved.reduce((sum, p) => sum + Number(p.amount || 0), 0);
-  const upiInr = approved
-    .filter((p) => p.payment_method !== 'razorpay')
-    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
-  const gatewayInr = totalApprovedInr - upiInr;
+  const feeKnown = approved.filter((p) => p.razorpay_fee_inr != null || p.razorpay_tax_inr != null);
+  const feeTaxInr = feeKnown.reduce((sum, p) => sum + Number(p.razorpay_fee_inr || 0) + Number(p.razorpay_tax_inr || 0), 0);
+  const refundInr = approved.reduce((sum, p) => sum + Number(p.refund_amount_inr || 0), 0);
 
   const tableRowsHtml = approved
     .map(
@@ -163,7 +182,7 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
         <td>${escHtml(formatIstDateTime(p.verified_at || p.created_at))}</td>
         <td>${escHtml(nameById.get(String(p.user_id)) || '-')} (${escHtml(p.user_email || '')})</td>
         <td class="mono">${escHtml(paymentReference(p).label + ': ' + paymentReference(p).value)}</td>
-        <td>${escHtml(p.payment_method || 'upi_utr')}</td>
+        <td>${escHtml(p.payment_method || 'razorpay')}</td>
         <td style="text-align:right;font-weight:800">&#8377;${escHtml(Number(p.amount || 0).toFixed(2))}</td>
         <td>${escHtml(classifyPayment(p).label.toUpperCase())}</td>
       </tr>`
@@ -174,7 +193,7 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>RailwayPrep PRO — Source of Income &amp; UPI Ledger Statement</title>
+  <title>RailwayPrep PRO — Source of Income &amp; Revenue Ledger Statement</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 24px; color: #0f172a; background: #fff; font-size: 12px; }
     .hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 12px; margin-bottom: 16px; }
@@ -204,19 +223,19 @@ export function printIncomeProofStatementPdf({ payments = [], profiles = [] }) {
   <div class="kpis">
     <div class="kpi"><div class="l">Settled Approved Income</div><div class="v">&#8377;${totalApprovedInr.toFixed(2)}</div></div>
     <div class="kpi"><div class="l">Approved Transactions</div><div class="v">${approved.length} Txns</div></div>
-    <div class="kpi"><div class="l">UPI / Gateway Split</div><div class="v">&#8377;${upiInr} / &#8377;${gatewayInr}</div></div>
-    <div class="kpi"><div class="l">Registered Students</div><div class="v">${(profiles || []).length} (Pending Txns: ${pending.length})</div></div>
+    <div class="kpi"><div class="l">Razorpay Fee + GST (recorded)</div><div class="v">${feeKnown.length ? `&#8377;${feeTaxInr.toFixed(2)}` : 'Not recorded yet'}</div></div>
+    <div class="kpi"><div class="l">Registered Students</div><div class="v">${(profiles || []).length} (Activation Pending: ${pending.length})</div></div>
   </div>
   <table>
     <thead>
       <tr>
-        <th>#</th><th>Receipt</th><th>Date (IST)</th><th>Student</th><th>UTR / Reference ID</th><th>Method</th><th style="text-align:right">Amount</th><th>Status</th>
+        <th>#</th><th>Receipt</th><th>Date (IST)</th><th>Student</th><th>Payment ID / Reference</th><th>Method</th><th style="text-align:right">Amount</th><th>Status</th>
       </tr>
     </thead>
     <tbody>${tableRowsHtml || '<tr><td colspan="8" style="text-align:center">No transactions recorded yet.</td></tr>'}</tbody>
   </table>
   <div class="foot">
-    <b>Declaration:</b> Revenue listed above represents online educational test-series &amp; digital study-note subscriptions sold on railwayprep.com in INR with verified UPI UTR / Payment IDs matching bank credits.
+    <b>Declaration:</b> Revenue listed above represents online educational test-series &amp; digital study-note subscriptions sold on railwayprep.com in INR with verified Razorpay Payment IDs matching gateway settlements and bank credits.
   </div>
   <div class="no-print" style="margin-top:14px;text-align:center">
     <button onclick="window.print()" style="padding:10px 20px;background:#0f172a;color:#fff;border:none;border-radius:8px;font-weight:800;cursor:pointer">Print / Save Income Statement PDF</button>

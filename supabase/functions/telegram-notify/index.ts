@@ -4,7 +4,7 @@
 //   TELEGRAM_ADMIN_BOT_TOKEN  (dedicated @RailwayPrepAdminBot token from @BotFather)
 //   TELEGRAM_ADMIN_CHAT_ID     (your numeric Telegram user ID)
 //   GSHEETS_WEBHOOK_URL        (Google Apps Script /exec URL)
-//   GSHEETS_WEBHOOK_SECRET     (shared secret for Apps Script + Gmail Auto-UTR Verifier)
+//   GSHEETS_WEBHOOK_SECRET     (shared secret for Apps Script sheet sync)
 // Fallback Secret:
 //   TELEGRAM_BOT_TOKEN         (used only for outbound alerts if TELEGRAM_ADMIN_BOT_TOKEN is unset)
 
@@ -39,7 +39,7 @@ async function registerAdminTelegramWebhook(
     }),
     tgCall(adminBotToken, 'setMyCommands', {
       commands: [
-        { command: 'pending', description: 'Review & approve pending UPI payments' },
+        { command: 'pending', description: 'Paid on Razorpay, activation pending' },
         { command: 'stats', description: 'Live Users, VIP & Settled Income stats' },
         { command: 'reports', description: 'Resolve open question error reports' },
         { command: 'sync', description: 'Sync all data to Google Sheet now' },
@@ -97,6 +97,14 @@ async function tgCall(botToken: string, method: string, payload: Record<string, 
   return res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }));
 }
 
+// Razorpay-only since 2026-12-22: a payment needs admin action only when
+// money was captured (real pay_ id) but Pass activation is still pending.
+// An order-only pending row is an incomplete checkout — never actionable,
+// so it can never be approved into a free Pass from an old button.
+function isActivationPending(p: Record<string, unknown>): boolean {
+  return p.status === 'pending' && String(p.utr_or_payment_id || '').startsWith('pay_');
+}
+
 function buildPaymentCard(p: Record<string, unknown>, studentName = '') {
   const pid = String(p.id || '');
   const receipt = buildReceiptNo(p);
@@ -105,21 +113,20 @@ function buildPaymentCard(p: Record<string, unknown>, studentName = '') {
   const notesLine = p.notes ? `\n• Note: <i>${escHtml(p.notes)}</i>` : '';
 
   const text =
-    `💳 <b>Pass Pro Payment Request</b>\n` +
+    `💳 <b>Pass Pro — Activation Pending</b>\n` +
     `• Receipt: <code>${escHtml(receipt)}</code>\n` +
     `• Student: <b>${escHtml(name)}</b> (<code>${escHtml(p.user_email || 'Unknown')}</code>)\n` +
-    `• Amount: <b>₹${escHtml(p.amount ?? 99)}</b> (${escHtml(p.payment_method || 'upi_utr')})\n` +
-    `• UTR / Ref: <code>${escHtml(p.utr_or_payment_id || '-')}</code>\n` +
+    `• Amount: <b>₹${escHtml(p.amount ?? 99)}</b> (Razorpay)\n` +
+    `• Payment ID: <code>${escHtml(p.utr_or_payment_id || '-')}</code>\n` +
     `• Submitted: ${escHtml(istTime)} IST` +
     notesLine;
 
   const reply_markup =
-    p.status === 'pending' && pid
+    isActivationPending(p) && pid
       ? {
           inline_keyboard: [
             [
-              { text: '✅ Approve & Unlock Pass Pro', callback_data: `pay_ok:${pid}` },
-              { text: '❌ Reject UTR', callback_data: `pay_no:${pid}` },
+              { text: '✅ Activate Pass Pro', callback_data: `pay_ok:${pid}` },
             ],
             [
               { text: '🔄 Sync Google Sheet', callback_data: 'sync_sheets' },
@@ -178,6 +185,11 @@ async function approvePaymentRecord(
   if (pRow.status === 'approved') {
     return { ok: true, alreadyApproved: true, payment: pRow, sheetSync: null };
   }
+  // Hard guard for old Telegram buttons: only a captured Razorpay payment
+  // (pay_ id) may be activated. Order-only / manual rows are refused.
+  if (!isActivationPending(pRow)) {
+    return { ok: false, error: 'Not a paid Razorpay payment — activation refused. Incomplete checkouts need no action.' };
+  }
 
   const nowIso = new Date().toISOString();
   const notesUpper = String(pRow.notes || '').toUpperCase();
@@ -227,36 +239,11 @@ async function approvePaymentRecord(
   };
 }
 
-async function rejectPaymentRecord(
-  adminClient: SupabaseClient,
-  sheetsCfg: SheetsSyncConfig,
-  paymentId: string
-) {
-  const { data: pRow, error: pErr } = await adminClient
-    .from('pass_pro_payments')
-    .select('*')
-    .eq('id', paymentId)
-    .single();
-  if (pErr || !pRow) return { ok: false, error: 'Payment record not found' };
-
-  const nowIso = new Date().toISOString();
-  const { error: upErr } = await adminClient
-    .from('pass_pro_payments')
-    .update({ status: 'rejected', verified_at: nowIso })
-    .eq('id', paymentId);
-  if (upErr) return { ok: false, error: upErr.message };
-
-  const sheetSync = await syncSinglePaymentToGoogleSheets(adminClient, sheetsCfg, paymentId, {
-    sendReceiptEmail: false,
-  }).catch((e) => ({ ok: false, error: String(e) }));
-
-  return { ok: true, payment: { ...pRow, status: 'rejected', verified_at: nowIso }, sheetSync };
-}
 
 async function buildStatsMessage(adminClient: SupabaseClient) {
   const [{ data: profiles }, { data: payments }, { data: openReports }, cacheRes] = await Promise.all([
     adminClient.from('profiles').select('id, pass_pro_plan, created_at').limit(5000),
-    adminClient.from('pass_pro_payments').select('id, amount, status, created_at').limit(5000),
+    adminClient.from('pass_pro_payments').select('id, amount, status, created_at, utr_or_payment_id').limit(5000),
     adminClient.from('question_reports').select('id').eq('status', 'open').limit(500),
     adminClient.from('ai_explanation_cache').select('hit_count').limit(5000),
   ]);
@@ -269,7 +256,7 @@ async function buildStatsMessage(adminClient: SupabaseClient) {
 
   const paidUsers = profList.filter((u) => u.pass_pro_plan === 'paid').length;
   const approvedPays = payList.filter((p) => p.status === 'approved');
-  const pendingPays = payList.filter((p) => p.status === 'pending');
+  const pendingPays = payList.filter((p) => isActivationPending(p));
   const settledInr = approvedPays.reduce((s, p) => s + Number(p.amount || 0), 0);
   const todayUsers = profList.filter((u) => toIstString(u.created_at).slice(0, 10) === todayIst).length;
 
@@ -312,7 +299,7 @@ async function buildStatsMessage(adminClient: SupabaseClient) {
     `• Total Registered Users: <b>${profList.length}</b>\n` +
     `• Paid VIP Pass Pro Users: <b>${paidUsers}</b>\n` +
     `• Settled Income: <b>₹${settledInr}</b> (${approvedPays.length} txns)\n` +
-    `• Pending UTR Queue: <b>${pendingPays.length}</b>\n` +
+    `• Activation Pending (paid, Pass not active): <b>${pendingPays.length}</b>\n` +
     `• Open Question Reports: <b>${(openReports || []).length}</b>\n` +
     `• AI Cached Bank: <b>${cacheList.length} Qs</b> (${aiTotalHits} total serves)` +
     abandonedSection +
@@ -363,10 +350,10 @@ async function handleTelegramWebhookUpdate(
       const receipt = buildReceiptNo(p);
       const sheetOk = (res.sheetSync as Record<string, unknown>)?.ok;
       const doneText =
-        `✅ <b>APPROVED &amp; PASS PRO UNLOCKED</b>\n` +
+        `✅ <b>PASS PRO ACTIVATED</b>\n` +
         `• Receipt: <code>${escHtml(receipt)}</code>\n` +
         `• User: <code>${escHtml(p.user_email)}</code>\n` +
-        `• Amount: <b>₹${escHtml(p.amount)}</b> | UTR: <code>${escHtml(p.utr_or_payment_id)}</code>\n` +
+        `• Amount: <b>₹${escHtml(p.amount)}</b> | Payment ID: <code>${escHtml(p.utr_or_payment_id)}</code>\n` +
         `• Sheet + Email Receipt: ${sheetOk ? '✅ Triggered' : '⚠️ Check Sheet Webhook'}\n` +
         `🕒 <i>${escHtml(toIstString(new Date().toISOString()))} IST</i>`;
 
@@ -381,40 +368,19 @@ async function handleTelegramWebhookUpdate(
       }
       await tgCall(botToken, 'answerCallbackQuery', {
         callback_query_id: cqId,
-        text: res.alreadyApproved ? 'Already approved earlier!' : '🎉 Pass Pro Approved & Sheet Synced!',
+        text: res.alreadyApproved ? 'Already active earlier!' : '🎉 Pass Pro Activated & Sheet Synced!',
       });
       return jsonRes({ ok: true, action: 'pay_ok', pid });
     }
 
     if (data.startsWith('pay_no:')) {
-      const pid = data.slice(7).trim();
-      const res = await rejectPaymentRecord(adminClient, sheetsCfg, pid);
-      if (!res.ok) {
-        await tgCall(botToken, 'answerCallbackQuery', {
-          callback_query_id: cqId,
-          text: `❌ ${res.error}`,
-          show_alert: true,
-        });
-        return jsonRes(res);
-      }
-
-      const p = res.payment as Record<string, unknown>;
-      const rejText =
-        `❌ <b>PAYMENT REJECTED</b>\n` +
-        `• User: <code>${escHtml(p.user_email)}</code>\n` +
-        `• UTR: <code>${escHtml(p.utr_or_payment_id)}</code> (₹${escHtml(p.amount)})\n` +
-        `🕒 <i>${escHtml(toIstString(new Date().toISOString()))} IST</i>`;
-
-      if (chatId && msgId) {
-        await tgCall(botToken, 'editMessageText', {
-          chat_id: chatId,
-          message_id: msgId,
-          text: rejText,
-          parse_mode: 'HTML',
-        });
-      }
-      await tgCall(botToken, 'answerCallbackQuery', { callback_query_id: cqId, text: 'Payment rejected.' });
-      return jsonRes({ ok: true, action: 'pay_no', pid });
+      // Legacy Reject button on old messages: manual UPI/UTR flow is closed.
+      await tgCall(botToken, 'answerCallbackQuery', {
+        callback_query_id: cqId,
+        text: 'Ye purana button band hai — payment sirf Razorpay se hota hai, reject ki zaroorat nahi.',
+        show_alert: true,
+      });
+      return jsonRes({ ok: true, action: 'pay_no_disabled' });
     }
 
     if (data.startsWith('rep_ok:') || data.startsWith('rep_no:') || data.startsWith('rep_bounty:')) {
@@ -563,8 +529,8 @@ async function handleTelegramWebhookUpdate(
       parse_mode: 'HTML',
       text:
         `🛡️ <b>RailwayPrep Private Admin Control Bot</b>\n\n` +
-        `Yahan se aap 1-tap mein UPI payments approve/reject kar sakte hain aur portal stats dekh sakte hain:\n\n` +
-        `• /pending — Pending UPI UTR payments dekhein &amp; approve karein\n` +
+        `Payment sirf Razorpay se hota hai aur Pass apne aap activate hota hai. Yahan stats aur activation-pending payments milenge:\n\n` +
+        `• /pending — Paid hai lekin Pass active nahi, wo payments dekhein &amp; Activate karein\n` +
         `• /stats — Live Users, Paid VIP &amp; Total Income dekhein\n` +
         `• /reports — Open Question Error Reports resolve karein\n` +
         `• /sync — Google Sheet (Income + CRM) तुरंत sync karein\n` +
@@ -596,13 +562,14 @@ async function handleTelegramWebhookUpdate(
       .from('pass_pro_payments')
       .select('*')
       .eq('status', 'pending')
+      .like('utr_or_payment_id', 'pay_%')
       .order('created_at', { ascending: false })
       .limit(5);
 
     if (!pendings || pendings.length === 0) {
       await tgCall(botToken, 'sendMessage', {
         chat_id: chatId,
-        text: '✅ Koi pending UPI payment request nahi hai.',
+        text: '✅ Activation pending koi payment nahi hai — sab paid Pass active hain.',
       });
       return jsonRes({ ok: true, cmd, count: 0 });
     }
@@ -887,59 +854,13 @@ Deno.serve(async (req) => {
       return jsonRes(syncOut);
     }
 
-    // 2. Auto-UTR Verifier from Gmail + Apps Script Trigger (strictly requires GSHEETS_WEBHOOK_SECRET)
+    // 2. Legacy Gmail auto-UTR verifier — permanently disabled 2026-12-22.
+    // Payments are Razorpay-only; nothing may auto-approve from an email.
     if (mode === 'auto_verify_utr') {
-      const providedSecret = String(req.headers.get('x-sheets-secret') || payload.secret || '').trim();
-      if (!GSHEETS_WEBHOOK_SECRET || GSHEETS_WEBHOOK_SECRET.length < 8 || providedSecret !== GSHEETS_WEBHOOK_SECRET) {
-        return jsonRes(
-          { ok: false, error: 'GSHEETS_WEBHOOK_SECRET (>=8 chars) required & must match to run auto_verify_utr' },
-          403
-        );
-      }
-
-      const rawUtr = String(payload.utr || '').replace(/[^A-Za-z0-9]/g, '').trim();
-      const bankAmount = Number(payload.amount || 0);
-      if (rawUtr.length < 10) {
-        return jsonRes({ ok: false, error: 'Invalid UTR' }, 400);
-      }
-
-      const { data: matchPay } = await adminClient
-        .from('pass_pro_payments')
-        .select('*')
-        .ilike('utr_or_payment_id', rawUtr)
-        .eq('status', 'pending')
-        .limit(1)
-        .single();
-
-      if (!matchPay) {
-        return jsonRes({ ok: true, matched: false, utr: rawUtr });
-      }
-      if (bankAmount > 0 && bankAmount < Number(matchPay.amount || 99)) {
-        await tgCall(BOT_TOKEN, 'sendMessage', {
-          chat_id: ADMIN_CHAT_ID,
-          parse_mode: 'HTML',
-          text:
-            `⚠️ <b>Partial Bank Amount Alert</b>\n` +
-            `• UTR <code>${escHtml(rawUtr)}</code> matched <code>${escHtml(matchPay.user_email)}</code>\n` +
-            `• Expected: ₹${escHtml(matchPay.amount)} | Bank Alert: ₹${escHtml(bankAmount)}`,
-          reply_markup: buildPaymentCard(matchPay).reply_markup,
-        });
-        return jsonRes({ ok: true, matched: true, approved: false, reason: 'amount_mismatch' });
-      }
-
-      const res = await approvePaymentRecord(adminClient, sheetsCfg, String(matchPay.id));
-      if (res.ok && !res.alreadyApproved) {
-        await tgCall(BOT_TOKEN, 'sendMessage', {
-          chat_id: ADMIN_CHAT_ID,
-          parse_mode: 'HTML',
-          text:
-            `🤖 <b>Auto-Verified ₹${escHtml(matchPay.amount)} via Bank Email!</b>\n` +
-            `• Student: <code>${escHtml(matchPay.user_email)}</code>\n` +
-            `• UTR: <code>${escHtml(rawUtr)}</code>\n` +
-            `• Pass Pro 547 Days (18M) Unlocked + Google Sheet &amp; Email Receipt Sent!`,
-        });
-      }
-      return jsonRes({ ok: true, matched: true, approved: res.ok, payment_id: matchPay.id });
+      return jsonRes(
+        { ok: false, disabled: true, error: 'auto_verify_utr is permanently disabled — payments are Razorpay-only.' },
+        410
+      );
     }
 
     // 3. Register Webhook & Bot Commands (Admin JWT required)

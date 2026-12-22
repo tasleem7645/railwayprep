@@ -5,6 +5,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { sendPassActivationEmailOnce } from '../_shared/passActivationEmail.ts';
+import { feeFieldsFromPayment } from '../_shared/revenueLedger.ts';
 
 async function computeHmacHex(secret: string, payload: string): Promise<string> {
   const enc = new TextEncoder();
@@ -205,6 +206,20 @@ Deno.serve(async (req) => {
       : Date.now();
     const expiryIso = new Date(extensionBaseMs + planDays * 24 * 60 * 60 * 1000).toISOString();
 
+    // Revenue ledger: fetch the payment entity once for fee/GST (best
+    // effort — activation never waits on accounting). Webhook also saves
+    // these, so a miss here is healed there.
+    let feeFields: Record<string, unknown> = {};
+    try {
+      const keyId = Deno.env.get('RAZORPAY_KEY_ID') || '';
+      if (keyId) {
+        const payRes = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
+          headers: { Authorization: `Basic ${btoa(`${keyId}:${RAZORPAY_KEY_SECRET}`)}` },
+        });
+        if (payRes.ok) feeFields = feeFieldsFromPayment(await payRes.json().catch(() => null));
+      }
+    } catch (_e) { /* fee recording is best-effort */ }
+
     const { data: payRow } = await adminClient
       .from('pass_pro_payments')
       .update({
@@ -212,6 +227,7 @@ Deno.serve(async (req) => {
         razorpay_signature,
         status: 'approved',
         verified_at: nowIso,
+        ...feeFields,
       })
       .eq('id', existing.id)
       .in('status', ['pending', 'expired', 'failed'])

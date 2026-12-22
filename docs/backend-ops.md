@@ -20,7 +20,8 @@ node scripts/backup-db.mjs
 ```bash
 SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/payment-report.mjs
 ```
-Prints pending UTR payments, today's activations (IST), and Pass Pro expiring
+Prints activation-pending payments (paid on Razorpay, Pass not active),
+  today's activations (IST), and Pass Pro expiring
 in 7 days. Add `--send` plus `TELEGRAM_BOT_TOKEN` and
 `TELEGRAM_ADMIN_CHAT_ID` env vars to also send it to Telegram.
 In-app, the same data is available to the admin account via the
