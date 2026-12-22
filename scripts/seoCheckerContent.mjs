@@ -240,6 +240,10 @@ export const CHECKER_BOARD_LABELS = {
 };
 const CHECKER_BOARD_ORDER = ['rrb', 'ssc', 'up-police', 'ctet', 'banking', 'upsc', 'state', 'other'];
 export function relatedCheckerLinksHtml(route) {
+  // SEO Batch 4: same-board related links only, titles without the long
+  // descriptions. The old all-boards full list repeated ~1,500 identical
+  // words on every tool page (similarity ~0.97) and mixed boards.
+  // Full directory stays on /tools; Batch 2 link tiles keep orphan 0.
   const board = checkerBoardOf(route.routeKey);
   const seen = new Set([route.path]);
   const dedupe = (list) => list.filter((t) => {
@@ -247,16 +251,14 @@ export function relatedCheckerLinksHtml(route) {
     seen.add(t.path);
     return true;
   });
-  const answerKeyTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key'));
-  const otherTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key'));
-  const item = (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a> — ${escapeHtml(t.description)}</li>`;
-  // Current board first, then every other board under its own label —
-  // boards are never mixed into one unlabelled list.
-  const orderedBoards = [board, ...CHECKER_BOARD_ORDER.filter((b) => b !== board)];
-  const groups = orderedBoards
-    .map((b) => ({ label: CHECKER_BOARD_LABELS[b] || CHECKER_BOARD_LABELS.other, tools: answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) === b) }))
-    .filter((g) => g.tools.length);
+  const sameBoard = (t) => checkerBoardOf(t.routeKey) === board;
+  const answerKeyTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key' && sameBoard(t))).slice(0, 10);
+  const otherTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key' && sameBoard(t))).slice(0, 8);
+  const item = (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#1D6FB8;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a></li>`;
+  const groups = [];
+  if (answerKeyTools.length) groups.push({ label: CHECKER_BOARD_LABELS[board] || CHECKER_BOARD_LABELS.other, tools: answerKeyTools });
   if (otherTools.length) groups.push({ label: 'More Free Tools', tools: otherTools });
+  if (!groups.length) return '';
   return `
       <section style="margin-top:24px;">
         <h2>Related Answer Key Checkers &amp; Free Tools</h2>
@@ -264,6 +266,7 @@ export function relatedCheckerLinksHtml(route) {
         <ul>
           ${g.tools.map(item).join('\n')}
         </ul>`).join('\n')}
+        <p><a href="/tools" style="color:#1D6FB8;">All free tools and answer-key checkers</a></p>
       </section>`;
 }
 
