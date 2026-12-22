@@ -1082,7 +1082,7 @@ const SUBJECT_QUIZZES = [
         "topic": "General Awareness & Current Affairs (28 Jul 2026 Shift 1 • CBT-2 Part A)",
         "question": {
           "en": "An engineer is tasked with creating the front view of a mechanical part. The part has a rectangular base with a vertical\n circular hole passing through it and a triangular prism attached on top. Which of the following best describes what will be\n visible in the front view?",
-          "hi": "किसी इंजीनियर को एक यांत्रिक पुर्जे का फ्रं ट व्यू (front view) बनाने का कार्य सौंपा गया है। पुर्जे का आधार आयताकार है, जिसके बीच से\n एक ऊर्ध्वाधर वृत्तीय छिद्र गुजरता है, और उसके ऊपर एक त्रिकोणीय प्रिज्म संलग्न है। नीचे दिए गए विकल्पों में से कौन-सा विकल्प सर्वोत्‍तम\n रूप से बताता है कि फ्रं ट व्यू में क्या दिखाई देगा?"
+          "hi": "किसी इंजीनियर को एक यांत्रिक पुर्जे का फ्रंट व्यू (front view) बनाने का कार्य सौंपा गया है। पुर्जे का आधार आयताकार है, जिसके बीच से\n एक ऊर्ध्वाधर वृत्तीय छिद्र गुजरता है, और उसके ऊपर एक त्रिकोणीय प्रिज्म संलग्न है। नीचे दिए गए विकल्पों में से कौन-सा विकल्प सर्वोत्‍तम\n रूप से बताता है कि फ्रंट व्यू में क्या दिखाई देगा?"
         },
         "options": {
           "en": [
@@ -1092,10 +1092,10 @@ const SUBJECT_QUIZZES = [
             "Only the triangular prism will be clearly visible in the front view drawing"
           ],
           "hi": [
-            "फ्रं ट व्यू ड्राइंग पर केवल त्रिभुजाकार प्रिज्म ही स्पष्ट रूप से दृश्यमान होगा",
+            "फ्रंट व्यू ड्राइंग पर केवल त्रिभुजाकार प्रिज्म ही स्पष्ट रूप से दृश्यमान होगा",
             "आयताकार आधार और त्रिकोणीय प्रिज्म की आउटलाइन दृश्यमान होगी, लेकिन छिद्र दृश्यमान नहीं होगा",
-            "फ्रं ट व्यू ड्राइंग पर केवल आयताकार आधार की आउटलाइन दृश्यमान होगी",
-            "केवल फ्रं ट व्यू पर ही त्रिकोणीय प्रिज्म और वृत्तीय छिद्र की आउटलाइन दृश्यमान होगी"
+            "फ्रंट व्यू ड्राइंग पर केवल आयताकार आधार की आउटलाइन दृश्यमान होगी",
+            "केवल फ्रंट व्यू पर ही त्रिकोणीय प्रिज्म और वृत्तीय छिद्र की आउटलाइन दृश्यमान होगी"
           ]
         },
         "correctIndex": 1,
@@ -1338,7 +1338,7 @@ const SUBJECT_QUIZZES = [
         "topic": "General Awareness & Current Affairs (28 Jul 2026 Shift 1 • CBT-2 Part A)",
         "question": {
           "en": "A conical tent has a base radius of 14 m and a height of 48 m. How many cubic meters of air can it hold? (Use π = )",
-          "hi": "एक शंक्वाकार तंबू के आधार की त्रिज्या 14 m और ऊं चाई 48 m है। यह कितनी घन मीटर वायु धारण कर सकता है? (π = का उपयोग\n करें)"
+          "hi": "एक शंक्वाकार तंबू के आधार की त्रिज्या 14 m और ऊंचाई 48 m है। यह कितनी घन मीटर वायु धारण कर सकता है? (π = का उपयोग\n करें)"
         },
         "options": {
           "en": [
@@ -1512,7 +1512,7 @@ const SUBJECT_QUIZZES = [
         "topic": "Basic Science & Engineering (28 Jul 2026 Shift 1 • CBT-2 Part A)",
         "question": {
           "en": "A cyclist covers 120 meters in 16 seconds on a straight road, then immediately covers 180 meters in 24 seconds on a similar\n road segment. What is the average speed of the cyclist during the entire journey?",
-          "hi": "एक साइकिल चालक एक सीधी सड़क पर 16 सेकं ड में 120 मीटर की दूरी तय करता है, फिर तुरंत एक समान सड़क खंड पर 24 सेकं ड में 180\n मीटर की दूरी तय करता है। संपूर्ण यात्रा के दौरान साइकिल चालक की औसत चाल क्या है?"
+          "hi": "एक साइकिल चालक एक सीधी सड़क पर 16 सेकंड में 120 मीटर की दूरी तय करता है, फिर तुरंत एक समान सड़क खंड पर 24 सेकंड में 180\n मीटर की दूरी तय करता है। संपूर्ण यात्रा के दौरान साइकिल चालक की औसत चाल क्या है?"
         },
         "options": {
           "en": [
@@ -1522,10 +1522,10 @@ const SUBJECT_QUIZZES = [
             "8.0 meters per second"
           ],
           "hi": [
-            "8.0 मीटर प्रति सेकं ड",
-            "7.0 मीटर प्रति सेकं ड",
-            "6.5 मीटर प्रति सेकं ड",
-            "7.5 मीटर प्रति सेकं ड"
+            "8.0 मीटर प्रति सेकंड",
+            "7.0 मीटर प्रति सेकंड",
+            "6.5 मीटर प्रति सेकंड",
+            "7.5 मीटर प्रति सेकंड"
           ]
         },
         "correctIndex": 0,
@@ -1533,7 +1533,7 @@ const SUBJECT_QUIZZES = [
           "approach": "Official RRB ALP CBT-2 Part A Answer Key: Option A is the verified correct answer.",
           "keyConcept": "Basic Science & Engineering • CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
           "en": "Correct Answer: Option A (7.5 meters per second). Verified by Railway Recruitment Board official CBT-2 answer key.",
-          "hi": "सही उत्तर: विकल्प A (8.0 मीटर प्रति सेकं ड)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक CBT-2 उत्तर कुंजी द्वारा प्रमाणित।"
+          "hi": "सही उत्तर: विकल्प A (8.0 मीटर प्रति सेकंड)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक CBT-2 उत्तर कुंजी द्वारा प्रमाणित।"
         }
       },
       {
@@ -1878,7 +1878,7 @@ const SUBJECT_QUIZZES = [
         "topic": "General Science - Shift 2",
         "question": {
           "en": "In May 2026, which Kerala-based fabless semiconductor startup launched India's first indigenous AI system-on-chip (SoC) designed for smart surveillance cameras, edge AI boxes, and video gateways?",
-          "hi": "मई 2026 में, के रल आधारित फै बलेस सेमीकं डक्टर स्टार्टअप ने भारत का पहला स्वदेशी AI सिस्टम-ऑन-चिप (SoC) लॉन्च किया, जिसे स्मार्ट सर्विलांस कै मरा, एज AI बॉक्स और वीडियो गेटवे के लिए डिजाइन किया गया है?"
+          "hi": "मई 2026 में, के रल आधारित फै बलेस सेमीकंडक्टर स्टार्टअप ने भारत का पहला स्वदेशी AI सिस्टम-ऑन-चिप (SoC) लॉन्च किया, जिसे स्मार्ट सर्विलांस कै मरा, एज AI बॉक्स और वीडियो गेटवे के लिए डिजाइन किया गया है?"
         },
         "options": {
           "en": [
@@ -1888,7 +1888,7 @@ const SUBJECT_QUIZZES = [
             "Mindgrove Technologies"
           ],
           "hi": [
-            "इनकोर सेमीकं डक्टर्स (InCore Semiconductors)",
+            "इनकोर सेमीकंडक्टर्स (InCore Semiconductors)",
             "सांख्य लैब्स (Saankhya Labs)",
             "नेट्रासेमी (Netrasemi)",
             "माइंडग्रोव टेक्नोलॉजीज (Mindgrove Technologies)"
@@ -1942,7 +1942,7 @@ const SUBJECT_QUIZZES = [
         "topic": "General Science - Shift 2",
         "question": {
           "en": "A sound wave has a frequency of 500 Hz and travels at a speed of 340 meters per second. What would the wavelength be if the frequency is reduced to 250 Hz, assuming the speed remains unchanged?",
-          "hi": "एक ध्वनि तरंग की आवृत्ति 500 ​Hz है और यह 340 मीटर प्रति सेकं ड की चाल से यात्रा करती है। यदि आवृत्ति को घटाकर 250 Hz कर दिया जाए, और चाल अपरिवर्तित रहे, तो तरंगदैर्घ्य क्या होगा?"
+          "hi": "एक ध्वनि तरंग की आवृत्ति 500 ​Hz है और यह 340 मीटर प्रति सेकंड की चाल से यात्रा करती है। यदि आवृत्ति को घटाकर 250 Hz कर दिया जाए, और चाल अपरिवर्तित रहे, तो तरंगदैर्घ्य क्या होगा?"
         },
         "options": {
           "en": [
@@ -2244,7 +2244,7 @@ const SUBJECT_QUIZZES = [
         "topic": "Mathematics - Shift 2",
         "question": {
           "en": "A cylindrical pillar is 140 cm in diameter and 50 m in height. Find the cost of painting ₹ the curved surface of the pillar at the rate of 17 per m2.",
-          "hi": "एक बेलनाकार स्तंभ का व्यास 140 cm है और इसकी ऊं चाई 50 m है। ₹17 प्रति m2 की दर से स्तंभ के वक्र पृष्ठ को पेंट कराने की लागत ज्ञात कीजिए। ( का उपयोग कीजिए।)"
+          "hi": "एक बेलनाकार स्तंभ का व्यास 140 cm है और इसकी ऊंचाई 50 m है। ₹17 प्रति m2 की दर से स्तंभ के वक्र पृष्ठ को पेंट कराने की लागत ज्ञात कीजिए। ( का उपयोग कीजिए।)"
         },
         "options": {
           "en": [
