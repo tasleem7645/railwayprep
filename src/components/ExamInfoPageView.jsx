@@ -338,7 +338,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
           </table>
         </div>
         <p className="mt-2 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
-          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers are in ascending order, not merit order, and are taken from each zone's official result PDF — the official PDF is final. PDF copies are hosted on RailwayPrep for fast download; source: official RRB notices dated 16-17 December 2026. Last checked: {ALP_CBAT_LAST_UPDATED}.
+          Shortlisted counts are for Document Verification against {ALP_CBAT_SCORECARD.totalVacancies} revised ALP vacancies (CEN 01/2025). Roll numbers are in ascending order, not merit order, and are taken from each zone's official result PDF — the official PDF is final. PDF copies are hosted on RailwayPrep for fast download; source: official RRB notices dated 16-18 December 2026. Last checked: {ALP_CBAT_LAST_UPDATED}.
         </p>
         {expandedZone && (
           <AlpCbatZoneListPanel zoneName={expandedZone} onClose={() => setExpandedZone(null)} />
