@@ -2501,13 +2501,7 @@ export default function App() {
     activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
   );
   const noticeBoardVisible = isPremiumNoticeBoardVisible(activeTab, promoSuppressed);
-  // Exam hubs (SEO Batch 3): the AEO direct-answer block and key facts come
-  // first, so the Pass Pro banner + Notice Board render below the hub
-  // content instead of above it. Same single banner node, same visibility
-  // rules (hidden on test/payment/login, Refer variant for paid PRO) —
-  // only its position changes, and only on hub routes.
-  const noticeBoardOnHub = isExamLandingRoute(activeTab);
-  const noticeBoardBelow = shouldPlaceNoticeBoardBelowContent(activeTab) || noticeBoardOnHub;
+  const noticeBoardBelow = shouldPlaceNoticeBoardBelowContent(activeTab);
   const cookieBaseRoute = String(activeTab || '').toLowerCase().replace(/^hi\//, '');
   const noticeBoardNode = (
     <PremiumNoticeBoard
@@ -2610,7 +2604,7 @@ export default function App() {
         onOpenMenu={handleOpenMenu}
       />
 
-      {!noticeBoardBelow && !noticeBoardOnHub && noticeBoardNode}
+      {!noticeBoardBelow && noticeBoardNode}
 
       {/* Main Content Areas */}
       <main className="rp-main-clearance flex-1 min-w-0">
@@ -2693,9 +2687,6 @@ export default function App() {
             <>
               <AeoAnswerBlock routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
-              {/* Pass Pro banner + Notice Board after the hub answer/tiles
-                  (see noticeBoardOnHub above) — one banner, never duplicated. */}
-              {noticeBoardNode}
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
               </div>
@@ -3267,7 +3258,7 @@ export default function App() {
         )}
       </main>
 
-      {noticeBoardBelow && !noticeBoardOnHub && noticeBoardNode}
+      {noticeBoardBelow && noticeBoardNode}
 
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
