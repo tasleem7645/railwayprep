@@ -18,8 +18,8 @@ export const TEST_COUNT_LABEL = '8,300+';
 // SEO milestone label for <title>/meta/OG only (seoConfig.js, index.html,
 // llms.txt): rounded down to the nearest 500 so search titles stay stable
 // while series are added. Update ONLY when the catalog crosses the next
-// 500 step (7,000+). Count-update global replaces must EXCLUDE
+// 500 step (next: 8,500+). Count-update global replaces must EXCLUDE
 // src/utils/seoConfig.js, index.html and public/llms.txt title/meta lines;
 // page body/H1 keep showing the exact TEST_COUNT_LABEL above.
-export const SEO_TEST_COUNT_MILESTONE = '6,500+';
+export const SEO_TEST_COUNT_MILESTONE = '8,000+';
 export const PYQ_COUNT_LABEL = '21,483+';

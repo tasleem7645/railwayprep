@@ -253,8 +253,8 @@ export default function SscUpdatesView({ routeKey = 'ssc-updates', onNavigateTab
             {detail
               ? (hi ? detail.quickAnswerHi : detail.quickAnswerEn)
               : (hi
-                ? 'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह: MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), Delhi Police Constable DV advisory, JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट) और awaited परिणामों की स्थिति। हर अपडेट आधिकारिक SSC/Delhi Police स्रोत से जाँचा गया है; awaited जानकारी “Awaited” लिखकर दिखाई जाती है।'
-                : 'All current official SSC updates in one place: MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), Delhi Police Constable DV advisory, JHT Paper-I result (2,488 shortlisted) and awaited-result status. Every update is checked against official SSC / Delhi Police sources; awaited items are labelled Awaited, never shown as out.')}
+                ? 'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह: MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), Delhi Police Constable final परिणाम (6,907 चयनित), JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट) और awaited परिणामों की स्थिति। हर अपडेट आधिकारिक SSC/Delhi Police स्रोत से जाँचा गया है; awaited जानकारी “Awaited” लिखकर दिखाई जाती है।'
+                : 'All current official SSC updates in one place: MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), Delhi Police Constable final result (6,907 selected), JHT Paper-I result (2,488 shortlisted) and awaited-result status. Every update is checked against official SSC / Delhi Police sources; awaited items are labelled Awaited, never shown as out.')}
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <a href="/ssc-mts" onClick={nav('ssc-mts')}

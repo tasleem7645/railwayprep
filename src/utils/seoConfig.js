@@ -872,7 +872,7 @@ export const SSC_UPDATES_SEO_ROUTES = [
     path: '/ssc-updates',
     title: 'Latest SSC Updates 2026: Delhi Police Final Result, MTS FRTA Result, JHT Result | RailwayPrep PRO',
     description:
-      'All current official SSC updates in one place, checked 21 Dec 2026: Delhi Police Constable (Exe) 2025 final result out (6,907 provisionally selected), MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL/GD/MTS results and notifications awaited.',
+      'All current official SSC updates in one place, checked 21 Dec 2026: Delhi Police Constable (Exe) 2025 final result out (6,907 provisionally selected), MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL Tier-I result and GD/MTS notifications awaited.',
     keywords: 'latest SSC updates, SSC MTS result, SSC result today, Delhi Police Constable result, SSC JHT result',
     changefreq: 'daily',
     priority: '0.95',
@@ -885,7 +885,7 @@ export const SSC_UPDATES_SEO_ROUTES = [
     lang: 'hi',
     title: 'नवीनतम SSC अपडेट 2026: MTS FRTA परिणाम, Delhi Police DV Advisory, JHT परिणाम | RailwayPrep PRO',
     description:
-      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 21 दिसंबर 2026 को जाँचे गए: Delhi Police Constable (Exe) 2025 final result जारी (6,907 provisionally selected), MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL/GD/MTS परिणाम व notification awaited।',
+      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 21 दिसंबर 2026 को जाँचे गए: Delhi Police Constable (Exe) 2025 final result जारी (6,907 provisionally selected), MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL Tier-I परिणाम व GD/MTS notification awaited।',
     keywords: 'नवीनतम SSC अपडेट, SSC MTS परिणाम, SSC परिणाम, Delhi Police Constable परिणाम',
     changefreq: 'daily',
     priority: '0.95',
@@ -1030,10 +1030,10 @@ export const SEO_ROUTES = [
     routeKey: 'home',
     path: '/',
     title: 'RailwayPrep PRO | Railway Exam CBT Mock Test Simulator & Revision Portal',
-    // Meta uses the rounded 6,500+ milestone (see SEO_TEST_COUNT_MILESTONE in
+    // Meta uses the rounded 8,000+ milestone (see SEO_TEST_COUNT_MILESTONE in
     // src/constants.js) so it stays stable while new series are added.
     description:
-      'Practice 6,500+ bilingual RRB and SSC CBT mock tests with negative marking analytics, 21,483+ solved PYQs, topic drills and NCERT Class 9-10 Science visual notes.',
+      'Practice 8,000+ bilingual RRB and SSC CBT mock tests with negative marking analytics, 21,483+ solved PYQs, topic drills and NCERT Class 9-10 Science visual notes.',
     keywords:
       'RRB ALP mock test, RRB Group D CBT test, Railway CBT simulator, RRB NTPC test series, ALP CBT 2 Part B trade mock test, NCERT science notes railway, SSC GD mock test, SSC MTS mock test, SSC answer key checker',
     changefreq: 'daily',
@@ -1044,10 +1044,10 @@ export const SEO_ROUTES = [
     routeKey: 'mock-tests',
     path: '/mock-tests',
     // Count-free stable title (SEO/CTR fix 2026-12-19): the exact count
-    // lives in the page body/H1; meta carries the rounded 6,500+ milestone.
+    // lives in the page body/H1; meta carries the rounded 8,000+ milestone.
     title: 'Railway & SSC Mock Tests 2026 — Shift 1 Free | RailwayPrep',
     description:
-      '6,500+ bilingual CBT mock tests for RRB NTPC, ALP, Group D and SSC GD, MTS, CGL, CHSL. Shift 1 free without login, Hindi + English, instant result.',
+      '8,000+ bilingual CBT mock tests for RRB NTPC, ALP, Group D and SSC GD, MTS, CGL, CHSL. Shift 1 free without login, Hindi + English, instant result.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1315,7 +1315,7 @@ export const SEO_ROUTES = [
     path: '/rrb-je-cutoff',
     title: 'RRB JE Cutoff 2026 (CEN 04/2026): Zone & Category Wise Official Cutoff With Result | RailwayPrep PRO',
     description:
-      'RRB JE CEN 04/2026 (4,487 posts) CBT-1 result is awaited; the official category-wise cutoff is published zone-wise with the result. How JE cutoff is decided, qualifying rules and free score checking — no invented cutoff numbers.',
+      'RRB JE CEN 04/2026 (4,487 posts) CBT-1 result is out RRB-wise — 13 RRBs, 42,211 shortlisted for CBT-2; official category-wise cutoff is published zone-wise with each result. Scorecard till 5 Jan 2027, CBT-2 tentative 19 Jan 2027.',
     keywords: 'RRB JE cutoff 2026, JE CBT 1 cutoff zone wise, CEN 04/2026 cutoff',
     changefreq: 'weekly', priority: '0.86', ogType: 'website', lastmod: OFFICIAL_UPDATES_VERIFIED_ISO,
   },
@@ -1333,7 +1333,7 @@ export const SEO_ROUTES = [
     path: '/daily-quiz',
     title: 'Daily Railway Quiz — 10 Bilingual Questions, Free | RailwayPrep PRO',
     description:
-      'Attempt today\'s free daily railway quiz: 10 bilingual (Hindi + English) Science, Maths, Reasoning and GK questions in 10 minutes, with solutions and a study streak.',
+      'Attempt today’s free daily railway quiz: 10 bilingual (Hindi + English) Science, Maths, Reasoning and GK questions in 10 minutes, with solutions and a study streak.',
     keywords: 'Daily railway quiz Hindi English, RRB ALP daily rapid quiz',
     changefreq: 'daily',
     priority: '0.8',
@@ -1886,9 +1886,9 @@ export const SEO_ROUTES = [
   {
     routeKey: 'guides/rrb-alp-syllabus-medical-cbat',
     path: '/guides/rrb-alp-syllabus-medical-cbat',
-    title: 'RRB ALP 2026 Syllabus, 11,127 Vacancies, A-1 Medical & CBAT Psycho Guide | RailwayPrep PRO',
+    title: 'RRB ALP 2026 Syllabus, 14,627 Vacancies, A-1 Medical & CBAT Psycho Guide | RailwayPrep PRO',
     description:
-      'Complete official breakdown of RRB ALP CEN 01/2026: 11,127 vacancies, CBT-1 & CBT-2 Part A/B pattern, 35% trade passing rule, A-1 eye medical standards, and 5 CBAT psycho batteries.',
+      'Complete official breakdown of RRB ALP CEN 01/2026: 14,627 vacancies (revised by corrigendum dated 10 November 2026), CBT-1 & CBT-2 Part A/B pattern, 35% trade passing rule, A-1 eye medical standards, and 5 CBAT psycho batteries.',
     keywords: 'RRB ALP 2026 syllabus, CEN 01/2026 vacancies, ALP A1 medical standard Annexure VIII, ALP CBAT 5 batteries',
     changefreq: 'weekly',
     priority: '0.85',

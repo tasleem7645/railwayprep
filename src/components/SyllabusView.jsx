@@ -79,7 +79,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                 Railway Recruitment: Vacancies, Selection Pipeline &amp; Official Syllabus
               </h1>
               <p className="text-[14px] sm:text-[15px] text-slate-300 mt-2.5 leading-relaxed">
-                Complete verified roadmap for RRB Technician (6,557 posts CEN 02/2026), RRB Station Master (1,215/1,265 posts CEN 08/2026), RRB ALP (11,127 posts CEN 01/2026), RRB JE (3,993 posts CEN 04/2026), NTPC Graduate (3,548 posts CEN 06/2026), NTPC UG (1,688 posts CEN 07/2026), Group D (22,195 posts CEN 09/2025), and RPF.
+                Complete verified roadmap for RRB Technician (6,557 posts CEN 02/2026), RRB Station Master (1,215/1,265 posts CEN 08/2026), RRB ALP (14,627 posts CEN 01/2026, revised), RRB JE (3,993 posts CEN 04/2026), NTPC Graduate (3,548 posts CEN 06/2026), NTPC UG (1,688 posts CEN 07/2026), Group D (22,195 posts CEN 09/2025), and RPF.
               </p>
             </div>
 

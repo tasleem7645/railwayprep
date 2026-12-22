@@ -11,7 +11,7 @@ const ZONES = [
   'ahmedabad', 'prayagraj', 'chennai', 'gorakhpur', 'guwahati',
   'patna', 'secunderabad', 'siliguri', 'thiruvananthapuram', 'bhubaneswar',
   'kolkata', 'malda', 'muzaffarpur', 'ranchi',
-  'ajmer', 'bhopal', 'bilaspur', 'mumbai', 'jammu-srinagar',
+  'ajmer', 'bhopal', 'bilaspur', 'mumbai', 'jammu-srinagar', 'chandigarh',
 ];
 
 export async function onRequest(context) {
