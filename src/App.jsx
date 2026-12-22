@@ -3556,7 +3556,8 @@ export default function App() {
                 isAuthModalOpen ||
                 _activeTab === 'pricing' ||
                 _activeTab === 'login' ||
-                _activeTab === 'signup'
+                _activeTab === 'signup' ||
+                _activeTab === 'admin'
             )}
             user={session?.user || null}
             lang={selectedLang}
