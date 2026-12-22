@@ -206,6 +206,7 @@ const DailyAffairsView = lazyWithRetry(() => import('./components/DailyAffairsVi
 const ChallengeQuestionModal = lazyWithRetry(() => import('./components/ChallengeQuestionModal'), lazy);
 const RrbZonePageView = lazyWithRetry(() => import('./components/RrbZonePageView'), lazy);
 const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView'), lazy);
+const AeoAnswerBlock = lazyWithRetry(() => import('./components/AeoAnswerBlock'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
 const LatestRailwayUpdatesView = lazyWithRetry(() => import('./components/LatestRailwayUpdatesView'), lazy);
@@ -2684,6 +2685,7 @@ export default function App() {
           )}
           {isExamLandingRoute(activeTab) && (
             <>
+              <AeoAnswerBlock routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <ExamLandingView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />

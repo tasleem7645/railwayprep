@@ -1,29 +1,8 @@
+import { HOME_FAQS } from '../data/aeoAnswerData';
 import React from 'react';
 import { ChevronDown, HelpCircle, ShieldCheck } from 'lucide-react';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
-const HOME_FAQS = [
-  {
-    q: 'क्या RailwayPrep PRO पर Shift-1 मॉक टेस्ट और NCERT नोट्स बिना लॉग-इन के फ्री हैं?',
-    a: 'हाँ। प्रत्येक रेलवे परीक्षा (RRB ALP, NTPC Graduate, NTPC UG, Group D व Technician Grade III) का Shift-1 पेपर बिना लॉग-इन के बिल्कुल फ्री है। साथ ही NCERT Class 9 व 10 विज्ञान के सभी टेक्स्ट नोट्स व Daily Rapid Quiz हमेशा 100% फ्री हैं।',
-  },
-  {
-    q: 'Shifts 2 & 3 और बाकी 8,300+ (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF) CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
-    a: `मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 8,300+ टेस्ट (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF), 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs आप सीमित ऑफर में Pay ₹49 / 18 Months (base ₹${MONETIZATION_CONFIG.payments.passProPrice}) में ले सकते हैं और प्रति मित्र रेफ़रल +₹40 (अधिकतम 5 मित्र) कमा सकते हैं।`,
-  },
-  {
-    q: 'क्या सभी प्रश्न हिंदी और English (Bilingual) दोनों भाषाओं में उपलब्ध हैं?',
-    a: 'जी हाँ। हमारा TCS iON पैटर्न CBT सिम्युलेटर व 21,483+ PYQ बैंक पूरी तरह द्विभाषी (हिंदी + English) है — आप परीक्षा के दौरान किसी भी प्रश्न पर एक क्लिक में भाषा बदल सकते हैं।',
-  },
-  {
-    q: 'गलती डायरी (Mistake Notebook) और Spaced Repetition परीक्षा में कैसे मदद करता है?',
-    a: 'मॉक टेस्ट में आपसे जो भी प्रश्न गलत होते हैं, वे स्वतः विषय-वार गलती डायरी में सेव हो जाते हैं। Spaced Repetition (Day 1 -> Day 3 -> Day 7 -> Day 21) के आधार पर आप उन कमजोर टॉपिक्स का मिनी CBT Re-Test देकर अपनी नेगेटिव मार्किंग कम कर सकते हैं।',
-  },
-  {
-    q: 'नए RRB नोटिस, Admit Card और Free Revision PDFs Telegram पर कैसे पाएँ?',
-    a: 'सभी 21 क्षेत्रीय RRBs के आधिकारिक PDF नोटिस (Page-1 प्रीव्यू सहित) @RRB_Alerts_Official पर और रोज़ाना फ्री क्विज़, फॉर्मूला कार्ड्स व Lead-Magnet PDF पैक्स @RailwayPrep_Official / @RailwayPrepOfficialBot (/notes) पर उपलब्ध हैं।',
-  },
-];
 
 export default function HomeFaqSection({ onOpenRoute }) {
   return (

@@ -1,4 +1,5 @@
 // Static SEO data extracted from generate-seo-pages.mjs (push size limit).
+import { NEW_RAILWAY_HUBS } from '../src/data/aeoAnswerData.js';
 export const ZONE_SEO_CUTOFF_TRACKS = [
   { id: 'alp_cbt1', label: 'RRB ALP CBT-1', test: { title: 'RRB ALP CBT-1', maxMarks: 75 } },
   { id: 'alp_cbt2_a', label: 'RRB ALP CBT-2 Part A', test: { title: 'RRB ALP CBT-2 Part A', maxMarks: 100 } },
@@ -1195,3 +1196,23 @@ export const CUTOFF_STATIC_PAGES = {
 };
 
 // Zone FAQs mirror buildZoneFaqs in RrbZonePageView.jsx verbatim.
+
+// Batch 3: the 4 Railway exam hubs that had no landing page before
+// (Paramedical / Station Master / Ministerial / Section Controller).
+// Content is shared with the React view via src/data/aeoAnswerData.js.
+for (const [routeKey, hub] of Object.entries(NEW_RAILWAY_HUBS)) {
+  EXAM_LANDING_STATIC[routeKey] = {
+    board: 'rrb',
+    crumb: hub.crumb,
+    heading: hub.heading,
+    syllabusIds: hub.syllabusIds,
+    mockLinks: hub.mockLinks,
+    guide: hub.guide,
+    answerKey: hub.answerKey,
+    otherExam: hub.otherExam,
+    patternTitle: hub.patternTitle,
+    patternNote: hub.patternNote,
+    patternRows: hub.patternRows,
+    faqs: hub.faqs,
+  };
+}
