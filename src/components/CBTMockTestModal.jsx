@@ -1195,7 +1195,7 @@ export default function CBTMockTestModal({
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-clip shrink-0">
+            <div className="w-full max-w-4xl mx-auto min-w-0 overflow-x-hidden shrink-0">
               {/* SUBHEADER: Question X of Y | Timer | +1 -0.33 | View in Language | Report | Bookmark */}
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-3 text-xs">
                 <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -1279,7 +1279,7 @@ export default function CBTMockTestModal({
               </div>
 
               {/* STRICT SINGLE-LANGUAGE QUESTION CONTENT */}
-              <div className="mb-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] dark:shadow-none p-4 sm:p-6 min-w-0 max-w-full overflow-x-clip break-words [overflow-wrap:anywhere]">
+              <div className="mb-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_8px_30px_rgba(16,42,67,0.05)] dark:shadow-none p-4 sm:p-6 min-w-0 break-words [overflow-wrap:anywhere]">
                 <QuestionContentRenderer
                   text={currentQ.question[currentQLang] || currentQ.question['en'] || currentQ.question['hi']}
                   image={getQuestionImage(currentQ, currentQLang)}
@@ -1299,7 +1299,7 @@ export default function CBTMockTestModal({
                       key={optIdx}
                       onClick={() => handleSelectOption(optIdx)}
                       aria-pressed={isSelected}
-                      className={`w-full max-w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[58px] sm:min-h-[64px] min-w-0 overflow-x-clip ${
+                      className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-colors cursor-pointer flex items-center gap-3.5 select-none min-h-[58px] sm:min-h-[64px] min-w-0 ${
                         isSelected
                           ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/15 border-[#EA580C] text-[#102A43] dark:text-white'
                           : 'bg-white dark:bg-[#141822] border-[#D7E2EE] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F5F8FC] dark:hover:bg-[#1B2230] hover:border-[#B9C9DA] dark:hover:border-[#364156]'
@@ -1320,7 +1320,7 @@ export default function CBTMockTestModal({
               </div>
 
               {/* UNCLIPPED CONFIDENCE BAR */}
-              <div data-no-swipe className="mt-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 min-w-0 max-w-full overflow-x-clip">
+              <div data-no-swipe className="mt-3.5 bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <span className="text-xs sm:text-sm font-semibold text-[#5B6B7C] dark:text-[#94A3B8]">Confidence</span>
                 <div className="inline-flex rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] p-1" role="group" aria-label="Mark confidence for this question">
                   <button
