@@ -17,11 +17,18 @@ stamp = now.strftime("%Y-%m-%d-%H%M")
 dump = f"/tmp/railwayprep-{stamp}.dump"
 enc = dump + ".enc"
 
-subprocess.run(["pg_dump", os.environ["SUPABASE_DB_URL"], "-Fc",
-                "-n", "public", "-n", "auth", "-f", dump], check=True)
+db_url = os.environ["SUPABASE_DB_URL"].strip()
+print("stage: pg_dump start", flush=True)
+r = subprocess.run(["pg_dump", db_url, "-Fc", "-n", "public", "-n", "auth", "-f", dump],
+                   capture_output=True, text=True)
+if r.returncode:
+    # stderr me host/user aa sakta hai, password kabhi nahi (URL print nahi karte)
+    print("pg_dump failed:", r.stderr.strip()[-500:], flush=True)
+    raise SystemExit(1)
+print("stage: pg_dump done", os.path.getsize(dump), "bytes", flush=True)
 
 import psycopg2
-conn = psycopg2.connect(os.environ["SUPABASE_DB_URL"]); cur = conn.cursor()
+conn = psycopg2.connect(db_url); cur = conn.cursor()
 counts = {}
 for schema, table in [("auth", "users"), ("public", "profiles"),
                       ("public", "pass_pro_payments"), ("public", "test_attempts")]:
@@ -44,8 +51,9 @@ print("backup ready", stamp, counts, manifest["encrypted_bytes"], "bytes")
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+print("stage: drive upload start", flush=True)
 creds = service_account.Credentials.from_service_account_info(
-    json.loads(os.environ["DRIVE_SA_JSON"]),
+    json.loads(os.environ["DRIVE_SA_JSON"].strip()),
     scopes=["https://www.googleapis.com/auth/drive"])
 drive = build("drive", "v3", credentials=creds)
 folder = os.environ["DRIVE_BACKUP_FOLDER_ID"]
@@ -81,3 +89,4 @@ for f in files:
             drive.files().delete(fileId=m["id"]).execute()
         print("retention deleted", f["name"])
 print("retention done, kept", len(keep), "of", len(files), "nightly backups")
+
