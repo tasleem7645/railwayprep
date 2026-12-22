@@ -20,6 +20,7 @@ import {
   isStudyPlanRoute,
   extractStudyPlanSlug,
   getHreflangAlternates,
+  getInternalLinkGroups,
   isHindiRoute,
   SEO_ROUTES,
   SITE_ORIGIN,
@@ -155,8 +156,9 @@ function renderGuideSectionsHtml(sections = []) {
     .join('\n');
 }
 
-function buildStaticNavAndFooterHtml(meta) {
-  const navLinks = [
+function buildStaticNavAndFooterHtml(meta, route = {}) {
+  const hi = String(route.routeKey || '').startsWith('hi/') || route.routeKey === 'hi';
+  let navLinks = [
     { href: '/', label: 'Home' },
     { href: '/mock-tests', label: 'Test Series' },
     { href: '/pyq-explorer', label: 'Railway PYQ Bank' },
@@ -169,7 +171,7 @@ function buildStaticNavAndFooterHtml(meta) {
   ];
   // Railway and SSC are separate boards: separate labelled nav groups,
   // never one mixed exam list.
-  const navGroups = [
+  let navGroups = [
     {
       label: 'Railway Exams',
       links: [
@@ -213,7 +215,7 @@ function buildStaticNavAndFooterHtml(meta) {
     },
   ];
 
-  const footerLinks = [
+  let footerLinks = [
     { href: '/about-us', label: 'About Us' },
     { href: '/pricing', label: 'Pricing' },
     { href: '/privacy-policy', label: 'Privacy Policy' },
@@ -222,7 +224,77 @@ function buildStaticNavAndFooterHtml(meta) {
     { href: '/shipping-policy', label: 'Digital Delivery Policy' },
     { href: '/disclaimer', label: 'Disclaimer' },
     { href: '/contact-us', label: 'Contact Us' },
+    { href: '/dmca-policy', label: 'DMCA & Copyright' },
+    { href: '/contribute', label: 'Contribute & Earn Points' },
+    { href: '/open-question-bank', label: 'Open Question Bank' },
+    { href: '/current-affairs', label: 'Current Affairs' },
   ];
+
+  if (hi) {
+    // Hindi pages get Hindi nav/footer pointing at Hindi pages (Batch 2).
+    navLinks = [
+      { href: '/hi', label: 'होम' },
+      { href: '/mock-tests', label: 'टेस्ट सीरीज़' },
+      { href: '/pyq-explorer', label: 'रेलवे PYQ बैंक' },
+      { href: '/notes', label: 'NCERT विज्ञान नोट्स' },
+      { href: '/hi/daily-quiz', label: 'डेली क्विज़' },
+      { href: '/hi/current-affairs', label: 'करंट अफेयर्स' },
+      { href: '/hi/railway-updates', label: 'रेलवे अपडेट' },
+      { href: '/hi/ssc-updates', label: 'SSC अपडेट' },
+      { href: '/tools', label: 'टूल' },
+      { href: '/', label: 'Read in English' },
+    ];
+    navGroups = [
+      {
+        label: 'रेलवे परीक्षा',
+        links: [
+          { href: '/rrb', label: '21 RRB ज़ोन' },
+          { href: '/hi/rrb-ntpc', label: 'RRB NTPC' },
+          { href: '/hi/rrb-alp', label: 'RRB ALP' },
+          { href: '/hi/rrb-group-d', label: 'RRB Group D' },
+          { href: '/hi/rrb-technician', label: 'RRB Technician' },
+          { href: '/hi/rrb-je', label: 'RRB JE' },
+          { href: '/hi/rrb-rpf', label: 'RPF SI व कांस्टेबल' },
+          { href: '/hi/study-plan/rrb-ntpc', label: 'NTPC स्टडी प्लान' },
+          { href: '/hi/study-plan/rrb-alp', label: 'ALP स्टडी प्लान' },
+        ],
+      },
+      {
+        label: 'SSC परीक्षा (अलग बोर्ड)',
+        links: [
+          { href: '/hi/ssc-gd', label: 'SSC GD कांस्टेबल' },
+          { href: '/hi/ssc-mts', label: 'SSC MTS व हवलदार' },
+          { href: '/hi/ssc-cgl-tier-1', label: 'SSC CGL Tier-I' },
+          { href: '/hi/ssc-cgl-tier-2', label: 'SSC CGL Tier-II' },
+          { href: '/hi/ssc-chsl', label: 'SSC CHSL' },
+          { href: '/hi/ssc-delhi-police-constable', label: 'SSC Delhi Police कांस्टेबल' },
+          { href: '/hi/ssc-selection-post', label: 'SSC Selection Post' },
+          { href: '/hi/ssc-stenographer', label: 'SSC Stenographer' },
+          { href: '/hi/ssc-je', label: 'SSC JE' },
+          { href: '/hi/ssc-jht', label: 'SSC JHT' },
+          { href: '/hi/ssc-mts-result', label: 'SSC MTS परिणाम' },
+          { href: '/hi/ssc-delhi-police-constable-result', label: 'Delhi Police परिणाम' },
+          { href: '/hi/ssc-jht-result', label: 'SSC JHT परिणाम' },
+        ],
+      },
+    ];
+    footerLinks = [
+      { href: '/hi', label: 'हिंदी होम' },
+      { href: '/hi/railway-updates', label: 'नवीनतम रेलवे अपडेट' },
+      { href: '/hi/ssc-updates', label: 'नवीनतम SSC अपडेट' },
+      { href: '/hi/daily-quiz', label: 'डेली क्विज़' },
+      { href: '/hi/current-affairs', label: 'करंट अफेयर्स' },
+      { href: '/hi/contribute', label: 'योगदान करें' },
+      { href: '/hi/open-question-bank', label: 'खुला प्रश्न बैंक' },
+      { href: '/about-us', label: 'हमारे बारे में' },
+      { href: '/pricing', label: 'Pass Pro मूल्य' },
+      { href: '/privacy-policy', label: 'गोपनीयता नीति' },
+      { href: '/terms-and-conditions', label: 'नियम व शर्तें' },
+      { href: '/dmca-policy', label: 'DMCA व कॉपीराइट' },
+      { href: '/contact-us', label: 'संपर्क करें' },
+      { href: '/', label: 'Read in English' },
+    ];
+  }
 
   return {
     header: `<header style="padding:16px 20px;border-bottom:1px solid #1e293b;background:#102A43;">
@@ -427,8 +499,23 @@ function officialUpdateStaticHtml(update, hi = false) {
         </section>`;
 }
 
+
+// Contextual internal-link tiles (SEO Batch 2) — same groups the SPA shows
+// (getInternalLinkGroups in seoConfig), rendered into static HTML so
+// crawlers/AI assistants get the full link graph without JavaScript.
+function buildInternalLinksHtml(route) {
+  const groups = getInternalLinkGroups(route.routeKey);
+  if (!groups.length) return '';
+  const hi = String(route.routeKey || '').startsWith('hi/') || route.routeKey === 'hi';
+  return `<section aria-label="${hi ? 'संबंधित पृष्ठ' : 'Related pages'}" style="margin-top:28px;background:#ffffff;border:1px solid #DFE3E8;border-radius:8px;padding:20px 24px;">
+    <h2 style="color:#102A43;margin-top:0;font-size:20px;">${hi ? 'और देखें' : 'Explore more'}</h2>
+    ${groups.map((g) => `<h3 style="color:#102A43;margin:16px 0 8px;font-size:15px;">${escapeHtml(g.label)}</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">${g.links.map((l) => `<a href="${escapeHtml(l.href)}" style="display:inline-block;padding:8px 14px;border:1px solid #C3CCD4;border-radius:999px;background:#F7F9FB;color:#1D6FB8;font-size:13px;font-weight:600;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}</div>`).join('')}
+  </section>`;
+}
+
 function buildStaticBodyHtml(route, policies, meta, extra = {}) {
-  const { header, footer } = buildStaticNavAndFooterHtml(meta);
+  const { header, footer } = buildStaticNavAndFooterHtml(meta, route);
   let mainInner = '';
 
   if (LEGAL_PAGE_KEYS.includes(route.routeKey)) {
@@ -2067,6 +2154,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
   return `${header}
   <main style="max-width:960px;margin:0 auto;padding:32px 20px;color:#1C2733;line-height:1.6;">
     ${mainInner}
+    ${buildInternalLinksHtml(route)}
   </main>
   ${footer}`;
 }
