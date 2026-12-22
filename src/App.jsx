@@ -3409,7 +3409,7 @@ export default function App() {
         {testResult && (
           <TestResultModal
             result={testResult}
-            defaultLang={selectedLang}
+            defaultLang={testResult.lang || selectedLang}
             user={session?.user || null}
             profile={profile}
             hasPassPro={hasPassPro}
