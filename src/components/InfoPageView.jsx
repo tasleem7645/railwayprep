@@ -34,17 +34,17 @@ export default function InfoPageView({ routeKey = '', onNavigateTab }) {
             {page.answer}
           </p>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[320px] text-[13.5px] sm:text-[14px] border-collapse">
+            <table className="w-full text-[13px] sm:text-[14px] border-collapse">
               <caption className="text-left font-bold text-[#111827] dark:text-[#F8FAFC] pb-2">
                 Key facts
               </caption>
               <tbody>
                 {page.facts.map(([label, value]) => (
                   <tr key={label} className="border-t border-[#E5E7EB] dark:border-[#334155]">
-                    <th scope="row" className="py-2 pr-3 text-left align-top font-semibold text-[#111827] dark:text-[#F8FAFC] w-36 sm:w-52">
+                    <th scope="row" className="py-2 pr-3 text-left align-top font-semibold text-[#111827] dark:text-[#F8FAFC] w-28 sm:w-52">
                       {label}
                     </th>
-                    <td className="py-2 text-[#475569] dark:text-[#CBD5E1]">{value}</td>
+                    <td className="py-2 break-words text-[#475569] dark:text-[#CBD5E1]">{value}</td>
                   </tr>
                 ))}
               </tbody>
@@ -99,11 +99,11 @@ export default function InfoPageView({ routeKey = '', onNavigateTab }) {
             )}
             {section.table && (
               <div className="mt-3 overflow-x-auto">
-                <table className="w-full min-w-[420px] text-[13.5px] sm:text-[14px] border-collapse">
+                <table className="w-full min-w-[300px] text-[13px] sm:text-[14px] border-collapse">
                   <thead>
                     <tr>
                       {section.table.columns.map((c) => (
-                        <th key={c} scope="col" className="py-2 pr-3 text-left font-bold text-[#111827] dark:text-[#F8FAFC] border-b-2 border-[#E5E7EB] dark:border-[#334155]">
+                        <th key={c} scope="col" className="py-2 pr-2 text-left font-bold break-words text-[#111827] dark:text-[#F8FAFC] border-b-2 border-[#E5E7EB] dark:border-[#334155]">
                           {c}
                         </th>
                       ))}
@@ -113,7 +113,7 @@ export default function InfoPageView({ routeKey = '', onNavigateTab }) {
                     {section.table.rows.map((row, i) => (
                       <tr key={i} className="border-t border-[#E5E7EB] dark:border-[#252B3B]">
                         {row.map((cell, j) => (
-                          <td key={j} className="py-2 pr-3 align-top text-[#334155] dark:text-[#CBD5E1]">
+                          <td key={j} className="py-2 pr-2 align-top break-words text-[#334155] dark:text-[#CBD5E1]">
                             {/^\//.test(String(cell)) ? (
                               <a href={cell} onClick={nav(cell.replace(/^\//, ''))} className="font-semibold text-[#1D6FB8] dark:text-[#7DD3FC] underline">
                                 Open page
