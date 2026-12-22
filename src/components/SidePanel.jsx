@@ -746,23 +746,9 @@ export default function SidePanel({
   );
 
   if (isDesktop) {
-    if (!open) {
-      return (
-        <button
-          type="button"
-          onClick={onOpenDesktop}
-          aria-label="Open menu sidebar slider"
-          title="Open navigation menu"
-          className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 w-11 xl:w-12 min-h-[120px] py-3.5 px-1.5 flex-col items-center justify-center gap-1.5 rounded-r-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-l-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[6px_6px_22px_rgba(15,23,42,0.35)] cursor-pointer transition-all print:hidden"
-        >
-          <Menu className="w-5 h-5 text-white rp-keep-white shrink-0" aria-hidden="true" />
-          <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" aria-hidden="true" />
-          <span className="text-[11px] font-black tracking-[0.18em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
-            MENU
-          </span>
-        </button>
-      );
-    }
+    // Closed: render nothing. The header hamburger is the one menu
+    // entry point (no vertical edge tab over the content).
+    if (!open) return null;
 
     return (
       <aside
@@ -770,18 +756,6 @@ export default function SidePanel({
         className="rp-desktop-sidebar hidden lg:flex sticky top-0 h-screen w-[252px] shrink-0 flex-col print:hidden"
       >
         {panelBody}
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Collapse menu sidebar slider"
-          title="Collapse navigation menu"
-          className="hidden lg:flex absolute -right-11 top-1/2 -translate-y-1/2 z-30 w-11 h-24 rounded-r-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-l-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[6px_6px_20px_rgba(15,23,42,0.32)] flex-col items-center justify-center gap-1 cursor-pointer transition-all"
-        >
-          <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" aria-hidden="true" />
-          <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
-            HIDE
-          </span>
-        </button>
       </aside>
     );
   }

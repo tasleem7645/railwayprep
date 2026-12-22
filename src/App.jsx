@@ -2611,20 +2611,6 @@ export default function App() {
             onLogout={handleLogout}
           />
         </Suspense>
-      ) : !activeTest ? (
-        <button
-          type="button"
-          onClick={() => setDesktopSidebarOpen(true)}
-          aria-label="Open menu sidebar slider"
-          title="Open navigation menu"
-          className="hidden lg:flex fixed left-0 top-1/2 -translate-y-1/2 z-30 w-11 xl:w-12 min-h-[120px] py-3.5 px-1.5 flex-col items-center justify-center gap-1.5 rounded-r-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-l-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[6px_6px_22px_rgba(15,23,42,0.35)] cursor-pointer transition-all print:hidden"
-        >
-          <svg className="w-5 h-5 text-white rp-keep-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-          <svg className="w-5 h-5 text-[#FB923C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-          <span className="text-[11px] font-black tracking-[0.18em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
-            MENU
-          </span>
-        </button>
       ) : null}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
       {/* Top Navigation */}
