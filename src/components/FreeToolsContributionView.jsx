@@ -4,6 +4,7 @@ import { RRB_ZONE_SEO_ENTRIES } from '../data/seoExpansionData';
 import { supabase } from '../lib/supabaseClient';
 import SscJhtDescriptiveToolView from './SscJhtDescriptiveToolView';
 import SscDpHcSkillToolView from './SscDpHcSkillToolView';
+import ToolSeoSection from './ToolSeoSection';
 
 const UPDATED = '11 December 2026';
 export const FREE_TOOL_KEYS = [
@@ -688,5 +689,6 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
     {key==='tools/ssc-dp-head-constable-skill-test' && <SscDpHcSkillToolView onBack={() => nav('ssc-delhi-police-head-constable')} />}
     {key==='contribute' && <Contribute lang={lang} nav={nav} onOpenAuth={onOpenAuth} />}
     {key==='open-question-bank' && <OpenBank lang={lang} nav={nav} />}
+    <ToolSeoSection routeKey={routeKey} />
   </main>;
 }

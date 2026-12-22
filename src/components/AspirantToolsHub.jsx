@@ -13,6 +13,7 @@ import { trackEvent } from '../utils/googleServices';
 import { lazyWithRetry } from '../utils/chunkRecovery';
 import { PYQ_COUNT_LABEL } from '../constants';
 import DailyCrossPromoStrip from './DailyCrossPromoStrip';
+import ToolSeoSection from './ToolSeoSection';
 import { getLightCardBadgeClass } from '../utils/promoBadges';
 
 const CbatPsychoSimulator = lazyWithRetry(() => import('./CbatPsychoSimulator'), lazy);
@@ -1157,6 +1158,7 @@ export default function AspirantToolsHub({
                 </section>
               ))}
             </div>
+            <ToolSeoSection routeKey={initialRouteKey} />
           </>
         )}
 
@@ -1231,6 +1233,7 @@ export default function AspirantToolsHub({
               {/* Right Active Tool Canvas */}
               <div className="space-y-5 min-w-0">
                 {renderActiveToolBody()}
+                <ToolSeoSection routeKey={initialRouteKey} />
               </div>
             </div>
           </div>

@@ -199,6 +199,7 @@ const LegalCompliancePage = lazyWithRetry(() => import('./components/LegalCompli
 const SupportHubView = lazyWithRetry(() => import('./components/SupportHubView'), lazy);
 const PricingPageView = lazyWithRetry(() => import('./components/PricingPageView'), lazy);
 const TestSeriesExplorer = lazyWithRetry(() => import('./components/TestSeriesExplorer'), lazy);
+const MockTestsFaqSection = lazyWithRetry(() => import('./components/MockTestsFaqSection'), lazy);
 const PYQExplorerView = lazyWithRetry(() => import('./components/PYQExplorerView'), lazy);
 const StudyGuidesView = lazyWithRetry(() => import('./components/StudyGuidesView'), lazy);
 const FreePdfHubView = lazyWithRetry(() => import('./components/FreePdfHubView'), lazy);
@@ -2877,6 +2878,7 @@ export default function App() {
             <ShiftQuestionsView profile={profile} onOpenAuth={() => openAuthPrompt('')} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
+            <>
             <TestSeriesExplorer
               railwayTests={railwayTests}
               examPreferences={examPreferences}
@@ -2917,6 +2919,10 @@ export default function App() {
               lang={selectedLang}
               onNavigateTab={handleNavigateFromFooter}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+              <MockTestsFaqSection />
+            </div>
+            </>
           )}
 
           {activeTab === 'pyq-explorer' && (

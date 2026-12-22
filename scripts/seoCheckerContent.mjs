@@ -50,6 +50,8 @@ import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInf
 import { getOfficialUpdate, LATEST_OFFICIAL_UPDATES } from '../src/data/officialUpdates.js';
 import { getSscUpdate, LATEST_SSC_UPDATES } from '../src/data/sscUpdates.js';
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
+import { getToolSeoContent } from '../src/data/toolSeoContent.js';
+import { MOCK_TESTS_FAQS } from '../src/data/aeoAnswerData.js';
 import { MATHS_CHAPTER_CATALOG } from '../src/data/maths/mathsCatalog.js';
 import { NCERT_CHAPTER_CATALOG } from '../src/data/ncert/ncertCatalog.js';
 import {
@@ -238,6 +240,10 @@ export const CHECKER_BOARD_LABELS = {
 };
 const CHECKER_BOARD_ORDER = ['rrb', 'ssc', 'up-police', 'ctet', 'banking', 'upsc', 'state', 'other'];
 export function relatedCheckerLinksHtml(route) {
+  // SEO Batch 4: same-board related links only, titles without the long
+  // descriptions. The old all-boards full list repeated ~1,500 identical
+  // words on every tool page (similarity ~0.97) and mixed boards.
+  // Full directory stays on /tools; Batch 2 link tiles keep orphan 0.
   const board = checkerBoardOf(route.routeKey);
   const seen = new Set([route.path]);
   const dedupe = (list) => list.filter((t) => {
@@ -245,16 +251,14 @@ export function relatedCheckerLinksHtml(route) {
     seen.add(t.path);
     return true;
   });
-  const answerKeyTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key'));
-  const otherTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key'));
-  const item = (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#5eead4;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a> — ${escapeHtml(t.description)}</li>`;
-  // Current board first, then every other board under its own label —
-  // boards are never mixed into one unlabelled list.
-  const orderedBoards = [board, ...CHECKER_BOARD_ORDER.filter((b) => b !== board)];
-  const groups = orderedBoards
-    .map((b) => ({ label: CHECKER_BOARD_LABELS[b] || CHECKER_BOARD_LABELS.other, tools: answerKeyTools.filter((t) => checkerBoardOf(t.routeKey) === b) }))
-    .filter((g) => g.tools.length);
+  const sameBoard = (t) => checkerBoardOf(t.routeKey) === board;
+  const answerKeyTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab === 'answer-key' && sameBoard(t))).slice(0, 10);
+  const otherTools = dedupe(TOOL_SUBROUTES.filter((t) => t.subTab !== 'answer-key' && sameBoard(t))).slice(0, 8);
+  const item = (t) => `<li><a href="${escapeHtml(t.path)}" style="color:#1D6FB8;">${escapeHtml(t.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', ''))}</a></li>`;
+  const groups = [];
+  if (answerKeyTools.length) groups.push({ label: CHECKER_BOARD_LABELS[board] || CHECKER_BOARD_LABELS.other, tools: answerKeyTools });
   if (otherTools.length) groups.push({ label: 'More Free Tools', tools: otherTools });
+  if (!groups.length) return '';
   return `
       <section style="margin-top:24px;">
         <h2>Related Answer Key Checkers &amp; Free Tools</h2>
@@ -262,6 +266,7 @@ export function relatedCheckerLinksHtml(route) {
         <ul>
           ${g.tools.map(item).join('\n')}
         </ul>`).join('\n')}
+        <p><a href="/tools" style="color:#1D6FB8;">All free tools and answer-key checkers</a></p>
       </section>`;
 }
 
@@ -315,12 +320,28 @@ export function buildStructuredData(route, meta, extra = {}) {
       url: SITE_ORIGIN,
       description:
         'Unlimited access to 8,300+ bilingual RRB ALP, NTPC, Group D, Technician, ITI Trade & SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post CBT mock tests, 21,483+ solved PYQs, 26 NCERT interactive science labs, and solved PDF exports.',
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'INR',
-        price: '49',
-        url: `${SITE_ORIGIN}/pricing`,
-      },
+      // No priceValidUntil: there is no fixed offer end date, and schema
+      // must not invent one. Duration is stated in name/description.
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'RailwayPrep Pass Pro — 18 months',
+          description: 'Pay ₹49 for 18 months (547 days) of full access: base ₹99 with ₹40 Study Wallet + ₹10 auto gift applied. One-time payment, no auto-debit.',
+          priceCurrency: 'INR',
+          price: '49',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE_ORIGIN}/pricing`,
+        },
+        {
+          '@type': 'Offer',
+          name: 'RailwayPrep Maha Pack VIP — 18 months',
+          description: 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs for 18 months.',
+          priceCurrency: 'INR',
+          price: '149',
+          availability: 'https://schema.org/InStock',
+          url: `${SITE_ORIGIN}/pricing`,
+        },
+      ],
     });
   }
 
@@ -690,6 +711,42 @@ export function buildStructuredData(route, meta, extra = {}) {
         schemas.push(buildFaqPageSchema(checkerContent.faqs));
       } else schemas.push(buildFaqPageSchema(RRB_CHECKER_FAQS));
     }
+    // Topical tool FAQs (SEO Batch 4): same shared source as visible
+    // React section + static HTML, so schema matches visible text.
+    const toolSeo = getToolSeoContent(route.routeKey);
+    if (toolSeo?.faqs?.length) schemas.push(buildFaqPageSchema(toolSeo.faqs));
+  }
+
+  // Hindi SSC skill tools live outside isToolRoute; their FAQ schema
+  // still comes from the same shared topical content.
+  if (route.routeKey.startsWith('hi/tools/')) {
+    const toolSeo = getToolSeoContent(route.routeKey);
+    if (toolSeo?.faqs?.length) schemas.push(buildFaqPageSchema(toolSeo.faqs));
+  }
+
+  if (route.routeKey === 'mock-tests') {
+    schemas.push(buildFaqPageSchema(MOCK_TESTS_FAQS));
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'RailwayPrep mock test series by exam',
+      itemListElement: [
+        ['RRB NTPC mock tests', '/rrb-ntpc'],
+        ['RRB ALP mock tests', '/rrb-alp'],
+        ['RRB Group D mock tests', '/rrb-group-d'],
+        ['RRB Technician mock tests', '/rrb-technician'],
+        ['RRB JE mock tests', '/rrb-je'],
+        ['SSC GD mock tests', '/ssc-gd'],
+        ['SSC MTS mock tests', '/ssc-mts'],
+        ['SSC CGL mock tests', '/ssc-cgl-tier-1'],
+        ['SSC CHSL mock tests', '/ssc-chsl'],
+      ].map(([name, path], i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        url: `${SITE_ORIGIN}${path}`,
+      })),
+    });
   }
 
   return schemas
