@@ -278,7 +278,7 @@ export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONF
   const list = MONETIZATION_CONFIG.payments.coupons || [];
   const hit = list.find((c) => c.active !== false && String(c.code || '').toUpperCase() === cleanCode);
   if (!hit) {
-    return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'Invalid ya expired promo code.' };
+    return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'Invalid or expired promo code.' };
   }
   const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 29)));
   const finalPrice = Math.max(29, base - discountInr);

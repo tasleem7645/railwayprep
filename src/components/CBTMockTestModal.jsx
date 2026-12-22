@@ -13,6 +13,13 @@ import { enableExamWakeLock, releaseExamWakeLock, triggerNativeHaptic } from '..
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { computeTestScore } from '../utils/testScoring';
 
+// Display negative marking the way the exam states it: RRB's one-third
+// deduction reads "-1/3", not "-0.33". Other values keep their number.
+const formatNegMarks = (v) => {
+  const n = Number(v ?? 0.33);
+  return Math.abs(n - 1 / 3) < 0.01 ? '1/3' : n;
+};
+
 export default function CBTMockTestModal({
   test,
   onClose,
@@ -768,7 +775,7 @@ export default function CBTMockTestModal({
 
       {/* Section name + progress */}
       <div className="shrink-0">
-        <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
+        <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] break-words leading-snug">
           {isSectionalTest
             ? `${sectionRanges[sectionIdx].section} (current section)`
             : activeSectionFilter === 'All Sections'
@@ -944,7 +951,7 @@ export default function CBTMockTestModal({
                   ) : isChsl ? (
                     <>SSC CHSL Tier-I marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+2</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-0.50</strong> for each wrong answer. Tier-I is <strong>shortlisting only</strong> — final merit is decided in Tier-II (360 marks), with Computer Knowledge and Typing/Skill qualifying separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English.{sectionTimers ? <> <strong>Sectional timer (2026 pattern):</strong> English 15, General Intelligence 15, Quantitative Aptitude 15, General Awareness 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
                   ) : isCgl ? (
-                    <>SSC CGL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks}</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> for each wrong answer. Paper-I merit is <strong>390</strong> (Section-I 180 + Section-II 210); Computer Knowledge is <strong>qualifying only</strong> and every section must be qualified separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English. DEST is a separate qualifying typing test.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
+                    <>SSC CGL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks}</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-{formatNegMarks(negMarks)}</strong> for each wrong answer. Paper-I merit is <strong>390</strong> (Section-I 180 + Section-II 210); Computer Knowledge is <strong>qualifying only</strong> and every section must be qualified separately. The English section is in English only, like the real exam; other sections can be switched between Hindi and English. DEST is a separate qualifying typing test.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
                   ) : isSelectionPost ? (
                     <>SSC Selection Post marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+2</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-0.50</strong> for each wrong answer. Part-A General Intelligence 25, Part-B General Awareness 25, Part-C Quantitative Aptitude 25, Part-D English Language 25 — 100 questions, 200 marks, 60 minutes. Part-D is in English only, like the real exam; other parts can be switched between Hindi and English.{sectionTimers ? <> <strong>Sectional timer (current pattern):</strong> 15 minutes per part — each part locks when its time ends and unused time does not carry forward. Phase-13 itself had a single 60-minute timer; this is the present pattern from Phase-14 onwards.</> : null}</>
                   ) : isSscJeCivil ? (
@@ -957,7 +964,7 @@ export default function CBTMockTestModal({
                     <>Session-I (Maths + Reasoning) is <strong>qualifying only — +3 for correct, no negative marking</strong>. Session-II (General Awareness + English) decides merit — <strong className="text-[#16A34A] dark:text-[#4ADE80]">+3</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-1</strong> for each wrong answer. The English section is in English only, like the real exam; other sections can be switched between Hindi and English.</>
                   ) : (
                     <>You will be awarded <strong className="text-[#16A34A] dark:text-[#4ADE80]">+{posMarks} mark</strong> for each correct answer and{' '}
-                    <strong className="text-[#DC2626] dark:text-[#F87171]">-{negMarks}</strong> will be deducted for each wrong answer.</>
+                    <strong className="text-[#DC2626] dark:text-[#F87171]">-{formatNegMarks(negMarks)}</strong> will be deducted for each wrong answer.</>
                   )}
                 </span>
               </div>
@@ -1278,7 +1285,7 @@ export default function CBTMockTestModal({
                       +{test.positiveMarks}
                     </span>
                     <span className="min-w-[46px] text-center px-2 py-0.5 rounded-full bg-[#FBE3E0] dark:bg-[#DC2626]/20 text-[#DC2626] dark:text-[#F87171] tabular-nums" title="Marks deducted for a wrong answer">
-                      {currentQ.session === 1 ? 'No negative' : `-${test.negativeMarks ?? 0.33}`}
+                      {currentQ.session === 1 ? 'No negative' : `-${formatNegMarks(test.negativeMarks)}`}
                     </span>
                     {currentQ._replacement && (
                       <span className="px-2.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#B34700] dark:text-[#FB923C] border border-[#F5C6A8] dark:border-[#EA580C]/40 font-sans font-bold whitespace-nowrap" title="Original question was missing from the source paper; this is a labelled practice question on the same topic">
@@ -1421,9 +1428,9 @@ export default function CBTMockTestModal({
               </div>
 
               {showSwipeHint && (
-                <div className="mt-3 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-xs text-[#102A43] dark:text-[#E2E8F0]">
+                <div className="mt-3 sticky bottom-2 z-10 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] shadow-[0_6px_18px_rgba(16,42,67,0.14)] text-xs text-[#102A43] dark:text-[#E2E8F0]">
                   <span>Swipe left or right to move between questions.</span>
-                  <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#EA580C] dark:text-[#FB923C] hover:underline cursor-pointer shrink-0 min-h-[36px] px-1">
+                  <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#EA580C] dark:text-[#FB923C] hover:underline cursor-pointer shrink-0 min-h-[40px] px-3 rounded-full bg-white dark:bg-[#141822] border border-[#F5C6A8] dark:border-[#EA580C]/40">
                     Got it
                   </button>
                 </div>
@@ -1760,7 +1767,7 @@ export default function CBTMockTestModal({
                 <div key={q.id} className="p-4 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B] text-xs sm:text-sm">
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">Q.{idx + 1} ({q.section})</span>
-                    <span className="text-[11px] font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">+{test.positiveMarks} / {q.session === 1 ? 'No negative' : `-${test.negativeMarks ?? 0.33}`}</span>
+                    <span className="text-[11px] font-semibold text-[#5B6B7C] dark:text-[#94A3B8] tabular-nums">+{test.positiveMarks} / {q.session === 1 ? 'No negative' : `-${formatNegMarks(test.negativeMarks)}`}</span>
                   </div>
                   <QuestionContentRenderer
                     text={q.question[q.partDVariant || globalLang] || q.question['en'] || q.question['hi']}

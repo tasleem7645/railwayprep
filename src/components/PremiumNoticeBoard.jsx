@@ -253,7 +253,7 @@ export default function PremiumNoticeBoard({
             aria-hidden="true"
           />
           <div className="relative z-[1] flex flex-wrap items-center gap-x-3.5 gap-y-3 md:flex-nowrap md:gap-5 px-4 py-4 sm:px-6 sm:py-5">
-            <div className="rp-passpro-price flex-none text-center rounded-2xl bg-white text-[#9A3412] px-3 py-2.5 sm:px-4 shadow-[0_10px_24px_rgba(124,45,18,0.35)]">
+            <div className="rp-passpro-price flex-none text-center rounded-2xl bg-[#FFFFFF] dark:bg-[#FFFFFF] text-[#9A3412] px-3 py-2.5 sm:px-4 shadow-[0_10px_24px_rgba(124,45,18,0.35)]">
               {isPaidPro ? (
                 <>
                   <div className="text-[9px] font-black uppercase tracking-[0.1em]">Earn</div>
@@ -299,7 +299,7 @@ export default function PremiumNoticeBoard({
             <button
               type="button"
               onClick={handlePassProCta}
-              className="w-full basis-full md:w-auto md:basis-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#FFF7ED] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-black text-[#C2410C] cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-colors"
+              className="w-full basis-full md:w-auto md:basis-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#FFFFFF] hover:bg-[#FFF7ED] dark:hover:bg-[#FFF7ED] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-black text-[#C2410C] dark:text-[#C2410C] cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-colors"
             >
               {isPaidPro ? 'Refer & Earn' : 'Claim ₹49'}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

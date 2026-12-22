@@ -43,7 +43,7 @@ export default function TestCard({
       <button type="button" onClick={handleCardPrimary} disabled={Boolean(loadingTestId)} aria-label={test.title} className="block w-full text-left cursor-pointer touch-manipulation disabled:cursor-default">
         <span className="flex justify-between items-center gap-2 mb-2.5">
           <span className="flex items-center gap-1.5 flex-wrap flex-1 min-w-0">
-            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] max-w-full truncate bg-[#EEF2F6] dark:bg-[#1E2433] text-[#102A43] dark:text-slate-200 border border-[#DFE3E8] dark:border-[#252B3B]">
+            <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-[4px] max-w-full whitespace-normal break-words bg-[#EEF2F6] dark:bg-[#1E2433] text-[#102A43] dark:text-slate-200 border border-[#DFE3E8] dark:border-[#252B3B]">
               {test.badge}
             </span>
             {accessStatus === 'open' ? (
@@ -68,7 +68,7 @@ export default function TestCard({
           </span>
         </span>
 
-        <span className="block text-[15px] leading-snug font-bold text-[#102A43] dark:text-[#F8FAFC] line-clamp-2 break-words">
+        <span className="block text-[15px] leading-snug font-bold text-[#102A43] dark:text-[#F8FAFC] line-clamp-3 break-words">
           {test.title}
         </span>
 

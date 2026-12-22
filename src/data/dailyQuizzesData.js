@@ -48,7 +48,7 @@ const SUBJECT_QUIZZES = [
         "topic": "Human Anatomy & Life Processes",
         "question": {
           "en": "Which type of joint is present in the knee, enabling it to bend and straighten?",
-          "hi": "घुटने में किस प्रकार की संधि उपस्थित होती है, जो उसे मुड़ ने और सीधा होने देती है?"
+          "hi": "घुटने में किस प्रकार की संधि उपस्थित होती है, जो उसे मुड़ने और सीधा होने देती है?"
         },
         "options": {
           "en": [
@@ -91,7 +91,7 @@ const SUBJECT_QUIZZES = [
           ],
           "hi": [
             "दक्षिण अफ्रीका",
-            "यूनाइटेड किं गडम",
+            "यूनाइटेड किंगडम",
             "कनाडा",
             "जापान"
           ]

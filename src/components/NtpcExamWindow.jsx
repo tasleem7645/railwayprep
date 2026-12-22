@@ -316,7 +316,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
   return (
     <section
       aria-label="NTPC Graduate CBT-1 exam update"
-      className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-4 py-3 sm:px-5"
+      className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-4 py-3 sm:px-5 lg:pl-14"
     >
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
