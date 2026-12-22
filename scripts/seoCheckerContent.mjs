@@ -274,26 +274,39 @@ export function buildStructuredData(route, meta, extra = {}) {
   const fullUrl = route.path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${route.path}`;
   const schemas = [
     {
+      // Single Organization entity site-wide (SEO Batch 6): index.html no
+      // longer carries a second copy. sameAs = only verified live profiles.
       '@context': 'https://schema.org',
       '@type': 'EducationalOrganization',
-      name: meta.brandName,
-      alternateName: ['RailwayPrep', 'railwayprep.com', 'Railway Prep', 'RailwayPrep PRO'],
-      url: SITE_ORIGIN,
-      logo: `${SITE_ORIGIN}/logo.jpg`,
+      '@id': `${SITE_ORIGIN}/#organization`,
+      name: 'RailwayPrep',
+      alternateName: ['RailwayPrep PRO', 'railwayprep.com', 'Railway Prep'],
+      url: `${SITE_ORIGIN}/`,
+      logo: `${SITE_ORIGIN}/logo.webp`,
       email: meta.supportEmail,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: meta.supportEmail,
+        url: `${SITE_ORIGIN}/support`,
+        availableLanguage: ['en', 'hi'],
+      },
       sameAs: [
-        meta.telegramChannelUrl,
-        meta.telegramGroupUrl,
         'https://www.youtube.com/@RailwayPrepOfficial',
         'https://www.facebook.com/1506011492597369',
-      ],
+        meta.telegramChannelUrl,
+        meta.telegramGroupUrl,
+      ].filter(Boolean),
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
+      '@id': `${SITE_ORIGIN}/#website`,
       name: 'RailwayPrep',
       alternateName: ['RailwayPrep PRO', 'railwayprep.com', 'Railway Prep'],
       url: SITE_ORIGIN,
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+      inLanguage: ['en-IN', 'hi-IN'],
       potentialAction: {
         '@type': 'SearchAction',
         target: `${SITE_ORIGIN}/pyq-explorer?q={search_term_string}`,
@@ -406,8 +419,8 @@ export function buildStructuredData(route, meta, extra = {}) {
         inLanguage: route.lang === 'hi' ? 'hi-IN' : 'en-IN',
         datePublished: update.noticeDate,
         dateModified: update.updatedAt,
-        author: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
-        publisher: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
+        author: { '@id': `${SITE_ORIGIN}/#organization` },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` },
         mainEntityOfPage: fullUrl,
         citation: update.officialPdfUrl || update.officialUrl,
       });
@@ -464,8 +477,8 @@ export function buildStructuredData(route, meta, extra = {}) {
       inLanguage: route.lang === 'hi' ? 'hi-IN' : 'en-IN',
       datePublished: sscUpdate.noticeDate,
       dateModified: sscUpdate.updatedAt,
-      author: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
-      publisher: { '@type': 'Organization', name: 'RailwayPrep PRO', url: SITE_ORIGIN },
+      author: { '@id': `${SITE_ORIGIN}/#organization` },
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
       mainEntityOfPage: fullUrl,
       citation: sscUpdate.officialPdfUrl || sscUpdate.officialUrl,
     });
@@ -570,12 +583,8 @@ export function buildStructuredData(route, meta, extra = {}) {
         headline: g.title,
         description: g.description,
         mainEntityOfPage: fullUrl,
-        author: { '@type': 'Organization', name: meta.brandName },
-        publisher: {
-          '@type': 'Organization',
-          name: meta.brandName,
-          logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/logo.jpg` },
-        },
+        author: { '@id': `${SITE_ORIGIN}/#organization` },
+publisher: { '@id': `${SITE_ORIGIN}/#organization` },
       });
       schemas.push({
         '@context': 'https://schema.org',
@@ -627,7 +636,7 @@ export function buildStructuredData(route, meta, extra = {}) {
         learningResourceType: 'Revision Notes & Practice PYQs',
         inLanguage: ['en', 'hi'],
         url: fullUrl,
-        provider: { '@type': 'Organization', name: meta.brandName, url: SITE_ORIGIN },
+        provider: { '@id': `${SITE_ORIGIN}/#organization` },
       });
       schemas.push({
         '@context': 'https://schema.org',
@@ -747,6 +756,18 @@ export function buildStructuredData(route, meta, extra = {}) {
         url: `${SITE_ORIGIN}${path}`,
       })),
     });
+  }
+
+  // Breadcrumb fallback (SEO Batch 6): every non-home page gets a
+  // BreadcrumbList; section crumb mirrors the visible static breadcrumb
+  // emitted by buildStaticBodyHtml. Home pages need none.
+  if (!schemas.some((x) => x['@type'] === 'BreadcrumbList') && route.path !== '/' && route.path !== '/hi') {
+    const hi = route.lang === 'hi';
+    const cleanTitle = route.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', '');
+    schemas.push(buildBreadcrumbListSchema([
+      { name: hi ? 'होम' : 'Home', path: hi ? '/hi' : '/' },
+      { name: cleanTitle, path: route.path },
+    ]));
   }
 
   return schemas

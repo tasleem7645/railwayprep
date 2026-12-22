@@ -2284,8 +2284,18 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
       </article>`;
   }
 
+  // Visible breadcrumb (SEO Batch 6) mirroring the BreadcrumbList schema:
+  // added only where the template does not already render one.
+  const hiRoute = route.lang === 'hi';
+  const cleanTitle = route.title.replace(' | RailwayPrep PRO', '').replace(' | RailwayPrep', '');
+  const breadcrumbHtml =
+    route.path !== '/' && route.path !== '/hi' && !mainInner.includes('›')
+      ? `<nav aria-label="Breadcrumb" style="font-size:13px;margin-bottom:14px;"><a href="${hiRoute ? '/hi' : '/'}" style="color:#1D6FB8;">${hiRoute ? 'होम' : 'Home'}</a> › <span aria-current="page">${escapeHtml(cleanTitle)}</span></nav>`
+      : '';
+
   return `${header}
   <main style="max-width:960px;margin:0 auto;padding:32px 20px;color:#1C2733;line-height:1.6;">
+    ${breadcrumbHtml}
     ${mainInner}
     ${buildInternalLinksHtml(route)}
   </main>
@@ -2437,10 +2447,23 @@ function replaceOrInsertHeadMeta(
   return out;
 }
 
+// Sitemap tiers (SEO Batch 6): priority by page role, not per-route
+// inflation (220 pages were >=0.9). lastmod is the real content date:
+// official/ssc update date where one exists, else the last site-wide
+// content batch that changed every page's static HTML (internal linking
+// + AEO/tools batches, 22 Dec 2026). Bump SITE_CONTENT_LASTMOD only when
+// a batch actually changes page content — never to the build date.
+const SITE_CONTENT_LASTMOD = '2026-12-22';
+function sitemapPriority(r) {
+  const rk = r.routeKey;
+  if (rk === 'home') return '1.0';
+  if (LEGAL_PAGE_KEYS.includes(rk)) return '0.3';
+  if (isExamLandingRoute(rk)) return '0.9';
+  if (['mock-tests', 'tools', 'pyq-explorer', 'railway-updates', 'ssc-updates', 'rrb', 'notes', 'guides', 'syllabus', 'pricing', 'daily-quiz', 'current-affairs', 'live-tests', 'hi'].includes(rk)) return '0.8';
+  if (rk.startsWith('hi/')) return '0.6';
+  return '0.7';
+}
 function generateSitemapXml() {
-  // Honest freshness: lastmod only where a real content-update date is
-  // known (route.lastmod from the official-updates data / verified batch).
-  // Stamping every URL with the build date teaches Google to ignore it.
   const items = SEO_ROUTES.filter(
     (r) => !r.excludeFromSitemap && !['404', 'not-found', 'embed/daily-quiz'].includes(r.routeKey)
   ).map((r) => {
@@ -2448,10 +2471,13 @@ function generateSitemapXml() {
     const alternates = getHreflangAlternates(r.routeKey)
       .map((alt) => `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}"/>`)
       .join('');
+    const update = getOfficialUpdate(r.routeKey) || getSscUpdate(r.routeKey);
+    const lastmod = r.lastmod || update?.updatedAt || SITE_CONTENT_LASTMOD;
     return `  <url>
-    <loc>${loc}</loc>${alternates}${r.lastmod ? `\n    <lastmod>${r.lastmod}</lastmod>` : ''}
+    <loc>${loc}</loc>${alternates}
+    <lastmod>${lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
+    <priority>${sitemapPriority(r)}</priority>
   </url>`;
   }).join('\n');
 
