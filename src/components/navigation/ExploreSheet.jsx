@@ -365,8 +365,8 @@ export default function ExploreSheet({
           >
             <Crown className="w-5 h-5 text-[#FF9E5E] shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-bold leading-snug truncate">Pass Pro (1 Yr + 6M Free)</span>
-              <span className="block text-[12.5px] text-slate-300 leading-snug truncate">Limited offer — Pay ₹49 (was ₹350)</span>
+              <span className="block text-[14px] font-bold leading-snug">Pass Pro — Pay ₹49</span>
+              <span className="block text-[12px] text-slate-300 leading-snug">1 Yr + 6 Months Free</span>
             </span>
             <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
           </button>
@@ -381,11 +381,11 @@ export default function ExploreSheet({
           >
             <LogIn className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">
-              <span className="block text-[15px] font-bold text-[#1C2733] leading-snug truncate">
+              <span className="block text-[14px] font-bold text-[#1C2733] leading-snug">
                 {user ? 'My Dashboard' : 'Login / Sign Up'}
               </span>
-              <span className="block text-[12.5px] text-[#5B6570] leading-snug truncate">
-                {user ? 'Progress, streak and saved tests' : 'Free account — save progress and results'}
+              <span className="block text-[12px] text-[#5B6570] leading-snug">
+                {user ? 'Progress & saved tests' : 'Free account'}
               </span>
             </span>
             <ChevronRight className="w-5 h-5 text-[#98A2AD] shrink-0" aria-hidden="true" />

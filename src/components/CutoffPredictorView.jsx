@@ -170,7 +170,11 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
   const preset = RANK_EXAM_PRESETS.find((p) => p.id === examPreset) || RANK_EXAM_PRESETS[0];
   const viewZone = RRB_ZONES.find((z) => z.code === viewZoneCode) || RRB_ZONES[0];
   const myZoneObj = SPECIFIC_ZONES.find((z) => z.code === myZone) || null;
-  const marksNum = marks === '' ? null : Number(marks);
+  const marksRaw = marks === '' ? null : Number(marks);
+  const marksError = marksRaw !== null && (!Number.isFinite(marksRaw) || marksRaw > preset.maxMarks || marksRaw < -preset.maxMarks)
+    ? `Marks cannot be more than ${preset.maxMarks} for this exam. Please check the number you entered.`
+    : '';
+  const marksNum = marksError ? null : marksRaw;
 
   useEffect(() => {
     let alive = true;
@@ -249,11 +253,11 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} compact variant="dark" />
-              <button type="button" disabled={!data} onClick={downloadCsv}
+              <button type="button" disabled={!data} title={!data ? 'Available once student data loads' : 'Download toppers CSV'} onClick={downloadCsv}
                 className="rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-2 text-xs font-extrabold text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
                 <FileSpreadsheet className="w-3.5 h-3.5 text-[#4ADE80]" /> CSV
               </button>
-              <button type="button" disabled={!pdfData} onClick={downloadPdf}
+              <button type="button" disabled={!pdfData} title={!pdfData ? 'Available once student data loads' : 'Download analysis PDF'} onClick={downloadPdf}
                 className="rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-3.5 py-2 text-xs font-extrabold text-white inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50">
                 <Download className="w-3.5 h-3.5" /> PDF
               </button>
@@ -346,8 +350,13 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
                   placeholder="e.g. 64.5"
                   className={SELECT}
                   value={marks}
+                  aria-invalid={Boolean(marksError)}
+                  aria-describedby={marksError ? 'cp-marks-error' : undefined}
                   onChange={(e) => setMarks(e.target.value)}
                 />
+                {marksError && (
+                  <p id="cp-marks-error" role="alert" className="mt-1.5 text-[12px] font-bold text-[#B91C1C] dark:text-[#FCA5A5]">{marksError}</p>
+                )}
               </div>
             </div>
 
@@ -392,8 +401,8 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
                   </div>
                   <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {range.confidence === 'early'
-                      ? `Early estimate (${range.sampleSize} in slice, benchmark ${range.benchmark}).`
-                      : `Based on ${range.sampleSize} student scores (${totalStudents} total).`} Not an official RRB cutoff.
+                      ? `Early estimate only — ${range.sampleSize} student score${range.sampleSize === 1 ? '' : 's'} in this slice so far, so this range is based mainly on the historical benchmark (${range.benchmark}) and will become more accurate as more students check their scores.`
+                      : `Estimate based on ${range.sampleSize} student scores (${totalStudents} total); it will sharpen as more scores come in.`} Not an official RRB cutoff.
                   </p>
                 </>
               )}
@@ -423,7 +432,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
 
               <div className="overflow-x-auto">
                 <div className="min-w-[300px]">
-                  <DistributionChart buckets={distBuckets} marks={marks} maxMarks={data?.max_marks || preset.maxMarks} />
+                  <DistributionChart buckets={distBuckets} marks={marksNum ?? ''} maxMarks={data?.max_marks || preset.maxMarks} />
                 </div>
               </div>
 
@@ -444,12 +453,15 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
                 </div>
               )}
 
+              {(!data || !pdfData) && (
+                <p className="pt-2 text-[12px] font-semibold text-[#64748B] dark:text-[#94A3B8]">PDF / CSV download will be available once the student data above has loaded.</p>
+              )}
               <div className="flex flex-wrap gap-2 pt-2">
-                <button type="button" disabled={!pdfData} onClick={downloadPdf}
+                <button type="button" disabled={!pdfData} title={!pdfData ? 'Available once student data loads' : 'Download analysis PDF'} onClick={downloadPdf}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-[13px] font-extrabold text-white disabled:opacity-50 cursor-pointer">
                   <Download className="w-4 h-4" /> Analysis PDF
                 </button>
-                <button type="button" disabled={!data} onClick={downloadCsv}
+                <button type="button" disabled={!data} title={!data ? 'Available once student data loads' : 'Download toppers CSV'} onClick={downloadCsv}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-2 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC] disabled:opacity-50 cursor-pointer">
                   <FileSpreadsheet className="w-4 h-4 text-[#16A34A]" /> CSV
                 </button>

@@ -944,6 +944,7 @@ export default function AuthModal({
       {/* Top Navigation & Close Row (Zero Overlap) */}
       <div className="flex items-center justify-between gap-2 mb-3">
         {(mode === 'forgot' || mode === 'reset' || mode === 'otp' || asPage) ? (
+          <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => {
@@ -957,6 +958,15 @@ export default function AuthModal({
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>{mode === 'otp' ? 'Change email' : mode === 'forgot' || mode === 'reset' ? 'Back to login' : 'Home'}</span>
           </button>
+          {asPage && mode !== 'otp' && mode !== 'forgot' && mode !== 'reset' && (
+            <a
+              href="/mock-tests"
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#EA580C] dark:text-[#FB923C] hover:underline"
+            >
+              Mock Tests
+            </a>
+          )}
+          </div>
         ) : (
           <div className="flex items-center gap-2">
             <img
@@ -997,9 +1007,15 @@ export default function AuthModal({
 
       {/* Calm Institutional Header */}
       <div className="text-center mb-4">
-        <h2 className="font-display text-[21px] sm:text-[23px] leading-tight font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
-          {heading}
-        </h2>
+        {asPage ? (
+          <h1 className="font-display text-[21px] sm:text-[23px] leading-tight font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            {heading}
+          </h1>
+        ) : (
+          <h2 className="font-display text-[21px] sm:text-[23px] leading-tight font-extrabold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+            {heading}
+          </h2>
+        )}
         <p className="mt-1 text-[13px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
           {subtitle}
         </p>
@@ -1137,7 +1153,7 @@ export default function AuthModal({
                 inputMode={mode === 'login' ? 'text' : 'email'}
                 value={email}
                 onChange={(e) => { setEmail(e.target.value); revalidateField('email', e.target.value); setAccountExists(false); }}
-                placeholder={mode === 'login' ? 'you@example.com or 10-digit mobile' : 'you@example.com'}
+                placeholder={mode === 'login' ? 'Email or mobile number' : 'you@example.com'}
                 autoComplete={mode === 'login' ? 'username' : 'email'}
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'auth-email-error' : undefined}
@@ -1171,7 +1187,7 @@ export default function AuthModal({
                 maxLength={14}
                 value={mobileNumber}
                 onChange={(e) => { setMobileNumber(e.target.value); revalidateField('mobile', e.target.value); }}
-                placeholder="10-digit mobile number (e.g. 9876543210)"
+                placeholder="10-digit mobile number"
                 autoComplete="tel-national"
                 aria-invalid={Boolean(fieldErrors.mobile)}
                 aria-describedby={fieldErrors.mobile ? 'auth-mobile-error' : undefined}
@@ -1205,7 +1221,7 @@ export default function AuthModal({
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => { setPassword(e.target.value); revalidateField('password', e.target.value); if (mode === 'reset') revalidateField('confirm', confirmPassword, e.target.value); }}
-                placeholder={mode === 'login' ? 'Enter your password' : 'At least 6 characters — anything you like'}
+                placeholder={mode === 'login' ? 'Enter your password' : 'Minimum 6 characters'}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? 'auth-password-error' : undefined}
@@ -1311,7 +1327,7 @@ export default function AuthModal({
                     type="text"
                     value={refCode}
                     onChange={(e) => setRefCode(e.target.value.toUpperCase())}
-                    placeholder="Enter referral code (optional)"
+                    placeholder="Referral code (optional)"
                     className="w-full h-10 px-3.5 rounded-xl bg-white dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] text-[13.5px] font-mono uppercase text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#EA580C]"
                   />
                 </div>

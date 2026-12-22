@@ -132,7 +132,7 @@ const isValidZone = (code) => ZONES_LIST.some((z) => z.code === code);
 const OPTION_LABELS = { 1: 'A / 1', 2: 'B / 2', 3: 'C / 3', 4: 'D / 4' };
 
 const MARKING_PRESETS = {
-  rrb_standard: { id: 'rrb_standard', label: '+1 / -0.33', pos: 1, neg: 1 / 3, ruleText: 'Official RRB +1 / -0.33 Rule' },
+  rrb_standard: { id: 'rrb_standard', label: '+1 / -1/3', pos: 1, neg: 1 / 3, ruleText: 'Official RRB +1 / -1/3 Rule' },
   quarter_neg: { id: 'quarter_neg', label: '+1 / -0.25', pos: 1, neg: 0.25, ruleText: 'Marking Rule: +1 / -0.25 Negative' },
   double_marks: { id: 'double_marks', label: '+2 / -0.50', pos: 2, neg: 0.5, ruleText: 'Marking Rule: +2 / -0.50 Negative' },
   no_negative: { id: 'no_negative', label: '+1 / 0', pos: 1, neg: 0, ruleText: 'Marking Rule: +1 / 0 (No Negative)' },
@@ -1328,7 +1328,7 @@ export default function AnswerKeyCheckerPanel({
                 : 'Digialm Answer Key Checker & Rank Predictor'}
             </h2>
             <p className="text-sm sm:text-base text-[#5B6570] dark:text-slate-400 mt-1.5 leading-relaxed max-w-2xl">
-              Paste your official Digialm / TCS iON response link or upload .HTML — calculate raw score, M_ij shift normalization &amp; zone cutoff in seconds.
+              Paste your official Digialm / TCS iON response link or upload .HTML — calculate raw score, shift-wise score adjustment &amp; zone cutoff in seconds.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1952,7 +1952,7 @@ export default function AnswerKeyCheckerPanel({
                     {[
                       ['1', 'Open RRB Digialm Sheet', 'Log in with your Registration No. & DOB on the official RRB portal and open Candidate Response.'],
                       ['2', 'Copy Link or Save .HTML', 'Copy the full address bar URL (or Ctrl+S / Chrome Download page as HTML).'],
-                      ['3', 'Paste Left for Instant Rank', 'Get raw marks, M_ij shift normalization, zone cutoff safety & live AIR.'],
+                      ['3', 'Paste Left for Instant Rank', 'Get raw marks, shift-wise score adjustment, zone cutoff safety & live AIR.'],
                     ].map(([stepNo, title, desc]) => (
                       <div key={stepNo} className="flex items-start gap-2.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-2.5">
                         <span className="h-6 w-6 rounded-full bg-[#181B22] text-white rp-keep-white text-[11px] font-black flex items-center justify-center shrink-0">
@@ -2015,7 +2015,7 @@ export default function AnswerKeyCheckerPanel({
         const serviceCards = [
           { icon: TrendingUp, badge: 'PUBLIC', tint: 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-400', title: 'Cutoff Predictor', desc: 'Zone & category expected cutoff probability', href: `/cutoff-predictor${examQ}`, route: `cutoff-predictor${examQ}` },
           { icon: BarChart3, badge: 'PUBLIC', tint: 'bg-[#EEF5FC] dark:bg-[#1B2230] text-[#1D6FB8] dark:text-[#38BDF8]', title: 'Toppers & Distribution', desc: 'Top 10, score percentiles & spread', href: '#toppers', service: 'toppers' },
-          { icon: SlidersHorizontal, badge: 'PUBLIC', tint: 'bg-[#EEF5FC] dark:bg-[#1B2230] text-[#1D6FB8] dark:text-[#38BDF8]', title: 'Shift-wise Analysis', desc: 'Hard vs easy shift M_ij normalization', href: `/shift-wise-marks-analysis${examQ}`, route: `shift-wise-marks-analysis${examQ}` },
+          { icon: SlidersHorizontal, badge: 'PUBLIC', tint: 'bg-[#EEF5FC] dark:bg-[#1B2230] text-[#1D6FB8] dark:text-[#38BDF8]', title: 'Shift-wise Analysis', desc: 'Hard vs easy shift score adjustment', href: `/shift-wise-marks-analysis${examQ}`, route: `shift-wise-marks-analysis${examQ}` },
           { icon: Flame, badge: 'PDF', tint: 'bg-[#FFF1F2] dark:bg-rose-950/60 text-[#BE123C] dark:text-rose-400', title: 'Toughest Questions', desc: 'Most missed questions PDF & mock', href: `/toughest-questions${examQ}`, route: `toughest-questions${examQ}` },
           { icon: Table2, badge: 'PUBLIC', tint: 'bg-[#EEF5FC] dark:bg-[#1B2230] text-[#1D6FB8] dark:text-[#38BDF8]', title: 'Category Cutoff Table', desc: 'UR, OBC, EWS, SC, ST zone ranges', href: '#category', service: 'category' },
           { icon: Download, badge: 'CSV / PDF', tint: 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-400', title: 'Download Reports', desc: 'Free creator exports — no login', href: '#reports', service: 'reports' },
@@ -2100,8 +2100,8 @@ export default function AnswerKeyCheckerPanel({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-wider">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Verified Result
+                  <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border ${isSampleDemo ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'}`}>
+                    <span className={`h-1.5 w-1.5 rounded-full ${isSampleDemo ? 'bg-amber-400' : 'bg-emerald-400'}`} /> {isSampleDemo ? 'Sample Result — Demo Only' : 'Verified Result'}
                   </span>
                   {result.shiftDate && <span className="text-slate-300">{result.shiftDate}</span>}
                   {result.shiftTime && <span className="text-slate-400">• {result.shiftTime}</span>}
@@ -2207,7 +2207,7 @@ export default function AnswerKeyCheckerPanel({
                           <span className="text-xs font-semibold text-[#5B6570] dark:text-slate-400"> Est.</span>
                         </div>
                         <div className="text-[11px] text-[#5B6570] dark:text-slate-400 mt-1 truncate">
-                          {(liveNormEst?.methodLabel || rankReport?.normEst?.methodLabel || 'M_ij Shift Est.')}
+                          {(liveNormEst?.methodLabel || rankReport?.normEst?.methodLabel || 'Shift-adjusted estimate')}
                         </div>
                       </div>
 
@@ -3867,7 +3867,7 @@ export default function AnswerKeyCheckerPanel({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5">
-            <div className="font-black text-[#16A34A] dark:text-emerald-400">+1 / -0.333 Marking Rule</div>
+            <div className="font-black text-[#16A34A] dark:text-emerald-400">+1 / -1/3 Marking Rule</div>
             <p className="text-[11px] text-[#3D4A57] dark:text-slate-300 leading-relaxed">
               Each correct answer gives <strong>+1 mark</strong> and each wrong answer deducts <strong>1/3 mark</strong>. Dropped questions give full bonus marks, and skipped questions deduct nothing.
             </p>

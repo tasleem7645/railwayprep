@@ -2372,7 +2372,7 @@ export default function TestResultModal({
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2 text-[#1D6FB8] dark:text-[#38BDF8] font-bold text-sm">
                               <Zap className="w-4 h-4" />
-                              <span>Structured Solution &amp; AI Doubt Solver</span>
+                              <span>{activeReviewQ.solution ? 'Structured Solution & Doubt Help' : 'Answer Verification & Doubt Help'}</span>
                             </div>
                             <a
                               href={MONETIZATION_CONFIG.community.telegramGroupUrl}

@@ -26,9 +26,9 @@ export default function AffiliateBooksSection() {
             <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Recommended Study Books</span>
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
             Best RRB ALP &amp; Technician Preparation Books
-          </h2>
+          </h1>
           <p className="text-xs sm:text-sm text-[#5B6570] mt-2">
             Chapter-wise TCS previous year question books with detailed bilingual explanations, matched to the current syllabus.
           </p>

@@ -1010,9 +1010,15 @@ export default function PassProModal({
           <div className="flex flex-col">
             {/* Intro Summary + Active Notice */}
             <div className="pb-3 order-1">
-              <h2 id="passpro-modal-title" className="font-display text-xl sm:text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tracking-tight">
-                Unlock All {TEST_COUNT_LABEL} Mocks &amp; PYQs
-              </h2>
+              {isPage ? (
+                <h1 id="passpro-modal-title" className="font-display text-xl sm:text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tracking-tight">
+                  Unlock All {TEST_COUNT_LABEL} Mocks &amp; PYQs
+                </h1>
+              ) : (
+                <h2 id="passpro-modal-title" className="font-display text-xl sm:text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tracking-tight">
+                  Unlock All {TEST_COUNT_LABEL} Mocks &amp; PYQs
+                </h2>
+              )}
               <p className="text-[12.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-1">
                 Pass Pro base price ₹{payments.passProPrice} — pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift, for 18 months (547 days: 1 Year + 6 Months FREE). 21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs, 100% ad-free on paid plans.
               </p>
@@ -1252,35 +1258,6 @@ export default function PassProModal({
                     An older payment ({pendingPayment.utr_or_payment_id}) is still showing as pending. Please email {SUPPORT_EMAIL} with this Payment ID before paying again, so you are not charged twice.
                   </div>
                 )}
-                {isPage && (
-                  <section aria-label="Order summary" className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5 text-xs tabular-nums">
-                    <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Order Summary</p>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold">{activePlan.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro'} · 18 months (547 days)</span>
-                      <span className="font-black">₹{activePlan.price}</span>
-                    </div>
-                    {checkoutQuote.walletApplied > 0 && (
-                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
-                        <span>Study Wallet</span><span>−₹{checkoutQuote.walletApplied}</span>
-                      </div>
-                    )}
-                    {checkoutQuote.autoCouponApplied > 0 && !checkoutQuote.autoOfferCoversWalletGap && (
-                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
-                        <span>Auto gift</span><span>−₹{checkoutQuote.autoCouponApplied}</span>
-                      </div>
-                    )}
-                    {checkoutQuote.manualCouponApplied > 0 && (
-                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
-                        <span>Coupon</span><span>−₹{checkoutQuote.manualCouponApplied}</span>
-                      </div>
-                    )}
-                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#DFE3E8] dark:border-[#252B3B]">
-                      <span className="font-black">{checkoutQuote.autoOfferCoversWalletGap ? 'Offer price payable' : 'Total payable'}</span>
-                      <span className="text-base font-black">₹{effectivePrice}</span>
-                    </div>
-                    <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">One-time payment · No auto-debit · Activates automatically after payment{user ? '' : activePlan.key === 'maha_pack_vip' ? ' · ₹40 wallet applies after free signup' : ' · ₹40 wallet + ₹10 gift apply after free signup'}</p>
-                  </section>
-                )}
                 {Object.keys(planCatalog).length > 1 && (
                   <div>
                     <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2">
@@ -1340,6 +1317,36 @@ export default function PassProModal({
                         })}
                     </div>
                   </div>
+                )}
+
+                {isPage && (
+                  <section aria-label="Order summary" className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5 text-xs tabular-nums">
+                    <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Order Summary</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold">{activePlan.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro'} · 18 months (547 days)</span>
+                      <span className="font-black">₹{activePlan.price}</span>
+                    </div>
+                    {checkoutQuote.walletApplied > 0 && (
+                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
+                        <span>Study Wallet</span><span>−₹{checkoutQuote.walletApplied}</span>
+                      </div>
+                    )}
+                    {checkoutQuote.autoCouponApplied > 0 && !checkoutQuote.autoOfferCoversWalletGap && (
+                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
+                        <span>Auto gift</span><span>−₹{checkoutQuote.autoCouponApplied}</span>
+                      </div>
+                    )}
+                    {checkoutQuote.manualCouponApplied > 0 && (
+                      <div className="flex items-center justify-between gap-2 text-[#15803D] dark:text-[#4ADE80] font-bold">
+                        <span>Coupon</span><span>−₹{checkoutQuote.manualCouponApplied}</span>
+                      </div>
+                    )}
+                    <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#DFE3E8] dark:border-[#252B3B]">
+                      <span className="font-black">{checkoutQuote.autoOfferCoversWalletGap ? 'Offer price payable' : 'Total payable'}</span>
+                      <span className="text-base font-black">₹{effectivePrice}</span>
+                    </div>
+                    <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">One-time payment · No auto-debit · Activates automatically after payment{user ? '' : activePlan.key === 'maha_pack_vip' ? ' · ₹40 wallet applies after free signup' : ' · ₹40 wallet + ₹10 gift apply after free signup'}</p>
+                  </section>
                 )}
 
                 {abandonedCheckout && !appliedCoupon?.valid && activePlan.key === 'maha_pack_vip' && (

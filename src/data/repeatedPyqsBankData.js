@@ -1111,7 +1111,7 @@ export const REPEATED_PYQS_BANK = [
     "topic": "Economy, Banking & Schemes • Repeated Concept (3× Shifts)",
     "question": {
       "en": "Which central government scheme is primarily aimed at providing road connectivity to rural and remote areas in India?",
-      "hi": "कें द्र सरकार की किस योजना का मुख्य उद्देश्य भारत में ग्रामीण और दूरदराज के क्षेत्रों को सड़क संपर्क प्रदान करना है?"
+      "hi": "केंद्र सरकार की किस योजना का मुख्य उद्देश्य भारत में ग्रामीण और दूरदराज के क्षेत्रों को सड़क संपर्क प्रदान करना है?"
     },
     "options": {
       "en": [
@@ -1160,7 +1160,7 @@ export const REPEATED_PYQS_BANK = [
         "File Explorer"
       ],
       "hi": [
-        "कं ट्राेल पैनल",
+        "कंट्रोल पैनल",
         "टास्‍क मैनेजर",
         "डिवाइस मैनेजर",
         "फ़ाइल एक्सप्लोरर"
@@ -1172,7 +1172,7 @@ export const REPEATED_PYQS_BANK = [
       "approach": "RRB Official NTPC Graduate CEN 05/2024 Answer Key: Option A is verified.",
       "keyConcept": "Static GK - Geography & Ecology",
       "en": "Official RRB NTPC Graduate CEN 05/2024 Answer Key: Option A (Control Panel) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प A (कं ट्राेल पैनल) सही उत्तर है।"
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 05/2024 आधिकारिक उत्तर कुंजी: विकल्प A (कंट्रोल पैनल) सही उत्तर है।"
     },
     "repeatType": "concept",
     "repeatCount": 3,
@@ -1306,7 +1306,7 @@ export const REPEATED_PYQS_BANK = [
     "topic": "Geography, Rivers & Ecology • Repeated Concept (3× Shifts)",
     "question": {
       "en": "Which Indian state/Union territory had the highest urbanised population, as per the Census 2011?",
-      "hi": "जनगणना 2011 के अनुसार, भारत के किस राज्य/कें द्र शासित प्रदेश की शहरीकृ त जनसंख्या सर्वाधिक थी?"
+      "hi": "जनगणना 2011 के अनुसार, भारत के किस राज्य/केंद्र शासित प्रदेश की शहरीकृ त जनसंख्या सर्वाधिक थी?"
     },
     "options": {
       "en": [
@@ -1472,7 +1472,7 @@ export const REPEATED_PYQS_BANK = [
         "Simla Agreement"
       ],
       "hi": [
-        "ताशकं द घोषणा (Tashkent Declaration)",
+        "ताशकंद घोषणा (Tashkent Declaration)",
         "गैर-परमाणु आक्रमण समझौता (Non-Nuclear Aggression Agreement)",
         "सिंधु जल संधि (Indus Waters Treaty)",
         "शिमला समझौता (Simla Agreement)"
@@ -4164,7 +4164,7 @@ export const REPEATED_PYQS_BANK = [
         "Arithmetic Logic Unit (ALU)"
       ],
       "hi": [
-        "कं ट्रोल यूनिट (CU)",
+        "कंट्रोल यूनिट (CU)",
         "रजिस्टर (Registers)",
         "ग्राफ़िक कार्ड (Graphic Card)",
         "अ‍र्थमेटिक लॉजिक यूनिट (ALU)"
@@ -4268,7 +4268,7 @@ export const REPEATED_PYQS_BANK = [
     "topic": "Science, Tech & Computers • Exact Repeat (2×)",
     "question": {
       "en": "Which characteristic of the CPU determines how many instructions it can process per second?",
-      "hi": "CPU की निम्न में से किस विशेषता द्वारा यह निर्धारित किया जाता है कि वह प्रति सेकं ड कितने इन्सट्रक्शन प्रोसेस कर सकता है?"
+      "hi": "CPU की निम्न में से किस विशेषता द्वारा यह निर्धारित किया जाता है कि वह प्रति सेकंड कितने इन्सट्रक्शन प्रोसेस कर सकता है?"
     },
     "options": {
       "en": [
