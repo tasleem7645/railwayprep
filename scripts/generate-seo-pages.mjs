@@ -111,6 +111,8 @@ import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 import { cleanReadableText, escapeHtml, buildZoneStaticFaqs, checkerSeoContent, relatedCheckerLinksHtml, buildStructuredData } from './seoCheckerContent.mjs';
 import { ZONE_SEO_CUTOFF_TRACKS, EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, SUBJECT_HI_STATIC, CUTOFF_STATIC_PAGES } from './seoStaticData.mjs';
 import { getToolSeoContent } from '../src/data/toolSeoContent.js';
+import { getInfoPage, INFO_PAGES_LAST_VERIFIED } from '../src/data/infoPagesData.js';
+import { withArchiveSections } from '../src/data/infoArchiveData.js';
 import {
   getHubAeo,
   MOCK_TESTS_FAQS,
@@ -621,6 +623,45 @@ function buildInternalLinksHtml(route) {
     ${groups.map((g) => `<h3 style="color:#102A43;margin:16px 0 8px;font-size:15px;">${escapeHtml(g.label)}</h3>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">${g.links.map((l) => `<a href="${escapeHtml(l.href)}" style="display:inline-block;padding:8px 14px;border:1px solid #C3CCD4;border-radius:999px;background:#F7F9FB;color:#1D6FB8;font-size:13px;font-weight:600;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}</div>`).join('')}
   </section>`;
+}
+
+// Batch 7 info pages — same shared source as InfoPageView + FAQ schema.
+function infoPageStaticHtml(route) {
+  const page = withArchiveSections(getInfoPage(route.routeKey));
+  if (!page) return '';
+  const cell = (c) => (/^\//.test(String(c))
+    ? `<a href="${escapeHtml(c)}" style="color:#1D6FB8;font-weight:600;">Open page</a>`
+    : escapeHtml(c));
+  // renderHtmlTable escapes cells, so link cells need a manual table.
+  const manualTable = (table) => `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;">
+    <thead><tr>${table.columns.map((c) => `<th scope="col" style="text-align:left;padding:8px;border-bottom:2px solid #E5E7EB;">${escapeHtml(c)}</th>`).join('')}</tr></thead>
+    <tbody>${table.rows.map((r) => `<tr>${r.map((c) => `<td style="padding:8px;border-top:1px solid #EEF1F4;vertical-align:top;">${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table></div>`;
+  return `<article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
+        <h1 style="color:#102A43;">${escapeHtml(page.title.replace(/ \| RailwayPrep.*$/, ''))}</h1>
+        <section aria-label="Quick answer" style="border:1px solid #F0C9A8;border-left:4px solid #EA580C;background:#FFF7EF;border-radius:8px;padding:16px;margin-top:18px;">
+          <h2 style="color:#102A43;margin-top:0;">${escapeHtml(page.question)}</h2>
+          <p>${escapeHtml(page.answer)}</p>
+          <h3 style="color:#102A43;">Key facts</h3>
+          ${manualTable({ columns: ['Detail', 'Status'], rows: page.facts })}
+          <p>
+            <a href="${escapeHtml(page.officialUrl)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${escapeHtml(page.officialLabel)}</a>
+            ${page.hubRoute ? `<a href="/${escapeHtml(page.hubRoute)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${escapeHtml(page.examName)} hub</a>` : ''}
+            <a href="${escapeHtml(page.mockHref || '/mock-tests')}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">Free mock tests</a>
+          </p>
+          <p style="color:#68707A;font-size:13px;"><strong>Last verified: ${escapeHtml(INFO_PAGES_LAST_VERIFIED)}</strong></p>
+        </section>
+        ${page.sections.map((section) => `<section style="margin-top:24px;">
+          <h2 style="color:#102A43;">${escapeHtml(section.heading)}</h2>
+          ${(section.paragraphs || []).map((para) => `<p>${escapeHtml(para)}</p>`).join('')}
+          ${section.bullets?.length ? `<ul>${section.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}
+          ${section.table ? manualTable(section.table) : ''}
+        </section>`).join('')}
+        ${faqStaticHtml(page.faqs)}
+        <p style="color:#68707A;font-size:13px;">${page.board === 'ssc'
+          ? 'RailwayPrep is an independent practice portal and is not affiliated with the Staff Selection Commission.'
+          : 'RailwayPrep is an independent practice portal and is not affiliated with Indian Railways or the Railway Recruitment Boards.'}</p>
+      </article>`;
 }
 
 function buildStaticBodyHtml(route, policies, meta, extra = {}) {
@@ -2216,6 +2257,8 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <p>Disclosure: RailwayPrep PRO participates in the Amazon Associates program. Always check latest edition and pricing on Amazon.in before ordering. Pair printed chapterwise PYQ books with our <a href="/guides" style="color:#5eead4;">free online Study Guides</a> and <a href="/mock-tests" style="color:#5eead4;">${TEST_COUNT_LABEL} Bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT, Delhi Police Head Constable &amp; Driver CBT Mocks</a>.</p>
         </section>
       </article>`;
+  } else if (getInfoPage(route.routeKey)) {
+    mainInner = infoPageStaticHtml(route);
   } else if (route.routeKey === 'support') {
     mainInner = `
       <article>

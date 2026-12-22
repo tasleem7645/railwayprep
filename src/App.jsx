@@ -75,6 +75,7 @@ import {
   toolSubTabToRouteKey,
 } from './utils/seoConfig';
 import { isExamInfoRoute, isPyqPaperRoute } from './data/examInfoData';
+import { isInfoPageRoute } from './data/infoPagesData';
 import { getStoredTheme, setTheme, THEME_EVENT } from './utils/theme';
 import { isAdFreeUser } from './utils/passType';
 import { isAndroidApp } from './utils/appUpdateCheck';
@@ -211,6 +212,7 @@ const ExamLandingView = lazyWithRetry(() => import('./components/ExamLandingView
 const AeoAnswerBlock = lazyWithRetry(() => import('./components/AeoAnswerBlock'), lazy);
 const CutoffPageView = lazyWithRetry(() => import('./components/CutoffPageView'), lazy);
 const ExamInfoPageView = lazyWithRetry(() => import('./components/ExamInfoPageView'), lazy);
+const InfoPageView = lazyWithRetry(() => import('./components/InfoPageView'), lazy);
 const LatestRailwayUpdatesView = lazyWithRetry(() => import('./components/LatestRailwayUpdatesView'), lazy);
 const SscUpdatesView = lazyWithRetry(() => import('./components/SscUpdatesView'), lazy);
 const PyqPaperPageView = lazyWithRetry(() => import('./components/PyqPaperPageView'), lazy);
@@ -2761,6 +2763,14 @@ export default function App() {
                 onOpenAuth={(msg) => openAuthPrompt(msg)}
                 onStartMock={() => handleStartMock(railwayTests[0])}
               />
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
+                <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
+              </div>
+            </>
+          )}
+          {isInfoPageRoute(activeTab) && (
+            <>
+              <InfoPageView routeKey={activeTab} onNavigateTab={handleNavigateFromFooter} />
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2">
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
               </div>

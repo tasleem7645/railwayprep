@@ -49,6 +49,7 @@ import { RAILWAY_SYLLABUS } from '../src/data/railwaySyllabusData.js';
 import { getExamInfoPage, getPyqPaper, EXAM_INFO_EXAMS, EXAM_INFO_KINDS, examInfoRouteKey } from '../src/data/examInfoData.js';
 import { getOfficialUpdate, LATEST_OFFICIAL_UPDATES } from '../src/data/officialUpdates.js';
 import { getSscUpdate, LATEST_SSC_UPDATES } from '../src/data/sscUpdates.js';
+import { getInfoPage } from '../src/data/infoPagesData.js';
 import { getNtpcPost, NTPC_POSTS, MEDICAL_VISION_NOTES, ntpcPostTitle } from '../src/data/ntpcPostData.js';
 import { getToolSeoContent } from '../src/data/toolSeoContent.js';
 import { MOCK_TESTS_FAQS } from '../src/data/aeoAnswerData.js';
@@ -756,6 +757,19 @@ publisher: { '@id': `${SITE_ORIGIN}/#organization` },
         url: `${SITE_ORIGIN}${path}`,
       })),
     });
+  }
+
+  // Batch 7 info pages: FAQ schema mirrors visible FAQs exactly.
+  const infoPage = getInfoPage(route.routeKey);
+  if (infoPage) {
+    schemas.push(buildFaqPageSchema(infoPage.faqs));
+    schemas.push(buildBreadcrumbListSchema([
+      { name: 'Home', path: '/' },
+      ...(infoPage.hubRoute ? [{ name: infoPage.examName, path: `/${infoPage.hubRoute}` }] : []),
+      { name: infoPage.title.replace(/ \| RailwayPrep.*$/, ''), path: route.path },
+    ]));
+    const webPage = schemas.find((x) => x['@type'] === 'WebPage');
+    if (webPage && route.lastmod) webPage.dateModified = route.lastmod;
   }
 
   // Breadcrumb fallback (SEO Batch 6): every non-home page gets a
