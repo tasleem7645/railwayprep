@@ -12,6 +12,7 @@ import AdminDrilldownPanel from './AdminDrilldownPanel';
 import AdminStudent360Modal from './AdminStudent360Modal';
 import AdminBatch1View, { Batch1AttentionStrip } from './AdminBatch1';
 import AdminGrowthFunnelView from './AdminGrowthFunnelView';
+import AdminRevenueLedger from './AdminRevenueLedger';
 import AdminReturningUsersView from './AdminReturningUsersView';
 import AdminOverridesView from './AdminOverridesView';
 import ShiftQuestionAdmin from './ShiftQuestionAdmin';
@@ -44,7 +45,8 @@ const ADMIN_DOMAINS = [
     label: '1. Revenue & Ops',
     accent: 'text-[#EA580C] dark:text-[#FB923C]',
     items: [
-      { key: 'payments', icon: Wallet, title: 'Payments & Approvals', desc: 'Razorpay payments, manual UTR verification, refunds', keywords: 'upi payment utr approve refund manual' },
+      { key: 'payments', icon: Wallet, title: 'Payments', desc: 'Razorpay payments, activation pending, refunds', keywords: 'razorpay payment activation refund' },
+      { key: 'revenue', icon: BarChart3, title: 'Revenue Ledger', desc: 'Daily, monthly, yearly & per-student revenue with fee and net', keywords: 'revenue ledger income daily monthly yearly fee settlement' },
       { key: 'live', icon: BarChart3, title: 'Live Students & Revenue', desc: '15-min live pulse & today earnings', keywords: 'live pulse active today revenue visits' },
       { key: 'ledger', icon: Download, title: 'Income & CRM Exports', desc: 'Google Sheet sync, CSV, ITR PDF & Bot setup', keywords: 'ledger csv itr pdf sheets backup' },
       { key: 'coupons', icon: Gift, title: 'Coupons & Checkout Offers', desc: 'Free pass days, points & discount % codes', keywords: 'coupon promo discount code' },
@@ -94,7 +96,7 @@ const ADMIN_DOMAINS = [
     label: '5. Growth & AI Ops',
     accent: 'text-[#7C3AED] dark:text-violet-300',
     items: [
-      { key: 'funnel', icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Signup sources, referral & checkout funnel, coupons, revenue, fraud guard', keywords: 'funnel growth conversion fraud utr speed' },
+      { key: 'funnel', icon: TrendingUp, title: 'Growth Funnel & Fraud Guard', desc: 'Signup sources, referral & checkout funnel, coupons, revenue, fraud guard', keywords: 'funnel growth conversion fraud duplicate payment speed' },
       { key: 'returning', icon: Repeat, title: 'New vs Returning Users', desc: 'Guest vs registered new/returning, DAU/WAU/MAU, returning rate', keywords: 'returning new users dau wau mau retention visitor guest' },
       { key: 'telegram', icon: Send, title: 'Telegram Direct Publisher', desc: '1-click live channel post via Bot API + drafts', keywords: 'telegram channel bot broadcast' },
       { key: 'ai', icon: Bot, title: 'AI Tutor & Evolution', desc: 'Cache hits, feedback & verify predicted Qs', keywords: 'ai saarthi tutor predicted cache' },
@@ -190,7 +192,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [crmActivityFilter, setCrmActivityFilter] = useState('all');
   const [crmSort, setCrmSort] = useState('newest');
 
-  // Flexible Membership + 360 Student + Drilldown Sub-View + Bulk CRM + Manual Payment state
+  // Flexible Membership + 360 Student + Drilldown Sub-View + Bulk CRM state
   const [membershipModalUser, setMembershipModalUser] = useState(null);
   const [membershipDraft, setMembershipDraft] = useState({});
   const [student360State, setStudent360State] = useState(null);
@@ -204,17 +206,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     title: '',
     body: '',
     link: '',
-  });
-  const [manualPayOpen, setManualPayOpen] = useState(false);
-  const [manualPay, setManualPay] = useState({
-    email: '',
-    amount: 99,
-    planKey: 'pass_pro_annual',
-    method: 'manual_upi',
-    utr: '',
-    days: 547,
-    adFree: true,
-    note: '',
   });
   const [rollbackConfirmId, setRollbackConfirmId] = useState(null);
   const [pricingForm, setPricingForm] = useState({
@@ -335,7 +326,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     }
   };
 
-  const utrCounts = useMemo(() => {
+  const paymentIdCounts = useMemo(() => {
     const map = {};
     payments.forEach((p) => {
       const u = String(p.utr_or_payment_id || '').trim().toUpperCase();
@@ -344,9 +335,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     return map;
   }, [payments]);
 
-  // Only manual-UTR verification and paid-but-not-activated rows need admin
-  // action. Abandoned Razorpay checkouts (order created, never paid) must
-  // never inflate this count — see utils/paymentState.js.
+  // Only paid-but-not-activated Razorpay rows (real pay_ id) need admin
+  // action. Abandoned checkouts must never inflate this count — see
+  // utils/paymentState.js. Manual UPI/UTR verification was removed.
   const pendingPayCount = useMemo(() => countActionablePending(payments), [payments]);
   const incompletePayCount = useMemo(
     () => payments.filter((p) => paymentFilterBucket(p) === 'incomplete').length,
@@ -611,7 +602,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             </div>
           </div>
 
-          {/* Global Command Search: Find Student in CRM, Check UTR in Payments, or Jump to any of the 24 Modules */}
+          {/* Global Command Search: Find Student in CRM, Check Payment ID in Payments, or Jump to a module */}
           <div className="flex flex-col md:flex-row md:items-center gap-2.5 pt-1">
             <label className="relative flex-1 block">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
@@ -645,7 +636,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   onClick={() => jumpToPaymentQuery(globalQuery.trim())}
                   className="min-h-[40px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white rp-keep-white text-xs font-bold cursor-pointer"
                 >
-                  Check UTR / Pay →
+                  Check Payment ID →
                 </button>
               </div>
             )}
@@ -1287,12 +1278,12 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               </section>
             )}
 
-            {/* Payments & Approvals: Razorpay auto-activates; only manual UTR and paid-but-not-activated rows need action */}
+            {/* Payments: Razorpay auto-activates; only paid-but-not-activated rows need action */}
             {!subViewOpen && view === 'payments' && (
               <section className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <Stat label="Pending Approvals" value={pendingPayCount} sub="Manual UTR / paid, activation pending" accent="text-[#EA580C]" />
-                  <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${settledPayments.length} paid transactions${payments.length >= 500 ? ' (latest 500 loaded)' : ''}`} accent="text-[#16A34A] dark:text-[#4ADE80]" />
+                  <Stat label="Activation Pending" value={pendingPayCount} sub="Paid on Razorpay, Pass not active yet" accent="text-[#EA580C]" onClick={() => setPayFilter('pending')} hint="View activation pending →" />
+                  <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${settledPayments.length} paid transactions${payments.length >= 500 ? ' (latest 500 loaded)' : ''}`} accent="text-[#16A34A] dark:text-[#4ADE80]" onClick={() => open('revenue')} hint="Open Revenue Ledger →" />
                   <Stat label="Live Telemetry" value="15m Pulse" sub="Active students & today earnings" accent="text-[#0284C7] dark:text-[#38BDF8]" onClick={() => open('live')} hint="Open Live Pulse →" />
                   <Stat label="Possible Duplicate Charges" value={duplicateSuspectIds.size} sub={duplicateSuspectIds.size ? 'Second approved payment within 7 days — refund check needed' : 'No double-charge suspects'} accent={duplicateSuspectIds.size ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[#16A34A] dark:text-[#4ADE80]'} onClick={() => setPayFilter('duplicates')} hint="View duplicates →" />
                 </div>
@@ -1318,9 +1309,6 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       ))}
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <button className={btnCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'} onClick={() => setManualPayOpen((s) => !s)}>
-                        <Plus className="inline w-3.5 h-3.5 mr-1" />Manual Paid Entry
-                      </button>
                       <button className={ghostCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'} onClick={() => exportIncomeProofCsv(payments, profiles)}>
                         <Download className="inline w-3.5 h-3.5 mr-1" />Export CSV
                       </button>
@@ -1332,71 +1320,18 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       type="text"
                       value={payQuery}
                       onChange={(e) => setPayQuery(e.target.value)}
-                      placeholder="Filter payments by email, Payment ID, Order ID, UTR, or plan..."
+                      placeholder="Filter payments by email, Payment ID, Order ID, or plan..."
                       aria-label="Filter payments"
                       className={inputCls + ' pl-10'}
                     />
                   </label>
                 </div>
 
-                {manualPayOpen && (
-                  <div className={cardCls + ' !border-[#EA580C] space-y-3'}>
-                    <p className="text-xs font-black uppercase tracking-wider text-[#EA580C]">Add Direct / Manual Paid Transaction (Auto-Activates Ad-Free Pass Pro)</p>
-                    <div className="grid sm:grid-cols-3 gap-2">
-                      <input className={inputCls} placeholder="Student registered email *" value={manualPay.email} onChange={(e) => setManualPay((s) => ({ ...s, email: e.target.value }))} />
-                      <input type="number" className={inputCls} placeholder="Amount INR (e.g. 99)" value={manualPay.amount} onChange={(e) => setManualPay((s) => ({ ...s, amount: Number(e.target.value) }))} />
-                      <select className={inputCls} value={manualPay.planKey} onChange={(e) => setManualPay((s) => ({ ...s, planKey: e.target.value }))}>
-                        <option value="pass_pro_annual">Pass Pro Annual</option>
-                        <option value="maha_pack_vip">Maha Pack VIP</option>
-                      </select>
-                      <select className={inputCls} value={manualPay.method} onChange={(e) => setManualPay((s) => ({ ...s, method: e.target.value }))}>
-                        <option value="manual_upi">Direct UPI</option>
-                        <option value="cash">Cash / Offline</option>
-                        <option value="paytm">Paytm / PhonePe</option>
-                        <option value="bank_transfer">Bank IMPS / NEFT</option>
-                      </select>
-                      <input className={inputCls} placeholder="UTR / Ref ID (optional)" value={manualPay.utr} onChange={(e) => setManualPay((s) => ({ ...s, utr: e.target.value }))} />
-                      <input type="number" className={inputCls} placeholder="Days (547)" value={manualPay.days} onChange={(e) => setManualPay((s) => ({ ...s, days: Number(e.target.value) }))} />
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="flex items-center gap-2 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] cursor-pointer">
-                        <input type="checkbox" className="accent-[#EA580C] w-4 h-4" checked={Boolean(manualPay.adFree)} onChange={(e) => setManualPay((s) => ({ ...s, adFree: e.target.checked }))} />
-                        Ad-Free Paid Membership
-                      </label>
-                      <div className="flex gap-2">
-                        <button type="button" className={ghostCls + ' !min-h-[36px] !py-1 !px-3 !text-xs'} onClick={() => setManualPayOpen(false)}>Cancel</button>
-                        <button
-                          type="button"
-                          className={btnCls + ' !min-h-[36px] !py-1 !px-4 !text-xs'}
-                          disabled={busy === 'manual-pay' || !manualPay.email.trim()}
-                          onClick={() => act('manual-pay', async () => {
-                            const { error } = await supabase.rpc('admin_manual_payment', {
-                              p_email: manualPay.email.trim(),
-                              p_amount: Number(manualPay.amount || 99),
-                              p_plan_key: manualPay.planKey,
-                              p_method: manualPay.method,
-                              p_utr: manualPay.utr.trim(),
-                              p_days: Number(manualPay.days || 547),
-                              p_ad_free: Boolean(manualPay.adFree),
-                              p_note: manualPay.note.trim() || 'Manual payment recorded by admin',
-                            });
-                            if (error) throw error;
-                            setManualPayOpen(false);
-                            setManualPay({ email: '', amount: 99, planKey: 'pass_pro_annual', method: 'manual_upi', utr: '', days: 547, adFree: true, note: '' });
-                          }, 'Manual payment recorded & Pass Pro activated!')}
-                        >
-                          Save &amp; Activate
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
                 <AbandonedLeadsPanel cardCls={cardCls} ghostCls={ghostCls} act={act} />
 
                 {filteredPayments.map((p) => {
-                  const utrKey = String(p.utr_or_payment_id || '').trim().toUpperCase();
-                  const dupCount = utrKey && !utrKey.startsWith('ORDER_') ? (utrCounts[utrKey] || 0) : 0;
+                  const paymentIdKey = String(p.utr_or_payment_id || '').trim().toUpperCase();
+                  const dupCount = paymentIdKey && !paymentIdKey.startsWith('ORDER_') ? (paymentIdCounts[paymentIdKey] || 0) : 0;
                   const payState = classifyPayment(p);
                   const payRef = paymentReference(p);
                   return (
@@ -1412,7 +1347,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                             )}
                             {dupCount > 1 && (
                               <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-[#3A1616] px-2 py-0.5 text-[10px] font-black uppercase text-[#DC2626] dark:text-[#F87171]">
-                                <AlertTriangle className="w-3 h-3" />Duplicate UTR ({dupCount}x)
+                                <AlertTriangle className="w-3 h-3" />Duplicate Payment ID ({dupCount}x)
                               </span>
                             )}
                           </div>
@@ -1431,15 +1366,12 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                             <p className="text-[12px] font-bold text-[#DC2626] dark:text-[#F87171] mt-0.5">This student already had an approved payment for the same plan within 7 days. If this was not a deliberate renewal, refund this payment from Razorpay and mark it refunded here.</p>
                           )}
                           {payState.kind === 'pending_activation' && (
-                            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Payment received but Pass is not active yet. Approve to activate now, or it will auto-activate via webhook.</p>
+                            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Payment received but Pass is not active yet. Activate Pass now, or it will auto-activate via webhook.</p>
                           )}
                         </div>
                         {payState.actionable && (
                           <div className="flex gap-2">
-                            <button className={btnCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: true }); if (error) throw error; }, 'Payment approved and Pass Pro activated.')}><CheckCircle2 className="inline w-4 h-4 mr-1" />{payState.kind === 'pending_activation' ? 'Activate Pass' : 'Approve'}</button>
-                            {payState.kind === 'pending_manual' && (
-                              <button className={ghostCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: false }); if (error) throw error; }, 'Payment rejected.')}><XCircle className="inline w-4 h-4 mr-1" />Reject</button>
-                            )}
+                            <button className={btnCls} disabled={busy === p.id} onClick={() => act(p.id, async () => { const { error } = await supabase.rpc('admin_verify_payment', { p_payment_id: p.id, p_approve: true }); if (error) throw error; }, 'Payment approved and Pass Pro activated.')}><CheckCircle2 className="inline w-4 h-4 mr-1" />Activate Pass</button>
                           </div>
                         )}
                         {p.status === 'approved' && (
@@ -1475,6 +1407,17 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 })}
                 {!filteredPayments.length && <div className={cardCls}><p className="text-sm text-[#475569] dark:text-[#94A3B8]">No payments match this filter.</p></div>}
               </section>
+            )}
+
+            {!subViewOpen && view === 'revenue' && (
+              <AdminRevenueLedger
+                payments={payments}
+                profiles={profiles}
+                cardCls={cardCls}
+                ghostCls={ghostCls}
+                onOpen360={(uid, name = '') => open360(uid, 'Back to Revenue Ledger', name)}
+                onOpenPayments={() => open('payments')}
+              />
             )}
 
             {/* Question Error Queue & Contributions */}

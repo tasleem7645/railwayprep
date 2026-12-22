@@ -137,7 +137,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       if (!alive) return;
       const payState = data ? classifyPayment(data) : null;
       if (data) {
-        // Only pre-fill a real Payment ID / UTR — never an Order ID from an
+        // Only pre-fill a real Payment ID — never an Order ID from an
         // abandoned checkout, which the student would mistake for payment proof.
         const ref = paymentReference(data);
         if (ref.label !== 'Order ID' && ref.value !== '—') setPaymentId((v) => v || ref.value);
@@ -146,7 +146,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       }
       if (passActive) {
         setAutoCheck({ kind: 'active', text: `Your Pass Pro is active${expiry ? ` till ${fmtDate(expiry)}` : ''}. You can start practising now.` });
-      } else if (payState && (payState.kind === 'pending_activation' || payState.kind === 'pending_manual' || payState.kind === 'approved')) {
+      } else if (payState && (payState.kind === 'pending_activation' || payState.kind === 'approved')) {
         setAutoCheck({ kind: 'pending', text: 'We have received your payment and activation is in progress. Please do not pay again.' });
       } else if (payState && (payState.kind === 'incomplete_checkout' || payState.kind === 'checkout_in_progress' || payState.kind === 'expired' || payState.kind === 'failed')) {
         setAutoCheck({ kind: 'none', text: 'Your last checkout was not completed, so no payment was received on this account. You can pay again from the Pass Pro page — if money was deducted, send a ticket below with the Payment ID from your bank/UPI app.' });

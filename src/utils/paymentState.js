@@ -4,10 +4,11 @@
 // checkout opens. If the student closes checkout or the payment fails, that
 // row is only an abandoned attempt — no money was received. It must never be
 // shown as an actionable "Pending Approval" with Approve/Reject, and must
-// never inflate pending counts. Only these pending rows need admin action:
-//   - manual UPI rows awaiting UTR verification, and
-//   - rows carrying a real Razorpay payment id (pay_…) whose activation is
-//     still catching up (paid but not activated — reconcile, do not re-charge).
+// never inflate pending counts. Only rows carrying a real Razorpay payment
+// id (pay_…) whose activation is still catching up need admin action
+// (paid but not activated — reconcile, do not re-charge). Manual UPI/UTR
+// verification was removed on 2026-12-22: a pending row without a pay_ id
+// is never actionable.
 
 export const CHECKOUT_IN_PROGRESS_MS = 30 * 60 * 1000;
 
@@ -28,7 +29,7 @@ export function paymentReference(payment) {
   if (utr.startsWith('pay_')) return { label: 'Payment ID', value: utr };
   const orderId = normalizeOrderId(payment);
   if (orderId) return { label: 'Order ID', value: orderId };
-  if (utr) return { label: 'UTR', value: utr };
+  if (utr) return { label: 'Reference', value: utr };
   return { label: 'Reference', value: '—' };
 }
 
@@ -40,7 +41,7 @@ export function isRazorpayOrderOnly(payment) {
 }
 
 // kind: approved | rejected | refunded | failed | expired |
-//       pending_activation | pending_manual | checkout_in_progress |
+//       pending_activation | pending_no_payment_id | checkout_in_progress |
 //       incomplete_checkout
 export function classifyPayment(payment, now = Date.now()) {
   const status = String(payment?.status || '').toLowerCase();
@@ -63,7 +64,7 @@ export function classifyPayment(payment, now = Date.now()) {
     }
     return { kind: 'incomplete_checkout', actionable: false, label: 'Incomplete Checkout' };
   }
-  return { kind: 'pending_manual', actionable: true, label: 'Pending Verification' };
+  return { kind: 'pending_no_payment_id', actionable: false, label: 'Pending — No Payment ID' };
 }
 
 export function isActionablePending(payment, now = Date.now()) {
@@ -78,7 +79,7 @@ export function countActionablePending(payments, now = Date.now()) {
 // abandoned/failed attempts live under `incomplete`.
 export function paymentFilterBucket(payment, now = Date.now()) {
   const { kind } = classifyPayment(payment, now);
-  if (kind === 'pending_activation' || kind === 'pending_manual') return 'pending';
+  if (kind === 'pending_activation') return 'pending';
   if (kind === 'approved') return 'approved';
   if (kind === 'rejected') return 'rejected';
   return 'incomplete';

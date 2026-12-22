@@ -56,12 +56,12 @@ export default function AdminGrowthFunnelView({
     ['2. Saved Target Exam Goal', f.exam_selected || 0, '#1D6FB8', 'growth_stage_goal', 'Saved Target Exam Goal'],
     ['3. Attempted >= 1 CBT Mock', f.attempted_test || 0, '#16A34A', 'growth_stage_attempted', 'Attempted 1+ CBT Mock'],
     ['4. Earned Points / Streak', f.earned_points || 0, '#D97706', 'growth_stage_points', 'Earned Points / Streak'],
-    ['5. Submitted UPI / Checkout', f.submitted_payment || 0, '#EA580C', 'growth_stage_checkout', 'Submitted Checkout'],
+    ['5. Submitted Checkout', f.submitted_payment || 0, '#EA580C', 'growth_stage_checkout', 'Submitted Checkout'],
     ['6. Approved Paid Pass Pro', f.approved_paid || 0, '#7C3AED', 'growth_stage_paid', 'Approved Paid Pass Pro'],
   ];
 
   const topRefs = Array.isArray(data?.top_referrers) ? data.top_referrers : [];
-  const dupUtrs = Array.isArray(data?.repeated_utrs) ? data.repeated_utrs : [];
+  const dupPaymentRefs = Array.isArray(data?.repeated_utrs) ? data.repeated_utrs : [];
   const anomalies = Array.isArray(data?.speed_anomalies) ? data.speed_anomalies : [];
   const rejectedHeavy = Array.isArray(data?.rejected_heavy_users) ? data.rejected_heavy_users : [];
 
@@ -89,8 +89,8 @@ export default function AdminGrowthFunnelView({
           },
           {
             label: 'Fraud Signals', labelCls: 'text-[#DC2626]',
-            value: <span className="text-[#DC2626]">{dupUtrs.length + anomalies.length + rejectedHeavy.length}</span>,
-            sub: 'UTR duplicates + speed runs',
+            value: <span className="text-[#DC2626]">{dupPaymentRefs.length + anomalies.length + rejectedHeavy.length}</span>,
+            sub: 'Duplicate payment refs + speed runs',
             onClick: () => drill('growth_fraud', 'Fraud Signals'),
           },
         ].map((c) => (
@@ -216,7 +216,7 @@ export default function AdminGrowthFunnelView({
             <ChevronRight className="w-4 h-4 text-[#DC2626]" aria-hidden="true" />
           </button>
 
-          {dupUtrs.map((d) => (
+          {dupPaymentRefs.map((d) => (
             <button
               key={d.utr}
               type="button"
@@ -224,7 +224,7 @@ export default function AdminGrowthFunnelView({
               title="View payments with this ID"
               className="block w-full text-left rounded-xl border border-[#FECACA] dark:border-[#7F1D1D] bg-[#FFF5F4] dark:bg-[#221214] p-2.5 text-xs cursor-pointer hover:border-[#DC2626] active:scale-[0.995] transition-all"
             >
-              <span className="block font-black text-[#DC2626]"><AlertTriangle className="inline w-3.5 h-3.5 mr-1" />Repeated UTR: {d.utr} ({d.uses}x)<ChevronRight className="inline w-3.5 h-3.5 ml-1" aria-hidden="true" /></span>
+              <span className="block font-black text-[#DC2626]"><AlertTriangle className="inline w-3.5 h-3.5 mr-1" />Repeated Payment ID: {d.utr} ({d.uses}x)<ChevronRight className="inline w-3.5 h-3.5 ml-1" aria-hidden="true" /></span>
               <span className="block text-[#5B6570] dark:text-[#CBD5E1] mt-0.5 break-all">{(d.emails || []).join(', ')}</span>
             </button>
           ))}
@@ -262,10 +262,10 @@ export default function AdminGrowthFunnelView({
             </button>
           ))}
 
-          {!dupUtrs.length && !anomalies.length && !rejectedHeavy.length && (
+          {!dupPaymentRefs.length && !anomalies.length && !rejectedHeavy.length && (
             <button type="button" onClick={() => drill('growth_fraud', 'Fraud Signals')}
               className="block w-full text-left text-xs font-semibold text-[#16A34A] rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#F0FDF4] dark:hover:bg-[#0F2419] transition-colors">
-              All clear — zero duplicate UTRs, payment spam, or suspicious speed-runs detected.
+              All clear — zero duplicate payment IDs, payment spam, or suspicious speed-runs detected.
               <span className="font-bold"> View fraud list →</span>
             </button>
           )}
