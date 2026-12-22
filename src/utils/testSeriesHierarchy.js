@@ -1351,7 +1351,9 @@ export function normalizeSelection(raw) {
 
   // Year: normalize legacy params, auto-fill ONLY if this exam has 1 year
   let yearKey = raw.yearKey || null;
-  if (def.key === 'groupd' && (yearKey === '2026' || yearKey === 'all')) yearKey = '2025';
+  // Group D year 2026 is the Full Mocks (2026 Pattern) series — keep it.
+  // Only the legacy 'all' param falls back to the 2025 cycle.
+  if (def.key === 'groupd' && yearKey === 'all') yearKey = '2025';
   if (def.key === 'tech3' && yearKey === 'all') yearKey = '2024';
 
   if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {
