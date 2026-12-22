@@ -580,6 +580,25 @@ export const RRB_CHECKER_FAQS = [
   },
 ];
 
+export const MOCK_TESTS_FAQS = [
+  {
+    q: 'How many mock tests are available on RailwayPrep?',
+    a: 'RailwayPrep has 8,300+ bilingual CBT mock tests across Railway (RRB) and SSC exams, kept in separate board sections so marking patterns never mix.',
+  },
+  {
+    q: 'Is the first mock test free without login?',
+    a: 'Yes. Shift 1 full papers open free without login, and Shifts 2 and 3 unlock free with a student account. The full series is included in Pass Pro (pay ₹49 for 18 months).',
+  },
+  {
+    q: 'Are mock tests available in Hindi and English?',
+    a: 'Yes. Tests are bilingual (Hindi + English) and you can switch language during the test, like the real CBT screen.',
+  },
+  {
+    q: 'What negative marking do the mock tests use?',
+    a: 'Marking is board-wise and never mixed: Railway (RRB) CBTs use +1 / -1/3, while SSC exams use their own marking, for example SSC GD +2 / -0.25 and SSC CGL Tier-I +2 / -0.50.',
+  },
+];
+
 export function pyqPaperFaqs(paper) {
   return [
     {

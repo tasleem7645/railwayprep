@@ -110,8 +110,10 @@ import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
 import { cleanReadableText, escapeHtml, buildZoneStaticFaqs, checkerSeoContent, relatedCheckerLinksHtml, buildStructuredData } from './seoCheckerContent.mjs';
 import { ZONE_SEO_CUTOFF_TRACKS, EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, SUBJECT_HI_STATIC, CUTOFF_STATIC_PAGES } from './seoStaticData.mjs';
+import { getToolSeoContent } from '../src/data/toolSeoContent.js';
 import {
   getHubAeo,
+  MOCK_TESTS_FAQS,
   statusPageQuickAnswer,
   statusGenericFaqs,
   HOME_FAQS,
@@ -497,6 +499,51 @@ function faqStaticHtml(faqs = [], hi = false) {
         </section>`;
 }
 
+// Topical tool content (SEO Batch 4) — same shared source as the React
+// ToolSeoSection and the FAQPage schema, so static HTML, on-screen text
+// and schema always match. Railway/SSC content stays separate per entry.
+function toolSeoStaticHtml(route) {
+  const c = getToolSeoContent(route.routeKey);
+  if (!c) return '';
+  const hi = route.routeKey.startsWith('hi/');
+  return `<section style="margin-top:20px;">
+          <h2>${escapeHtml(c.heading)}</h2>
+          ${c.intro ? `<p>${escapeHtml(c.intro)}</p>` : ''}
+          ${c.steps?.length ? `<h3>${hi ? 'कैसे उपयोग करें' : 'How to use'}</h3>
+          <ol>${c.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('\n')}</ol>` : ''}
+          ${c.table ? renderHtmlTable(c.table[0], c.table[1]) : ''}
+          ${faqStaticHtml(c.faqs, hi)}
+        </section>`;
+}
+
+// Real question sample for PYQ shift pages (SEO Batch 4): first questions
+// of that exact shift from its own data file — never invented. Figure
+// questions are skipped in the sample; full paper is in the timed mock.
+function pyqSampleStaticHtml(paper) {
+  try {
+    const filePath = path.join(ROOT_DIR, 'src', 'data', paper.file);
+    const questions = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    const sample = (Array.isArray(questions) ? questions : [])
+      .filter((q) => !q.image && !q.image_en && !q.image_hi && q.question?.en && q.options?.en?.length === 4)
+      .slice(0, 6);
+    if (!sample.length) return '';
+    const letters = ['A', 'B', 'C', 'D'];
+    return `<section style="margin-top:22px;">
+          <h2 style="color:#102A43;">Sample questions from this shift (with answers)</h2>
+          <p>These are real questions from the ${escapeHtml(paper.shiftLabel)} paper (${escapeHtml(paper.cen)}), shown as a free preview. Attempt all ${paper.totalQuestions} questions as a timed bilingual mock test to see your score.</p>
+          ${sample.map((q, i) => `<div style="border-top:1px solid #EEF1F4;padding:12px 0;">
+            <p><strong>Q${i + 1}.</strong> ${escapeHtml(cleanReadableText(q.question.en))}</p>
+            ${q.question.hi ? `<p lang="hi">${escapeHtml(cleanReadableText(q.question.hi))}</p>` : ''}
+            <ol type="A" style="margin:6px 0;padding-left:22px;">${q.options.en.map((opt) => `<li>${escapeHtml(cleanReadableText(opt))}</li>`).join('')}</ol>
+            <p><strong>Correct answer: ${letters[q.correctIndex] ?? ''}</strong>${q.options.en[q.correctIndex] ? ` — ${escapeHtml(cleanReadableText(q.options.en[q.correctIndex]))}` : ''}</p>
+          </div>`).join('\n')}
+          <p><a href="${escapeHtml(paper.mockHref)}" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">Attempt full ${paper.totalQuestions}-question paper as timed mock</a></p>
+        </section>`;
+  } catch {
+    return '';
+  }
+}
+
 function aeoHubStaticHtml(route) {
   const aeo = getHubAeo(route.routeKey);
   if (!aeo) return '';
@@ -715,6 +762,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         ${info && info.kind === 'apply-online' && EXAM_CYCLE[exam.key]?.applyClosed ? `<p style="border:1px solid #FECACA;background:#FEF2F2;border-radius:8px;padding:12px 16px;color:#991B1B;"><strong>Applications Closed</strong> — ${escapeHtml(EXAM_CYCLE[exam.key].applyClosedLabel)}. Do not pay any website for this form; check the current stage (exam date, city slip, admit card, answer key or result) on the linked pages.</p>` : ''}
         ${alpCbatHtml}
         ${paper ? `<p><strong>Paper:</strong> ${escapeHtml(paper.shiftLabel)} · ${escapeHtml(paper.cen)} · ${paper.totalQuestions} questions · ${paper.durationMinutes} minutes · ${escapeHtml(paper.sectionSummary)}. Read the free preview with answers, then attempt the full paper as a timed bilingual (Hindi + English) mock test.</p>` : `<p>Key recruitment metrics and CBT structure for ${escapeHtml(exam.fullName || exam.name)} are summarised below from official Railway Recruitment Board (RRB) CEN notices. Always verify latest dates, city intimation links, admit cards, and zone-wise results directly on the official RRB portal for your region before travelling or applying.</p>`}
+        ${paper ? pyqSampleStaticHtml(paper) : ''}
         ${syllabusTableHtml}
         <h2 style="color:#102A43;">Candidate Verification Checklist</h2>
         <ul>
@@ -1455,6 +1503,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li>Printable bilingual A4 Shift PDF exports and <a href="/guides/21-rrb-zones-expected-cutoff-guide" style="color:#5eead4;">Zone-Wise Expected Cutoff Benchmarks</a>.</li>
           </ul>
         </section>
+        ${faqStaticHtml(MOCK_TESTS_FAQS)}
       </article>`;
   } else if (route.routeKey === 'pyq-explorer') {
     mainInner = `
@@ -1674,7 +1723,12 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
 
     let specificHtml = '';
     const checkerContent = subTab === 'answer-key' ? checkerSeoContent(route) : null;
-    if (checkerContent) {
+    const toolSeo = getToolSeoContent(route.routeKey);
+    if (toolSeo?.mode === 'full') {
+      // SEO Batch 4: topical content replaces generic RRB boilerplate
+      // (SSC skill pages must never carry Railway content and vice versa).
+      specificHtml = toolSeoStaticHtml(route);
+    } else if (checkerContent) {
       specificHtml = `
         <section style="margin-top:20px;">
           <h2>How to Check ${escapeHtml(checkerContent.examLabel)} Answer Key Score</h2>
@@ -1962,6 +2016,10 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             ])
           )}
         </section>`;
+    } else if (toolSeo) {
+      // Free railway tools: topical detail section (previously only the
+      // Hindi route reached it) + steps/FAQ from shared tool content.
+      specificHtml = `${buildFreePageDetailsHtml(route.routeKey, false)}${toolSeoStaticHtml(route)}`;
     } else {
       specificHtml = `
         <section style="margin-top:20px;">
@@ -1984,6 +2042,9 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         </section>` : ''}`;
     }
 
+    if (toolSeo?.mode === 'append' && !specificHtml.includes(escapeHtml(toolSeo.heading))) {
+      specificHtml += toolSeoStaticHtml(route);
+    }
     mainInner = `
       <article>
         <h1>${escapeHtml(route.title)}</h1>
@@ -2107,7 +2168,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           </details>
         </section>
       </article>`;
-  } else if (['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','contribute','open-question-bank','daily-quiz-widget','telegram-daily-question'].includes(route.routeKey.replace(/^hi\//, ''))) {
+  } else if (['tools/free-railway-tools','tools/railway-eligibility-checker','tools/railway-salary-calculator','tools/railway-marks-normalisation-calculator','tools/rrb-zone-finder','tools/railway-typing-test','tools/ssc-cgl-dest-typing-test','tools/ssc-chsl-typing-test','tools/ssc-stenographer-skill-test','tools/ssc-jht-descriptive-practice','tools/ssc-dp-head-constable-skill-test','contribute','open-question-bank','daily-quiz-widget','telegram-daily-question'].includes(route.routeKey.replace(/^hi\//, ''))) {
     const hi = route.lang === 'hi';
     const baseKey = route.routeKey.replace(/^hi\//, '');
     const detailsHtml = buildFreePageDetailsHtml(baseKey, hi);
@@ -2117,10 +2178,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <h1 style="color:#102A43;">${escapeHtml(route.title.replace(' | RailwayPrep PRO', ''))}</h1>
         <p>${escapeHtml(route.description)}</p>
         ${detailsHtml}
+        ${toolSeoStaticHtml(route)}
         <p style="margin-top:16px;">
           <a href="/mock-tests" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#C24E0A;color:#ffffff;font-weight:600;text-decoration:none;">${hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a free mock test'}</a>
-          <a href="${hi ? '/hi/tools/free-railway-tools' : '/tools/free-railway-tools'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
-          <a href="${hi ? '/hi/tools/rrb-zone-finder' : '/rrb'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>
+          ${baseKey.startsWith('tools/ssc-')
+            ? `<a href="/tools" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
+          <a href="/ssc-updates" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'SSC अपडेट' : 'SSC updates'}</a>`
+            : `<a href="${hi ? '/hi/tools/free-railway-tools' : '/tools/free-railway-tools'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी मुफ़्त टूल' : 'All free tools'}</a>
+          <a href="${hi ? '/hi/tools/rrb-zone-finder' : '/rrb'}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;font-weight:600;text-decoration:none;">${hi ? 'सभी 21 RRB ज़ोन' : 'All 21 RRB zones'}</a>`}
         </p>
       </article>`;
   } else if (route.routeKey === 'books') {
