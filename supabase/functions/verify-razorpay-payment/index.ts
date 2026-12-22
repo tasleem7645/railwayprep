@@ -97,10 +97,14 @@ Deno.serve(async (req) => {
     // activate a plan, and the plan length comes from that row's plan_key.
     let { data: existing } = await adminClient
       .from('pass_pro_payments')
-      .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+      .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id, amount')
       .eq('razorpay_order_id', razorpay_order_id)
       .eq('user_id', user.id)
       .maybeSingle();
+    // The Razorpay payment entity, once fetched from Razorpay's API (never
+    // trusted from the client). Recovery below fills it; the normal path
+    // fetches it before activation.
+    let fetchedPayment: Record<string, unknown> | null = null;
 
     if (!existing) {
       // Self-heal: signature is already valid, so if the pending row is
@@ -144,10 +148,11 @@ Deno.serve(async (req) => {
                 notes: 'Recovered at verify (pending row was missing)',
                 status: 'pending',
               })
-              .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id')
+              .select('id, status, plan_key, wallet_used_inr, utr_or_payment_id, amount')
               .maybeSingle();
             if (insErr) console.error('verify recovery insert failed', insErr);
             recovered = insRow;
+            if (insRow) fetchedPayment = payment;
           }
         } catch (recoverErr) {
           console.error('verify recovery failed', recoverErr);
@@ -188,6 +193,60 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Money guard (same rule as the webhook amount guard): an HMAC-valid
+    // signature alone never activates. The payment entity is fetched from
+    // Razorpay and must belong to this order, be captured (or authorized
+    // with auto-capture in flight, as the recovery path already accepts),
+    // and match the pending row's amount exactly. If Razorpay cannot be
+    // reached, nothing activates here — the payment.captured webhook is
+    // the fallback, so a genuinely paid student is never stranded and
+    // must not pay again.
+    if (!fetchedPayment) {
+      const RAZORPAY_KEY_ID = Deno.env.get('RAZORPAY_KEY_ID') || '';
+      if (!RAZORPAY_KEY_ID) {
+        console.error('verify-razorpay-payment: RAZORPAY_KEY_ID missing, cannot confirm payment');
+        return new Response(
+          JSON.stringify({ error: 'Payment confirmation is temporarily unavailable. If money was deducted, your Pass will activate automatically — please do not pay again. Email support@railwayprep.com with your Payment ID if it does not.' }),
+          { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+      try {
+        const payRes = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
+          headers: { Authorization: `Basic ${btoa(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`)}` },
+        });
+        fetchedPayment = payRes.ok ? await payRes.json().catch(() => null) : null;
+      } catch (fetchErr) {
+        console.error('verify payment fetch failed', fetchErr);
+        fetchedPayment = null;
+      }
+      if (!fetchedPayment) {
+        return new Response(
+          JSON.stringify({ error: 'Payment confirmation is temporarily unavailable. If money was deducted, your Pass will activate automatically — please do not pay again. Email support@railwayprep.com with your Payment ID if it does not.' }),
+          { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
+    }
+    const expectedPaise = Math.round(Number(existing.amount || 0) * 100);
+    if (
+      fetchedPayment.order_id !== razorpay_order_id ||
+      !['captured', 'authorized'].includes(String(fetchedPayment.status || '')) ||
+      Number(fetchedPayment.amount || 0) !== expectedPaise ||
+      expectedPaise <= 0 ||
+      String(fetchedPayment.currency || 'INR') !== 'INR'
+    ) {
+      console.error('verify payment guard rejected activation', {
+        orderId: razorpay_order_id,
+        paymentOrderId: fetchedPayment.order_id,
+        paymentStatus: fetchedPayment.status,
+        paymentAmount: fetchedPayment.amount,
+        rowAmountPaise: expectedPaise,
+      });
+      return new Response(
+        JSON.stringify({ error: 'Payment could not be confirmed for this order. If money was deducted, please do not pay again — email support@railwayprep.com with your Payment ID.' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
     // Legacy cbat_express_15d rows already paid for still honour 15 days;
     // the plan is no longer sold (removed from create-razorpay-order).
     const planDays = existing.plan_key === 'cbat_express_15d' ? 15 : 547;
@@ -206,19 +265,10 @@ Deno.serve(async (req) => {
       : Date.now();
     const expiryIso = new Date(extensionBaseMs + planDays * 24 * 60 * 60 * 1000).toISOString();
 
-    // Revenue ledger: fetch the payment entity once for fee/GST (best
-    // effort — activation never waits on accounting). Webhook also saves
-    // these, so a miss here is healed there.
-    let feeFields: Record<string, unknown> = {};
-    try {
-      const keyId = Deno.env.get('RAZORPAY_KEY_ID') || '';
-      if (keyId) {
-        const payRes = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
-          headers: { Authorization: `Basic ${btoa(`${keyId}:${RAZORPAY_KEY_SECRET}`)}` },
-        });
-        if (payRes.ok) feeFields = feeFieldsFromPayment(await payRes.json().catch(() => null));
-      }
-    } catch (_e) { /* fee recording is best-effort */ }
+    // Revenue ledger: fee/GST from the payment entity already fetched for
+    // the money guard above (best effort — the webhook also saves these,
+    // so a miss here is healed there).
+    const feeFields: Record<string, unknown> = feeFieldsFromPayment(fetchedPayment);
 
     const { data: payRow } = await adminClient
       .from('pass_pro_payments')
