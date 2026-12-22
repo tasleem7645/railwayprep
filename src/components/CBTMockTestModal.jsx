@@ -691,27 +691,27 @@ export default function CBTMockTestModal({
   const getPaletteState = (q) => {
     const isAnswered = answers[q.id] !== undefined;
     const isMarked = Boolean(reviewStatus[q.id]);
-    if (isAnswered && isMarked) return { key: 'answeredMarked', shapeClass: 'rounded-full bg-[#7C3AED]', clipPath: undefined, textClass: 'text-white', tick: true };
-    if (isMarked) return { key: 'marked', shapeClass: 'rounded-full bg-[#7C3AED]', clipPath: undefined, textClass: 'text-white', tick: false };
-    if (isAnswered) return { key: 'answered', shapeClass: 'bg-[#16A34A]', clipPath: TCS_PENTAGON_UP, textClass: 'text-white translate-y-[3px]', tick: false };
-    if (visitedStatus[q.id]) return { key: 'notAnswered', shapeClass: 'bg-[#DC2626]', clipPath: TCS_PENTAGON_DOWN, textClass: 'text-white -translate-y-[3px]', tick: false };
-    return { key: 'notVisited', shapeClass: 'rounded-[4px] bg-[#E2E8F0] dark:bg-[#334155] border border-[#CBD5E1] dark:border-[#475569]', clipPath: undefined, textClass: 'text-[#334155] dark:text-[#E2E8F0]', tick: false };
+    if (isAnswered && isMarked) return { key: 'answeredMarked', shapeClass: 'rounded-full bg-[#6B46C1]', clipPath: undefined, textClass: 'text-white rp-keep-white', tick: true };
+    if (isMarked) return { key: 'marked', shapeClass: 'rounded-full bg-[#6B46C1]', clipPath: undefined, textClass: 'text-white rp-keep-white', tick: false };
+    if (isAnswered) return { key: 'answered', shapeClass: 'bg-[#2F855A]', clipPath: TCS_PENTAGON_UP, textClass: 'text-white rp-keep-white translate-y-[2px]', tick: false };
+    if (visitedStatus[q.id]) return { key: 'notAnswered', shapeClass: 'bg-[#C53030]', clipPath: TCS_PENTAGON_DOWN, textClass: 'text-white rp-keep-white -translate-y-[2px]', tick: false };
+    return { key: 'notVisited', shapeClass: 'rounded-[4px] bg-[#EDF2F7] dark:bg-[#2A3347] border border-[#CBD5E0] dark:border-[#475569]', clipPath: undefined, textClass: 'text-[#4A5568] dark:text-[#CBD5E0]', tick: false };
   };
 
   // Mini TCS shape used in the legend (same shapes as the grid).
   const renderLegendShape = (stateKey) => {
     const shape = {
-      answered: { className: 'bg-[#16A34A]', clipPath: TCS_PENTAGON_UP },
-      notAnswered: { className: 'bg-[#DC2626]', clipPath: TCS_PENTAGON_DOWN },
-      marked: { className: 'rounded-full bg-[#7C3AED]', clipPath: undefined },
-      notVisited: { className: 'rounded-[3px] bg-[#E2E8F0] dark:bg-[#334155] border border-[#CBD5E1] dark:border-[#475569]', clipPath: undefined },
-      answeredMarked: { className: 'rounded-full bg-[#7C3AED]', clipPath: undefined },
+      answered: { className: 'bg-[#2F855A]', clipPath: TCS_PENTAGON_UP },
+      notAnswered: { className: 'bg-[#C53030]', clipPath: TCS_PENTAGON_DOWN },
+      marked: { className: 'rounded-full bg-[#6B46C1]', clipPath: undefined },
+      notVisited: { className: 'rounded-[3px] bg-[#EDF2F7] dark:bg-[#2A3347] border border-[#CBD5E0] dark:border-[#475569]', clipPath: undefined },
+      answeredMarked: { className: 'rounded-full bg-[#6B46C1]', clipPath: undefined },
     }[stateKey];
     return (
-      <span aria-hidden="true" className="relative w-4 h-4 shrink-0">
+      <span aria-hidden="true" className="relative w-[18px] h-[18px] shrink-0">
         <span className={`absolute inset-0 ${shape.className}`} style={shape.clipPath ? { clipPath: shape.clipPath } : undefined} />
         {stateKey === 'answeredMarked' && (
-          <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-[#16A34A] border border-white dark:border-[#141822] flex items-center justify-center">
+          <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-[#2F855A] border border-white dark:border-[#141822] flex items-center justify-center">
             <Check className="w-2 h-2 text-white stroke-[4]" />
           </span>
         )}
@@ -725,47 +725,36 @@ export default function CBTMockTestModal({
   const renderPaletteContent = () => (
     <div className="flex flex-col flex-1 min-h-0 justify-between select-none">
       <div className="overflow-y-auto overscroll-contain min-h-0 pr-0.5">
-        {/* Candidate Strip */}
-        <div className="flex items-center gap-3 p-3 rounded-2xl bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] mb-3">
-          <span className="w-10 h-10 rounded-xl bg-[#EA580C] text-white text-xs font-extrabold flex items-center justify-center shrink-0 tracking-wide">
+        {/* Candidate strip (compact, TCS panel style) */}
+        <div className="flex items-center gap-2.5 pb-3 mb-3 border-b border-[#E1E9F1] dark:border-[#252B3B]">
+          <span className="w-8 h-8 rounded-md bg-[#102A43] dark:bg-[#1B2230] text-white text-[11px] font-bold flex items-center justify-center shrink-0 tracking-wide">
             {candidateInitials}
           </span>
           <div className="text-xs min-w-0">
-            <div className="font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">{resolvedCandidateName}</div>
+            <div className="font-semibold text-[#102A43] dark:text-[#F8FAFC] truncate">{resolvedCandidateName}</div>
             <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] truncate">{test.exam || 'RRB CBT Mock'}</div>
           </div>
         </div>
 
-        {/* 5 Distinct Counted TCS Status Legend Pills */}
-        <div className="grid grid-cols-2 gap-1.5 text-[11px] mb-3">
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            {renderLegendShape('answered')}
-            <span className="truncate">{paletteStateCounts.answeredOnly} Answered</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            {renderLegendShape('notAnswered')}
-            <span className="truncate">{paletteStateCounts.notAnswered} Not Answered</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            {renderLegendShape('marked')}
-            <span className="truncate">{paletteStateCounts.markedOnly} Marked</span>
-          </div>
-
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            {renderLegendShape('notVisited')}
-            <span className="truncate">{paletteStateCounts.notVisited} Not Visited</span>
-          </div>
-
-          <div className="col-span-2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-medium tabular-nums">
-            {renderLegendShape('answeredMarked')}
-            <span className="truncate">{paletteStateCounts.answeredAndMarked} Answered &amp; Marked</span>
-          </div>
+        {/* TCS legend: plain rows, small shape + label + count */}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11.5px] mb-3">
+          {[
+            ['answered', 'Answered', paletteStateCounts.answeredOnly],
+            ['notAnswered', 'Not Answered', paletteStateCounts.notAnswered],
+            ['marked', 'Marked', paletteStateCounts.markedOnly],
+            ['notVisited', 'Not Visited', paletteStateCounts.notVisited],
+            ['answeredMarked', 'Answered & Marked', paletteStateCounts.answeredAndMarked],
+          ].map(([stateKey, label, count]) => (
+            <div key={stateKey} className={`flex items-center gap-2 py-0.5 text-[#334155] dark:text-[#CBD5E0] ${stateKey === 'answeredMarked' ? 'col-span-2' : ''}`}>
+              {renderLegendShape(stateKey)}
+              <span className="flex-1 truncate">{label}</span>
+              <span className="font-semibold tabular-nums text-[#102A43] dark:text-[#F8FAFC]">{count}</span>
+            </div>
+          ))}
         </div>
 
-        {/* Section Title Banner in Palette */}
-        <div className="px-3 py-2 rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] border border-transparent dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] mb-2 flex items-center justify-between">
+        {/* Section strip */}
+        <div className="px-2.5 py-1.5 rounded-md bg-[#EEF2F7] dark:bg-[#1B2230] text-[11px] font-semibold tracking-wide text-[#334155] dark:text-[#E2E8F0] mb-1 flex items-center justify-between">
           <span className="truncate">SECTION : {activeSectionFilter}</span>
           <span className="text-[#5B6B7C] dark:text-[#94A3B8] font-medium tabular-nums shrink-0 ml-1">
             ({activeSectionFilter === 'All Sections' ? questions.length : questions.filter(q => q.section === activeSectionFilter).length} Qs)
@@ -773,7 +762,7 @@ export default function CBTMockTestModal({
         </div>
 
         {/* 5-Column Question Grid */}
-        <div className="grid grid-cols-5 gap-1.5 max-h-[40dvh] sm:max-h-[48vh] overflow-y-auto overscroll-contain no-scrollbar p-2 rounded-2xl bg-white dark:bg-[#0B0E14] border border-[#E1E9F1] dark:border-[#252B3B]">
+        <div className="grid grid-cols-5 gap-x-1 gap-y-1.5 max-h-[40dvh] sm:max-h-[48vh] overflow-y-auto overscroll-contain no-scrollbar py-2">
           {questions.map((q, idx) => {
             if (activeSectionFilter !== 'All Sections' && q.section !== activeSectionFilter) {
               return null;
@@ -789,32 +778,23 @@ export default function CBTMockTestModal({
                 type="button"
                 onClick={() => handleJumpToQuestion(idx)}
                 aria-current={isCurrent ? 'true' : undefined}
-                className={`relative h-11 text-xs font-bold flex items-center justify-center cursor-pointer tabular-nums hover:brightness-110 transition-[filter] ${isCurrent ? 'z-10' : ''} ${isLocked ? 'opacity-45 saturate-50' : ''}`}
+                className={`relative h-11 rounded-md text-[11px] font-semibold flex items-center justify-center cursor-pointer tabular-nums hover:bg-[#EEF2F7] dark:hover:bg-[#1B2230] transition-colors ${isCurrent ? 'ring-1 ring-[#EA580C]/70' : ''} ${isLocked ? 'opacity-45 saturate-50' : ''}`}
                 title={`Question ${idx + 1} (${q.section})`}
               >
-                {/* Current-question outline in the same TCS shape (a ring
-                    would be clipped by the pentagon clip-path). */}
-                {isCurrent && (
+                {/* Small TCS shape centred in the cell (the cell itself
+                    stays transparent so shapes never touch each other). */}
+                <span aria-hidden="true" className="relative w-8 h-[30px] flex items-center justify-center">
                   <span
-                    aria-hidden="true"
-                    className={`absolute -inset-[3px] bg-[#EA580C] ${state.clipPath ? '' : state.key === 'notVisited' ? 'rounded-[6px]' : 'rounded-full'}`}
+                    className={`absolute inset-0 ${state.shapeClass}`}
                     style={state.clipPath ? { clipPath: state.clipPath } : undefined}
                   />
-                )}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-0 ${state.shapeClass}`}
-                  style={state.clipPath ? { clipPath: state.clipPath } : undefined}
-                />
-                <span className={`relative ${state.textClass}`}>{idx + 1}</span>
-                {state.tick && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#16A34A] border-2 border-white dark:border-[#0B0E14] flex items-center justify-center z-10"
-                  >
-                    <Check className="w-2.5 h-2.5 text-white stroke-[4]" />
-                  </span>
-                )}
+                  <span className={`relative ${state.textClass}`}>{idx + 1}</span>
+                  {state.tick && (
+                    <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#2F855A] border border-white dark:border-[#141822] flex items-center justify-center z-10">
+                      <Check className="w-2 h-2 text-white stroke-[4]" />
+                    </span>
+                  )}
+                </span>
               </button>
             );
           })}
@@ -822,18 +802,18 @@ export default function CBTMockTestModal({
       </div>
 
       {/* Drawer Action Buttons: Paper + Instructions + Submit Test */}
-      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#E1E9F1] dark:border-[#252B3B] mt-2 space-y-2 shrink-0 bg-[#F5F8FC] dark:bg-[#141822]">
+      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#E1E9F1] dark:border-[#252B3B] mt-2 space-y-2 shrink-0 bg-white dark:bg-[#141822]">
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => setShowQuestionPaper(true)}
-            className="min-h-[42px] px-2 rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            className="min-h-[42px] px-2 rounded-lg bg-white dark:bg-[#1B2230] hover:bg-[#EEF2F7] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Question Paper</span>
           </button>
           <button
             onClick={() => setShowInstructions(true)}
-            className="min-h-[42px] px-2 rounded-full bg-white dark:bg-[#1B2230] hover:bg-[#EEF4FB] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
+            className="min-h-[42px] px-2 rounded-lg bg-white dark:bg-[#1B2230] hover:bg-[#EEF2F7] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
           >
             <Info className="w-3.5 h-3.5" />
             <span>Instructions</span>
@@ -842,7 +822,7 @@ export default function CBTMockTestModal({
 
         <button
           onClick={handleSubmitClick}
-          className="w-full min-h-[46px] rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[46px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
           <Check className="w-4 h-4 stroke-[3]" />
           <span>{isSectionalTest && !isLastSection ? 'Submit Section' : 'Submit Test'}</span>
@@ -1466,8 +1446,8 @@ export default function CBTMockTestModal({
           className={`
             fixed lg:relative top-0 right-0 bottom-0 z-40
             w-[min(21rem,82vw)] sm:w-88 lg:w-80 shrink-0
-            bg-[#F5F8FC] dark:bg-[#141822] border-l border-[#E1E9F1] dark:border-[#252B3B]
-            p-4 pt-[max(1rem,env(safe-area-inset-top))] lg:pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:pb-4
+            bg-white dark:bg-[#141822] border-l border-[#E1E9F1] dark:border-[#252B3B]
+            p-3.5 pt-[max(0.875rem,env(safe-area-inset-top))] lg:pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] lg:pb-3.5
             flex flex-col justify-between
             transition-transform duration-300 ease-in-out shadow-[-8px_0_30px_rgba(11,14,20,0.25)] lg:shadow-none
             ${isPaletteOpen ? 'translate-x-0' : 'translate-x-full lg:hidden'}
