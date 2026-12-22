@@ -142,7 +142,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search RRB exams, PYQs"
-                  className="hidden min-[480px]:flex min-[1380px]:hidden min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation"
+                  className="flex min-[1380px]:hidden min-w-[38px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
                 >
                   <Search className="w-5 h-5" aria-hidden="true" />
                 </button>

@@ -15,7 +15,8 @@ const COLUMNS = [
       { label: 'RRB NTPC', tab: 'rrb-ntpc', href: '/rrb-ntpc' },
       { label: 'RRB ALP', tab: 'rrb-alp', href: '/rrb-alp' },
       { label: 'RRB Group D', tab: 'rrb-group-d', href: '/rrb-group-d' },
-      { label: 'RPF & JE', tab: 'rrb-rpf', href: '/rrb-rpf' },
+      { label: 'RRB JE', tab: 'rrb-je', href: '/rrb-je' },
+      { label: 'RPF Constable & SI', tab: 'rrb-rpf', href: '/rrb-rpf' },
     ],
   },
   {
@@ -33,7 +34,7 @@ const COLUMNS = [
       { label: 'SSC Stenographer Dictation Skill Tool', tab: 'tools/ssc-stenographer-skill-test', href: '/tools/ssc-stenographer-skill-test' },
       { label: 'SSC CGL DEST Typing Practice', tab: 'tools/ssc-cgl-dest-typing-test', href: '/tools/ssc-cgl-dest-typing-test' },
       { label: 'SSC CHSL Typing / Skill Practice', tab: 'tools/ssc-chsl-typing-test', href: '/tools/ssc-chsl-typing-test' },
-      { label: 'SSC Answer Key Checker', tab: 'tools/ssc-gd-answer-key-calculator', href: '/tools/ssc-gd-answer-key-calculator' },
+      { label: 'SSC GD Answer Key Checker', tab: 'tools/ssc-gd-answer-key-calculator', href: '/tools/ssc-gd-answer-key-calculator' },
     ],
   },
   {

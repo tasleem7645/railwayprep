@@ -108,6 +108,8 @@ export default function TestSeriesExplorer({
   const [showAllExamGroups, setShowAllExamGroups] = useState(false);
   const [showExamPrefEditor, setShowExamPrefEditor] = useState(false);
   const [prefEditorBoard, setPrefEditorBoard] = useState('Railway (RRB)');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [catalogBoard, setCatalogBoard] = useState(null);
 
   const currentSel = useMemo(() => normalizeSelection(selection), [selection]);
   const updateSel = (patch, { scroll = false } = {}) => {
@@ -139,9 +141,13 @@ export default function TestSeriesExplorer({
   const effectiveExam = useMemo(() => {
     if (isAllExams) return null;
     if (currentSel.examKey) {
-      return EXAM_CATALOG_DEFS.find((e) => e.key === currentSel.examKey) || EXAM_CATALOG_DEFS[0];
+      return EXAM_CATALOG_DEFS.find((e) => e.key === currentSel.examKey)
+        || EXAM_CATALOG_DEFS.find((e) => e.key === 'ntpc-grad')
+        || EXAM_CATALOG_DEFS[0];
     }
-    return EXAM_CATALOG_DEFS[0];
+    // Generic "Mock Tests" entry: never silently preselect ALP. Default to
+    // the first Railway exam (NTPC Graduate); the student can switch above.
+    return EXAM_CATALOG_DEFS.find((e) => e.key === 'ntpc-grad') || EXAM_CATALOG_DEFS[0];
   }, [currentSel.examKey, isAllExams]);
 
   // Stages for effectiveExam
@@ -343,9 +349,10 @@ export default function TestSeriesExplorer({
     return set;
   }, [savedSessions]);
 
+  const accessOf = (test) => (getTestAccess ? getTestAccess(test) : 'open');
   const displayedItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return baseContentItems.filter(({ test }) => {
+    const filtered = baseContentItems.filter(({ test }) => {
       if (statusFilter === 'free') {
         const acc = getTestAccess ? getTestAccess(test) : 'open';
         if (acc !== 'open' && !isGuestDemoTest?.(test)) return false;
@@ -362,7 +369,28 @@ export default function TestSeriesExplorer({
       }
       return true;
     });
+    // Free tests first (guest-free, then free-with-login, then Pass Pro),
+    // stable within each tier so shift order is preserved.
+    const rank = (test) => {
+      const acc = accessOf(test);
+      if (acc === 'open') return 0;
+      if (acc === 'login_required') return 1;
+      return 2;
+    };
+    return filtered
+      .map((item, idx) => ({ item, idx }))
+      .sort((a, b) => rank(a.item.test) - rank(b.item.test) || a.idx - b.idx)
+      .map(({ item }) => item);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [baseContentItems, statusFilter, searchQuery, getTestAccess, isGuestDemoTest, attemptSummaries, pausedTestIds]);
+
+  const guestFreeCount = displayedItems.filter(({ test }) => isGuestDemoTest?.(test)).length;
+  const loginFreeCount = displayedItems.filter(({ test }) => accessOf(test) === 'login_required').length;
+  const hasActiveListFilter = statusFilter !== 'all' || searchQuery.trim().length > 0;
+  const resetListFilters = () => {
+    setStatusFilter('all');
+    setSearchQuery('');
+  };
 
   // Fetch participant counts lazily for displayed cards
   const countFetchIds = useMemo(
@@ -471,20 +499,35 @@ export default function TestSeriesExplorer({
 
   // Railway and SSC exams are separate sections (user rule 2026-12-17):
   // same flow/design, but the two boards' lists never mix.
+  // Board separation (Bug 20): only the active board's exams/content show.
+  // A clear Railway | SSC switch is the way across — never a mixed list.
+  const isSscExam = Boolean(effectiveExam?.key?.startsWith('ssc-'));
+  const activeBoard = catalogBoard || (isSscExam ? 'ssc' : 'railway');
+  useEffect(() => {
+    setCatalogBoard(isSscExam ? 'ssc' : 'railway');
+  }, [isSscExam]);
   const examGroups = [
     {
-      label: 'Railway Exams',
-      exams: EXAM_CATALOG_DEFS.filter((e) => !e.key.startsWith('ssc-'))
-        .sort((a, b) => {
-          const rank = (k) => (k === 'ntpc-grad' ? 0 : k === 'ntpc-ug' ? 1 : 2);
-          return rank(a.key) - rank(b.key);
-        }),
-    },
-    {
-      label: 'SSC Exams',
-      exams: EXAM_CATALOG_DEFS.filter((e) => e.key.startsWith('ssc-')),
+      label: activeBoard === 'ssc' ? 'SSC Exams' : 'Railway Exams',
+      exams: EXAM_CATALOG_DEFS.filter((e) =>
+        activeBoard === 'ssc' ? e.key.startsWith('ssc-') : !e.key.startsWith('ssc-')
+      ).sort((a, b) => {
+        const rank = (k) => (k === 'ntpc-grad' ? 0 : k === 'ntpc-ug' ? 1 : 2);
+        return rank(a.key) - rank(b.key);
+      }),
     },
   ];
+  const switchBoard = (board) => {
+    if (board === activeBoard) return;
+    setCatalogBoard(board);
+    resetListFilters();
+    const first = EXAM_CATALOG_DEFS.find((e) =>
+      board === 'ssc' ? e.key === 'ssc-gd' : e.key === 'ntpc-grad'
+    ) || EXAM_CATALOG_DEFS.find((e) => (board === 'ssc') === e.key.startsWith('ssc-'));
+    if (first) {
+      updateSel({ examKey: first.key, cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null });
+    }
+  };
   const renderExamPill = (ex) => {
     const active = effectiveExam?.key === ex.key;
     const cnt = examCounts[ex.key] || 0;
@@ -492,14 +535,20 @@ export default function TestSeriesExplorer({
       <button
         key={ex.key}
         type="button"
-        onClick={() => updateSel({
-          examKey: ex.key,
-          cbtKey: null,
-          yearKey: null,
-          modeKey: null,
-          sectionKey: null,
-          tradeKey: null,
-        })}
+        onClick={() => {
+          // Exam switch resets list filters (Bug 17): a Free/Attempted
+          // filter from the previous exam must not hide this exam's tests.
+          resetListFilters();
+          setCatalogBoard(ex.key.startsWith('ssc-') ? 'ssc' : 'railway');
+          updateSel({
+            examKey: ex.key,
+            cbtKey: null,
+            yearKey: null,
+            modeKey: null,
+            sectionKey: null,
+            tradeKey: null,
+          });
+        }}
         className={pillCls(active)}
       >
         <span>{ex.shortTitle.replace('RRB ', '')}</span>
@@ -514,7 +563,7 @@ export default function TestSeriesExplorer({
 
   return (
     <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[85vh] text-[#111827] dark:text-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-7 space-y-3 sm:space-y-5">
         {/* Saved In-Progress Tests (Compact 1-Row Strip + Expandable Drawer) */}
         <ContinueTestsSection
           savedSessions={savedSessions}
@@ -525,37 +574,39 @@ export default function TestSeriesExplorer({
           loadingTestId={loadingTestId}
         />
 
-        {/* NTPC exam-week strip: Graduate CBT-1 23–31 Dec 2026 */}
+        {/* NTPC exam-week strip: Railway view only, never inside SSC (Bug 20) */}
+        {!isSscExam && (
         <section
           aria-label="NTPC exam week"
-          className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-4 py-3 sm:px-5 flex flex-col sm:flex-row sm:items-center gap-3"
+          className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-3 py-2.5 sm:px-5 sm:py-3 flex items-center gap-2.5"
         >
           <p className="flex-1 min-w-0 text-[13px] sm:text-[13.5px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
             <span className="mr-2 inline-block px-2 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider align-middle">
               Exam Week
             </span>
-            NTPC Graduate CBT-1 is on 23, 24, 28–31 Dec 2026 — Shift-1 NTPC mock is free without login.
+            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 — Shift-1 mock free, no login.
           </p>
           <button
             type="button"
             onClick={() => updateSel({ examKey: 'ntpc-grad', cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null }, { scroll: true })}
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[13px] font-extrabold cursor-pointer transition-colors"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 sm:px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[12.5px] sm:text-[13px] font-extrabold cursor-pointer transition-colors"
           >
             <Play className="w-4 h-4" aria-hidden="true" />
-            Open NTPC Graduate Mocks
+            Open NTPC Mocks
           </button>
         </section>
+        )}
 
         {/* OPTION 5: ASYMMETRIC BENTO TOP ROW (68% Hierarchy Control Hub / 32% Readiness & Strengths) */}
         <section aria-label="Mock Tests Catalog Filter Hub" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
           {/* LEFT 68% (8/12 cols): 4-Row Labeled Bento Control Box */}
-          <div className="lg:col-span-8 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3 min-h-[340px]">
+          <div className="lg:col-span-8 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-3.5 sm:p-5 shadow-xs space-y-2.5 sm:space-y-3 lg:min-h-[340px]">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h1 className="font-display text-[20px] sm:text-[23px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight">
                   Mock Tests Catalog
                 </h1>
-                <p className="text-xs sm:text-[13px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                <p className="hidden sm:block text-xs sm:text-[13px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
                   Select exam, CBT stage, notification year, and paper format — 1-click instant switching
                 </p>
               </div>
@@ -564,7 +615,36 @@ export default function TestSeriesExplorer({
               </span>
             </div>
 
-            <div className="space-y-2.5 min-h-[260px]">
+                        {/* Mobile: filters collapse so a test card is on the first screen (Bug 19) */}
+            <div className="flex items-center gap-2 lg:hidden">
+              <div className="flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] overflow-hidden" role="tablist" aria-label="Exam board">
+                {[['railway', 'Railway'], ['ssc', 'SSC']].map(([board, label]) => (
+                  <button
+                    key={board}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeBoard === board}
+                    onClick={() => switchBoard(board)}
+                    className={`min-h-[38px] px-4 text-[13px] font-extrabold cursor-pointer ${activeBoard === board ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1]'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="flex-1 min-w-0 truncate text-[12.5px] font-bold text-[#102A43] dark:text-[#F8FAFC]">
+                {[effectiveExam?.shortTitle, effectiveStage?.shortLabel, selectedYearObj?.shortLabel].filter(Boolean).join(' • ')}
+              </p>
+              <button
+                type="button"
+                onClick={() => setFiltersOpen((v) => !v)}
+                aria-expanded={filtersOpen}
+                className="shrink-0 min-h-[38px] px-3 rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] text-[12.5px] font-extrabold cursor-pointer"
+              >
+                {filtersOpen ? 'Hide Filters' : 'Change Exam / Filters'}
+              </button>
+            </div>
+
+            <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block space-y-2.5 lg:min-h-[260px]`}>
               {/* ROW 1: EXAM */}
               <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
                 <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
@@ -576,7 +656,7 @@ export default function TestSeriesExplorer({
                       <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] sm:mr-1">
                         My Exams
                       </span>
-                      {pinnedExams.map(renderExamPill)}
+                      {pinnedExams.filter((e) => (activeBoard === 'ssc') === e.key.startsWith('ssc-')).map(renderExamPill)}
                       <button
                         type="button"
                         onClick={() => setShowExamPrefEditor((v) => !v)}
@@ -649,6 +729,20 @@ export default function TestSeriesExplorer({
                     </div>
                   )}
 
+                  <div className="flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] overflow-hidden w-fit" role="tablist" aria-label="Exam board">
+                    {[['railway', 'Railway Exams'], ['ssc', 'SSC Exams']].map(([board, label]) => (
+                      <button
+                        key={board}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeBoard === board}
+                        onClick={() => switchBoard(board)}
+                        className={`min-h-[36px] px-3.5 text-xs font-extrabold cursor-pointer ${activeBoard === board ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1]'}`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                   {shouldShowAllExamGroups && examGroups.map((group) => (
                     <div key={group.label} className="flex flex-wrap items-center gap-1.5">
                       <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:mr-1">
@@ -943,7 +1037,7 @@ export default function TestSeriesExplorer({
           </div>
 
           {/* RIGHT 32% (4/12 cols): Progress & Resume Card + Core Strengths */}
-          <div className="lg:col-span-4 flex flex-col gap-3">
+          <div className="hidden lg:flex lg:col-span-4 flex-col gap-3">
             <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 shadow-xs flex-1 flex flex-col justify-between gap-3">
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -995,7 +1089,11 @@ export default function TestSeriesExplorer({
               </p>
               <button
                 type="button"
-                onClick={() => onNavigateTab?.('tools/rrb-answer-key-calculator')}
+                onClick={() => onNavigateTab?.(
+                  isSscExam
+                    ? `tools/${({ 'ssc-gd': 'ssc-gd', 'ssc-mts': 'ssc-mts', 'ssc-cgl': 'ssc-cgl', 'ssc-chsl': 'ssc-chsl', 'ssc-je': 'ssc-je', 'ssc-selection-post': 'ssc-selection-post', 'ssc-stenographer': 'ssc-stenographer', 'ssc-jht': 'ssc-jht', 'ssc-dp-constable': 'ssc-delhi-police-constable', 'ssc-si-dp-capf': 'ssc-cpo-si', 'ssc-dp-head-constable': 'ssc-delhi-police-head-constable', 'ssc-dp-driver': 'ssc-delhi-police-driver' }[effectiveExam?.key] || 'ssc-gd')}-answer-key-calculator`
+                    : 'tools/rrb-answer-key-calculator'
+                )}
                 className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] hover:border-[#EA580C]/60 px-3 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer transition-colors"
               >
                 <span className="flex items-center gap-2 min-w-0">
@@ -1003,7 +1101,9 @@ export default function TestSeriesExplorer({
                     <FileCheck2 className="w-4 h-4" />
                   </span>
                   <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">
-                    Digialm Answer Key Checker (Free Rank)
+                    {isSscExam
+                      ? `${effectiveExam?.shortTitle || 'SSC'} Answer Key Checker (Free)`
+                      : 'Digialm Answer Key Checker — choose your RRB exam (Free Rank)'}
                   </span>
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] shrink-0" />
@@ -1031,20 +1131,20 @@ export default function TestSeriesExplorer({
         {!isPaidPro && (
           <section
             aria-label="Pass Pro Offer Strip"
-            className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] px-4 py-3.5 sm:px-6 sm:py-4 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] px-3.5 py-2.5 sm:px-6 sm:py-4 text-white shadow-sm flex items-center justify-between gap-2.5"
           >
             <div className="flex flex-wrap items-center gap-2.5 min-w-0">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shrink-0">
                 <Sparkles className="w-3 h-3" /> Limited Offer
               </span>
-              <p className="text-sm sm:text-[15px] font-extrabold text-white truncate">
+              <p className="text-[12.5px] sm:text-[15px] font-extrabold text-white leading-snug">
                 Unlock All {TEST_COUNT_LABEL} CBT Mocks &amp; 15 ITI Trades — Pay ₹49 / 18 Months (base ₹{annualPrice})
               </p>
             </div>
             <button
               type="button"
               onClick={() => onOpenPassPro?.()}
-              className="shrink-0 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-extrabold cursor-pointer transition-colors"
+              className="shrink-0 min-h-[38px] px-3 sm:px-4 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-extrabold cursor-pointer transition-colors"
             >
               Unlock Pass Pro — Pay ₹49 →
             </button>
@@ -1179,19 +1279,36 @@ export default function TestSeriesExplorer({
               <p className="text-xs sm:text-sm text-[#5B6570] dark:text-[#94A3B8] font-semibold tabular-nums">
                 {effectiveModeKey === 'sectional' ? 'Sectional tests organized cleanly by subject. ' : ''}
                 Showing {Math.min(visibleCount, displayedItems.length)} of {displayedItems.length} tests
-                {freeCountOf(displayedItems) > 0 ? ` • ${freeCountOf(displayedItems)} Free` : ''}
+                {guestFreeCount > 0 ? ` • ${guestFreeCount} free without login` : ''}
+                {loginFreeCount > 0 ? ` • ${loginFreeCount} free after login` : ''}
+                {guestFreeCount + loginFreeCount > 0 ? ' • free tests first' : ''}
               </p>
             </div>
+
+            {hasActiveListFilter && displayedItems.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-[12.5px] font-semibold text-[#92400E] dark:text-[#FCD34D]">
+                <span>
+                  Filter is on{statusFilter !== 'all' ? `: ${{ free: 'Free Only', attempted: 'Attempted', pending: 'Not Started', paused: 'In Progress' }[statusFilter] || statusFilter}` : ''}{searchQuery.trim() ? ` • search “${searchQuery.trim()}”` : ''} — showing {displayedItems.length} of {baseContentItems.length} tests.
+                </span>
+                <button type="button" onClick={resetListFilters} className="min-h-[36px] px-3 rounded-lg bg-[#EA580C] text-white rp-keep-white font-extrabold cursor-pointer">
+                  Reset Filters
+                </button>
+              </div>
+            )}
 
             {displayedItems.length === 0 ? (
               <div className="py-10 px-6 text-center rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
                 <CheckCircle2 className="w-7 h-7 text-[#5B6570] dark:text-[#94A3B8] mx-auto" />
                 <p className="text-base font-bold text-[#102A43] dark:text-[#F8FAFC]">No tests match this filter combination.</p>
+                <p className="text-sm text-[#5B6570] dark:text-[#94A3B8]">
+                  {hasActiveListFilter
+                    ? `A filter is on${statusFilter !== 'all' ? ` (${{ free: 'Free Only', attempted: 'Attempted', pending: 'Not Started', paused: 'In Progress' }[statusFilter] || statusFilter})` : ''}${searchQuery.trim() ? ` and search “${searchQuery.trim()}”` : ''} for ${effectiveExam?.shortTitle || 'this exam'}. Reset to see all ${baseContentItems.length} tests here.`
+                    : `There are no tests in this selection yet. Try another stage or year above.`}
+                </p>
                 <button
                   type="button"
                   onClick={() => {
-                    setStatusFilter('all');
-                    setSearchQuery('');
+                    resetListFilters();
                     if (effectiveModeKey !== 'all') updateSel({ modeKey: 'all', sectionKey: null, tradeKey: null });
                   }}
                   className="min-h-[42px] px-5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm cursor-pointer inline-flex items-center gap-1.5"
@@ -1280,7 +1397,7 @@ export default function TestSeriesExplorer({
         )}
 
         {/* Upcoming Syllabus & Other Exam Hubs */}
-        {UPCOMING_SYLLABUS_EXAMS.length > 0 && (
+        {!isSscExam && UPCOMING_SYLLABUS_EXAMS.length > 0 && (
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
