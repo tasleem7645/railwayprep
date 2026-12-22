@@ -90,6 +90,7 @@ import { MONETIZATION_CONFIG } from '../src/config/monetizationConfig.js';
 
 
 import { EXAM_LANDING_STATIC, HI_LABELS, EN_LABELS, CUTOFF_STATIC_PAGES } from './seoStaticData.mjs';
+import { HOME_FAQS, pricingFaqs, RRB_CHECKER_FAQS, pyqPaperFaqs, statusGenericFaqs } from '../src/data/aeoAnswerData.js';
 
 export function buildZoneStaticFaqs(zone, alpUr, groupDUr) {
   return [
@@ -324,36 +325,9 @@ export function buildStructuredData(route, meta, extra = {}) {
   }
 
   if (route.routeKey === 'home') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Are Shift-1 CBT mock tests and NCERT science notes free on RailwayPrep PRO?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Shift-1 of every RRB exam series (ALP, NTPC Grad/UG, Group D, Technician Grade III), the free SSC GD and SSC MTS shifts, and all NCERT Class 9 and 10 bilingual text notes remain completely free without login.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How are Shifts 2 and 3 and all 8,300+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post mock tests unlocked?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `Signing into a free student account immediately unlocks RRB Shifts 2 and 3. Full access to all 8,300+ RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post mocks, 15 ITI trade papers, and offline PDF sheets is available via Pass Pro (Pay ₹49 / 18 Months, base ₹${meta.passProPrice}) or by inviting 4 verified friends for 90 days free.`,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Are mock tests and 21,483+ PYQ solutions bilingual in Hindi and English?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Both the CBT exam simulator and the topic-wise PYQ Bank provide full Hindi and English toggle support with step-by-step explanations.',
-          },
-        },
-      ],
-    });
+    // Visible text = schema: HOME_FAQS is rendered on the homepage
+    // (HomeFaqSection) and in the static home body.
+    schemas.push(buildFaqPageSchema(HOME_FAQS));
   }
 
   if (route.routeKey === 'live-tests') {
@@ -365,7 +339,7 @@ export function buildStructuredData(route, meta, extra = {}) {
   }
 
   if (route.routeKey === 'tools/rrb-ntpc-post-preference-generator') {
-    schemas.push(buildFaqPageSchema([
+        schemas.push(buildFaqPageSchema([
       {
         q: 'What is the best RRB NTPC post preference order?',
         a: 'There is no single best order for everyone. It depends on your priorities: higher pay level, growth, work-life balance, selection chance from vacancies, desk or field work, and your medical standard. This free generator ranks Graduate (CEN 06/2026) and Undergraduate (CEN 07/2026) posts from the priorities you choose and explains every position.',
@@ -391,36 +365,7 @@ export function buildStructuredData(route, meta, extra = {}) {
   }
 
   if (route.routeKey === 'pricing') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is the price and validity of RailwayPrep Pass Pro?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: `Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice} INR, ${meta.passProValidityDays} days) one-time, with your ₹40 Study Wallet + ₹10 auto gift applied and zero auto-recurring charges.`,
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How is digital access delivered after payment?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'All products are 100% digital. Pass Pro unlocks on your registered portal account immediately upon payment confirmation (within seconds to 15 minutes).',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the refund timeline for failed or duplicate transactions?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Verified duplicate or unactivated failed debits receive a 100% refund within 5 to 7 business days.',
-          },
-        },
-      ],
-    });
+    schemas.push(buildFaqPageSchema(pricingFaqs(meta.passProPrice, meta.passProValidityDays)));
   }
 
   const examInfoPage = getExamInfoPage(route.routeKey);
@@ -430,16 +375,7 @@ export function buildStructuredData(route, meta, extra = {}) {
     // FAQ schema mirrors the FAQs visible on the page exactly: the
     // official update's own FAQs where an update exists, otherwise the
     // generic pair rendered by ExamInfoPageView.
-    schemas.push(buildFaqPageSchema(update?.faqs?.length ? update.faqs : [
-      {
-        q: `Where is the official ${exam.name} ${label.toLowerCase()} update published?`,
-        a: `Official ${exam.name} ${label.toLowerCase()} updates are published on the Railway Recruitment Board websites. This page summarises the information from official notifications and links to the official RRB portals; always verify dates and eligibility there before applying.`,
-      },
-      {
-        q: `Can I practise for ${exam.name} for free?`,
-        a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
-      },
-    ]));
+    schemas.push(buildFaqPageSchema(update?.faqs?.length ? update.faqs : statusGenericFaqs(exam, label)));
     if (update) {
       schemas.push({
         '@context': 'https://schema.org',
@@ -523,16 +459,7 @@ export function buildStructuredData(route, meta, extra = {}) {
 
   const pyqPaper = getPyqPaper(route.routeKey);
   if (pyqPaper) {
-    schemas.push(buildFaqPageSchema([
-      {
-        q: `How many questions are in the ${pyqPaper.title}?`,
-        a: `This paper has ${pyqPaper.totalQuestions} questions to be attempted in ${pyqPaper.durationMinutes} minutes (${pyqPaper.sectionSummary}).`,
-      },
-      {
-        q: 'Can I attempt this previous-year paper as a timed test?',
-        a: 'Yes. After reading the free preview with answers on this page, you can attempt the full paper as a timed bilingual mock test on RailwayPrep.',
-      },
-    ]));
+    schemas.push(buildFaqPageSchema(pyqPaperFaqs(pyqPaper)));
     schemas.push(buildBreadcrumbListSchema([
       { name: 'Home', path: '/' },
       { name: 'PYQ Explorer', path: '/pyq-explorer' },
@@ -761,44 +688,7 @@ export function buildStructuredData(route, meta, extra = {}) {
       const checkerContent = checkerSeoContent(route);
       if (checkerContent) {
         schemas.push(buildFaqPageSchema(checkerContent.faqs));
-      } else schemas.push({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How to check RRB Answer Key marks directly via Digialm URL?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Copy your official response sheet link from Chrome (rrb.digialm.com or cdn.digialm.com), paste it into RailwayPrep PRO Answer Key Checker, select Category, Horizontal Quota & RRB Zone, and click Calculate to view instant raw score, live shift rank, percentile and 21-zone expected cutoff.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'What is the negative marking rule for RRB NTPC, ALP, Technician & Group D?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Each correct answer awards +1.00 mark, 1/3rd (-0.333) mark is deducted for each wrong answer, unattempted questions carry 0 penalty, and official dropped/bonus questions credit +1 mark.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Does RailwayPrep keep Roll Number and Candidate Name private?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. Candidate Name, Roll Number, and Test Centre remain strictly inside your browser memory/localStorage and are never uploaded. Only anonymous aggregate shift scores are used for Live Shift Rank calculation.',
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I also inspect wrong Question IDs to raise RRB Objections?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes. After parsing your Answer Key, scroll to the Question Audit & Objection ID Tracker, filter by Wrong Only or Bonus, and copy exact Question IDs with one click.',
-            },
-          },
-        ],
-      });
+      } else schemas.push(buildFaqPageSchema(RRB_CHECKER_FAQS));
     }
   }
 

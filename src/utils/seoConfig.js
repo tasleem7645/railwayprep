@@ -1147,6 +1147,42 @@ export const SEO_ROUTES = [
     changefreq: 'weekly', priority: '0.9', ogType: 'website',
   },
   {
+    routeKey: 'rrb-paramedical',
+    path: '/rrb-paramedical',
+    title: 'RRB Paramedical 2026 (CEN 05/2026): Result Status, CBT Pattern & Practice | RailwayPrep PRO',
+    description:
+      'RRB Paramedical Categories CEN 05/2026 (590 posts): single-stage CBT held 23 and 25 November 2026, answer key out 8 December, objections closed 14 December, result awaited. CBT pattern, vacancy, answer key checker and bilingual practice.',
+    keywords: 'RRB Paramedical, RRB Paramedical result 2026, CEN 05/2026, Nursing Superintendent, Pharmacist vacancy',
+    changefreq: 'daily', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-station-master',
+    path: '/rrb-station-master',
+    title: 'RRB Station Master 2026 (CEN 08/2026): CBT Schedule, Vacancy & Practice | RailwayPrep PRO',
+    description:
+      'RRB Station Master CEN 08/2026 (1,265 Level-6 posts, separate from NTPC Graduate): applications closed 25 November 2026, CBT tentative in the first week of February 2027. Exam schedule, city slip and e-call letter status, vacancy and NTPC-pattern practice.',
+    keywords: 'RRB Station Master, Station Master CEN 08/2026, Station Master exam date, Station Master vacancy 2026',
+    changefreq: 'daily', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-ministerial',
+    path: '/rrb-ministerial',
+    title: 'RRB Ministerial & Isolated 2026 (CEN 09/2026): CBT Schedule, Vacancy & Practice | RailwayPrep PRO',
+    description:
+      'RRB Ministerial & Isolated Categories CEN 09/2026 (191 posts): applications closed 4 December 2026, CBT tentative on 11 and 12 January 2027. Exam schedule, city intimation and e-call letter status, vacancy and bilingual practice.',
+    keywords: 'RRB Ministerial, RRB Isolated Categories, CEN 09/2026, Ministerial exam date 2027',
+    changefreq: 'daily', priority: '0.9', ogType: 'website',
+  },
+  {
+    routeKey: 'rrb-section-controller',
+    path: '/rrb-section-controller',
+    title: 'RRB Section Controller 2026 (CEN 03/2026): Result, CBAT & Scorecard | RailwayPrep PRO',
+    description:
+      'RRB Section Controller CEN 03/2026 (119 posts): CBT result releasing zone-wise, 626 verified shortlisted for CBAT across 13 RRBs plus 187 circulating, scorecard live till 3 January 2027, CBAT tentative 27 January 2027. Result status, vacancy and practice.',
+    keywords: 'RRB Section Controller, Section Controller result 2026, CEN 03/2026, Section Controller CBAT',
+    changefreq: 'daily', priority: '0.9', ogType: 'website',
+  },
+  {
     routeKey: 'ssc-gd',
     path: '/ssc-gd',
     title: 'SSC GD Constable Mock Tests 2026: 60 Shifts, Pattern & Syllabus | RailwayPrep PRO',
@@ -2061,7 +2097,7 @@ export const APP_ONLY_ROUTES = {
 // they now alias to the canonical landing. Keep in sync with public/_redirects,
 // which issues the matching 301s on the static host.
 export const EXAM_LANDING_ROUTE_KEYS = [
-  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf', 'ssc-jht', 'ssc-delhi-police-head-constable', 'ssc-delhi-police-driver',
+  'rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-rpf', 'rrb-technician', 'rrb-je', 'rrb-paramedical', 'rrb-station-master', 'rrb-ministerial', 'rrb-section-controller', 'ssc-gd', 'ssc-mts', 'ssc-cgl-tier-1', 'ssc-cgl-tier-2', 'ssc-chsl', 'ssc-delhi-police-constable', 'ssc-selection-post', 'ssc-stenographer', 'ssc-je', 'ssc-si-delhi-police-capf', 'ssc-jht', 'ssc-delhi-police-head-constable', 'ssc-delhi-police-driver',
   'hi/rrb-ntpc', 'hi/rrb-alp', 'hi/rrb-group-d', 'hi/rrb-rpf', 'hi/rrb-technician', 'hi/rrb-je', 'hi/ssc-gd', 'hi/ssc-mts', 'hi/ssc-cgl-tier-1', 'hi/ssc-cgl-tier-2', 'hi/ssc-chsl', 'hi/ssc-delhi-police-constable', 'hi/ssc-selection-post', 'hi/ssc-stenographer', 'hi/ssc-je', 'hi/ssc-si-delhi-police-capf', 'hi/ssc-jht', 'hi/ssc-delhi-police-head-constable', 'hi/ssc-delhi-police-driver',
 ];
 
@@ -2259,7 +2295,7 @@ export function getInternalLinkGroups(routeKey = '') {
     }]);
   }
 
-  const railwayHubs = ['rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-technician', 'rrb-je', 'rrb-rpf'];
+  const railwayHubs = ['rrb-ntpc', 'rrb-alp', 'rrb-group-d', 'rrb-technician', 'rrb-je', 'rrb-rpf', 'rrb-paramedical', 'rrb-station-master', 'rrb-ministerial', 'rrb-section-controller'];
   const sscHubs = EXAM_LANDING_ROUTE_KEYS.filter((k) => k.startsWith('ssc-'));
   const convertPages = ['ai-personal-mock', 'group-test', 'live-tests', 'shift-wise-marks-analysis', 'toughest-questions', 'shift-questions'];
   const railwayTools = [

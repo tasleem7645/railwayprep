@@ -8,6 +8,7 @@ import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance, WALLET_WELCOME_GIFT_INR } from '../utils/studyWallet';
 import { isAdFreeUser } from '../utils/passType';
+import { pricingFaqs } from '../data/aeoAnswerData';
 import PassProValueSection from './PriceComparisonSection';
 import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
@@ -93,24 +94,10 @@ export default function PricingPageView({
     });
   }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet, profile?.referral_count]);
 
-  const faqs = useMemo(() => [
-    {
-      q: 'What is the total cost and validity of RailwayPrep Pass Pro?',
-      a: `Pass Pro: Pay ₹49 / 18 Months (base ₹${annualPrice}, ${annualValidity} days = 1 Year + 6 Months FREE full access) with your ₹40 Study Wallet + ₹10 auto gift applied. Zero hidden charges or auto-recurring mandates.`,
-    },
-    {
-      q: 'How is Pass Pro delivered after payment?',
-      a: 'All RailwayPrep products are 100% digital. Pay via Razorpay Secure Checkout (UPI, GPay, PhonePe, Paytm, Debit/Credit Cards & NetBanking) — upon payment verification, Pass Pro unlocks instantly on your logged-in portal account.',
-    },
-    {
-      q: 'Can I unlock Pass Pro without paying?',
-      a: `Yes! Railway Shift 1 papers, complete NCERT Science chapter text notes, 67 SSC GD free tests (28 Apr Shift 1 & 3, 29 Apr Shift 3, plus every chapter Part 1) and 72 SSC MTS free tests (4 Feb Shift 3, 5 Feb Shift 1 & 2, plus every chapter Part 1) are permanently free. Inviting ${referral.requiredCount} verified friends unlocks a 90-day referral pass (first ${referral.maxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
-    },
-    {
-      q: 'What happens if money is deducted and Pass Pro is not activated?',
-      a: 'If a duplicate or failed transaction occurs without account activation within 24 hours of reporting, email support@railwayprep.com with your Payment ID (pay_…) for a 100% refund processed within 5–7 business days.',
-    },
-  ], [annualPrice, annualValidity, hasRazorpayKey, payments.upiId, referral.requiredCount, referral.maxSeats]);
+  const faqs = useMemo(
+    () => pricingFaqs(annualPrice, annualValidity, referral.requiredCount, referral.maxSeats),
+    [annualPrice, annualValidity, referral.requiredCount, referral.maxSeats]
+  );
 
   const handleLink = (e, routeKey) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && onNavigateRoute) {

@@ -9,6 +9,7 @@ import {
 import { PYQ_TOPICS, PYQ_ANALYSED_SHIFTS, getPyqTopicBySlug } from '../data/pyqTopicsData';
 import { PYQ_WEIGHTAGE_STATS } from '../data/pyqWeightageStatsData';
 import TelegramCta from './TelegramCta';
+import { NEW_RAILWAY_HUBS } from '../data/aeoAnswerData';
 import InlineMiniPyqQuiz from './InlineMiniPyqQuiz';
 import { NtpcQuickAnswerBox, NtpcFunnelTiles } from './NtpcExamWindow';
 import SscGdLandingView from './SscGdLandingView';
@@ -301,6 +302,10 @@ const EXAM_PAGES = {
   },
 };
 
+// Batch 3: Paramedical / Station Master / Ministerial / Section Controller
+// hubs share their content with the static generator via aeoAnswerData.
+Object.assign(EXAM_PAGES, NEW_RAILWAY_HUBS);
+
 const ALL_EXAM_LINKS = [
   { href: '/rrb-alp', route: 'rrb-alp', label: 'RRB ALP' },
   { href: '/rrb-ntpc', route: 'rrb-ntpc', label: 'RRB NTPC' },
@@ -308,6 +313,10 @@ const ALL_EXAM_LINKS = [
   { href: '/rrb-technician', route: 'rrb-technician', label: 'RRB Technician' },
   { href: '/rrb-je', route: 'rrb-je', label: 'RRB JE' },
   { href: '/rrb-rpf', route: 'rrb-rpf', label: 'RPF SI & Constable' },
+  { href: '/rrb-paramedical', route: 'rrb-paramedical', label: 'RRB Paramedical' },
+  { href: '/rrb-station-master', route: 'rrb-station-master', label: 'RRB Station Master' },
+  { href: '/rrb-ministerial', route: 'rrb-ministerial', label: 'RRB Ministerial & Isolated' },
+  { href: '/rrb-section-controller', route: 'rrb-section-controller', label: 'RRB Section Controller' },
 ];
 
 
@@ -902,6 +911,36 @@ export default function ExamLandingView({ routeKey = 'rrb-ntpc', onNavigateTab }
             />
           </div>
         </div>
+
+        {page.patternRows && (
+          <section className={`mt-6 ${SEO_CARD} p-5 sm:p-7`} aria-label={page.patternTitle}>
+            <h2 className="flex items-center gap-2.5 text-[20px] sm:text-[22px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+              <span aria-hidden="true" className="w-1 h-6 rounded-full bg-[#EA580C] shrink-0" />
+              {page.patternTitle}
+            </h2>
+            <p className="mt-2 text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{page.patternNote}</p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[320px] text-[14px] border-collapse">
+                <thead>
+                  <tr className="text-left text-[#111827] dark:text-[#F8FAFC]">
+                    <th className="py-2 pr-3">Part</th>
+                    <th className="py-2 pr-3">Questions</th>
+                    <th className="py-2">Marks</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.patternRows.map((row) => (
+                    <tr key={row[0]} className="border-t border-[#E5E7EB] dark:border-[#252B3B] text-[#475569] dark:text-[#CBD5E1]">
+                      <td className="py-2 pr-3 font-semibold text-[#111827] dark:text-[#F8FAFC]">{row[0]}</td>
+                      <td className="py-2 pr-3">{row[1]}</td>
+                      <td className="py-2">{row[2]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {page.practiceNote && (
           <section className={`mt-6 ${SEO_CARD} p-5 sm:p-7`} aria-label={L.practiceTitle}>

@@ -6,6 +6,7 @@ import {
 import { Chip, LinkTile, MiniBar, SectionHeading, StatCard, StatGrid } from './VisualBits';
 import { PYQ_PAPERS, getPyqPaper, pyqPaperRouteKey } from '../data/examInfoData';
 import { SEO_PAGE, SEO_CARD, SEO_MUTED, SEO_HERO } from './SeoTemplateShell';
+import { pyqPaperFaqs } from '../data/aeoAnswerData';
 
 // Individual previous-year paper pages. Lazy-loads first 10 questions preview;
 // full paper attempted inside timed CBT simulator.
@@ -258,6 +259,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
           </div>
           <div className={`mt-4 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
             {[
+              ...pyqPaperFaqs(paper),
               { q: 'Is this the complete paper?', a: `This page shows the first 10 of ${paper.totalQuestions} questions with answers as a free preview. The complete paper, with timer, negative marking and result analysis, is available as the timed mock test linked above.` },
               { q: 'How should I judge my score on this paper?', a: 'Judge it against consistency, not a single attempt: repeat full papers in exam timing and watch whether your score and accuracy hold across shifts. Official cutoffs are published only by the zone RRBs with the result.' },
               { q: 'What should I practise after this paper?', a: 'Attempt another shift of the same exam from the list below, then use topic-wise previous-year questions for the subjects where you lost marks.' },

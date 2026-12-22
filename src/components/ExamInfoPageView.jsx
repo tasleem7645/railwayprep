@@ -1,3 +1,4 @@
+import { statusPageQuickAnswer, statusGenericFaqs } from '../data/aeoAnswerData';
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight, BadgeCheck, BellRing, BookOpen, Briefcase, CalendarDays,
@@ -668,6 +669,29 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
           <OfficialUpdateSection update={officialUpdate} exam={exam} nav={nav} user={user} onOpenAuth={onOpenAuth} lang={lang} />
         )}
 
+        {!officialUpdate && (
+          <section aria-label="Quick answer" className={`mt-5 ${SEO_CARD} border-l-4 !border-l-[#EA580C] p-5 sm:p-6`}>
+            <h2 className="text-[18px] sm:text-[20px] font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+              Quick answer — {exam.name} {label} status
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#475569] dark:text-[#CBD5E1]">
+              {statusPageQuickAnswer(exam, kind, label).answerEn}
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[320px] text-[14px] border-collapse">
+                <tbody>
+                  {statusPageQuickAnswer(exam, kind, label).facts.map(([factLabel, , factValue]) => (
+                    <tr key={factLabel} className="border-t border-[#E5E7EB] dark:border-[#252B3B]">
+                      <th scope="row" className="py-2 pr-3 text-left font-semibold text-[#111827] dark:text-[#F8FAFC] align-top w-40">{factLabel}</th>
+                      <td className="py-2 text-[#475569] dark:text-[#CBD5E1]">{factValue}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         {/* Repeat-traffic strip on the NTPC city-slip page (SEO/CTR fix
             2026-12-19): inline only, no popup/overlay. */}
         {exam.key === 'ntpc' && kind === 'city-intimation-slip' && (
@@ -983,16 +1007,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
           <section className="mt-8">
             <SectionHeading icon={FileText} eyebrow="FAQs" title={`${exam.name} ${label} — common questions`} />
             <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
-              {[
-                {
-                  q: `Where is the official ${exam.name} ${label.toLowerCase()} update published?`,
-                  a: `Official ${exam.name} ${label.toLowerCase()} updates are published on the Railway Recruitment Board websites. This page summarises the information from official notifications and links to the official RRB portals; always verify dates and eligibility there before applying.`,
-                },
-                {
-                  q: `Can I practise for ${exam.name} for free?`,
-                  a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
-                },
-              ].map((faq) => (
+              {statusGenericFaqs(exam, label).map((faq) => (
                 <details key={faq.q} className="px-4 sm:px-5 py-3.5">
                   <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
                   <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
