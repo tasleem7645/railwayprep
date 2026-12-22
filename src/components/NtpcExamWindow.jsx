@@ -25,7 +25,7 @@ import { trackEvent } from '../utils/googleServices';
 // when the e-call letter actually goes live, change the admit wording here
 // and in seoConfig titles together.
 
-export const NTPC_WINDOW_UPDATED = '19 Dec 2026';
+export const NTPC_WINDOW_UPDATED = '22 Dec 2026';
 
 const TILE_BASE =
   'group flex items-start gap-3 rounded-2xl border p-3.5 sm:p-4 text-left transition-colors min-h-[76px] w-full cursor-pointer';
@@ -192,12 +192,12 @@ export function NtpcQuickAnswerBox({ lang = 'en', onNavigate = null }) {
         {
           icon: IdCard,
           label: 'सिटी इंटिमेशन स्लिप',
-          value: '23, 24, 28 और 29 दिसंबर वालों के लिए जारी; 30–31 दिसंबर वालों के लिए लगभग 10 दिन पहले',
+          value: 'सभी छह परीक्षा तिथियों के लिए जारी — 23, 24, 28, 29, 30 व 31 दिसंबर (31 दिसंबर slip 21 दिसंबर को लाइव)',
         },
         {
           icon: BellRing,
           label: 'एडमिट कार्ड (ई-कॉल लेटर)',
-          value: '23 दिसंबर परीक्षा के लिए जारी (19 दिसंबर रिपोर्ट); बाकी तिथियों के लिए लगभग 4 दिन पहले',
+          value: '23 दिसंबर परीक्षा (19 दिसंबर रिपोर्ट) और 24 दिसंबर परीक्षा (20 दिसंबर रिपोर्ट) के लिए जारी; बाकी तिथियों के लिए लगभग 4 दिन पहले',
         },
         {
           icon: Fingerprint,
@@ -224,12 +224,12 @@ export function NtpcQuickAnswerBox({ lang = 'en', onNavigate = null }) {
         {
           icon: IdCard,
           label: 'City intimation slip',
-          value: 'Out for 23, 24, 28, 29 & 30 December exams (30 Dec slip live 20 Dec); 31 Dec about 10 days before the exam',
+          value: 'Out for all six exam dates — 23, 24, 28, 29, 30 & 31 December (31 Dec slip live 21 Dec)',
         },
         {
           icon: BellRing,
           label: 'Admit card (e-call letter)',
-          value: 'Out for the 23 December exam (reported 19 December) — download from the official RRB login; later dates about 4 days before each exam',
+          value: 'Out for the 23 December exam (reported 19 December) and 24 December exam (reported 20 December) — download from the official RRB login; later dates about 4 days before each exam',
         },
         {
           icon: Fingerprint,
@@ -325,7 +325,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
             Exam Alert
           </span>
           <p className="min-w-0 text-[13px] sm:text-[13.5px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
-            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 · City slip out till 30 Dec exam · Admit card out for 23 Dec exam
+            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 · City slip out for all 6 dates · Admit card out for 23 & 24 Dec exams
           </p>
         </div>
         <div className="flex gap-2 shrink-0">

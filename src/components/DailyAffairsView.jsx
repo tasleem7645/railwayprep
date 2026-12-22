@@ -151,7 +151,7 @@ export default function DailyAffairsView({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
                 <Calendar className="w-3 h-3" aria-hidden="true" />
-                {hi ? 'आज' : 'TODAY'} · {todayLabel}
+                {hasTodayEntry ? (hi ? 'आज' : 'TODAY') : (hi ? 'नवीनतम कैप्सूल' : 'LATEST CAPSULE')} · {hasTodayEntry || !latestDated ? todayLabel : formatEntryDate(latestDated, lang)}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
                 {entries.length} {hi ? 'कैप्सूल' : 'High-Yield Capsules'}
@@ -159,7 +159,7 @@ export default function DailyAffairsView({
             </div>
 
             <h1 className="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
-              {hi ? `रेलवे करंट अफेयर्स — ${todayLabel}` : `Railway Current Affairs & Morning GK Digest`}
+              {hi ? `रेलवे करंट अफेयर्स — ${hasTodayEntry || !latestDated ? todayLabel : formatEntryDate(latestDated, lang)}` : `Railway Current Affairs & Morning GK Digest`}
             </h1>
             <p className="mt-1.5 text-[13.5px] text-slate-300 max-w-3xl leading-relaxed">
               {hi

@@ -72,7 +72,7 @@ test('public manifest and 404 page contain current catalog counts (no stale 651+
   ]) {
     assert.equal(content.includes('651+'), false, `${name} still contains stale 651+ count`);
     assert.equal(content.includes('14,383+'), false, `${name} still contains stale 14,383+ count`);
-    assert.ok(content.includes('3,060+'), `${name} should reference 3,060+ mocks`);
+    assert.ok(content.includes('8,300+'), `${name} should reference 8,300+ mocks`);
     assert.ok(content.includes('21,483+'), `${name} should reference 21,483+ PYQs`);
   }
 });

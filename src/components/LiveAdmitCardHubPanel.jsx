@@ -68,7 +68,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
               <span>RRB NTPC Graduate City Intimation Slip 2026 Out (CEN 06/2026)</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative schedule). The exam city and date link is live on the official RRB website for 23–24 December candidates — later dates open phase-wise, about 10 days before each exam date. Updated on {NTPC_WINDOW_UPDATED}.
+              CBT-1 for 3,548 Graduate posts is scheduled on 23, 24, 28, 29, 30 and 31 December 2026 (tentative schedule). The exam city and date link is live on the official RRB website for all six exam dates (31 December slip live 21 December). Updated on {NTPC_WINDOW_UPDATED}.
             </p>
           </div>
           <a
@@ -85,11 +85,11 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
         <div className="space-y-2.5 text-xs">
           {[
             ['23 December 2026', 'City slip link live — check now', 'E-call letter out (19 December) — download now'],
-            ['24 December 2026', 'City slip link live — check now', 'E-call letter around 20 December'],
-            ['28 December 2026', 'City slip around 18 December', 'E-call letter around 24 December'],
-            ['29 December 2026', 'City slip around 19 December', 'E-call letter around 25 December'],
-            ['30 December 2026', 'City slip around 20 December', 'E-call letter around 26 December'],
-            ['31 December 2026', 'City slip around 21 December', 'E-call letter around 27 December'],
+            ['24 December 2026', 'City slip link live — check now', 'E-call letter out (20 December) — download now'],
+            ['28 December 2026', 'City slip link live — check now', 'E-call letter around 24 December'],
+            ['29 December 2026', 'City slip link live — check now', 'E-call letter around 25 December'],
+            ['30 December 2026', 'City slip link live — check now', 'E-call letter around 26 December'],
+            ['31 December 2026', 'City slip link live (21 December) — check now', 'E-call letter around 27 December'],
           ].map(([exam, slip, admit]) => (
             <div key={exam} className="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-3">
               <div className="font-bold text-white">Exam: {exam}</div>

@@ -673,11 +673,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <a href="/pyq-explorer" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">${isSscLanding ? L.railwayPyq : L.pyq}</a>
         </p>
         ${(route.routeKey === 'rrb-ntpc' || route.routeKey === 'hi/rrb-ntpc') ? `<section style="margin-top:22px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
-          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 19 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)'}</h2>
+          <h2 style="color:#102A43;margin-top:0;">${landing.lang === 'hi' ? 'NTPC CBT-1 परीक्षा अपडेट — एक नज़र में (अपडेट: 22 Dec 2026)' : 'NTPC CBT-1 Exam Update — At a Glance (Updated on 22 Dec 2026)'}</h2>
           <ul>
             <li><strong>${landing.lang === 'hi' ? 'Graduate CBT-1 परीक्षा (CEN 06/2026)' : 'Graduate CBT-1 exam (CEN 06/2026)'}:</strong> ${landing.lang === 'hi' ? '23, 24, 28, 29, 30, 31 दिसंबर 2026 (संभावित कार्यक्रम)' : '23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)'}</li>
-            <li><strong>${landing.lang === 'hi' ? 'सिटी इंटिमेशन स्लिप' : 'City intimation slip'}:</strong> ${landing.lang === 'hi' ? '23–24 दिसंबर वालों के लिए लाइव; 28 दिसंबर वालों के लिए लगभग 18 दिसंबर, बाकी चरणवार' : 'Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise'}</li>
-            <li><strong>${landing.lang === 'hi' ? 'एडमिट कार्ड (ई-कॉल लेटर)' : 'Admit card (e-call letter)'}:</strong> ${landing.lang === 'hi' ? '23 दिसंबर परीक्षा वालों के लिए जारी (19 दिसंबर रिपोर्ट) — आधिकारिक RRB login से डाउनलोड करें; बाकी तिथियों के लिए लगभग 4 दिन पहले' : 'Out for the 23 December exam (reported 19 December) — download from the official RRB login; later dates about 4 days before each exam'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'सिटी इंटिमेशन स्लिप' : 'City intimation slip'}:</strong> ${landing.lang === 'hi' ? 'सभी छह परीक्षा तिथियों के लिए जारी (31 दिसंबर slip 21 दिसंबर को लाइव)' : 'Out for all six exam dates (31 December slip live 21 December)'}</li>
+            <li><strong>${landing.lang === 'hi' ? 'एडमिट कार्ड (ई-कॉल लेटर)' : 'Admit card (e-call letter)'}:</strong> ${landing.lang === 'hi' ? '23 दिसंबर परीक्षा (19 दिसंबर रिपोर्ट) और 24 दिसंबर परीक्षा (20 दिसंबर रिपोर्ट) वालों के लिए जारी — आधिकारिक RRB login से डाउनलोड करें; बाकी तिथियों के लिए लगभग 4 दिन पहले' : 'Out for the 23 December exam (reported 19 December) and 24 December exam (reported 20 December) — download from the official RRB login; later dates about 4 days before each exam'}</li>
             <li><strong>${landing.lang === 'hi' ? 'परीक्षा केंद्र पर' : 'At the exam centre'}:</strong> ${landing.lang === 'hi' ? 'मूल आधार साथ रखें (अनलॉक रखें) — प्रवेश से पहले आधार-आधारित बायोमेट्रिक होगा' : 'Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric is done before entry'}</li>
             <li><strong>${landing.lang === 'hi' ? 'सेक्शनल टाइम लिमिट' : 'Sectional time limit'}:</strong> ${landing.lang === 'hi' ? 'असली CBT-1 में कोई सेक्शनल टाइम लिमिट नहीं है' : 'There is no sectional time limit in the actual CBT-1'}</li>
             <li><strong>UG CBT-1 (CEN 07/2026):</strong> ${landing.lang === 'hi' ? '2, 4, 5, 6, 7, 8, 9, 11 जनवरी 2027 (संभावित)' : '2, 4, 5, 6, 7, 8, 9, 11 January 2027 (tentative)'}</li>
@@ -924,7 +924,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
           <ul>
             <li><a href="/rrb-ntpc" style="color:#5eead4;">RRB NTPC CBT-1 &amp; CBT-2 Pattern, Syllabus &amp; Mock Tests</a></li>
             <li><a href="/rrb-alp" style="color:#5eead4;">RRB ALP CBT-1 &amp; CBT-2 Pattern, Syllabus &amp; Mock Tests</a></li>
-            <li><a href="/guides/rrb-alp-syllabus-medical-cbat" style="color:#5eead4;">RRB ALP CEN 01/2026 Complete Guide: 11,127 Vacancies, A-1 Vision &amp; 5 CBAT Batteries</a></li>
+            <li><a href="/guides/rrb-alp-syllabus-medical-cbat" style="color:#5eead4;">RRB ALP CEN 01/2026 Complete Guide: 14,627 Vacancies, A-1 Vision &amp; 5 CBAT Batteries</a></li>
             <li><a href="/guides/rrb-ntpc-ug-graduate-exam-guide" style="color:#5eead4;">RRB NTPC UG &amp; Graduate Level Complete Pattern &amp; Post-Wise Breakup</a></li>
             <li><a href="/guides/rrb-group-d-level1-rpf-guide" style="color:#5eead4;">RRB Group D (22,195 Vacancies) &amp; RPF Syllabus Guide</a></li>
             <li><a href="/guides/rrb-technician-je-exam-guide" style="color:#5eead4;">RRB Technician Grade I/III &amp; RRB JE CBT Syllabus Guide</a></li>
@@ -1163,11 +1163,11 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <a href="/daily-quiz" style="display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;background:#ffffff;color:#102A43;border:1px solid #C3CCD4;">Today's Daily Quiz</a>
           </p>
           <section style="margin-top:18px;border:1px solid #F0C9A8;background:#FFF7EF;border-radius:8px;padding:16px;">
-            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 19 Dec 2026)</h2>
+            <h2 style="color:#102A43;margin-top:0;">NTPC CBT-1 Exam Update — At a Glance (Updated on 22 Dec 2026)</h2>
             <ul>
               <li><strong>Graduate CBT-1 exam (CEN 06/2026):</strong> 23, 24, 28, 29, 30, 31 December 2026 (tentative schedule)</li>
-              <li><strong>City intimation slip:</strong> Live for 23–24 December candidates; around 18 December for 28 December, then phase-wise</li>
-              <li><strong>Admit card (e-call letter):</strong> Out for the 23 December exam (reported 19 December) — download from the official RRB login; later dates about 4 days before each exam</li>
+              <li><strong>City intimation slip:</strong> Out for all six exam dates (31 December slip live 21 December)</li>
+              <li><strong>Admit card (e-call letter):</strong> Out for the 23 December exam (reported 19 December) and 24 December exam (reported 20 December) — download from the official RRB login; later dates about 4 days before each exam</li>
               <li><strong>At the exam centre:</strong> Carry your original Aadhaar (keep it unlocked) — Aadhaar-linked biometric is done before entry</li>
               <li><strong>Sectional time limit:</strong> There is no sectional time limit in the actual CBT-1</li>
               <li><strong>UG CBT-1 (CEN 07/2026):</strong> 2, 4, 5, 6, 7, 8, 9, 11 January 2027 (tentative)</li>
@@ -1865,9 +1865,12 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
     const entries = getCurrentAffairsEntries();
     const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
     const hasToday = entries.some((e) => e.date === todayIso);
-    const todayLabel = new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
-      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
-    });
+    const latestDated = entries.find((e) => e.date) || null;
+    const todayLabel = latestDated
+      ? formatEntryDate(latestDated, hi ? 'hi' : 'en')
+      : new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', {
+          day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata',
+        });
     mainInner = `
       <article style="background:#ffffff;color:#1C2733;border:1px solid #DFE3E8;border-radius:8px;padding:24px;font-size:15px;line-height:1.65;">
         <p style="margin-top:0;">${hi
