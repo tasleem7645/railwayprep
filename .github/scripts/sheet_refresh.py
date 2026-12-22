@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 import psycopg2
 import psycopg2.extras
 from google.oauth2 import service_account
+from google.oauth2.credentials import Credentials as UserCredentials
 from googleapiclient.discovery import build
 
 SID = "1SAyzSNeCjleGYaijUl2lOvf8pSaSJ3GclUFQevPVPf0"  # RailwayPrep_Income_and_Users_Ledger
@@ -102,9 +103,13 @@ def score(l):
 for l in leads:
     l["score"] = score(l)
 
-creds = service_account.Credentials.from_service_account_info(
-    json.loads(os.environ["DRIVE_SA_JSON"]),
-    scopes=["https://www.googleapis.com/auth/spreadsheets"])
+_info = json.loads(os.environ["DRIVE_SA_JSON"].strip())
+if _info.get("refresh_token"):
+    creds = UserCredentials.from_authorized_user_info(
+        _info, scopes=["https://www.googleapis.com/auth/spreadsheets"])
+else:
+    creds = service_account.Credentials.from_service_account_info(
+        _info, scopes=["https://www.googleapis.com/auth/spreadsheets"])
 sheets = build("sheets", "v4", credentials=creds).spreadsheets()
 
 def refresh(tab, clear_range, values):
