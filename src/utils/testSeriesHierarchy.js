@@ -239,11 +239,17 @@ export const EXAM_CATALOG_DEFS = [
         label: 'Level-1 Single Stage CBT',
         shortLabel: 'Level-1 CBT',
         patternInfo: '100 Qs • 90 Mins • Science 25 • Maths 25 • Reas 30 • GA 20',
-        years: ['2025', '2024'],
+        years: ['2026', '2025', '2024'],
         modes: ['full', 'sectional', 'chapter', 'subject'],
       },
     ],
     years: [
+      {
+        key: '2026',
+        label: 'Full Mocks (2026 Pattern)',
+        shortLabel: 'Full Mocks 2026',
+        subtitle: 'Exam-pattern full mocks • Latest current affairs • Bilingual with solutions',
+      },
       {
         key: '2025',
         label: '2025 Exam Cycle (CEN 09/2025)',
@@ -1026,6 +1032,12 @@ export function classifyCatalogTest(test) {
   // RRB Group D 2024 (CEN 08/2024, held Nov 2025-Feb 2026) — explicit,
   // checked before the generic Group D branch below, which forces year
   // 2025 and would silently mix the 2024 cycle into 2025.
+  // Group D Full Mocks (2026 Pattern) — exam-pattern mocks on the last
+  // held Level-1 pattern; checked before the generic Group D branch,
+  // which forces year 2025.
+  if (ey === 'groupd-2026-full-mock' || String(test.id || '').startsWith('rrb-groupd-full-mock-')) {
+    return { examKey: 'groupd', yearKey: '2026', cbtKey: 'level1', modeKey, sectionKey };
+  }
   if (ey === 'groupd-2024' || String(test.id || '').startsWith('rrb-groupd-2024-')) {
     return { examKey: 'groupd', yearKey: '2024', cbtKey: 'level1', modeKey, sectionKey };
   }
@@ -1153,6 +1165,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   }
   if (k === 'ntpc-ug-2024') {
     return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'groupd-2026-full-mock' || k === 'groupd-2026') {
+    return { examKey: 'groupd', yearKey: '2026', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'groupd-2024') {
     return { examKey: 'groupd', yearKey: '2024', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
