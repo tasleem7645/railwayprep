@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { 
   X, Clock, ChevronLeft, ChevronRight, ChevronDown, CheckCircle, AlertCircle, 
   RotateCcw, Bookmark, Send, Globe, HelpCircle, Shield, Award,
-  FileText, Info, Layers, Check, AlertTriangle, Menu, Pause, Play, AlertOctagon,
-  Maximize, Minimize, Star, Sun, Moon, Lock
+  FileText, Info, Layers, Check, AlertTriangle, Pause, Play, AlertOctagon,
+  Maximize, Minimize, Star, Sun, Moon, Lock, LayoutGrid
 } from 'lucide-react';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
 import { getQuestionImage } from '../utils/pyqHelper';
@@ -71,8 +71,12 @@ export default function CBTMockTestModal({
   // Time spent per question: { [qId]: seconds }
   const [questionTimes, setQuestionTimes] = useState(() => savedSession?.questionTimes ?? {});
 
-  // Flexible Collapsible Right Palette Slider on BOTH Desktop & Mobile (defaults collapsed like Screenshot 2)
-  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+  // TCS-style question palette: right panel default OPEN on desktop,
+  // closed on mobile/tablet where it opens as a drawer from the header
+  // palette button. No floating pull-tab over the options.
+  const [isPaletteOpen, setIsPaletteOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
+  );
   const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
   );
@@ -1094,8 +1098,9 @@ export default function CBTMockTestModal({
             }`}
             title="Toggle Question Palette"
             aria-label="Toggle Question Palette"
+            aria-expanded={isPaletteOpen}
           >
-            <Menu className="w-4 h-4" />
+            <LayoutGrid className="w-4 h-4" />
             <span className="text-[11px] sm:text-xs font-bold tabular-nums">
               {answeredCount}/{questions.length}
             </span>
@@ -1191,7 +1196,7 @@ export default function CBTMockTestModal({
         <div className="flex-1 min-w-0 max-w-full flex flex-col overflow-hidden overflow-x-clip bg-[#F5F8FC] dark:bg-[#0B0E14] text-[#1C2733] dark:text-[#F8FAFC]">
           <main
             ref={mainScrollRef}
-            className="flex-1 min-w-0 max-w-full overflow-y-auto overflow-x-hidden overscroll-contain p-3 pr-7 pb-6 sm:p-5 sm:pb-6 lg:pr-5 touch-pan-y"
+            className="flex-1 min-w-0 max-w-full overflow-y-auto overflow-x-hidden overscroll-contain p-3 pb-6 sm:p-5 sm:pb-6 touch-pan-y"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -1409,26 +1414,7 @@ export default function CBTMockTestModal({
           </footer>
         </div>
 
-        {/* RIGHT-EDGE SLIDER PULL TAB (Desktop & Mobile when closed) */}
-        {!isPaletteOpen && (
-          <button
-            type="button"
-            onClick={() => setIsPaletteOpen(true)}
-            aria-label="Open question palette slider"
-            data-no-swipe
-            className="fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 w-11 sm:w-12 min-h-[128px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] cursor-pointer transition-all"
-          >
-            <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
-            <span className="text-[10px] font-black tracking-[0.16em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
-              PALETTE
-            </span>
-            <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[11px] font-black tabular-nums leading-none">
-              {answeredCount}/{questions.length}
-            </span>
-          </button>
-        )}
-
-        {/* RIGHT PALETTE DRAWER (Collapsible slider on Desktop & Mobile) */}
+        {/* RIGHT PALETTE PANEL (TCS style: desktop side panel, mobile drawer) */}
         <aside
           className={`
             fixed lg:relative top-0 right-0 bottom-0 z-40
@@ -1440,18 +1426,16 @@ export default function CBTMockTestModal({
             ${isPaletteOpen ? 'translate-x-0' : 'translate-x-full lg:hidden'}
           `}
         >
-          {/* Exterior Left-Edge Collapse Handle (Desktop & Mobile) */}
+          {/* TCS-style small collapse arrow on the panel's left edge */}
           {isPaletteOpen && (
             <button
               type="button"
               onClick={() => setIsPaletteOpen(false)}
-              aria-label="Collapse question palette slider"
-              className="absolute -left-11 top-1/2 -translate-y-1/2 w-11 h-24 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_20px_rgba(15,23,42,0.32)] flex flex-col items-center justify-center gap-1 cursor-pointer transition-all"
+              aria-label="Collapse question palette"
+              title="Collapse palette"
+              className="absolute -left-7 top-1/2 -translate-y-1/2 w-7 h-14 rounded-l-lg bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border border-r-0 border-[#323949] shadow-[-4px_4px_14px_rgba(15,23,42,0.28)] flex items-center justify-center cursor-pointer transition-colors z-10"
             >
-              <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" />
-              <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
-                HIDE
-              </span>
+              <ChevronRight className="w-4 h-4 text-[#FB923C] shrink-0" />
             </button>
           )}
 
