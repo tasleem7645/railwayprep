@@ -421,10 +421,10 @@ export default function HomeExactA({
     {
       id: 'ssc-gd',
       title: 'SSC GD Constable',
-      sub: 'GD Constable · 2026 Shifts',
+      sub: 'GD Constable · 2026 + 2025 Shifts',
       pill: 'SSC CBT',
       pillClass: 'bg-[#F1F5F9] text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]',
-      meta: '567 Tests  •  60 Shifts  •  67 Free',
+      meta: '965 Tests  •  2026 + 2025  •  121 Free',
       action: () => openAction('ssc-gd'),
     },
     {
@@ -588,11 +588,11 @@ export default function HomeExactA({
         {
           label: 'Normalized Score Predictor',
           badge: '⚡ TRENDING',
-          onClick: () => openAction('tools/rrb-cutoff-predictor'),
+          onClick: () => openAction('tools/rrb-normalization-calculator'),
         },
         {
           label: 'RRB Zone-wise Cutoff Archive',
-          onClick: () => openAction('cutoffs'),
+          onClick: () => openAction('tools/rrb-cutoff-competition-archive'),
         },
         {
           label: 'CBAT Psycho Test Simulator',

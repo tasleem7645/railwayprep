@@ -27,7 +27,7 @@ export default function ReferralWelcomeBanner({ refCode, onClaimSignup }) {
             {' '}+{' '}
             <span className="inline-flex items-center gap-1 font-extrabold text-[#C24E0A] dark:text-[#FF9E5E]">
               <Sparkles className="w-3 h-3" aria-hidden="true" />
-              1 Yr + 6M Free Pass Pro (₹99, was ₹350)
+              1 Yr + 6M Free Pass Pro (Pay ₹49, was ₹350)
             </span>
           </span>
         </div>

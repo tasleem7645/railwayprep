@@ -302,7 +302,7 @@ export default function PaidPdfBundleModal({
               ) : (
                 <div className="space-y-2.5 pt-1">
                   <div className="p-3 rounded-lg bg-[#FFF7F2] border border-[#F0C9A8] text-[11px] leading-relaxed text-[#3D4A57]">
-                    The Shift 1 PDF for every examination is <strong className="text-[#1E7A46]">free</strong>. To unlock this shift&apos;s solved PDF, along with all 8,300+ mock tests and shift PDFs, choose <strong className="text-[#102A43]">Pass Pro (1 Year + 6 Months Free) — ₹99 <del className="opacity-70">₹350</del>, one-time payment, no auto-debit</strong> (+ ₹40 Signup &amp; ₹40/Refer bonus)!
+                    The Shift 1 PDF for every examination is <strong className="text-[#1E7A46]">free</strong>. To unlock this shift&apos;s solved PDF, along with all 8,300+ mock tests and shift PDFs, choose <strong className="text-[#102A43]">Pass Pro (1 Year + 6 Months Free) — Pay ₹49 (base ₹99) <del className="opacity-70">₹350</del>, one-time payment, no auto-debit</strong> (+ ₹40 Signup &amp; ₹40/Refer bonus)!
                   </div>
                   <button
                     type="button"
@@ -310,7 +310,7 @@ export default function PaidPdfBundleModal({
                     className="w-full min-h-[48px] py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Crown className="w-4 h-4" aria-hidden="true" />
-                    <span>Unlock All Shift PDFs — 18M Offer (₹99, was ₹350)</span>
+                    <span>Unlock All Shift PDFs — 18M Offer (Pay ₹49, was ₹350)</span>
                   </button>
                 </div>
               )}

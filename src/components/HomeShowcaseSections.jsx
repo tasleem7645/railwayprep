@@ -656,7 +656,7 @@ export default function HomeShowcaseSections({
             />
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
               <span className="px-2 py-0.5 rounded bg-[#102A43] text-white text-[10px] font-semibold uppercase tracking-wider">
-                PASS PRO • 1 YR + 6M FREE • ₹{MONETIZATION_CONFIG.payments.passProPrice}
+                PASS PRO • 1 YR + 6M FREE • Pay ₹{MONETIZATION_CONFIG.payments.passProPayablePrice || 49}
               </span>
             </div>
           </div>
@@ -686,7 +686,7 @@ export default function HomeShowcaseSections({
                 onClick={onOpenPassPro}
                 className="min-h-[48px] justify-center px-5 py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[13px] sm:text-sm flex items-center gap-1.5 cursor-pointer touch-manipulation text-center after:absolute after:inset-0 after:content-['']"
               >
-                <span>Unlock 18M Pass Pro (₹{MONETIZATION_CONFIG.payments.passProPrice})</span>
+                <span>Unlock 18M Pass Pro (Pay ₹{MONETIZATION_CONFIG.payments.passProPayablePrice || 49})</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button

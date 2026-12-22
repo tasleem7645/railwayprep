@@ -1332,10 +1332,8 @@ export default function PassProModal({
                                   : '547 Days · CBAT Free Inside'}
                               </div>
                               <div className="text-base font-black mt-1 tabular-nums text-[#111827] dark:text-white flex items-baseline gap-1.5">
-                                <span>₹{pl.price}</span>
-                                {pl.key === 'pass_pro_annual' && (
-                                  <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80]">→ Pay ₹49</span>
-                                )}
+                                <span>{pl.key === 'maha_pack_vip' ? 'Pay ₹109' : 'Pay ₹49'}</span>
+                                <span className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">base ₹{pl.price}</span>
                               </div>
                             </button>
                           );
@@ -1344,7 +1342,7 @@ export default function PassProModal({
                   </div>
                 )}
 
-                {abandonedCheckout && !appliedCoupon?.valid && activePlan.key !== 'cbat_express_15d' && (
+                {abandonedCheckout && !appliedCoupon?.valid && activePlan.key === 'maha_pack_vip' && (
                   <div className="p-2.5 rounded-xl bg-orange-50/80 dark:bg-orange-950/35 border border-orange-200 dark:border-orange-800/60 flex items-center justify-between gap-2 text-[11px] text-[#9A3412] dark:text-[#FDBA74]">
                     <span>Unfinished checkout detected. Apply RAIL10 for ₹10 off.</span>
                     <button
@@ -1396,7 +1394,7 @@ export default function PassProModal({
                         setCouponInput(e.target.value.toUpperCase());
                         if (couponMsg) setCouponMsg('');
                       }}
-                      placeholder="Coupon code (e.g. RAIL10)"
+                      placeholder="Coupon code"
                       className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-mono text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:border-[#EA580C]"
                     />
                     {appliedCoupon?.valid ? (
@@ -1429,7 +1427,7 @@ export default function PassProModal({
                     ) : (
                       <span className="text-[#64748B] dark:text-[#94A3B8]">Have a coupon code?</span>
                     )}
-                    {!appliedCoupon?.valid && (
+                    {!appliedCoupon?.valid && activePlan.key === 'maha_pack_vip' && (
                       <button
                         type="button"
                         onClick={() => handleApplyCoupon('RAIL10')}
@@ -1471,8 +1469,8 @@ export default function PassProModal({
                     <div className="text-[11px] font-extrabold text-[#15803D] dark:text-[#4ADE80]">
                       You save ₹{checkoutQuote.totalDiscount}
                       {checkoutQuote.walletApplied > 0 ? ` (wallet −₹${checkoutQuote.walletApplied}` : ''}
-                      {checkoutQuote.walletApplied > 0 && checkoutQuote.autoCouponApplied > 0 ? ` + New Year gift ${checkoutQuote.autoCouponCode} −₹${checkoutQuote.autoCouponApplied}` : ''}
-                      {checkoutQuote.walletApplied === 0 && checkoutQuote.autoCouponApplied > 0 ? ` (New Year gift ${checkoutQuote.autoCouponCode} −₹${checkoutQuote.autoCouponApplied}` : ''}
+                      {checkoutQuote.walletApplied > 0 && checkoutQuote.autoCouponApplied > 0 ? ` + auto gift −₹${checkoutQuote.autoCouponApplied}` : ''}
+                      {checkoutQuote.walletApplied === 0 && checkoutQuote.autoCouponApplied > 0 ? ` (auto gift −₹${checkoutQuote.autoCouponApplied}` : ''}
                       {checkoutQuote.manualCouponApplied > 0 ? ` + coupon −₹${checkoutQuote.manualCouponApplied}` : ''}
                       {(checkoutQuote.walletApplied > 0 || checkoutQuote.couponApplied > 0) ? ')' : ''}
                       {checkoutQuote.walletApplied > 0 && checkoutQuote.remainingWallet > 0 ? ` · ₹${checkoutQuote.remainingWallet} remains in wallet` : ''}

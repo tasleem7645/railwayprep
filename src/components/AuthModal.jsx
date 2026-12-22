@@ -388,9 +388,10 @@ export default function AuthModal({
         rawNonceRef.current = initRes.rawNonce;
 
         container.innerHTML = '';
-        const btnWidth = clampGoogleButtonWidth(
-          container.parentElement?.clientWidth || container.clientWidth
-        );
+        // Container is w-full inside the card padding, so its own width is
+        // the available content width. Measuring the parent (the card)
+        // includes padding and made the GIS button overflow the card.
+        const btnWidth = clampGoogleButtonWidth(container.clientWidth);
         window.google.accounts.id.renderButton(container, {
           type: 'standard',
           theme: isDark ? 'filled_black' : 'outline',
@@ -861,7 +862,7 @@ export default function AuthModal({
         ref={googleBtnContainerRef}
         className={
           gisState === 'ready'
-            ? `w-full flex justify-center min-h-[44px] ${loading ? 'opacity-60 pointer-events-none' : ''}`
+            ? `w-full flex justify-center min-h-[44px] overflow-hidden ${loading ? 'opacity-60 pointer-events-none' : ''}`
             : 'w-full h-0 overflow-hidden'
         }
       />

@@ -34,14 +34,11 @@ import {
 } from '../utils/aiMentorHelper';
 import { AiFormattedText } from './QuestionContentRenderer';
 import AiFeedbackBar from './AiFeedbackBar';
-import { MONETIZATION_CONFIG, resolvePassProCoupon } from '../config/monetizationConfig';
+import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 
-// Maha Pack offer price from the single pricing config (base price minus the
-// MAHA20 coupon), so this label can never drift from the configured price.
-const MAHA_OFFER_PRICE = resolvePassProCoupon(
-  'MAHA20',
-  MONETIZATION_CONFIG.payments.plans.maha_pack_vip.price,
-).finalPrice;
+// Maha Pack payable (base ₹149 − ₹40 Study Wallet) from the single pricing
+// config, so this label matches the checkout payable and cannot drift.
+const MAHA_OFFER_PRICE = MONETIZATION_CONFIG.payments.mahaPayablePrice || 109;
 
 export default function PhotoDoubtSolverPanel({
   user = null,
@@ -525,7 +522,7 @@ export default function PhotoDoubtSolverPanel({
                   className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Crown className="w-3.5 h-3.5" />
-                  <span>Unlock Maha Pack VIP ₹{MAHA_OFFER_PRICE} (MAHA20)</span>
+                  <span>Unlock Maha Pack VIP — Pay ₹{MAHA_OFFER_PRICE}</span>
                 </button>
               )}
             </div>

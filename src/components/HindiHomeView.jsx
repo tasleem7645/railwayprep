@@ -108,7 +108,7 @@ export default function HindiHomeView({ onNavigateTab }) {
           {[
             ['8,300+', 'द्विभाषी CBT मॉक टेस्ट'],
             ['21,483+', 'पिछले वर्षों के प्रश्न (PYQ)'],
-            ['₹99 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
+            ['Pay ₹49 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
           ].map(([value, label]) => (
             <div key={label} className="min-w-0 rounded-2xl border border-[#E3EAF2] bg-white p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
@@ -158,7 +158,7 @@ export default function HindiHomeView({ onNavigateTab }) {
             </li>
             <li>
               <a href="/pricing" onClick={nav('pricing')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Pass Pro (1 Yr + 6M Free) — ₹99 (₹350 की जगह), ₹40 Signup + ₹40/Refer <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Pass Pro (1 Yr + 6M Free) — Pay ₹49 (base ₹99, ₹350 की जगह), ₹40 Signup + ₹40/Refer <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
           </ul>

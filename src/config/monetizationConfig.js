@@ -90,7 +90,9 @@ export const MONETIZATION_CONFIG = {
     payeeName: 'RailwayPrep PRO',
     upiQrImage: '', // Personal static QR removed
     enableManualUpiFallback: false, // Manual UPI/QR disabled; Razorpay handles UPI, Cards, Wallets & NetBanking
-    passProPrice: 99, // New Year Offer in INR (~~₹350~~ ₹99 for 18 Months / 547 Days Pass Pro)
+    passProPrice: 99, // Base price in INR — student pays passProPayablePrice after ₹40 wallet + ₹10 auto gift
+    passProPayablePrice: 49, // Actual payable for Pass Pro (base ₹99 − ₹40 wallet − ₹10 auto gift)
+    mahaPayablePrice: 109, // Actual payable for Maha Pack with ₹40 wallet (base ₹149 − ₹40)
     passProRegularPrice: 350, // Strikethrough comparison price in INR
     passProValidityDays: 547, // 1 Year + 6 Months FREE (18 Months)
     plans: {

@@ -1,5 +1,7 @@
 # Legacy / guessed exam URLs -> canonical exam landing pages (see ROUTE_ALIASES
 # in src/utils/seoConfig.js, which mirrors these for SPA navigation).
+/cutoffs /tools/rrb-cutoff-competition-archive 301
+/tools/rrb-cutoff-predictor /tools/rrb-normalization-calculator 301
 /ntpc-cbt-1 /rrb-ntpc 301
 /ntpc-cbt1 /rrb-ntpc 301
 /ntpc /rrb-ntpc 301

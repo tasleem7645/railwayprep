@@ -1267,7 +1267,7 @@ export default function UserDashboardModal({
                             : 'bg-[#EA580C]/10 text-[#EA580C]'
                         }`}
                       >
-                        {hasPassPro ? 'PRO ACTIVE' : '₹99 · 18M'}
+                        {hasPassPro ? 'PRO ACTIVE' : 'Pay ₹49 · 18M'}
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-between text-xs">
@@ -1809,7 +1809,7 @@ export default function UserDashboardModal({
                         </>
                       ) : (
                         <span className="flex items-baseline gap-1.5">
-                          <span>₹99</span>
+                          <span>Pay ₹49</span>
                           <span className="text-xs text-[#94A3B8] line-through">₹350</span>
                           <span className="text-sm font-semibold text-[#5B6570] dark:text-[#94A3B8]">/ 18 Months (1 Yr + 6M Free)</span>
                         </span>

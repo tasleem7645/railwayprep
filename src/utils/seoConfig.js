@@ -2451,6 +2451,8 @@ export function extractPyqTopicSlug(routeKey = '') {
 }
 
 export const ROUTE_ALIASES = {
+  'cutoffs': 'tools/rrb-cutoff-competition-archive',
+  'tools/rrb-cutoff-predictor': 'tools/rrb-normalization-calculator',
   'ntpc-cbt-1': 'rrb-ntpc',
   'ntpc-cbt1': 'rrb-ntpc',
   'ntpc': 'rrb-ntpc',

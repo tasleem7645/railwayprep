@@ -122,7 +122,7 @@ export function PointsPassExtras({ user, profile, hasPassPro, onRefreshProfile, 
       <div className={card}>
         <div className="flex items-start justify-between gap-3">
           <div><div className={title + ' flex flex-wrap items-center gap-2'}><span><Crown className="inline w-5 h-5 text-[#C24E0A] mr-1" />Your Pass</span><PassTypeBadge profile={hasPassPro ? { ...profile, plan_key: profile?.plan_key || payments.find((p) => ['approved','verified'].includes(p.status))?.plan_key } : { pass_type: 'free' }} /></div>
-          <p className={sub + ' mt-1'}>{hasPassPro && expiry ? `Active until ${expiry.toLocaleDateString('en-IN')} · ${Math.max(0, daysLeft)} days left` : '1 Yr + 6M Free · ₹99 (was ₹350) · all tests, PYQs & notes unlocked.'}</p></div>
+          <p className={sub + ' mt-1'}>{hasPassPro && expiry ? `Active until ${expiry.toLocaleDateString('en-IN')} · ${Math.max(0, daysLeft)} days left` : '1 Yr + 6M Free · Pay ₹49 (was ₹350) · all tests, PYQs & notes unlocked.'}</p></div>
           <button type="button" className={btn} onClick={() => { onClose?.(); onOpenPassPro?.(); }}>{hasPassPro ? 'Renew' : 'Get Pass Pro'}</button>
         </div>
         {hasPassPro && profile && <div className="mt-3"><PassDaysRemaining profile={profile} onRenew={() => { onClose?.(); onOpenPassPro?.(); }} /></div>}

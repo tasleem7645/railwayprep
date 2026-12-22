@@ -1046,7 +1046,7 @@ export default function TestSeriesExplorer({
               onClick={() => onOpenPassPro?.()}
               className="shrink-0 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs sm:text-[13px] font-extrabold cursor-pointer transition-colors"
             >
-              Unlock ₹{annualPrice} Pass Pro →
+              Unlock Pass Pro — Pay ₹49 →
             </button>
           </section>
         )}

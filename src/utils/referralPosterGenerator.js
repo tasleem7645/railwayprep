@@ -32,7 +32,7 @@ export function buildReferralShareMessage({
   if (channel === 'youtube') {
     return [
       `RRB ALP / NTPC / Group D / JE + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — 8,300+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
-      `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months) Pass Pro — ₹99 only (Regular ₹350)`,
+      `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months) Pass Pro — Pay ₹49 only (Regular ₹350)`,
       `₹40 Welcome Bonus on Signup + ₹40 per Refer (up to 5 Friends)`,
       cleanCode ? `Use Invite Code: ${cleanCode} -> ${targetUrl}` : `Join Free -> ${targetUrl}`,
     ].join('\n');
@@ -43,7 +43,7 @@ export function buildReferralShareMessage({
       `🚆 RailwayPrep PRO — New Year 18-Month Limited Offer!`,
       ``,
       `✅ 1 Year + 6 Months FREE (547 Days Full Access)`,
-      `🔥 ₹350 cut -> Only ₹99 (8,300+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
+      `🔥 ₹350 cut -> Pay Only ₹49 (8,300+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
       `🎁 ₹40 Welcome Bonus on Free Signup + ₹40 Per Refer (Up to 5 Friends)`,
       ``,
       cleanCode ? `🎟️ Invite Code: ${cleanCode}` : '',
@@ -57,7 +57,7 @@ export function buildReferralShareMessage({
     `*🚆 RailwayPrep PRO — Limited-Time New Year Offer!*`,
     ``,
     `🎁 *₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)*`,
-    `🔥 *1 Year + 6 Months FREE (18 Months)* Pass Pro: *~₹350~ -> ₹99 Only*`,
+    `🔥 *1 Year + 6 Months FREE (18 Months)* Pass Pro: *~₹350~ -> Pay ₹49 Only*`,
     `✅ 8,300+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post) + 21,483+ Solved PYQs + NCERT Notes`,
     ``,
     cleanCode ? `🎟️ *Invite Code:* ${cleanCode}` : '',
@@ -158,7 +158,7 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
   // ₹99 Huge
   ctx.fillStyle = '#EA580C';
   ctx.font = '900 94px system-ui, -apple-system, sans-serif';
-  ctx.fillText('₹99', 236, 488);
+  ctx.fillText('₹49', 236, 488);
 
   ctx.fillStyle = '#0F172A';
   ctx.font = '800 28px system-ui, -apple-system, sans-serif';
@@ -171,7 +171,7 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
   ctx.textAlign = 'center';
   ctx.fillStyle = '#4ADE80';
   ctx.font = '900 32px system-ui, -apple-system, sans-serif';
-  ctx.fillText('72% SAVING', SIZE - 232, 462);
+  ctx.fillText('86% SAVING', SIZE - 232, 462);
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 22px system-ui, -apple-system, sans-serif';
   ctx.fillText('One-Time Payment', SIZE - 232, 504);

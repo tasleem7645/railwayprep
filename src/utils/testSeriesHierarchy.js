@@ -354,15 +354,15 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ssc-gd',
     title: 'SSC GD Constable',
     shortTitle: 'SSC GD',
-    badge: '567 Tests · 60 Shifts (2026)',
-    sublabel: 'Constable (GD) 2026 · Full, Sectional & Chapter-wise Sets',
+    badge: '965 Tests · 2026 + 2025 Cycles',
+    sublabel: 'Constable (GD) 2026 + 2025 · Full, Sectional & Chapter-wise Sets',
     stages: [
       {
         key: 'cbt',
         label: 'Computer Based Test (CBT)',
         shortLabel: 'CBT',
         patternInfo: '80 Qs • 60 Mins • Reasoning 20 • GK 20 • Maths 20 • English/Hindi 20 • +2 / −0.25',
-        years: ['2026'],
+        years: ['2026', '2025'],
         modes: ['full', 'sectional', 'chapter'],
       },
     ],
@@ -372,6 +372,12 @@ export const EXAM_CATALOG_DEFS = [
         label: '2026 Exam Cycle',
         shortLabel: '2026',
         subtitle: 'Held Apr–May 2026 • 60 Shifts • Full + Sectional + Chapter-wise',
+      },
+      {
+        key: '2025',
+        label: '2025 Exam Cycle',
+        shortLabel: '2025',
+        subtitle: '42 Shifts (Feb 2025) • Full + Sectional + Chapter-wise',
       },
     ],
   },
@@ -463,8 +469,8 @@ export const EXAM_CATALOG_DEFS = [
     key: 'ssc-chsl',
     title: 'SSC CHSL (10+2)',
     shortTitle: 'SSC CHSL',
-    badge: '532 Tests · Tier-I 469 + Tier-II 63 + Typing',
-    sublabel: 'Tier-I 2025 (50 shifts) · Tier-II PYQ papers 2024/2023/2022 (merit 360) · Typing/Skill practice',
+    badge: '1,261 Tests · Tier-I 1,183 + Tier-II 78 + Typing',
+    sublabel: 'Tier-I 2025/2024/2023 · Tier-II PYQ papers 2024/2023/2022 (merit 360) · Typing/Skill practice',
     forceStageStep: true,
     stages: [
       {
@@ -472,7 +478,7 @@ export const EXAM_CATALOG_DEFS = [
         label: 'Tier-I (Shortlisting)',
         shortLabel: 'Tier-I',
         patternInfo: '100 Qs • 200 Marks • English 25 + General Intelligence 25 + Quantitative Aptitude 25 + General Awareness 25 • +2 / −0.50 • 15+15+15+15 sectional timer',
-        years: ['2025'],
+        years: ['2025', '2024', '2023'],
         modes: ['full', 'sectional', 'chapter'],
       },
       {
@@ -500,8 +506,8 @@ export const EXAM_CATALOG_DEFS = [
         shortLabel: '2025 Tier-I',
         subtitle: 'Held 12–30 Nov 2025 • 50 Shifts (12 Nov Shift 1 not included) • Full + Sectional + Chapter-wise',
       },
-      { key: '2024', label: '2024 Exam Cycle — Tier-II', shortLabel: '2024', subtitle: 'Tier-II PYQ held on 18 Nov 2024 • Full + Sectional (all free)' },
-      { key: '2023', label: '2023 Exam Cycle — Tier-II', shortLabel: '2023', subtitle: 'Tier-II PYQ held on 2 Nov 2023 & 10 Jan 2024 • Full + Sectional' },
+      { key: '2024', label: '2024 Exam Cycle — Tier-I + Tier-II', shortLabel: '2024', subtitle: 'Tier-I PYQ papers + Tier-II held on 18 Nov 2024 • Full + Sectional + Chapter-wise' },
+      { key: '2023', label: '2023 Exam Cycle — Tier-I + Tier-II', shortLabel: '2023', subtitle: 'Tier-I PYQ papers + Tier-II held on 2 Nov 2023 & 10 Jan 2024 • Full + Sectional + Chapter-wise' },
       { key: '2022', label: '2022 Exam Cycle — Tier-II', shortLabel: '2022', subtitle: 'Tier-II PYQ held on 26 Jun 2023 • Full + Sectional' },
       { key: 'pooled', label: 'Chapter-wise (Tier-II Cycles 2022–2024)', shortLabel: 'Chapter-wise Pool', subtitle: 'Tier-II chapter pools combined across 2022–2024 cycles — pick Chapter-wise mode' },
     ],
@@ -945,6 +951,8 @@ export function classifyCatalogTest(test) {
   const modeKey = test.category === 'sectional' ? 'sectional' : test.category === 'chapter-wise' ? 'chapter' : 'full';
   const sectionKey = resolveSectionKey(test);
   if (ey === 'ssc-chsl-2025') return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier1', modeKey, sectionKey };
+  if (ey === 'ssc-chsl-2024') return { examKey: 'ssc-chsl', yearKey: '2024', cbtKey: 'tier1', modeKey, sectionKey };
+  if (ey === 'ssc-chsl-2023') return { examKey: 'ssc-chsl', yearKey: '2023', cbtKey: 'tier1', modeKey, sectionKey };
   if (ey === 'ssc-chsl-tier2') return { examKey: 'ssc-chsl', yearKey: test.category === 'chapter-wise' ? 'pooled' : String(test.examCycle || '2024'), cbtKey: 'tier2', modeKey, sectionKey };
   if (ey === 'ssc-cgl-tier1-2026') return { examKey: 'ssc-cgl', yearKey: test.category === 'chapter-wise' ? 'pooled' : '2026', cbtKey: 'tier1', modeKey, sectionKey };
   if (ey === 'ssc-cgl-tier2') {
@@ -954,6 +962,7 @@ export function classifyCatalogTest(test) {
   }
   if (ey === 'ssc-mts-2025') return { examKey: 'ssc-mts', yearKey: '2025', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-gd-2026') return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey, sectionKey };
+  if (ey === 'ssc-gd-2025') return { examKey: 'ssc-gd', yearKey: '2025', cbtKey: 'cbt', modeKey, sectionKey };
   if (ey === 'ssc-dp-constable-2025') return { examKey: 'ssc-dp-constable', yearKey: '2025', cbtKey: 'cbe', modeKey, sectionKey };
   if (ey === 'ssc-selection-post-matric') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'matric', modeKey, sectionKey };
   if (ey === 'ssc-selection-post-hs') return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: 'hs', modeKey, sectionKey };
@@ -1210,7 +1219,7 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'ssc-chsl-typing' || k === 'chsl-typing') {
     return { examKey: 'ssc-chsl', yearKey: null, cbtKey: 'typing', modeKey: 'dest', sectionKey: null, tradeKey: null };
   }
-  if (k === 'ssc-chsl' || k === 'ssc-chsl-2025' || k === 'sscchsl' || k === 'chsl') {
+  if (k === 'ssc-chsl' || k === 'ssc-chsl-2025' || k === 'ssc-chsl-2024' || k === 'ssc-chsl-2023' || k === 'sscchsl' || k === 'chsl') {
     return { examKey: 'ssc-chsl', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
   if (k === 'ssc-cgl-tier1' || k === 'ssc-cgl-tier-1' || k === 'cgl-tier1') {
@@ -1258,7 +1267,7 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'ssc-selection-post' || k === 'selection-post' || k === 'sscsp') {
     return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'sscgd') {
+  if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'ssc-gd-2025' || k === 'sscgd') {
     return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
   return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
