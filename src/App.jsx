@@ -899,13 +899,16 @@ export default function App() {
           tradeKey: sp.get('trade'),
         }));
       } else {
-        const exam = examFromGoal(selectedGoal);
-        if (exam.testSearch) {
-          const esp = new URLSearchParams(exam.testSearch.replace(/^\?/, ''));
-          setNestedTestSelection(mapTrackKeyToNestedState(esp.get('exam')));
-          action = { ...action, search: exam.testSearch };
+        // Generic "Mock Tests": honour only an exam the student pinned
+        // themselves. The default goal (ALP) must not silently preselect
+        // an exam (Bug 7) — catalog opens on its Railway default instead.
+        const prefKey = prefIdToMockExamKey(examPreferences[0]);
+        if (prefKey) {
+          setNestedTestSelection(normalizeSelection({ examKey: prefKey }));
+          action = { ...action, search: `?exam=${prefKey}` };
         } else {
           setNestedTestSelection(mapTrackKeyToNestedState(null));
+          action = { ...action, search: '' };
         }
       }
     }
@@ -3556,17 +3559,11 @@ export default function App() {
         {/* AI Saarthi renders immediately on load (not idle-gated like the
             cookie banner) so help is visible from the first paint. It
             minimises to an icon while a test, Pass Pro or auth is open. */}
-        {!isPassProOpen && !isAuthModalOpen && (
+        {/* AI pill never covers a test, payment or auth screen (Bug 23) */}
+        {!activeTest && !isPassProOpen && !isAuthModalOpen &&
+          !['pricing', 'pass-pro', 'login', 'signup', 'admin'].includes(_activeTab) && (
         <AiSaarthiWidget
-            minimised={Boolean(
-              activeTest ||
-                isPassProOpen ||
-                isAuthModalOpen ||
-                _activeTab === 'pricing' ||
-                _activeTab === 'login' ||
-                _activeTab === 'signup' ||
-                _activeTab === 'admin'
-            )}
+            minimised={false}
             user={session?.user || null}
             lang={selectedLang}
             activeTab={_activeTab}

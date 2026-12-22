@@ -404,14 +404,24 @@ export default function HomeExactA({
       action: () => openAction('mock-tests', { search: '?exam=tech3', examId: 'technician' }),
     },
     {
-      id: 'rpf-je',
-      title: 'RPF & RRB JE',
-      sub: 'Constable, SI & Junior Engineer',
+      id: 'je',
+      title: 'RRB JE',
+      sub: 'Junior Engineer & DMS',
       pill: 'CBT Mocks',
       pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
-      meta: `${HOME_EXAM_TEST_COUNTS.rpf || 366} RPF + ${HOME_EXAM_TEST_COUNTS.je || 274} JE Mocks  •  Official Shifts`,
+      meta: `${HOME_EXAM_TEST_COUNTS.je || 274} JE Mocks  •  Official Shifts`,
       goal: 'RRB JE & DMS (CEN 04/2026)',
       action: () => openAction('rrb-je', { examId: 'je' }),
+    },
+    {
+      id: 'rpf',
+      title: 'RPF Constable & SI',
+      sub: 'Railway Protection Force',
+      pill: 'CBT Mocks',
+      pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+      meta: `${HOME_EXAM_TEST_COUNTS.rpf || 366} RPF Mocks  •  Official Shifts`,
+      goal: 'RPF Constable & SI',
+      action: () => openAction('rrb-rpf', { examId: 'rpf' }),
     },
   ];
 
@@ -569,7 +579,7 @@ export default function HomeExactA({
           onClick: () => openAction('mock-tests', { search: '?exam=alp&mode=sectional' }),
         },
         {
-          label: 'Daily 15-Min Speed Drills',
+          label: 'Daily Quiz — 10 Questions, 10 Minutes',
           badge: '✨ NEW',
           onClick: () => openAction('daily-quiz'),
         },
@@ -606,7 +616,7 @@ export default function HomeExactA({
       iconClass: 'text-[#16A34A] bg-emerald-50 dark:bg-emerald-950/40 dark:text-[#4ADE80]',
       items: [
         {
-          label: 'NCERT Class 6–10 Science',
+          label: 'NCERT Class 9–10 Science Notes',
           badge: '✨ NEW',
           onClick: () => openAction('super-coaching', { hubMode: 'ncert' }),
         },
@@ -616,7 +626,7 @@ export default function HomeExactA({
           onClick: () => openAction('free-pdfs'),
         },
         {
-          label: 'Saved Questions & Error Log',
+          label: user ? 'Saved Questions & Error Log' : 'PYQ Shift Explorer (Saved Questions after login)',
           onClick: () => (onOpenMistakes && user ? onOpenMistakes() : openAction('pyq-explorer')),
         },
       ],
@@ -938,6 +948,9 @@ export default function HomeExactA({
                 Check Instant Rank Free
               </button>
             </form>
+            <p className="mt-2 text-[11.5px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+              NTPC, ALP, Group D, Technician/JE — paste the link, then choose your exam and CBT stage on the checker page. No exam is preselected.
+            </p>
           </div>
         </div>
       </section>
