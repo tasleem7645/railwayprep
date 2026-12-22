@@ -750,7 +750,7 @@ export default function TestResultModal({
       >
         <header className="bg-[#181B22] border-b border-[#2A303E] px-4 sm:px-6 pt-[max(0.6rem,env(safe-area-inset-top))] pb-3 text-white shrink-0">
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-3 min-w-0 flex-1 basis-48">
               <button
                 type="button"
                 onClick={onClose}
@@ -878,9 +878,9 @@ export default function TestResultModal({
     >
       {/* 1. FLAGSHIP CHARCOAL HEADER (#181B22) */}
       <header className="bg-[#181B22] border-b border-[#2A303E] px-3 sm:px-6 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5 text-white shrink-0 z-30">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+        <div className="max-w-7xl mx-auto flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5">
           {/* Left: Back + Title + Shift Meta */}
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 w-full sm:w-auto sm:flex-1">
             <button
               type="button"
               onClick={onClose}
@@ -892,7 +892,7 @@ export default function TestResultModal({
             </button>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="px-2 py-0.5 rounded-md bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FB923C] text-[10px] font-extrabold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-md bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FB923C] text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap shrink-0">
                   {isHistoricalReview ? 'Saved Attempt' : 'Test Completed'}
                 </span>
                 <span className="text-[11px] text-[#94A3B8] truncate hidden sm:inline">
@@ -904,14 +904,14 @@ export default function TestResultModal({
                   </span>
                 )}
               </div>
-              <h1 className="text-sm sm:text-base font-extrabold text-white truncate max-w-[14rem] sm:max-w-md lg:max-w-xl leading-tight mt-0.5">
+              <h1 className="text-sm sm:text-base font-extrabold text-white truncate max-w-full sm:max-w-md lg:max-w-xl leading-tight mt-0.5">
                 {test.title}
               </h1>
             </div>
           </div>
 
           {/* Right Action Strip */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 self-end sm:self-auto">
             {/* Compact inline Score strip on desktop when viewing Solutions / Leaderboard */}
             {activeTab !== 'overview' && (
               <div className="hidden xl:flex items-center gap-2.5 h-9 px-3.5 rounded-full bg-[#242936] border border-[#323949] text-xs font-bold tabular-nums mr-1">
@@ -990,32 +990,32 @@ export default function TestResultModal({
         aria-label="Test result views"
         className="bg-white dark:bg-[#141822] border-b border-[#DFE3E8] dark:border-[#252B3B] px-3 sm:px-6 shrink-0"
       >
-        <div className="max-w-7xl mx-auto flex items-center gap-1 sm:gap-3 overflow-x-auto no-scrollbar">
+        <div className={`max-w-7xl mx-auto grid ${showLeaderboard ? 'grid-cols-3' : 'grid-cols-2'} sm:flex sm:items-center sm:gap-3`}>
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className={`min-h-[44px] px-3 sm:px-4 text-xs sm:text-[13px] font-bold border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors ${
+            className={`min-h-[44px] px-1 sm:px-4 text-[11px] sm:text-[13px] font-bold border-b-2 flex items-center justify-center sm:justify-start gap-1 sm:gap-2 whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'overview'
                 ? 'border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC]'
                 : 'border-transparent text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
             <BarChart3 className="w-4 h-4 text-[#EA580C]" />
-            <span>Overview Analytics</span>
+            <span className="sm:hidden">Overview</span><span className="hidden sm:inline">Overview Analytics</span>
           </button>
 
           {showLeaderboard && (
             <button
               type="button"
               onClick={() => setActiveTab('leaderboard')}
-              className={`min-h-[44px] px-3 sm:px-4 text-xs sm:text-[13px] font-bold border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors ${
+              className={`min-h-[44px] px-1 sm:px-4 text-[11px] sm:text-[13px] font-bold border-b-2 flex items-center justify-center sm:justify-start gap-1 sm:gap-2 whitespace-nowrap cursor-pointer transition-colors ${
                 activeTab === 'leaderboard'
                   ? 'border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC]'
                   : 'border-transparent text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
               }`}
             >
               <Trophy className="w-4 h-4 text-[#EA580C]" />
-              <span>Live Shift Leaderboard</span>
+              <span className="sm:hidden">Leaderboard</span><span className="hidden sm:inline">Live Shift Leaderboard</span>
               {hasLiveLeaderboard && (
                 <span className="px-1.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#1B2230] text-[#EA580C] dark:text-[#FB923C] text-[10px] font-bold tabular-nums">
                   {totalParticipants}
@@ -1027,14 +1027,14 @@ export default function TestResultModal({
           <button
             type="button"
             onClick={() => setActiveTab('solutions')}
-            className={`min-h-[44px] px-3 sm:px-4 text-xs sm:text-[13px] font-bold border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors ${
+            className={`min-h-[44px] px-1 sm:px-4 text-[11px] sm:text-[13px] font-bold border-b-2 flex items-center justify-center sm:justify-start gap-1 sm:gap-2 whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'solutions'
                 ? 'border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC]'
                 : 'border-transparent text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
             <BookOpen className="w-4 h-4 text-[#EA580C]" />
-            <span>Detailed Solutions</span>
+            <span className="sm:hidden">Solutions</span><span className="hidden sm:inline">Detailed Solutions</span>
             <span className="px-1.5 py-0.5 rounded-full bg-[#EEF2F6] dark:bg-[#1B2230] text-[#102A43] dark:text-[#CBD5E1] text-[10px] font-bold tabular-nums">
               {test.questions.length}
             </span>
@@ -1561,13 +1561,16 @@ export default function TestResultModal({
                         const secMax = parseFloat((stats.total * posMarks).toFixed(2));
                         const secMarks = Math.max(0, stats.correct * posMarks - stats.wrong * negMarks).toFixed(2);
                         const secAcc = stats.correct + stats.wrong > 0 ? Math.round((stats.correct / (stats.correct + stats.wrong)) * 100) : 0;
+                        // Bar shows MARKS scored in the section (secMarks/secMax),
+                        // not accuracy — a 0.67/10 section must not look half full.
+                        const secScorePct = secMax > 0 ? Math.min(100, Math.max(0, (parseFloat(secMarks) / secMax) * 100)) : 0;
                         const spd = sectionSpeedMap.get(sec);
                         const barCls =
-                          secAcc >= 80
+                          secScorePct >= 80
                             ? 'bg-[#16A34A]'
-                            : secAcc >= 65
+                            : secScorePct >= 65
                             ? 'bg-[#1D6FB8]'
-                            : secAcc >= 45
+                            : secScorePct >= 45
                             ? 'bg-[#D97706]'
                             : 'bg-[#DC2626]';
                         return (
@@ -1579,7 +1582,7 @@ export default function TestResultModal({
                               </span>
                             </div>
                             <div className="h-1.5 rounded-full bg-[#E4E9EF] dark:bg-[#1B2230] overflow-hidden">
-                              <div className={`h-full rounded-full ${barCls}`} style={{ width: `${Math.max(4, secAcc)}%` }} />
+                              <div className={`h-full rounded-full ${barCls}`} style={{ width: `${secScorePct > 0 ? Math.max(2, secScorePct) : 0}%` }} />
                             </div>
                             <div className="flex items-center justify-between text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8] tabular-nums">
                               <span>Accuracy: <strong className="text-[#102A43] dark:text-[#E2E8F0]">{secAcc}%</strong></span>
@@ -2310,7 +2313,7 @@ export default function TestResultModal({
                             const letter = String.fromCharCode(65 + optIdx);
 
                             let containerClass =
-                              'p-3.5 sm:p-4 rounded-xl border-2 flex items-center justify-between gap-3 text-sm ';
+                              'p-3.5 sm:p-4 rounded-xl border-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm ';
                             if (isOfficialCorrect) {
                               containerClass +=
                                 'bg-[#DCFCE7]/65 dark:bg-[#0F2419] border-[#16A34A] text-[#102A43] dark:text-[#F8FAFC]';
@@ -2336,12 +2339,12 @@ export default function TestResultModal({
                                   >
                                     {letter}
                                   </span>
-                                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">
+                                  <span className="min-w-0 flex-1 break-words">
                                     <OptionContentRenderer value={optText} />
                                   </span>
                                 </div>
 
-                                <div className="shrink-0 flex flex-wrap items-center gap-1.5 text-[11px]">
+                                <div className="shrink-0 ml-auto flex flex-wrap items-center gap-1.5 text-[11px]">
                                   {isOfficialCorrect && (
                                     <span className="px-2 py-0.5 rounded-full bg-[#16A34A] text-white font-bold flex items-center gap-1">
                                       <Check className="w-3 h-3" />

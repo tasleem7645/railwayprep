@@ -589,6 +589,7 @@ export default function CBTMockTestModal({
       confidence,
       reviewStatus,
       questionTimes,
+      lang: globalLang,
       timeTakenSeconds: (test.durationMinutes * 60) - timeLeft
     });
   };
@@ -667,9 +668,17 @@ export default function CBTMockTestModal({
   // Clean professional palette (reference design): plain circles —
   // blue = attempted, grey = unattempted (seen, no answer), white
   // with grey border = unseen, pink star badge = marked for review.
+  // Sectional-timer tests: palette counts/grid show the CURRENT
+  // section only (the only part the student can still open), so
+  // Attempted + Unattempted + Unseen always adds up to that
+  // section's question count. Marked (star) overlaps those three.
   const paletteQuestions = questions
     .map((q, idx) => ({ q, idx }))
-    .filter(({ q }) => activeSectionFilter === 'All Sections' || q.section === activeSectionFilter);
+    .filter(({ q, idx }) =>
+      isSectionalTest
+        ? idx >= sectionRanges[sectionIdx].start && idx <= sectionRanges[sectionIdx].end
+        : activeSectionFilter === 'All Sections' || q.section === activeSectionFilter
+    );
   const paletteAttempted = paletteQuestions.filter(({ q }) => answers[q.id] !== undefined).length;
   const paletteVisited = Math.min(
     paletteQuestions.length,
@@ -760,7 +769,11 @@ export default function CBTMockTestModal({
       {/* Section name + progress */}
       <div className="shrink-0">
         <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
-          {activeSectionFilter === 'All Sections' ? (test.title || 'All Sections') : activeSectionFilter}
+          {isSectionalTest
+            ? `${sectionRanges[sectionIdx].section} (current section)`
+            : activeSectionFilter === 'All Sections'
+              ? (test.title || 'All Sections')
+              : activeSectionFilter}
         </div>
         <div className="mt-2.5 h-[3px] rounded-full bg-[#E5E9EE] dark:bg-[#252B3B] overflow-hidden" aria-hidden="true">
           <div className="h-full rounded-full bg-[#2F80ED] transition-all" style={{ width: `${paletteProgress}%` }} />
@@ -771,6 +784,9 @@ export default function CBTMockTestModal({
           <span className="flex items-center gap-1.5">{renderStatusDot('unattempted')}{paletteUnattempted}</span>
           <span className="flex items-center gap-1.5">{renderStatusDot('unseen')}{paletteUnseen}</span>
         </div>
+        <p className="-mt-1 pb-2 text-[11px] text-[#8A94A6] dark:text-[#94A3B8]">
+          Attempted + Unattempted + Unseen = {paletteQuestions.length} questions. Star-marked questions are counted in those three as well.
+        </p>
       </div>
 
       {/* Grid / List */}
@@ -945,6 +961,17 @@ export default function CBTMockTestModal({
                   )}
                 </span>
               </div>
+              {isSectionalTest && !(isChsl2 || isChsl || isCgl || isSelectionPost || isStenographer) && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#F5C6A8] dark:border-[#EA580C]/40 bg-[#FFF7ED] dark:bg-[#231912] px-3 py-2.5">
+                  <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                  <span>
+                    <strong>Sectional timer:</strong> each section has its own time —{' '}
+                    {sectionRanges.map((r) => `${r.section} ${r.minutes} mins`).join(', ')}.
+                    When a section's time ends (or you submit it), that section <strong>locks and you cannot return to it</strong>,
+                    and its remaining time <strong>does not carry forward</strong> to the next section.
+                  </span>
+                </div>
+              )}
               <div className="flex items-start gap-2.5">
                 <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
                 <span>There is no negative marking for the questions that you have not attempted.</span>
@@ -1267,10 +1294,10 @@ export default function CBTMockTestModal({
                   <div className="relative">
                     <select
                       aria-label="Question language"
-                      value={currentQLang}
+                      value={currentQ.partDVariant ? currentQLang : globalLang}
                       disabled={Boolean(currentQ.partDVariant)}
                       title={currentQ.partDVariant ? ((test.examYear === 'ssc-mts-2025' || test.examYear === 'ssc-cgl-tier1-2026' || test.examYear === 'ssc-cgl-tier2' || test.examYear === 'ssc-chsl-2025' || test.examYear === 'ssc-chsl-tier2' || String(test.examYear || '').startsWith('ssc-selection-post-') || test.examYear === 'ssc-stenographer' || test.examYear === 'ssc-si-p1' || test.examYear === 'ssc-si-p2') ? 'English section is in English only, like the real exam' : 'Part-D language is locked for this attempt') : undefined}
-                      onChange={(e) => toggleQuestionLang(e.target.value)}
+                      onChange={(e) => handleGlobalLangToggle(e.target.value)}
                       className="h-9 bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus:border-[#EA580C] text-xs font-semibold rounded-full px-3 pr-6 cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC]"
                     >
                       <option value="hi">हिन्दी</option>
@@ -1785,9 +1812,9 @@ export default function CBTMockTestModal({
             </div>
 
             <div className="text-xs text-[#1C2733] dark:text-[#CBD5E1] space-y-2.5 leading-relaxed">
-              <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switch anytime via <strong>View in</strong> or top bar <strong>E | अ</strong>.</p>
+              <p>• <strong>Single-Language View:</strong> Like official TCS exams, one question displays in one language at a time. Switching via <strong>View in</strong> or top bar <strong>E | अ</strong> changes the language for the whole test.</p>
               <p>• <strong>Marking Scheme:</strong> {test.examYear === 'ssc-chsl-tier2' ? 'Tier-II merit 360 (Section-I 180 + Section-II 180), +3 / -1, sectional timer 30/30/40/20/15. Computer Knowledge and Typing/Skill qualifying only; every section must be qualified separately. English section is in English only.' : test.examYear === 'ssc-cgl-tier1-2026' ? 'Tier-I shortlisting only, +2 / -0.50, 15+15+15+15 sectional timer (Reasoning, General Awareness, Quantitative Aptitude, English). Final merit is Tier-II Paper-I /390; Computer and DEST qualifying separately. English section is in English only.' : test.examYear === 'ssc-chsl-2025' ? 'Tier-I shortlisting only, +2 / -0.50, 15+15+15+15 sectional timer. Final merit is Tier-II /360; Computer and Typing/Skill qualifying separately. English section is in English only.' : test.examYear === 'ssc-cgl-tier2' ? 'Paper-I merit 390 (Section-I 180 + Section-II 210), +3 / -1. Computer Knowledge qualifying only; every section must be qualified separately. English section is in English only. JSO/AAO papers: +2 / -0.50, combined merit /590.' : String(test.examYear || '').startsWith('ssc-selection-post-') ? 'Part-A General Intelligence 25 + Part-B General Awareness 25 + Part-C Quantitative Aptitude 25 + Part-D English Language 25 = 100 questions / 200 marks in 60 minutes, +2 / -0.50. 15+15+15+15 sectional timer (current pattern; Phase-13 had a single timer). Part-D English only.' : test.examYear === 'ssc-dp-constable-2025' ? 'Part-A GK & Current Affairs 50 + Part-B Reasoning 25 + Part-C Numerical Ability 15 + Part-D Computer Fundamentals 10 = 100 questions / 100 marks in 90 minutes, +1 / -0.25. No sectional timer and no language lock.' : test.examYear === 'ssc-mts-2025' ? 'Session-I (Maths + Reasoning) qualifying, +3 / no negative. Session-II (GA + English) merit, +3 / -1. English section is in English only.' : `+${test.positiveMarks} mark for each correct answer; -${test.negativeMarks ?? 0.33} mark for each wrong answer.`}</p>
-              <p>• <strong>TCS Color Palette:</strong> Green = Answered, Red = Not Answered, Violet = Marked for Review, Violet + Green dot = Answered &amp; Marked, Neutral = Not Visited.</p>
+              <p>• <strong>Question Palette:</strong> Blue circle = Attempted, Grey circle = Unattempted (seen, no answer), White circle = Unseen, Pink star = Marked for Review. Attempted + Unattempted + Unseen = total questions; star-marked questions are counted in those three as well.</p>
               {isSectionalTest && (
                 <p>• <strong>Sectional Timer:</strong> Each section has its own time. You may press <strong>Submit Section</strong> to finish a section early and move to the next — after that you cannot return to it, and its remaining time does not carry forward. The next section always starts with its full time.</p>
               )}
