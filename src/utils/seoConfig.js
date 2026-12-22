@@ -14,6 +14,7 @@ import {
   getOfficialUpdate,
 } from '../data/officialUpdates.js';
 import { SSC_UPDATES, SSC_UPDATES_VERIFIED_ISO } from '../data/sscUpdates.js';
+import { INFO_PAGES, INFO_PAGES_LASTMOD, getInfoPage, infoPagesForHub } from '../data/infoPagesData.js';
 
 export const SITE_ORIGIN = 'https://railwayprep.com';
 
@@ -1024,6 +1025,19 @@ export const LIVE_TEST_FAQS = [
     a: 'Your score uses the official pattern with negative marking (-0.33 per wrong answer). Rank and percentile are calculated only from real recorded attempts on that day\u2019s live test; percentile is shown once at least 10 students have attempted.',
   },
 ];
+
+// Batch 7 info pages (syllabus / salary / SSC cutoff / hubs / archives).
+export const INFO_PAGE_SEO_ROUTES = INFO_PAGES.map((page) => ({
+  routeKey: page.routeKey,
+  path: `/${page.routeKey}`,
+  title: page.title,
+  description: page.description,
+  keywords: page.keywords,
+  changefreq: page.kind === 'hub' || page.kind === 'archive' ? 'daily' : 'weekly',
+  priority: '0.85',
+  ogType: 'website',
+  lastmod: INFO_PAGES_LASTMOD,
+}));
 
 export const SEO_ROUTES = [
   {
@@ -2077,6 +2091,7 @@ export const SEO_ROUTES = [
     ogType: 'website',
   },
   ...NTPC_POST_SEO_ROUTES,
+  ...INFO_PAGE_SEO_ROUTES,
 ];
 
 export const VALID_ROUTE_KEYS = SEO_ROUTES.map((r) => r.routeKey);
@@ -2231,7 +2246,14 @@ const LINK_LABELS = {
   'hi/study-plan/rrb-alp': ['ALP स्टडी प्लान', 'ALP स्टडी प्लान'],
 };
 
+const INFO_KIND_LABELS = {
+  syllabus: 'Syllabus & Pattern', salary: 'Salary', cutoff: 'Cutoff',
+  hub: '', archive: 'Archive',
+};
+
 function linkLabelFor(routeKey, hi) {
+  const info = getInfoPage(routeKey);
+  if (info) return info.kind === 'hub' ? info.examName : `${info.examName} ${INFO_KIND_LABELS[info.kind] || ''}`.trim();
   const curated = LINK_LABELS[routeKey];
   if (curated) return hi ? curated[1] : curated[0];
   const route = ROUTE_BY_KEY.get(routeKey);
@@ -2340,6 +2362,7 @@ export function getInternalLinkGroups(routeKey = '') {
   } else if (exam) {
     // Railway exam hub -> its status pages, practice, tools.
     addGroup(`${exam.name} ${hi ? 'अपडेट' : 'updates'}`, statusLinks(exam));
+    addGroup(hi ? 'सिलेबस व वेतन' : 'Syllabus & salary', infoPagesForHub(base).map((p) => p.routeKey));
     addGroup(L.practice, [
       { href: exam.mockHref, label: hi ? `${exam.name} मॉक टेस्ट` : exam.mockLabel },
       'pyq-explorer',
@@ -2412,10 +2435,10 @@ export function getInternalLinkGroups(routeKey = '') {
   } else if (base === 'railway-updates') {
     addGroup(hi ? 'परिणाम पृष्ठ' : 'Result pages',
       EXAM_INFO_EXAMS.map((e) => localKey(`${e.slugBase}-result`)));
-    addGroup(L.updates, [...railwayHubs.map(localKey), localKey('current-affairs'), localKey('daily-quiz')]);
+    addGroup(L.updates, [...railwayHubs.map(localKey), 'rrb-admit-card', 'rrb-result', localKey('current-affairs'), localKey('daily-quiz')]);
   } else if (base === 'ssc-updates') {
     addGroup(hi ? 'परिणाम पृष्ठ' : 'Result pages', sscResultRoutes.map(localKey));
-    addGroup(hi ? 'SSC परीक्षा' : 'SSC exams', sscHubs.map(localKey));
+    addGroup(hi ? 'SSC परीक्षा' : 'SSC exams', [...sscHubs.map(localKey), 'ssc-admit-card', 'ssc-result', 'ssc-exam-calendar']);
   } else if (sscResultRoutes.includes(base)) {
     const hub = base.replace(/-result$/, '');
     addGroup(L.sscUpdates, [localKey('ssc-updates'), ...sscResultRoutes.map(localKey)]);
@@ -2429,10 +2452,11 @@ export function getInternalLinkGroups(routeKey = '') {
     ]);
     addGroup(L.sscTools, ['tools', ...sscSkillTools.map(localKey),
       ...SEO_ROUTES.map((r) => r.routeKey).filter((k) => k.startsWith('tools/ssc-') && k.includes('answer-key')).slice(0, 6)]);
+    addGroup(hi ? 'सिलेबस, वेतन व कटऑफ' : 'Syllabus, salary & cutoff', infoPagesForHub(base).map((p) => p.routeKey));
     addGroup(L.practice, ['mock-tests', ...sscHubs.filter((k) => k !== base).slice(0, 6).map(localKey)]);
   } else if (base === 'daily-quiz' || base === 'current-affairs') {
     addGroup(L.practice, [
-      localKey('daily-quiz'), localKey('current-affairs'), 'mock-tests',
+      localKey('daily-quiz'), localKey('current-affairs'), 'daily-quiz-archive', 'current-affairs-archive', 'mock-tests',
       ...railwayHubs.slice(0, 3).map(localKey), localKey('railway-updates'), 'notes',
     ]);
   } else if (base.startsWith('notes') || base.startsWith('guides') || base.startsWith('study-plan/') || base === 'syllabus' || base === 'super-coaching') {
@@ -2452,6 +2476,21 @@ export function getInternalLinkGroups(routeKey = '') {
       'dmca-policy', 'about-us', 'support', 'contact-us', 'pricing',
     ]);
     addGroup(L.explore, ['mock-tests', 'pyq-explorer', 'notes', 'tools', localKey('daily-quiz')]);
+  } else if (getInfoPage(base)) {
+    const info = getInfoPage(base);
+    if (info.board === 'ssc') {
+      addGroup(L.sscUpdates, [localKey('ssc-updates'), 'ssc-admit-card', 'ssc-result', 'ssc-exam-calendar']);
+      addGroup(hi ? 'सिलेबस, वेतन व कटऑफ' : 'Syllabus, salary & cutoff',
+        infoPagesForHub(info.hubRoute).map((p) => p.routeKey));
+      addGroup(L.practice, [localKey(info.hubRoute), 'mock-tests', ...sscHubs.slice(0, 4).map(localKey)]);
+    } else if (info.kind === 'archive') {
+      addGroup(L.practice, [localKey('daily-quiz'), localKey('current-affairs'), 'daily-quiz-archive', 'current-affairs-archive', 'mock-tests', 'notes']);
+    } else {
+      addGroup(L.updates, [localKey('railway-updates'), 'rrb-admit-card', 'rrb-result']);
+      addGroup(hi ? 'सिलेबस व वेतन' : 'Syllabus & salary',
+        infoPagesForHub(info.hubRoute).map((p) => p.routeKey));
+      addGroup(L.practice, [localKey(info.hubRoute), 'mock-tests', 'pyq-explorer', localKey('daily-quiz')]);
+    }
   } else if (NTPC_POSTS.some((p) => p.slug === base)) {
     addGroup(L.posts, NTPC_POSTS.map((p) => p.slug));
     addGroup(L.practice, [localKey('rrb-ntpc'), 'mock-tests', localKey('rrb-ntpc-result'), localKey('railway-updates')]);
