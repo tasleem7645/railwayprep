@@ -20,16 +20,20 @@ const SECTIONALS = [
 ];
 
 // Access: Mocks 01-03 free, 04-05 login, 06 onwards Pass Pro.
+// Shift-wise difficulty (like real Railway shifts): some shifts easy, some
+// moderate, some tough, and in each shift a different portion is the tough
+// portion. shiftLevel/toughPortion are shown only on the result screen,
+// never in the title/card or before/during the test.
 const MOCKS = [
-  { no: '01', accessTier: 'free' },
-  { no: '02', accessTier: 'free' },
-  { no: '03', accessTier: 'free' },
-  { no: '04', accessTier: 'login' },
-  { no: '05', accessTier: 'login' },
-  { no: '06', accessTier: 'pass' },
+  { no: '01', accessTier: 'free', shiftLevel: 'moderate', toughPortion: 'Mathematics' },
+  { no: '02', accessTier: 'free', shiftLevel: 'easy', toughPortion: 'Basic Science & Engineering' },
+  { no: '03', accessTier: 'free', shiftLevel: 'tough', toughPortion: 'General Intelligence & Reasoning' },
+  { no: '04', accessTier: 'login', shiftLevel: 'moderate', toughPortion: 'Basic Science & Engineering' },
+  { no: '05', accessTier: 'login', shiftLevel: 'easy', toughPortion: 'Mathematics' },
+  { no: '06', accessTier: 'pass', shiftLevel: 'tough', toughPortion: 'Mathematics + Basic Science & Engineering' },
 ];
 
-function mockTests({ no, accessTier }) {
+function mockTests({ no, accessTier, shiftLevel, toughPortion }) {
   const file = `./alp2026Cbt2FullMock${no}Bilingual.json`;
   const access = { accessTier, ...(accessTier === 'free' ? { isFreeDemo: true } : {}) };
   return [
@@ -49,6 +53,8 @@ function mockTests({ no, accessTier }) {
       maxMarks: 100,
       sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
       sectionSummary: 'Part A Pattern: 45 Basic Science & Engineering • 27 Mathematics • 28 Reasoning',
+      shiftLevel,
+      toughPortion,
       questionSource: { file },
     },
     ...SECTIONALS.map((s) => ({

@@ -44,34 +44,32 @@
   "topic": "Analytical Reasoning & Decision",
   "chapter": "Analytical Reasoning & Decision",
   "question": {
-   "en": "Seven boxes, F, G, H, I, J, K and L, are kept one over the other, but not necessarily in the same order. Only one box is kept between G and F. J is kept at the fourth position from the top. Only one box is kept above L. I is kept immediately below L. K is kept at a position somewhere above J. How many boxes are kept between K and H?",
-   "hi": "सात बॉक्स F, G, H, I, J, K और L एक के ऊपर एक रखे गए हैं, लेकिन आवश्यक नहीं है कि वे इसी क्रम में रखे गए हों। G और F के बीच केवल एक बॉक्स को रखा गया है। J को ऊपर से चौथे स्थान पर रखा गया है। L के ऊपर केवल एक बॉक्स को रखा गया है, I को L के ठीक नीचे रखा गया है। K को J के ऊपर किसी स्थान पर रखा गया है। K और H के बीच कितने बॉक्स रखे गए हैं?"
+   "en": "P, Q, R, S, T, U and V are sitting around a circular table facing the centre. Only two people sit between T and S when counted from the right of T. Only three people sit between V and Q when counted from the right of Q. S sits to the immediate right of Q. U sits to the immediate right of R. How many people sit between Q and U when counted from the right of Q?",
+   "hi": "P, Q, R, S, T, U और V एक गोल मेज के परितः के न्द्र की ओर अभिमुख होकर बैठे हैं। T के दाएं से गिनने पर T और S के बीच के वल दो लोग बैठे हैं। Q के दाएं से गिनने पर V और Q के बीच के वल तीन लोग बैठे हैं। S, Q के ठीक दाएं पड़ोस में बैठा है। U, R के ठीक दाएं पड़ोस में बैठा है। Q के दाएं से गिनने पर Q और U के बीच कितने लोग बैठे हैं?"
   },
   "options": {
    "en": [
-    "One",
-    "Three",
-    "Four",
-    "Two"
+    "3",
+    "2",
+    "1",
+    "4"
    ],
    "hi": [
-    "एक",
-    "तीन",
-    "चार",
-    "दो"
+    "3",
+    "2",
+    "1",
+    "4"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Fix positions from the clues one by one",
-   "keyConcept": "Box stacking",
-   "en": "Four boxes are between K and H.",
-   "hi": "K व H के बीच चार डिब्बे हैं।"
+   "en": "Applying the clues around the circle gives the order (clockwise) Q-P-T-V-U-R-S. Counting from the right of Q (S, R, U...), two people (S and R) sit between Q and U.",
+   "hi": "संकेतों से वृत्त का क्रम (दक्षिणावर्त) Q-P-T-V-U-R-S बनता है। Q के दाएँ से गिनने पर (S, R, U...) Q और U के बीच दो लोग (S और R) बैठे हैं।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift13.json",
-  "difficulty": "medium"
+  "sourceExam": "RRB NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
+  "difficulty": "hard"
  },
  {
   "id": 3,
@@ -118,34 +116,32 @@
   "topic": "Heat & Temperature",
   "chapter": "Heat & Temperature",
   "question": {
-   "en": "As the temperature increases, the kinetic energy of particles of matter ________.",
-   "hi": "जैसे-जैसे तापमान बढ़ता है, पदार्थ के कणों की गतिज ऊर्जा ________।"
+   "en": "An electric iron of resistance 15 Ω is connected to 220 V supply. How much heat will be produced in one minute?",
+   "hi": "15 Ω प्रतिरोध वाली एक विद्युत इस्त्री 220 V प्रदाय से जुड़ी है। एक मिनट में कितनी ऊष्मा उत्पन्न होगी?"
   },
   "options": {
    "en": [
-    "increases",
-    "becomes zero",
-    "decreases",
-    "remains the same"
+    "500 kJ",
+    "194 kJ",
+    "1.94 kJ",
+    "200 kJ"
    ],
    "hi": [
-    "बढ़ती है",
-    "शून्य हो जाती है",
-    "घटती है",
-    "एक सामान ही रहती है"
+    "500 kJ",
+    "194 kJ",
+    "1.94 kJ",
+    "200 kJ"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Concept based",
-   "keyConcept": "Heat & Temperature",
-   "en": "Kinetic energy KE = (1/2) m v^2, so it depends on mass and the square of speed. Hence, the correct answer is: increases.",
-   "hi": "गतिज ऊर्जा KE = (1/2) m v^2 होती है, अतः यह द्रव्यमान और चाल के वर्ग पर निर्भर करती है। अतः सही उत्तर है: बढ़ती है।"
+   "en": "H = V²t/R = 220²×60/15 = 193,600 J ≈ 194 kJ.",
+   "hi": "H = V²t/R = 220²×60/15 = 193,600 J ≈ 194 kJ।"
   },
-  "sourceExam": "Technician Gr-III",
-  "sourceFile": "tech3/rrbTech3_2024_shift10.json",
-  "difficulty": "medium"
+  "sourceExam": "RRB Group D",
+  "sourceFile": "groupd/chapters2024/science-electricity-magnetism.json",
+  "difficulty": "hard"
  },
  {
   "id": 5,
@@ -192,34 +188,34 @@
   "topic": "Analogy & Classification",
   "chapter": "Analogy & Classification",
   "question": {
-   "en": "Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern. JL – MO – PR EG – HJ – KM",
-   "hi": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। JL – MO – PR EG – HJ – KM"
+   "en": "KOJL is related to RVQS in a certain way based on the English alphabetical order. In the same way, MQLN is related to TXSU. To which of the following is OSNP related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, KOJL का संबंध एक निश्चित तरीके से RVQS से है। उसी प्रकार, MQLN का संबंध TXSU से है। समान तर्क का अनुसरण करते हुए, OSNP का संबंध निम्नलिखित में से किससे है?"
   },
   "options": {
    "en": [
-    "NF – RJ – TL",
-    "CH – GK – JO",
-    "MO – PR – SU",
-    "DP – GS – JU"
+    "VZWU",
+    "ZVUW",
+    "ZVWU",
+    "VZUW"
    ],
    "hi": [
-    "NF – RJ – TL",
-    "CH – GK – JO",
-    "MO – PR – SU",
-    "DP – GS – JU"
+    "VZWU",
+    "ZVUW",
+    "ZVWU",
+    "VZUW"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Letter triads",
-   "keyConcept": "Analogy & Classification",
-   "en": "Each step adds +3 to both letters: MO−PR−SU.",
-   "hi": "प्रत्येक चरण में +3 होता है: MO−PR−SU।"
+   "approach": "Each letter +7",
+   "keyConcept": "Letter coding",
+   "en": "KOJL→RVQS shifts each letter +7; OSNP → VZUW.",
+   "hi": "KOJL→RVQS में प्रत्येक अक्षर +7 है; OSNP → VZUW।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift2.json",
-  "difficulty": "easy"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift27.json",
+  "difficulty": "medium"
  },
  {
   "id": 7,
@@ -229,34 +225,34 @@
   "topic": "Number System & BODMAS",
   "chapter": "Number System & BODMAS",
   "question": {
-   "en": "Which of the following numbers is divisible by 5?",
-   "hi": "निम्नलिखित में से कौन-सी संख्या 5 से विभाज्य है?"
+   "en": "The simplified value of 72 ÷ [(12/6) × {3 + 9 − (5 + 5 − (2 + 5))}] is:",
+   "hi": "72 ÷ [(12/6) × {3 + 9 − (5 + 5 − (2 + 5))}] का सरल मान है:"
   },
   "options": {
    "en": [
-    "7132956",
-    "6567359",
-    "6175753",
-    "7048030"
+    "6",
+    "8",
+    "4",
+    "3"
    ],
    "hi": [
-    "7132956",
-    "6567359",
-    "6175753",
-    "7048030"
+    "6",
+    "8",
+    "4",
+    "3"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Key concept: Number System & BODMAS.",
-   "keyConcept": "Divisibility Check for 5: Apply Last-Digit / Digit-Sum / Alternating Rule First",
-   "en": "Method 1: Check Divisibility by 5: • $7048030 \\div 5 = 1409606$ (Remainder `0` ✓)\nNone of the remaining options satisfies all divisors.\n\nMethod 2: Smart Unit/Digit-Sum Elimination (`3 sec`): Eliminate wrong choices quickly using parity (even/odd), last digits (for 4/5/8), or digit sum C9=4 (for 3/9). Only **7048030** satisfies every condition!",
-   "hi": "विधि 1: 5 से पूर्ण विभाजन जाँच: • $7048030 \\div 5 = 1409606$ (शेष `0` ✓)\nअन्य तीनों विकल्प सभी शर्तों को पूरा नहीं करते।\n\nविधि 2: अंतिम अंक / अंक योग ट्रिक (`3 सेकंड`): सम-विषम, अंतिम अंक (2/4/5/8) या अंक योग C9=4 से गलत विकल्प हटाने पर केवल **7048030** बचता है!"
+   "approach": "Key concept: BODMAS brackets.",
+   "keyConcept": "BODMAS brackets • Mathematics",
+   "en": "Inner brackets give {3+9−3}=9; (12/6)×9=18; 72÷18=4.",
+   "hi": "आंतरिक कोष्ठक से {3+9−3}=9; (12/6)×9=18; 72÷18=4।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025_shift24.json",
-  "difficulty": "medium"
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
+  "difficulty": "hard"
  },
  {
   "id": 8,
@@ -291,11 +287,11 @@
    "en": "In isometric drawing the three axes are equally spaced at 120° to each other.",
    "hi": "सममितीय आरेखण में तीनों अक्ष एक-दूसरे से 120° पर समान दूरी पर होते हैं।"
   },
+  "image": "/images/alp2026-cbt2-mock02/drawing-isometric-axes.svg",
+  "image_hi": "/images/alp2026-cbt2-mock02/drawing-isometric-axes.svg",
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
   "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "difficulty": "easy",
-  "image": "/images/alp2026-cbt2-mock02/drawing-isometric-axes.svg",
-  "image_hi": "/images/alp2026-cbt2-mock02/drawing-isometric-axes.svg"
+  "difficulty": "easy"
  },
  {
   "id": 9,
@@ -305,34 +301,32 @@
   "topic": "Alphabet & Word Formation",
   "chapter": "Alphabet & Word Formation",
   "question": {
-   "en": "Each letter in the word KNIFERS is arranged in the English alphabetical order. How many letters are there in the English alphabetical order between the letter which is third from the left and the one which is third from the right in the new letter cluster thus formed?",
-   "hi": "शब्द KNIFERS के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाईं ओर से तीसरे अक्षर और दाईं ओर से तीसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?"
+   "en": "Each letter in the word NERVOUS is arranged in the English alphabetical order. How many letters are there in the English alphabetical order between the letter which is fourth from the left and the one which is third from the right in the new letter cluster thus formed?",
+   "hi": "शब्द NERVOUS के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाईं ओर से चौथे अक्षर और दाईं ओर से तीसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?"
   },
   "options": {
    "en": [
-    "3",
-    "7",
-    "5",
-    "4"
+    "4",
+    "0",
+    "1",
+    "3"
    ],
    "hi": [
-    "3",
-    "7",
-    "5",
-    "4"
+    "4",
+    "0",
+    "1",
+    "3"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Alphabetical arrangement",
-   "keyConcept": "Letter Series & Alphabet",
-   "en": "KNIFERS sorted = EFIKNRS; third from left I, third from right N; letters between = 4.",
-   "hi": "क्रमबद्ध EFIKNRS; बाएँ से तीसरा I, दाएँ से तीसरा N; बीच के अक्षर = 4।"
+   "en": "NERVOUS sorted is ENORSUV; fourth from left R and third from right S are adjacent, so 0 letters between.",
+   "hi": "R और S आसन्न हैं; बीच में 0 अक्षर हैं।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift8.json",
-  "difficulty": "medium"
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift2.json",
+  "difficulty": "easy"
  },
  {
   "id": 10,
@@ -379,34 +373,32 @@
   "topic": "Mensuration",
   "chapter": "Mensuration",
   "question": {
-   "en": "A solid cube is melted and half of its material is recast into a cuboid whose length, breadth, and height are in the ratio 2: 1: 1. The difference between the volume of the original cube and the cuboid formed is 250 cm³. Find the total surface area of the cuboid.",
-   "hi": "एक ठोस घन को पिघलाया जाता है और उसकी सामग्री के आधे भाग को एक घनाभ के रूप में ढाला जाता है जिसकी लंबाई, चौड़ाई और ऊंचाई 2: 1: 1 के अनुपात में है। मूल घन और निर्मित घनाभ के आयतन के बीच का अंतर 250 cm³ है। घनाभ का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
+   "en": "The length of a rectangle is twice its breadth. If the perimeter of the rectangle is 12 cm, find the length and breadth.",
+   "hi": "एक आयत की लंबाई उसकी चौड़ाई की दोगुनी है। यदि आयत का परिमाप 12 cm है, तो लंबाई और चौड़ाई ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "100 cm²",
-    "250 cm²",
-    "80 cm²",
-    "120 cm²"
+    "Length = 4 cm and breadth = 2 cm",
+    "Length = 6 cm and breadth = 3 cm",
+    "Length = 2 cm and breadth = 4 cm",
+    "Length = 3 cm and breadth = 6 cm"
    ],
    "hi": [
-    "100 cm²",
-    "250 cm²",
-    "80 cm²",
-    "120 cm²"
+    "लंबाई = 4 cm और चौड़ाई = 2 cm",
+    "लंबाई = 6 cm और चौड़ाई = 3 cm",
+    "लंबाई = 2 cm और चौड़ाई = 4 cm",
+    "लंबाई = 3 cm और चौड़ाई = 6 cm"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Use the relevant area / perimeter / angle property",
-   "keyConcept": "Volume conservation",
-   "en": "Cuboid volume is half the cube, difference 250 means cuboid volume 250 cm³; sides 10,5,5 give TSA 2(50+25+50)=250 cm².",
-   "hi": "घनाभ का आयतन घन का आधा है, अंतर 250 से घनाभ आयतन 250 cm³; भुजाएँ 10,5,5, संपूर्ण पृष्ठ 250 cm²।"
+   "en": "Let breadth = b, length = 2b: 2(2b+b) = 12 gives b = 2 cm, length = 4 cm.",
+   "hi": "चौड़ाई b, लंबाई 2b मानें: 2(2b+b) = 12 से b = 2 cm, लंबाई = 4 cm।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift9.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift27.json",
+  "difficulty": "easy"
  },
  {
   "id": 12,
@@ -478,11 +470,11 @@
    "en": "B : D = 600 : 700 = 6 : 7.",
    "hi": "B : D = 600 : 700 = 6 : 7।"
   },
+  "image": "/images/alp2026-cbt2-mock02/di-bar-en.svg",
+  "image_hi": "/images/alp2026-cbt2-mock02/di-bar-hi.svg",
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
   "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "difficulty": "medium",
-  "image": "/images/alp2026-cbt2-mock02/di-bar-en.svg",
-  "image_hi": "/images/alp2026-cbt2-mock02/di-bar-hi.svg"
+  "difficulty": "medium"
  },
  {
   "id": 14,
@@ -492,33 +484,33 @@
   "topic": "Mensuration",
   "chapter": "Mensuration",
   "question": {
-   "en": "The area of a square field is $1369\\ \\text{m}^2$. Its perimeter (in m) is:",
-   "hi": "एक वर्गाकार मैदान का क्षेत्रफल $1369\\ \\text{m}^2$ है। इसका परिमाप (m में) कितना है?"
+   "en": "A solid cube is melted and half of its material is recast into a cuboid whose length, breadth, and height are in the ratio 2: 1: 1. The difference between the volume of the original cube and the cuboid formed is 250 cm³. Find the total surface area of the cuboid.",
+   "hi": "एक ठोस घन को पिघलाया जाता है और उसकी सामग्री के आधे भाग को एक घनाभ के रूप में ढाला जाता है जिसकी लंबाई, चौड़ाई और ऊंचाई 2: 1: 1 के अनुपात में है। मूल घन और निर्मित घनाभ के आयतन के बीच का अंतर 250 cm³ है। घनाभ का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "139",
-    "152",
-    "148",
-    "146"
+    "100 cm²",
+    "250 cm²",
+    "80 cm²",
+    "120 cm²"
    ],
    "hi": [
-    "139",
-    "152",
-    "148",
-    "146"
+    "100 cm²",
+    "250 cm²",
+    "80 cm²",
+    "120 cm²"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Key concept: Square — Perimeter.",
-   "keyConcept": "Square — Perimeter • Mathematics",
-   "en": "Side = √1369 = 37 m; perimeter = 148 m.",
-   "hi": "भुजा = 37 m; परिमाप = 148 m।"
+   "approach": "Use the relevant area / perimeter / angle property",
+   "keyConcept": "Volume conservation",
+   "en": "Cuboid volume is half the cube, difference 250 means cuboid volume 250 cm³; sides 10,5,5 give TSA 2(50+25+50)=250 cm².",
+   "hi": "घनाभ का आयतन घन का आधा है, अंतर 250 से घनाभ आयतन 250 cm³; भुजाएँ 10,5,5, संपूर्ण पृष्ठ 250 cm²।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2024Cbt2_shift1.json",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift9.json",
   "difficulty": "medium"
  },
  {
@@ -529,34 +521,32 @@
   "topic": "Mass, Weight & Density",
   "chapter": "Mass, Weight & Density",
   "question": {
-   "en": "Which of the following is NOT an application of Archimedes’ Principle?",
-   "hi": "निम्नलिखित में से कौन-सा आर्किमिडीज के सिद्धांत का अनुप्रयोग नहीं है?"
+   "en": "A hollow spherical shell is made of a metal of density 21 g/cm 3 . Its internal and external radii are 8 cm and 9 cm, respectively. What is the weight (in kg) of the shell?\n(Use $\\pi=\\frac{22}{7}$, Density $=\\frac{\\text{Mass}}{\\text{Volume}}$)",
+   "hi": "एक खोखला गोलाकार खोल 21 g/cm 3 घनत्व वाली धातु से बना है। इसकी आंतरिक और बाह्य त्रिज्याएं क्रमशः 8 cm और 9 cm हैं। खोल का वजन (kg में) कितना है?\n( $\\pi=\\frac{22}{7}$ तथा घनत्व = द्रव्यमान/आयतन मानिए)"
   },
   "options": {
    "en": [
-    "Determining the density of an irregular solid",
-    "Submarine floating and diving",
-    "Calculating buoyant force on a body in fluid",
-    "Measuring electrical resistance of a wire"
+    "19.096",
+    "21.03",
+    "16.096",
+    "20.34"
    ],
    "hi": [
-    "एक अनियमित ठोस का घनत्व निर्धारित करना",
-    "पनडुब्बी का तैरना और गोता लगाना",
-    "द्रव में किसी पिंड पर उत्प्लावन बल की गणना करना",
-    "किसी तार का विद्युत प्रतिरोध मापना"
+    "19.096",
+    "21.03",
+    "16.096",
+    "20.34"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Concept based",
-   "keyConcept": "Mass, Weight & Density",
-   "en": "Archimedes' principle deals with buoyant force, used for density and submarines, not electrical resistance.",
-   "hi": "आर्किमिडीज़ सिद्धांत उत्प्लावन बल से जुड़ा है, विद्युत प्रतिरोध से नहीं।"
+   "en": "Shell volume = (4/3)π(9³−8³) = (4/3)×(22/7)×217 ≈ 909.33 cm³. Mass = 909.33×21 ≈ 19,096 g = 19.096 kg.",
+   "hi": "खोल का आयतन = (4/3)π(9³−8³) = (4/3)×(22/7)×217 ≈ 909.33 cm³। द्रव्यमान = 909.33×21 ≈ 19,096 g = 19.096 kg।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift71.json",
-  "difficulty": "easy"
+  "sourceExam": "RRB NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift14.json",
+  "difficulty": "hard"
  },
  {
   "id": 16,
@@ -566,33 +556,33 @@
   "topic": "Coding-Decoding",
   "chapter": "Coding-Decoding",
   "question": {
-   "en": "In a certain code language, ‘rain calms storms’ is coded as ‘gl ot fr and ‘patience gently calms’ is coded as ‘ot mi zp. How is ‘calms’ coded in the given language?",
-   "hi": "एक निश्चित कूट भाषा में, 'rain calms storms' को 'gl ot fr' के रूप में कूटबद्ध किया जाता है और 'patience gently calms' को 'ot mi zp' के रूप में कूटबद्ध किया जाता है। दी गई भाषा में 'calms' को किस प्रकार कूटबद्ध किया जाएगा?"
+   "en": "In a certain code language, ‘book news leaf’ is coded as ‘rk qh aa’ and ‘leaf gum boat’ is coded as ‘vf rk xl’. How is ‘leaf’ coded in that language?",
+   "hi": "किसी निश्चित कूट भाषा में, ‘book news leaf’ को ‘rk qh aa’ के रूप में कूटबद्ध किया गया है तथा ‘leaf gum boat’ को ‘vf rk xl’ के रूप में कूटबद्ध किया गया है। उस भाषा में ‘leaf’ को किस प्रकार कूटबद्ध किया गया है?"
   },
   "options": {
    "en": [
-    "fr",
-    "ot",
-    "zp",
-    "gl"
+    "rk",
+    "aa",
+    "qh",
+    "vf"
    ],
    "hi": [
-    "fr",
-    "ot",
-    "zp",
-    "gl"
+    "rk",
+    "aa",
+    "qh",
+    "vf"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Find the common word/letter and its code",
-   "keyConcept": "Common element coding",
-   "en": "Using common element coding, the correct answer is ot.",
-   "hi": "उभयनिष्ठ शब्द/अक्षर कूट का उपयोग करने पर सही उत्तर ot है।"
+   "approach": "Common word code",
+   "keyConcept": "leaf = rk",
+   "en": "Common word 'leaf' has common code rk.",
+   "hi": "साझा शब्द 'leaf' का साझा कोड rk है।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift28.json",
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift70.json",
   "difficulty": "easy"
  },
  {
@@ -603,34 +593,34 @@
   "topic": "Basic Electricity",
   "chapter": "Basic Electricity",
   "question": {
-   "en": "According to Right Hand Thumb Rule, if the curling of the fingers of our right hand gives the direction of magnetic field, then the thumb of our right hand is aligned along the direction of which physical quantity?",
-   "hi": "दाहिने हाथ के अंगूठे के नियम के अनुसार, यदि हमारे दाहिने हाथ की उंगलियों को मोड़ने से चुंबकीय क्षेत्र की दिशा मिलती है, तो हमारे दाहिने हाथ का अंगूठा किस भौतिक राशि की दिशा में संरेखित होता है?"
+   "en": "Two resistors, R1 = 10 Ω and R2 = 20 Ω, are connected in series to a 12-V battery. What is the voltage across R2?",
+   "hi": "दो प्रतिरोधक, R1 = 10 Ω और R2 = 20 Ω, एक 12-V ​बैटरी से श्रेणीक्रम में जुड़े हुए हैं।​ R2​​ मे वोल्टता कितनी होगी?"
   },
   "options": {
    "en": [
-    "Induced Current in the conductor",
-    "Electric field applied across the conductor",
-    "Force acting on the conductor",
-    "Current flowing through the conductor"
+    "4 V",
+    "16 V",
+    "8 V",
+    "12 V"
    ],
    "hi": [
-    "चालक में प्रेरित धारा",
-    "चालक के सिरों पर अनुप्रयुक्त विद्युत क्षेत्र",
-    "चालक पर लगने वाला बल",
-    "चालक से प्रवाहित होने वाली धारा"
+    "4 V",
+    "16 V",
+    "8 V",
+    "12 V"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Concept based",
+   "approach": "Formula based",
    "keyConcept": "Basic Electricity",
-   "en": "In the right-hand thumb rule, the thumb points along current and curled fingers show magnetic field.",
-   "hi": "दाएँ हाथ के अंगूठे के नियम में अंगूठा धारा की दिशा और मुड़ी उंगलियाँ चुंबकीय क्षेत्र दर्शाती हैं।"
+   "en": "Current=12/30=0.4 A; V across R2=0.4×20=8 V.",
+   "hi": "श्रेणीक्रम में तुल्य प्रतिरोध सभी प्रतिरोधों का योग होता है: R = R1 + R2 + R3। अतः सही उत्तर है: 8 V।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift95.json",
-  "difficulty": "easy"
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/chapter-bse-current-electricity.json",
+  "difficulty": "hard"
  },
  {
   "id": 18,
@@ -640,34 +630,32 @@
   "topic": "Time, Speed & Distance",
   "chapter": "Time, Speed & Distance",
   "question": {
-   "en": "A train covers a distance of 300 kilometers in 5 hours. If the same train takes 6 hours to cover the same distance, what is the change in its speed?",
-   "hi": "एक ट्रेन 300 किलोमीटर की दूरी 5 घंटे में तय करती है। यदि वही ट्रेन उतनी ही दूरी को 6 घंटे में तय करती है, तो उसकी चाल में परिवर्तन क्या है?"
+   "en": "A jeep travels 80 km at the speed of 40 km/hr and the next 32 km at the speed of 16 km/hr. What is its average speed (in km/hr)?",
+   "hi": "एक जीप 80 km की दूरी 40 km/hr की चाल से, और अगली 32 km की दूरी 16 km/hr की चाल से तय करती है। इसकी औसत चाल (km/hr में) कितनी है?"
   },
   "options": {
    "en": [
-    "15 km/h decrease",
-    "15 km/h increase",
-    "10 km/h decrease",
-    "10 km/h increase"
+    "34",
+    "28",
+    "22",
+    "32"
    ],
    "hi": [
-    "15 km/h की कमी",
-    "15 km/h की वृद्धि",
-    "10 km/h की कमी",
-    "10 km/h की वृद्धि"
+    "34",
+    "28",
+    "22",
+    "32"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Speed change",
-   "keyConcept": "Time, Speed & Distance",
-   "en": "Speeds: 300/5 = 60 and 300/6 = 50 km/h, a decrease of 10 km/h.",
-   "hi": "चाल: 60 और 50 km/h, कमी 10 km/h।"
+   "en": "Average speed = (80+32)/(2+2) = 28 km/hr.",
+   "hi": "औसत गति = 112/4 = 28 किमी/घंटा।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift5.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift10.json",
+  "difficulty": "easy"
  },
  {
   "id": 19,
@@ -714,33 +702,59 @@
   "topic": "Venn Diagram",
   "chapter": "Venn Diagram",
   "question": {
-   "en": "In a school there are 26 teachers who teach mathematics or physics. Of these, 14 teach mathematics and 6 teach both physics and mathematics. How many teach only physics?",
-   "hi": "एक स्कूल में 26 शिक्षक हैं जो गणित या भौतिकी पढ़ाते हैं। इनमें से 14 शिक्षक गणित पढ़ाते हैं और 6 शिक्षक भौतिकी और गणित दोनों पढ़ाते हैं। कितने शिक्षक केवल भौतिकी पढ़ाते हैं?"
+   "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of persons. How many such policemen exist that are also Indians and footballers?",
+   "hi": "दिए गए आरेख का ध्यानपूर्वक अध्ययन करें और दिए गए प्रश्न का उत्तर दें। विभिन्न खंडों में संख्याएं व्यक्तियों की संख्या दर्शाती हैं। ऐसे कितने पुलिसकर्मी हैं जो भारतीय होने के साथ-साथ फुटबॉल खिलाड़ी भी हैं?"
   },
   "options": {
    "en": [
-    "8",
+    "5",
+    "2",
     "12",
-    "10",
-    "14"
+    "3"
    ],
    "hi": [
-    "8",
+    "5",
+    "2",
     "12",
-    "10",
-    "14"
+    "3"
    ]
   },
   "correctIndex": 1,
   "correctIndexHi": 1,
   "solution": {
-   "approach": "Sets",
-   "keyConcept": "Sets",
-   "en": "Only physics = 26 − 14 = 12 teachers.",
-   "hi": "केवल भौतिकी पढ़ाने वाले = 26 − 14 = 12 शिक्षक हैं।"
+   "approach": "Key concept: Venn Diagram and Sets.",
+   "keyConcept": "Venn Diagram and Sets",
+   "en": "Policemen who are also Indians and footballers are in the region common to all three circles, which contains 2 persons.",
+   "hi": "पुलिसकर्मी जो भारतीय भी हैं और फुटबॉल खिलाड़ी भी, तीनों वृत्तों के उभयनिष्ठ क्षेत्र में हैं, जिसमें 2 व्यक्ति हैं।"
   },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/chapter-reas-statement.json",
+  "image": "/images/je2024-cbt1/s1-q55-venn-en.svg",
+  "image_hi": "/images/je2024-cbt1/s1-q55-venn-hi.svg",
+  "visual": {
+   "type": "venn-diagram",
+   "labels": {
+    "en": [
+     "Indians",
+     "Footballers",
+     "Policemen"
+    ],
+    "hi": [
+     "भारतीय",
+     "फुटबॉल खिलाड़ी",
+     "पुलिसकर्मी"
+    ]
+   },
+   "regions": {
+    "only_first": 42,
+    "first_second_only": 12,
+    "only_second": 22,
+    "first_third_only": 5,
+    "all_three": 2,
+    "second_third_only": 12,
+    "only_third": 21
+   }
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-16Shift1Bilingual.json",
   "difficulty": "medium"
  },
  {
@@ -751,34 +765,34 @@
   "topic": "Heat & Temperature",
   "chapter": "Heat & Temperature",
   "question": {
-   "en": "A student in the lab observes the temperature of water on the Kelvin scale as 298K. What is the correct conversion of this temperature in the Celsius scale?",
-   "hi": "प्रयोगशाला में एक छात्र ने केल्विन इकाई में पानी का तापमान 298K देखा। यह तापमान सेल्सियस इकाई में परिवर्तित हो कर कितना होगा?"
+   "en": "Which of the following conditions DOES NOT support an increase in the rate of evaporation?",
+   "hi": "निम्नलिखित में से कौन-सी स्थिति वाष्पीकरण की दर में वृद्धि में सहायक नहीं होती है?"
   },
   "options": {
    "en": [
-    "32 degree Celsius",
-    "28 degree Celsius",
-    "25 degree Celsius",
-    "30 degree Celsius"
+    "An increase in humidity",
+    "An increase of temperature",
+    "An increase in wind speed",
+    "An increase of surface area"
    ],
    "hi": [
-    "32 डिग्री सेल्सियस",
-    "28 डिग्री सेल्सियस",
-    "25 डिग्री सेल्सियस",
-    "30 डिग्री सेल्सियस"
+    "आर्द्रता में वृद्धि",
+    "तापमान में वृद्धि",
+    "पवन की गति में वृद्धि",
+    "पृष्ठीय क्षेत्रफल में वृद्धि"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Formula based",
+   "approach": "Concept based",
    "keyConcept": "Heat & Temperature",
-   "en": "Temperature scales are related by C/5 = (F-32)/9 = (K-273)/5. Hence, the correct answer is: 25 degree Celsius.",
-   "hi": "ताप पैमानों का संबंध C/5 = (F-32)/9 = (K-273)/5 है। अतः सही उत्तर है: 25 डिग्री सेल्सियस।"
+   "en": "Higher humidity does not increase evaporation; it slows it.",
+   "hi": "अधिक आर्द्रता वाष्पीकरण नहीं बढ़ाती; यह उसे धीमा करती है।"
   },
-  "sourceExam": "Technician Gr-III",
-  "sourceFile": "tech3/rrbTech3_2024_shift12.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift50.json",
+  "difficulty": "easy"
  },
  {
   "id": 22,
@@ -788,34 +802,32 @@
   "topic": "Simple & Compound Interest",
   "chapter": "Simple & Compound Interest",
   "question": {
-   "en": "What sum of money (in ₹) will amount to ₹2,280 at 4% per annum simple interest in 5 years?",
-   "hi": "कितनी धनराशि (₹ में), 4% वार्षिक साधारण ब्याज की दर से 5 वर्षों में ₹2,280 हो जाएगी?"
+   "en": "A certain sum of money triples itself in 8 years on simple interest. In how many years it will be four times?",
+   "hi": "एक निश्चित धनराशि साधारण ब्याज पर 8 वर्षों में स्वयं की तीन गुनी हो जाती है। कितने वर्षों में यह चार गुनी हो जाएगी?"
   },
   "options": {
    "en": [
-    "₹1,950",
-    "₹11,400",
-    "₹1,900",
-    "₹1,850"
+    "12",
+    "11",
+    "13",
+    "10"
    ],
    "hi": [
-    "₹1,950",
-    "₹11,400",
-    "₹1,900",
-    "₹1,850"
+    "12",
+    "11",
+    "13",
+    "10"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Official Answer: Option C (**₹1,900**).",
-   "keyConcept": "Principal from SI Amount: A = (100 + R×T)% of P",
-   "en": "Method 1: Base-100 Percentage Equation: 1) Total interest $= 4\\% \\times 5 = 20\\% \\Rightarrow$ Amount $= 120\\%$ of $P$.\n2) $P = \\frac{2280 \\times 100}{120} = \\mathbf{1,900}$.\n\nMethod 2: Ratio Multiplier Trick: $R \\times T = 20\\% = \\frac{1}{5} \\Rightarrow P : A = 5 : 6$. Since 6 parts $= 2,280$, $P = 5 \\times 380 = \\mathbf{1,900}$.",
-   "hi": "विधि 1: 100 + R×T% प्रतिशत समीकरण: 1) कुल ब्याज $= 4\\% \\times 5 = 20\\% \\Rightarrow$ मिश्रधन $= 120\\%$।\n2) $P = \\frac{2280 \\times 100}{120} = \\mathbf{1,900}$ रुपये।\n\nविधि 2: अनुपात भाग विधि: $20\\% = \\frac{1}{5} \\Rightarrow P : A = 5 : 6$। अतः $P = 5 \\times 380 = \\mathbf{1,900}$।"
+   "en": "Tripling means interest = 2× principal in 8 years. Four times needs interest = 3× principal, taking 8 × 3/2 = 12 years.",
+   "hi": "तीन गुना होने का अर्थ है 8 वर्ष में ब्याज = मूलधन का 2 गुना। चार गुना के लिए ब्याज = मूलधन का 3 गुना चाहिए, जिसमें 8 × 3/2 = 12 वर्ष लगेंगे।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025_shift8.json",
-  "difficulty": "hard"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift42.json",
+  "difficulty": "easy"
  },
  {
   "id": 23,
@@ -862,34 +874,32 @@
   "topic": "Series",
   "chapter": "Series",
   "question": {
-   "en": "What should come in place of the ‘?’ in the given series? 352? 88 44 22 11",
-   "hi": "दी गई श्रृंखला में ‘?’ के स्थान पर क्या आएगा? 352? 88 44 22 11"
+   "en": "What should come in place of the question mark (?) in the given series? 991 989 985 979 971?",
+   "hi": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 991 989 985 979 971?"
   },
   "options": {
    "en": [
-    "176",
-    "164",
-    "178",
-    "160"
+    "961",
+    "967",
+    "963",
+    "969"
    ],
    "hi": [
-    "176",
-    "164",
-    "178",
-    "160"
+    "961",
+    "967",
+    "963",
+    "969"
    ]
   },
   "correctIndex": 0,
   "correctIndexHi": 0,
   "solution": {
-   "approach": "Find the difference pattern in the series",
-   "keyConcept": "Halving series",
-   "en": "Each term halves: 352, 176, 88, 44, 22, 11.",
-   "hi": "प्रत्येक पद आधा होता है: 352, 176, 88..."
+   "en": "Differences increase by 2 each time, so next is 971−10=961.",
+   "hi": "अंतर हर बार 2 बढ़ता है, इसलिए अगला पद 971−10=961 है।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift10.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift1.json",
+  "difficulty": "easy"
  },
  {
   "id": 25,
@@ -899,33 +909,33 @@
   "topic": "Mensuration",
   "chapter": "Mensuration",
   "question": {
-   "en": "The diagonals of a rhombus-shaped field are 224 m and 420 m long. What is the perimeter (in m) of the field?",
-   "hi": "एक समचतुर्भुज-आकृति के मैदान के विकर्ण 224 m और 420 m लंबे हैं। मैदान का परिमाप (m में) कितना होगा?"
+   "en": "The area of a square field is $1369\\ \\text{m}^2$. Its perimeter (in m) is:",
+   "hi": "एक वर्गाकार मैदान का क्षेत्रफल $1369\\ \\text{m}^2$ है। इसका परिमाप (m में) कितना है?"
   },
   "options": {
    "en": [
-    "904",
-    "952",
-    "944",
-    "922"
+    "139",
+    "152",
+    "148",
+    "146"
    ],
    "hi": [
-    "904",
-    "952",
-    "944",
-    "922"
+    "139",
+    "152",
+    "148",
+    "146"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Rhombus side",
-   "keyConcept": "Geometry & Mensuration",
-   "en": "Half-diagonals 112 and 210 give side √(112²+210²)=238 m; perimeter = 4×238=952 m.",
-   "hi": "अर्ध-विकर्ण 112, 210 से भुजा 238 m; परिमाप 952 m।"
+   "approach": "Key concept: Square — Perimeter.",
+   "keyConcept": "Square — Perimeter • Mathematics",
+   "en": "Side = √1369 = 37 m; perimeter = 148 m.",
+   "hi": "भुजा = 37 m; परिमाप = 148 m।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift1.json",
+  "sourceFile": "ntpcug/rrbNtpcUg2024Cbt2_shift1.json",
   "difficulty": "medium"
  },
  {
@@ -1010,33 +1020,33 @@
   "topic": "Heat & Temperature",
   "chapter": "Heat & Temperature",
   "question": {
-   "en": "Which of the following conditions DOES NOT support an increase in the rate of evaporation?",
-   "hi": "निम्नलिखित में से कौन-सी स्थिति वाष्पीकरण की दर में वृद्धि में सहायक नहीं होती है?"
+   "en": "Which of the following options is INCORRECT regarding when rate of evaporation increases?",
+   "hi": "वाष्पीकरण की दर में वृद्धि होने के संदर्भ में निम्नलिखित में से कौन-सा विकल्प गलत है?"
   },
   "options": {
    "en": [
-    "An increase in humidity",
-    "An increase of temperature",
-    "An increase in wind speed",
-    "An increase of surface area"
+    "Increase in surface area",
+    "Increase in humidity",
+    "Increase in temperature",
+    "Increase in wind speed"
    ],
    "hi": [
+    "पृष्ठीय क्षेत्रफल में वृद्धि",
     "आर्द्रता में वृद्धि",
     "तापमान में वृद्धि",
-    "पवन की गति में वृद्धि",
-    "पृष्ठीय क्षेत्रफल में वृद्धि"
+    "पवन की चाल में वृद्धि"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Heat & Temperature",
-   "en": "Higher humidity does not increase evaporation; it slows it.",
-   "hi": "अधिक आर्द्रता वाष्पीकरण नहीं बढ़ाती; यह उसे धीमा करती है।"
+   "en": "Evaporation increases with surface area, temperature and wind speed, but decreases with humidity. So 'increase in humidity' is incorrect.",
+   "hi": "वाष्पीकरण पृष्ठ क्षेत्रफल, तापमान और पवन गति से बढ़ता है, पर आर्द्रता से घटता है। अतः 'आर्द्रता में वृद्धि' गलत है।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift50.json",
+  "sourceFile": "groupd/rrbGroupD2024_shift17.json",
   "difficulty": "easy"
  },
  {
@@ -1047,36 +1057,34 @@
   "topic": "Data Interpretation",
   "chapter": "Data Interpretation",
   "question": {
-   "en": "Study the given bar graph carefully and answer the question that follows. The graph shows the number of tickets sold at five railway stations A, B, C, D and E in a day.\nWhat is the total number of tickets sold at all five stations?",
-   "hi": "दिए गए दंड आलेख का ध्यानपूर्वक अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। आलेख एक दिन में पाँच रेलवे स्टेशनों A, B, C, D और E पर बिके टिकटों की संख्या दर्शाता है।\nसभी पाँच स्टेशनों पर बिके टिकटों की कुल संख्या कितनी है?"
+   "en": "A, B, C, D, E, F, G and H are sitting around a square table facing the centre of the table. Some of them are sitting at the corners while some are sitting at the exact centre of the sides. F sits second to the right of G. F sits at one of the corners. Only three people sit between G and E when counted from the left of G. H sits third to the left of E. Only three people sit between H and B when counted from the left of H. C sits second to the right of B. D is not an immediate neighbour of E. How many people sit between E and D, when counted from the left of D?",
+   "hi": "A, B, C, D, E, F, G और H किसी वर्गाकार मेज के चारों ओर केंद्र के अभिमुख होकर बैठे हैं। उनमें से कुछ कोनों पर बैठे हैं, जबकि कुछ भुजाओं के ठीक बीच में बैठे हैं। F, G के दाएँ दूसरे स्थान पर बैठा है। F किसी एक कोने पर बैठा है। G के बाएँ से गिनने पर, G और E के बीच केवल तीन व्यक्ति बैठे हैं। H, E के बाएँ तीसरे स्थान पर बैठा है। H के बाएँ से गिनने पर, H और B के बीच केवल तीन व्यक्ति बैठे हैं। C, B के दाएँ दूसरे स्थान पर बैठा है। D, E का निकटतम पड़ोसी नहीं है। D के बाएँ से गिनने पर, E और D के बीच कितने व्यक्ति बैठे हैं?"
   },
   "options": {
    "en": [
-    "3200",
-    "2600",
-    "2800",
-    "3000"
+    "None",
+    "Two",
+    "More than two",
+    "One"
    ],
    "hi": [
-    "3200",
-    "2600",
-    "2800",
-    "3000"
+    "एक भी नहीं",
+    "दो",
+    "दो से अधिक",
+    "एक"
    ]
   },
   "correctIndex": 3,
   "correctIndexHi": 3,
   "solution": {
-   "approach": "Data Interpretation",
-   "keyConcept": "Data Interpretation",
-   "en": "Total = 400+600+500+700+800 = 3000.",
-   "hi": "कुल = 400+600+500+700+800 = 3000।"
+   "approach": "Key concept: Square table.",
+   "keyConcept": "Square table • General Intelligence & Reasoning",
+   "en": "Arranging all clues, one person sits between E and D counted from D's left.",
+   "hi": "सभी संकेतों को व्यवस्थित करने पर D के बाएँ से E व D के बीच एक व्यक्ति बैठता है।"
   },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "difficulty": "medium",
-  "image": "/images/alp2026-cbt2-mock02/di-bar-en.svg",
-  "image_hi": "/images/alp2026-cbt2-mock02/di-bar-hi.svg"
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
+  "difficulty": "medium"
  },
  {
   "id": 30,
@@ -1086,34 +1094,32 @@
   "topic": "Work, Power & Energy",
   "chapter": "Work, Power & Energy",
   "question": {
-   "en": "A car engine generates a force of 10000 N to move the car 1.2 km in 2 minutes. What is the power of the engine?",
-   "hi": "एक कार का इंजन 10000 N का बल उत्पन्न करता है जिससे कार 2 मिनट में 1.2 km चलती है। इंजन की शक्ति कितनी है?"
+   "en": "A roller coaster car of mass 500 kg moves down a steep track, converting its potential energy into kinetic energy. At the lowest point, it is moving at 20 m/s. If the car encounters a section with friction that removes 30,000 J of energy, what is its new speed, assuming no other forces act?",
+   "hi": "500 kg द्रव्यमान वाली एक रोलर कोस्टर कार एक \" तीव्र ढाल वाले ट्रैक पर नीचे की ओर गति करती है , जिससे उसकी स्थितिज ऊर्जा , गतिज ऊर्जा में रूपांतरित हो जाती है। निम्नतम बिंदु पर , इसकी गति 20 m/s है। यदि कार घर्षण वाले एक ऐसे सेक्शन से गुजरती है , जहां 30,000 J ऊर्जा का ह्रास होता है , तो इसकी नई चाल कितनी होगी , यह मानते हुए कि कोई अन्य बल कार्य नहीं कर रहा है ?"
   },
   "options": {
    "en": [
-    "1000 kW",
-    "100 kW",
-    "10 kW",
-    "200 kW"
+    "20 m/s ≊",
+    "15 m/s ≊",
+    "10 m/s ≊",
+    "18 m/s ≊"
    ],
    "hi": [
-    "1000 kW",
-    "100 kW",
-    "10 kW",
-    "200 kW"
+    "20 m/s ≊",
+    "15 m/s ≊",
+    "10 m/s ≊",
+    "18 m/s ≊"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Formula based",
-   "keyConcept": "Work, Power & Energy",
-   "en": "P = F×d/t = 10000×1200/120 = 100 kW.",
-   "hi": "P = 10000×1200/120 = 100 kW है।"
+   "en": "Initial KE = ½×500×20² = 100,000 J. After friction removes 30,000 J, KE = 70,000 J. So ½×500×v² = 70,000 → v² = 280 → v ≈ 16.7 m/s, nearest given option 18 m/s (options are marked approximate).",
+   "hi": "प्रारंभिक गतिज ऊर्जा = ½×500×20² = 100,000 J। घर्षण से 30,000 J घटने पर KE = 70,000 J। अतः ½×500×v² = 70,000 → v² = 280 → v ≈ 16.7 m/s, निकटतम दिया गया विकल्प 18 m/s है (विकल्प लगभग के रूप में चिह्नित हैं)।"
   },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/chapter-bse-work-energy.json",
-  "difficulty": "medium"
+  "sourceExam": "RRB Group D",
+  "sourceFile": "groupd/rrbGroupD2025_shift26.json",
+  "difficulty": "hard"
  },
  {
   "id": 31,
@@ -1123,34 +1129,32 @@
   "topic": "Mathematical Operations",
   "chapter": "Mathematical Operations",
   "question": {
-   "en": "If 1 is added to each odd digit and 1 is subtracted from each even digit in the number 3215674, what will be the difference between the highest and lowest digits in the new number thus formed?",
-   "hi": "यदि संख्या 3215674 के प्रत्येक विषम अंक में 1 जोड़ा जाए तथा प्रत्येक सम अंक में से 1 घटाया जाए, तो इस प्रकार बनी नई संख्या में सबसे बड़े और सबसे छोटे अंकों के बीच का अंतर कितना होगा?"
+   "en": "What will come in the place of the question mark (?) in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged? 26 + 8 × 4 − 10 ÷ 5 = ?",
+   "hi": "यदि ‘+’ और ‘−’ को परस्पर बदल दिया जाए तथा ‘×’ और ‘÷’ को परस्पर बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 26 + 8 × 4 − 10 ÷ 5 = ?"
   },
   "options": {
    "en": [
-    "7",
-    "4",
-    "5",
-    "6"
+    "75",
+    "73",
+    "74",
+    "77"
    ],
    "hi": [
-    "7",
-    "4",
-    "5",
-    "6"
+    "75",
+    "73",
+    "74",
+    "77"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Transform digits as instructed",
-   "keyConcept": "Digit transformation",
-   "en": "3215674 → 4,1,2,6,5,8,3 (odd +1, even −1). Highest 8, lowest 1, difference = 7 (A).",
-   "hi": "3215674 → 4,1,2,6,5,8,3 (विषम +1, सम −1)। सबसे बड़ा 8, सबसे छोटा 1, अंतर = 7 (A)।"
+   "en": "After interchange: 26−8÷4+10×5 = 26−2+50 = 74.",
+   "hi": "बदलाव के बाद: 26−8÷4+10×5 = 74।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift65.json",
-  "difficulty": "medium"
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
+  "difficulty": "easy"
  },
  {
   "id": 32,
@@ -1160,34 +1164,32 @@
   "topic": "Ratio, Percentage, Profit & Loss",
   "chapter": "Ratio, Percentage, Profit & Loss",
   "question": {
-   "en": "A regular polygon has 45 sides, each of length 2 cm. What is the area (in cm²) of the polygon?",
-   "hi": "एक सम बहुभुज में 45 भुजाएँ हैं, जिनमें से प्रत्येक की लंबाई 2 cm है। बहुभुज का क्षेत्रफल (cm²) कितना होगा?"
+   "en": "A scheme like ‘Buy 6, Get 4 Free’ on the same kind of articles with the same MRP attracts a _____% discount.",
+   "hi": "समान MRP वाली एक जैसी वस्तुओं पर '6 खरीदें, 4 मुफ़्त पाएं ' जैसी स्कीम पर _____% की छूट प्राप्त होती है।"
   },
   "options": {
    "en": [
-    "45 cot(4°)",
-    "45",
-    "45 tan(4°)",
-    "45 cos(4°)"
+    "41",
+    "67.67",
+    "66.67",
+    "40"
    ],
    "hi": [
-    "45 cot(4°)",
-    "45",
-    "45 tan(4°)",
-    "45 cos(4°)"
+    "41",
+    "67.67",
+    "66.67",
+    "40"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Apply the area/volume/perimeter formula for the figure",
-   "keyConcept": "Area, volume and diagonal-midpoint relations",
-   "en": "Using area, volume and diagonal-midpoint relations, the correct answer is 45 cot(4°).",
-   "hi": "क्षेत्रफल/आयतन सूत्र का उपयोग करने पर सही उत्तर 45 cot(4°) है।"
+   "en": "Paying for 6 and getting 10 articles means 4 free out of 10, i.e. 40% discount.",
+   "hi": "6 का भुगतान करके 10 वस्तुएँ मिलने का अर्थ है 10 में 4 मुफ्त, अर्थात 40% छूट।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift28.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift1.json",
+  "difficulty": "easy"
  },
  {
   "id": 33,
@@ -1197,34 +1199,32 @@
   "topic": "Units & Measurement",
   "chapter": "Units & Measurement",
   "question": {
-   "en": "Which of the following is NOT a base unit in the International System of Units (SI)?",
-   "hi": "निम्नलिखित में से कौन-सा अंतर्राष्ट्रीय मात्रक प्रणाली (SI) में मूल मात्रक नहीं है?"
+   "en": "If the period T of a simple pendulum depends on its length L, mass m and acceleration due to gravity g, then using dimensional analysis, the period T is proportional to __________.",
+   "hi": "यदि एक सरल लोलक का आवर्तकाल T उसकी लम्बाई L, द्रव्यमान m तथा गुरुत्वीय त्वरण g पर निर्भर करता है, तो विमीय विश्लेषण (dimensional analysis) का उपयोग करने पर, आवर्तकाल T __________ के अनुक्रमानुपाती (proportional) होता है।"
   },
   "options": {
    "en": [
-    "Second",
-    "Kilogramme",
-    "Joule",
-    "Metre"
+    "L/√g",
+    "L/g",
+    "√(L/g)",
+    "mL/g"
    ],
    "hi": [
-    "सेकंड",
-    "किलोग्राम",
-    "जूल",
-    "मीटर"
+    "L/√g",
+    "L/g",
+    "√(L/g)",
+    "mL/g"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "approach": "Concept based",
-   "keyConcept": "Units & Measurement",
-   "en": "Joule is a derived unit of energy, not an SI base unit.",
-   "hi": "जूल ऊर्जा की व्युत्पन्न इकाई है, SI मूल इकाई नहीं।"
+   "en": "T must have dimension of time. √(L/g): L is [L] and g is [LT⁻²], so L/g is [T²] and its square root is [T]. Mass does not enter.",
+   "hi": "T की विमा समय की होनी चाहिए। √(L/g): L = [L] और g = [LT⁻²], अतः L/g = [T²] और उसका वर्गमूल [T] है। द्रव्यमान नहीं आता।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift47.json",
-  "difficulty": "easy"
+  "sourceExam": "RRB Technician Grade I",
+  "sourceFile": "tech1/chapter-bse-units.json",
+  "difficulty": "hard"
  },
  {
   "id": 34,
@@ -1271,34 +1271,32 @@
   "topic": "Time & Work / Pipes",
   "chapter": "Time & Work / Pipes",
   "question": {
-   "en": "Pipes A and B fill a tank in 20 and 30 minutes, respectively. If both are opened together, after how many minutes will the tank be 2/3 full?",
-   "hi": "पाइप A और B एक टंकी को क्रमशः 20 और 30 मिनट में भर सकते हैं। यदि दोनों पाइपों को एक साथ खोल दिया जाए, तो कितने मिनट बाद टंकी 2/3 भर जाएगी?"
+   "en": "A and B working together can do a piece of work in 6 days. B alone can do the same work in 12 days. How long (in days) will A alone take to do double the work?",
+   "hi": "A और B मिलकर किसी कार्य को 6 दिनों में कर सकते हैं। B अकेले उसी कार्य को 12 दिनों में कर सकता है। A अकेले उसी कार्य का दोगुना करने में कितना समय (दिन में) लेगा?"
   },
   "options": {
    "en": [
-    "10 minutes",
-    "12 minutes",
-    "8 minutes",
-    "16 minutes"
+    "12",
+    "24",
+    "25",
+    "27"
    ],
    "hi": [
-    "10 मिनट",
-    "12 मिनट",
-    "8 मिनट",
-    "16 मिनट"
+    "12",
+    "24",
+    "25",
+    "27"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Use work rate = 1/time and add rates",
-   "keyConcept": "Pipe rates",
-   "en": "Combined rate 1/20+1/30=1/12 per minute; 2/3 tank in 8 minutes.",
-   "hi": "संयुक्त दर 1/12 प्रति मिनट; 2/3 टंकी 8 मिनट में।"
+   "en": "A's rate = 1/6 − 1/12 = 1/12 per day, so A alone needs 12 days for one work and 24 days for double work.",
+   "hi": "A की दर = 1/6 − 1/12 = 1/12 प्रति दिन है, इसलिए A को एक काम में 12 दिन और दोगुने काम में 24 दिन लगेंगे।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift11.json",
-  "difficulty": "hard"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift1.json",
+  "difficulty": "easy"
  },
  {
   "id": 36,
@@ -1308,33 +1306,33 @@
   "topic": "Analogy & Classification",
   "chapter": "Analogy & Classification",
   "question": {
-   "en": "VZNT is related to UYMS in a certain way based on the English alphabetical order. In the same way, RJKS is related to QIJR. To which of the given options is AFLM related, following the same logic?",
-   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, एक निश्चित तर्क के अनुसार VZNT का संबंध UYMS से है। उसी तर्क के अनुसार RJKS का संबंध QIJR से है। समान तर्क का अनुसरण करते हुए AFLM का संबंध दिए गए विकल्पों में से किससे है?"
+   "en": "Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern. JL – MO – PR EG – HJ – KM",
+   "hi": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। JL – MO – PR EG – HJ – KM"
   },
   "options": {
    "en": [
-    "ZGML",
-    "BGMN",
-    "YDJK",
-    "ZEKL"
+    "NF – RJ – TL",
+    "CH – GK – JO",
+    "MO – PR – SU",
+    "DP – GS – JU"
    ],
    "hi": [
-    "ZGML",
-    "BGMN",
-    "YDJK",
-    "ZEKL"
+    "NF – RJ – TL",
+    "CH – GK – JO",
+    "MO – PR – SU",
+    "DP – GS – JU"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Key concept: Letter-cluster analogy.",
-   "keyConcept": "Letter-cluster analogy • General Intelligence & Reasoning",
-   "en": "Each letter shifts by −1, so AFLM becomes ZEKL.",
-   "hi": "प्रत्येक अक्षर −1 खिसकता है, अतः AFLM से ZEKL बनता है।"
+   "approach": "Letter triads",
+   "keyConcept": "Analogy & Classification",
+   "en": "Each step adds +3 to both letters: MO−PR−SU.",
+   "hi": "प्रत्येक चरण में +3 होता है: MO−PR−SU।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt2_shift1.json",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift2.json",
   "difficulty": "easy"
  },
  {
@@ -1345,34 +1343,32 @@
   "topic": "Speed & Velocity",
   "chapter": "Speed & Velocity",
   "question": {
-   "en": "For a body moving in a straight line, if the distance covered from point A to point B is 10 km, then which of the following statements is true regarding the displacement of the body from point A to point B?",
-   "hi": "यदि कोई वस्तु सीधी रेखा में गति कर रही है और बिंदु A से बिंदु B तक 10 km की दूरी तय करती है, तो बिंदु A से बिंदु B तक वस्तु के विस्थापन के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+   "en": "A race car starting from rest accelerates uniformly. If the car covers 22.5 m in the 5th second of its motion, what is the total distance covered at the end of 10 seconds?",
+   "hi": "एक रेस कार विरामावस्था से शुरू होकर एकसमान रूप से त्वरित होती है। यदि कार अपनी गति के 5वें सेकंड में 22.5 m की दूरी तय करती है, तो 10 सेकंड में तय की गई कुल दूरी ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "The displacement is equal to 10 km.",
-    "The displacement is always zero.",
-    "The displacement must be greater than 10 km.",
-    "The displacement is always less than 10 km."
+    "250 m",
+    "450 m",
+    "300 m",
+    "375 m"
    ],
    "hi": [
-    "विस्थापन 10 km के बराबर होगा",
-    "विस्थापन सदैव शून्य होगा",
-    "विस्थापन 10 km से अधिक होगा",
-    "विस्थापन हमेशा 10 km से कम होगा"
+    "250 m",
+    "450 m",
+    "300 m",
+    "375 m"
    ]
   },
   "correctIndex": 0,
   "correctIndexHi": 0,
   "solution": {
-   "approach": "Formula based",
-   "keyConcept": "Speed & Velocity",
-   "en": "Moving in a straight line from A to B, displacement magnitude equals the 10 km distance covered.",
-   "hi": "A से B तक सीधी रेखा में चलने पर विस्थापन का परिमाण तय की गई 10 km दूरी के बराबर होता है।"
+   "en": "Distance in nth second from rest = (a/2)(2n−1). For n=5: 22.5 = (a/2)×9, so a = 5 m/s². Distance in 10 s = ½×5×10² = 250 m.",
+   "hi": "विराम से nवें सेकंड की दूरी = (a/2)(2n−1)। n=5 पर 22.5 = (a/2)×9, अतः a = 5 m/s²। 10 s में दूरी = ½×5×10² = 250 m।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift66.json",
-  "difficulty": "medium"
+  "sourceExam": "RRB Group D",
+  "sourceFile": "groupd/chapters2024/science-motion-force-heat-sound.json",
+  "difficulty": "hard"
  },
  {
   "id": 38,
@@ -1382,34 +1378,34 @@
   "topic": "Series",
   "chapter": "Series",
   "question": {
-   "en": "Refer to the given series and answer the question that follows. (All numbers are single digit numbers only.) Counting to be done from left to right. (Left) 5 7 5 9 8 2 3 4 6 5 8 7 7 1 2 5 5 8 9 8 8 4 5 4 6 4 3 6 7 (Right) How many such odd digits are there, each of which is immediately preceded by an even digit and also immediately followed by an even digit?",
-   "hi": "दी गई श्रृंखला का संदर्भ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। (सभी संख्याएं केवल एक अंकीय संख्याएं हैं।) गिनती बाएं से दाएं करनी है। (बाएं) 5 7 5 9 8 2 3 4 6 5 8 7 7 1 2 5 5 8 9 8 8 4 5 4 6 4 3 6 7 (दाएं) ऐसे कितने विषम अंक हैं, जिनमें से प्रत्येक के ठीक पहले एक सम अंक है और ठीक बाद में भी एक सम अंक है?"
+   "en": "What should come in place of the ‘?’ in the given series? 352? 88 44 22 11",
+   "hi": "दी गई श्रृंखला में ‘?’ के स्थान पर क्या आएगा? 352? 88 44 22 11"
   },
   "options": {
    "en": [
-    "two",
-    "three",
-    "five",
-    "four"
+    "176",
+    "164",
+    "178",
+    "160"
    ],
    "hi": [
-    "दो",
-    "तीन",
-    "पाँच",
-    "चार"
+    "176",
+    "164",
+    "178",
+    "160"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Scan even-odd-even triples",
-   "keyConcept": "Series counting",
-   "en": "Odd digits preceded and followed by even digits occur 5 times.",
-   "hi": "सम अंकों के बीच आने वाले विषम अंक 5 बार हैं।"
+   "approach": "Find the difference pattern in the series",
+   "keyConcept": "Halving series",
+   "en": "Each term halves: 352, 176, 88, 44, 22, 11.",
+   "hi": "प्रत्येक पद आधा होता है: 352, 176, 88..."
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift58.json",
-  "difficulty": "hard"
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift10.json",
+  "difficulty": "medium"
  },
  {
   "id": 39,
@@ -1419,34 +1415,34 @@
   "topic": "Ratio, Percentage, Profit & Loss",
   "chapter": "Ratio, Percentage, Profit & Loss",
   "question": {
-   "en": "A shopkeeper purchases 20 identical items for ₹400. To make a profit of 25%, how many items should he sell for ₹400, if the selling price is uniform for all items?",
-   "hi": "एक दुकानदार ₹400 में एकसमान 20 वस्तुएँ खरीदता है। 25% का लाभ अर्जित करने के लिए, उसे ₹400 में कितनी वस्तुएँ बेचनी चाहिए, यदि सभी वस्तुओं का विक्रय मूल्य एक समान हो?"
+   "en": "A regular polygon has 45 sides, each of length 2 cm. What is the area (in cm²) of the polygon?",
+   "hi": "एक सम बहुभुज में 45 भुजाएँ हैं, जिनमें से प्रत्येक की लंबाई 2 cm है। बहुभुज का क्षेत्रफल (cm²) कितना होगा?"
   },
   "options": {
    "en": [
-    "18",
-    "15",
-    "16",
-    "20"
+    "45 cot(4°)",
+    "45",
+    "45 tan(4°)",
+    "45 cos(4°)"
    ],
    "hi": [
-    "18",
-    "15",
-    "16",
-    "20"
+    "45 cot(4°)",
+    "45",
+    "45 tan(4°)",
+    "45 cos(4°)"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Key concept: Profit on selling price.",
-   "keyConcept": "Profit on selling price • Mathematics",
-   "en": "CP per item = ₹20; for 25% profit SP = ₹25; items for ₹400 = 400/25 = 16.",
-   "hi": "प्रति वस्तु क्रय मूल्य = ₹20; 25% लाभ पर विक्रय मूल्य = ₹25; ₹400 में वस्तुएँ = 400/25 = 16।"
+   "approach": "Apply the area/volume/perimeter formula for the figure",
+   "keyConcept": "Area, volume and diagonal-midpoint relations",
+   "en": "Using area, volume and diagonal-midpoint relations, the correct answer is 45 cot(4°).",
+   "hi": "क्षेत्रफल/आयतन सूत्र का उपयोग करने पर सही उत्तर 45 cot(4°) है।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt2_shift1.json",
-  "difficulty": "hard"
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift28.json",
+  "difficulty": "medium"
  },
  {
   "id": 40,
@@ -1456,34 +1452,34 @@
   "topic": "Blood Relation & Direction",
   "chapter": "Blood Relation & Direction",
   "question": {
-   "en": "Mr. Yorly starts from Point A and drives 6 km towards South. He then takes a right turn, drives 37 km, turns right and drives 42 km. He then takes a right turn and drives 47 km. He takes a final right turn, drives 36 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified.)",
-   "hi": "मि. योरली बिंदु A से ड्राइव करना प्रारंभ करता है और दक्षिण की ओर 6 km ड्राइव करता है। फिर वह दाएँ मुड़ता है और 37 km ड्राइव करता है, फिर दाएँ मुड़ता है और 42 km ड्राइव करता है। फिर वह दाएँ मुड़ता है और 47 km ड्राइव करता है। अंत में वह दाएँ मुड़ता है और 36 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न हो, सभी मोड़ केवल 90 डिग्री के हैं।)"
+   "en": "G is the father of Y. Y is the son of J. M is the brother of W. W is the son of J. How is G related to W?",
+   "hi": "G, Y का पिता है। Y, J का पुत्र है। M, W का भाई है। W, J का पुत्र है। G और W का क्या संबंध है?"
   },
   "options": {
    "en": [
-    "10 km to the West",
-    "11 km to the North",
-    "12 km to the East",
-    "15 km to the South"
+    "Brother",
+    "Father",
+    "Husband",
+    "Son"
    ],
    "hi": [
-    "10 km, पश्चिम की ओर",
-    "11 km, उत्तर की ओर",
-    "12 km, पूर्व की ओर",
-    "15 km, दक्षिण की ओर"
+    "भाई",
+    "पिता",
+    "पति",
+    "पुत्र"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Net displacement",
-   "keyConcept": "Direction Sense",
-   "en": "North-south net 0; east-west net +10. P is 10 km east of A, so drive 10 km west.",
-   "hi": "उत्तर-दक्षिण नेट 0; पूर्व-पश्चिम नेट +10। P, A से 10 km पूर्व है, अतः 10 km पश्चिम जाएँ।"
+   "approach": "Blood relation",
+   "keyConcept": "Blood Relations",
+   "en": "G is father of Y and W (both J's sons), so G is W's father.",
+   "hi": "G, Y और W का पिता है, अतः W का पिता है।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift6.json",
-  "difficulty": "medium"
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift8.json",
+  "difficulty": "easy"
  },
  {
   "id": 41,
@@ -1493,33 +1489,33 @@
   "topic": "Work, Power & Energy",
   "chapter": "Work, Power & Energy",
   "question": {
-   "en": "Which of the following best describes mechanical energy?",
-   "hi": "निम्नलिखित में से कौन-सा विकल्प यांत्रिक ऊर्जा का सर्वोत्तम वर्णन करता है?"
+   "en": "Which of the following statements is true about work done by a constant force?",
+   "hi": "नियत बल द्वारा किए गए कार्य के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
   },
   "options": {
    "en": [
-    "The sum of light energy and chemical energy",
-    "Energy stored in food and fuel",
-    "Energy from the Sun",
-    "The sum of potential energy and kinetic energy"
+    "It is always positive",
+    "It depends on the path of motion",
+    "It depends only on the initial and final positions",
+    "It is independent of displacement"
    ],
    "hi": [
-    "प्रकाश ऊर्जा और रासायनिक ऊर्जा का योग",
-    "भोजन और ईंधन में संग्रहित ऊर्जा",
-    "सूर्य से प्राप्त ऊर्जा",
-    "स्थितिज ऊर्जा और गतिज ऊर्जा का योग"
+    "यह सदैव धनात्मक होता है।",
+    "यह गति के पथ पर निर्भर करता है।",
+    "यह केवल प्रारंभिक और अंतिम स्थितियों पर निर्भर करता है।",
+    "यह विस्थापन पर निर्भर नहीं करता है।"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Mechanical energy",
-   "keyConcept": "PE + KE",
-   "en": "Mechanical energy is the sum of potential and kinetic energy.",
-   "hi": "यांत्रिक ऊर्जा स्थितिज और गतिज ऊर्जा का योग है।"
+   "approach": "Concept based",
+   "keyConcept": "Work, Power & Energy",
+   "en": "For constant force W=F·Δr depends only on initial and final positions.",
+   "hi": "नियत बल के लिए W=F·Δr केवल प्रारंभिक व अंतिम स्थिति पर निर्भर है।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift69.json",
+  "sourceFile": "groupd/rrbGroupD2024_shift89.json",
   "difficulty": "easy"
  },
  {
@@ -1555,11 +1551,11 @@
    "en": "In a sectional view, hatching shows the solid material actually cut by the cutting plane.",
    "hi": "परिच्छेद दृश्य में हैचिंग उस ठोस पदार्थ को दर्शाती है जो कर्तन तल द्वारा वास्तव में काटा गया है।"
   },
+  "image": "/images/alp2026-cbt2-mock02/drawing-section.svg",
+  "image_hi": "/images/alp2026-cbt2-mock02/drawing-section.svg",
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
   "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "difficulty": "easy",
-  "image": "/images/alp2026-cbt2-mock02/drawing-section.svg",
-  "image_hi": "/images/alp2026-cbt2-mock02/drawing-section.svg"
+  "difficulty": "easy"
  },
  {
   "id": 43,
@@ -1569,34 +1565,34 @@
   "topic": "Algebra",
   "chapter": "Algebra",
   "question": {
-   "en": "If x varies inversely as y³ − 1 and x is equal to 6 when y = 4, find the value of x when y = 8.",
-   "hi": "यदि x, y³ − 1 के व्युत्क्रमानुपाती है तथा y = 4 होने पर x, 6 के बराबर है, तो y = 8 होने पर x का मान ज्ञात कीजिए।"
+   "en": "Expand",
+   "hi": "का प्रसार करें।"
   },
   "options": {
    "en": [
-    "143/141",
-    "147/115",
-    "54/73",
-    "83/98"
+    "97",
+    "89",
+    "95",
+    "101"
    ],
    "hi": [
-    "143/141",
-    "147/115",
-    "54/73",
-    "83/98"
+    "97",
+    "89",
+    "95",
+    "101"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Key concept: Inverse variation.",
-   "keyConcept": "Inverse variation • Mathematics",
-   "en": "x(y³−1) is constant: 6×63=378; at y=8, x=378/511=54/73.",
-   "hi": "x(y³−1) स्थिर है: 6×63=378; y=8 पर x=378/511=54/73।"
+   "approach": "RRB Official Level-1 CEN 09/2025 Answer Key: Option A is verified.",
+   "keyConcept": "Mathematics • Algebraic Identities",
+   "en": "15² - 12² + 16 = 225 - 144 + 16 = 81 + 16 = 97. Correct: Option A (97).",
+   "hi": "225 - 144 + 16 = 97। सही उत्तर: विकल्प A (97)।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
-  "difficulty": "hard"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2025_shift12.json",
+  "difficulty": "easy"
  },
  {
   "id": 44,
@@ -1643,34 +1639,34 @@
   "topic": "Mass, Weight & Density",
   "chapter": "Mass, Weight & Density",
   "question": {
-   "en": "A sealed packet has a mass of 500 g and a volume of 350 cm3. Given the density of water is 1 g cm⁻³, will the packet float or sink in water, and why?",
-   "hi": "एक सीलबंद पैकेट का द्रव्यमान 500 g और आयतन 350 cm3 है। जल का घनत्व 1 g cm⁻³ दिया गया है। क्या पैकेट जल में प्लवन करेगा या डूबेगा, और क्यों?"
+   "en": "According to Archimedes’ principle, what is the magnitude of the upward force (buoyant force)?",
+   "hi": "आर्किमिडीज के सिद्धांत के अनुसार, ऊर्ध्वगामी बल (उत्प्लावन बल) का परिमाण क्या होता है?"
   },
   "options": {
    "en": [
-    "Float, because its mass is low.",
-    "Sink, because its density is greater than water's density.",
-    "Sink, because the total volume is high.",
-    "Float, because its density is less than water."
+    "It is equal to the pressure exerted by the fluid.",
+    "It is equal to the volume of the fluid.",
+    "It is equal to the weight of the fluid displaced by the body.",
+    "It is equal to the weight of the immersed body."
    ],
    "hi": [
-    "प्लवन करेगा, क्योंकि इसका द्रव्यमान निम्न है।",
-    "डूबेगा, क्योंकि इसका घनत्व जल के घनत्व से अधिक है।",
-    "डूबेगा, क्योंकि इसका कुल आयतन उच्च है।",
-    "प्लवन करेगा, क्योंकि इसका घनत्व जल से कम है।"
+    "यह तरल द्वारा लगाए गए दाब के बराबर होता है।",
+    "यह तरल के आयतन के बराबर होता है।",
+    "यह पिंड द्वारा विस्थापित तरल के भार के बराबर होता है।",
+    "यह निमज्जित पिंड के भार के बराबर होता है।"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Formula based",
+   "approach": "Concept based",
    "keyConcept": "Mass, Weight & Density",
-   "en": "Density = 500/350 ≈ 1.43 g/cm³, greater than water's 1 g/cm³, so the packet sinks.",
-   "hi": "घनत्व = 500/350 ≈ 1.43 g/cm³, जल के 1 g/cm³ से अधिक है, अतः पैकेट डूबेगा।"
+   "en": "Buoyant force equals the weight of fluid displaced by the body.",
+   "hi": "उत्प्लावन बल पिंड द्वारा विस्थापित तरल के भार के बराबर होता है।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift80.json",
-  "difficulty": "medium"
+  "sourceFile": "groupd/rrbGroupD2024_shift38.json",
+  "difficulty": "easy"
  },
  {
   "id": 46,
@@ -1680,33 +1676,33 @@
   "topic": "Units & Measurement",
   "chapter": "Units & Measurement",
   "question": {
-   "en": "In SI units, what is the unit of angular momentum?",
-   "hi": "एसआई (SI) प्रणाली में कोणीय संवेग का मात्रक कौन-सा है?"
+   "en": "Which of the following is NOT a base unit in the International System of Units (SI)?",
+   "hi": "निम्नलिखित में से कौन-सा अंतर्राष्ट्रीय मात्रक प्रणाली (SI) में मूल मात्रक नहीं है?"
   },
   "options": {
    "en": [
-    "kg m2 s−1",
-    "kg m−1 s",
-    "kg m2 s−2",
-    "kg m s−1"
+    "Second",
+    "Kilogramme",
+    "Joule",
+    "Metre"
    ],
    "hi": [
-    "kg m2 s−1",
-    "kg m−1 s",
-    "kg m2 s−2",
-    "kg m s−1"
+    "सेकंड",
+    "किलोग्राम",
+    "जूल",
+    "मीटर"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Units & Measurement",
-   "en": "Angular momentum unit is kg m² s⁻¹.",
-   "hi": "कोणीय संवेग का मात्रक kg m² s⁻¹ है।"
+   "en": "Joule is a derived unit of energy, not an SI base unit.",
+   "hi": "जूल ऊर्जा की व्युत्पन्न इकाई है, SI मूल इकाई नहीं।"
   },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/chapter-bse-units.json",
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift47.json",
   "difficulty": "easy"
  },
  {
@@ -1717,36 +1713,36 @@
   "topic": "Data Interpretation",
   "chapter": "Data Interpretation",
   "question": {
-   "en": "Study the given bar graph carefully and answer the question that follows. The graph shows the number of tickets sold at five railway stations A, B, C, D and E in a day.\nThe number of tickets sold at station E is what percent more than that at station A?",
-   "hi": "दिए गए दंड आलेख का ध्यानपूर्वक अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। आलेख एक दिन में पाँच रेलवे स्टेशनों A, B, C, D और E पर बिके टिकटों की संख्या दर्शाता है।\nस्टेशन E पर बिके टिकटों की संख्या स्टेशन A की तुलना में कितने प्रतिशत अधिक है?"
+   "en": "Study the given bar graph carefully and answer the question that follows. The graph shows the number of tickets sold at five railway stations A, B, C, D and E in a day.\nWhat is the total number of tickets sold at all five stations?",
+   "hi": "दिए गए दंड आलेख का ध्यानपूर्वक अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। आलेख एक दिन में पाँच रेलवे स्टेशनों A, B, C, D और E पर बिके टिकटों की संख्या दर्शाता है।\nसभी पाँच स्टेशनों पर बिके टिकटों की कुल संख्या कितनी है?"
   },
   "options": {
    "en": [
-    "80%",
-    "100%",
-    "120%",
-    "50%"
+    "3200",
+    "2600",
+    "2800",
+    "3000"
    ],
    "hi": [
-    "80%",
-    "100%",
-    "120%",
-    "50%"
+    "3200",
+    "2600",
+    "2800",
+    "3000"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
    "approach": "Data Interpretation",
    "keyConcept": "Data Interpretation",
-   "en": "Increase = 800-400 = 400; 400/400 × 100 = 100%.",
-   "hi": "वृद्धि = 800-400 = 400; 400/400 × 100 = 100%।"
+   "en": "Total = 400+600+500+700+800 = 3000.",
+   "hi": "कुल = 400+600+500+700+800 = 3000।"
   },
+  "image": "/images/alp2026-cbt2-mock02/di-bar-en.svg",
+  "image_hi": "/images/alp2026-cbt2-mock02/di-bar-hi.svg",
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
   "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "difficulty": "medium",
-  "image": "/images/alp2026-cbt2-mock02/di-bar-en.svg",
-  "image_hi": "/images/alp2026-cbt2-mock02/di-bar-hi.svg"
+  "difficulty": "medium"
  },
  {
   "id": 48,
@@ -1867,59 +1863,33 @@
   "topic": "Venn Diagram",
   "chapter": "Venn Diagram",
   "question": {
-   "en": "Study the given diagram carefully and answer the question that follows. The numbers in different sections indicate the number of persons. How many such policemen exist that are also Indians and footballers?",
-   "hi": "दिए गए आरेख का ध्यानपूर्वक अध्ययन करें और दिए गए प्रश्न का उत्तर दें। विभिन्न खंडों में संख्याएं व्यक्तियों की संख्या दर्शाती हैं। ऐसे कितने पुलिसकर्मी हैं जो भारतीय होने के साथ-साथ फुटबॉल खिलाड़ी भी हैं?"
+   "en": "In a school there are 26 teachers who teach mathematics or physics. Of these, 14 teach mathematics and 6 teach both physics and mathematics. How many teach only physics?",
+   "hi": "एक स्कूल में 26 शिक्षक हैं जो गणित या भौतिकी पढ़ाते हैं। इनमें से 14 शिक्षक गणित पढ़ाते हैं और 6 शिक्षक भौतिकी और गणित दोनों पढ़ाते हैं। कितने शिक्षक केवल भौतिकी पढ़ाते हैं?"
   },
   "options": {
    "en": [
-    "5",
-    "2",
+    "8",
     "12",
-    "3"
+    "10",
+    "14"
    ],
    "hi": [
-    "5",
-    "2",
+    "8",
     "12",
-    "3"
+    "10",
+    "14"
    ]
   },
   "correctIndex": 1,
   "correctIndexHi": 1,
   "solution": {
-   "approach": "Key concept: Venn Diagram and Sets.",
-   "keyConcept": "Venn Diagram and Sets",
-   "en": "Policemen who are also Indians and footballers are in the region common to all three circles, which contains 2 persons.",
-   "hi": "पुलिसकर्मी जो भारतीय भी हैं और फुटबॉल खिलाड़ी भी, तीनों वृत्तों के उभयनिष्ठ क्षेत्र में हैं, जिसमें 2 व्यक्ति हैं।"
+   "approach": "Sets",
+   "keyConcept": "Sets",
+   "en": "Only physics = 26 − 14 = 12 teachers.",
+   "hi": "केवल भौतिकी पढ़ाने वाले = 26 − 14 = 12 शिक्षक हैं।"
   },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2024Cbt1-2024-12-16Shift1Bilingual.json",
-  "image": "/images/je2024-cbt1/s1-q55-venn-en.svg",
-  "image_hi": "/images/je2024-cbt1/s1-q55-venn-hi.svg",
-  "visual": {
-   "type": "venn-diagram",
-   "labels": {
-    "en": [
-     "Indians",
-     "Footballers",
-     "Policemen"
-    ],
-    "hi": [
-     "भारतीय",
-     "फुटबॉल खिलाड़ी",
-     "पुलिसकर्मी"
-    ]
-   },
-   "regions": {
-    "only_first": 42,
-    "first_second_only": 12,
-    "only_second": 22,
-    "first_third_only": 5,
-    "all_three": 2,
-    "second_third_only": 12,
-    "only_third": 21
-   }
-  },
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/chapter-reas-statement.json",
   "difficulty": "medium"
  },
  {
@@ -2004,34 +1974,34 @@
   "topic": "Heat & Temperature",
   "chapter": "Heat & Temperature",
   "question": {
-   "en": "Which of the following options is INCORRECT regarding when rate of evaporation increases?",
-   "hi": "वाष्पीकरण की दर में वृद्धि होने के संदर्भ में निम्नलिखित में से कौन-सा विकल्प गलत है?"
+   "en": "A student in the lab observes the temperature of water on the Kelvin scale as 298K. What is the correct conversion of this temperature in the Celsius scale?",
+   "hi": "प्रयोगशाला में एक छात्र ने केल्विन इकाई में पानी का तापमान 298K देखा। यह तापमान सेल्सियस इकाई में परिवर्तित हो कर कितना होगा?"
   },
   "options": {
    "en": [
-    "Increase in surface area",
-    "Increase in humidity",
-    "Increase in temperature",
-    "Increase in wind speed"
+    "32 degree Celsius",
+    "28 degree Celsius",
+    "25 degree Celsius",
+    "30 degree Celsius"
    ],
    "hi": [
-    "पृष्ठीय क्षेत्रफल में वृद्धि",
-    "आर्द्रता में वृद्धि",
-    "तापमान में वृद्धि",
-    "पवन की चाल में वृद्धि"
+    "32 डिग्री सेल्सियस",
+    "28 डिग्री सेल्सियस",
+    "25 डिग्री सेल्सियस",
+    "30 डिग्री सेल्सियस"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Concept based",
+   "approach": "Formula based",
    "keyConcept": "Heat & Temperature",
-   "en": "Evaporation increases with surface area, temperature and wind speed, but decreases with humidity. So 'increase in humidity' is incorrect.",
-   "hi": "वाष्पीकरण पृष्ठ क्षेत्रफल, तापमान और पवन गति से बढ़ता है, पर आर्द्रता से घटता है। अतः 'आर्द्रता में वृद्धि' गलत है।"
+   "en": "Temperature scales are related by C/5 = (F-32)/9 = (K-273)/5. Hence, the correct answer is: 25 degree Celsius.",
+   "hi": "ताप पैमानों का संबंध C/5 = (F-32)/9 = (K-273)/5 है। अतः सही उत्तर है: 25 डिग्री सेल्सियस।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift17.json",
-  "difficulty": "easy"
+  "sourceExam": "Technician Gr-III",
+  "sourceFile": "tech3/rrbTech3_2024_shift12.json",
+  "difficulty": "medium"
  },
  {
   "id": 55,
@@ -2041,34 +2011,32 @@
   "topic": "LCM & HCF",
   "chapter": "LCM & HCF",
   "question": {
-   "en": "The LCM of two numbers is four times their HCF. The sum of their LCM and HCF is 140. If one of the numbers is 112, find the other number.",
-   "hi": "दो संख्याओं का LCM उनके HCF का चार गुना है। उनके LCM और HCF का योगफल 140 है। यदि उनमें से एक संख्या 112 है, तो दूसरी संख्या ज्ञात कीजिए।"
+   "en": "If the ratio of two numbers is 8: 7, and their HCF is 30, then their LCM is:",
+   "hi": "यदि दो संख्याओं का अनुपात 8 : 7 है, तथा उनका महत्तम समापवर्तक (HCF) 30 है, तो उनका लघुत्तम समापवर्त्य (LCM) ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "25",
-    "28",
-    "27",
-    "26"
+    "1662",
+    "1717",
+    "1687",
+    "1680"
    ],
    "hi": [
-    "25",
-    "28",
-    "27",
-    "26"
+    "1662",
+    "1717",
+    "1687",
+    "1680"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Use LCM×HCF = product",
-   "keyConcept": "LCM-HCF relation",
-   "en": "Let HCF = h, LCM = 4h; 5h = 140 ⇒ h = 28, LCM = 112. Other number = (112×28)/112 = 28.",
-   "hi": "माना HCF = h, LCM = 4h; 5h = 140 ⇒ h = 28, LCM = 112। दूसरी संख्या = (112×28)/112 = 28।"
+   "en": "Numbers are 240 and 210. LCM = 8 × 7 × 30 = 1680.",
+   "hi": "संख्याएँ 240 और 210 हैं। लघुत्तम समापवर्त्य = 8 × 7 × 30 = 1680।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift11.json",
-  "difficulty": "hard"
+  "sourceFile": "groupd/rrbGroupD2024_shift19.json",
+  "difficulty": "easy"
  },
  {
   "id": 56,
@@ -2078,34 +2046,34 @@
   "topic": "Coding-Decoding",
   "chapter": "Coding-Decoding",
   "question": {
-   "en": "In a certain code language, A ÷ B means ‘A is the son of B’, A # B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A & B means ‘A is the father of B’. How is S related to H if ‘S ÷ D # R & Y + H’?",
-   "hi": "एक निश्चित कूट भाषा में, A ÷ B का अर्थ है कि ‘A, B का पुत्र है’, A # B का अर्थ है कि ‘A, B की पत्नी है’, A + B का अर्थ है कि ‘A, B का भाई है’ और A & B का अर्थ है कि ‘A, B का पिता है’। यदि ‘S ÷ D # R & Y + H’ है, तो S का H से क्या संबंध है?"
+   "en": "In a certain code language, ‘rain calms storms’ is coded as ‘gl ot fr and ‘patience gently calms’ is coded as ‘ot mi zp. How is ‘calms’ coded in the given language?",
+   "hi": "एक निश्चित कूट भाषा में, 'rain calms storms' को 'gl ot fr' के रूप में कूटबद्ध किया जाता है और 'patience gently calms' को 'ot mi zp' के रूप में कूटबद्ध किया जाता है। दी गई भाषा में 'calms' को किस प्रकार कूटबद्ध किया जाएगा?"
   },
   "options": {
    "en": [
-    "Brother",
-    "Father",
-    "Husband",
-    "Son"
+    "fr",
+    "ot",
+    "zp",
+    "gl"
    ],
    "hi": [
-    "भाई",
-    "पिता",
-    "पति",
-    "पुत्र"
+    "fr",
+    "ot",
+    "zp",
+    "gl"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Build the family chain step by step",
-   "keyConcept": "Family relation chain",
-   "en": "Using family relation chain, the correct answer is Brother.",
-   "hi": "पारिवारिक संबंध श्रृंखला का उपयोग करने पर सही उत्तर भाई है।"
+   "approach": "Find the common word/letter and its code",
+   "keyConcept": "Common element coding",
+   "en": "Using common element coding, the correct answer is ot.",
+   "hi": "उभयनिष्ठ शब्द/अक्षर कूट का उपयोग करने पर सही उत्तर ot है।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift29.json",
-  "difficulty": "medium"
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift28.json",
+  "difficulty": "easy"
  },
  {
   "id": 57,
@@ -2115,34 +2083,34 @@
   "topic": "Blood Relation & Direction",
   "chapter": "Blood Relation & Direction",
   "question": {
-   "en": "G is the father of Y. Y is the son of J. M is the brother of W. W is the son of J. How is G related to W?",
-   "hi": "G, Y का पिता है। Y, J का पुत्र है। M, W का भाई है। W, J का पुत्र है। G और W का क्या संबंध है?"
+   "en": "Mr. Yorly starts from Point A and drives 6 km towards South. He then takes a right turn, drives 37 km, turns right and drives 42 km. He then takes a right turn and drives 47 km. He takes a final right turn, drives 36 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns only unless specified.)",
+   "hi": "मि. योरली बिंदु A से ड्राइव करना प्रारंभ करता है और दक्षिण की ओर 6 km ड्राइव करता है। फिर वह दाएँ मुड़ता है और 37 km ड्राइव करता है, फिर दाएँ मुड़ता है और 42 km ड्राइव करता है। फिर वह दाएँ मुड़ता है और 47 km ड्राइव करता है। अंत में वह दाएँ मुड़ता है और 36 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न हो, सभी मोड़ केवल 90 डिग्री के हैं।)"
   },
   "options": {
    "en": [
-    "Brother",
-    "Father",
-    "Husband",
-    "Son"
+    "10 km to the West",
+    "11 km to the North",
+    "12 km to the East",
+    "15 km to the South"
    ],
    "hi": [
-    "भाई",
-    "पिता",
-    "पति",
-    "पुत्र"
+    "10 km, पश्चिम की ओर",
+    "11 km, उत्तर की ओर",
+    "12 km, पूर्व की ओर",
+    "15 km, दक्षिण की ओर"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Blood relation",
-   "keyConcept": "Blood Relations",
-   "en": "G is father of Y and W (both J's sons), so G is W's father.",
-   "hi": "G, Y और W का पिता है, अतः W का पिता है।"
+   "approach": "Net displacement",
+   "keyConcept": "Direction Sense",
+   "en": "North-south net 0; east-west net +10. P is 10 km east of A, so drive 10 km west.",
+   "hi": "उत्तर-दक्षिण नेट 0; पूर्व-पश्चिम नेट +10। P, A से 10 km पूर्व है, अतः 10 km पश्चिम जाएँ।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift8.json",
-  "difficulty": "easy"
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift6.json",
+  "difficulty": "medium"
  },
  {
   "id": 58,
@@ -2189,34 +2157,34 @@
   "topic": "Basic Electricity",
   "chapter": "Basic Electricity",
   "question": {
-   "en": "Consider the following statements and select the correct option. Statement 1: A fuse is connected in series in an electric circuit. Statement 2: A fuse wire melts when the current exceeds a safe limit.",
-   "hi": "निम्नलिखित कथनों पर विचार करें और सही विकल्प का चयन करें। कथन 1: एक फ्यूज विद्युत परिपथ में श्रेणीक्रम में जुड़ा होता है। कथन 2: जब विद्युत धारा सुरक्षित सीमा से अधिक हो जाती है तो फ्यूज तार पिघल जाता है।"
+   "en": "In a domestic electric circuit, the main purpose of a FUSE is _______.",
+   "hi": "घरेलू विद्युत परिपथ में,फ्यूज (FUSE) का मुख्य उद्देश्य क्या है?"
   },
   "options": {
    "en": [
-    "Only Statement 2 is correct.",
-    "Only Statement 1 is correct.",
-    "Both Statements 1 and 2 are correct.",
-    "Both Statements 1 and 2 are incorrect."
+    "To store electricity",
+    "To reduce voltage",
+    "To prevent overloading and protect appliances",
+    "To increase current"
    ],
    "hi": [
-    "केवल कथन 2 सही है।",
-    "केवल कथन 1 सही है।",
-    "कथन 1 और 2 दोनों सही हैं।",
-    "कथन 1 और 2 दोनों गलत हैं।"
+    "बिजली का भंडारण करना",
+    "वोल्टता कम करना",
+    "ओवरलोडिंग रोकना और उपकरणों की सुरक्षा करना",
+    "धारा में वृद्धि करना"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "approach": "Formula based",
+   "approach": "Concept based",
    "keyConcept": "Basic Electricity",
-   "en": "Fuse is in series and melts when current exceeds safe limit; both statements correct.",
-   "hi": "फ्यूज़ श्रेणी में होता है और सुरक्षित सीमा से अधिक धारा पर पिघलता है; दोनों कथन सही हैं।"
+   "en": "A fuse melts and breaks the circuit when current exceeds a safe limit, preventing overloading and protecting appliances.",
+   "hi": "जब धारा सुरक्षित सीमा से अधिक होती है तो फ्यूज़ पिघलकर परिपथ तोड़ देता है, जिससे अतिभारण रुकता है और उपकरण सुरक्षित रहते हैं।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift24.json",
-  "difficulty": "medium"
+  "sourceFile": "groupd/rrbGroupD2024_shift18.json",
+  "difficulty": "easy"
  },
  {
   "id": 60,
@@ -2226,33 +2194,33 @@
   "topic": "Work, Power & Energy",
   "chapter": "Work, Power & Energy",
   "question": {
-   "en": "Which of the following statements is true about work done by a constant force?",
-   "hi": "नियत बल द्वारा किए गए कार्य के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
+   "en": "Which pair of energy forms constitutes the total mechanical energy of an object?",
+   "hi": "ऊर्जा रूपों का कौन-सा युग्म किसी वस्तु की कुल यांत्रिक ऊर्जा का गठन करता है?"
   },
   "options": {
    "en": [
-    "It is always positive",
-    "It depends on the path of motion",
-    "It depends only on the initial and final positions",
-    "It is independent of displacement"
+    "Electrical energy and Light energy",
+    "Heat energy and Chemical energy",
+    "Nuclear energy and Sound energy",
+    "Potential energy and Kinetic energy"
    ],
    "hi": [
-    "यह सदैव धनात्मक होता है।",
-    "यह गति के पथ पर निर्भर करता है।",
-    "यह केवल प्रारंभिक और अंतिम स्थितियों पर निर्भर करता है।",
-    "यह विस्थापन पर निर्भर नहीं करता है।"
+    "विद्युत ऊर्जा और प्रकाश ऊर्जा",
+    "ऊष्मा ऊर्जा और रासायनिक ऊर्जा",
+    "नाभिकीय ऊर्जा और ध्वनि ऊर्जा",
+    "स्थितिज ऊर्जा और गतिज ऊर्जा"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Work, Power & Energy",
-   "en": "For constant force W=F·Δr depends only on initial and final positions.",
-   "hi": "नियत बल के लिए W=F·Δr केवल प्रारंभिक व अंतिम स्थिति पर निर्भर है।"
+   "en": "Mechanical energy = potential energy + kinetic energy.",
+   "hi": "यांत्रिक ऊर्जा = स्थितिज ऊर्जा + गतिज ऊर्जा।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift89.json",
+  "sourceFile": "groupd/rrbGroupD2024_shift59.json",
   "difficulty": "easy"
  },
  {
@@ -2263,33 +2231,35 @@
   "topic": "Data Interpretation",
   "chapter": "Data Interpretation",
   "question": {
-   "en": "A, B, C, D, E, F, G and H are sitting around a square table facing the centre of the table. Some of them are sitting at the corners while some are sitting at the exact centre of the sides. F sits second to the right of G. F sits at one of the corners. Only three people sit between G and E when counted from the left of G. H sits third to the left of E. Only three people sit between H and B when counted from the left of H. C sits second to the right of B. D is not an immediate neighbour of E. How many people sit between E and D, when counted from the left of D?",
-   "hi": "A, B, C, D, E, F, G और H किसी वर्गाकार मेज के चारों ओर केंद्र के अभिमुख होकर बैठे हैं। उनमें से कुछ कोनों पर बैठे हैं, जबकि कुछ भुजाओं के ठीक बीच में बैठे हैं। F, G के दाएँ दूसरे स्थान पर बैठा है। F किसी एक कोने पर बैठा है। G के बाएँ से गिनने पर, G और E के बीच केवल तीन व्यक्ति बैठे हैं। H, E के बाएँ तीसरे स्थान पर बैठा है। H के बाएँ से गिनने पर, H और B के बीच केवल तीन व्यक्ति बैठे हैं। C, B के दाएँ दूसरे स्थान पर बैठा है। D, E का निकटतम पड़ोसी नहीं है। D के बाएँ से गिनने पर, E और D के बीच कितने व्यक्ति बैठे हैं?"
+   "en": "Study the given bar graph carefully and answer the question that follows. The graph shows the number of tickets sold at five railway stations A, B, C, D and E in a day.\nThe number of tickets sold at station E is what percent more than that at station A?",
+   "hi": "दिए गए दंड आलेख का ध्यानपूर्वक अध्ययन कीजिए और निम्नलिखित प्रश्न का उत्तर दीजिए। आलेख एक दिन में पाँच रेलवे स्टेशनों A, B, C, D और E पर बिके टिकटों की संख्या दर्शाता है।\nस्टेशन E पर बिके टिकटों की संख्या स्टेशन A की तुलना में कितने प्रतिशत अधिक है?"
   },
   "options": {
    "en": [
-    "None",
-    "Two",
-    "More than two",
-    "One"
+    "80%",
+    "100%",
+    "120%",
+    "50%"
    ],
    "hi": [
-    "एक भी नहीं",
-    "दो",
-    "दो से अधिक",
-    "एक"
+    "80%",
+    "100%",
+    "120%",
+    "50%"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Key concept: Square table.",
-   "keyConcept": "Square table • General Intelligence & Reasoning",
-   "en": "Arranging all clues, one person sits between E and D counted from D's left.",
-   "hi": "सभी संकेतों को व्यवस्थित करने पर D के बाएँ से E व D के बीच एक व्यक्ति बैठता है।"
+   "approach": "Data Interpretation",
+   "keyConcept": "Data Interpretation",
+   "en": "Increase = 800-400 = 400; 400/400 × 100 = 100%.",
+   "hi": "वृद्धि = 800-400 = 400; 400/400 × 100 = 100%।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
+  "image": "/images/alp2026-cbt2-mock02/di-bar-en.svg",
+  "image_hi": "/images/alp2026-cbt2-mock02/di-bar-hi.svg",
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
+  "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
   "difficulty": "medium"
  },
  {
@@ -2300,34 +2270,34 @@
   "topic": "Levers & Simple Machines",
   "chapter": "Levers & Simple Machines",
   "question": {
-   "en": "A machine lifts a 1500 N load using an effort of 250 N. Due to friction, the effort required later becomes 375 N while lifting the same load. Which statement is correct?",
-   "hi": "एक मशीन 250 N के प्रयास के साथ 1500 N का लोड उठाती है। घर्षण के कारण , बाद में उसी लोड को उठाने के लिए 375 N प्रयास की आवश्यकता होती है। निम्नलिखित में से कौन - सा कथन सही है ?"
+   "en": "Every lever consists of three essential parts that help it function. Which of the following is NOT one of these parts?",
+   "hi": "प्रत्येक उत्तोलक (lever) में तीन आवश्यक भाग होते हैं जो इसे कार्य करने में सहायता करते हैं। निम्नलिखित में से कौन - सा इन भागों में से एक नहीं है ?"
   },
   "options": {
    "en": [
-    "Load and effort both increased by 50%",
-    "Effort decreased by 50%",
-    "Effort increased by 50% while load remained unchanged",
-    "Load increased by 50%"
+    "Load",
+    "Effort",
+    "Fulcrum",
+    "Axle"
    ],
    "hi": [
-    "लोड और प्रयास , दोनों में 50% की वृद्धि हुई",
-    "प्रयास में 50% की कमी हुई",
-    "प्रयास में 50% की वृद्धि हुई जबकि लोड अपरिवर्तित रहा",
-    "लोड में 50% की वृद्धि हुई"
+    "भार",
+    "आयास",
+    "आलंब",
+    "धुरी"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Formula based",
+   "approach": "Concept based",
    "keyConcept": "Levers & Simple Machines",
-   "en": "Mechanical advantage = load / effort; a simple machine multiplies force or changes its direction. Hence, the correct answer is: Effort increased by 50% while load remained unchanged.",
-   "hi": "यांत्रिक लाभ = भार / प्रयास; सरल मशीन बल को बढ़ाती है या उसकी दिशा बदलती है। अतः सही उत्तर है: प्रयास में 50% की वृद्धि हुई जबकि लोड अपरिवर्तित रहा।"
+   "en": "A lever has three parts — fulcrum, load and effort. An axle belongs to the wheel-and-axle machine, not to a lever.",
+   "hi": "उत्तोलक के तीन भाग होते हैं — आलंब (fulcrum), भार और प्रयास। धुरी (axle) पहिया-धुरी मशीन का भाग है, उत्तोलक का नहीं।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2025_shift36.json",
-  "difficulty": "medium"
+  "sourceFile": "groupd/rrbGroupD2025_shift12.json",
+  "difficulty": "easy"
  },
  {
   "id": 63,
@@ -2337,34 +2307,32 @@
   "topic": "Geometry & Trigonometry",
   "chapter": "Geometry & Trigonometry",
   "question": {
-   "en": "If $10\\sin A + \\cos A = \\sqrt{6}\\sin A$, find the value of $\\tan A$.",
-   "hi": "यदि $10\\sin A + \\cos A = \\sqrt{6}\\sin A$ है, तो $\\tan A$ का मान ज्ञात कीजिए।"
+   "en": "If cosθ = 8/17, what is the value of sinθ?",
+   "hi": "यदि cosθ = 8/17 है, तो sinθ का मान क्या है?"
   },
   "options": {
    "en": [
-    "$\\dfrac{-10-\\sqrt{6}}{94}$",
-    "$\\dfrac{-10-\\sqrt{6}}{96}$",
-    "$\\dfrac{-10-\\sqrt{6}}{99}$",
-    "$\\dfrac{-11-\\sqrt{6}}{96}$"
+    "15/17",
+    "15/8",
+    "8/15",
+    "17/15"
    ],
    "hi": [
-    "$\\dfrac{-10-\\sqrt{6}}{94}$",
-    "$\\dfrac{-10-\\sqrt{6}}{96}$",
-    "$\\dfrac{-10-\\sqrt{6}}{99}$",
-    "$\\dfrac{-11-\\sqrt{6}}{96}$"
+    "15/17",
+    "15/8",
+    "8/15",
+    "17/15"
    ]
   },
   "correctIndex": 0,
   "correctIndexHi": 0,
   "solution": {
-   "approach": "Key concept: Trigonometric Equation.",
-   "keyConcept": "Trigonometric Equation • Mathematics",
-   "en": "cos A = (√6−10) sin A, so tan A = 1/(√6−10) = −(10+√6)/94.",
-   "hi": "cos A = (√6−10) sin A, अतः tan A = −(10+√6)/94।"
+   "en": "cosθ=8/17 gives opposite side 15 (8-15-17 triplet), so sinθ=15/17.",
+   "hi": "cosθ=8/17 से सम्मुख भुजा 15 (8-15-17 त्रिक), अतः sinθ=15/17।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2025Cbt2_shift1.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift12.json",
+  "difficulty": "easy"
  },
  {
   "id": 64,
@@ -2374,31 +2342,33 @@
   "topic": "Engineering Drawing",
   "chapter": "Engineering Drawing",
   "question": {
-   "en": "Which pair of set squares is commonly available in a drawing instrument box?",
-   "hi": "आरेखण उपकरण बॉक्स में सामान्यतः सेट-स्क्वेयर का कौन-सा युग्म उपलब्ध होता है?"
+   "en": "In the figure, a circle is dimensioned as Ø50. What does the symbol Ø indicate?",
+   "hi": "आकृति में एक वृत्त का विमांकन Ø50 दिया गया है। Ø चिह्न क्या दर्शाता है?"
   },
   "options": {
    "en": [
-    "30°-60°-90° and 45°-45°-90°",
-    "20°-70°-90° and 45°-45°-90°",
-    "30°-60°-90° and 40°-50°-90°",
-    "15°-75°-90° and 30°-60°-90°"
+    "Area is 50 mm²",
+    "Radius is 50 mm",
+    "Diameter is 50 mm",
+    "Circumference is 50 mm"
    ],
    "hi": [
-    "30°-60°-90° और 45°-45°-90°",
-    "20°-70°-90° और 45°-45°-90°",
-    "30°-60°-90° और 40°-50°-90°",
-    "15°-75°-90° और 30°-60°-90°"
+    "क्षेत्रफल 50 mm² है",
+    "त्रिज्या 50 mm है",
+    "व्यास 50 mm है",
+    "परिधि 50 mm है"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Engineering Drawing",
-   "en": "Standard set squares are the 30°-60°-90° and 45°-45°-90° triangles.",
-   "hi": "मानक सेट-स्क्वेयर 30°-60°-90° और 45°-45°-90° वाले त्रिभुज होते हैं।"
+   "en": "The symbol Ø before a dimension means the value is the diameter of the circle.",
+   "hi": "विमा से पहले Ø चिह्न का अर्थ है कि वह मान वृत्त का व्यास है।"
   },
+  "image": "/images/alp2026-cbt2-mock02/drawing-diameter.svg",
+  "image_hi": "/images/alp2026-cbt2-mock02/drawing-diameter.svg",
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
   "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
   "difficulty": "easy"
@@ -2411,21 +2381,21 @@
   "topic": "Units & Measurement",
   "chapter": "Units & Measurement",
   "question": {
-   "en": "Select the most appropriate option to fill in the blanks. Repeatability is defined as the ability of an instrument to give the ____ output (with limited variations) for repeated applications of ____ input value under same environmental conditions.",
-   "hi": "रिक्त स्थानों को भरने के लिए सबसे उपयुक्त विकल्प का चयन कीजिए। किसी यंत्र (instrument) की समान पर्यावरणीय परिस्थितियों में __________ इनपुट मान के पुनरावृत्त अनुप्रयोगों के लिए _________ आउटपुट (सीमित भिन्नताओं के साथ) देने की क्षमता को पुनरावर्तनीयता (Repeatability) कहा जाता है।"
+   "en": "In SI units, what is the unit of angular momentum?",
+   "hi": "एसआई (SI) प्रणाली में कोणीय संवेग का मात्रक कौन-सा है?"
   },
   "options": {
    "en": [
-    "same; same",
-    "different; same",
-    "different; different",
-    "same; different"
+    "kg m2 s−1",
+    "kg m−1 s",
+    "kg m2 s−2",
+    "kg m s−1"
    ],
    "hi": [
-    "समान; समान",
-    "समान; भिन्न",
-    "भिन्न; भिन्न",
-    "भिन्न; समान"
+    "kg m2 s−1",
+    "kg m−1 s",
+    "kg m2 s−2",
+    "kg m s−1"
    ]
   },
   "correctIndex": 0,
@@ -2433,12 +2403,12 @@
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Units & Measurement",
-   "en": "Repeatability: same output for repeated same input under same conditions.",
-   "hi": "पुनरावर्तनीयता: समान इनपुट पर समान आउटपुट।"
+   "en": "Angular momentum unit is kg m² s⁻¹.",
+   "hi": "कोणीय संवेग का मात्रक kg m² s⁻¹ है।"
   },
   "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/chapter-bse-measurement.json",
-  "difficulty": "medium"
+  "sourceFile": "tech1/chapter-bse-units.json",
+  "difficulty": "easy"
  },
  {
   "id": 66,
@@ -2448,33 +2418,33 @@
   "topic": "Alphabet & Word Formation",
   "chapter": "Alphabet & Word Formation",
   "question": {
-   "en": "The position(s) of how many letters will remain unchanged if each letter in the word COMBINE is arranged in the English alphabetical order?",
-   "hi": "यदि शब्द COMBINE के प्रत्येक अक्षर को अंग्रेज़ी वर्णक्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?"
+   "en": "Each letter in the word KNIFERS is arranged in the English alphabetical order. How many letters are there in the English alphabetical order between the letter which is third from the left and the one which is third from the right in the new letter cluster thus formed?",
+   "hi": "शब्द KNIFERS के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाता है। इस प्रकार बने नए अक्षर-समूह में बाईं ओर से तीसरे अक्षर और दाईं ओर से तीसरे अक्षर के बीच अंग्रेजी वर्णमाला क्रम में कितने अक्षर हैं?"
   },
   "options": {
    "en": [
-    "1",
     "3",
-    "2",
-    "0"
+    "7",
+    "5",
+    "4"
    ],
    "hi": [
-    "1",
     "3",
-    "2",
-    "0"
+    "7",
+    "5",
+    "4"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Track letter positions and shifts in alphabetical order",
-   "keyConcept": "Alphabetical rearrangement",
-   "en": "COMBINE sorted is BCEIMNO; only N keeps its position, so 1.",
-   "hi": "COMBINE को क्रम में रखने पर BCEIMNO बनता है; केवल N का स्थान वही रहता है, अतः 1।"
+   "approach": "Alphabetical arrangement",
+   "keyConcept": "Letter Series & Alphabet",
+   "en": "KNIFERS sorted = EFIKNRS; third from left I, third from right N; letters between = 4.",
+   "hi": "क्रमबद्ध EFIKNRS; बाएँ से तीसरा I, दाएँ से तीसरा N; बीच के अक्षर = 4।"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift15.json",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift8.json",
   "difficulty": "medium"
  },
  {
@@ -2485,34 +2455,34 @@
   "topic": "Time, Speed & Distance",
   "chapter": "Time, Speed & Distance",
   "question": {
-   "en": "In a linear race of 750 meters, X can beat Y by 10 meters. In a race of 444 meters, Y can beat Z by 6 meters. In a race of 150 meters, X will beat Z by how many meters?",
-   "hi": "750 मीटर की रैखिक दौड़ में, X, Y को 10 मीटर से हरा सकता है। 444 मीटर की दौड़ में, Y, Z को 6 मीटर से हरा सकता है। 150 मीटर की दौड़ में, X, Z को कितने मीटर से हराएगा?"
+   "en": "A train covers a distance of 300 kilometers in 5 hours. If the same train takes 6 hours to cover the same distance, what is the change in its speed?",
+   "hi": "एक ट्रेन 300 किलोमीटर की दूरी 5 घंटे में तय करती है। यदि वही ट्रेन उतनी ही दूरी को 6 घंटे में तय करती है, तो उसकी चाल में परिवर्तन क्या है?"
   },
   "options": {
    "en": [
-    "2",
-    "3",
-    "4",
-    "6"
+    "15 km/h decrease",
+    "15 km/h increase",
+    "10 km/h decrease",
+    "10 km/h increase"
    ],
    "hi": [
-    "2",
-    "3",
-    "4",
-    "6"
+    "15 km/h की कमी",
+    "15 km/h की वृद्धि",
+    "10 km/h की कमी",
+    "10 km/h की वृद्धि"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "approach": "Key concept: Race.",
-   "keyConcept": "Race • Mathematics",
-   "en": "X:Y = 750:740 and Y:Z = 444:438, so in 150 m X beats Z by 150×(1 − 740×438/(750×444)) = 4 m.",
-   "hi": "X:Y = 750:740 तथा Y:Z = 444:438, अतः 150 m में X, Z को 4 m से हराएगा।"
+   "approach": "Speed change",
+   "keyConcept": "Time, Speed & Distance",
+   "en": "Speeds: 300/5 = 60 and 300/6 = 50 km/h, a decrease of 10 km/h.",
+   "hi": "चाल: 60 और 50 km/h, कमी 10 km/h।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2025Cbt2_shift1.json",
-  "difficulty": "hard"
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift5.json",
+  "difficulty": "medium"
  },
  {
   "id": 68,
@@ -2522,34 +2492,34 @@
   "topic": "Engineering Drawing",
   "chapter": "Engineering Drawing",
   "question": {
-   "en": "Read the given statements as select the most appropriate option. Statements: A: Small bulb like projection from yeast cell is bud. B: Chain of bud formation is found in the budding process of yeast.",
-   "hi": "दिए गए कथनों को पढ़कर सबसे उपयुक्त विकल्प का चयन कीजिए। कथन: A: यीस्ट कोशिका से निकलने वाला छोटा बल्ब जैसा प्रक्षेपण मुकुल कहलाता है। B: मुकुल निर्माण की श्रृंखला यीस्ट की मुकुलन प्रक्रिया में पाई जाती है।"
+   "en": "A drawing is made to a scale of 1 : 2. If a part measures 40 mm on the drawing, what is its actual length?",
+   "hi": "एक ड्राइंग 1 : 2 के पैमाने पर बनाई गई है। यदि कोई भाग ड्राइंग में 40 मिमी मापा जाता है, तो उसकी वास्तविक लंबाई कितनी है?"
   },
   "options": {
    "en": [
-    "Both Statement A and Statement B are correct",
-    "Statement B is correct and Statement A is incorrect",
-    "Both Statement A and Statement B are incorrect",
-    "Statement A is correct and Statement B is incorrect"
+    "20 mm",
+    "40 mm",
+    "80 mm",
+    "120 mm"
    ],
    "hi": [
-    "कथन A और कथन B दोनों सही हैं",
-    "कथन B सही है और कथन A गलत है",
-    "कथन A और कथन B दोनों गलत हैं",
-    "कथन A सही है और कथन B गलत है"
+    "20 मिमी",
+    "40 मिमी",
+    "80 मिमी",
+    "120 मिमी"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Yeast budding statements",
-   "keyConcept": "Budding in yeast",
-   "en": "Yeast forms a small bud projection and chains of buds; both statements are correct.",
-   "hi": "यीस्ट में छोटी कली उभार और कलियों की श्रृंखला बनती है; दोनों कथन सही हैं।"
+   "approach": "Concept based",
+   "keyConcept": "Engineering Drawing",
+   "en": "Scale 1 : 2 means 1 unit on the drawing equals 2 units in reality. Actual length = 40 × 2 = 80 mm.",
+   "hi": "पैमाना 1 : 2 का अर्थ है ड्राइंग की 1 इकाई = वास्तविक 2 इकाई। वास्तविक लंबाई = 40 × 2 = 80 मिमी।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift29.json",
-  "difficulty": "easy"
+  "sourceExam": "Fresh variant (thin-pool topic)",
+  "sourceFile": "authored for Mock 01 pilot",
+  "difficulty": "medium"
  },
  {
   "id": 69,
@@ -2559,34 +2529,32 @@
   "topic": "Syllogism & Statements",
   "chapter": "Syllogism & Statements",
   "question": {
-   "en": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. What is Rahul's age(in years)? Statements: I. Rahul was born when his father was 33 years old. II. Rahul is 29 years younger than his mother.",
-   "hi": "प्रश्न के बाद (I) और (II) क्रमांकित दो कथन दिए गए हैं। आपको यह तय करना है कि कथनों में दिए गए आँकड़े प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़िए और सही उत्तर का चयन कीजिए। राहुल की आयु (वर्ष में) कितनी है? कथन: I. राहुल के जन्म के समय उसके पिता की आयु 33 वर्ष थी। II. राहुल अपनी माँ से 29 वर्ष छोटा है।"
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: All fruits are candies. All fruits are sprouts. Conclusions: (I): Some candies are sprouts. (II): All sprouts are fruits.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह ज्ञात तथ्यों से अलग प्रतीत होती हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं। कथन:: सभी फल, कैंडी हैं। सभी फल, अंकुरित हैं। निष्कर्ष: (I): कुछ कैंडी, अंकुरित हैं। (II): सभी अंकुरित, फल हैं।"
   },
   "options": {
    "en": [
-    "Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question.",
-    "Data in statement I alone is sufficient to answer the question while data in statement II is not",
-    "Both statements I and II together are NOT sufficient to answer the question",
-    "Data in Statement II alone is sufficient to answer the question while data in statement I is not"
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows"
    ],
    "hi": [
-    "कथन I और II दोनों एक साथ (न कि केवल कथन I या केवल कथन II) प्रश्न का उत्तर देने के लिए पर्याप्त हैं।",
-    "केवल कथन I में दिए गए आँकड़े प्रश्न का उत्तर देने के लिए पर्याप्त हैं जबकि कथन II में दिए गए आँकड़े पर्याप्त नहीं हैं।",
-    "कथन I और II दोनों एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।",
-    "केवल कथन II में दिए गए आँकड़े प्रश्न का उत्तर देने के लिए पर्याप्त हैं जबकि कथन I में दिए गए आँकड़े पर्याप्त नहीं हैं।"
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Key concept: Ages.",
-   "keyConcept": "Ages • General Intelligence & Reasoning",
-   "en": "Only age differences from parents are given, not any current age; both together are not sufficient.",
-   "hi": "केवल माता-पिता से आयु अंतर दिए हैं, वर्तमान आयु नहीं; दोनों मिलकर भी पर्याप्त नहीं।"
+   "en": "Fruits are both candies and sprouts, so some candies are sprouts; only conclusion I follows.",
+   "hi": "फल कैंडी भी हैं व अंकुर भी, इसलिए कुछ कैंडी अंकुर हैं।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift10.json",
+  "difficulty": "easy"
  },
  {
   "id": 70,
@@ -2633,34 +2601,32 @@
   "topic": "Statistics, Age, Calendar & Clock",
   "chapter": "Statistics, Age, Calendar & Clock",
   "question": {
-   "en": "Ramu is 8 years older than Keeran. Seven years ago, Ramu's age was three times Keeran's age. Find the present age of Ramu.",
-   "hi": "रामू, कीरन से 8 वर्ष बड़ा है। सात वर्ष पहले रामू की आयु कीरन की आयु की तीन गुनी थी। रामू की वर्तमान आयु ज्ञात कीजिए।"
+   "en": "What is the average of 6, 8, 10 and 12?",
+   "hi": "6, 8, 10 और 12 का औसत ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "19 years",
-    "16 years",
-    "25 years",
-    "23 years"
+    "7",
+    "10",
+    "8",
+    "9"
    ],
    "hi": [
-    "19 वर्ष",
-    "16 वर्ष",
-    "25 वर्ष",
-    "23 वर्ष"
+    "7",
+    "10",
+    "8",
+    "9"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Form equations from the conditions and solve",
-   "keyConcept": "Age equations",
-   "en": "If Ramu is r, r−7 = 3(r−15), giving r=19 years.",
-   "hi": "यदि रामू की आयु r है, तो r−7 = 3(r−15), जिससे r=19 वर्ष।"
+   "en": "Average = (6+8+10+12)/4 = 36/4 = 9.",
+   "hi": "औसत = (6+8+10+12)/4 = 36/4 = 9।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift15.json",
-  "difficulty": "medium"
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift1.json",
+  "difficulty": "easy"
  },
  {
   "id": 72,
@@ -2670,21 +2636,21 @@
   "topic": "Basic Electricity",
   "chapter": "Basic Electricity",
   "question": {
-   "en": "Two resistors, R1 = 10 Ω and R2 = 20 Ω, are connected in series to a 12-V battery. What is the voltage across R2?",
-   "hi": "दो प्रतिरोधक, R1 = 10 Ω और R2 = 20 Ω, एक 12-V ​बैटरी से श्रेणीक्रम में जुड़े हुए हैं।​ R2​​ मे वोल्टता कितनी होगी?"
+   "en": "Consider the following statements and select the correct option. Statement 1: A fuse is connected in series in an electric circuit. Statement 2: A fuse wire melts when the current exceeds a safe limit.",
+   "hi": "निम्नलिखित कथनों पर विचार करें और सही विकल्प का चयन करें। कथन 1: एक फ्यूज विद्युत परिपथ में श्रेणीक्रम में जुड़ा होता है। कथन 2: जब विद्युत धारा सुरक्षित सीमा से अधिक हो जाती है तो फ्यूज तार पिघल जाता है।"
   },
   "options": {
    "en": [
-    "4 V",
-    "16 V",
-    "8 V",
-    "12 V"
+    "Only Statement 2 is correct.",
+    "Only Statement 1 is correct.",
+    "Both Statements 1 and 2 are correct.",
+    "Both Statements 1 and 2 are incorrect."
    ],
    "hi": [
-    "4 V",
-    "16 V",
-    "8 V",
-    "12 V"
+    "केवल कथन 2 सही है।",
+    "केवल कथन 1 सही है।",
+    "कथन 1 और 2 दोनों सही हैं।",
+    "कथन 1 और 2 दोनों गलत हैं।"
    ]
   },
   "correctIndex": 2,
@@ -2692,12 +2658,12 @@
   "solution": {
    "approach": "Formula based",
    "keyConcept": "Basic Electricity",
-   "en": "Current=12/30=0.4 A; V across R2=0.4×20=8 V.",
-   "hi": "श्रेणीक्रम में तुल्य प्रतिरोध सभी प्रतिरोधों का योग होता है: R = R1 + R2 + R3। अतः सही उत्तर है: 8 V।"
+   "en": "Fuse is in series and melts when current exceeds safe limit; both statements correct.",
+   "hi": "फ्यूज़ श्रेणी में होता है और सुरक्षित सीमा से अधिक धारा पर पिघलता है; दोनों कथन सही हैं।"
   },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/chapter-bse-current-electricity.json",
-  "difficulty": "hard"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift24.json",
+  "difficulty": "medium"
  },
  {
   "id": 73,
@@ -2707,34 +2673,32 @@
   "topic": "Number System & BODMAS",
   "chapter": "Number System & BODMAS",
   "question": {
-   "en": "The number 977340 is divisible by:",
-   "hi": "संख्या 977340 किससे विभाज्य है?"
+   "en": "The average of seven consecutive odd numbers (in increasing order) is 51. What is the smallest odd number among them?",
+   "hi": "सात क्रमागत विषम संख्याओं का औसत (बढ़ते क्रम में) 51 है। उनमें सबसे छोटी विषम संख्या कौन-सी है?"
   },
   "options": {
    "en": [
-    "37",
-    "34",
-    "35",
-    "24"
+    "43",
+    "41",
+    "45",
+    "47"
    ],
    "hi": [
-    "37",
-    "34",
-    "35",
-    "24"
+    "43",
+    "41",
+    "45",
+    "47"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "approach": "Key concept: Divisibility.",
-   "keyConcept": "Divisibility • Mathematics",
-   "en": "977340 is divisible by 5 and by 7, hence by 35.",
-   "hi": "977340, 5 व 7 दोनों से विभाज्य है, अतः 35 से विभाज्य है।"
+   "en": "Average 51 is the 4th (middle) number; smallest is 3 steps of 2 below: 51−6=45.",
+   "hi": "औसत 51 चौथी (मध्य) संख्या है; सबसे छोटी 2 के 3 चरण नीचे: 51−6=45।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
-  "difficulty": "medium"
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift13.json",
+  "difficulty": "easy"
  },
  {
   "id": 74,
@@ -2781,36 +2745,36 @@
   "topic": "Engineering Drawing",
   "chapter": "Engineering Drawing",
   "question": {
-   "en": "In the figure, a circle is dimensioned as Ø50. What does the symbol Ø indicate?",
-   "hi": "आकृति में एक वृत्त का विमांकन Ø50 दिया गया है। Ø चिह्न क्या दर्शाता है?"
+   "en": "The figure shows a regular pentagon. What is each interior angle of a regular pentagon?",
+   "hi": "आकृति में एक सम पंचभुज दिखाया गया है। सम पंचभुज का प्रत्येक आंतरिक कोण कितना होता है?"
   },
   "options": {
    "en": [
-    "Area is 50 mm²",
-    "Radius is 50 mm",
-    "Diameter is 50 mm",
-    "Circumference is 50 mm"
+    "90°",
+    "108°",
+    "120°",
+    "72°"
    ],
    "hi": [
-    "क्षेत्रफल 50 mm² है",
-    "त्रिज्या 50 mm है",
-    "व्यास 50 mm है",
-    "परिधि 50 mm है"
+    "90°",
+    "108°",
+    "120°",
+    "72°"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Engineering Drawing",
-   "en": "The symbol Ø before a dimension means the value is the diameter of the circle.",
-   "hi": "विमा से पहले Ø चिह्न का अर्थ है कि वह मान वृत्त का व्यास है।"
+   "en": "Each interior angle = (5-2) × 180° ÷ 5 = 108°.",
+   "hi": "प्रत्येक आंतरिक कोण = (5-2) × 180° ÷ 5 = 108°।"
   },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 02",
-  "difficulty": "easy",
-  "image": "/images/alp2026-cbt2-mock02/drawing-diameter.svg",
-  "image_hi": "/images/alp2026-cbt2-mock02/drawing-diameter.svg"
+  "image": "/images/alp2026-cbt2-mock03/drawing-pentagon.svg",
+  "image_hi": "/images/alp2026-cbt2-mock03/drawing-pentagon.svg",
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 03",
+  "sourceFile": "Fresh variant (thin-pool topic) authored for Mock 03",
+  "difficulty": "medium"
  },
  {
   "id": 76,
@@ -2820,30 +2784,30 @@
   "topic": "Syllogism & Statements",
   "chapter": "Syllogism & Statements",
   "question": {
-   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and select the most appropriate answer. Question: Among 5 students, F, A, K, E and D each having a different height, which student is the shortest? Statements: (I) A is shorter than E. K is shorter than F. (II) K is taller than A.",
-   "hi": "इस प्रश्न में, एक प्रश्न के बाद (I) और (II) क्रमांकित दो कथन दिए गए हैं। आपको यह तय करना है कि कथनों में दिया गया डेटा प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़िए और सबसे अधिक उपयुक्त उत्तर का चयन कीजिए। प्रश्न: 5 विद्यार्थियों, F, A, K, E और D में से प्रत्येक की लंबाई अलग-अलग है, कौन-सा विद्यार्थी सबसे छोटा है? कथन: (I) A, E से छोटा है। K, F से छोटा है। (II) K, A से लंबा है।"
+   "en": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. What is Rahul's age(in years)? Statements: I. Rahul was born when his father was 33 years old. II. Rahul is 29 years younger than his mother.",
+   "hi": "प्रश्न के बाद (I) और (II) क्रमांकित दो कथन दिए गए हैं। आपको यह तय करना है कि कथनों में दिए गए आँकड़े प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़िए और सही उत्तर का चयन कीजिए। राहुल की आयु (वर्ष में) कितनी है? कथन: I. राहुल के जन्म के समय उसके पिता की आयु 33 वर्ष थी। II. राहुल अपनी माँ से 29 वर्ष छोटा है।"
   },
   "options": {
    "en": [
-    "Data in statement II alone is sufficient to answer the question while data in statement I is not",
+    "Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question.",
     "Data in statement I alone is sufficient to answer the question while data in statement II is not",
-    "Data in statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question",
-    "Data in statements I and II together are NOT sufficient to answer the question"
+    "Both statements I and II together are NOT sufficient to answer the question",
+    "Data in Statement II alone is sufficient to answer the question while data in statement I is not"
    ],
    "hi": [
-    "कथन II में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
-    "कथन I में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
-    "कथन I और II में दिया गया डेटा संयुक्त रूप से (कथन I अकेले या कथन II अकेले) प्रश्न का उत्तर देने के लिए पर्याप्त है।",
-    "कथन I और II में दिया गया डेटा संयुक्त रूप से प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।"
+    "कथन I और II दोनों एक साथ (न कि केवल कथन I या केवल कथन II) प्रश्न का उत्तर देने के लिए पर्याप्त हैं।",
+    "केवल कथन I में दिए गए आँकड़े प्रश्न का उत्तर देने के लिए पर्याप्त हैं जबकि कथन II में दिए गए आँकड़े पर्याप्त नहीं हैं।",
+    "कथन I और II दोनों एक साथ प्रश्न का उत्तर देने के लिए पर्याप्त नहीं हैं।",
+    "केवल कथन II में दिए गए आँकड़े प्रश्न का उत्तर देने के लिए पर्याप्त हैं जबकि कथन I में दिए गए आँकड़े पर्याप्त नहीं हैं।"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Key concept: Height order.",
-   "keyConcept": "Height order • General Intelligence & Reasoning",
-   "en": "D's height is unknown, so the shortest cannot be determined even together.",
-   "hi": "D की लंबाई अज्ञात है, अतः सबसे छोटा दोनों से भी तय नहीं होता।"
+   "approach": "Key concept: Ages.",
+   "keyConcept": "Ages • General Intelligence & Reasoning",
+   "en": "Only age differences from parents are given, not any current age; both together are not sufficient.",
+   "hi": "केवल माता-पिता से आयु अंतर दिए हैं, वर्तमान आयु नहीं; दोनों मिलकर भी पर्याप्त नहीं।"
   },
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
@@ -2857,33 +2821,33 @@
   "topic": "Work, Power & Energy",
   "chapter": "Work, Power & Energy",
   "question": {
-   "en": "Which pair of energy forms constitutes the total mechanical energy of an object?",
-   "hi": "ऊर्जा रूपों का कौन-सा युग्म किसी वस्तु की कुल यांत्रिक ऊर्जा का गठन करता है?"
+   "en": "Which of the following is true according to the work-energy theorem?",
+   "hi": "कार्य-ऊर्जा प्रमेय के अनुसार निम्नलिखित में से कौन-सा विकल्प सत्य है?"
   },
   "options": {
    "en": [
-    "Electrical energy and Light energy",
-    "Heat energy and Chemical energy",
-    "Nuclear energy and Sound energy",
-    "Potential energy and Kinetic energy"
+    "Work done on an object can either increase or decrease its kinetic energy",
+    "The work done on an object is always positive",
+    "Work done on an object always increases its kinetic energy",
+    "Kinetic energy is always conserved"
    ],
    "hi": [
-    "विद्युत ऊर्जा और प्रकाश ऊर्जा",
-    "ऊष्मा ऊर्जा और रासायनिक ऊर्जा",
-    "नाभिकीय ऊर्जा और ध्वनि ऊर्जा",
-    "स्थितिज ऊर्जा और गतिज ऊर्जा"
+    "किसी वस्तु पर किया गया कार्य उसकी गतिज ऊर्जा को बढ़ा या घटा सकता है",
+    "किसी वस्तु पर किया गया कार्य सदैव धनात्मक होता है",
+    "किसी वस्तु पर किया गया कार्य सदैव उसकी गतिज ऊर्जा को बढ़ाता है",
+    "गतिज ऊर्जा सदैव संरक्षित रहती है"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Work, Power & Energy",
-   "en": "Mechanical energy = potential energy + kinetic energy.",
-   "hi": "यांत्रिक ऊर्जा = स्थितिज ऊर्जा + गतिज ऊर्जा।"
+   "en": "Net work equals change in kinetic energy; it can increase or decrease KE.",
+   "hi": "शुद्ध कार्य गतिज ऊर्जा परिवर्तन के बराबर होता है; KE बढ़ या घट सकती है।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift59.json",
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/chapter-bse-work-energy.json",
   "difficulty": "easy"
  },
  {
@@ -2894,34 +2858,32 @@
   "topic": "Analytical Reasoning & Decision",
   "chapter": "Analytical Reasoning & Decision",
   "question": {
-   "en": "In a row of 50 students facing North, Meha is 15th from the right end. If Priya is 8th to the left of Meha, what is Priya's position from the left end of the line?",
-   "hi": "उत्तर की ओर अभिमुख 50 विद्यार्थियों की एक पंक्ति में, मेहा दाएँ छोर से 15वें स्थान पर है। यदि प्रिया मेहा के बाएँ से 8वें स्थान पर है, तो पंक्ति के बाएँ छोर से प्रिया का स्थान क्या है?"
+   "en": "Riddhima ranked 18th from the top and 43rd from the bottom in his class. How many students are there in the class?",
+   "hi": "रिद्धिमा अपनी कक्षा में ऊपर से 18वें स्थान पर और नीचे से 43वें स्थान पर है। कक्षा में कितने विद्यार्थी हैं?"
   },
   "options": {
    "en": [
-    "29th",
-    "27th",
-    "26th",
-    "28th"
+    "61",
+    "43",
+    "60",
+    "50"
    ],
    "hi": [
-    "29वां",
-    "27वां",
-    "26वां",
-    "28वां"
+    "61",
+    "43",
+    "60",
+    "50"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Position arithmetic",
-   "keyConcept": "Meha from left =50−15+1=36",
-   "en": "Priya 8 left of Meha is 28th from left.",
-   "hi": "प्रिया मेहा के बाएँ 8 स्थान पर, बाएँ से 28वीं है।"
+   "en": "Total students = 18 + 43 − 1 = 60 (Riddhima counted twice).",
+   "hi": "कुल छात्र = 18 + 43 − 1 = 60 (रिद्धिमा दो बार गिनी गई)।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift99.json",
-  "difficulty": "medium"
+  "sourceFile": "groupd/rrbGroupD2024_shift11.json",
+  "difficulty": "easy"
  },
  {
   "id": 79,
@@ -2931,34 +2893,34 @@
   "topic": "Geometry & Trigonometry",
   "chapter": "Geometry & Trigonometry",
   "question": {
-   "en": "If the ratio of the quadrilateral's four angles is ∠w : ∠x : ∠y : ∠z = 2 : 3 : 3 : 4, then what is the value of ∠x?",
-   "hi": "यदि चतुर्भुज के चारों कोणों का अनुपात ∠w : ∠x : ∠y : ∠z = 2 : 3 : 3 : 4 है, तो ∠x का मान कितना है?"
+   "en": "If $10\\sin A + \\cos A = \\sqrt{6}\\sin A$, find the value of $\\tan A$.",
+   "hi": "यदि $10\\sin A + \\cos A = \\sqrt{6}\\sin A$ है, तो $\\tan A$ का मान ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "60°",
-    "80°",
-    "90°",
-    "70°"
+    "$\\dfrac{-10-\\sqrt{6}}{94}$",
+    "$\\dfrac{-10-\\sqrt{6}}{96}$",
+    "$\\dfrac{-10-\\sqrt{6}}{99}$",
+    "$\\dfrac{-11-\\sqrt{6}}{96}$"
    ],
    "hi": [
-    "60°",
-    "80°",
-    "90°",
-    "70°"
+    "$\\dfrac{-10-\\sqrt{6}}{94}$",
+    "$\\dfrac{-10-\\sqrt{6}}{96}$",
+    "$\\dfrac{-10-\\sqrt{6}}{99}$",
+    "$\\dfrac{-11-\\sqrt{6}}{96}$"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Key concept: Quadrilateral angles.",
-   "keyConcept": "Quadrilateral angles • Mathematics",
-   "en": "Angles sum to 360°; one part = 30°, so ∠x = 3×30° = 90°.",
-   "hi": "कोणों का योग 360° है; एक भाग = 30°, अतः ∠x = 90°।"
+   "approach": "Key concept: Trigonometric Equation.",
+   "keyConcept": "Trigonometric Equation • Mathematics",
+   "en": "cos A = (√6−10) sin A, so tan A = 1/(√6−10) = −(10+√6)/94.",
+   "hi": "cos A = (√6−10) sin A, अतः tan A = −(10+√6)/94।"
   },
   "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
-  "difficulty": "hard"
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2025Cbt2_shift1.json",
+  "difficulty": "medium"
  },
  {
   "id": 80,
@@ -2968,34 +2930,34 @@
   "topic": "Number System & BODMAS",
   "chapter": "Number System & BODMAS",
   "question": {
-   "en": "The simplified value of 72 ÷ [(12/6) × {3 + 9 − (5 + 5 − (2 + 5))}] is:",
-   "hi": "72 ÷ [(12/6) × {3 + 9 − (5 + 5 − (2 + 5))}] का सरल मान है:"
+   "en": "The number 977340 is divisible by:",
+   "hi": "संख्या 977340 किससे विभाज्य है?"
   },
   "options": {
    "en": [
-    "6",
-    "8",
-    "4",
-    "3"
+    "37",
+    "34",
+    "35",
+    "24"
    ],
    "hi": [
-    "6",
-    "8",
-    "4",
-    "3"
+    "37",
+    "34",
+    "35",
+    "24"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "approach": "Key concept: BODMAS brackets.",
-   "keyConcept": "BODMAS brackets • Mathematics",
-   "en": "Inner brackets give {3+9−3}=9; (12/6)×9=18; 72÷18=4.",
-   "hi": "आंतरिक कोष्ठक से {3+9−3}=9; (12/6)×9=18; 72÷18=4।"
+   "approach": "Key concept: Divisibility.",
+   "keyConcept": "Divisibility • Mathematics",
+   "en": "977340 is divisible by 5 and by 7, hence by 35.",
+   "hi": "977340, 5 व 7 दोनों से विभाज्य है, अतः 35 से विभाज्य है।"
   },
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
-  "difficulty": "hard"
+  "difficulty": "medium"
  },
  {
   "id": 81,
@@ -3005,33 +2967,33 @@
   "topic": "Levers & Simple Machines",
   "chapter": "Levers & Simple Machines",
   "question": {
-   "en": "A worker is choosing among four levers to lift a heavy concrete block. To reduce the effort required as much as possible, which lever should the worker select?",
-   "hi": "एक श्रमिक एक भारी कं क्रीट ब्लॉक को उठाने के लिए चार उत्तोलकों (levers) में से किसी एक का चयन कर रहा है। आवश्यक आयास को यथासंभव कम करने के लिए , श्रमिक को किस उत्तोलक का चयन करना चाहिए ?"
+   "en": "A machine lifts a 1500 N load using an effort of 250 N. Due to friction, the effort required later becomes 375 N while lifting the same load. Which statement is correct?",
+   "hi": "एक मशीन 250 N के प्रयास के साथ 1500 N का लोड उठाती है। घर्षण के कारण , बाद में उसी लोड को उठाने के लिए 375 N प्रयास की आवश्यकता होती है। निम्नलिखित में से कौन - सा कथन सही है ?"
   },
   "options": {
    "en": [
-    "Effort arm = 40 cm, Load arm = 10 cm",
-    "Effort arm = 30 cm, Load arm = 15 cm",
-    "Effort arm = 20 cm, Load arm = 20 cm",
-    "Effort arm = 50 cm, Load arm = 25 cm"
+    "Load and effort both increased by 50%",
+    "Effort decreased by 50%",
+    "Effort increased by 50% while load remained unchanged",
+    "Load increased by 50%"
    ],
    "hi": [
-    "आयास भुजा = 40 cm, लोड भुजा = 10 cm",
-    "आयास भुजा = 30 cm, लोड भुजा = 15 cm",
-    "आयास भुजा = 20 cm, लोड भुजा = 20 cm",
-    "आयास भुजा = 50 cm, लोड भुजा = 25 cm"
+    "लोड और प्रयास , दोनों में 50% की वृद्धि हुई",
+    "प्रयास में 50% की कमी हुई",
+    "प्रयास में 50% की वृद्धि हुई जबकि लोड अपरिवर्तित रहा",
+    "लोड में 50% की वृद्धि हुई"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "approach": "Concept based",
+   "approach": "Formula based",
    "keyConcept": "Levers & Simple Machines",
-   "en": "A lever works about a fulcrum; moving the fulcrum closer to the load reduces the effort needed. Hence, the correct answer is: Effort arm = 40 cm, Load arm = 10 cm.",
-   "hi": "लीवर आलंब के परितः कार्य करता है; आलंब को भार के निकट रखने से आवश्यक प्रयास घटता है। अतः सही उत्तर है: आयास भुजा = 40 cm, लोड भुजा = 10 cm।"
+   "en": "Mechanical advantage = load / effort; a simple machine multiplies force or changes its direction. Hence, the correct answer is: Effort increased by 50% while load remained unchanged.",
+   "hi": "यांत्रिक लाभ = भार / प्रयास; सरल मशीन बल को बढ़ाती है या उसकी दिशा बदलती है। अतः सही उत्तर है: प्रयास में 50% की वृद्धि हुई जबकि लोड अपरिवर्तित रहा।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2025_shift24.json",
+  "sourceFile": "groupd/rrbGroupD2025_shift36.json",
   "difficulty": "medium"
  },
  {
@@ -3079,34 +3041,34 @@
   "topic": "Coding-Decoding",
   "chapter": "Coding-Decoding",
   "question": {
-   "en": "In a certain code language, ‘book news leaf’ is coded as ‘rk qh aa’ and ‘leaf gum boat’ is coded as ‘vf rk xl’. How is ‘leaf’ coded in that language?",
-   "hi": "किसी निश्चित कूट भाषा में, ‘book news leaf’ को ‘rk qh aa’ के रूप में कूटबद्ध किया गया है तथा ‘leaf gum boat’ को ‘vf rk xl’ के रूप में कूटबद्ध किया गया है। उस भाषा में ‘leaf’ को किस प्रकार कूटबद्ध किया गया है?"
+   "en": "In a certain code language, A ÷ B means ‘A is the son of B’, A # B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A & B means ‘A is the father of B’. How is S related to H if ‘S ÷ D # R & Y + H’?",
+   "hi": "एक निश्चित कूट भाषा में, A ÷ B का अर्थ है कि ‘A, B का पुत्र है’, A # B का अर्थ है कि ‘A, B की पत्नी है’, A + B का अर्थ है कि ‘A, B का भाई है’ और A & B का अर्थ है कि ‘A, B का पिता है’। यदि ‘S ÷ D # R & Y + H’ है, तो S का H से क्या संबंध है?"
   },
   "options": {
    "en": [
-    "rk",
-    "aa",
-    "qh",
-    "vf"
+    "Brother",
+    "Father",
+    "Husband",
+    "Son"
    ],
    "hi": [
-    "rk",
-    "aa",
-    "qh",
-    "vf"
+    "भाई",
+    "पिता",
+    "पति",
+    "पुत्र"
    ]
   },
   "correctIndex": 0,
   "correctIndexHi": 0,
   "solution": {
-   "approach": "Common word code",
-   "keyConcept": "leaf = rk",
-   "en": "Common word 'leaf' has common code rk.",
-   "hi": "साझा शब्द 'leaf' का साझा कोड rk है।"
+   "approach": "Build the family chain step by step",
+   "keyConcept": "Family relation chain",
+   "en": "Using family relation chain, the correct answer is Brother.",
+   "hi": "पारिवारिक संबंध श्रृंखला का उपयोग करने पर सही उत्तर भाई है।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift70.json",
-  "difficulty": "easy"
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift29.json",
+  "difficulty": "medium"
  },
  {
   "id": 84,
@@ -3116,34 +3078,34 @@
   "topic": "Work, Power & Energy",
   "chapter": "Work, Power & Energy",
   "question": {
-   "en": "Which of the following is true according to the work-energy theorem?",
-   "hi": "कार्य-ऊर्जा प्रमेय के अनुसार निम्नलिखित में से कौन-सा विकल्प सत्य है?"
+   "en": "A car engine generates a force of 10000 N to move the car 1.2 km in 2 minutes. What is the power of the engine?",
+   "hi": "एक कार का इंजन 10000 N का बल उत्पन्न करता है जिससे कार 2 मिनट में 1.2 km चलती है। इंजन की शक्ति कितनी है?"
   },
   "options": {
    "en": [
-    "Work done on an object can either increase or decrease its kinetic energy",
-    "The work done on an object is always positive",
-    "Work done on an object always increases its kinetic energy",
-    "Kinetic energy is always conserved"
+    "1000 kW",
+    "100 kW",
+    "10 kW",
+    "200 kW"
    ],
    "hi": [
-    "किसी वस्तु पर किया गया कार्य उसकी गतिज ऊर्जा को बढ़ा या घटा सकता है",
-    "किसी वस्तु पर किया गया कार्य सदैव धनात्मक होता है",
-    "किसी वस्तु पर किया गया कार्य सदैव उसकी गतिज ऊर्जा को बढ़ाता है",
-    "गतिज ऊर्जा सदैव संरक्षित रहती है"
+    "1000 kW",
+    "100 kW",
+    "10 kW",
+    "200 kW"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Concept based",
+   "approach": "Formula based",
    "keyConcept": "Work, Power & Energy",
-   "en": "Net work equals change in kinetic energy; it can increase or decrease KE.",
-   "hi": "शुद्ध कार्य गतिज ऊर्जा परिवर्तन के बराबर होता है; KE बढ़ या घट सकती है।"
+   "en": "P = F×d/t = 10000×1200/120 = 100 kW.",
+   "hi": "P = 10000×1200/120 = 100 kW है।"
   },
   "sourceExam": "Technician Gr-I",
   "sourceFile": "tech1/chapter-bse-work-energy.json",
-  "difficulty": "easy"
+  "difficulty": "medium"
  },
  {
   "id": 85,
@@ -3227,34 +3189,34 @@
   "topic": "Speed & Velocity",
   "chapter": "Speed & Velocity",
   "question": {
-   "en": "A bus travels a 6 km distance in 20 minutes to go from point A to point B. The bus travels from point B to point A in 30 minutes. What is the average speed in m/s of the bus?",
-   "hi": "एक बस बिंदु A से बिंदु B तक 6 km की दूरी 20 मिनट में तय करती है। बस बिंदु B से बिंदु A तक 30 मिनट में पहुंचती है। बस की औसत चाल m/s में कितनी है?"
+   "en": "An object is thrown vertically upwards with velocity u. Under the influence of gravity, the acceleration:",
+   "hi": "एक वस्तु को u वेग से ऊर्ध्वाधरऊपर की ओर फेंका जाता है। गुरुत्वाकर्षण के प्रभाव में, त्वरण..................।"
   },
   "options": {
    "en": [
-    "24",
-    "400",
-    "2400",
-    "4"
+    "acts in the direction of motion",
+    "acts opposite to the direction of motion",
+    "becomes zero at the highest point",
+    "increases the upward velocity"
    ],
    "hi": [
-    "24",
-    "400",
-    "2400",
-    "4"
+    "गति की दिशा में कार्य करता है",
+    "गति की दिशा के विपरीत कार्य करता है",
+    "उच्चतम बिंदु पर शून्य हो जाता है",
+    "उर्ध्वगामी वेग बढ़ाता है"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Formula based",
+   "approach": "Concept based",
    "keyConcept": "Speed & Velocity",
-   "en": "Total distance 12 km in 50 min gives 12000÷3000 = 4 m/s.",
-   "hi": "कुल दूरी 12 किमी और कुल समय 50 मिनट है, अतः औसत चाल 12000÷3000 = 4 मी/से है।"
+   "en": "Gravity acts downward, opposite to upward motion, slowing the object.",
+   "hi": "गुरुत्व नीचे की ओर, ऊपर की गति के विपरीत कार्य करता है और वस्तु को धीमा करता है।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift47.json",
-  "difficulty": "medium"
+  "sourceFile": "groupd/rrbGroupD2024_shift23.json",
+  "difficulty": "easy"
  },
  {
   "id": 88,
@@ -3264,33 +3226,33 @@
   "topic": "Syllogism & Statements",
   "chapter": "Syllogism & Statements",
   "question": {
-   "en": "A statement is given followed by two arguments. Decide which of the arguments is/are strong with respect to the statement. Statement: The Government of State A is planning to shut down all markets by 7 pm. Arguments: I. Incidents of shoplifting and attempted robberies have increased especially during night time. II. Many people get time to shop only after office hours.",
-   "hi": "एक कथन के बाद दो तर्क दिए गए हैं। तय कीजिए कि कौन-सा/से तर्क, उस कथन के संबंध में मजबूत तर्क है/हैं। कथन: राज्य A की सरकार 7 pm तक सभी बाजारों को बंद करने की योजना बना रही है। तर्क: I. उठाईगिरी और चोरी (shoplifting and attempted) के प्रयास की घटनाओं में विशेष रूप से रात के समय, में वृद्धि हुई है। II. कई लोगों को कार्य समय (office hours) के बाद ही शॉपिंग करने का समय मिल पाता है।"
+   "en": "In this question, a question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and select the most appropriate answer. Question: Among 5 students, F, A, K, E and D each having a different height, which student is the shortest? Statements: (I) A is shorter than E. K is shorter than F. (II) K is taller than A.",
+   "hi": "इस प्रश्न में, एक प्रश्न के बाद (I) और (II) क्रमांकित दो कथन दिए गए हैं। आपको यह तय करना है कि कथनों में दिया गया डेटा प्रश्न का उत्तर देने के लिए पर्याप्त है या नहीं। दोनों कथनों को पढ़िए और सबसे अधिक उपयुक्त उत्तर का चयन कीजिए। प्रश्न: 5 विद्यार्थियों, F, A, K, E और D में से प्रत्येक की लंबाई अलग-अलग है, कौन-सा विद्यार्थी सबसे छोटा है? कथन: (I) A, E से छोटा है। K, F से छोटा है। (II) K, A से लंबा है।"
   },
   "options": {
    "en": [
-    "Both I and II strengthen the statement.",
-    "I weakens while II strengthens the statement.",
-    "Both I and II weaken the statement.",
-    "II weakens while I strengthens the statement."
+    "Data in statement II alone is sufficient to answer the question while data in statement I is not",
+    "Data in statement I alone is sufficient to answer the question while data in statement II is not",
+    "Data in statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question",
+    "Data in statements I and II together are NOT sufficient to answer the question"
    ],
    "hi": [
-    "तर्क I और II दोनों कथन को मजबूत करते हैं।",
-    "तर्क I कथन को कमजोर करता है जबकि तर्क II कथन को मजबूत करता है।",
-    "तर्क I और II दोनों कथन को कमजोर करते हैं।",
-    "तर्क II कथन को कमजोर करता है जबकि तर्क I कथन को मजबूत करता है।"
+    "कथन II में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दिया गया डेटा अकेले प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन I और II में दिया गया डेटा संयुक्त रूप से (कथन I अकेले या कथन II अकेले) प्रश्न का उत्तर देने के लिए पर्याप्त है।",
+    "कथन I और II में दिया गया डेटा संयुक्त रूप से प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।"
    ]
   },
   "correctIndex": 3,
   "correctIndexHi": 3,
   "solution": {
-   "approach": "Statement and Arguments",
-   "keyConcept": "Statement and Arguments",
-   "en": "Argument I strengthens and argument II weakens the statement.",
-   "hi": "तर्क I कथन को मजबूत और तर्क II कमजोर करता है।"
+   "approach": "Key concept: Height order.",
+   "keyConcept": "Height order • General Intelligence & Reasoning",
+   "en": "D's height is unknown, so the shortest cannot be determined even together.",
+   "hi": "D की लंबाई अज्ञात है, अतः सबसे छोटा दोनों से भी तय नहीं होता।"
   },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/chapter-reas-statement.json",
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift2.json",
   "difficulty": "medium"
  },
  {
@@ -3301,34 +3263,34 @@
   "topic": "Environment Education",
   "chapter": "Environment Education",
   "question": {
-   "en": "While cleaning the school campus, students are asked to separate biodegradable waste. Which of the following should be placed in the biodegradable bin?",
-   "hi": "स्कूल कैम्पस की सफाई करते समय, विद्यार्थियों को जैव-निम्नीकरणीय अपशिष्ट को पृथक करने के लिएकहा जाता है। निम्नलिखित में से किसे जैव-निम्नीकरणीय बिन में डाला जाना चाहिए?"
+   "en": "Read the given assertion (A) and reason (R) and select the most appropriate option. (A): The onset of puberty in females occurs earlier than in males, but both attain their final height by 18–20 years of age. (R): Although puberty begins later in males, their growth spurt is more rapid than in females.",
+   "hi": "दिए गए कथन (A) और कारण (R) को पढ़ें और सबसे उपयुक्त विकल्प का चयन करें। (A): महिलाओं में यौवन की शुरुआत पुरुषों की तुलना में पहले होती है, लेकिन दोनों 18-20 वर्ष की आयु तक अपनी अंतिम ऊं चाई तक पहुंच जाते हैं। (R): यद्यपि पुरुषों में यौवन देर से शुरू होता है, लेकिन उनकी वृद्धि महिलाओं की तुलना में अधिक तीव्र होती है।"
   },
   "options": {
    "en": [
-    "Wooden pencil shavings",
-    "Polythene bag",
-    "Glass bottle",
-    "A crushed cold drink can"
+    "Both (A) and (R) are true but (R) is not the correct explanation of (A)",
+    "(A) is true but (R) is false",
+    "Both (A) and (R) are true and (R) is the correct explanation of (A)",
+    "(A) is false but (R) is true"
    ],
    "hi": [
-    "लकड़ी की पेंसिल की छीलन",
-    "पॉलीथीन बैग",
-    "कांच की बोतल",
-    "एक क्रश किया हुआ कोल्ड ड्रिंक कैन"
+    "(A) और (R) दोनों सत्य हैं लेकिन (R), (A) की सही व्याख्या नहीं है",
+    "(A) सत्य है लेकिन (R) असत्य है",
+    "(A) और (R) दोनों सत्य हैं और (R), (A) की सही व्याख्या है",
+    "(A) असत्य है लेकिन (R) सत्य है"
    ]
   },
   "correctIndex": 0,
   "correctIndexHi": 0,
   "solution": {
-   "approach": "Concept based",
-   "keyConcept": "Environment Education",
-   "en": "Wooden pencil shavings decompose naturally, so they are biodegradable.",
-   "hi": "लकड़ी की पेंसिल छीलन प्राकृतिक रूप से विघटित होती है, अतः जैव-निम्नीकरणीय है।"
+   "approach": "Assertion-reason puberty",
+   "keyConcept": "Both true; R not correct explanation",
+   "en": "Both statements are true, but male growth spurt does not explain final height age.",
+   "hi": "दोनों कथन सत्य हैं, परंतु पुरुष वृद्धि गति अंतिम ऊँचाई की आयु की व्याख्या नहीं करती।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift23.json",
-  "difficulty": "easy"
+  "sourceFile": "groupd/rrbGroupD2024_shift70.json",
+  "difficulty": "medium"
  },
  {
   "id": 90,
@@ -3338,33 +3300,33 @@
   "topic": "Mass, Weight & Density",
   "chapter": "Mass, Weight & Density",
   "question": {
-   "en": "According to Archimedes’ principle, what is the magnitude of the upward force (buoyant force)?",
-   "hi": "आर्किमिडीज के सिद्धांत के अनुसार, ऊर्ध्वगामी बल (उत्प्लावन बल) का परिमाण क्या होता है?"
+   "en": "Which of the following is NOT an application of Archimedes’ Principle?",
+   "hi": "निम्नलिखित में से कौन-सा आर्किमिडीज के सिद्धांत का अनुप्रयोग नहीं है?"
   },
   "options": {
    "en": [
-    "It is equal to the pressure exerted by the fluid.",
-    "It is equal to the volume of the fluid.",
-    "It is equal to the weight of the fluid displaced by the body.",
-    "It is equal to the weight of the immersed body."
+    "Determining the density of an irregular solid",
+    "Submarine floating and diving",
+    "Calculating buoyant force on a body in fluid",
+    "Measuring electrical resistance of a wire"
    ],
    "hi": [
-    "यह तरल द्वारा लगाए गए दाब के बराबर होता है।",
-    "यह तरल के आयतन के बराबर होता है।",
-    "यह पिंड द्वारा विस्थापित तरल के भार के बराबर होता है।",
-    "यह निमज्जित पिंड के भार के बराबर होता है।"
+    "एक अनियमित ठोस का घनत्व निर्धारित करना",
+    "पनडुब्बी का तैरना और गोता लगाना",
+    "द्रव में किसी पिंड पर उत्प्लावन बल की गणना करना",
+    "किसी तार का विद्युत प्रतिरोध मापना"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
    "approach": "Concept based",
    "keyConcept": "Mass, Weight & Density",
-   "en": "Buoyant force equals the weight of fluid displaced by the body.",
-   "hi": "उत्प्लावन बल पिंड द्वारा विस्थापित तरल के भार के बराबर होता है।"
+   "en": "Archimedes' principle deals with buoyant force, used for density and submarines, not electrical resistance.",
+   "hi": "आर्किमिडीज़ सिद्धांत उत्प्लावन बल से जुड़ा है, विद्युत प्रतिरोध से नहीं।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift38.json",
+  "sourceFile": "groupd/rrbGroupD2024_shift71.json",
   "difficulty": "easy"
  },
  {
@@ -3375,34 +3337,34 @@
   "topic": "Ratio, Percentage, Profit & Loss",
   "chapter": "Ratio, Percentage, Profit & Loss",
   "question": {
-   "en": "A wholesaler offers a scheme discount of 2% on the total purchase if the customer buys more than 100 units of a product. If the price per unit is ₹20, what is the total amount payable if the customer buys 150 units?",
-   "hi": "यदि ग्राहक किसी उत्पाद की 100 से अधिक यूनिट्स खरीदता है, तो एक थोक विक्रेता कुल खरीद पर 2% की स्कीम छूट प्रदान करता है। यदि प्रति यूनिट मूल्य ₹20 है, तो ग्राहक द्वारा 150 यूनिट्स खरीदने पर कुल देय धनराशि ज्ञात कीजिए।"
+   "en": "A family increases its monthly income by 10% but their monthly expenditure rises by 20%. If their original monthly income was ₹45,000 and monthly expenditure was ₹36,000, what is the new monthly savings after the increase?",
+   "hi": "किसी परिवार के मासिक आय में 10% की वृद्धि होती है लेकिन उनके मासिक व्यय में 20% की वृद्धि होती है। यदि उनकी मूल मासिक आय ₹45,000 थी और मासिक व्यय ₹36,000 था, तो वृद्धि के बाद नई मासिक बचत कितनी होगी?"
   },
   "options": {
    "en": [
-    "₹2,980",
-    "₹3,020",
-    "₹2,940",
-    "₹3,000"
+    "₹6,200",
+    "₹6,300",
+    "₹6,500",
+    "₹6,400"
    ],
    "hi": [
-    "₹2,980",
-    "₹3,020",
-    "₹2,940",
-    "₹3,000"
+    "₹6,200",
+    "₹6,300",
+    "₹6,500",
+    "₹6,400"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Key concept: Discount.",
-   "keyConcept": "Discount • Mathematics",
-   "en": "150×20 = ₹3000; 2% discount gives ₹2940 payable.",
-   "hi": "150×20 = ₹3000; 2% छूट के बाद ₹2940 देय है।"
+   "approach": "Convert percentages to multipliers on the base value",
+   "keyConcept": "SP/CP and successive % multipliers",
+   "en": "Using sp/cp and successive % multipliers, the correct answer is ₹6,300.",
+   "hi": "प्रतिशत गुणक का उपयोग करने पर सही उत्तर ₹6,300 है।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2025Cbt2_shift1.json",
-  "difficulty": "hard"
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift28.json",
+  "difficulty": "medium"
  },
  {
   "id": 92,
@@ -3412,34 +3374,34 @@
   "topic": "Number System & BODMAS",
   "chapter": "Number System & BODMAS",
   "question": {
-   "en": "The value of $8^2 + \\sqrt{3^2} - 2\\sqrt{36} - 11$ is",
-   "hi": "$8^2 + \\sqrt{3^2} - 2\\sqrt{36} - 11$ का मान ज्ञात कीजिए।"
+   "en": "Which of the following numbers is divisible by 5?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 5 से विभाज्य है?"
   },
   "options": {
    "en": [
-    "50",
-    "51",
-    "44",
-    "38"
+    "7132956",
+    "6567359",
+    "6175753",
+    "7048030"
    ],
    "hi": [
-    "50",
-    "51",
-    "44",
-    "38"
+    "7132956",
+    "6567359",
+    "6175753",
+    "7048030"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "approach": "Official Answer: Option C (**44**).",
-   "keyConcept": "Simplify √(b²) = b Directly Without Squaring + BODMAS Order",
-   "en": "Method 1: Term-by-Term Evaluation: 1) $8^2 = 64$, $\\sqrt{3^2} = 3$, and $2\\sqrt{36} = 2 \\times 6 = 12$.\n2) Combine left to right: $64 + 3 - 12 - 11 = \\mathbf{44}$.\n\nMethod 2: Cancel √(b²) + Group Positives & Negatives (5 sec): Sum positives $(64 + 3 = 67)$ minus sum of negatives $(12 + 11 = 23) = \\mathbf{44}$.",
-   "hi": "विधि 1: पद-दर-पद मूल्यांकन: 1) $8^2 = 64$, $\\sqrt{3^2} = 3$ तथा $2\\sqrt{36} = 2 \\times 6 = 12$।\n2) गणना: $64 + 3 - 12 - 11 = \\mathbf{44}$।\n\nविधि 2: वर्गमूल निरसन व चिह्न समूहन: धनात्मक योग (67) में से ऋणात्मक योग (23) घटाएँ $\\Rightarrow \\mathbf{44}$।"
+   "approach": "Key concept: Number System & BODMAS.",
+   "keyConcept": "Divisibility Check for 5: Apply Last-Digit / Digit-Sum / Alternating Rule First",
+   "en": "Method 1: Check Divisibility by 5: • $7048030 \\div 5 = 1409606$ (Remainder `0` ✓)\nNone of the remaining options satisfies all divisors.\n\nMethod 2: Smart Unit/Digit-Sum Elimination (`3 sec`): Eliminate wrong choices quickly using parity (even/odd), last digits (for 4/5/8), or digit sum C9=4 (for 3/9). Only **7048030** satisfies every condition!",
+   "hi": "विधि 1: 5 से पूर्ण विभाजन जाँच: • $7048030 \\div 5 = 1409606$ (शेष `0` ✓)\nअन्य तीनों विकल्प सभी शर्तों को पूरा नहीं करते।\n\nविधि 2: अंतिम अंक / अंक योग ट्रिक (`3 सेकंड`): सम-विषम, अंतिम अंक (2/4/5/8) या अंक योग C9=4 से गलत विकल्प हटाने पर केवल **7048030** बचता है!"
   },
   "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025_shift42.json",
-  "difficulty": "hard"
+  "sourceFile": "ntpcug/rrbNtpcUg2025_shift24.json",
+  "difficulty": "medium"
  },
  {
   "id": 93,
@@ -3634,34 +3596,34 @@
   "topic": "Speed & Velocity",
   "chapter": "Speed & Velocity",
   "question": {
-   "en": "An object is thrown vertically upwards with velocity u. Under the influence of gravity, the acceleration:",
-   "hi": "एक वस्तु को u वेग से ऊर्ध्वाधरऊपर की ओर फेंका जाता है। गुरुत्वाकर्षण के प्रभाव में, त्वरण..................।"
+   "en": "For a body moving in a straight line, if the distance covered from point A to point B is 10 km, then which of the following statements is true regarding the displacement of the body from point A to point B?",
+   "hi": "यदि कोई वस्तु सीधी रेखा में गति कर रही है और बिंदु A से बिंदु B तक 10 km की दूरी तय करती है, तो बिंदु A से बिंदु B तक वस्तु के विस्थापन के संबंध में निम्नलिखित में से कौन-सा कथन सत्य है?"
   },
   "options": {
    "en": [
-    "acts in the direction of motion",
-    "acts opposite to the direction of motion",
-    "becomes zero at the highest point",
-    "increases the upward velocity"
+    "The displacement is equal to 10 km.",
+    "The displacement is always zero.",
+    "The displacement must be greater than 10 km.",
+    "The displacement is always less than 10 km."
    ],
    "hi": [
-    "गति की दिशा में कार्य करता है",
-    "गति की दिशा के विपरीत कार्य करता है",
-    "उच्चतम बिंदु पर शून्य हो जाता है",
-    "उर्ध्वगामी वेग बढ़ाता है"
+    "विस्थापन 10 km के बराबर होगा",
+    "विस्थापन सदैव शून्य होगा",
+    "विस्थापन 10 km से अधिक होगा",
+    "विस्थापन हमेशा 10 km से कम होगा"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "approach": "Concept based",
+   "approach": "Formula based",
    "keyConcept": "Speed & Velocity",
-   "en": "Gravity acts downward, opposite to upward motion, slowing the object.",
-   "hi": "गुरुत्व नीचे की ओर, ऊपर की गति के विपरीत कार्य करता है और वस्तु को धीमा करता है।"
+   "en": "Moving in a straight line from A to B, displacement magnitude equals the 10 km distance covered.",
+   "hi": "A से B तक सीधी रेखा में चलने पर विस्थापन का परिमाण तय की गई 10 km दूरी के बराबर होता है।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift23.json",
-  "difficulty": "easy"
+  "sourceFile": "groupd/rrbGroupD2024_shift66.json",
+  "difficulty": "medium"
  },
  {
   "id": 99,
@@ -3671,34 +3633,34 @@
   "topic": "Analogy & Classification",
   "chapter": "Analogy & Classification",
   "question": {
-   "en": "KOJL is related to RVQS in a certain way based on the English alphabetical order. In the same way, MQLN is related to TXSU. To which of the following is OSNP related, following the same logic?",
-   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, KOJL का संबंध एक निश्चित तरीके से RVQS से है। उसी प्रकार, MQLN का संबंध TXSU से है। समान तर्क का अनुसरण करते हुए, OSNP का संबंध निम्नलिखित में से किससे है?"
+   "en": "VZNT is related to UYMS in a certain way based on the English alphabetical order. In the same way, RJKS is related to QIJR. To which of the given options is AFLM related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, एक निश्चित तर्क के अनुसार VZNT का संबंध UYMS से है। उसी तर्क के अनुसार RJKS का संबंध QIJR से है। समान तर्क का अनुसरण करते हुए AFLM का संबंध दिए गए विकल्पों में से किससे है?"
   },
   "options": {
    "en": [
-    "VZWU",
-    "ZVUW",
-    "ZVWU",
-    "VZUW"
+    "ZGML",
+    "BGMN",
+    "YDJK",
+    "ZEKL"
    ],
    "hi": [
-    "VZWU",
-    "ZVUW",
-    "ZVWU",
-    "VZUW"
+    "ZGML",
+    "BGMN",
+    "YDJK",
+    "ZEKL"
    ]
   },
   "correctIndex": 3,
   "correctIndexHi": 3,
   "solution": {
-   "approach": "Each letter +7",
-   "keyConcept": "Letter coding",
-   "en": "KOJL→RVQS shifts each letter +7; OSNP → VZUW.",
-   "hi": "KOJL→RVQS में प्रत्येक अक्षर +7 है; OSNP → VZUW।"
+   "approach": "Key concept: Letter-cluster analogy.",
+   "keyConcept": "Letter-cluster analogy • General Intelligence & Reasoning",
+   "en": "Each letter shifts by −1, so AFLM becomes ZEKL.",
+   "hi": "प्रत्येक अक्षर −1 खिसकता है, अतः AFLM से ZEKL बनता है।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift27.json",
-  "difficulty": "medium"
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt2_shift1.json",
+  "difficulty": "easy"
  },
  {
   "id": 100,
@@ -3708,33 +3670,33 @@
   "topic": "Basic Electricity",
   "chapter": "Basic Electricity",
   "question": {
-   "en": "In a domestic electric circuit, the main purpose of a FUSE is _______.",
-   "hi": "घरेलू विद्युत परिपथ में,फ्यूज (FUSE) का मुख्य उद्देश्य क्या है?"
+   "en": "A conductor has a current of 150 mA flowing through it with a resistance of 0.8 Ω. Find the potential difference across the conductor.",
+   "hi": "एक चालक में 0.8 Ω के प्रतिरोध के साथ 150 mA धारा प्रवाहित हो रही है। चालक के सिरों पर विभवान्तर ज्ञात कीजिए।"
   },
   "options": {
    "en": [
-    "To store electricity",
-    "To reduce voltage",
-    "To prevent overloading and protect appliances",
-    "To increase current"
+    "120 V",
+    "0.12 V",
+    "18.75 V",
+    "5.3 V"
    ],
    "hi": [
-    "बिजली का भंडारण करना",
-    "वोल्टता कम करना",
-    "ओवरलोडिंग रोकना और उपकरणों की सुरक्षा करना",
-    "धारा में वृद्धि करना"
+    "120 V",
+    "0.12 V",
+    "18.75 V",
+    "5.3 V"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "approach": "Concept based",
-   "keyConcept": "Basic Electricity",
-   "en": "A fuse melts and breaks the circuit when current exceeds a safe limit, preventing overloading and protecting appliances.",
-   "hi": "जब धारा सुरक्षित सीमा से अधिक होती है तो फ्यूज़ पिघलकर परिपथ तोड़ देता है, जिससे अतिभारण रुकता है और उपकरण सुरक्षित रहते हैं।"
+   "approach": "Key concept: Physics — Electricity and Magnetism.",
+   "keyConcept": "Physics — Electricity and Magnetism • General Science",
+   "en": "Correct answer: 0.12 V. Key concept: Physics — Electricity and Magnetism.",
+   "hi": "सही उत्तर: 0.12 V। मुख्य अवधारणा: Physics — Electricity and Magnetism।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift18.json",
-  "difficulty": "easy"
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-16Shift2Bilingual.json",
+  "difficulty": "medium"
  }
 ]
