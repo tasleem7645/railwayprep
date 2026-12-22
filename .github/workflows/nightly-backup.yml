@@ -1,0 +1,51 @@
+name: Nightly Backup
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nightly-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pg_dump 17 + python libs
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+          pg_dump --version
+          pip install -q google-auth google-api-python-client psycopg2-binary
+      - name: Dump + encrypt + Drive upload + retention
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          DRIVE_SA_JSON: ${{ secrets.DRIVE_SA_JSON }}
+          DRIVE_BACKUP_FOLDER_ID: ${{ secrets.DRIVE_BACKUP_FOLDER_ID }}
+        run: python3 .github/scripts/nightly_backup.py
+      - name: Sheet register refresh
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          DRIVE_SA_JSON: ${{ secrets.DRIVE_SA_JSON }}
+        run: python3 .github/scripts/sheet_refresh.py
+      - name: Telegram alert (success/fail dono)
+        if: always()
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_ADMIN_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$STATUS" = "success" ]; then
+            MSG="✅ RailwayPrep backup ho gaya. Kya hua: raat wala encrypted backup Drive me save ho gaya aur Sheet register refresh ho gaya. Tumhe kya karna hai: kuch nahi."
+          else
+            MSG="⚠️ RailwayPrep backup FAIL hua. Kya hua: raat wala backup/Sheet refresh poora nahi hua. Tumhe kya karna hai: Genie ko bolo, wo GitHub Actions log dekhkar theek karegi. Log: $RUN_URL"
+          fi
+          curl -s -X POST "https://api.telegram.org/bot$TOKEN/sendMessage" -d chat_id="$CHAT" --data-urlencode text="$MSG" > /dev/null
