@@ -1278,7 +1278,7 @@ export default function PassProModal({
                       <span className="font-black">{checkoutQuote.autoOfferCoversWalletGap ? 'Offer price payable' : 'Total payable'}</span>
                       <span className="text-base font-black">₹{effectivePrice}</span>
                     </div>
-                    <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">One-time payment · No auto-debit · Activates automatically after payment{user ? '' : ' · ₹40 wallet + ₹10 gift apply after free signup'}</p>
+                    <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">One-time payment · No auto-debit · Activates automatically after payment{user ? '' : activePlan.key === 'maha_pack_vip' ? ' · ₹40 wallet applies after free signup' : ' · ₹40 wallet + ₹10 gift apply after free signup'}</p>
                   </section>
                 )}
                 {Object.keys(planCatalog).length > 1 && (
