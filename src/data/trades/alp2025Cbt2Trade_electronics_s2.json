@@ -941,7 +941,7 @@
         "Measuring resistance directly"
       ],
       "hi": [
-        "किसी सेंसर के आउटपुट को माइक्रोकं ट्रोलर को भेजने से पहले उसकी वोल्टता को बढ़ाना",
+        "किसी सेंसर के आउटपुट को माइक्रोकंट्रोलर को भेजने से पहले उसकी वोल्टता को बढ़ाना",
         "डिजिटल सिग्नल को एनालॉग में परिवर्तित करना",
         "अवांछित आवृत्तियों को फ़िल्टर करना",
         "प्रतिरोध को प्रत्यक्ष रूप से मापना"
@@ -953,7 +953,7 @@
       "approach": "Official RRB ALP CBT-2 Part B (Electronics Mechanic) Answer Key: Option A is verified correct.",
       "keyConcept": "Electronics Mechanic Trade Theory • CEN 01/2025 CBT-2 Part B",
       "en": "Correct Answer: Option A (Enhancing the voltage of a sensor output before sending it to a microcontroller). Verified by Railway Recruitment Board official CBT-2 answer key.",
-      "hi": "सही उत्तर: विकल्प A (किसी सेंसर के आउटपुट को माइक्रोकं ट्रोलर को भेजने से पहले उसकी वोल्टता को बढ़ाना)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+      "hi": "सही उत्तर: विकल्प A (किसी सेंसर के आउटपुट को माइक्रोकंट्रोलर को भेजने से पहले उसकी वोल्टता को बढ़ाना)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
     }
   },
   {
@@ -974,7 +974,7 @@
         "Choose a relay rated for higher contact current"
       ],
       "hi": [
-        "कम कुं डली प्रतिरोध वाले रिले का चयन करना",
+        "कम कुंडली प्रतिरोध वाले रिले का चयन करना",
         "छोटे संपर्कों वाले रिले का उपयोग करना",
         "रिले स्विचन वोल्टता को कम करना",
         "उच्च संपर्क धारा रेटिंग वाले रिले का चयन करना"
@@ -1393,7 +1393,7 @@
     "topic": "Electronics Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
       "en": "While fixing a circuit board, which method is best for removing a surface-mount component without ripping or damaging the metal copper tracks?",
-      "hi": "परिपथ बोर्ड को ठीक करते समय , मेटल कॉपर ट्रैक्स को उखाड़े या क्षति पहुँचाए बिना सरफे स - माउंट कं पोनेंट को हटाने का सबसे अच्छा तरीका कौन - सा है ?"
+      "hi": "परिपथ बोर्ड को ठीक करते समय , मेटल कॉपर ट्रैक्स को उखाड़े या क्षति पहुँचाए बिना सरफे स - माउंट कंपोनेंट को हटाने का सबसे अच्छा तरीका कौन - सा है ?"
     },
     "options": {
       "en": [
@@ -1492,7 +1492,7 @@
     "topic": "Electronics Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
       "en": "A lamp circuit carries a charge of 24 coulombs in 8 seconds. What is the current in the circuit?",
-      "hi": "एक लैंप परिपथ 8 सेकं ड में 24 कू लॉम का आवेश वहन करता है। परिपथ में धारा कितनी है ?"
+      "hi": "एक लैंप परिपथ 8 सेकंड में 24 कू लॉम का आवेश वहन करता है। परिपथ में धारा कितनी है ?"
     },
     "options": {
       "en": [
@@ -1591,7 +1591,7 @@
     "topic": "Electronics Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
       "en": "During an 8051 microcontroller experiment, switches are connected to Port 1. Before reading the switch status, the program writes logic ‘1’ to the port pins. What is the purpose of this operation?",
-      "hi": "8051 माइक्रोकं ट्रोलर के एक प्रयोग के दौरान , स्विचों को पोर्ट 1 से जोड़ा जाता हैं। स्विच की स्थिति को रीड करने से पहले , प्रोग्राम , पोर्ट पिन पर लॉजिक ‘1’ राइट (write) करता है। इस प्रचालन का क्या उद्देश्य है ?"
+      "hi": "8051 माइक्रोकंट्रोलर के एक प्रयोग के दौरान , स्विचों को पोर्ट 1 से जोड़ा जाता हैं। स्विच की स्थिति को रीड करने से पहले , प्रोग्राम , पोर्ट पिन पर लॉजिक ‘1’ राइट (write) करता है। इस प्रचालन का क्या उद्देश्य है ?"
     },
     "options": {
       "en": [
@@ -2053,7 +2053,7 @@
     "topic": "Electronics Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
       "en": "Which pin on the IC-555 Timer is used to discharge the timing capacitor when it is operated as an astable multivibrator?",
-      "hi": "जब IC-555 टाइमर को अस्थायी बहुकं पित्र (Astable Multivibrator) के रूप में प्रचालित किया जाता है , तो टाइमिंग कै पेसिटर को निरावेशित करने के लिए किस पिन (Pin) का उपयोग किया जाता है ?"
+      "hi": "जब IC-555 टाइमर को अस्थायी बहुकंपित्र (Astable Multivibrator) के रूप में प्रचालित किया जाता है , तो टाइमिंग कै पेसिटर को निरावेशित करने के लिए किस पिन (Pin) का उपयोग किया जाता है ?"
     },
     "options": {
       "en": [
@@ -2152,7 +2152,7 @@
     "topic": "Electronics Mechanic Trade • CEN 01/2025 CBT-2 Part B (28 Jul 2026 Shift 2)",
     "question": {
       "en": "During hardware interfacing using the 8051 microcontroller, why are I/O ports essential?",
-      "hi": "8051 माइक्रोकं ट्रोलर का उपयोग करके हार्डवेयर इंटरफे सिंग के दौरान , I/O पोर्ट्स क्यों आवश्यक होते हैं ?"
+      "hi": "8051 माइक्रोकंट्रोलर का उपयोग करके हार्डवेयर इंटरफे सिंग के दौरान , I/O पोर्ट्स क्यों आवश्यक होते हैं ?"
     },
     "options": {
       "en": [
@@ -2162,7 +2162,7 @@
         "To store information for processing"
       ],
       "hi": [
-        "माइक्रोकं ट्रोलर की कालद आवृति बढ़ाने के लिए",
+        "माइक्रोकंट्रोलर की कालद आवृति बढ़ाने के लिए",
         "गणना करने के लिए",
         "बाह्य डिवाइसों से इंटरफे स करने के लिए",
         "प्रोसेसिंग हेतु जानकारी स्टोर करने के लिए"
