@@ -67,10 +67,12 @@ export default defineConfig({
           // keeps route-only code in lazy chunks.
           if (id.includes('node_modules')) {
             if (id.includes('@supabase/')) return 'vendor-supabase';
-            if (id.includes('lucide-react')) return 'vendor-lucide';
             if (id.includes('katex')) return 'vendor-katex';
             if (id.includes('react-dom') || id.includes('/react/')) return 'vendor-react';
-            return 'vendor-misc';
+            // lucide-react + small misc deps split naturally per route
+            // (SEO Batch 8): forcing them into upfront vendor chunks made
+            // every landing page preload icons only lazy views use.
+            return undefined;
           }
           if (id.includes('preload-helper')) return 'vendor-react';
           return undefined;

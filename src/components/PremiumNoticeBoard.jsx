@@ -82,18 +82,29 @@ export default function PremiumNoticeBoard({
   }, []);
 
   useEffect(() => {
+    // CMS slides are a nice-to-have rotation extra: defer the Supabase
+    // chunk + fetch to idle time so it never competes with first paint /
+    // LCP on slow mobile connections (SEO Batch 8 speed).
     let alive = true;
-    const t = setTimeout(() => {
+    const load = () => {
       import('../lib/supabaseClient')
         .then(({ supabase }) => fetchActiveHomepageCms(supabase))
         .then((res) => {
           if (alive && res?.customSlides?.length) setCmsSlides(res.customSlides);
         })
         .catch(() => {});
-    }, 300);
+    };
+    let idleId = null;
+    let t = null;
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(load, { timeout: 4000 });
+    } else {
+      t = setTimeout(load, 2500);
+    }
     return () => {
       alive = false;
-      clearTimeout(t);
+      if (idleId != null) window.cancelIdleCallback?.(idleId);
+      if (t != null) clearTimeout(t);
     };
   }, []);
 
@@ -213,18 +224,18 @@ export default function PremiumNoticeBoard({
     else onOpenOffer?.();
   };
 
-  const handleCta = () => {
-    if (!notice) return;
+  const handleCta = (slide = notice) => {
+    if (!slide) return;
     trackEvent('premium_notice_board_click', {
       route: baseRoute,
-      notice: notice.id,
-      action: notice.action,
+      notice: slide.id,
+      action: slide.action,
     });
-    if (notice.action === 'live') onOpenLiveTests?.();
-    else if (notice.target?.startsWith('http://') || notice.target?.startsWith('https://')) {
-      window.open(notice.target, '_blank', 'noopener,noreferrer');
+    if (slide.action === 'live') onOpenLiveTests?.();
+    else if (slide.target?.startsWith('http://') || slide.target?.startsWith('https://')) {
+      window.open(slide.target, '_blank', 'noopener,noreferrer');
     } else {
-      onNavigateTab?.(notice.target || 'mock-tests');
+      onNavigateTab?.(slide.target || 'mock-tests');
     }
   };
 
@@ -335,58 +346,76 @@ export default function PremiumNoticeBoard({
               className="hidden md:block absolute -right-4 top-1/2 -translate-y-1/2 w-28 h-28 text-white/[0.07] rotate-[-8deg] pointer-events-none"
               aria-hidden="true"
             />
-            <div key={notice.id} className={`${animateSlide ? 'rp-notice-slide ' : ''}relative z-[1] px-4 py-3 sm:px-5`}>
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white rp-keep-white">
-                  {notice.live ? (
-                    <span className="rp-notice-live-dot" aria-hidden="true" />
-                  ) : (
-                    <Megaphone className="w-3 h-3 text-[#FDBA74]" aria-hidden="true" />
-                  )}
-                  {notice.category}
-                </span>
-                <span className="text-[11.5px] sm:text-xs font-extrabold text-[#FDE68A] whitespace-nowrap tabular-nums">
-                  {notice.timeLabel}
-                </span>
-              </div>
+            {/* All slides stacked in one grid cell (SEO Batch 8): the
+                board height is always the tallest slide, so rotating
+                between the short Live slide and the long Official slide
+                never pushes the page content up/down (was CLS ~0.07 per
+                rotation). Headline/subline are clamped so a late CMS
+                slide cannot grow the board beyond the reserved height. */}
+            <div className="relative z-[1] grid">
+              {notices.map((slide, slideIdx) => {
+                const isActive = slideIdx === safeIndex;
+                return (
+                  <div
+                    key={slide.id}
+                    aria-hidden={!isActive}
+                    inert={!isActive ? true : undefined}
+                    className={`${isActive && animateSlide ? 'rp-notice-slide ' : ''}col-start-1 row-start-1 flex flex-col px-4 py-3 sm:px-5 ${isActive ? '' : 'invisible pointer-events-none'}`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white rp-keep-white">
+                        {slide.live ? (
+                          <span className="rp-notice-live-dot" aria-hidden="true" />
+                        ) : (
+                          <Megaphone className="w-3 h-3 text-[#FDBA74]" aria-hidden="true" />
+                        )}
+                        {slide.category}
+                      </span>
+                      <span className="text-[11.5px] sm:text-xs font-extrabold text-[#FDE68A] whitespace-nowrap tabular-nums">
+                        {slide.timeLabel}
+                      </span>
+                    </div>
 
-              <h2 className="mt-1.5 text-[15.5px] sm:text-lg font-black leading-snug tracking-tight text-white rp-keep-white">
-                {notice.headline}
-              </h2>
-              {notice.subline ? (
-                <p className="mt-0.5 text-[12px] sm:text-[12.5px] leading-relaxed text-slate-100 rp-keep-white">
-                  {notice.subline}
-                </p>
-              ) : null}
+                    <h2 className="mt-1.5 text-[15.5px] sm:text-lg font-black leading-snug tracking-tight text-white rp-keep-white line-clamp-3">
+                      {slide.headline}
+                    </h2>
+                    {slide.subline ? (
+                      <p className="mt-0.5 text-[12px] sm:text-[12.5px] leading-relaxed text-slate-100 rp-keep-white line-clamp-3">
+                        {slide.subline}
+                      </p>
+                    ) : null}
 
-              <div className="mt-2.5 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={handleCta}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] px-4 py-1.5 text-[12.5px] font-black text-white rp-keep-white cursor-pointer transition-colors"
-                >
-                  {notice.cta}
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-
-                {notices.length > 1 && (
-                  <div className="flex items-center gap-1.5" role="tablist" aria-label="Notices">
-                    {notices.map((n, idx) => (
+                    <div className="mt-auto pt-2.5 flex items-center justify-between gap-3">
                       <button
-                        key={n.id}
                         type="button"
-                        role="tab"
-                        aria-selected={idx === safeIndex}
-                        aria-label={`Notice ${idx + 1}: ${n.category}`}
-                        onClick={() => goTo(idx)}
-                        className={`h-2 rounded-full cursor-pointer transition-all ${
-                          idx === safeIndex ? 'w-5 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'
-                        }`}
-                      />
-                    ))}
+                        onClick={() => handleCta(slide)}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#C2410C] hover:bg-[#9A3412] px-4 py-1.5 text-[12.5px] font-black text-white rp-keep-white cursor-pointer transition-colors"
+                      >
+                        {slide.cta}
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+
+                      {notices.length > 1 && (
+                        <div className="flex items-center gap-1.5" role="tablist" aria-label="Notices">
+                          {notices.map((n, idx) => (
+                            <button
+                              key={n.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={idx === safeIndex}
+                              aria-label={`Notice ${idx + 1}: ${n.category}`}
+                              onClick={() => goTo(idx)}
+                              className={`h-2 rounded-full cursor-pointer transition-all ${
+                                idx === safeIndex ? 'w-5 bg-white' : 'w-2 bg-white/35 hover:bg-white/60'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                )}
-              </div>
+                );
+              })}
             </div>
           </section>
         )}
