@@ -2420,7 +2420,7 @@ export default function UserDashboardModal({
                   value={adminSubTab}
                   onChange={setAdminSubTab}
                   options={[
-                    { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'Payments & Approvals', desc: 'Manual UTR / activation pending', badge: String(countActionablePending(payments)) },
+                    { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'Payments & Approvals', desc: 'Razorpay · activation pending', badge: String(countActionablePending(payments)) },
                     { value: 'users', icon: Users, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: 'Users CRM', desc: 'Registered aspirants', badge: String(allProfiles.length) },
                     { value: 'reports', icon: Flag, tint: 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]', title: 'Question Error Queue', desc: 'Reported question errors', badge: `${questionReports.filter((r) => r.status === 'open').length} open` },
                   ]}
@@ -2553,7 +2553,7 @@ export default function UserDashboardModal({
                   <div>
                     <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Payments &amp; Approvals</h3>
                     <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">
-                      Razorpay payments activate automatically. Approve only manual UTR payments after verifying in your bank/UPI app, or a paid payment whose activation is pending. Incomplete checkouts need no action.
+                      Razorpay payments activate automatically. Only a paid payment whose activation is pending needs action (Activate Pass). Incomplete checkouts need no action.
                     </p>
                   </div>
 
@@ -2604,18 +2604,8 @@ export default function UserDashboardModal({
                                 onClick={() => handleVerifyPayment(p.id, true)}
                                 className="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-black text-xs cursor-pointer disabled:opacity-50"
                               >
-                                {payState.kind === 'pending_activation' ? 'Activate Pass' : 'Approve ✓'}
+                                Activate Pass
                               </button>
-                              {payState.kind === 'pending_manual' && (
-                                <button
-                                  type="button"
-                                  disabled={actionLoadingId === p.id}
-                                  onClick={() => handleVerifyPayment(p.id, false)}
-                                  className="px-3 py-2 rounded-xl bg-[#FFF1F2] dark:bg-rose-500/15 hover:bg-[#FFE4E6] text-[#BE123C] dark:text-[#FB7185] border border-rose-500/30 font-bold text-xs cursor-pointer disabled:opacity-50"
-                                >
-                                  Reject
-                                </button>
-                              )}
                             </div>
                           )}
                         </div>

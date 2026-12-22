@@ -1,9 +1,12 @@
-// Supabase Edge Function: Asynchronous Razorpay Webhook fallback (order.paid / payment.captured)
+// Supabase Edge Function: Asynchronous Razorpay Webhook fallback
+// (order.paid / payment.captured / payment.failed / refund.processed /
+// settlement.processed — enable the last two in Razorpay dashboard)
 // Deploy: supabase functions deploy razorpay-webhook --no-verify-jwt
 // Required Secrets: RAZORPAY_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { sendPassActivationEmailOnce } from '../_shared/passActivationEmail.ts';
+import { feeFieldsFromPayment, paiseToInr, recordPaymentEvent } from '../_shared/revenueLedger.ts';
 
 async function computeHmacHex(secret: string, rawBody: string): Promise<string> {
   const enc = new TextEncoder();
@@ -72,6 +75,73 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ ok: true, failed_recorded: Boolean(failedOrderId) }), { status: 200 });
     }
 
+    // Refund: record it on the payment row (status stays approved so the
+    // ledger shows Paid − Refund; Pass revocation stays a manual admin
+    // decision via Refund/Rollback). Enable refund.processed in Razorpay.
+    if (eventName === 'refund.processed' || eventName === 'refund.created') {
+      const refund = event?.payload?.refund?.entity;
+      const refundPaymentId = refund?.payment_id;
+      if (refundPaymentId) {
+        const svc = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+        await recordPaymentEvent(svc, eventName, refundPaymentId, refund);
+        const refundInr = paiseToInr(refund?.amount);
+        const { data: row } = await svc
+          .from('pass_pro_payments')
+          .select('id, refund_amount_inr')
+          .eq('utr_or_payment_id', refundPaymentId)
+          .maybeSingle();
+        if (row && refundInr != null) {
+          await svc.from('pass_pro_payments').update({
+            refund_id: refund?.id || null,
+            refund_amount_inr: Math.max(Number(row.refund_amount_inr || 0), refundInr),
+            refunded_at: refund?.created_at
+              ? new Date(Number(refund.created_at) * 1000).toISOString()
+              : new Date().toISOString(),
+          }).eq('id', row.id);
+        }
+      }
+      return new Response(JSON.stringify({ ok: true, refund_recorded: Boolean(refundPaymentId) }), { status: 200 });
+    }
+
+    // Settlement: Razorpay settled money to the bank. The entity alone does
+    // not name the payments, so reconcile via the settlement recon API
+    // (best effort) and stamp each payment row. Enable
+    // settlement.processed in the Razorpay dashboard webhook settings.
+    if (eventName === 'settlement.processed') {
+      const settlement = event?.payload?.settlement?.entity;
+      const settlementId = settlement?.id;
+      const svc = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      await recordPaymentEvent(svc, eventName, settlementId || '', settlement);
+      let stamped = 0;
+      try {
+        const keyId = Deno.env.get('RAZORPAY_KEY_ID') || '';
+        const keySecret = Deno.env.get('RAZORPAY_KEY_SECRET') || '';
+        if (settlementId && keyId && keySecret) {
+          const reconRes = await fetch(
+            `https://api.razorpay.com/v1/settlements/${settlementId}/recon?count=100`,
+            { headers: { Authorization: `Basic ${btoa(`${keyId}:${keySecret}`)}` } },
+          );
+          const recon = await reconRes.json().catch(() => null);
+          const items = Array.isArray(recon?.items) ? recon.items : [];
+          const settledAt = settlement?.created_at
+            ? new Date(Number(settlement.created_at) * 1000).toISOString()
+            : new Date().toISOString();
+          for (const item of items) {
+            if (item?.type !== 'payment' || !item?.entity_id) continue;
+            const { data: upd } = await svc.from('pass_pro_payments').update({
+              settlement_id: settlementId,
+              settlement_amount_inr: paiseToInr(item.amount),
+              settled_at: settledAt,
+              ...(paiseToInr(item.fee) != null ? { razorpay_fee_inr: paiseToInr(item.fee) } : {}),
+              ...(paiseToInr(item.tax) != null ? { razorpay_tax_inr: paiseToInr(item.tax) } : {}),
+            }).eq('utr_or_payment_id', item.entity_id).select('id');
+            if (upd?.length) stamped += upd.length;
+          }
+        }
+      } catch (_e) { /* settlement stamping is best-effort; event is recorded */ }
+      return new Response(JSON.stringify({ ok: true, settlement_recorded: Boolean(settlementId), payments_stamped: stamped }), { status: 200 });
+    }
+
     if (eventName !== 'payment.captured' && eventName !== 'order.paid') {
       return new Response(JSON.stringify({ ok: true, ignored: eventName }), { status: 200 });
     }
@@ -126,7 +196,13 @@ Deno.serve(async (req) => {
         return new Response(JSON.stringify({ ok: true, skipped: 'No matching payment row' }), { status: 200 });
       }
     }
+    await recordPaymentEvent(adminClient, eventName, paymentId, payment);
     if (existing.status === 'approved') {
+      // Heal fee/GST if the verify path activated first without them.
+      const feeFields = feeFieldsFromPayment(payment);
+      if (Object.keys(feeFields).length) {
+        await adminClient.from('pass_pro_payments').update(feeFields).eq('id', existing.id);
+      }
       return new Response(JSON.stringify({ ok: true, already_approved: true }), { status: 200 });
     }
     // Captured money activates even from expired/failed (attempt was closed
@@ -151,6 +227,7 @@ Deno.serve(async (req) => {
         utr_or_payment_id: paymentId,
         status: 'approved',
         verified_at: nowIso,
+        ...feeFieldsFromPayment(payment),
       })
       .eq('id', existing.id)
       .in('status', ['pending', 'expired', 'failed'])

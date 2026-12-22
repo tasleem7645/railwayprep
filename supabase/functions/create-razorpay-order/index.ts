@@ -236,6 +236,11 @@ Deno.serve(async (req) => {
       currency: 'INR',
       plan_key: planKey,
       wallet_used_inr: walletUsedInr,
+      // Revenue ledger: list price + coupon actually applied (incl. the
+      // automatic offer), so Paid can be reconciled later.
+      list_price_inr: plan.amountInr,
+      coupon_code: couponApplied > 0 ? rawCoupon : (autoCouponInr > 0 ? 'AUTO_OFFER' : null),
+      coupon_discount_inr: Number((couponApplied + autoCouponInr).toFixed(2)),
       payment_method: 'razorpay',
       razorpay_order_id: orderData.id,
       // Order id already starts with `order_`; store it as-is (the old

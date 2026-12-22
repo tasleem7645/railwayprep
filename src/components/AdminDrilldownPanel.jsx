@@ -30,7 +30,7 @@ const METRIC_META = {
   growth_activation: { title: 'Activated Students (1+ Test)', empty: 'No student has taken a test in this period yet.' },
   growth_paid: { title: 'Paid Pass Pro Students', empty: 'No paid students in this period yet.' },
   growth_fraud: { title: 'Fraud Signals', empty: 'All clear — no fraud signals detected.' },
-  growth_fraud_utr: { title: 'Payments With This ID', empty: 'No payments with this ID.' },
+  growth_fraud_utr: { title: 'Payments With This Payment ID', empty: 'No payments with this ID.' },
   growth_stage_goal: { title: 'Saved Target Exam Goal', empty: 'No student has saved a target exam goal in this period yet.' },
   growth_stage_attempted: { title: 'Attempted 1+ CBT Mock', empty: 'No student has attempted a mock in this period yet.' },
   growth_stage_points: { title: 'Earned Points / Streak', empty: 'No student earned points in this period yet.' },
