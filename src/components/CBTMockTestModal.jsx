@@ -80,6 +80,7 @@ export default function CBTMockTestModal({
   const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
   );
+  const [paletteView, setPaletteView] = useState('grid');
 
   useEffect(() => {
     const onResize = () => setIsDesktopViewport(window.innerWidth >= 1024);
@@ -625,18 +626,6 @@ export default function CBTMockTestModal({
   const answeredCount = Object.keys(answers).length;
   const markedOnlyCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] === undefined).length;
   const answeredAndMarkedCount = Object.keys(reviewStatus).filter(k => reviewStatus[k] && answers[k] !== undefined).length;
-  // Legend counts are mutually exclusive (TCS style): every question
-  // falls in exactly one of the five states, so they add up to the total.
-  const paletteStateCounts = questions.reduce((acc, q) => {
-    const isAnswered = answers[q.id] !== undefined;
-    const isMarked = Boolean(reviewStatus[q.id]);
-    if (isAnswered && isMarked) acc.answeredAndMarked += 1;
-    else if (isMarked) acc.markedOnly += 1;
-    else if (isAnswered) acc.answeredOnly += 1;
-    else if (visitedStatus[q.id]) acc.notAnswered += 1;
-    else acc.notVisited += 1;
-    return acc;
-  }, { answeredOnly: 0, notAnswered: 0, markedOnly: 0, notVisited: 0, answeredAndMarked: 0 });
   const unattemptedCount = Math.max(0, questions.length - answeredCount);
   const markedCount = markedOnlyCount + answeredAndMarkedCount;
   // "Review Unattempted / Marked" target inside the submit summary:
@@ -656,13 +645,6 @@ export default function CBTMockTestModal({
       ? { idx: firstMarkedIdx, label: 'Review Marked' }
       : null;
 
-  const resolvedCandidateName = (candidateName || '').trim() || 'Railway Aspirant';
-  const candidateInitials = resolvedCandidateName
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() || '')
-    .join('') || 'RA';
 
   const stemFontClass =
     fontScale <= -1
@@ -682,150 +664,189 @@ export default function CBTMockTestModal({
           ? 'text-[16.5px] sm:text-[18.5px]'
           : 'text-[14.5px] sm:text-[15.5px]';
 
-  // Authentic TCS iON 5-state palette: colour AND shape both carry the
-  // state — grey square (not visited), red point-down pentagon (not
-  // answered), green point-up pentagon (answered), purple circle
-  // (marked), purple circle + green tick (answered & marked).
-  const TCS_PENTAGON_UP = 'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)';
-  const TCS_PENTAGON_DOWN = 'polygon(18% 0%, 82% 0%, 100% 62%, 50% 100%, 0% 62%)';
-  const getPaletteState = (q) => {
-    const isAnswered = answers[q.id] !== undefined;
-    const isMarked = Boolean(reviewStatus[q.id]);
-    if (isAnswered && isMarked) return { key: 'answeredMarked', shapeClass: 'rounded-full bg-[#6B46C1]', clipPath: undefined, textClass: 'text-white rp-keep-white', tick: true };
-    if (isMarked) return { key: 'marked', shapeClass: 'rounded-full bg-[#6B46C1]', clipPath: undefined, textClass: 'text-white rp-keep-white', tick: false };
-    if (isAnswered) return { key: 'answered', shapeClass: 'bg-[#2F855A]', clipPath: TCS_PENTAGON_UP, textClass: 'text-white rp-keep-white translate-y-[2px]', tick: false };
-    if (visitedStatus[q.id]) return { key: 'notAnswered', shapeClass: 'bg-[#C53030]', clipPath: TCS_PENTAGON_DOWN, textClass: 'text-white rp-keep-white -translate-y-[2px]', tick: false };
-    return { key: 'notVisited', shapeClass: 'rounded-[4px] bg-[#EDF2F7] dark:bg-[#2A3347] border border-[#CBD5E0] dark:border-[#475569]', clipPath: undefined, textClass: 'text-[#4A5568] dark:text-[#CBD5E0]', tick: false };
+  // Clean professional palette (reference design): plain circles —
+  // blue = attempted, grey = unattempted (seen, no answer), white
+  // with grey border = unseen, pink star badge = marked for review.
+  const paletteQuestions = questions
+    .map((q, idx) => ({ q, idx }))
+    .filter(({ q }) => activeSectionFilter === 'All Sections' || q.section === activeSectionFilter);
+  const paletteAttempted = paletteQuestions.filter(({ q }) => answers[q.id] !== undefined).length;
+  const paletteVisited = Math.min(
+    paletteQuestions.length,
+    Math.max(paletteAttempted, paletteQuestions.filter(({ q }) => visitedStatus[q.id]).length)
+  );
+  const paletteUnattempted = Math.max(0, paletteVisited - paletteAttempted);
+  const paletteUnseen = Math.max(0, paletteQuestions.length - paletteVisited);
+  const paletteMarked = paletteQuestions.filter(({ q }) => reviewStatus[q.id]).length;
+  const paletteProgress = paletteQuestions.length
+    ? Math.round((paletteAttempted / paletteQuestions.length) * 100)
+    : 0;
+
+  const getQuestionStatus = (q) => {
+    if (answers[q.id] !== undefined) return 'attempted';
+    if (visitedStatus[q.id]) return 'unattempted';
+    return 'unseen';
   };
 
-  // Mini TCS shape used in the legend (same shapes as the grid).
-  const renderLegendShape = (stateKey) => {
-    const shape = {
-      answered: { className: 'bg-[#2F855A]', clipPath: TCS_PENTAGON_UP },
-      notAnswered: { className: 'bg-[#C53030]', clipPath: TCS_PENTAGON_DOWN },
-      marked: { className: 'rounded-full bg-[#6B46C1]', clipPath: undefined },
-      notVisited: { className: 'rounded-[3px] bg-[#EDF2F7] dark:bg-[#2A3347] border border-[#CBD5E0] dark:border-[#475569]', clipPath: undefined },
-      answeredMarked: { className: 'rounded-full bg-[#6B46C1]', clipPath: undefined },
-    }[stateKey];
-    return (
-      <span aria-hidden="true" className="relative w-[18px] h-[18px] shrink-0">
-        <span className={`absolute inset-0 ${shape.className}`} style={shape.clipPath ? { clipPath: shape.clipPath } : undefined} />
-        {stateKey === 'answeredMarked' && (
-          <span className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-[#2F855A] border border-white dark:border-[#141822] flex items-center justify-center">
-            <Check className="w-2 h-2 text-white stroke-[4]" />
-          </span>
-        )}
-      </span>
-    );
+  const renderStatusDot = (status) => {
+    if (status === 'marked') return <Star aria-hidden="true" className="w-4 h-4 shrink-0 fill-[#F43F5E] text-[#F43F5E]" />;
+    if (status === 'attempted') return <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-[#2F80ED] shrink-0" />;
+    if (status === 'unattempted') return <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-[#808A94] shrink-0" />;
+    return <span aria-hidden="true" className="w-3.5 h-3.5 rounded-full bg-white dark:bg-transparent border border-[#B6BEC7] shrink-0" />;
   };
 
   const availableSections = test.sections || ['All Sections'];
 
-  // Palette Inner Content Component (TCS Option 2 Final Drawer)
+  // Palette panel: Grid/List tabs, instructions, legend, section
+  // progress, counts, circles/list, submit — clean reference layout.
   const renderPaletteContent = () => (
-    <div className="flex flex-col flex-1 min-h-0 justify-between select-none">
-      <div className="overflow-y-auto overscroll-contain min-h-0 pr-0.5">
-        {/* Candidate strip (compact, TCS panel style) */}
-        <div className="flex items-center gap-2.5 pb-3 mb-3 border-b border-[#E1E9F1] dark:border-[#252B3B]">
-          <span className="w-8 h-8 rounded-md bg-[#102A43] dark:bg-[#1B2230] text-white text-[11px] font-bold flex items-center justify-center shrink-0 tracking-wide">
-            {candidateInitials}
-          </span>
-          <div className="text-xs min-w-0">
-            <div className="font-semibold text-[#102A43] dark:text-[#F8FAFC] truncate">{resolvedCandidateName}</div>
-            <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] truncate">{test.exam || 'RRB CBT Mock'}</div>
-          </div>
-        </div>
+    <div className="flex flex-col flex-1 min-h-0 select-none">
+      {/* Grid View / List View tabs */}
+      <div className="flex items-stretch border-b border-[#E5E9EE] dark:border-[#252B3B] shrink-0" role="tablist" aria-label="Question palette view">
+        {[['grid', 'Grid View'], ['list', 'List View']].map(([view, label]) => (
+          <button
+            key={view}
+            type="button"
+            role="tab"
+            aria-selected={paletteView === view}
+            onClick={() => setPaletteView(view)}
+            className={`flex-1 min-h-[44px] text-sm cursor-pointer transition-colors ${
+              paletteView === view
+                ? 'font-bold text-[#111827] dark:text-white shadow-[inset_0_-2px_0_#111827] dark:shadow-[inset_0_-2px_0_#F8FAFC]'
+                : 'font-medium text-[#8A94A6] dark:text-[#94A3B8] hover:text-[#334155] dark:hover:text-white'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setIsPaletteOpen(false)}
+          aria-label="Close question palette"
+          className="lg:hidden min-w-[40px] flex items-center justify-center text-[#64748B] dark:text-[#94A3B8] cursor-pointer"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
 
-        {/* TCS legend: plain rows, small shape + label + count */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11.5px] mb-3">
-          {[
-            ['answered', 'Answered', paletteStateCounts.answeredOnly],
-            ['notAnswered', 'Not Answered', paletteStateCounts.notAnswered],
-            ['marked', 'Marked', paletteStateCounts.markedOnly],
-            ['notVisited', 'Not Visited', paletteStateCounts.notVisited],
-            ['answeredMarked', 'Answered & Marked', paletteStateCounts.answeredAndMarked],
-          ].map(([stateKey, label, count]) => (
-            <div key={stateKey} className={`flex items-center gap-2 py-0.5 text-[#334155] dark:text-[#CBD5E0] ${stateKey === 'answeredMarked' ? 'col-span-2' : ''}`}>
-              {renderLegendShape(stateKey)}
-              <span className="flex-1 truncate">{label}</span>
-              <span className="font-semibold tabular-nums text-[#102A43] dark:text-[#F8FAFC]">{count}</span>
-            </div>
-          ))}
-        </div>
+      {/* View Instructions + Question Paper */}
+      <div className="flex items-center gap-2 py-3 border-b border-[#E5E9EE] dark:border-[#252B3B] shrink-0">
+        <button
+          type="button"
+          onClick={() => setShowInstructions(true)}
+          className="flex items-center gap-2.5 text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] cursor-pointer min-h-[40px]"
+        >
+          <Info className="w-5 h-5 shrink-0" />
+          <span>View Instructions</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowQuestionPaper(true)}
+          className="ml-auto flex items-center gap-1 text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] hover:text-[#2F80ED] cursor-pointer min-h-[40px] px-1"
+        >
+          <FileText className="w-3.5 h-3.5" />
+          <span>Paper</span>
+        </button>
+      </div>
 
-        {/* Section strip */}
-        <div className="px-2.5 py-1.5 rounded-md bg-[#EEF2F7] dark:bg-[#1B2230] text-[11px] font-semibold tracking-wide text-[#334155] dark:text-[#E2E8F0] mb-1 flex items-center justify-between">
-          <span className="truncate">SECTION : {activeSectionFilter}</span>
-          <span className="text-[#5B6B7C] dark:text-[#94A3B8] font-medium tabular-nums shrink-0 ml-1">
-            ({activeSectionFilter === 'All Sections' ? questions.length : questions.filter(q => q.section === activeSectionFilter).length} Qs)
-          </span>
-        </div>
+      {/* Legend */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 py-4 text-[13px] font-medium text-[#1F2937] dark:text-[#E2E8F0] shrink-0">
+        <span className="flex items-center gap-2.5">{renderStatusDot('marked')}Marked for Review</span>
+        <span className="flex items-center gap-2.5">{renderStatusDot('unattempted')}Unattempted</span>
+        <span className="flex items-center gap-2.5">{renderStatusDot('unseen')}Unseen</span>
+        <span className="flex items-center gap-2.5">{renderStatusDot('attempted')}Attempted</span>
+      </div>
 
-        {/* 5-Column Question Grid */}
-        <div className="grid grid-cols-5 gap-x-1 gap-y-1.5 max-h-[40dvh] sm:max-h-[48vh] overflow-y-auto overscroll-contain no-scrollbar py-2">
-          {questions.map((q, idx) => {
-            if (activeSectionFilter !== 'All Sections' && q.section !== activeSectionFilter) {
-              return null;
-            }
-            const state = getPaletteState(q);
-            const isCurrent = idx === currentIndex;
-            // Sectional-timer tests: questions outside the current
-            // section (already submitted or not yet unlocked) are faded.
-            const isLocked = sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end);
-            return (
-              <button
-                key={q.id}
-                type="button"
-                onClick={() => handleJumpToQuestion(idx)}
-                aria-current={isCurrent ? 'true' : undefined}
-                className={`relative h-11 rounded-md text-[11px] font-semibold flex items-center justify-center cursor-pointer tabular-nums hover:bg-[#EEF2F7] dark:hover:bg-[#1B2230] transition-colors ${isCurrent ? 'ring-1 ring-[#EA580C]/70' : ''} ${isLocked ? 'opacity-45 saturate-50' : ''}`}
-                title={`Question ${idx + 1} (${q.section})`}
-              >
-                {/* Small TCS shape centred in the cell (the cell itself
-                    stays transparent so shapes never touch each other). */}
-                <span aria-hidden="true" className="relative w-8 h-[30px] flex items-center justify-center">
-                  <span
-                    className={`absolute inset-0 ${state.shapeClass}`}
-                    style={state.clipPath ? { clipPath: state.clipPath } : undefined}
-                  />
-                  <span className={`relative ${state.textClass}`}>{idx + 1}</span>
-                  {state.tick && (
-                    <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#2F855A] border border-white dark:border-[#141822] flex items-center justify-center z-10">
-                      <Check className="w-2 h-2 text-white stroke-[4]" />
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
+      {/* Section name + progress */}
+      <div className="shrink-0">
+        <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
+          {activeSectionFilter === 'All Sections' ? (test.title || 'All Sections') : activeSectionFilter}
+        </div>
+        <div className="mt-2.5 h-[3px] rounded-full bg-[#E5E9EE] dark:bg-[#252B3B] overflow-hidden" aria-hidden="true">
+          <div className="h-full rounded-full bg-[#2F80ED] transition-all" style={{ width: `${paletteProgress}%` }} />
+        </div>
+        <div className="flex items-center gap-5 py-3 text-[13px] font-semibold text-[#111827] dark:text-[#F8FAFC] tabular-nums">
+          <span className="flex items-center gap-1.5">{renderStatusDot('marked')}{paletteMarked}</span>
+          <span className="flex items-center gap-1.5">{renderStatusDot('attempted')}{paletteAttempted}</span>
+          <span className="flex items-center gap-1.5">{renderStatusDot('unattempted')}{paletteUnattempted}</span>
+          <span className="flex items-center gap-1.5">{renderStatusDot('unseen')}{paletteUnseen}</span>
         </div>
       </div>
 
-      {/* Drawer Action Buttons: Paper + Instructions + Submit Test */}
-      <div className="pt-3 pb-[env(safe-area-inset-bottom)] border-t border-[#E1E9F1] dark:border-[#252B3B] mt-2 space-y-2 shrink-0 bg-white dark:bg-[#141822]">
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            onClick={() => setShowQuestionPaper(true)}
-            className="min-h-[42px] px-2 rounded-lg bg-white dark:bg-[#1B2230] hover:bg-[#EEF2F7] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Question Paper</span>
-          </button>
-          <button
-            onClick={() => setShowInstructions(true)}
-            className="min-h-[42px] px-2 rounded-lg bg-white dark:bg-[#1B2230] hover:bg-[#EEF2F7] dark:hover:bg-[#252B3B] border border-[#D7E2EE] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] font-semibold text-xs flex items-center justify-center gap-1 transition-colors cursor-pointer"
-          >
-            <Info className="w-3.5 h-3.5" />
-            <span>Instructions</span>
-          </button>
-        </div>
+      {/* Grid / List */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar">
+        {paletteView === 'grid' ? (
+          <div className="grid grid-cols-7 gap-x-1 gap-y-2.5 px-1 pb-2">
+            {paletteQuestions.map(({ q, idx }) => {
+              const status = getQuestionStatus(q);
+              const isCurrent = idx === currentIndex;
+              const isMarked = Boolean(reviewStatus[q.id]);
+              const isLocked = sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end);
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => handleJumpToQuestion(idx)}
+                  aria-current={isCurrent ? 'true' : undefined}
+                  aria-label={`Question ${idx + 1}, ${status}${isMarked ? ', marked for review' : ''}`}
+                  title={`Question ${idx + 1} (${q.section})`}
+                  className={`relative h-10 flex items-center justify-center cursor-pointer tabular-nums ${isLocked ? 'opacity-45 saturate-50' : ''}`}
+                >
+                  <span
+                    className={`relative w-[34px] h-[34px] rounded-full flex items-center justify-center text-[13px] font-semibold ${
+                      status === 'attempted'
+                        ? 'bg-[#2F80ED] text-white rp-keep-white'
+                        : status === 'unattempted'
+                          ? 'bg-[#808A94] text-white rp-keep-white'
+                          : 'bg-white dark:bg-transparent border-[1.5px] border-[#9AA5B1] dark:border-[#475569] text-[#111827] dark:text-[#E2E8F0]'
+                    } ${isCurrent ? 'ring-2 ring-[#2F80ED] ring-offset-2 ring-offset-white dark:ring-offset-[#141822]' : ''}`}
+                  >
+                    {idx + 1}
+                    {isMarked && (
+                      <Star aria-hidden="true" className="absolute -bottom-1 -right-1 w-3.5 h-3.5 fill-[#F43F5E] text-[#F43F5E] drop-shadow-[0_0_1.5px_rgba(255,255,255,0.95)]" />
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="divide-y divide-[#EEF1F4] dark:divide-[#252B3B] pb-2">
+            {paletteQuestions.map(({ q, idx }) => {
+              const status = getQuestionStatus(q);
+              const isCurrent = idx === currentIndex;
+              const isMarked = Boolean(reviewStatus[q.id]);
+              const isLocked = sectionRanges && (idx < sectionRanges[sectionIdx].start || idx > sectionRanges[sectionIdx].end);
+              return (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => handleJumpToQuestion(idx)}
+                  aria-current={isCurrent ? 'true' : undefined}
+                  className={`w-full flex items-center gap-2.5 px-2 py-2.5 text-left cursor-pointer rounded-md ${isCurrent ? 'bg-[#EEF5FE] dark:bg-[#1B2230]' : 'hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]'} ${isLocked ? 'opacity-45 saturate-50' : ''}`}
+                >
+                  <span className="w-11 shrink-0 text-sm font-bold text-[#111827] dark:text-[#F8FAFC] tabular-nums">Q.{idx + 1}</span>
+                  <span className="flex-1 min-w-0 truncate text-[13px] text-[#64748B] dark:text-[#94A3B8]">{q.section}</span>
+                  {isMarked && <Star aria-hidden="true" className="w-3.5 h-3.5 shrink-0 fill-[#F43F5E] text-[#F43F5E]" />}
+                  <span className={`shrink-0 text-xs font-semibold capitalize ${
+                    status === 'attempted' ? 'text-[#2F80ED]' : status === 'unattempted' ? 'text-[#808A94]' : 'text-[#B6BEC7] dark:text-[#64748B]'
+                  }`}>
+                    {status}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
+      {/* Submit */}
+      <div className="pt-3 pb-[env(safe-area-inset-bottom)] shrink-0 bg-white dark:bg-[#141822]">
         <button
           onClick={handleSubmitClick}
-          className="w-full min-h-[46px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full min-h-[50px] rounded-lg bg-[#7D9DAB] hover:bg-[#6E8C9A] text-white rp-keep-white font-bold text-sm tracking-[0.08em] uppercase transition-colors cursor-pointer"
         >
-          <Check className="w-4 h-4 stroke-[3]" />
-          <span>{isSectionalTest && !isLastSection ? 'Submit Section' : 'Submit Test'}</span>
+          {isSectionalTest && !isLastSection ? 'Submit Section' : 'Submit Test'}
         </button>
       </div>
     </div>
@@ -1465,18 +1486,6 @@ export default function CBTMockTestModal({
               <ChevronRight className="w-4 h-4 text-[#FB923C] shrink-0" />
             </button>
           )}
-
-          {/* Mobile Close Header */}
-          <div className="lg:hidden flex justify-between items-center pb-2.5 mb-2.5 border-b border-[#E1E9F1] dark:border-[#252B3B]">
-            <span className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Question Palette</span>
-            <button
-              onClick={() => setIsPaletteOpen(false)}
-              aria-label="Close question palette"
-              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full bg-[#EEF4FB] dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
 
           {renderPaletteContent()}
         </aside>
