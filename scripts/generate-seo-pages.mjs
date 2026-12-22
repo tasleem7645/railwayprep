@@ -2215,7 +2215,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="https://t.me/RailwayPrep_Official" rel="noopener noreferrer" style="color:#5eead4;">Daily quiz, GK capsule &amp; exam alerts on Telegram (@RailwayPrep_Official)</a> · <a href="/daily-quiz" style="color:#5eead4;">Today's Daily Quiz</a></li>
           </ul>
         </section>
-        ${faqStaticHtml(HOME_FAQS)}
+        ${faqStaticHtml(HOME_FAQS, true)}
       </article>`;
   }
 
