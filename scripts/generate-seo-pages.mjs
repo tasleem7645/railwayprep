@@ -309,9 +309,20 @@ function buildStaticNavAndFooterHtml(meta, route = {}) {
     ];
   }
 
+  // Static first-screen free-test CTA (SEO Batch 8): crawlers, AI
+  // assistants and no-JS visitors see a real free-test link at the very
+  // top instead of after ~40 nav links. Board stays separate: SSC pages
+  // link to SSC free tests, Railway pages to the Railway catalog.
+  const routeKeyLower = String(route.routeKey || '').toLowerCase();
+  const isSscStaticRoute = /^(ssc-|hi\/ssc-|tools\/ssc-)/.test(routeKeyLower);
+  const staticCta = isSscStaticRoute
+    ? { href: '/mock-tests?exam=ssc-gd', label: hi ? 'मुफ़्त SSC मॉक टेस्ट शुरू करें' : 'Start a Free SSC Mock Test' }
+    : { href: '/mock-tests', label: hi ? 'मुफ़्त मॉक टेस्ट शुरू करें' : 'Start a Free Mock Test' };
+
   return {
     header: `<header style="padding:16px 20px;border-bottom:1px solid #1e293b;background:#102A43;">
       <a href="/" style="color:#fff;font-weight:800;text-decoration:none;font-size:18px;">${escapeHtml(meta.brandName)}</a>
+      <p style="margin:12px 0 2px;"><a href="${staticCta.href}" style="display:inline-block;padding:12px 20px;border-radius:999px;background:#C24E0A;color:#ffffff;font-weight:800;font-size:15px;text-decoration:none;">${escapeHtml(staticCta.label)} →</a>${isSscStaticRoute ? '' : `<span style="color:#C3CCD4;font-size:13px;margin-left:10px;">${hi ? 'Shift 1 मुफ़्त — लॉगिन ज़रूरी नहीं' : 'Shift 1 free — no login needed'}</span>`}</p>
       <nav aria-label="Main navigation" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:12px;">
         ${navLinks.map((l) => `<a href="${l.href}" style="color:#5eead4;font-size:13px;text-decoration:none;">${escapeHtml(l.label)}</a>`).join('')}
       </nav>

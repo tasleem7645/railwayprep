@@ -320,7 +320,7 @@ export default function AiSaarthiWidget({ minimised = false, ...props }) {
           }}
           title="Tap to open • Drag/Slide anywhere or use Arrow keys to move"
           aria-label="AI Saarthi 24×7 — Open RailwayPrep AI Mentor. Drag to slide anywhere or use arrow keys to reposition."
-          className={`rp-ai-pill rp-navy-chrome rp-keep-white fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden rounded-full text-white border border-white/15 shadow-[0_10px_28px_rgba(11,30,51,0.45),0_2px_8px_rgba(11,30,51,0.35)] flex items-center select-none transition-all ${
+          className={`rp-ai-pill ${pillPos ? '' : 'rp-ai-pill-stack'} rp-navy-chrome rp-keep-white fixed bottom-[var(--rp-ai-bottom)] md:bottom-5 right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden rounded-full text-white border border-white/15 shadow-[0_10px_28px_rgba(11,30,51,0.45),0_2px_8px_rgba(11,30,51,0.35)] flex items-center select-none transition-all ${
             // Mobile: compact edge icon only, so it never covers card
             // buttons (Bug 23). Desktop keeps the full labelled pill.
             'w-[52px] h-[52px] justify-center md:w-auto md:h-auto md:min-h-[56px] md:pl-2 md:pr-4 md:py-2 md:gap-2.5'

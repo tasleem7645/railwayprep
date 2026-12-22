@@ -2668,11 +2668,29 @@ html.rp-android-app {
   position: absolute;
   top: -40%;
   bottom: -40%;
-  left: -35%;
+  left: 0;
   width: 32%;
-  transform: rotate(18deg);
+  /* Transform-only shine (SEO Batch 8): animating `left` counted as a
+     continuous layout shift on every page. */
+  transform: translateX(-140%) rotate(18deg);
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   pointer-events: none;
+}
+/* Reserve the rotating notice board height (tallest clamped slide) so
+   rotation / a late CMS slide never pushes page content (CLS). */
+.rp-notice-board-rotating { min-height: 13.75rem; }
+@media (min-width: 640px) {
+  .rp-notice-board-rotating { min-height: 11.5rem; }
+}
+/* AI Saarthi pill rises above cookie/PWA banners via transform, not a
+   changing `bottom`, so the cookie banner arriving causes no layout
+   shift. Dragged pills (inline left/top) opt out via the stack class. */
+@media (max-width: 767.98px) {
+  .rp-ai-pill-stack {
+    bottom: calc(var(--rp-bottomnav-h) + 12px) !important;
+    transform: translateY(calc(-1 * (var(--rp-cookie-h) + var(--rp-pwa-h))));
+    transition: transform 250ms ease, box-shadow 150ms ease;
+  }
 }
 .rp-notice-live-dot {
   width: 7px;
@@ -2693,8 +2711,8 @@ html.rp-android-app {
   }
 }
 @keyframes rp-notice-shine {
-  0%, 55% { left: -35%; }
-  82%, 100% { left: 115%; }
+  0%, 55% { transform: translateX(-140%) rotate(18deg); }
+  82%, 100% { transform: translateX(420%) rotate(18deg); }
 }
 @keyframes rp-notice-pulse {
   0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
