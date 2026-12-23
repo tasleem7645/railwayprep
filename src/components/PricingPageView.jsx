@@ -497,7 +497,7 @@ export default function PricingPageView({
                     </span>
                   </div>
                   <h3 className="mt-2.5 text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-                    ₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)
+                    ₹40 Signup Bonus + ₹40 Credit Per Friend Who Buys Pass Pro
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                     Claim ₹40 Study Wallet discount on signup. When a friend buys Pass Pro for ₹49 or more, you earn a ₹40 referral credit — redeem it for a free 3-month Pass, no limit. Referral Pass shows ads; paid Pass Pro removes ads.

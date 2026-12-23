@@ -2,7 +2,7 @@
  * Offline Canvas PNG Poster Generator for WhatsApp, Telegram & YouTube promotion.
  * Draws a high-contrast 1080x1080 RailwayPrep PRO New Year Offer poster with
  * personal referral code + scannable QR code (zero external network calls).
- * Public copy strictly highlights: 1 Yr + 6 Months FREE, ₹350 -> ₹99, ₹40 Signup + ₹40/Refer (max 5).
+ * Public copy strictly highlights: 1 Yr + 6 Months FREE, ₹350 -> ₹99, ₹40 Signup + free 3-month Pass per friend who buys (no limit).
  */
 import { drawQrCodeOnCanvas } from './qrCanvas.js';
 
@@ -44,7 +44,7 @@ export function buildReferralShareMessage({
       ``,
       `✅ 1 Year + 6 Months FREE (547 Days Full Access)`,
       `🔥 ₹350 cut -> Pay Only ₹49 (8,300+ CBT Mocks + 21,483+ PYQs + NCERT Notes + Solved PDFs)`,
-      `🎁 ₹40 Welcome Bonus on Free Signup + ₹40 Per Refer (Up to 5 Friends)`,
+      `🎁 ₹40 Welcome Bonus on Free Signup + Free 3-Month Pass per Friend Who Buys Pass Pro`,
       ``,
       cleanCode ? `🎟️ Invite Code: ${cleanCode}` : '',
       `👉 Join & Claim ₹40 Bonus: ${targetUrl}`,
@@ -56,7 +56,7 @@ export function buildReferralShareMessage({
   return [
     `*🚆 RailwayPrep PRO — Limited-Time New Year Offer!*`,
     ``,
-    `🎁 *₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)*`,
+    `🎁 *₹40 Signup Bonus + ₹40 Credit Per Friend Who Buys Pass Pro*`,
     `🔥 *1 Year + 6 Months FREE (18 Months)* Pass Pro: *~₹350~ -> Pay ₹49 Only*`,
     `✅ 8,300+ Official Pattern Mocks (ALP, NTPC, Group D, JE, RPF, SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post) + 21,483+ Solved PYQs + NCERT Notes`,
     ``,
@@ -180,7 +180,7 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
   ctx.fillText('Zero Auto-Debit', SIZE - 232, 536);
   ctx.textAlign = 'left';
 
-  // Two-Column Reward Cards: ₹40 Signup + ₹40 Per Refer (Up to 5 Friends)
+  // Two-Column Reward Cards: ₹40 Signup Bonus + ₹40 Credit Per Friend Who Buys Pass Pro
   const cardW = (SIZE - 112 - 24) / 2;
   drawRoundRect(ctx, 56, 636, cardW, 144, 24);
   ctx.fillStyle = '#0F2419';
@@ -208,7 +208,7 @@ export function drawReferralPosterCanvas(canvas, { refCode = '', refLink = 'http
   ctx.fillText('+₹40 / REFER', rx + 30, 694);
   ctx.fillStyle = '#E2E8F0';
   ctx.font = '700 23px system-ui, -apple-system, sans-serif';
-  ctx.fillText('Up to 5 Friends (Earn ₹240 Wallet)', rx + 30, 744);
+  ctx.fillText('No Limit — Friend Buys Pass Pro, You Get 3 Months Free', rx + 30, 744);
 
   // Bottom Referral Code + QR Strip
   drawRoundRect(ctx, 56, 812, SIZE - 112, 212, 28);

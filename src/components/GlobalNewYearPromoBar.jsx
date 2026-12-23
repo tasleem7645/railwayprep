@@ -21,7 +21,7 @@ const EXCLUDED_ROUTES = new Set([
 /**
  * Slim New Year Limited-Time Offer Banner displayed across portal pages.
  * Public copy strictly promotes: 1 Year + 6 Months FREE (18M), ₹350 -> ₹99,
- * and ₹40 Signup + ₹40/Refer (up to 5 friends) without leaking checkout floors.
+ * and ₹40 Signup Bonus + ₹40 referral credit per friend who buys Pass Pro (no limit) without leaking checkout floors.
  */
 export default function GlobalNewYearPromoBar({
   activeTab = 'home',
@@ -101,7 +101,7 @@ export default function GlobalNewYearPromoBar({
           </span>
 
           <span className="sm:hidden text-[11px] font-bold text-[#4ADE80] truncate">
-            ₹40 Signup + ₹40/Refer
+            ₹40 Signup + free 3-month Pass per friend who buys
           </span>
         </div>
 

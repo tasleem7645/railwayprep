@@ -1058,7 +1058,7 @@ export default function PassProModal({
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>90-day referral pass active. Upgrade: base ₹{payments.passProPrice}, pay ₹49 with ₹40 wallet + ₹10 gift — 18 months ad-free.</span>
+                  <span>Referral Pass active. Upgrade: base ₹{payments.passProPrice}, pay ₹49 with ₹40 wallet + ₹10 gift — 18 months ad-free.</span>
                 </div>
               )}
             </div>
@@ -1085,7 +1085,7 @@ export default function PassProModal({
                   </span>
                 </span>
                 <span className={`text-[10px] font-semibold ${activeTab === 'referral' ? 'text-white/90' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>
-                  ₹40 signup + ₹40/refer (max 5)
+                  ₹40 signup bonus + ₹40 credit per friend who buys
                 </span>
               </button>
 
@@ -1122,7 +1122,7 @@ export default function PassProModal({
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
                       <Gift className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" aria-hidden="true" />
-                      <span>₹40 Signup + ₹40 Per Refer (Up to 5 Friends)</span>
+                      <span>₹40 Signup Bonus + ₹40 Credit Per Friend Who Buys Pass Pro</span>
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white font-black text-[10px] tabular-nums">
                       {campaignActive ? `${seatsLeft} Bonus Seats Left` : 'Wallet Active'}
