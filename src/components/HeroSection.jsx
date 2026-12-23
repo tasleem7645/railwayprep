@@ -1,48 +1,107 @@
 import React, { useState } from 'react';
-import { examFromGoal, NAV_EXAMS } from './navigation/navData';
 import {
-  ArrowRight,
-  BookOpen,
   CheckCircle2,
-  ChevronRight,
-  Cog,
-  FileCheck2,
+  Sparkles,
   Play,
-  RotateCcw,
+  ArrowRight,
+  FileCheck2,
   Search,
-  Shield,
-  Target,
-  Train,
-  Wrench,
+  Trophy,
+  BookOpen,
+  MonitorPlay,
   Zap,
+  RotateCcw,
 } from 'lucide-react';
+import ProCarouselSlider from './ProCarouselSlider';
 
-// Each exam card is a real link: ALP/NTPC go to their landing pages, Group D
-// and Technician open the mock catalogue pre-filtered to that exam, and JE/RPF
-// (no dedicated test track yet) open the syllabus. onOpenExam performs the
-// same navigation inside the SPA; the href keeps crawlers, middle-click and
-// no-JS working.
-const TARGET_EXAMS = [
-  { id: 'alp', title: 'RRB ALP', sub: 'CBT 1 & 2 · Loco Pilot', icon: Train, href: '/rrb-alp', cta: 'Pattern, syllabus & mock tests' },
-  { id: 'ntpc', title: 'RRB NTPC', sub: 'Graduate & 12th level', icon: Target, href: '/rrb-ntpc', cta: 'Pattern, syllabus & mock tests' },
-  { id: 'groupd', title: 'Group D / Level-1', sub: 'CBT pattern & mocks', icon: Zap, href: '/rrb-group-d', cta: 'Pattern, syllabus & mock tests' },
-  { id: 'tech', title: 'Technician I / III', sub: 'Grade I Signal & III', icon: Wrench, href: '/rrb-technician', cta: 'Pattern, syllabus & mock tests' },
-  { id: 'je', title: 'RRB JE', sub: 'Engineering · CBT 1 & 2', icon: Cog, href: '/rrb-je', cta: 'Pattern, syllabus & practice sets' },
-  { id: 'rpf', title: 'RPF SI & Constable', sub: 'CBT pattern & practice sets', icon: Shield, href: '/rrb-rpf', cta: 'Pattern, syllabus & practice sets' },
-];
-
-const SAMPLE_QS = [
+const HERO_CAMPAIGN_SLIDES = [
   {
-    tag: 'RRB ALP Science · Physics',
-    correct: 2,
-    en: { q: 'Resistance = 20 Ω and current = 2.5 A. Find potential difference (V)?', opts: ['8 V', '22.5 V', '50 V', '40 V'], trick: 'Ohm’s Law: V = I × R = 2.5 × 20 = 50 V.' },
-    hi: { q: 'यदि किसी चालक का प्रतिरोध 20 Ω और धारा 2.5 A है, तो विभवांतर (V) क्या होगा?', opts: ['8 V', '22.5 V', '50 V', '40 V'], trick: 'ओम का नियम (V = I × R): 2.5 × 20 = 50 V।' },
+    id: 'cbt-engine',
+    image: '/images/slide-cbt-simulator.webp',
+    badge: 'TCS iON ENGINE v2.0',
+    title: '1,075+ Official Shift Mocks & Trades',
+    subtitle: 'Exact bilingual interface, -0.33 marking, and per-question speed radar.',
+    ctaLabel: 'Launch Shift-1 Free',
+    actionKey: 'start_mock',
+    statPill: 'NO LOGIN NEEDED',
   },
   {
-    tag: 'RRB NTPC Maths · Train',
-    correct: 1,
-    en: { q: 'A 150 m long train passes a pole in 10 sec. Speed in km/h?', opts: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'], trick: 'Speed = 150/10 = 15 m/s. Multiply by 18/5 → 54 km/h.' },
-    hi: { q: '150 मीटर लंबी ट्रेन एक खंभे को 10 सेकंड में पार करती है। चाल km/h में क्या है?', opts: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'], trick: 'चाल = 150/10 = 15 m/s। km/h के लिए 18/5 से गुणा करें = 54 km/h।' },
+    id: 'answer-key',
+    image: '/images/slide-answer-key.webp',
+    badge: 'PARAMEDICAL 2026 OUT',
+    title: 'Paramedical & Digialm Answer Key Rank',
+    subtitle: 'Check CEN 05/2026 Marks, 8-Dim Shift Rank, 21-RRB Cutoffs & Claim ₹10 Wallet Gift.',
+    ctaLabel: 'Check Paramedical Key',
+    actionKey: 'paramedical_key',
+    statPill: '₹10 GIFT + RANK',
+  },
+  {
+    id: 'mega-mock',
+    image: '/images/slide-mega-mock.webp',
+    badge: 'SAT–SUN LIVE EVENT',
+    title: 'All-India Weekend Live Mega Mock',
+    subtitle: 'Compete nationwide with live percentile, AIR leaderboard & 1v1 friend duels.',
+    ctaLabel: 'View Mega Mock',
+    actionKey: 'mega_mock',
+    statPill: '100% FREE AIR',
+  },
+  {
+    id: 'ncert-labs',
+    image: '/images/slide-ncert-labs.webp',
+    badge: '26 NCERT + 4 MATHS LABS',
+    title: 'Visual Science & 2-Sec Maths Studio',
+    subtitle: 'Interactive SVG physics/chemistry diagrams, bilingual notes & solved PYQ drills.',
+    ctaLabel: 'Explore Studio',
+    actionKey: 'explore_notes',
+    statPill: 'CLASS 9 & 10',
+  },
+];
+
+const HERO_SAMPLE_QUESTIONS = [
+  {
+    id: 'q-sci',
+    tag: 'RRB ALP Science • Physics',
+    en: {
+      q: 'If the resistance of a conductor is 20 Ω and current flowing is 2.5 A, what is the potential difference across its ends?',
+      options: ['8 V', '22.5 V', '50 V', '40 V'],
+      trick: 'Ohm’s Law shortcut: V = I × R = 2.5 × 20 = 50 V (2-second mental math).',
+    },
+    hi: {
+      q: 'यदि किसी चालक का प्रतिरोध 20 Ω है और उसमें 2.5 A की धारा प्रवाहित होती है, तो उसके सिरों पर विभवांतर क्या होगा?',
+      options: ['8 V', '22.5 V', '50 V', '40 V'],
+      trick: 'ओम का नियम (V = I × R): 2.5 × 20 = 50 V — सीधे दशमलव हटाकर 25 × 2 करें!',
+    },
+    correctIndex: 2,
+  },
+  {
+    id: 'q-math',
+    tag: 'RRB NTPC Maths • Train Speed',
+    en: {
+      q: 'A 150 m long train passes a pole in 10 seconds. What is its speed in km/h?',
+      options: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'],
+      trick: 'Speed = 150/10 = 15 m/s. Convert m/s → km/h by × 18/5: 15 × (18/5) = 54 km/h.',
+    },
+    hi: {
+      q: '150 मीटर लंबी एक ट्रेन एक खंभे को 10 सेकंड में पार करती है। ट्रेन की चाल km/h में क्या है?',
+      options: ['45 km/h', '54 km/h', '60 km/h', '72 km/h'],
+      trick: 'चाल = 150/10 = 15 m/s। km/h के लिए 18/5 से गुणा करें: 15 × (18/5) = 54 km/h।',
+    },
+    correctIndex: 1,
+  },
+  {
+    id: 'q-gk',
+    tag: 'RRB Group D • Railway GK',
+    en: {
+      q: 'Where is the headquarters of South Central Railway (SCR) zone located?',
+      options: ['Chennai', 'Secunderabad', 'Bilaspur', 'Hubballi'],
+      trick: 'SCR HQ = Secunderabad | SR = Chennai | SECR = Bilaspur | SWR = Hubballi.',
+    },
+    hi: {
+      q: 'दक्षिण मध्य रेलवे (SCR) ज़ोन का मुख्यालय कहाँ स्थित है?',
+      options: ['चेन्नई', 'सिकंदराबाद', 'बिलासपुर', 'हुबली'],
+      trick: 'SCR = सिकंदराबाद | SR = चेन्नई | SECR = बिलासपुर | SWR = हुबली।',
+    },
+    correctIndex: 1,
   },
 ];
 
@@ -53,257 +112,389 @@ export default function HeroSection({
   onOpenAnswerKey,
   onOpenParamedicalKey,
   onOpenTab,
-  onOpenExam,
   onOpenSearch,
-  selectedGoal = '',
-  onSelectGoal = null,
-  onNavigate = null,
   selectedLang = 'hi',
   publicStats = null,
 }) {
-  const [idx, setIdx] = useState(0);
-  const [lang, setLang] = useState(selectedLang === 'en' ? 'en' : 'hi');
-  const [picked, setPicked] = useState(null);
+  const [showcaseMode, setShowcaseMode] = useState('slides'); // 'slides' | 'live_q'
+  const [sampleIdx, setSampleIdx] = useState(0);
+  const [sampleLang, setSampleLang] = useState(selectedLang === 'en' ? 'en' : 'hi');
+  const [pickedOption, setPickedOption] = useState(null);
 
-  const item = SAMPLE_QS[idx];
-  const content = item[lang] || item.en;
+  const activeSample = HERO_SAMPLE_QUESTIONS[sampleIdx];
+  const sampleText = activeSample[sampleLang] || activeSample.en;
 
-  const openExam = (exam) => (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    if (onOpenExam) {
-      e.preventDefault();
-      onOpenExam(exam.id);
-    } else if (onOpenTab) {
-      e.preventDefault();
-      onOpenTab('mock-tests');
-    }
-    // No handler: let the href navigate normally.
+  const handleSlideAction = (actionKey) => {
+    if (actionKey === 'start_mock') onStartMock?.();
+    else if (actionKey === 'paramedical_key') (onOpenParamedicalKey || onOpenAnswerKey)?.();
+    else if (actionKey === 'answer_key') onOpenAnswerKey?.();
+    else if (actionKey === 'explore_notes') onExploreNotes?.();
+    else if (actionKey === 'mega_mock') onOpenTab?.('mock-tests');
   };
 
   return (
-    <section className="bg-[#F5F8FC]">
-      {/* Prominent answer-key announcement (no invented counts) */}
-      {(onOpenParamedicalKey || onOpenAnswerKey) && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
-          <div className="relative overflow-hidden rounded-xl bg-[#102A43] border-l-4 border-l-[#C24E0A] px-4 py-4 sm:px-6 sm:py-5 shadow-[0_2px_10px_rgba(16,42,67,0.18)]">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
-              <div className="flex-1 min-w-0">
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-[#C24E0A] text-white text-[11px] font-bold uppercase tracking-wide">
-                  <span className="relative flex h-2 w-2" aria-hidden="true">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
+    <section
+      aria-label="RailwayPrep PRO Hero Overview"
+      className="relative overflow-hidden pt-5 pb-8 sm:pt-8 sm:pb-11 border-b border-slate-800/70"
+    >
+      {/* Subtle architectural ambient glow & hairline grid depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[920px] h-[360px] rounded-full bg-gradient-to-r from-teal-500/14 via-cyan-500/8 to-amber-500/10 blur-3xl -z-10"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left Editorial Copy & Focused CTA Stack */}
+          <div className="lg:col-span-6 lg:pt-2 text-center lg:text-left">
+            {/* Compact Breaking Alert Pill + Exam Scope (Eliminates mobile redundancy) */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-3.5">
+              {(onOpenParamedicalKey || onOpenAnswerKey) && (
+                <a
+                  href="/tools/rrb-paramedical-answer-key-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      (onOpenParamedicalKey || onOpenAnswerKey)();
+                    }
+                  }}
+                  className="rp-press inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-slate-800 border border-rose-500/45 hover:border-teal-400/60 text-xs font-bold text-white shadow-sm transition-colors group"
+                >
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-rose-600 text-white rp-keep-white text-[9px] font-black uppercase tracking-wider shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    <span>KEY OUT</span>
                   </span>
-                  Answer key out
-                </span>
-                <p className="mt-2 text-[18px] sm:text-[20px] font-bold text-white leading-snug">
-                  Paramedical 2026 answer key is out
-                </p>
-                <p className="mt-1 text-[14px] sm:text-[15px] text-white/85 leading-relaxed">
-                  Check your score, expected rank and cutoff estimate in under a minute. Free, no login needed.
-                </p>
+                  <span className="text-[11px] sm:text-xs font-bold group-hover:text-teal-300 transition-colors">
+                    Paramedical 2026 + ₹10 Gift
+                  </span>
+                  <ArrowRight className="w-3 h-3 text-teal-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                </a>
+              )}
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-300 text-[11px] font-semibold">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" />
+                <span>ALP • NTPC • Group D • Tech</span>
               </div>
-              <button
-                type="button"
-                onClick={() => (onOpenParamedicalKey || onOpenAnswerKey)()}
-                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-lg bg-[#C24E0A] hover:bg-[#B34A08] text-white text-[16px] font-bold cursor-pointer after:absolute after:inset-0 after:content-['']"
-              >
-                <FileCheck2 className="w-5 h-5" aria-hidden="true" />
-                Check Answer Key
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
             </div>
-          </div>
-        </div>
-      )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[12px] text-[#68707A] mb-3">
-          <span>Home</span>
-          <ChevronRight className="w-3 h-3" aria-hidden="true" />
-          <span className="text-[#1C2733] font-medium">Railway Exams 2026</span>
-        </nav>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#EAF1F8] text-[#33506E] text-[12.5px] font-semibold">
-              <span className="w-2 h-2 rounded-full bg-[#C24E0A]" aria-hidden="true" />
-              Our Goal: Your RRB Selection
-            </span>
-            <h1 className="mt-4 text-[32px] sm:text-[42px] lg:text-[48px] font-extrabold text-[#102A43] leading-[1.12] tracking-tight">
-              Crack Your Railway Exam with Smart Practice
+            <h1 className="font-display text-[2.05rem] sm:text-[2.7rem] lg:text-[3.3rem] font-extrabold text-white tracking-[-0.025em] leading-[1.06]">
+              Train on India&apos;s Sharpest{' '}
+              <span className="text-teal-400">Railway CBT Simulator</span>
             </h1>
-            <p className="mt-3 text-[15.5px] sm:text-[17px] text-[#4A5A6A] leading-relaxed max-w-xl">
-              Attempt full-length, exam-accurate mock tests in Hindi and English with instant
-              solutions and All-India rank analysis.
+
+            <p className="mt-3 sm:mt-3.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              1,075+ bilingual exam-pattern mock tests, instant Digialm answer key rank checks, and NCERT science + 2-second maths labs — built for zero-lag mobile prep.
             </p>
 
-            {(() => {
-              const exam = examFromGoal(selectedGoal);
-              return (
-                <>
+            {/* Focused Primary + Secondary CTA Pair (CTA.gallery hierarchy) */}
+            <div className="mt-5 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={onStartMock}
+                className="rp-cta-primary w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              >
+                <Play className="w-4 h-4 fill-slate-950 text-slate-950 shrink-0" />
+                <span>Start Shift-1 Free Mock</span>
+                <span className="text-[10px] bg-slate-950/15 text-slate-950 font-black px-2 py-0.5 rounded-full">
+                  NO LOGIN
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onExploreNotes}
+                className="rp-press w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-teal-500/60 text-slate-100 font-bold text-sm sm:text-[15px] flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
+              >
+                <BookOpen className="w-4 h-4 text-teal-400 shrink-0" />
+                <span>Maths &amp; NCERT Labs</span>
+                <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+              </button>
+            </div>
+
+            {/* Compact Single-Row Utility Pills */}
+            <div className="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              {onOpenAnswerKey && (
+                <a
+                  href="/tools/rrb-answer-key-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onOpenAnswerKey();
+                    }
+                  }}
+                  className="rp-press inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/75 hover:bg-slate-800 border border-slate-800 hover:border-teal-500/50 text-slate-200 text-xs font-semibold cursor-pointer touch-manipulation"
+                >
+                  <FileCheck2 className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+                  <span>All RRB Answer Keys</span>
+                  <span className="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-300 text-[10px] font-mono font-bold">
+                    URL/HTML
+                  </span>
+                </a>
+              )}
+
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  className="rp-press inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-900/60 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 text-xs font-semibold cursor-pointer touch-manipulation"
+                >
+                  <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span>Search Exams</span>
+                  <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-slate-800 text-[10px] font-mono text-slate-400">
+                    ⌘K
+                  </kbd>
+                </button>
+              )}
+            </div>
+
+            {/* Micro Trust Signals */}
+            <div className="mt-4 sm:mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1.5 text-[11px] sm:text-xs text-slate-400">
+              <span className="flex items-center gap-1.5 font-medium text-slate-300">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> Instant Free Demo
+              </span>
+              <span className="flex items-center gap-1.5 font-medium text-slate-300">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> हिंदी + English Switch
+              </span>
+              <span className="flex items-center gap-1.5 font-medium text-slate-300">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-400 shrink-0" /> TCS Pattern (-0.33)
+              </span>
+            </div>
+          </div>
+
+          {/* Right Interactive Showcase: 4-Slide Visual Carousel OR Live 1-Click CBT Challenge */}
+          <div className="lg:col-span-6">
+            <div className="rp-card-editorial rounded-3xl border border-slate-800/90 bg-slate-900/80 p-2.5 sm:p-3.5">
+              {/* Interactive Segmented Mode Switcher */}
+              <div className="flex items-center justify-between gap-2 mb-2.5 px-0.5">
+                <div className="inline-flex p-1 rounded-xl bg-slate-950/90 border border-slate-800">
                   <button
                     type="button"
-                    onClick={() => {
-                      if (onNavigate) {
-                        onNavigate(exam.testSearch
-                          ? { tab: 'mock-tests', search: exam.testSearch, examId: exam.id }
-                          : { tab: exam.landing, examId: exam.id });
-                      } else {
-                        onStartMock?.();
-                      }
-                    }}
-                    className="mt-5 w-full sm:w-auto min-h-[54px] px-8 rounded-2xl bg-[#C24E0A] hover:bg-[#B34A08] shadow-[0_6px_18px_rgba(194,78,10,0.28)] text-white text-[16.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors touch-manipulation"
+                    onClick={() => setShowcaseMode('slides')}
+                    className={`rp-press min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
+                      showcaseMode === 'slides'
+                        ? 'bg-teal-500 text-slate-950 shadow-sm'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
                   >
-                    Start Practising Free
-                    <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                    <MonitorPlay className="w-3.5 h-3.5" />
+                    <span>Highlights</span>
                   </button>
-                  <p className="mt-3.5 text-[13.5px] sm:text-[14px] text-[#5B6570] tabular-nums">
-                    8,300+ Mock Tests · 21,483+ PYQs · No login needed
-                  </p>
-                  <div
-                    className="mt-5 flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                    role="group"
-                    aria-label="Choose your exam"
+                  <button
+                    type="button"
+                    onClick={() => setShowcaseMode('live_q')}
+                    className={`rp-press min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer touch-manipulation ${
+                      showcaseMode === 'live_q'
+                        ? 'bg-teal-500 text-slate-950 shadow-sm'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
                   >
-                    {NAV_EXAMS.map((e) => {
-                      const active = e.id === exam.id;
-                      const short = { ntpc: 'NTPC', alp: 'ALP', groupd: 'Group D', rpf: 'RPF', technician: 'Technician', je: 'JE' }[e.id] || e.label;
-                      return (
+                    <Zap className="w-3.5 h-3.5" />
+                    <span>Try 1 Live CBT Q</span>
+                  </button>
+                </div>
+
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                  <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                  <span>{showcaseMode === 'slides' ? '4 Core Modules' : 'Instant Trick Demo'}</span>
+                </span>
+              </div>
+
+              {showcaseMode === 'slides' ? (
+                <ProCarouselSlider
+                  variant="hero"
+                  items={HERO_CAMPAIGN_SLIDES}
+                  autoPlayMs={5500}
+                  ariaLabel="RailwayPrep PRO Key Features Slideshow"
+                  renderItem={(slide, idx) => (
+                    <div className="rp-keep-dark relative rounded-2xl overflow-hidden border border-slate-800 bg-[#0B1120] aspect-[16/10] sm:aspect-video">
+                      <img
+                        src={slide.image}
+                        alt={slide.title}
+                        width="1200"
+                        height="670"
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
+                        decoding={idx === 0 ? 'sync' : 'async'}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#070B18] via-[#070B18]/45 to-transparent pointer-events-none" />
+
+                      {/* Top Pill */}
+                      <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/15 text-teal-300 text-[10px] font-bold tracking-wider uppercase">
+                          {slide.badge}
+                        </span>
+                        <span className="px-2.5 py-1 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-400/35 text-amber-300 text-[10px] font-bold">
+                          {slide.statPill}
+                        </span>
+                      </div>
+
+                      {/* Bottom Caption & CTA (no awkward mid-sentence 1-line clipping) */}
+                      <div className="absolute bottom-2.5 left-2.5 right-2.5 rounded-xl bg-slate-950/88 backdrop-blur-md border border-white/12 p-2.5 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <h2 className="font-display text-sm sm:text-base font-bold text-white leading-tight truncate">
+                            {slide.title}
+                          </h2>
+                          <p className="text-[11px] text-slate-300 line-clamp-2 leading-snug mt-0.5">
+                            {slide.subtitle}
+                          </p>
+                        </div>
                         <button
-                          key={e.id}
                           type="button"
-                          aria-pressed={active}
-                          onClick={() => onSelectGoal?.(e.goal)}
-                          className={`shrink-0 min-h-[44px] px-5 rounded-full text-[14.5px] font-semibold cursor-pointer transition-colors touch-manipulation ${
-                            active
-                              ? 'bg-[#102A43] text-white shadow-[0_4px_12px_rgba(16,42,67,0.25)]'
-                              : 'bg-white text-[#33506E] border border-[#D7E3EF] hover:border-[#102A43]'
+                          onClick={() => handleSlideAction(slide.actionKey)}
+                          className="rp-press min-h-[38px] px-3.5 py-1.5 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 shrink-0 cursor-pointer touch-manipulation"
+                        >
+                          <span>{slide.ctaLabel}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                />
+              ) : (
+                /* Interactive Bilingual Micro-CBT Simulator */
+                <div className="rounded-2xl border border-slate-800 bg-slate-950/85 p-4 sm:p-5 flex flex-col justify-between min-h-[275px] sm:min-h-[310px]">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-[11px] font-bold text-teal-300 bg-teal-500/10 border border-teal-500/25 px-2.5 py-0.5 rounded-full">
+                        {activeSample.tag}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setSampleLang((l) => (l === 'hi' ? 'en' : 'hi'))}
+                          className="rp-press min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] font-bold text-slate-200 hover:border-teal-500/50 cursor-pointer touch-manipulation"
+                        >
+                          {sampleLang === 'hi' ? 'EN में देखें' : 'हिं में देखें'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPickedOption(null);
+                            setSampleIdx((i) => (i + 1) % HERO_SAMPLE_QUESTIONS.length);
+                          }}
+                          className="rp-press min-w-[38px] min-h-[38px] p-1.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-teal-300 flex items-center justify-center cursor-pointer touch-manipulation"
+                          title="Next sample question"
+                          aria-label="Next sample question"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <p className="text-xs sm:text-sm font-semibold text-white leading-relaxed mb-3.5">
+                      Q{sampleIdx + 1}. {sampleText.q}
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      {sampleText.options.map((opt, oIdx) => {
+                        const isPicked = pickedOption === oIdx;
+                        const isCorrect = oIdx === activeSample.correctIndex;
+                        const revealed = pickedOption !== null;
+                        let cls = 'bg-slate-900 border-slate-800 text-slate-200 hover:border-teal-500/50';
+                        if (revealed) {
+                          if (isCorrect) cls = 'bg-emerald-500/15 border-emerald-500/60 text-emerald-300 font-bold';
+                          else if (isPicked) cls = 'bg-rose-500/15 border-rose-500/60 text-rose-300';
+                          else cls = 'bg-slate-900/50 border-slate-800/70 text-slate-400';
+                        }
+                        return (
+                          <button
+                            key={opt}
+                            type="button"
+                            onClick={() => setPickedOption(oIdx)}
+                            className={`rp-press min-h-[40px] px-3 py-2 rounded-xl border text-left text-xs flex items-center gap-2 cursor-pointer touch-manipulation ${cls}`}
+                          >
+                            <span className="w-5 h-5 rounded-md bg-slate-800/90 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
+                              {String.fromCharCode(65 + oIdx)}
+                            </span>
+                            <span className="truncate">{opt}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    {pickedOption === null ? (
+                      <span className="text-[11px] text-slate-400">
+                        Tap an option to test instant +1 / -0.33 grading &amp; 2-sec trick.
+                      </span>
+                    ) : (
+                      <div className="text-[11px] leading-snug">
+                        <span
+                          className={`font-bold mr-1.5 ${
+                            pickedOption === activeSample.correctIndex ? 'text-emerald-400' : 'text-rose-400'
                           }`}
                         >
-                          {short}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </>
-              );
-            })()}
-
-            {onOpenSearch && (
-              <button
-                type="button"
-                onClick={onOpenSearch}
-                className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#1D6FB8] hover:underline cursor-pointer"
-              >
-                <Search className="w-4 h-4" aria-hidden="true" />
-                Search exams &amp; tests
-              </button>
-            )}
-
-            <ul className="mt-3.5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-[#3D4A57]">
-              <li className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" aria-hidden="true" /> TCS iON exam pattern
-              </li>
-              <li className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" aria-hidden="true" /> हिंदी + English
-              </li>
-              <li className="flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" aria-hidden="true" /> Instant result &amp; solutions
-              </li>
-            </ul>
-          </div>
-
-          {/* Live sample question */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E3EAF2] shadow-[0_8px_28px_rgba(16,42,67,0.08)] p-5 sm:p-6">
-            <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#DFE3E8]">
-              <div>
-                <h2 className="text-[16px] font-semibold text-[#1C2733]">Try a sample question</h2>
-                <p className="text-[12px] text-[#68707A]">{item.tag}</p>
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-                  className="min-h-[44px] min-w-[44px] px-2 py-1 rounded-md bg-white border border-[#DFE3E8] text-[12px] font-semibold text-[#1C2733] hover:border-[#C3CCD4] cursor-pointer"
-                >
-                  {lang === 'hi' ? 'EN' : 'हिंदी'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setPicked(null); setIdx((i) => (i + 1) % SAMPLE_QS.length); }}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#3D4A57] hover:border-[#C3CCD4] cursor-pointer"
-                  aria-label="Next question"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <p className="text-[15px] font-medium text-[#1C2733] leading-relaxed mb-3">
-              Q{idx + 1}. {content.q}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {content.opts.map((opt, oIdx) => {
-                const isCorrect = oIdx === item.correct;
-                let cls = 'bg-white hover:bg-[#F7F8FA] border-[#DFE3E8] text-[#1C2733]';
-                if (picked !== null) {
-                  if (isCorrect) cls = 'bg-[#EEF6F1] border-[#1E7A46] text-[#14532D] font-semibold';
-                  else if (picked === oIdx) cls = 'bg-[#FDF0EE] border-[#C0392B] text-[#7B241C]';
-                  else cls = 'bg-white border-[#DFE3E8] text-[#68707A]';
-                }
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setPicked(oIdx)}
-                    aria-pressed={picked === oIdx}
-                    className={`flex items-center gap-2 px-3.5 py-2.5 min-h-[44px] rounded-md border text-[15px] text-left cursor-pointer ${cls}`}
-                  >
-                    <span className="text-[12px] font-semibold text-[#68707A]">{'ABCD'[oIdx]}.</span>
-                    <span className="flex-1">{opt}</span>
-                    {picked !== null && isCorrect && (
-                      <CheckCircle2 className="w-4 h-4 text-[#1E7A46] shrink-0" aria-hidden="true" />
+                          {pickedOption === activeSample.correctIndex ? '+1.00 Correct!' : '-0.33 Wrong.'}
+                        </span>
+                        <span className="text-slate-300">{sampleText.trick}</span>
+                      </div>
                     )}
-                  </button>
-                );
-              })}
+                    <button
+                      type="button"
+                      onClick={onStartMock}
+                      className="rp-cta-primary min-h-[40px] px-3.5 py-2 rounded-lg bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer flex items-center justify-center gap-1 touch-manipulation"
+                    >
+                      <span>Full 75-Q CBT</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-
-            {picked !== null && (
-              <p className="mt-3 px-3 py-2 rounded-md bg-[#F7F8FA] border border-[#DFE3E8] text-[12.5px] text-[#3D4A57] leading-relaxed">
-                <span className="font-semibold text-[#1C2733]">
-                  {picked === item.correct ? 'Correct. ' : 'Not quite. '}
-                </span>
-                {content.trick}
-              </p>
-            )}
           </div>
         </div>
 
-        {/* Exam cards */}
-        <h2 className="mt-8 mb-3 text-[20px] sm:text-[22px] font-bold text-[#102A43]">Choose your exam</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
-          {TARGET_EXAMS.map((exam) => {
-            const Icon = exam.icon;
-            return (
-              <a
-                key={exam.id}
-                href={exam.href}
-                onClick={openExam(exam)}
-                className="block bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 text-left cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow"
-              >
-                <Icon className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
-                <span className="mt-2 block text-[15px] font-semibold text-[#1C2733] leading-snug">
-                  {exam.title}
-                </span>
-                <span className="mt-0.5 block text-[12px] text-[#68707A] leading-snug">{exam.sub}</span>
-                <span className="mt-2 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1D6FB8]">
-                  {exam.cta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </a>
-            );
-          })}
+        {/* Architectural Bento Metrics Strip (Tabular Numbers) */}
+        <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
+            <div>
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">1,075+</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Official CBT Mocks &amp; Trades</div>
+            </div>
+            <span className="w-9 h-9 rounded-xl bg-teal-500/12 border border-teal-500/25 text-teal-400 flex items-center justify-center shrink-0">
+              <Play className="w-4 h-4" />
+            </span>
+          </div>
+
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
+            <div>
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-teal-400 tabular-nums tracking-tight">21,483+</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Solved Bilingual PYQs</div>
+            </div>
+            <span className="w-9 h-9 rounded-xl bg-sky-500/12 border border-sky-500/25 text-sky-400 flex items-center justify-center shrink-0">
+              <Search className="w-4 h-4" />
+            </span>
+          </div>
+
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
+            <div>
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-amber-400 tabular-nums tracking-tight">26 + 4</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">NCERT &amp; Maths Visual Labs</div>
+            </div>
+            <span className="w-9 h-9 rounded-xl bg-amber-500/12 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4" />
+            </span>
+          </div>
+
+          <div className="rp-card-editorial p-3.5 sm:p-4 rounded-2xl bg-slate-900/70 border border-slate-800/90 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums tracking-tight">
+                {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
+                  ? `${publicStats.test_attempts + publicStats.parsed_scorecards}+`
+                  : '₹0 Free'}
+              </div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5 min-h-[2rem] sm:min-h-0 leading-snug">
+                {publicStats && (publicStats.test_attempts + publicStats.parsed_scorecards) > 0
+                  ? 'Mocks & Scorecards Check'
+                  : 'Shift-1 Papers & Daily Quiz'}
+              </div>
+            </div>
+            <span className="w-9 h-9 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
+              <Trophy className="w-4 h-4" />
+            </span>
+          </div>
         </div>
       </div>
     </section>
