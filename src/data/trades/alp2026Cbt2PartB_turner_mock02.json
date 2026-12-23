@@ -1,0 +1,2552 @@
+[
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Grinding a lathe tool, the tool rest should be adjusted:",
+      "hi": "लेथ टूल ग्राइंड करते समय टूल रेस्ट समायोजित होना चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Touching wheel tightly",
+        "Close to grinding wheel with small gap",
+        "Removed completely",
+        "Far from wheel for safety always"
+      ],
+      "hi": [
+        "पहिए कसकर छूता",
+        "छोटा अंतराल सहित ग्राइंडिंग पहिए पास",
+        "पूरी तरह हटाया",
+        "सुरक्षा हेतु हमेशा पहिए दूर"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Small gap prevents tool jamming between rest and wheel.",
+      "hi": "छोटा अंतराल टूल रेस्ट-पहिए बीच फँसना रोकता है।"
+    }
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Tool life decreases sharply when:",
+      "hi": "टूल जीवन तेज़ घटता है जब:"
+    },
+    "options": {
+      "en": [
+        "Cutting speed is increased excessively",
+        "Coolant is applied properly",
+        "Feed is reduced slightly",
+        "Tool is sharp"
+      ],
+      "hi": [
+        "कटिंग गति अत्यधिक बढ़ाई जाती है",
+        "कूलेंट सही लगाया जाता है",
+        "फीड हल्का घटाया जाता है",
+        "टूल तेज़ होता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Taylor tool life is most sensitive to cutting speed.",
+      "hi": "टेलर टूल जीवन कटिंग गति प्रति सर्वाधिक संवेदनशील है।"
+    }
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Side cutting edge angle mainly affects:",
+      "hi": "साइड कटिंग एज कोण मुख्यतः प्रभावित करता है:"
+    },
+    "options": {
+      "en": [
+        "Chip thickness and direction of cutting force",
+        "Tool shank material",
+        "Workpiece hardness",
+        "Lathe spindle speed"
+      ],
+      "hi": [
+        "चिप मोटाई व कटिंग बल दिशा",
+        "टूल शैंक पदार्थ",
+        "वर्कपीस कठोरता",
+        "लेथ स्पिंडल गति"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Lead angle changes uncut chip thickness and force components.",
+      "hi": "लीड कोण अकट चिप मोटाई व बल घटक बदलता है।"
+    }
+  },
+  {
+    "id": 4,
+    "shiftQuestionNo": 4,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Apron of lathe carriage contains:",
+      "hi": "लेथ कैरिज एप्रन में होता है:"
+    },
+    "options": {
+      "en": [
+        "Feed mechanism, half nut and carriage handwheel controls",
+        "Tailstock barrel",
+        "Chuck mounting flange",
+        "Headstock gears only"
+      ],
+      "hi": [
+        "फीड तंत्र, हाफ नट व कैरिज हैंडव्हील नियंत्रण",
+        "टेलस्टॉक बैरल",
+        "चक माउंटिंग फ्लैंज",
+        "केवल हेडस्टॉक गियर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Apron houses feed engagement and half-nut lever.",
+      "hi": "एप्रन फीड एंगेजमेंट व हाफ-नट लीवर रखता है।"
+    }
+  },
+  {
+    "id": 5,
+    "shiftQuestionNo": 5,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "CNC Machining • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "CNC Machining",
+    "question": {
+      "en": "M08 code generally switches:",
+      "hi": "M08 कोड सामान्यतः चालू करता है:"
+    },
+    "options": {
+      "en": [
+        "Coolant on",
+        "Coolant off",
+        "Tool change",
+        "Spindle reverse"
+      ],
+      "hi": [
+        "कूलेंट चालू",
+        "कूलेंट बंद",
+        "टूल परिवर्तन",
+        "स्पिंडल उल्टा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "CNC Machining",
+      "keyConcept": "CNC Machining • Turner",
+      "en": "M08 coolant on, M09 coolant off.",
+      "hi": "M08 कूलेंट चालू, M09 कूलेंट बंद।"
+    }
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Sine bar 100 mm long raised by slip gauges 50 mm gives angle:",
+      "hi": "100 mm साइन बार 50 mm स्लिप गेज उठाने पर कोण देता है:"
+    },
+    "options": {
+      "en": [
+        "15 degrees",
+        "45 degrees",
+        "30 degrees",
+        "60 degrees"
+      ],
+      "hi": [
+        "15 डिग्री",
+        "45 डिग्री",
+        "30 डिग्री",
+        "60 डिग्री"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Turner",
+      "en": "sinθ = 50/100 = 0.5, θ = 30°.",
+      "hi": "sinθ = 50/100 = 0.5, θ = 30°।"
+    }
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Threading • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Threading",
+    "question": {
+      "en": "Square thread is mainly used for:",
+      "hi": "वर्ग थ्रेड मुख्यतः उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Pipe sealing joints",
+        "Fastening only like bolt",
+        "Power transmission with high efficiency (screw jack/vice)",
+        "Decorative purpose"
+      ],
+      "hi": [
+        "पाइप सीलिंग जोड़ हेतु",
+        "केवल बोल्ट बंधन हेतु",
+        "उच्च दक्षता शक्ति संचरण (स्क्रू जैक/वाइस) हेतु",
+        "सजावटी उद्देश्य हेतु"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Threading",
+      "keyConcept": "Threading • Turner",
+      "en": "Square thread has low friction for power screws.",
+      "hi": "वर्ग थ्रेड शक्ति स्क्रू हेतु कम घर्षण रखता है।"
+    }
+  },
+  {
+    "id": 8,
+    "shiftQuestionNo": 8,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Tailstock offset for taper: big dia 50 mm, small dia 46 mm, length 200 mm. Offset is:",
+      "hi": "टेपर हेतु टेलस्टॉक ऑफसेट: बड़ा व्यास 50 mm, छोटा 46 mm, लंबाई 200 mm। ऑफसेट है:"
+    },
+    "options": {
+      "en": [
+        "1 mm",
+        "4 mm",
+        "2 mm",
+        "8 mm"
+      ],
+      "hi": [
+        "1 mm",
+        "4 mm",
+        "2 mm",
+        "8 mm"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Turner",
+      "en": "Offset = (D−d)/2 = (50−46)/2 = 2 mm for full length taper.",
+      "hi": "पूर्ण लंबाई टेपर हेतु ऑफसेट = (D−d)/2 = (50−46)/2 = 2 mm।"
+    }
+  },
+  {
+    "id": 9,
+    "shiftQuestionNo": 9,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "In drawing, 4×Ø10 indicates:",
+      "hi": "ड्रॉइंग में 4×Ø10 दर्शाता है:"
+    },
+    "options": {
+      "en": [
+        "Radius 10 mm four places only",
+        "One hole 40 mm diameter",
+        "Four holes of 10 mm diameter",
+        "Four threads M10"
+      ],
+      "hi": [
+        "केवल चार स्थान त्रिज्या 10 mm",
+        "एक छेद 40 mm व्यास",
+        "10 mm व्यास चार छेद",
+        "चार थ्रेड M10"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Turner",
+      "en": "Number × diameter repeats identical holes.",
+      "hi": "संख्या × व्यास समान छेद दोहराता है।"
+    }
+  },
+  {
+    "id": 10,
+    "shiftQuestionNo": 10,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Tool signature/ASA system specifies tool angles in order starting with:",
+      "hi": "टूल सिग्नेचर/ASA प्रणाली टूल कोण क्रम शुरू करती है:"
+    },
+    "options": {
+      "en": [
+        "Side relief angle",
+        "Nose radius",
+        "Back rake angle",
+        "End cutting edge angle"
+      ],
+      "hi": [
+        "साइड रिलीफ कोण से",
+        "नोज़ त्रिज्या से",
+        "बैक रेक कोण से",
+        "एंड कटिंग एज कोण से"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "ASA signature: back rake, side rake, end relief, side relief, end cutting edge, side cutting edge, nose radius.",
+      "hi": "ASA सिग्नेचर: बैक रेक, साइड रेक, एंड रिलीफ, साइड रिलीफ, एंड कटिंग एज, साइड कटिंग एज, नोज़ त्रिज्या।"
+    }
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Boring operation on lathe enlarges:",
+      "hi": "लेथ बोरिंग ऑपरेशन बड़ा करता है:"
+    },
+    "options": {
+      "en": [
+        "Existing hole to accurate diameter/finish",
+        "External diameter of shaft",
+        "Thread pitch of bolt",
+        "Length of workpiece"
+      ],
+      "hi": [
+        "विद्यमान छेद सटीक व्यास/फिनिश तक",
+        "शाफ्ट बाहरी व्यास",
+        "बोल्ट थ्रेड पिच",
+        "वर्कपीस लंबाई"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Single-point boring tool machines internal cylindrical surface.",
+      "hi": "सिंगल-पॉइंट बोरिंग टूल आंतरिक बेलनाकार सतह मशीन करता है।"
+    }
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Discontinuous chips are typical of:",
+      "hi": "असतत चिप विशिष्ट हैं:"
+    },
+    "options": {
+      "en": [
+        "Ductile aluminium at high speed",
+        "Brittle materials like cast iron",
+        "Copper with sharp tool",
+        "Mild steel with coolant"
+      ],
+      "hi": [
+        "उच्च गति तन्य एल्युमीनियम के",
+        "कास्ट आयरन जैसे भंगुर पदार्थ के",
+        "तेज़ टूल सहित कॉपर के",
+        "कूलेंट सहित माइल्ड स्टील के"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Brittle material fractures into segmented chips.",
+      "hi": "भंगुर पदार्थ खंडित चिप में टूटता है।"
+    }
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Basic Electricity • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Basic Electricity",
+    "question": {
+      "en": "Parallel resistors 10 ohm and 10 ohm equivalent resistance is:",
+      "hi": "समानांतर 10 ओम व 10 ओम समतुल्य प्रतिरोध है:"
+    },
+    "options": {
+      "en": [
+        "100 ohm",
+        "10 ohm",
+        "5 ohm",
+        "20 ohm"
+      ],
+      "hi": [
+        "100 ओम",
+        "10 ओम",
+        "5 ओम",
+        "20 ओम"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Basic Electricity",
+      "keyConcept": "Basic Electricity • Turner",
+      "en": "1/Req = 1/10+1/10, Req = 5 Ω.",
+      "hi": "1/Req = 1/10+1/10, Req = 5 Ω।"
+    }
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Limits, Fits & Tolerance • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Limits, Fits & Tolerance",
+    "question": {
+      "en": "IT grade number smaller means:",
+      "hi": "IT ग्रेड संख्या छोटी अर्थ है:"
+    },
+    "options": {
+      "en": [
+        "Better surface colour",
+        "Larger nominal size",
+        "Coarser tolerance",
+        "Finer tolerance (more precise)"
+      ],
+      "hi": [
+        "बेहतर सतह रंग",
+        "बड़ा नाममात्र आकार",
+        "मोटा टॉलरेंस",
+        "महीन टॉलरेंस (अधिक सटीक)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Limits, Fits & Tolerance",
+      "keyConcept": "Limits, Fits & Tolerance • Turner",
+      "en": "Lower IT number = smaller tolerance zone.",
+      "hi": "कम IT संख्या = छोटा टॉलरेंस क्षेत्र।"
+    }
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "The symbol ⏤ (straightness) is a:",
+      "hi": "चिह्न ⏤ (सीधापन) है:"
+    },
+    "options": {
+      "en": [
+        "Welding symbol",
+        "Surface finish symbol",
+        "Thread symbol",
+        "Geometric tolerance symbol"
+      ],
+      "hi": [
+        "वेल्डिंग चिह्न",
+        "सतह फिनिश चिह्न",
+        "थ्रेड चिह्न",
+        "ज्यामितीय टॉलरेंस चिह्न"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Turner",
+      "en": "Straightness is form tolerance controlling line element deviation.",
+      "hi": "सीधापन रेखा तत्व विचलन नियंत्रित आकार टॉलरेंस है।"
+    }
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Materials & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Materials & Heat Treatment",
+    "question": {
+      "en": "Ductility is property by which material can be:",
+      "hi": "तन्यता गुण है जिससे पदार्थ:"
+    },
+    "options": {
+      "en": [
+        "Melted at low temperature",
+        "Scratched easily",
+        "Drawn into wire under tension",
+        "Hammered into sheet only"
+      ],
+      "hi": [
+        "कम तापमान पिघलाया जा सकता है",
+        "आसानी खरोंचा जा सकता है",
+        "तनाव तहत तार खींचा जा सकता है",
+        "केवल शीट हथौड़ा किया जा सकता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Materials & Heat Treatment",
+      "keyConcept": "Materials & Heat Treatment • Turner",
+      "en": "Ductility allows plastic deformation in tension (wire drawing).",
+      "hi": "तन्यता तनाव प्लास्टिक विकृति देती है (तार खींचना)।"
+    }
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Safety",
+    "question": {
+      "en": "Grinding wheel must be checked before use by:",
+      "hi": "ग्राइंडिंग पहिया उपयोग पूर्व जाँचा जाना चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Ring test for cracks and correct mounting/guard",
+        "Hitting with hammer hard",
+        "Running at double speed first",
+        "Removing guard for visibility"
+      ],
+      "hi": [
+        "दरार हेतु रिंग टेस्ट व सही माउंटिंग/गार्ड द्वारा",
+        "हथौड़ा ज़ोर मारकर",
+        "पहले दोगुनी गति चलाकर",
+        "दृश्यता हेतु गार्ड हटाकर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Turner",
+      "en": "Ring test reveals cracked wheel; guard must be in place.",
+      "hi": "रिंग टेस्ट दरार पहिया दर्शाता है; गार्ड लगा होना चाहिए।"
+    }
+  },
+  {
+    "id": 18,
+    "shiftQuestionNo": 18,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A reamer should be rotated:",
+      "hi": "रीमर घुमाया जाना चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Back and forth rapidly",
+        "Opposite direction to remove chips",
+        "Without cutting fluid always",
+        "In cutting direction only, never reversed in hole"
+      ],
+      "hi": [
+        "तेज़ आगे-पीछे",
+        "चिप हटाने विपरीत दिशा",
+        "हमेशा बिना कटिंग द्रव",
+        "केवल कटिंग दिशा, छेद में कभी उल्टा नहीं"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Reversing damages reamer cutting edges.",
+      "hi": "उल्टा घुमाना रीमर कटिंग किनारे खराब करता है।"
+    }
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Basic Electricity • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Basic Electricity",
+    "question": {
+      "en": "Earth wire colour in Indian wiring is generally:",
+      "hi": "भारतीय वायरिंग अर्थ तार रंग सामान्यतः है:"
+    },
+    "options": {
+      "en": [
+        "Black",
+        "Green or green-yellow",
+        "Blue",
+        "Red"
+      ],
+      "hi": [
+        "काला",
+        "हरा या हरा-पीला",
+        "नीला",
+        "लाल"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Basic Electricity",
+      "keyConcept": "Basic Electricity • Turner",
+      "en": "Earth conductor is green/green-yellow striped.",
+      "hi": "अर्थ चालक हरा/हरा-पीला धारीदार होता है।"
+    }
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Counterboring produces:",
+      "hi": "काउंटरबोरिंग बनाती है:"
+    },
+    "options": {
+      "en": [
+        "Tapered hole throughout",
+        "Internal thread profile",
+        "Flat-bottomed enlarged hole for socket head/bolt head",
+        "Conical seat for flat screw"
+      ],
+      "hi": [
+        "पूरी तरह टेपर छेद",
+        "आंतरिक थ्रेड प्रोफाइल",
+        "सॉकेट हेड/बोल्ट हेड हेतु समतल तल बड़ा छेद",
+        "फ्लैट स्क्रू शंक्वाकार सीट"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Counterbore gives flat seat below surface for head.",
+      "hi": "काउंटरबोर सतह नीचे हेड हेतु समतल सीट देता है।"
+    }
+  },
+  {
+    "id": 21,
+    "shiftQuestionNo": 21,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Taper turning attachment is used for:",
+      "hi": "टेपर टर्निंग अटैचमेंट उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Grinding tool angles",
+        "Internal thread cutting only",
+        "Long tapers without disturbing tailstock alignment",
+        "Facing large flange"
+      ],
+      "hi": [
+        "टूल कोण ग्राइंड हेतु",
+        "केवल आंतरिक थ्रेड कटिंग हेतु",
+        "टेलस्टॉक संरेखण बिगाड़े बिना लंबे टेपर हेतु",
+        "बड़े फ्लैंज फेसिंग हेतु"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Guide bar moves cross slide as carriage travels producing taper.",
+      "hi": "गाइड बार कैरिज यात्रा साथ क्रॉस स्लाइड चलाकर टेपर बनाती है।"
+    }
+  },
+  {
+    "id": 22,
+    "shiftQuestionNo": 22,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "A bore gauge (dial bore gauge) measures:",
+      "hi": "बोर गेज (डायल बोर गेज) मापता है:"
+    },
+    "options": {
+      "en": [
+        "Angle of chamfer",
+        "External shaft diameter",
+        "Surface roughness Ra",
+        "Internal diameter and ovality of bore"
+      ],
+      "hi": [
+        "चैम्फर कोण",
+        "बाहरी शाफ्ट व्यास",
+        "सतह खुरदरापन Ra",
+        "बोर आंतरिक व्यास व अंडाकारता"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Dial bore gauge compares bore size against setting standard.",
+      "hi": "डायल बोर गेज सेटिंग मानक सापेक्ष बोर आकार तुलना करता है।"
+    }
+  },
+  {
+    "id": 23,
+    "shiftQuestionNo": 23,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Tailstock offset method of taper turning is suitable for:",
+      "hi": "टेलस्टॉक ऑफसेट टेपर टर्निंग विधि उपयुक्त है:"
+    },
+    "options": {
+      "en": [
+        "Small taper angle on long workpiece between centres",
+        "Thread taper pipe only",
+        "Internal taper boring only",
+        "Steep taper on short job in chuck"
+      ],
+      "hi": [
+        "केंद्रों बीच लंबे वर्कपीस छोटे टेपर कोण हेतु",
+        "केवल थ्रेड टेपर पाइप हेतु",
+        "केवल आंतरिक टेपर बोरिंग हेतु",
+        "चक छोटे जॉब तेज़ टेपर हेतु"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Offsetting tailstock shifts work axis giving gentle taper.",
+      "hi": "टेलस्टॉक ऑफसेट कार्य अक्ष हटाकर हल्का टेपर देता है।"
+    }
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Threading • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Threading",
+    "question": {
+      "en": "Buttress thread is designed to transmit power:",
+      "hi": "बट्रेस थ्रेड शक्ति संचरण हेतु डिज़ाइन है:"
+    },
+    "options": {
+      "en": [
+        "Without any load",
+        "Only for fastening",
+        "Mainly in one direction only",
+        "Equally both directions"
+      ],
+      "hi": [
+        "बिना भार",
+        "केवल बंधन हेतु",
+        "मुख्यतः केवल एक दिशा में",
+        "दोनों दिशा समान"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Threading",
+      "keyConcept": "Threading • Turner",
+      "en": "Buttress form resists high axial load one way.",
+      "hi": "बट्रेस आकार एक ओर उच्च अक्षीय भार सहता है।"
+    }
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "A depth micrometer measures:",
+      "hi": "डेप्थ माइक्रोमीटर मापता है:"
+    },
+    "options": {
+      "en": [
+        "Pitch of thread",
+        "External diameter of shaft",
+        "Angle of taper",
+        "Depth of hole/slot/recess"
+      ],
+      "hi": [
+        "थ्रेड पिच",
+        "शाफ्ट बाहरी व्यास",
+        "टेपर कोण",
+        "छेद/स्लॉट/रिसेस गहराई"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Base sits on surface, rod extends to bottom of recess.",
+      "hi": "आधार सतह पर बैठता है, रॉड रिसेस तल तक जाती है।"
+    }
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "CNC Machining • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "CNC Machining",
+    "question": {
+      "en": "M05 code in CNC program means:",
+      "hi": "CNC प्रोग्राम M05 कोड अर्थ है:"
+    },
+    "options": {
+      "en": [
+        "Spindle stop",
+        "Coolant on",
+        "Program end and rewind",
+        "Spindle start clockwise"
+      ],
+      "hi": [
+        "स्पिंडल रोक",
+        "कूलेंट चालू",
+        "प्रोग्राम अंत व रिवाइंड",
+        "स्पिंडल दक्षिणावर्त शुरू"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "CNC Machining",
+      "keyConcept": "CNC Machining • Turner",
+      "en": "M05 stops spindle rotation.",
+      "hi": "M05 स्पिंडल घूर्णन रोकता है।"
+    }
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "Orthographic projection views are obtained by projecting object on:",
+      "hi": "ऑर्थोग्राफिक प्रक्षेपण दृश्य वस्तु प्रक्षेपित कर प्राप्त होते हैं:"
+    },
+    "options": {
+      "en": [
+        "Photographic film",
+        "Curved surface always",
+        "Inclined planes only",
+        "Planes perpendicular to projection lines"
+      ],
+      "hi": [
+        "फोटोग्राफिक फिल्म पर",
+        "हमेशा वक्र सतह पर",
+        "केवल झुके तलों पर",
+        "प्रक्षेपण रेखाओं लंबवत तलों पर"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Turner",
+      "en": "Parallel projectors perpendicular to plane give orthographic views.",
+      "hi": "तल लंबवत समानांतर प्रोजेक्टर ऑर्थोग्राफिक दृश्य देते हैं।"
+    }
+  },
+  {
+    "id": 28,
+    "shiftQuestionNo": 28,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A die is used for cutting:",
+      "hi": "डाई उपयोग होती है काटने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Internal thread in hole",
+        "External thread on rod/bolt",
+        "Gear teeth profile",
+        "Keyway in shaft"
+      ],
+      "hi": [
+        "छेद आंतरिक थ्रेड",
+        "छड़/बोल्ट बाहरी थ्रेड",
+        "गियर दाँत प्रोफाइल",
+        "शाफ्ट कीवे"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Die held in stock cuts external threads.",
+      "hi": "स्टॉक में डाई बाहरी थ्रेड काटती है।"
+    }
+  },
+  {
+    "id": 29,
+    "shiftQuestionNo": 29,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Oil stone is used for:",
+      "hi": "ऑयल स्टोन उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Polishing workpiece to size",
+        "Cleaning coolant tank",
+        "Honing/sharpening cutting tool edge finely",
+        "Lubricating lathe bed ways"
+      ],
+      "hi": [
+        "वर्कपीस आकार पॉलिश हेतु",
+        "कूलेंट टंकी सफाई हेतु",
+        "कटिंग टूल किनारा महीन तेज़/होन करने के लिए",
+        "लेथ बेड वे स्नेहन हेतु"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Fine abrasive stone refines tool edge after grinding.",
+      "hi": "महीन अपघर्षक पत्थर ग्राइंडिंग बाद टूल किनारा सुधारता है।"
+    }
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Twist drill point angle for general steel drilling is about:",
+      "hi": "सामान्य स्टील ड्रिलिंग हेतु ट्विस्ट ड्रिल बिंदु कोण लगभग है:"
+    },
+    "options": {
+      "en": [
+        "118 degrees",
+        "90 degrees",
+        "135 degrees always",
+        "60 degrees"
+      ],
+      "hi": [
+        "118 डिग्री",
+        "90 डिग्री",
+        "हमेशा 135 डिग्री",
+        "60 डिग्री"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Standard twist drill point angle is 118°.",
+      "hi": "मानक ट्विस्ट ड्रिल बिंदु कोण 118° है।"
+    }
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Limits, Fits & Tolerance • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Limits, Fits & Tolerance",
+    "question": {
+      "en": "Go gauge should:",
+      "hi": "गो गेज चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Check surface roughness",
+        "Pass over/into workpiece if within limits",
+        "Not pass if part is good",
+        "Measure exact size in mm"
+      ],
+      "hi": [
+        "सतह खुरदरापन जाँचना",
+        "सीमा अंदर होने पर वर्कपीस पर/में जाना",
+        "भाग सही हो तो न जाना",
+        "mm सटीक आकार मापना"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Limits, Fits & Tolerance",
+      "keyConcept": "Limits, Fits & Tolerance • Turner",
+      "en": "GO gauge checks MMC; NO-GO must not pass.",
+      "hi": "GO गेज MMC जाँचता है; NO-GO नहीं जाना चाहिए।"
+    }
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 32,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Lead screw of lathe is used for:",
+      "hi": "लेथ लीड स्क्रू उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Thread cutting by driving carriage at precise pitch relation",
+        "Changing chuck jaws",
+        "Only rapid carriage traverse",
+        "Holding workpiece centre"
+      ],
+      "hi": [
+        "सटीक पिच संबंध कैरिज चलाकर थ्रेड कटिंग हेतु",
+        "चक जबड़े बदलने हेतु",
+        "केवल तेज़ कैरिज ट्रैवर्स हेतु",
+        "वर्कपीस केंद्र पकड़ने हेतु"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Half nut engages lead screw synchronising carriage with spindle for threads.",
+      "hi": "हाफ नट लीड स्क्रू जोड़कर थ्रेड हेतु कैरिज स्पिंडल समकालिक करता है।"
+    }
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Threading • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Threading",
+    "question": {
+      "en": "Acme thread profile angle is:",
+      "hi": "एक्मे थ्रेड प्रोफाइल कोण है:"
+    },
+    "options": {
+      "en": [
+        "60 degrees",
+        "29 degrees",
+        "55 degrees",
+        "90 degrees"
+      ],
+      "hi": [
+        "60 डिग्री",
+        "29 डिग्री",
+        "55 डिग्री",
+        "90 डिग्री"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Threading",
+      "keyConcept": "Threading • Turner",
+      "en": "Acme trapezoidal thread angle is 29°.",
+      "hi": "एक्मे समलंब थ्रेड कोण 29° है।"
+    }
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Face plate is used for holding:",
+      "hi": "फेस प्लेट उपयोग होती है पकड़ने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Thread cutting tool",
+        "Small round bar quickly",
+        "Large irregular workpiece clamped with bolts/angle plate",
+        "Long slender shaft between centres"
+      ],
+      "hi": [
+        "थ्रेड कटिंग टूल",
+        "छोटी गोल छड़ शीघ्र",
+        "बोल्ट/एंगल प्लेट सहित कसा बड़ा अनियमित वर्कपीस",
+        "केंद्रों बीच लंबा पतला शाफ्ट"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Face plate slots allow clamping irregular jobs.",
+      "hi": "फेस प्लेट स्लॉट अनियमित जॉब कसने देते हैं।"
+    }
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "CNC Machining • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "CNC Machining",
+    "question": {
+      "en": "G02 code in CNC means:",
+      "hi": "CNC G02 कोड अर्थ है:"
+    },
+    "options": {
+      "en": [
+        "Circular interpolation clockwise",
+        "Circular interpolation counter-clockwise",
+        "Linear feed move",
+        "Rapid traverse"
+      ],
+      "hi": [
+        "दक्षिणावर्त वृत्तीय इंटरपोलेशन",
+        "वामावर्त वृत्तीय इंटरपोलेशन",
+        "रैखिक फीड गति",
+        "तेज़ ट्रैवर्स"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "CNC Machining",
+      "keyConcept": "CNC Machining • Turner",
+      "en": "G02 = CW arc, G03 = CCW arc.",
+      "hi": "G02 = CW चाप, G03 = CCW चाप।"
+    }
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 36,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Safety",
+    "question": {
+      "en": "Machine guard over chuck/belt drive prevents:",
+      "hi": "चक/बेल्ट ड्राइव मशीन गार्ड रोकता है:"
+    },
+    "options": {
+      "en": [
+        "Workpiece heating",
+        "Coolant evaporation",
+        "Tool wear",
+        "Contact with rotating parts and flying chips"
+      ],
+      "hi": [
+        "वर्कपीस गर्म होना",
+        "कूलेंट वाष्पीकरण",
+        "टूल घिसाव",
+        "घूर्णी भाग संपर्क व उड़ते चिप"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Turner",
+      "en": "Guards isolate dangerous moving parts.",
+      "hi": "गार्ड खतरनाक गतिशील भाग अलग करते हैं।"
+    }
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 37,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Ceramic cutting tools are suitable for:",
+      "hi": "सिरेमिक कटिंग टूल उपयुक्त हैं:"
+    },
+    "options": {
+      "en": [
+        "Interrupted heavy roughing always",
+        "High speed finishing of hard materials",
+        "Hand tapping threads",
+        "Low speed filing"
+      ],
+      "hi": [
+        "हमेशा बाधित भारी रफिंग हेतु",
+        "कठोर पदार्थ उच्च गति फिनिशिंग हेतु",
+        "हस्त टैपिंग थ्रेड हेतु",
+        "कम गति फाइल हेतु"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Ceramics retain hardness at very high temperature but are brittle.",
+      "hi": "सिरेमिक बहुत उच्च तापमान कठोरता रखते पर भंगुर होते हैं।"
+    }
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 38,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Materials & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Materials & Heat Treatment",
+    "question": {
+      "en": "Normalising steel is done by heating and:",
+      "hi": "स्टील नॉर्मलाइज़िंग गर्म कर किया जाता है:"
+    },
+    "options": {
+      "en": [
+        "Cooling in still air",
+        "Quenching in water rapidly",
+        "Heating in oil bath",
+        "Cooling in furnace very slowly"
+      ],
+      "hi": [
+        "स्थिर हवा ठंडा करके",
+        "पानी तेज़ शमन करके",
+        "तेल स्नान गर्म करके",
+        "भट्टी बहुत धीरे ठंडा करके"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Materials & Heat Treatment",
+      "keyConcept": "Materials & Heat Treatment • Turner",
+      "en": "Normalising refines grain structure with air cooling.",
+      "hi": "नॉर्मलाइज़िंग हवा शीतलन सहित कण संरचना सुधारता है।"
+    }
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 39,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "Tolerance frame in GD&T contains:",
+      "hi": "GD&T टॉलरेंस फ्रेम रखता है:"
+    },
+    "options": {
+      "en": [
+        "Geometric characteristic symbol, tolerance value and datum references",
+        "Thread designation only",
+        "Only nominal size",
+        "Surface roughness only"
+      ],
+      "hi": [
+        "ज्यामितीय लक्षण चिह्न, टॉलरेंस मान व डेटम संदर्भ",
+        "केवल थ्रेड नामकरण",
+        "केवल नाममात्र आकार",
+        "केवल सतह खुरदरापन"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Turner",
+      "en": "Feature control frame specifies geometry, zone and datums.",
+      "hi": "फीचर कंट्रोल फ्रेम ज्यामिति, क्षेत्र व डेटम निर्दिष्ट करता है।"
+    }
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 40,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Vernier height gauge is used to measure:",
+      "hi": "वर्नियर हाइट गेज उपयोग होता है मापने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Bore diameter inside hole",
+        "Height of workpiece from surface plate datum",
+        "Thread pitch on bolt",
+        "Angle of taper only"
+      ],
+      "hi": [
+        "छेद अंदर बोर व्यास",
+        "सरफेस प्लेट डेटम से वर्कपीस ऊँचाई",
+        "बोल्ट थ्रेड पिच",
+        "केवल टेपर कोण"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Height gauge scriber/jaw measures vertical dimensions from datum.",
+      "hi": "हाइट गेज स्क्राइबर/जबड़ा डेटम से ऊर्ध्व आयाम मापता है।"
+    }
+  },
+  {
+    "id": 41,
+    "shiftQuestionNo": 41,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Limits, Fits & Tolerance • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Limits, Fits & Tolerance",
+    "question": {
+      "en": "Fundamental deviation determines:",
+      "hi": "मूल विचलन निर्धारित करता है:"
+    },
+    "options": {
+      "en": [
+        "Size of tolerance zone only",
+        "Position of tolerance zone relative to zero line",
+        "Surface finish grade",
+        "Nominal length of part"
+      ],
+      "hi": [
+        "केवल टॉलरेंस क्षेत्र आकार",
+        "शून्य रेखा सापेक्ष टॉलरेंस क्षेत्र स्थिति",
+        "सतह फिनिश ग्रेड",
+        "भाग नाममात्र लंबाई"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Limits, Fits & Tolerance",
+      "keyConcept": "Limits, Fits & Tolerance • Turner",
+      "en": "Letter code (H, g, k) gives fundamental deviation position.",
+      "hi": "अक्षर कोड (H, g, k) मूल विचलन स्थिति देता है।"
+    }
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 42,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Telescopic gauge is used with micrometer to measure:",
+      "hi": "टेलिस्कोपिक गेज माइक्रोमीटर सहित उपयोग होता है मापने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Surface flatness",
+        "External length of shaft",
+        "Angle of V-block",
+        "Internal diameter of bore"
+      ],
+      "hi": [
+        "सतह समतलता",
+        "शाफ्ट बाहरी लंबाई",
+        "V-ब्लॉक कोण",
+        "बोर आंतरिक व्यास"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Spring plungers expand in bore, locked then measured by micrometer.",
+      "hi": "स्प्रिंग प्लंजर बोर में फैलकर लॉक होते, फिर माइक्रोमीटर मापता है।"
+    }
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 43,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Basic Electricity • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Basic Electricity",
+    "question": {
+      "en": "Series circuit current is:",
+      "hi": "श्रेणी परिपथ धारा होती है:"
+    },
+    "options": {
+      "en": [
+        "Double in each resistor",
+        "Divided among components",
+        "Same through all components",
+        "Zero always"
+      ],
+      "hi": [
+        "प्रत्येक प्रतिरोध दोगुनी",
+        "घटकों बीच विभाजित",
+        "सभी घटकों में समान",
+        "हमेशा शून्य"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Basic Electricity",
+      "keyConcept": "Basic Electricity • Turner",
+      "en": "Series path carries same current everywhere.",
+      "hi": "श्रेणी पथ सर्वत्र समान धारा लेता है।"
+    }
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 44,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Continuous chips are formed mainly when machining:",
+      "hi": "सतत चिप मुख्यतः बनते हैं मशीनिंग करते समय:"
+    },
+    "options": {
+      "en": [
+        "Hardened steel with blunt tool",
+        "Ductile material with sharp tool and proper speed",
+        "Wood with hacksaw",
+        "Brittle cast iron dry"
+      ],
+      "hi": [
+        "कुंद टूल सहित कठोर स्टील",
+        "तेज़ टूल व उचित गति सहित तन्य पदार्थ",
+        "हैक्सॉ सहित लकड़ी",
+        "शुष्क भंगुर कास्ट आयरन"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Ductile metals flow as continuous ribbon chip.",
+      "hi": "तन्य धातु सतत रिबन चिप बहती हैं।"
+    }
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 45,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "CNC Machining • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "CNC Machining",
+    "question": {
+      "en": "Feed override switch on CNC panel allows operator to:",
+      "hi": "CNC पैनल फीड ओवरराइड स्विच संचालक देता है:"
+    },
+    "options": {
+      "en": [
+        "Increase spindle power",
+        "Change program code permanently",
+        "Change tool geometry",
+        "Vary programmed feed rate percentage during machining"
+      ],
+      "hi": [
+        "स्पिंडल शक्ति बढ़ाना",
+        "प्रोग्राम कोड स्थायी बदलना",
+        "टूल ज्यामिति बदलना",
+        "मशीनिंग दौरान प्रोग्राम फीड दर प्रतिशत बदलना"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "CNC Machining",
+      "keyConcept": "CNC Machining • Turner",
+      "en": "Override adjusts feed 0-150% approx for trial/safety.",
+      "hi": "ओवरराइड परीक्षण/सुरक्षा हेतु फीड लगभग 0-150% समायोजित करता है।"
+    }
+  },
+  {
+    "id": 46,
+    "shiftQuestionNo": 46,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Bevel protractor measures angle with accuracy commonly up to:",
+      "hi": "बेवल प्रोट्रैक्टर कोण मापता है सामान्य सटीकता तक:"
+    },
+    "options": {
+      "en": [
+        "0.001 mm linear",
+        "5 minutes of arc (vernier type)",
+        "1 degree only always",
+        "10 degrees minimum"
+      ],
+      "hi": [
+        "0.001 mm रैखिक",
+        "5 मिनट आर्क (वर्नियर प्रकार)",
+        "हमेशा केवल 1 डिग्री",
+        "न्यूनतम 10 डिग्री"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Vernier bevel protractor least count is 5′.",
+      "hi": "वर्नियर बेवल प्रोट्रैक्टर अल्पतमांक 5′ है।"
+    }
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 47,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A slotter/shaper type operation is not done on lathe, but lathe can do:",
+      "hi": "स्लॉटर/शेपर ऑपरेशन लेथ पर नहीं होता, पर लेथ कर सकता है:"
+    },
+    "options": {
+      "en": [
+        "Gear hobbing of helical gear",
+        "Surface grinding to mirror finish",
+        "Broaching internal spline only",
+        "Turning, facing, drilling and thread cutting"
+      ],
+      "hi": [
+        "हेलिकल गियर हॉबिंग",
+        "दर्पण फिनिश सरफेस ग्राइंडिंग",
+        "केवल आंतरिक स्प्लाइन ब्रोचिंग",
+        "टर्निंग, फेसिंग, ड्रिलिंग व थ्रेड कटिंग"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Lathe performs rotational operations including thread cutting.",
+      "hi": "लेथ थ्रेड कटिंग सहित घूर्णी ऑपरेशन करता है।"
+    }
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 48,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Parallax error in measurement occurs due to:",
+      "hi": "मापन पैरालैक्स त्रुटि होती है कारण:"
+    },
+    "options": {
+      "en": [
+        "Reading scale from an angle instead of perpendicular",
+        "Temperature expansion only",
+        "Zero error of instrument",
+        "Worn measuring faces only"
+      ],
+      "hi": [
+        "लंबवत बजाय कोण से स्केल पढ़ना",
+        "केवल तापमान प्रसार",
+        "उपकरण शून्य त्रुटि",
+        "केवल घिसी मापन सतह"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Eye not perpendicular to scale shifts apparent reading.",
+      "hi": "आँख स्केल लंबवत न होने से आभासी रीडिंग बदलती है।"
+    }
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 49,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "A cutting plane line is drawn as:",
+      "hi": "काट तल रेखा बनाई जाती है:"
+    },
+    "options": {
+      "en": [
+        "Dashed hidden line",
+        "Freehand line",
+        "Thin continuous line",
+        "Chain thick line with arrows at ends"
+      ],
+      "hi": [
+        "डैश छिपी रेखा",
+        "मुक्तहस्त रेखा",
+        "पतली सतत रेखा",
+        "सिरों तीर सहित चेन मोटी रेखा"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Turner",
+      "en": "Cutting plane line shows where section is taken and viewing direction.",
+      "hi": "काट तल रेखा सेक्शन स्थान व देखने दिशा दिखाती है।"
+    }
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 50,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Materials & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Materials & Heat Treatment",
+    "question": {
+      "en": "Stainless steel resists corrosion mainly due to:",
+      "hi": "स्टेनलेस स्टील जंग रोकता है मुख्यतः कारण:"
+    },
+    "options": {
+      "en": [
+        "High carbon content only",
+        "Chromium forming protective oxide layer",
+        "Nickel colour shine only",
+        "Copper coating"
+      ],
+      "hi": [
+        "केवल उच्च कार्बन मात्रा",
+        "क्रोमियम सुरक्षात्मक ऑक्साइड परत बनाना",
+        "केवल निकेल रंग चमक",
+        "कॉपर कोटिंग"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Materials & Heat Treatment",
+      "keyConcept": "Materials & Heat Treatment • Turner",
+      "en": "Chromium oxide passive film protects surface.",
+      "hi": "क्रोमियम ऑक्साइड निष्क्रिय फिल्म सतह बचाती है।"
+    }
+  },
+  {
+    "id": 51,
+    "shiftQuestionNo": 51,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Materials & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Materials & Heat Treatment",
+    "question": {
+      "en": "Case hardening (carburising) makes surface:",
+      "hi": "केस कठोरीकरण (कार्ब्यूराइज़िंग) सतह बनाता है:"
+    },
+    "options": {
+      "en": [
+        "Corrosion proof like stainless",
+        "Soft while core hard",
+        "Fully brittle throughout",
+        "Hard wear-resistant while core remains tough"
+      ],
+      "hi": [
+        "स्टेनलेस जैसा जंग-रहित",
+        "नरम जबकि कोर कठोर",
+        "पूरी तरह भंगुर",
+        "कठोर घिसाव-प्रतिरोधी जबकि कोर टफ रहता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Materials & Heat Treatment",
+      "keyConcept": "Materials & Heat Treatment • Turner",
+      "en": "Carbon-enriched case hardens; low-carbon core stays tough.",
+      "hi": "कार्बन-समृद्ध केस कठोर होता है; कम-कार्बन कोर टफ रहता है।"
+    }
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 52,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Compound rest is swivelled mainly for:",
+      "hi": "कंपाउंड रेस्ट मुख्यतः घुमाया जाता है:"
+    },
+    "options": {
+      "en": [
+        "Long parallel turning only",
+        "Drilling deep holes",
+        "Turning short tapers and angular surfaces",
+        "Knurling large diameter"
+      ],
+      "hi": [
+        "केवल लंबी समानांतर टर्निंग हेतु",
+        "गहरे छेद ड्रिल हेतु",
+        "छोटे टेपर व कोणीय सतह टर्निंग हेतु",
+        "बड़े व्यास नर्लिंग हेतु"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Swivelled compound slide feeds tool at angle for taper.",
+      "hi": "घूमी कंपाउंड स्लाइड टेपर हेतु टूल कोण पर फीड करती है।"
+    }
+  },
+  {
+    "id": 53,
+    "shiftQuestionNo": 53,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "A shaft size 40.00 mm with tolerance ±0.05 mm has maximum limit:",
+      "hi": "±0.05 mm टॉलरेंस सहित 40.00 mm शाफ्ट आकार अधिकतम सीमा रखता है:"
+    },
+    "options": {
+      "en": [
+        "39.95 mm",
+        "40.50 mm",
+        "40.00 mm",
+        "40.05 mm"
+      ],
+      "hi": [
+        "39.95 mm",
+        "40.50 mm",
+        "40.00 mm",
+        "40.05 mm"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Turner",
+      "en": "Upper limit = 40.00 + 0.05 = 40.05 mm.",
+      "hi": "ऊपरी सीमा = 40.00 + 0.05 = 40.05 mm।"
+    }
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 54,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Limits, Fits & Tolerance • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Limits, Fits & Tolerance",
+    "question": {
+      "en": "Basic size is:",
+      "hi": "बेसिक आकार है:"
+    },
+    "options": {
+      "en": [
+        "Minimum measured size",
+        "Maximum measured size",
+        "Actual size after machining only",
+        "Size from which limits are derived by deviations"
+      ],
+      "hi": [
+        "न्यूनतम मापा आकार",
+        "अधिकतम मापा आकार",
+        "केवल मशीनिंग बाद वास्तविक आकार",
+        "आकार जिससे विचलन द्वारा सीमाएँ निकाली जाती हैं"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Limits, Fits & Tolerance",
+      "keyConcept": "Limits, Fits & Tolerance • Turner",
+      "en": "Basic size is theoretical reference for deviations.",
+      "hi": "बेसिक आकार विचलन हेतु सैद्धांतिक संदर्भ है।"
+    }
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 55,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "Increasing nose radius of turning tool generally:",
+      "hi": "टर्निंग टूल नोज़ त्रिज्या बढ़ाना सामान्यतः:"
+    },
+    "options": {
+      "en": [
+        "Reduces surface finish always",
+        "Stops chip formation",
+        "Improves surface finish but may increase radial force/chatter",
+        "Increases tool clearance to zero"
+      ],
+      "hi": [
+        "हमेशा सतह फिनिश घटाता है",
+        "चिप निर्माण रोकता है",
+        "सतह फिनिश सुधारता पर त्रिज्य बल/चैटर बढ़ा सकता है",
+        "टूल क्लीयरेंस शून्य करता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Larger nose radius smooths feed marks but raises radial force.",
+      "hi": "बड़ी नोज़ त्रिज्या फीड चिह्न चिकने करती पर त्रिज्य बल बढ़ाती है।"
+    }
+  },
+  {
+    "id": 56,
+    "shiftQuestionNo": 56,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Change gears for cutting 2 mm pitch thread with lead screw pitch 6 mm need ratio:",
+      "hi": "6 mm लीड स्क्रू पिच सहित 2 mm पिच थ्रेड कटिंग हेतु चेंज गियर अनुपात चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Driver/driven = 1/1",
+        "Driver/driven = 2/1",
+        "Driver/driven = 1/3",
+        "Driver/driven = 3/1"
+      ],
+      "hi": [
+        "ड्राइवर/ड्रिवन = 1/1",
+        "ड्राइवर/ड्रिवन = 2/1",
+        "ड्राइवर/ड्रिवन = 1/3",
+        "ड्राइवर/ड्रिवन = 3/1"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Turner",
+      "en": "Gear ratio = thread pitch/lead screw pitch = 2/6 = 1/3.",
+      "hi": "गियर अनुपात = थ्रेड पिच/लीड स्क्रू पिच = 2/6 = 1/3।"
+    }
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 57,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "In sectional view, ribs/webs are generally:",
+      "hi": "सेक्शनल दृश्य में रिब/वेब सामान्यतः:"
+    },
+    "options": {
+      "en": [
+        "Omitted completely",
+        "Not section-lined when cut longitudinally",
+        "Always hatched heavily",
+        "Shown by centre line"
+      ],
+      "hi": [
+        "पूरी तरह छोड़े जाते हैं",
+        "अनुदैर्ध्य कटे होने पर सेक्शन-लाइन नहीं किए जाते",
+        "हमेशा भारी हैच किए जाते हैं",
+        "केंद्र रेखा दिखाए जाते हैं"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Turner",
+      "en": "Convention avoids hatching ribs cut along their plane.",
+      "hi": "परंपरा तल दिशा कटे रिब हैच करना टालती है।"
+    }
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 58,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "CNC Machining • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "CNC Machining",
+    "question": {
+      "en": "In CNC lathe, Z-axis is along:",
+      "hi": "CNC लेथ Z-अक्ष दिशा है:"
+    },
+    "options": {
+      "en": [
+        "Vertical tool turret direction only",
+        "Spindle axis (length direction)",
+        "Diameter direction",
+        "Coolant nozzle direction"
+      ],
+      "hi": [
+        "केवल ऊर्ध्व टूल टरेट दिशा",
+        "स्पिंडल अक्ष (लंबाई दिशा)",
+        "व्यास दिशा",
+        "कूलेंट नोज़ल दिशा"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "CNC Machining",
+      "keyConcept": "CNC Machining • Turner",
+      "en": "Z is longitudinal axis parallel to spindle.",
+      "hi": "Z स्पिंडल समानांतर अनुदैर्ध्य अक्ष है।"
+    }
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 59,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Thread pitch gauge is used to check:",
+      "hi": "थ्रेड पिच गेज उपयोग होता है जाँचने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Depth of thread only",
+        "Pitch/threads per inch of screw thread",
+        "Major diameter of thread",
+        "Hardness of bolt"
+      ],
+      "hi": [
+        "केवल थ्रेड गहराई",
+        "स्क्रू थ्रेड पिच/प्रति इंच थ्रेड",
+        "थ्रेड मेजर व्यास",
+        "बोल्ट कठोरता"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Toothed leaves match thread pitch profile.",
+      "hi": "दाँतेदार पत्तियाँ थ्रेड पिच प्रोफाइल मिलाती हैं।"
+    }
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Turning & Cutting Tools • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Turning & Cutting Tools",
+    "question": {
+      "en": "A chip breaker on tool is provided to:",
+      "hi": "टूल चिप ब्रेकर दिया जाता है:"
+    },
+    "options": {
+      "en": [
+        "Increase chip length",
+        "Break long continuous chips into small pieces",
+        "Reduce tool rake to zero",
+        "Stop coolant reaching tool"
+      ],
+      "hi": [
+        "चिप लंबाई बढ़ाने के लिए",
+        "लंबे सतत चिप छोटे टुकड़ों तोड़ने के लिए",
+        "टूल रेक शून्य करने के लिए",
+        "कूलेंट टूल पहुँचना रोकने के लिए"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Turning & Cutting Tools",
+      "keyConcept": "Turning & Cutting Tools • Turner",
+      "en": "Groove/step curls and breaks chips for safety/disposal.",
+      "hi": "खाँचा/चरण चिप मोड़कर सुरक्षा/निपटान हेतु तोड़ता है।"
+    }
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A ball peen hammer is used for:",
+      "hi": "बॉल पीन हथौड़ा उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Riveting and shaping metal with rounded peen",
+        "Measuring hardness",
+        "Cutting sheet metal",
+        "Driving wood nails only"
+      ],
+      "hi": [
+        "गोल पीन सहित रिवेटिंग व धातु आकार देने हेतु",
+        "कठोरता मापने हेतु",
+        "शीट मेटल काटने हेतु",
+        "केवल लकड़ी कील ठोकने हेतु"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Ball peen forms rivet heads and shapes metal.",
+      "hi": "बॉल पीन रिवेट हेड बनाकर धातु आकार देती है।"
+    }
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 62,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Safety",
+    "question": {
+      "en": "5S housekeeping in workshop mainly improves:",
+      "hi": "कार्यशाला 5S हाउसकीपिंग मुख्यतः सुधारती है:"
+    },
+    "options": {
+      "en": [
+        "Thread accuracy directly",
+        "Hardness of tools",
+        "Cutting speed of lathe",
+        "Safety, cleanliness and organised workplace"
+      ],
+      "hi": [
+        "सीधे थ्रेड सटीकता",
+        "टूल कठोरता",
+        "लेथ कटिंग गति",
+        "सुरक्षा, स्वच्छता व संगठित कार्यस्थल"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Turner",
+      "en": "Sort-set-shine-standardise-sustain keeps shop safe/efficient.",
+      "hi": "छाँटो-सजाओ-चमकाओ-मानकीकृत करो-बनाए रखो दुकान सुरक्षित/दक्ष रखता है।"
+    }
+  },
+  {
+    "id": 63,
+    "shiftQuestionNo": 63,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Threading • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Threading",
+    "question": {
+      "en": "Thread chasing dial on lathe helps to:",
+      "hi": "लेथ थ्रेड चेज़िंग डायल मदद करता है:"
+    },
+    "options": {
+      "en": [
+        "Grind thread tool angle",
+        "Engage half nut at correct point for picking up thread",
+        "Measure thread pitch directly",
+        "Change spindle speed automatically"
+      ],
+      "hi": [
+        "थ्रेड टूल कोण ग्राइंड करने में",
+        "थ्रेड पकड़ने सही बिंदु हाफ नट जोड़ने में",
+        "सीधे थ्रेड पिच मापने में",
+        "स्वतः स्पिंडल गति बदलने में"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Threading",
+      "keyConcept": "Threading • Turner",
+      "en": "Dial indicates when half nut can engage for successive passes.",
+      "hi": "डायल क्रमिक पास हेतु हाफ नट जोड़ समय दर्शाता है।"
+    }
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 64,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Limits, Fits & Tolerance • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Limits, Fits & Tolerance",
+    "question": {
+      "en": "Transition fit may result in:",
+      "hi": "ट्रांज़िशन फिट परिणाम दे सकता है:"
+    },
+    "options": {
+      "en": [
+        "Always large clearance",
+        "Either clearance or interference depending on actual sizes",
+        "No assembly possible",
+        "Always heavy interference"
+      ],
+      "hi": [
+        "हमेशा बड़ा क्लीयरेंस",
+        "वास्तविक आकार अनुसार क्लीयरेंस या इंटरफेरेंस",
+        "असेंबली संभव नहीं",
+        "हमेशा भारी इंटरफेरेंस"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Limits, Fits & Tolerance",
+      "keyConcept": "Limits, Fits & Tolerance • Turner",
+      "en": "Tolerance zones overlap in transition fits.",
+      "hi": "ट्रांज़िशन फिट टॉलरेंस क्षेत्र अतिव्यापी होते हैं।"
+    }
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 65,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Mandrel is used to hold:",
+      "hi": "मैंड्रेल उपयोग होता है पकड़ने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Drill in tailstock",
+        "Irregular casting without bore",
+        "Workpiece with finished bore for turning outside concentric",
+        "Cutting tool in tool post"
+      ],
+      "hi": [
+        "टेलस्टॉक ड्रिल",
+        "बिना बोर अनियमित कास्टिंग",
+        "बाहरी संकेंद्र टर्निंग हेतु तैयार बोर वर्कपीस",
+        "टूल पोस्ट कटिंग टूल"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Mandrel locates on bore ensuring concentric outside turning.",
+      "hi": "मैंड्रेल बोर पर स्थित होकर संकेंद्र बाहरी टर्निंग सुनिश्चित करता है।"
+    }
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 66,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Volume of cylinder diameter 20 mm, length 100 mm is about:",
+      "hi": "20 mm व्यास, 100 mm लंबाई बेलन आयतन लगभग है:"
+    },
+    "options": {
+      "en": [
+        "31416 cubic mm",
+        "62800 cubic mm",
+        "3141 cubic mm",
+        "2000 cubic mm"
+      ],
+      "hi": [
+        "31416 घन mm",
+        "62800 घन mm",
+        "3141 घन mm",
+        "2000 घन mm"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Turner",
+      "en": "V = πr²h = 3.1416×10²×100 ≈ 31416 mm³.",
+      "hi": "V = πr²h = 3.1416×10²×100 ≈ 31416 mm³।"
+    }
+  },
+  {
+    "id": 67,
+    "shiftQuestionNo": 67,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Safety",
+    "question": {
+      "en": "Fire extinguisher for oil/coolant fire in workshop is:",
+      "hi": "कार्यशाला तेल/कूलेंट आग हेतु अग्निशामक है:"
+    },
+    "options": {
+      "en": [
+        "Water jet directly",
+        "Wet cloth only",
+        "Sand mixed with water",
+        "Foam or CO2/DCP extinguisher"
+      ],
+      "hi": [
+        "सीधे वाटर जेट",
+        "केवल गीला कपड़ा",
+        "पानी मिला रेत",
+        "फोम या CO2/DCP अग्निशामक"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Turner",
+      "en": "Class B liquid fires need foam/CO2/DCP, not water jet.",
+      "hi": "वर्ग B तरल आग हेतु फोम/CO2/DCP चाहिए, वाटर जेट नहीं।"
+    }
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 68,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Combination set square head can check:",
+      "hi": "कॉम्बिनेशन सेट स्क्वायर हेड जाँच सकता है:"
+    },
+    "options": {
+      "en": [
+        "Cutting speed",
+        "90° and 45° angles and depth",
+        "Thread pitch only",
+        "Hardness of material"
+      ],
+      "hi": [
+        "कटिंग गति",
+        "90° व 45° कोण व गहराई",
+        "केवल थ्रेड पिच",
+        "पदार्थ कठोरता"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Square head has 90/45 faces; rule slides for depth.",
+      "hi": "स्क्वायर हेड 90/45 सतह रखता है; रूल गहराई हेतु फिसलता है।"
+    }
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 69,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Limits, Fits & Tolerance • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Limits, Fits & Tolerance",
+    "question": {
+      "en": "Maximum material condition (MMC) for a shaft is its:",
+      "hi": "शाफ्ट हेतु अधिकतम पदार्थ स्थिति (MMC) उसका है:"
+    },
+    "options": {
+      "en": [
+        "Basic size always",
+        "Zero deviation size",
+        "Minimum limit size",
+        "Maximum limit size (largest shaft)"
+      ],
+      "hi": [
+        "हमेशा बेसिक आकार",
+        "शून्य विचलन आकार",
+        "न्यूनतम सीमा आकार",
+        "अधिकतम सीमा आकार (सबसे बड़ा शाफ्ट)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Limits, Fits & Tolerance",
+      "keyConcept": "Limits, Fits & Tolerance • Turner",
+      "en": "MMC shaft contains most material = upper limit.",
+      "hi": "MMC शाफ्ट सर्वाधिक पदार्थ रखता है = ऊपरी सीमा।"
+    }
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 70,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Lathe & Turning Operations • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Lathe & Turning Operations",
+    "question": {
+      "en": "Grooving/undercutting on shaft is done to:",
+      "hi": "शाफ्ट ग्रूविंग/अंडरकटिंग किया जाता है:"
+    },
+    "options": {
+      "en": [
+        "Make shaft lighter only",
+        "Improve electrical conductivity",
+        "Increase shaft diameter",
+        "Provide relief for mating part/thread run-out"
+      ],
+      "hi": [
+        "केवल शाफ्ट हल्का करने के लिए",
+        "विद्युत चालकता सुधारने के लिए",
+        "शाफ्ट व्यास बढ़ाने के लिए",
+        "मेटिंग भाग/थ्रेड रन-आउट हेतु रिलीफ देने के लिए"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Lathe & Turning Operations",
+      "keyConcept": "Lathe & Turning Operations • Turner",
+      "en": "Undercut allows shoulder seating and tool clearance.",
+      "hi": "अंडरकट शोल्डर बैठाव व टूल क्लीयरेंस देता है।"
+    }
+  },
+  {
+    "id": 71,
+    "shiftQuestionNo": 71,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Materials & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Materials & Heat Treatment",
+    "question": {
+      "en": "Brass is an alloy of:",
+      "hi": "पीतल मिश्रधातु है:"
+    },
+    "options": {
+      "en": [
+        "Copper and zinc",
+        "Aluminium and magnesium",
+        "Iron and carbon",
+        "Copper and tin"
+      ],
+      "hi": [
+        "कॉपर व ज़िंक की",
+        "एल्युमीनियम व मैग्नीशियम की",
+        "आयरन व कार्बन की",
+        "कॉपर व टिन की"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Materials & Heat Treatment",
+      "keyConcept": "Materials & Heat Treatment • Turner",
+      "en": "Brass = Cu-Zn; bronze = Cu-Sn.",
+      "hi": "पीतल = Cu-Zn; काँसा = Cu-Sn।"
+    }
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 72,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Countersinking a drilled hole provides:",
+      "hi": "ड्रिल छेद काउंटरसिंकिंग देती है:"
+    },
+    "options": {
+      "en": [
+        "Conical seat for flat head screw/rivet",
+        "Larger parallel bore",
+        "Thread inside hole",
+        "Cylindrical flat bottom seat"
+      ],
+      "hi": [
+        "फ्लैट हेड स्क्रू/रिवेट हेतु शंक्वाकार सीट",
+        "बड़ा समानांतर बोर",
+        "छेद अंदर थ्रेड",
+        "बेलनाकार समतल तल सीट"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Countersink makes cone matching screw head angle.",
+      "hi": "काउंटरसिंक स्क्रू हेड कोण मिलता शंकु बनाता है।"
+    }
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 73,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Measurement & Inspection • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Measurement & Inspection",
+    "question": {
+      "en": "Steel rule least count commonly is:",
+      "hi": "स्टील रूल अल्पतमांक सामान्यतः है:"
+    },
+    "options": {
+      "en": [
+        "0.001 mm",
+        "0.01 mm",
+        "0.5 mm",
+        "5 mm"
+      ],
+      "hi": [
+        "0.001 mm",
+        "0.01 mm",
+        "0.5 mm",
+        "5 mm"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Measurement & Inspection",
+      "keyConcept": "Measurement & Inspection • Turner",
+      "en": "Steel rule graduations are typically 0.5 mm.",
+      "hi": "स्टील रूल अंशांकन सामान्यतः 0.5 mm होता है।"
+    }
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 74,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Threading • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Threading",
+    "question": {
+      "en": "Core/minor diameter of external thread is:",
+      "hi": "बाहरी थ्रेड कोर/माइनर व्यास है:"
+    },
+    "options": {
+      "en": [
+        "Smallest diameter at thread root",
+        "Largest diameter at crest",
+        "Nominal diameter of bolt",
+        "Pitch diameter always"
+      ],
+      "hi": [
+        "थ्रेड जड़ सबसे छोटा व्यास",
+        "क्रेस्ट सबसे बड़ा व्यास",
+        "बोल्ट नाममात्र व्यास",
+        "हमेशा पिच व्यास"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Threading",
+      "keyConcept": "Threading • Turner",
+      "en": "Minor diameter is root diameter of external thread.",
+      "hi": "माइनर व्यास बाहरी थ्रेड जड़ व्यास है।"
+    }
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 75,
+    "section": "Part B: Turner",
+    "subject": "Turner",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 02",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Tap set generally contains taper, second and:",
+      "hi": "टैप सेट सामान्यतः रखता है टेपर, सेकंड व:"
+    },
+    "options": {
+      "en": [
+        "Die stock",
+        "Reamer",
+        "Bottoming tap",
+        "Countersink only"
+      ],
+      "hi": [
+        "डाई स्टॉक",
+        "रीमर",
+        "बॉटमिंग टैप",
+        "केवल काउंटरसिंक"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Turner",
+      "en": "Three taps progressively thread blind holes to bottom.",
+      "hi": "तीन टैप क्रमशः ब्लाइंड छेद तल तक थ्रेड करते हैं।"
+    }
+  }
+]
