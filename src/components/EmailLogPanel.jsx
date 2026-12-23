@@ -10,7 +10,7 @@ const STATUS_STYLE = {
   bounced: 'bg-rose-50 dark:bg-[#3A1616] text-[#BE123C] dark:text-[#FDA4AF]',
   complained: 'bg-rose-100 dark:bg-[#3A1616] text-[#9F1239] dark:text-[#FDA4AF]',
 };
-const TYPES = ['all', 'offer', 'winner', 'activation', 'abandoned', 'otp', 'support', 'other', 'test'];
+const TYPES = ['all', 'offer', 'winner', 'activation', 'abandoned', 'welcome', 'otp', 'support', 'other', 'test'];
 const STATUSES = ['all', 'sent', 'delivered', 'opened', 'clicked', 'bounced', 'complained'];
 const cardCls = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs';
 const inputCls = 'rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3 py-2 text-[13px] font-semibold text-[#111827] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';

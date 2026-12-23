@@ -2,7 +2,7 @@
 // Preview design (2026-12-23): log fail ho to mail flow kabhi nahi rukega.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-export type EmailLogType = 'offer' | 'winner' | 'otp' | 'activation' | 'abandoned' | 'support' | 'other';
+export type EmailLogType = 'offer' | 'winner' | 'otp' | 'activation' | 'abandoned' | 'support' | 'welcome' | 'other';
 
 export async function logSentEmail(opts: {
   to: string;
