@@ -1687,7 +1687,7 @@ export default function AnswerKeyCheckerPanel({
                   </label>
                   <input
                     type="number"
-                    step="0.33"
+                    step="0.01"
                     min="0"
                     max={selectedStage?.maxMarks || activePresetObj.maxMarks}
                     value={manualScoreInput}

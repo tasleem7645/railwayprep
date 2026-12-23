@@ -1,6 +1,6 @@
 import React from 'react';
 import { Zap, Clock, Users, ArrowRight, Award, Flame, Newspaper } from 'lucide-react';
-import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
+import { getCurrentAffairsEntries, formatEntryDate, entryAgeLabel } from '../data/currentAffairsData';
 
 export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, studyStreak = null }) {
   const todayIst = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -79,7 +79,7 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-black uppercase">
                 <Newspaper className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
-                {capsuleIsToday ? "Today's Current Affairs" : 'Latest Current Affairs'} · {formatEntryDate(latestCapsule)}
+                {capsuleIsToday ? "Today's Current Affairs" : 'Latest Current Affairs'} · {formatEntryDate(latestCapsule)}{capsuleIsToday ? '' : ` (${entryAgeLabel(latestCapsule, 'en', todayIst)})`}
               </span>
             </div>
             <h4 className="font-display text-base sm:text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">{latestCapsule.titleEn}</h4>
