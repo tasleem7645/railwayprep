@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import TestCard from './TestCard';
 import ContinueTestsSection from './ContinueTestsSection';
+import FirstFreeTestSection from './FirstFreeTestSection';
+import { EXAM_HOME_SEED_TESTS } from '../data/examHomeSeed';
 import AdBanner from './AdBanner';
 import ProgressBar from './ProgressBar';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../constants';
@@ -572,6 +574,29 @@ export default function TestSeriesExplorer({
           onDiscardSavedSession={onDiscardSavedSession}
           onDiscardAllSavedSessions={onDiscardAllSavedSessions}
           loadingTestId={loadingTestId}
+        />
+
+        {/* First free full paper for the exam being browsed (board-guarded
+            pick; hidden when a paused session or attempt exists). Seed
+            pool keeps it instant before the full catalog hydrates. */}
+        <FirstFreeTestSection
+          prefId={
+            {
+              alp: 'rrb-alp',
+              'ntpc-grad': 'rrb-ntpc-grad',
+              'ntpc-ug': 'rrb-ntpc-ug',
+              groupd: 'rrb-group-d',
+              tech3: 'rrb-technician',
+              je: 'rrb-je',
+              rpf: 'rrb-rpf',
+              'ssc-dp-constable': 'ssc-delhi-police',
+            }[effectiveExam?.key] || effectiveExam?.key
+          }
+          tests={[...EXAM_HOME_SEED_TESTS, ...railwayTests]}
+          savedSessions={savedSessions}
+          attemptSummaries={attemptSummaries}
+          loadingTestId={loadingTestId}
+          onStartMock={onStartMock}
         />
 
         {/* NTPC exam-week strip: Railway view only, never inside SSC (Bug 20) */}

@@ -3,7 +3,7 @@ import {
   Search, Zap, BookOpen, Lock, Check, X,
   ChevronLeft, ChevronRight, Layers, Eye, EyeOff, RotateCcw,
   Star, Flag, CheckCircle2, Printer, Flame, Crown,
-  ClipboardList, Target, ArrowRight, Sparkles
+  ClipboardList, Target, ArrowRight, Sparkles, SlidersHorizontal, FileText, ChevronDown
 } from 'lucide-react';
 import { CascadeSelector } from './navigation/CascadeSelector';
 import QuestionContentRenderer, { OptionContentRenderer } from './QuestionContentRenderer';
@@ -75,8 +75,26 @@ export default function PYQExplorerView({
 }) {
   // Level 1: Exam (a hierarchy key, or 'all' for All Exams) &
   // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
-  const [selectedExamKey, setSelectedExamKey] = useState('alp');
-  const [selectedYearKey, setSelectedYearKey] = useState('alp-2026');
+  // Deep link: /pyq-explorer?exam=<hierarchy key> opens that Railway exam
+  // (homepage Exam Home + cockpit PYQ buttons). Unknown/SSC keys fall
+  // back to ALP — SSC PYQ papers live in the SSC mock series, not here.
+  const [selectedExamKey, setSelectedExamKey] = useState(() => {
+    try {
+      const ex = new URLSearchParams(window.location.search).get('exam');
+      return EXAM_HIERARCHY.some((e) => e.key === ex) ? ex : 'alp';
+    } catch {
+      return 'alp';
+    }
+  });
+  const [selectedYearKey, setSelectedYearKey] = useState(() => {
+    try {
+      const ex = new URLSearchParams(window.location.search).get('exam');
+      const target = EXAM_HIERARCHY.find((e) => e.key === ex);
+      return target ? target.years[0].key : 'alp-2026';
+    } catch {
+      return 'alp-2026';
+    }
+  });
   const [selectedTradeKey, setSelectedTradeKey] = useState('electrician');
   const [loadAllShifts, setLoadAllShifts] = useState(false);
 
@@ -97,6 +115,10 @@ export default function PYQExplorerView({
   const [lang, setLang] = useState('hi');
   const [page, setPage] = useState(1);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [practiceStarted, setPracticeStarted] = useState(Boolean(deepLink));
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selectedPaperId, setSelectedPaperId] = useState('all');
+  const [showAllPapers, setShowAllPapers] = useState(false);
 
   // Persistent Mastery & Bookmarks + Solution Toggle + Report Modal
   const [progress, setProgress] = useState(() => loadPyqProgress());
@@ -259,12 +281,17 @@ export default function PYQExplorerView({
   // Progressive lazy loading of unlocked shift chunks for selected Exam -> Year
   useEffect(() => {
     let cancelled = false;
-    const targetTests = loadAllShifts
-      ? unlockedTests
-      : unlockedTests.slice(0, DEFAULT_BATCH_LIMIT);
+    const selectedPaper = selectedPaperId !== 'all'
+      ? unlockedTests.find((t) => t.id === selectedPaperId)
+      : null;
+    const targetTests = selectedPaper
+      ? [selectedPaper]
+      : loadAllShifts
+        ? unlockedTests
+        : unlockedTests.slice(0, DEFAULT_BATCH_LIMIT);
 
     setLoadingPack(true);
-    const loadScopeKey = `${selectedExamKey}|${selectedYearKey}|${selectedTradeKey}|${loadAllShifts}`;
+    const loadScopeKey = `${selectedExamKey}|${selectedYearKey}|${selectedTradeKey}|${loadAllShifts}|${selectedPaperId}`;
     if (pendingDeepLinkRef.current) {
       // First load after a topic deep link (or a hub subject tile): keep
       // the pre-filter instead of resetting it away.
@@ -292,6 +319,7 @@ export default function PYQExplorerView({
           return {
             ...q,
             _uid: `${test.id}_${q.id || idx}`,
+            _testId: test.id,
             _shiftName: test.shiftName || test.badge || test.title,
             _examName: test.exam,
             _stageLabel: yr ? `${yr.examShortLabel} · ${yr.shortLabel}` : test.exam,
@@ -325,7 +353,7 @@ export default function PYQExplorerView({
     return () => {
       cancelled = true;
     };
-  }, [selectedExamKey, selectedYearKey, selectedTradeKey, loadAllShifts, unlockedTests.length]);
+  }, [selectedExamKey, selectedYearKey, selectedTradeKey, loadAllShifts, selectedPaperId, unlockedTests.length]);
 
   const handleSelectExam = (examKey) => {
     if (examKey === 'all') {
@@ -341,6 +369,9 @@ export default function PYQExplorerView({
     }
     setLoadAllShifts(false);
     setSearchQuery('');
+    setSelectedPaperId('all');
+    setShowAllPapers(false);
+    setPracticeStarted(false);
   };
 
   const handleSelectYear = (yearKey) => {
@@ -349,6 +380,9 @@ export default function PYQExplorerView({
     if (yearKey === 'all') setSelectedTradeKey('all');
     setLoadAllShifts(false);
     setSearchQuery('');
+    setSelectedPaperId('all');
+    setShowAllPapers(false);
+    setPracticeStarted(false);
   };
 
   // Level 3: Subjects inside selected Exam -> Year
@@ -415,6 +449,7 @@ export default function PYQExplorerView({
   const taxonomyAndSearchMatched = useMemo(() => {
     const qText = searchQuery.trim().toLowerCase();
     return loadedQuestions.filter((q) => {
+      if (selectedPaperId !== 'all' && q._testId !== selectedPaperId) return false;
       if (selectedSubject !== 'All' && q._subject !== selectedSubject) return false;
       if (selectedChapter !== 'All' && q._chapter !== selectedChapter) return false;
       if (selectedTopic !== 'All' && q._topic !== selectedTopic) return false;
@@ -439,7 +474,7 @@ export default function PYQExplorerView({
         hiOpts.includes(qText)
       );
     });
-  }, [loadedQuestions, selectedSubject, selectedChapter, selectedTopic, searchQuery]);
+  }, [loadedQuestions, selectedPaperId, selectedSubject, selectedChapter, selectedTopic, searchQuery]);
 
   // Apply Status Filter ('all' | 'unattempted' | 'wrong' | 'solved' | 'starred')
   const { filteredQuestions, scopeStats } = useMemo(() => {
@@ -478,6 +513,12 @@ export default function PYQExplorerView({
       },
     };
   }, [taxonomyAndSearchMatched, progress, statusFilter]);
+
+  useEffect(() => {
+    if (!practiceStarted) return undefined;
+    const t = setTimeout(() => document.getElementById('pyq-practice')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => clearTimeout(t);
+  }, [practiceStarted, selectedPaperId]);
 
   useEffect(() => {
     setPage(1);
@@ -634,6 +675,9 @@ export default function PYQExplorerView({
     setSearchQuery('');
     setStatusFilter('all');
     setLoadAllShifts(false);
+    setSelectedPaperId('all');
+    setPracticeStarted(false);
+    setFiltersOpen(false);
     setPage(1);
   };
 
@@ -661,6 +705,32 @@ export default function PYQExplorerView({
   const scrollToQuestion = (qNum) => {
     setMobileNavOpen(false);
     document.getElementById(`pyq-q-${qNum}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+
+  const accessLabel = (test) => {
+    const access = getTestAccess ? getTestAccess(test) : 'open';
+    if (access === 'login_required') return { label: 'Free after login', access };
+    if (access === 'pass_pro_required') return { label: 'Pass Pro', access };
+    return { label: test.isFreeDemo ? 'Free' : 'Open', access };
+  };
+  const visiblePapers = showAllPapers ? packTests : packTests.slice(0, 6);
+  const selectedPaper = selectedPaperId === 'all' ? null : packTests.find((t) => t.id === selectedPaperId);
+  const choosePaper = (test) => {
+    if (!test) {
+      setSelectedPaperId('all');
+      setPracticeStarted(true);
+      return;
+    }
+    const { access } = accessLabel(test);
+    setSelectedPaperId(test.id);
+    if (access === 'open') {
+      setPracticeStarted(true);
+    } else {
+      setPracticeStarted(false);
+      if (access === 'login_required') onOpenAuth?.('Log in free to open this previous-year paper.');
+      else onOpenPassPro?.();
+    }
   };
 
   const renderNavigatorGrid = () => (
@@ -723,350 +793,114 @@ export default function PYQExplorerView({
         heading="Continue your PYQ practice"
       />
 
-      {/* Option 1 + Option 5 Top 60/40 Command Bento Hero */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* Left Flagship Charcoal Hero + Search + Quick Strength Links */}
-        <div className="lg:col-span-7 rp-keep-dark rounded-2xl bg-[#181B22] border border-white/10 p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between gap-4">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
-                21,483+ BILINGUAL OFFICIAL PYQs
-              </span>
-
-              <div
-                className="inline-flex items-center rounded-xl bg-white/10 border border-white/15 p-0.5 text-[11px] font-bold"
-                role="group"
-                aria-label="Question language"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLang('en')}
-                  className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
-                    lang === 'en' ? 'bg-[#EA580C] text-white rp-keep-white' : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLang('hi')}
-                  className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${
-                    lang === 'hi' ? 'bg-[#EA580C] text-white rp-keep-white' : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  हिन्दी
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <h1 className="font-display text-2xl sm:text-[30px] font-extrabold text-white tracking-tight leading-tight">
-                Topic-Wise Railway PYQ Explorer
-              </h1>
-              <p className="text-xs sm:text-sm text-white/75 mt-1 leading-relaxed">
-                Exam, year/stage, subject aur chapter ke hisaab se official shift PYQs practice karein — bookmark karein ya instant timed CBT launch karein.
-              </p>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                <span className="text-white/90">
-                  {totalSolvedCount > 0
-                    ? `${totalSolvedCount.toLocaleString('en-IN')} / 21,483 PYQs Practiced · ${overallAccPct}% Accuracy`
-                    : 'Track Your PYQ Mastery (Attempt any question below to start)'}
-                </span>
-                <span className="text-[#4ADE80] tabular-nums">{totalBookmarkCount} Bookmarked</span>
-              </div>
-              <ProgressBar pct={totalSolvedCount > 0 ? Math.max(3, overallAccPct) : 0} tone="green" />
-            </div>
+      {/* Mobile-first PYQ chooser: exam -> stage -> paper, then practice.
+          Questions never dump onto the first screen. */}
+      <section className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">Railway Previous Year Papers</p>
+            <h1 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#102A43] dark:text-[#F8FAFC]">Choose your PYQ paper</h1>
+            <p className="mt-1 text-sm text-[#5B6570] dark:text-[#94A3B8]">Pick your exam and shift first. Practice questions or start a timed CBT when you are ready.</p>
+            <p className="mt-2 text-xs font-bold text-[#475569] dark:text-slate-300">{activeExam.shortLabel} · {yearDisplayLabel} · {packTests.length} papers{totalSolvedCount ? ` · ${totalSolvedCount.toLocaleString('en-IN')} practised · ${overallAccPct}% accuracy` : ''}</p>
           </div>
-
-          <div className="space-y-2.5">
-            <div className="relative">
-              <label htmlFor="pyq-search" className="sr-only">Search PYQs</label>
-              <Search className="w-4 h-4 text-white/55 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
-              <input
-                id="pyq-search"
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Ohm's Law, Percentage, Train, Polity, 2026 ALP Shift 1..."
-                className="w-full min-h-[44px] pl-10 pr-9 py-2 rounded-xl bg-white/10 border border-white/15 focus:border-[#EA580C] focus:bg-[#0B0E14] text-sm text-white placeholder:text-white/55 focus:outline-none transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-white/60 hover:text-white cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="text-white/55 font-semibold mr-1">Trending:</span>
-              {['Percentage', 'Ohm', 'Train', 'Polity', 'Optics'].map((tag) => (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => setSearchQuery(tag)}
-                  className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-white/90 font-semibold cursor-pointer transition-colors"
-                >
-                  {tag}
-                </button>
-              ))}
-            </div>
+          <div className="inline-flex rounded-full border border-[#DFE3E8] dark:border-[#252B3B] p-1" role="group" aria-label="Question language">
+            <button type="button" onClick={() => setLang('hi')} className={`min-h-[34px] px-3 rounded-full text-xs font-extrabold cursor-pointer ${lang === 'hi' ? 'bg-[#EA580C] text-white' : 'text-[#475569] dark:text-slate-300'}`}>हिन्दी</button>
+            <button type="button" onClick={() => setLang('en')} className={`min-h-[34px] px-3 rounded-full text-xs font-extrabold cursor-pointer ${lang === 'en' ? 'bg-[#EA580C] text-white' : 'text-[#475569] dark:text-slate-300'}`}>English</button>
           </div>
+        </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => goRoute('mock-tests')}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
-            >
-              8,300+ CBT Mocks →
-            </button>
-            <button
-              type="button"
-              onClick={() => goRoute('tools/rrb-answer-key-calculator')}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
-            >
-              Digialm Answer Key Rank →
-            </button>
-            <button
-              type="button"
-              onClick={() => goRoute('toughest-questions')}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
-            >
-              <Flame className="w-3.5 h-3.5 text-[#FF8A3D]" />
-              <span>Toughest PYQs</span>
+        <div>
+          <h2 className="text-xs font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">1. Exam</h2>
+          <div className="mt-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            {orderedExams.map((ex) => (
+              <button key={ex.key} type="button" onClick={() => handleSelectExam(ex.key)} aria-pressed={selectedExamKey === ex.key} className={`min-h-[52px] rounded-xl border px-3 py-2 text-left cursor-pointer ${selectedExamKey === ex.key ? 'border-[#EA580C] bg-[#FFF3EC] dark:bg-[#2A1A10] text-[#C24E0A] dark:text-[#FB923C]' : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC]'}`}>
+                <span className="block text-[13px] font-extrabold leading-tight">{ex.shortLabel}</span>
+                <span className="mt-0.5 block text-[11px] font-semibold opacity-70">{shiftCountForScope(ex.key, 'all')} papers</span>
+              </button>
+            ))}
+            <button type="button" onClick={() => handleSelectExam('all')} aria-pressed={isAllExams} className={`min-h-[52px] rounded-xl border px-3 py-2 text-left cursor-pointer ${isAllExams ? 'border-[#EA580C] bg-[#FFF3EC] dark:bg-[#2A1A10] text-[#C24E0A] dark:text-[#FB923C]' : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC]'}`}>
+              <span className="block text-[13px] font-extrabold leading-tight">All Railway</span>
+              <span className="mt-0.5 block text-[11px] font-semibold opacity-70">Topic practice</span>
             </button>
           </div>
         </div>
 
-        {/* Right Timed Mini-CBT & Export Studio Card */}
-        <div className="lg:col-span-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-3.5">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h2 className="text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                Timed Mini-CBT &amp; Export Studio
-              </h2>
-              <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
-                Launch a simulated TCS timer mock or export a solved A4 PDF from your current filters.
-              </p>
-            </div>
-            <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] border border-[#16A34A]/25 text-[11px] font-black tabular-nums">
-              {filteredQuestions.length} Qs
-            </span>
+        <div>
+          <h2 className="text-xs font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">2. Year / Stage</h2>
+          <div className="mt-2 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <button type="button" onClick={() => handleSelectYear('all')} className={`shrink-0 min-h-[40px] px-3.5 rounded-full border text-xs font-extrabold cursor-pointer ${isAllYears ? 'bg-[#102A43] text-white border-[#102A43]' : 'border-[#DFE3E8] dark:border-[#252B3B] text-[#334155] dark:text-slate-200'}`}>All years</button>
+            {yearOptions.map((yr) => (
+              <button key={yr.key} type="button" onClick={() => handleSelectYear(yr.key)} className={`shrink-0 min-h-[40px] px-3.5 rounded-full border text-xs font-extrabold cursor-pointer ${!isAllYears && activeYear.key === yr.key ? 'bg-[#EA580C] text-white border-[#EA580C]' : 'border-[#DFE3E8] dark:border-[#252B3B] text-[#334155] dark:text-slate-200'}`}>{isAllExams ? `${yr.examShortLabel} · ${yr.shortLabel}` : yr.shortLabel}</button>
+            ))}
           </div>
-
-          <div className="space-y-2.5">
-            <CascadeSelector
-              id="quiz-size"
-              label="Test Length"
-              value={quizSize === 'all' ? 'Up to 50 questions' : `${quizSize} questions`}
-              openId={openId}
-              setOpenId={setOpenId}
-              options={[10, 15, 25, 'all'].map((cnt) => ({
-                key: String(cnt),
-                label: cnt === 'all' ? 'Up to 50 questions' : `${cnt} questions`,
-                selected: quizSize === cnt,
-                onSelect: () => setQuizSize(cnt),
-              }))}
-            />
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button
-                type="button"
-                disabled={filteredQuestions.length === 0 || loadingPack}
-                onClick={() => handleLaunchTopicQuiz()}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-              >
-                <Zap className="w-4 h-4 fill-current" />
-                <span>
-                  Start {quizSize === 'all' ? Math.min(50, filteredQuestions.length) : Math.min(quizSize, filteredQuestions.length || quizSize)}-Q CBT
-                </span>
-              </button>
-              <button
-                type="button"
-                disabled={filteredQuestions.length === 0 || loadingPack}
-                onClick={handleExportChapterPdf}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
-              >
-                <Printer className="w-4 h-4 text-[#1D6FB8] dark:text-[#60A5FA]" />
-                <span>Export 50-Q PDF</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#DFE3E8] dark:border-[#252B3B] text-[11px]">
-            {scopeStats.solved > 0 && (
-              <span className="text-[#16A34A] dark:text-[#4ADE80] font-bold flex items-center gap-1 tabular-nums">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                {scopeStats.accuracy}% Acc ({scopeStats.correct}/{scopeStats.solved})
-              </span>
-            )}
-            {scopeStats.wrong > 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  handleLaunchTopicQuiz(
-                    taxonomyAndSearchMatched.filter((q) => progress.attempts[q._uid] && !progress.attempts[q._uid].isCorrect)
-                  )
-                }
-                className="px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-rose-500/15 hover:bg-[#FFE4E6] text-[#BE123C] dark:text-[#FB7185] border border-rose-500/30 font-bold cursor-pointer"
-              >
-                Re-test {scopeStats.wrong} Wrong
-              </button>
-            )}
-            {scopeStats.starred > 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  handleLaunchTopicQuiz(
-                    taxonomyAndSearchMatched.filter((q) => Boolean(progress.bookmarks[q._uid]))
-                  )
-                }
-                className="px-2.5 py-1 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] border border-[#EA580C]/30 font-bold cursor-pointer"
-              >
-                Test {scopeStats.starred} Starred
-              </button>
-            )}
-            {scopeStats.wrong === 0 && scopeStats.starred === 0 && scopeStats.solved === 0 && (
-              <span className="text-[#5B6570] dark:text-[#94A3B8]">
-                Selected: <b className="text-[#102A43] dark:text-[#F8FAFC]">{activeExam.shortLabel}</b> · {yearDisplayLabel}
-              </span>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Option 1: 4-Row Hierarchy Control Box (Exam -> Year & Stage -> Subject -> Chapter / Topic / Status) */}
-      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5 space-y-3.5">
-        {/* Row 1: EXAM */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
-            1. EXAM
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => handleSelectExam('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                isAllExams
-                  ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white border-transparent'
-                  : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
-              }`}
-            >
-              All Exams ({shiftCountForScope('all', selectedYearKey)})
-            </button>
-            {orderedExams.map((ex) => {
-              const active = selectedExamKey === ex.key;
-              const cnt = shiftCountForScope(
-                ex.key,
-                isAllYears
-                  ? 'all'
-                  : ex.years.some((y) => y.key === selectedYearKey)
-                  ? selectedYearKey
-                  : ex.years[0].key
-              );
-              return (
-                <button
-                  key={ex.key}
-                  type="button"
-                  onClick={() => handleSelectExam(ex.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white border-transparent'
-                      : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
-                  }`}
-                >
-                  {ex.shortLabel} ({cnt})
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Row 2: YEAR & STAGE */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
-            2. YEAR &amp; STAGE
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => handleSelectYear('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                isAllYears
-                  ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
-                  : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
-              }`}
-            >
-              All Years / Stages ({shiftCountForScope(selectedExamKey, 'all')})
-            </button>
-            {yearOptions.map((yr) => {
-              const active = !isAllYears && activeYear.key === yr.key;
-              return (
-                <button
-                  key={yr.key}
-                  type="button"
-                  onClick={() => handleSelectYear(yr.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
-                      : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
-                  }`}
-                >
-                  {isAllExams ? `${yr.examShortLabel} · ${yr.shortLabel}` : yr.shortLabel}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Dynamic ITI Trade Row (for ALP CBT-2 Part B) */}
-        {includesTradeStage && (
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
-              ITI TRADE
-            </span>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedTradeKey('all')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                  selectedTradeKey === 'all'
-                    ? 'bg-[#1D6FB8] text-white rp-keep-white border-transparent'
-                    : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
-                }`}
-              >
-                All Trades
-              </button>
+          {includesTradeStage && (
+            <div className="mt-2 flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="ITI trade">
+              <button type="button" onClick={() => { setSelectedTradeKey('all'); setSelectedPaperId('all'); setPracticeStarted(false); }} className={`shrink-0 min-h-[38px] px-3 rounded-full border text-xs font-bold cursor-pointer ${selectedTradeKey === 'all' ? 'bg-[#1D6FB8] text-white border-[#1D6FB8]' : 'border-[#DFE3E8] dark:border-[#252B3B]'}`}>All trades</button>
               {tradeOptions.map((tr) => (
-                <button
-                  key={tr.key}
-                  type="button"
-                  onClick={() => setSelectedTradeKey(tr.key)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                    selectedTradeKey === tr.key
-                      ? 'bg-[#1D6FB8] text-white rp-keep-white border-transparent'
-                      : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
-                  }`}
-                >
-                  {tr.name}
-                </button>
+                <button key={tr.key} type="button" onClick={() => { setSelectedTradeKey(tr.key); setSelectedPaperId('all'); setPracticeStarted(false); }} className={`shrink-0 min-h-[38px] px-3 rounded-full border text-xs font-bold cursor-pointer ${selectedTradeKey === tr.key ? 'bg-[#1D6FB8] text-white border-[#1D6FB8]' : 'border-[#DFE3E8] dark:border-[#252B3B]'}`}>{tr.name}</button>
               ))}
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-xs font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">3. Paper / Shift</h2>
+            <span className="text-[11px] font-bold text-[#64748B] dark:text-slate-400">{unlockedTests.length} open · {lockedTests.length} locked</span>
+          </div>
+          <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <button type="button" onClick={() => choosePaper(null)} aria-pressed={selectedPaperId === 'all'} className={`min-h-[76px] rounded-xl border p-3 text-left cursor-pointer ${selectedPaperId === 'all' ? 'border-[#EA580C] bg-[#FFF3EC] dark:bg-[#2A1A10]' : 'border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1B2230]'}`}>
+              <span className="flex items-center gap-1.5 text-[13px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]"><Layers className="w-4 h-4 text-[#EA580C]" /> All open papers</span>
+              <span className="mt-1 block text-[11px] font-semibold text-[#64748B] dark:text-slate-400">Topic-wise practice across shifts</span>
+            </button>
+            {visiblePapers.map((test) => {
+              const badge = accessLabel(test);
+              const active = selectedPaperId === test.id;
+              return (
+                <button key={test.id} type="button" onClick={() => choosePaper(test)} aria-pressed={active} className={`min-h-[76px] rounded-xl border p-3 text-left cursor-pointer ${active ? 'border-[#EA580C] bg-[#FFF3EC] dark:bg-[#2A1A10]' : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#1B2230]'}`}>
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="text-[13px] font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{test.shiftName || test.badge || test.title}</span>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-black ${badge.access === 'open' ? 'bg-emerald-100 text-emerald-700' : badge.access === 'login_required' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700'}`}>{badge.label}</span>
+                  </span>
+                  <span className="mt-1 block text-[11px] font-semibold text-[#64748B] dark:text-slate-400">{test.totalQuestions ? `${test.totalQuestions} questions` : 'Full paper'}{test.durationMinutes ? ` · ${test.durationMinutes} min` : ''}{test.stage ? ` · ${test.stage}` : ''}</span>
+                </button>
+              );
+            })}
+          </div>
+          {packTests.length > 6 && (
+            <button type="button" onClick={() => setShowAllPapers((v) => !v)} className="mt-2 min-h-[40px] px-3 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer">
+              {showAllPapers ? 'Show fewer papers' : `Show all ${packTests.length} papers`} <ChevronDown className={`w-4 h-4 ${showAllPapers ? 'rotate-180' : ''}`} />
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" disabled={loadingPack || filteredQuestions.length === 0} onClick={() => setPracticeStarted(true)} className="min-h-[48px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-50 text-white text-sm font-black inline-flex items-center justify-center gap-2 cursor-pointer"><BookOpen className="w-4 h-4" /> Practice Questions</button>
+          <button type="button" disabled={loadingPack || filteredQuestions.length === 0} onClick={() => handleLaunchTopicQuiz()} className="min-h-[48px] rounded-xl bg-[#102A43] hover:bg-[#1B3A5C] disabled:opacity-50 text-white text-sm font-black inline-flex items-center justify-center gap-2 cursor-pointer"><Zap className="w-4 h-4" /> Start Timed CBT</button>
+          <button type="button" onClick={() => setFiltersOpen((v) => !v)} aria-expanded={filtersOpen} className="min-h-[48px] rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer"><SlidersHorizontal className="w-4 h-4 text-[#EA580C]" /> Topic Filters</button>
+        </div>
+        <p className="text-[11px] font-semibold text-[#64748B] dark:text-slate-400">{selectedPaper ? `Selected: ${selectedPaper.shiftName || selectedPaper.title}` : 'Selected: all open papers'} · {loadingPack ? 'Loading questions…' : `${filteredQuestions.length} questions ready`}</p>
+      </section>
+
+      {filtersOpen && (
+        <section className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5 space-y-4" aria-label="Topic filters">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">Topic-wise practice</h2>
+            <div className="flex gap-2">
+              <button type="button" disabled={filteredQuestions.length === 0 || loadingPack} onClick={handleExportChapterPdf} className="min-h-[38px] px-3 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"><Printer className="w-4 h-4" /> Export PDF</button>
+              <button type="button" onClick={() => setFiltersOpen(false)} className="min-h-[38px] px-3 rounded-xl bg-[#102A43] text-white text-xs font-extrabold cursor-pointer">Done</button>
+            </div>
+          </div>
+          <div className="relative">
+            <label htmlFor="pyq-search" className="sr-only">Search PYQs</label>
+            <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            <input id="pyq-search" type="text" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setPracticeStarted(true); }} placeholder="Search topic, chapter or question" className="w-full min-h-[44px] pl-10 pr-9 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#1B2230] text-sm focus:outline-none focus:border-[#EA580C]" />
+            {searchQuery && <button type="button" aria-label="Clear search" onClick={() => setSearchQuery('')} className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 cursor-pointer"><X className="w-4 h-4" /></button>}
+          </div>
         {/* Row 3: SUBJECT */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
           <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
-            3. SUBJECT
+            Subject
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
             {subjectsList.map((sub) => {
@@ -1094,7 +928,7 @@ export default function PYQExplorerView({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1">
             <CascadeSelector
               id="chapter-pick"
-              label="4. Chapter"
+              label="Chapter"
               value={selectedChapter === 'All' ? 'All Chapters' : selectedChapter}
               openId={openId}
               setOpenId={setOpenId}
@@ -1119,7 +953,7 @@ export default function PYQExplorerView({
 
             <CascadeSelector
               id="topic-pick"
-              label="5. Specific Topic"
+              label="Specific Topic"
               value={selectedTopic === 'All' ? 'All Topics' : selectedTopic}
               openId={openId}
               setOpenId={setOpenId}
@@ -1211,10 +1045,18 @@ export default function PYQExplorerView({
             </div>
           )}
         </div>
-      </div>
+        </section>
+      )}
 
-      {/* Option 4 Asymmetric Studio Split: 68% Interactive Question Stream + 32% Sticky Navigator Studio */}
-      {loadingPack ? (
+      {/* Question stream Asymmetric Studio Split: 68% Interactive Question Stream + 32% Sticky Navigator Studio */}
+      <div id="pyq-practice" className="scroll-mt-24">
+      {!practiceStarted ? (
+        <div className="rounded-2xl border border-dashed border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0B0E14] px-4 py-6 text-center">
+          <FileText className="w-7 h-7 mx-auto text-[#EA580C]" />
+          <p className="mt-2 text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">Your questions will open here</p>
+          <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">Choose a paper above, then tap Practice Questions or Start Timed CBT.</p>
+        </div>
+      ) : loadingPack ? (
         <div className="py-16 text-center rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm space-y-3">
           <div className="w-7 h-7 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin mx-auto" />
           <div className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC]">
@@ -1546,19 +1388,19 @@ export default function PYQExplorerView({
         </div>
       )}
 
-      {/* Mobile Right-Edge Vertical Pull Handle & Slide-Over Question Navigator Drawer */}
-      {pagedQuestions.length > 0 && (
+      </div>
+
+      {/* Mobile question navigator & Slide-Over Question Navigator Drawer */}
+      {practiceStarted && pagedQuestions.length > 0 && (
         <>
           <button
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open PYQ Question Navigator"
-            className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-40 w-11 sm:w-12 min-h-[120px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all"
+            className="lg:hidden fixed right-3 bottom-24 z-40 min-h-[44px] px-3.5 rounded-full bg-[#0F172A] text-white rp-keep-white border border-[#EA580C]/70 shadow-lg inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
-            <span className="text-[11px] font-black tracking-[0.16em] [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
-              Q-GRID
-            </span>
+            <Layers className="w-4 h-4 text-[#FB923C] shrink-0" />
+<span className="text-[11px] font-black text-white rp-keep-white leading-none">Questions</span>
             <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-black tabular-nums leading-none">
               {pagedQuestions.length}
             </span>

@@ -54,6 +54,7 @@ import {
 } from '../utils/examCockpit';
 import { getLightCardBadgeClass } from '../utils/promoBadges';
 import { NtpcHomeStrip } from './NtpcExamWindow';
+import ExamHomeStrip from './ExamHomeStrip';
 
 function getProgressBarTone(pct) {
   if (pct >= 75) {
@@ -108,6 +109,11 @@ export default function HomeExactA({
   onOpenAuth,
   onOpenDashboard,
   onNavigate,
+  onDiscardSavedSession,
+  onDiscardAllSavedSessions,
+  homeNoticeBoard = null,
+  selectedLang = 'hi',
+  setSelectedLang,
 }) {
   const [quickAnswerUrl, setQuickAnswerUrl] = useState('');
   const [activeSlide, setActiveSlide] = useState(0);
@@ -732,7 +738,27 @@ export default function HomeExactA({
   }, [activePrefIds, activeFocusedId]);
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-6 space-y-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 pt-3 pb-5 sm:py-6 space-y-5 sm:space-y-6">
+      {/* Exam Home first: the student's chosen exam, its free full paper
+          and PYQs in one tap — before hero, Pass Pro banner and Notice
+          Board (which render below the homepage content). */}
+      <ExamHomeStrip
+        examPreferences={examPreferences}
+        savedSessions={savedSessions}
+        attemptSummaries={attemptSummaries}
+        loadingTestId={loadingTestId}
+        onStartMock={onStartMock}
+        onResumeTest={onResumeTest}
+        onDiscardSavedSession={onDiscardSavedSession}
+        onDiscardAllSavedSessions={onDiscardAllSavedSessions}
+        railwayTests={railwayTests}
+        selectedLang={selectedLang}
+        onSelectLang={setSelectedLang}
+        onNavigate={({ tab, search }) => openAction(tab, { search })}
+      />
+      {homeNoticeBoard ? (
+        <div className="-mx-3 sm:-mx-5 lg:-mx-7">{homeNoticeBoard}</div>
+      ) : null}
       {cmsHome.announcement ? (
         <div
           role="status"
@@ -1101,7 +1127,7 @@ export default function HomeExactA({
               type="button"
               onClick={() =>
                 activeSavedSession && onResumeTest
-                  ? onResumeTest(activeSavedSession)
+                  ? onResumeTest(activeSavedSession.testId)
                   : onStartMock?.(FEATURED_HOME_TESTS[0])
               }
               className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
@@ -1370,7 +1396,7 @@ export default function HomeExactA({
                     {stats.pausedSession && (
                       <button
                         type="button"
-                        onClick={() => onResumeTest?.(stats.pausedSession)}
+                        onClick={() => onResumeTest?.(stats.pausedSession.testId)}
                         className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] flex items-center justify-between gap-2 text-[12px] font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer transition"
                       >
                         <span className="truncate flex items-center gap-1.5">
@@ -1401,7 +1427,7 @@ export default function HomeExactA({
                       {links.pyqs && (
                         <button
                           type="button"
-                          onClick={() => openAction(links.pyqs.tab)}
+                          onClick={() => openAction(links.pyqs.tab, { search: links.pyqs.search })}
                           className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition truncate"
                         >
                           {links.pyqs.label}

@@ -9,7 +9,7 @@ import BreadcrumbBar from './components/navigation/BreadcrumbBar';
 const SidePanel = lazyWithRetry(() => import('./components/SidePanel'), lazy);
 const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo'), lazy);
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
-import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, prefIdToMockExamKey } from './utils/examPreferences';
+import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, prefIdToMockExamKey, examById } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
@@ -1063,6 +1063,39 @@ export default function App() {
   const [signupOfferOpen, setSignupOfferOpen] = useState(false);
   const [hasPassPro, setHasPassPro] = useState(false);
   const [authResolved, setAuthResolved] = useState(() => !hasStoredSupabaseAuth());
+
+  // Exam-preference sync: when a signed-in student changes their exam on
+  // the homepage/catalog, push it to profiles.exam_preferences so every
+  // device agrees. Baseline = value after the profile merge on login;
+  // only later (dirty) changes are pushed, debounced, with a loop guard.
+  const prefsSyncRef = useRef({ userId: null, baseline: null, lastPushed: null });
+  useEffect(() => {
+    const uid = session?.user?.id;
+    if (!uid || !authResolved || profile?.id !== uid) return undefined;
+    const key = JSON.stringify(examPreferences);
+    const st = prefsSyncRef.current;
+    if (st.userId !== uid) {
+      st.userId = uid;
+      st.baseline = key;
+      st.lastPushed = null;
+      return undefined;
+    }
+    if (key === st.baseline || key === st.lastPushed) return undefined;
+    const timer = setTimeout(async () => {
+      try {
+        const sb = await getSupabase();
+        const { error } = await sb
+          .from('profiles')
+          .update({ exam_preferences: examPreferences })
+          .eq('id', uid);
+        if (!error) {
+          st.lastPushed = key;
+          st.baseline = key;
+        }
+      } catch {}
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [examPreferences, session?.user?.id, authResolved, profile?.id]);
   const [campaignStatus, setCampaignStatus] = useState({ max_seats: 500, seats_claimed: 0, seats_left: 500, is_active: true });
   const [activeTest, setActiveTest] = useState(null);
   const [loadingTestId, setLoadingTestId] = useState(null);
@@ -1794,8 +1827,13 @@ export default function App() {
     }
   }, [activeTest]);
 
-  const handleResumeTest = async (testId) => {
+  const handleResumeTest = async (testIdOrSession) => {
     if (loadingTestId) return;
+    // Defensive: some surfaces passed the whole saved-session object.
+    const testId =
+      testIdOrSession && typeof testIdOrSession === 'object'
+        ? testIdOrSession.testId || testIdOrSession.id
+        : testIdOrSession;
     const tId = testId || savedSessions[0]?.testId;
     const saved = getSavedSession(tId) || savedSessions.find((x) => x.testId === tId);
     if (!saved) return;
@@ -1939,8 +1977,10 @@ export default function App() {
     if (loadingTestId) return;
     const access = getTestAccess(test);
     if (access === 'login_required') {
+      // Remember the exact test so it auto-launches right after login
+      // (Live Test and normal login-free papers alike).
+      pendingAuthLaunchRef.current = { test, lang };
       if (isLivePortalTest(test)) {
-        pendingAuthLaunchRef.current = { test, lang };
         openAuthPrompt('Free Login Required: Sign in in 1 tap to attempt the All-India Live Test, save your rank, 9 PM Mystery Gift & Certificate.');
       } else {
         openAuthPrompt('Free Account Offer: log in in 10 seconds to unlock Shifts 2 and 3 free.');
@@ -2756,6 +2796,7 @@ export default function App() {
         >
           {activeTab === 'home' && (
             <HomePageView
+              homeNoticeBoard={noticeBoardNode}
               selectedGoal={selectedGoal}
               onSelectGoal={setSelectedGoal}
               examPreferences={examPreferences}
@@ -2766,6 +2807,7 @@ export default function App() {
               savedSessions={savedSessions}
               loadingTestId={loadingTestId}
               selectedLang={selectedLang}
+              setSelectedLang={setSelectedLang}
               publicStats={publicStats}
               isPaidPro={isPaidPro}
               onStartMock={handleStartMock}
@@ -3387,7 +3429,7 @@ export default function App() {
         )}
       </main>
 
-      {noticeBoardBelow && noticeBoardNode}
+      {noticeBoardBelow && activeTab !== 'home' && noticeBoardNode}
 
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
@@ -3418,6 +3460,19 @@ export default function App() {
             return;
           }
           if (tab === 'mock-tests') {
+            // The student's chosen exam (exam_preferences[0]) wins over the
+            // legacy selectedGoal so bottom nav, homepage and catalog agree.
+            const prefMeta = examById(examPreferences[0]);
+            const prefKey = prefIdToMockExamKey(examPreferences[0]);
+            if (prefMeta?.mockSearch && prefKey) {
+              setNestedTestSelection(normalizeSelection({ examKey: prefKey }));
+              setActiveTab('mock-tests', prefMeta.mockSearch);
+              return;
+            }
+            if (prefMeta && !prefMeta.mockSearch) {
+              setActiveTab(prefMeta.landing || prefMeta.checker, '');
+              return;
+            }
             const exam = examFromGoal(selectedGoal);
             if (exam.testSearch) {
               const esp = new URLSearchParams(exam.testSearch.replace(/^\?/, ''));
@@ -3426,6 +3481,20 @@ export default function App() {
               return;
             }
             setActiveTab('rrb-' + (exam.id === 'je' ? 'je' : 'rpf'), '');
+            return;
+          }
+          if (tab === 'pyq-explorer') {
+            // SSC students get their own exam's PYQ papers, not the
+            // Railway PYQ Explorer; Railway students deep-link their exam.
+            const prefMeta = examById(examPreferences[0]);
+            const prefKey = prefIdToMockExamKey(examPreferences[0]);
+            if (prefMeta?.board === 'SSC' && prefKey) {
+              setNestedTestSelection(normalizeSelection({ examKey: prefKey }));
+              setActiveTab('mock-tests', `?exam=${prefKey}`);
+              return;
+            }
+            const pyqKey = { alp: 'alp', 'ntpc-grad': 'ntpc-grad', 'ntpc-ug': 'ntpc-ug', groupd: 'groupd', tech3: 'tech3' }[prefKey];
+            setActiveTab('pyq-explorer', pyqKey ? `?exam=${pyqKey}` : '');
             return;
           }
           setActiveTab(tab);

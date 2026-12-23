@@ -34,7 +34,11 @@ export function isPremiumNoticeBoardVisible(activeTab = 'home', suppressed = fal
 export function shouldPlaceNoticeBoardBelowContent(activeTab = 'home') {
   const baseRoute = String(activeTab || 'home').toLowerCase().replace(/^hi\//, '');
   return (
+    // Homepage: Exam Home strip (chosen exam + free mock) is the first
+    // screen; Pass Pro banner + Notice Board render right after it.
+    baseRoute === 'home' ||
     baseRoute === 'mock-tests' ||
+    baseRoute === 'pyq-explorer' ||
     baseRoute === 'rrb' ||
     baseRoute.startsWith('rrb/') ||
     baseRoute === 'rrb-ntpc-city-intimation-slip' ||
