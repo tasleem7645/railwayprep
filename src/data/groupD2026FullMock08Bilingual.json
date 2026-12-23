@@ -1,0 +1,3602 @@
+[
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "A body, starting from rest, falls from a building and reaches the ground in 2 secs. What will be the velocity of the body when it reaches the ground? (Acceleration due to gravity = $10\\text{ m s}^{-2}$)",
+      "hi": "एक पिंड, विराम से आरंभ होकर, एक इमारत से गिरता है और 2 sec में धरती पर पहुंच जाता है। जब पिंड धरती पर पहुंचेगा तो उसका वेग क्या होगा? (गुरुत्वीय त्वरण = $10\\text{ m s}^{-2}$)"
+    },
+    "options": {
+      "en": [
+        "15 m/s",
+        "5 m/s",
+        "10 m/s",
+        "20 m/s"
+      ],
+      "hi": [
+        "15 m/s",
+        "5 m/s",
+        "10 m/s",
+        "20 m/s"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Using v = u + gt with u = 0, g = 10 m/s² and t = 2 s gives v = 0 + 10 × 2 = 20 m/s.",
+      "hi": "v = u + gt से, u = 0, g = 10 m/s² और t = 2 s रखने पर v = 0 + 10 × 2 = 20 m/s प्राप्त होता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift21.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "In an electric circuit, the device that acts as a variable resistor is called ________.",
+      "hi": "विद्युत परिपथ में, वह उपकरण जो परिवर्ती प्रतिरोधक (variable resistor) के रूप में कार्य करता है, ________ कहलाता है।"
+    },
+    "options": {
+      "en": [
+        "rheostat",
+        "ammeter",
+        "voltmeter",
+        "galvanometer"
+      ],
+      "hi": [
+        "धारा नियंत्रक (rheostat)",
+        "एमीटर (ammeter)",
+        "वोल्टमीटर (voltmeter)",
+        "गैल्वेनोमीटर (galvanometer)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "A rheostat is a variable resistor used to change the resistance, and hence the current, in an electric circuit.",
+      "hi": "रियोस्टेट एक परिवर्ती प्रतिरोधक है जिसका उपयोग विद्युत परिपथ में प्रतिरोध, और इस प्रकार धारा, बदलने के लिए किया जाता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift22.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "The acceleration due to gravity on an object of mass m placed near the surface of the earth is:",
+      "hi": "पृथ्वी की सतह के निकट m द्रव्यमान वाली किसी वस्तु पर गुरुत्वीय त्वरण ______ होगा।"
+    },
+    "options": {
+      "en": [
+        "independent of m",
+        "linearly proportional to m",
+        "inversely proportional to m",
+        "linearly proportional to $m^2$"
+      ],
+      "hi": [
+        "m से स्वतंत्र",
+        "m के रैखिक रूप से समानुपाती",
+        "m के व्युत्क्रमानुपाती",
+        "$m^2$ के रैखिक रूप से समानुपाती"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Acceleration due to gravity g = GM/R² depends on the Earth's mass and radius, not on the object's mass m.",
+      "hi": "गुरुत्वीय त्वरण g = GM/R² पृथ्वी के द्रव्यमान और त्रिज्या पर निर्भर करता है, वस्तु के द्रव्यमान m पर नहीं।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift10.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 4,
+    "shiftQuestionNo": 4,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "With an initial velocity of 10 m/s, an object is thrown vertically upwards. The maximum height attained by the object is ____. (Assume $g = 10\\text{ m/s}^2$)",
+      "hi": "10 m/s के आरंभिक वेग से एक वस्तु को ऊपर की ओर ऊर्ध्वाधर फेंका जाता है। वस्तु द्वारा प्राप्त की गई अधिकतम ऊंचाई ____ होगी। (मान लीजिए कि $g = 10\\text{ m/s}^2$)"
+    },
+    "options": {
+      "en": [
+        "100 m",
+        "5 m",
+        "20 m",
+        "1 m"
+      ],
+      "hi": [
+        "100 m",
+        "5 m",
+        "20 m",
+        "1 m"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "At maximum height v = 0, so h = u²/(2g) = 10²/(2 × 10) = 5 m.",
+      "hi": "अधिकतम ऊँचाई पर v = 0 होता है, अतः h = u²/(2g) = 10²/(2 × 10) = 5 m।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift2.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 5,
+    "shiftQuestionNo": 5,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "A porter lifts a luggage of mass 10 kg from the ground and puts it on his head 1 m above the ground. What is the work done by him on the luggage?\n(SI unit of acceleration due to gravity is g)",
+      "hi": "एक कुली जमीन से 10 kg भार का सामान उठाता है और उसे जमीन से 1 m ऊपर अपने सिर पर रखता है। सामान पर उसके द्वारा किया गया कार्य कितना है?\n(g = गुरुत्वीय त्वरण (SI मात्रक में))"
+    },
+    "options": {
+      "en": [
+        "15g J",
+        "10g J",
+        "18g J",
+        "20g J"
+      ],
+      "hi": [
+        "15g J",
+        "10g J",
+        "18g J",
+        "20g J"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Work done against gravity = mgh = 10 × g × 1 = 10g joules.",
+      "hi": "गुरुत्व के विरुद्ध किया गया कार्य = mgh = 10 × g × 1 = 10g जूल।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift18.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "A spherical mirror diverges a beam of light, which is incident on it. Which of the following statement(s) about the mirror is/are true?\ni) The mirror used is convex.\nii) The mirror has positive focal length.\niii) The image formed by this mirror can be seen on a screen.",
+      "hi": "एक गोलीय दर्पण प्रकाश की किरण को अपसरित करता है, जो उस पर आपतित होती है। दर्पण के बारे में निम्नलिखित में से कौन-सा कथन सत्य है/हैं?\ni) प्रयुक्त दर्पण उत्तल है।\nii) दर्पण की फोकस दूरी धनात्मक है।\niii) इस दर्पण द्वारा बने प्रतिबिंब को पर्दे पर देखा जा सकता है।"
+    },
+    "options": {
+      "en": [
+        "Only (i)",
+        "Both (ii) and (iii)",
+        "Only (iii)",
+        "Both (i) and (ii)"
+      ],
+      "hi": [
+        "केवल (i)",
+        "(ii) और (iii) दोनों",
+        "केवल (iii)",
+        "(i) और (ii) दोनों"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "A convex mirror diverges a parallel beam of light, so the mirror is convex and the image formed is virtual and diminished.",
+      "hi": "उत्तल दर्पण समांतर प्रकाश किरण-पुंज को अपसरित करता है, अतः दर्पण उत्तल है और बना प्रतिबिंब आभासी तथा छोटा होता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift5.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "A body undergoes a displacement of 2 m on application of a constant force of 10 N; the work done will be:",
+      "hi": "10 N का एक स्थिर बल लगाने पर एक पिंड में 2 m का विस्थापन होता है; किया गया कार्य होगा:"
+    },
+    "options": {
+      "en": [
+        "10 J",
+        "20 J",
+        "2 J",
+        "0 J"
+      ],
+      "hi": [
+        "10 J",
+        "20 J",
+        "2 J",
+        "0 J"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Work done = force × displacement = 10 N × 2 m = 20 J.",
+      "hi": "किया गया कार्य = बल × विस्थापन = 10 N × 2 m = 20 J।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift22.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 8,
+    "shiftQuestionNo": 8,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "A concave mirror having focal length of magnitude 20 cm forms a real image of an object placed at a distance of 60cm from the mirror. The image distance in (cm) will be:",
+      "hi": "20 cm परिमाण की फोकस दूरी वाला एक अवतल दर्पण, दर्पण से 60cm की दूरी पर रखी एक वस्तु का वास्तविक प्रतिबिंब बनाता है। प्रतिबिंब की दूरी (cm) में क्या होगी?"
+    },
+    "options": {
+      "en": [
+        "-30",
+        "-15",
+        "+15",
+        "+30"
+      ],
+      "hi": [
+        "-30",
+        "-15",
+        "+15",
+        "+30"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "f = −20 cm, u = −60 cm. 1/v = 1/f − 1/u = −1/20 + 1/60 = −1/30, so v = −30 cm.",
+      "hi": "f = −20 cm, u = −60 cm। 1/v = 1/f − 1/u = −1/20 + 1/60 = −1/30, अतः v = −30 cm।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-29Shift3Bilingual.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 9,
+    "shiftQuestionNo": 9,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Physics",
+    "subtopic": "Physics",
+    "chapter": "Physics",
+    "question": {
+      "en": "Two circular coils A and B, have the same radius R, and carry the same current I, but have 50 and 100 turns, respectively. The magnetic field produced:",
+      "hi": "दो वृत्ताकार कुंडलियां A और B, जिनकी त्रिज्या R समान है, और उनमें समान विद्युत धारा I प्रवाहित होती है, लेकिन उनमें क्रमशः 50 और 100 फेरे हैं। A और B द्वारा उत्पन्न चुंबकीय क्षेत्र को निम्नलिखित में से किस विकल्प के द्वारा व्यक्त किया जाएगा?"
+    },
+    "options": {
+      "en": [
+        "by A = by B",
+        "by B > that of A",
+        "by A and B are undetermined",
+        "by A > that of B"
+      ],
+      "hi": [
+        "A द्वारा उत्पन्न चुंबकीय क्षेत्र = B द्वारा उत्पन्न चुंबकीय क्षेत्र",
+        "B द्वारा उत्पन्न चुंबकीय क्षेत्र > A द्वारा उत्पन्न चुंबकीय क्षेत्र",
+        "A द्वारा उत्पन्न चुंबकीय क्षेत्र और B द्वारा उत्पन्न चुंबकीय क्षेत्र अज्ञात हैं",
+        "A द्वारा उत्पन्न चुंबकीय क्षेत्र > B द्वारा उत्पन्न चुंबकीय क्षेत्र"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Magnetic field at centre of a circular coil is proportional to number of turns. B has 100 turns versus A's 50, so field by B > that of A.",
+      "hi": "वृत्ताकार कुंडली के केंद्र पर चुंबकीय क्षेत्र फेरों की संख्या के अनुक्रमानुपाती होता है। B में 100 फेरे हैं जबकि A में 50, अतः B का क्षेत्र A से अधिक है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-29Shift3Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 10,
+    "shiftQuestionNo": 10,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "Which of the following is NOT a characteristic of a solution?",
+      "hi": "निम्नलिखित में से कौन-सा एक विलयन का गुणधर्म नहीं है?"
+    },
+    "options": {
+      "en": [
+        "Because of very small particle size, particles do not scatter a beam of light passing through the solution.",
+        "The particles of a solution are smaller than 1 nm ($10^{-9}$ metre) in diameter.",
+        "The solute particles can be separated from the mixture by the process of filtration.",
+        "A solution is a homogenous mixture."
+      ],
+      "hi": [
+        "अपने छोटे आकार के कारण विलयन के कण, इससे गुजर रही प्रकाश की किरण को फैलाते नहीं हैं।",
+        "विलयन के कण व्यास में 1 nm ($10^{-9}$ मीटर) से भी छोटे होते हैं।",
+        "निस्यंदन (छानने की प्रक्रिया) द्वारा विलेय के कणों को विलयन में से पृथक किया जा सकता है।",
+        "विलयन एक समांगी मिश्रण है।"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "A true solution is homogeneous and its solute particles are too small to be separated by filtration, so that statement is not a characteristic of a solution.",
+      "hi": "वास्तविक विलयन समांगी होता है और उसके विलेय कण इतने छोटे होते हैं कि निस्पंदन से अलग नहीं किए जा सकते, अतः यह कथन विलयन का लक्षण नहीं है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift16.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "The Chlor-alkali process is used for the formation of which of the following?",
+      "hi": "क्लोर-क्षार प्रक्रिया का उपयोग निम्नलिखित में से किसके निर्माण के लिए किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Sodium hydroxide",
+        "Sodium bicarbonate",
+        "Sodium carbonate",
+        "Sodium chloride"
+      ],
+      "hi": [
+        "सोडियम हाइड्रॉक्साइड",
+        "सोडियम बाइकार्बोनेट",
+        "सोडियम कार्बोनेट",
+        "सोडियम क्लोराइड"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "In the chlor-alkali process, electrolysis of brine produces sodium hydroxide along with chlorine and hydrogen.",
+      "hi": "क्लोर-क्षार प्रक्रिया में लवण-जल के विद्युत-अपघटन से क्लोरीन और हाइड्रोजन के साथ सोडियम हाइड्रॉक्साइड बनता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift13.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "The chemical reaction that carries hydrogenation of vegetable oils in the presence of Ni catalyst is called:",
+      "hi": "Ni उत्प्रेरक की उपस्थिति में वनस्पति तेलों का हाइड्रोजनीकरण करने वाली रासायनिक अभिक्रिया क्या कहलाती है?"
+    },
+    "options": {
+      "en": [
+        "rearrangement reaction",
+        "elimination reaction",
+        "addition reaction",
+        "combustion reaction"
+      ],
+      "hi": [
+        "पुनर्विन्यास अभिक्रिया",
+        "विलोपन अभिक्रिया",
+        "योगज अभिक्रिया",
+        "दहन अभिक्रिया"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Hydrogen adds across the double bonds of unsaturated vegetable oils in the presence of a nickel catalyst, which is an addition reaction.",
+      "hi": "निकेल उत्प्रेरक की उपस्थिति में असंतृप्त वनस्पति तेलों के द्वि-बंधों पर हाइड्रोजन जुड़ती है, जो एक योगात्मक अभिक्रिया है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift6.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "Which of the options below represents the correct chemical formula of calcium hydroxide?",
+      "hi": "निम्नलिखित में से कौन-सा विकल्प कैल्शियम हाइड्रॉक्साइड का सही रासायनिक सूत्र दर्शाता है?"
+    },
+    "options": {
+      "en": [
+        "NaOH",
+        "$\\text{Mg(OH)}_2$",
+        "KOH",
+        "$\\text{Ca(OH)}_2$"
+      ],
+      "hi": [
+        "NaOH",
+        "$\\text{Mg(OH)}_2$",
+        "KOH",
+        "$\\text{Ca(OH)}_2$"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Calcium is divalent (Ca²⁺) and hydroxide is monovalent (OH⁻), so the formula is Ca(OH)₂.",
+      "hi": "कैल्शियम द्विसंयोजी (Ca²⁺) और हाइड्रॉक्साइड एकसंयोजी (OH⁻) है, अतः सूत्र Ca(OH)₂ है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift17.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "Identify the balanced chemical equation for the following reaction.\n$\\text{Mg} + \\text{O}_2 \\rightarrow \\text{MgO}$",
+      "hi": "निम्नलिखित अभिक्रिया के लिए संतुलित रासायनिक समीकरण की पहचान कीजिए।\n$\\text{Mg} + \\text{O}_2 \\rightarrow \\text{MgO}$"
+    },
+    "options": {
+      "en": [
+        "$2\\text{Mg} + \\frac{3}{2}\\text{O}_2 \\rightarrow 3\\text{MgO}$",
+        "$\\text{Mg} + \\frac{1}{2}\\text{O}_2 \\rightarrow \\text{MgO}$",
+        "$2\\text{Mg} + \\frac{1}{2}\\text{O}_2 \\rightarrow 2\\text{MgO}$",
+        "$\\text{Mg} + \\frac{3}{2}\\text{O}_2 \\rightarrow \\text{MgO}$"
+      ],
+      "hi": [
+        "$2\\text{Mg} + \\frac{3}{2}\\text{O}_2 \\rightarrow 3\\text{MgO}$",
+        "$\\text{Mg} + \\frac{1}{2}\\text{O}_2 \\rightarrow \\text{MgO}$",
+        "$2\\text{Mg} + \\frac{1}{2}\\text{O}_2 \\rightarrow 2\\text{MgO}$",
+        "$\\text{Mg} + \\frac{3}{2}\\text{O}_2 \\rightarrow \\text{MgO}$"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "2Mg + O₂ → 2MgO, equivalently Mg + ½O₂ → MgO, balances magnesium and oxygen atoms on both sides.",
+      "hi": "2Mg + O₂ → 2MgO, अर्थात Mg + ½O₂ → MgO, दोनों ओर मैग्नीशियम और ऑक्सीजन परमाणुओं को संतुलित करता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift21.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "What will be the name of product that is formed when metals react with air?",
+      "hi": "धातुओं के वायु के साथ अभिक्रिया करने पर निर्मित उत्पाद का नाम क्या होगा?"
+    },
+    "options": {
+      "en": [
+        "Metal hydride",
+        "Metal oxide",
+        "Metal nitrate",
+        "Metal chloride"
+      ],
+      "hi": [
+        "धातु हाइड्राइड",
+        "धातु ऑक्साइड",
+        "धातु नाइट्रेट",
+        "धातु क्लोराइड"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Metals react with oxygen in air to form metal oxides.",
+      "hi": "धातुएँ वायु की ऑक्सीजन से अभिक्रिया करके धातु ऑक्साइड बनाती हैं।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift8.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "What type of reaction occurs when limestone gets converted into quicklime on heating?",
+      "hi": "जब चूना पत्थर को गर्म करने पर वह बुझे चूने में परिवर्तित हो जाता है तो किस प्रकार की अभिक्रिया होती है?"
+    },
+    "options": {
+      "en": [
+        "Decomposition",
+        "Combination",
+        "Displacement",
+        "Double displacement"
+      ],
+      "hi": [
+        "अपघटन",
+        "संयोजन",
+        "विस्थापन",
+        "द्विविस्थापन"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "CaCO₃ → CaO + CO₂ on heating; one compound breaks into two, a decomposition reaction.",
+      "hi": "गर्म करने पर CaCO₃ → CaO + CO₂; एक यौगिक दो में टूटता है, यह अपघटन अभिक्रिया है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift1Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Chemistry",
+    "subtopic": "Chemistry",
+    "chapter": "Chemistry",
+    "question": {
+      "en": "What compound is formed when dilute hydrochloric acid is added to a beaker containing a small amount of copper oxide?",
+      "hi": "जब तनु हाइड्रोक्लोरिक अम्ल को कॉपर ऑक्साइड की थोड़ी मात्रा वाले बीकर में मिलाया जाता है तो कौन-सा यौगिक बनता है?"
+    },
+    "options": {
+      "en": [
+        "Copper (IV) Chloride",
+        "Copper (II) Chloride",
+        "Copper (III) Chloride",
+        "Copper (I) Chloride"
+      ],
+      "hi": [
+        "कॉपर (IV) क्लोराइड",
+        "कॉपर (II) क्लोराइड",
+        "कॉपर (III) क्लोराइड",
+        "कॉपर (I) क्लोराइड"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "CuO + 2HCl → CuCl₂ + H₂O, forming copper(II) chloride.",
+      "hi": "CuO + 2HCl → CuCl₂ + H₂O, कॉपर(II) क्लोराइड बनता है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift2Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 18,
+    "shiftQuestionNo": 18,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Which of the following is NOT a reproductive part of Rhizopus?",
+      "hi": "निम्नलिखित में से कौन-सा राइजोपस का एक जनन अंग नहीं है?"
+    },
+    "options": {
+      "en": [
+        "Hyphae",
+        "Sporangium",
+        "Sporangiophores",
+        "Spores"
+      ],
+      "hi": [
+        "कवक तंतु (Hyphae)",
+        "बीजाणुधानी (Sporangium)",
+        "बीजाणुधानीधर (Sporangiophores)",
+        "बीजाणु (Spores)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Rhizopus reproduces through sporangia containing spores; hyphae are the thread-like vegetative structures, not a reproductive part.",
+      "hi": "राइजोपस बीजाणुओं वाले बीजाणुधानी से प्रजनन करता है; कवक तंतु धागे जैसी वर्धी संरचनाएँ हैं, प्रजनन भाग नहीं।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift20.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Plant cells change shape by changing the amount of ________ in them, resulting in swelling or shrinking, and therefore in changing shapes.",
+      "hi": "पादप कोशिकाएं अपने अंदर ________ की मात्रा में परिवर्तन करके अपनी आकृति बदल लेती हैं, जिसके परिणामस्वरूप फूलने या सिकुड़ने से उनका आकार बदलता है।"
+    },
+    "options": {
+      "en": [
+        "carbon dioxide",
+        "chlorophyll",
+        "water",
+        "fat"
+      ],
+      "hi": [
+        "कार्बन डाईऑक्साइड",
+        "हरित लवक",
+        "जल",
+        "वसा"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Plant cells swell or shrink as water moves in or out by osmosis, changing their shape.",
+      "hi": "परासरण द्वारा जल के अंदर आने या बाहर जाने से पादप कोशिकाएँ फूलती या सिकुड़ती हैं, जिससे उनका आकार बदलता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift3.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "_____ is found as chromatin material in a non-dividing cell's structure.",
+      "hi": "_____ एक गैर-विभाजित कोशिका संरचना में क्रोमैटिन पदार्थ के रूप में पाया जाता है।"
+    },
+    "options": {
+      "en": [
+        "Ribosome",
+        "Nucleus",
+        "RNA",
+        "DNA"
+      ],
+      "hi": [
+        "राइबोसोम",
+        "केन्द्रक",
+        "आरएनए",
+        "डीएनए"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "In a non-dividing cell, DNA is present as chromatin material inside the nucleus.",
+      "hi": "अविभाजित कोशिका में DNA केंद्रक के अंदर क्रोमैटिन पदार्थ के रूप में उपस्थित होता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift15.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 21,
+    "shiftQuestionNo": 21,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Many nerve fibres are bound together by which tissue and make up a nerve?",
+      "hi": "बहुत सारे तंत्रिका रेशे ________ के द्वारा एक साथ मिलकर एक तंत्रिका का निर्माण करते हैं।"
+    },
+    "options": {
+      "en": [
+        "Vascular tissue",
+        "Meristematic tissue",
+        "Connective tissue",
+        "Epithelial tissue"
+      ],
+      "hi": [
+        "संवहनी ऊतक (Vascular tissue)",
+        "विभाज्योतक ऊतक (Meristematic tissue)",
+        "संयोजी ऊतक (Connective tissue)",
+        "एपिथीलियमी ऊतक (Epithelial tissue)"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Many nerve fibres are bound together by connective tissue to form a nerve.",
+      "hi": "अनेक तंत्रिका तंतु संयोजी ऊतक द्वारा एक साथ बंधकर तंत्रिका बनाते हैं।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift4.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 22,
+    "shiftQuestionNo": 22,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Which organ of the human body pumps blood?",
+      "hi": "मानव शरीर का कौन-सा अंग रक्त को पंप करता है?"
+    },
+    "options": {
+      "en": [
+        "Pancreas",
+        "Stomach",
+        "Heart",
+        "Liver"
+      ],
+      "hi": [
+        "अग्नाशय",
+        "आमाशय",
+        "हृदय",
+        "यकृत"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "The heart is the muscular organ that pumps blood throughout the body.",
+      "hi": "हृदय वह पेशीय अंग है जो पूरे शरीर में रक्त पंप करता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift14.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 23,
+    "shiftQuestionNo": 23,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Which hormone is present in greater concentration in areas of rapid cell division and promote cell division?",
+      "hi": "कौन-सा हार्मोन उन क्षेत्रों में अधिक सांद्रता में पाया जाता है, जहां कोशिका विभाजन तीव्र होता है और कोशिका विभाजन को प्रेरित करता है?"
+    },
+    "options": {
+      "en": [
+        "Cytokinin",
+        "Abscisic acid",
+        "Gibberellins",
+        "Auxins"
+      ],
+      "hi": [
+        "साइटोकाइनिन (Cytokinins)",
+        "एब्सिसिक अम्ल (Abscisic acid)",
+        "जिब्बेरेलिन (Gibberellins)",
+        "ऑक्सिन (Auxins)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Cytokinin is the plant hormone found in greater concentration in areas of rapid cell division and it promotes cell division.",
+      "hi": "साइटोकाइनिन वह पादप हार्मोन है जो तीव्र कोशिका विभाजन वाले क्षेत्रों में अधिक सांद्रता में पाया जाता है और कोशिका विभाजन को बढ़ावा देता है।"
+    },
+    "sourceExam": "RRB Technician Grade III",
+    "sourceFile": "rrbTech3_2024_shift4.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Which tissue is responsible for movement in our body?",
+      "hi": "हमारे शरीर में गति के लिए कौन-सा ऊतक उत्तरदायी है?"
+    },
+    "options": {
+      "en": [
+        "Nervous tissue",
+        "Muscular tissue",
+        "Epithelial tissue",
+        "Connective tissue"
+      ],
+      "hi": [
+        "तंत्रिका ऊतक",
+        "पेशीय ऊतक",
+        "उपकला ऊतक",
+        "संयोजी ऊतक"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Muscular tissue contracts and relaxes to produce movement in the body.",
+      "hi": "पेशीय ऊतक संकुचन और शिथिलन द्वारा शरीर में गति उत्पन्न करता है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift3Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "General Science",
+    "subject": "General Science",
+    "topic": "Biology",
+    "subtopic": "Biology",
+    "chapter": "Biology",
+    "question": {
+      "en": "Which cell has changing shapes?",
+      "hi": "किस कोशिका का आकार बदलता रहता है?"
+    },
+    "options": {
+      "en": [
+        "Smooth muscle",
+        "Nerve cell",
+        "Amoeba",
+        "Ovum"
+      ],
+      "hi": [
+        "चिकनी पेशी",
+        "तंत्रिका कोशिका",
+        "अमीबा",
+        "अंडाणु"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Amoeba constantly changes shape as it moves and feeds using pseudopodia.",
+      "hi": "अमीबा कूटपादों से चलते और भोजन करते समय लगातार आकार बदलता है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-27Shift1Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio-%-Profit/Loss",
+    "subtopic": "Ratio-%-Profit/Loss",
+    "chapter": "Ratio-%-Profit/Loss",
+    "question": {
+      "en": "Lekhraj sells an article at a profit of 25%. If the cost price is increased by 20% and the selling price is reduced by 10%, what percentage loss will Lekhraj incur?",
+      "hi": "लेखराज एक वस्तु को 25% के लाभ पर बेचता है। यदि क्रय मूल्य में 20% की वृद्धि की जाती है और विक्रय मूल्य में 10% की कमी की जाती है, तो लेखराज को कितने प्रतिशत की हानि होगी?"
+    },
+    "options": {
+      "en": [
+        "6.5%",
+        "7.5%",
+        "7.25%",
+        "6.25%"
+      ],
+      "hi": [
+        "6.5%",
+        "7.5%",
+        "7.25%",
+        "6.25%"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "CP ₹100 → SP ₹125; new CP ₹120, new SP = 125×0.9 = ₹112.5. Loss = 7.5/120 = 6.25%.",
+      "hi": "क्रय मूल्य ₹100 → विक्रय ₹125; नया क्रय ₹120, नया विक्रय = 125×0.9 = ₹112.5। हानि = 7.5/120 = 6.25%।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift4.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio-%-Profit/Loss",
+    "subtopic": "Ratio-%-Profit/Loss",
+    "chapter": "Ratio-%-Profit/Loss",
+    "question": {
+      "en": "The weighted average marks of a student in Physics, Chemistry and Mathematics are 68. The weightages of the subjects Physics, Chemistry and Mathematics are in the ratio 3: 2: 5. If the student scored 60 in Physics and 70 in Chemistry, then find the marks in Mathematics.",
+      "hi": "भौतिकी, रसायन विज्ञान और गणित में एक छात्र के भारित औसत अंक 68 हैं। भौतिकी, रसायन विज्ञान और गणित विषयों के भारांक 3: 2: 5 के अनुपात में हैं। यदि छात्र ने भौतिकी में 60 और रसायन विज्ञान में 70 अंक प्राप्त किए हैं, तो गणित में अंक ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "68",
+        "66",
+        "72",
+        "74"
+      ],
+      "hi": [
+        "68",
+        "66",
+        "72",
+        "74"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Using mean, median and mode, the correct answer is 72.",
+      "hi": "माध्य, माध्यिका, बहुलक का उपयोग करने पर सही उत्तर 72 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift30.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 28,
+    "shiftQuestionNo": 28,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio-%-Profit/Loss",
+    "subtopic": "Ratio-%-Profit/Loss",
+    "chapter": "Ratio-%-Profit/Loss",
+    "question": {
+      "en": "A person saves 30% of his monthly income. If his monthly income increases by 20%, then he saves 20% more than the previous savings. The percentage increase in his expenditure is ____.",
+      "hi": "एक व्यक्ति अपनी मासिक आय का 30% बचाता है। यदि उसकी मासिक आय में 20% की वृद्धि हो जाती है, तो वह पिछली बचत से 20% अधिक बचाता है। उसके व्यय में हुई प्रतिशत वृद्धि ___ है।"
+    },
+    "options": {
+      "en": [
+        "30%",
+        "16%",
+        "20%",
+        "25%"
+      ],
+      "hi": [
+        "30%",
+        "16%",
+        "20%",
+        "25%"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Take income 100: saving 30, expenditure 70. New income 120, saving 36, expenditure 84; increase = 14/70 = 20%.",
+      "hi": "आय 100 लें: बचत 30, व्यय 70। नई आय 120, बचत 36, व्यय 84; वृद्धि = 14/70 = 20%।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-27Shift1Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 29,
+    "shiftQuestionNo": 29,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio-%-Profit/Loss",
+    "subtopic": "Ratio-%-Profit/Loss",
+    "chapter": "Ratio-%-Profit/Loss",
+    "question": {
+      "en": "An amount is divided between two friends in the ratio 4 : 7. If the second part is ₹6 more than the first, then the difference in amount between two friends is:",
+      "hi": "एक राशि को दो मित्रों के बीच 4 : 7 के अनुपात में बांटा जाता है। यदि दूसरा भाग पहले भाग से ₹6 अधिक है, तो दोनों मित्रों के बीच बांटी गई राशि का अंतर कितना है?"
+    },
+    "options": {
+      "en": [
+        "₹2",
+        "₹6",
+        "₹4",
+        "₹3"
+      ],
+      "hi": [
+        "₹2",
+        "₹6",
+        "₹4",
+        "₹3"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "The second part is ₹6 more than the first, so the difference between the two friends' amounts is ₹6.",
+      "hi": "दूसरा भाग पहले से ₹6 अधिक है, अतः दोनों मित्रों की राशि का अंतर ₹6 है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-29Shift2Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time-Distance-Train-Boat",
+    "subtopic": "Time-Distance-Train-Boat",
+    "chapter": "Time-Distance-Train-Boat",
+    "question": {
+      "en": "A 250 m long train running at a speed of 100 km/h crosses another train, coming from the opposite direction at a speed of 62 km/h, in 10 seconds. What is the length of the second train?",
+      "hi": "100 km/h की चाल से चल रही 250 m लंबी एक रेलगाड़ी विपरीत दिशा से 62 km/h की चाल से आ रही एक दूसरी रेलगाड़ी को 10 सेकंड में पार करती है। दूसरी रेलगाड़ी की लंबाई कितनी है?"
+    },
+    "options": {
+      "en": [
+        "200 m",
+        "240 m",
+        "230 m",
+        "270 m"
+      ],
+      "hi": [
+        "200 m",
+        "240 m",
+        "230 m",
+        "270 m"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Relative speed = 162 km/h = 45 m/s. Sum of lengths = 45 × 10 = 450 m. Second train = 450 − 250 = 200 m.",
+      "hi": "सापेक्ष चाल = 162 km/h = 45 m/s। लंबाइयों का योग = 45 × 10 = 450 m। दूसरी रेलगाड़ी = 450 − 250 = 200 m।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-29Shift3Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time-Distance-Train-Boat",
+    "subtopic": "Time-Distance-Train-Boat",
+    "chapter": "Time-Distance-Train-Boat",
+    "question": {
+      "en": "A car travels a distance of 540 km. For the first 3 hours, it travels at a speed of 80 km/h, and for the remaining hours, it reduces its speed to 60 km/h. Find the total time taken by the car to cover the entire distance.",
+      "hi": "एक कार 540 km की दूरी तय करती है। पहले 3 घंटे वह 80 km/h की चाल से चलती है, और शेष घंटों के लिए अपनी चाल घटाकर 60 km/h कर लेती है। पूरी दूरी तय करने में कार द्वारा लिया गया कुल समय ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "6 hours",
+        "4 hours",
+        "2 hours",
+        "8 hours"
+      ],
+      "hi": [
+        "6 घंटे",
+        "4 घंटे",
+        "2 घंटे",
+        "8 घंटे"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Using distance = speed × time, the correct answer is 8 hours.",
+      "hi": "दूरी = चाल × समय का उपयोग करने पर सही उत्तर 8 घंटे है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift30.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 32,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time-Distance-Train-Boat",
+    "subtopic": "Time-Distance-Train-Boat",
+    "chapter": "Time-Distance-Train-Boat",
+    "question": {
+      "en": "Rama walks to her office 5 km away from home. In the morning, she covers the distance in 1 hour whereas, while returning home in the evening, she takes 15 more minutes to cover the same distance. Find her average speed (in km/h) during the two-way journey.",
+      "hi": "रमा घर से 5 km की दूरी पर स्थित अपने कार्यालय तक पैदल चलकर जाती है। सुबह के समय, वह यह दूरी 1 घंटे में तय करती है, जबकि शाम को घर लौटते समय उसे यही दूरी तय करने में 15 मिनट अधिक लगते हैं। दोनों ओर की यात्रा के दौरान उसकी औसत चाल (km/h में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "3 3/5",
+        "4 4/9",
+        "3 1/8",
+        "4 2/3"
+      ],
+      "hi": [
+        "3 3/5",
+        "4 4/9",
+        "3 1/8",
+        "4 2/3"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Total distance 10 km, total time 2.25 h; average speed = 10/2.25 = 40/9 = 4 4/9 km/h.",
+      "hi": "कुल दूरी 10 km, कुल समय 2.25 घंटे; औसत चाल = 10/2.25 = 40/9 = 4 4/9 km/h।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift1Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number-BODMAS-Fraction",
+    "subtopic": "Number-BODMAS-Fraction",
+    "chapter": "Number-BODMAS-Fraction",
+    "question": {
+      "en": "A student adds 3/5 unit of a solution, then adds 0.4 unit of the same solution, and finally removes 1/10 unit. What is the net change in the quantity of the solution?",
+      "hi": "एक विद्यार्थी विलयन की 3/5 इकाई मिलाता है, फिर उसी विलयन की 0.4 इकाई मिलाता है, और अंत में 1/10 इकाई निकाल लेता है। विलयन की मात्रा में कुल परिवर्तन कितना हुआ?"
+    },
+    "options": {
+      "en": [
+        "increase of 0.9 unit",
+        "decrease of 0.8 unit",
+        "increase of 1.0 unit",
+        "decrease of 1.5 unit"
+      ],
+      "hi": [
+        "0.9 इकाई की वृद्धि",
+        "0.8 इकाई की कमी",
+        "1.0 इकाई की वृद्धि",
+        "1.5 इकाई की कमी"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Using hcf×lcm and divisibility rules, the correct answer is increase of 0.9 unit.",
+      "hi": "सरलीकरण / विभाज्यता नियम का उपयोग करने पर सही उत्तर 0.9 इकाई की वृद्धि है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift28.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number-BODMAS-Fraction",
+    "subtopic": "Number-BODMAS-Fraction",
+    "chapter": "Number-BODMAS-Fraction",
+    "question": {
+      "en": "Saumya has ₹24,800 in denominations of ₹500 and ₹100 notes. The number of ₹500 notes is 4 more than the number of ₹100 notes. Find the number of ₹100 notes.",
+      "hi": "सौम्या के पास ₹500 और ₹100 के मूल्यवर्ग में ₹24,800 हैं। ₹500 के नोटों की संख्या ₹100 के नोटों की संख्या से 4 अधिक है। ₹100 के नोटों की संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "38",
+        "36",
+        "42",
+        "40"
+      ],
+      "hi": [
+        "38",
+        "36",
+        "42",
+        "40"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Using linear/quadratic equations from conditions, the correct answer is 38.",
+      "hi": "समीकरण बनाकर हल करें का उपयोग करने पर सही उत्तर 38 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift31.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number-BODMAS-Fraction",
+    "subtopic": "Number-BODMAS-Fraction",
+    "chapter": "Number-BODMAS-Fraction",
+    "question": {
+      "en": "The sum of two numbers is 36. Five times one number is equal to 4 times the other. The greater of the two numbers is:",
+      "hi": "दो संख्याओं का योग 36 है। एक संख्या का पाँच गुना दूसरी संख्या के 4 गुने के बराबर है। दोनों संख्याओं में बड़ी संख्या है:"
+    },
+    "options": {
+      "en": [
+        "20",
+        "12",
+        "16",
+        "15"
+      ],
+      "hi": [
+        "20",
+        "12",
+        "16",
+        "15"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Numbers are in ratio 4:5, sum 36, so greater = 36×5/9 = 20.",
+      "hi": "संख्याएँ 4:5 के अनुपात में हैं, योग 36 है, अतः बड़ी संख्या = 36×5/9 = 20।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-25Shift1Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 36,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time-Work-Pipes",
+    "subtopic": "Time-Work-Pipes",
+    "chapter": "Time-Work-Pipes",
+    "question": {
+      "en": "40 persons begin to work together on a job. But after some days 10 persons left the work. As a result, the job which should have been completed in 50 days is completed in 60 days. How many days after the commencement of the work did the 10 persons leave?",
+      "hi": "किसी कार्य पर 40 व्यक्ति एक साथ कार्य करना शुरू करते हैं। लेकिन कुछ दिन बाद, 10 व्यक्ति कार्य छोड़कर चले जाते हैं। परिणामस्वरूप, जो कार्य 50 दिन में पूरा होना चाहिए था, वह 60 दिन में पूरा होता है। कार्य शुरू होने के कितने दिन बाद, वे 10 व्यक्ति कार्य छोड़कर चले गए?"
+    },
+    "options": {
+      "en": [
+        "20",
+        "18",
+        "22",
+        "15"
+      ],
+      "hi": [
+        "20",
+        "18",
+        "22",
+        "15"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Total work = 2000 person-days. 40d + 30(60−d) = 2000 gives d = 20 days.",
+      "hi": "कुल कार्य = 2000 व्यक्ति-दिवस। 40d + 30(60−d) = 2000 से d = 20 दिन।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift7.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 37,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time-Work-Pipes",
+    "subtopic": "Time-Work-Pipes",
+    "chapter": "Time-Work-Pipes",
+    "question": {
+      "en": "Two taps can fill a cistern in 4 hours and 22 hours, respectively. A third tap can empty it in 22 hours. How long (in hours) will it take to fill one-fourth of the empty cistern if all the taps are opened together?",
+      "hi": "दो नल एक टंकी को क्रमशः 4 घंटे और 22 घंटे में भर सकते हैं। तीसरा नल उसे 22 घंटे में खाली कर सकता है। यदि सभी नल एक साथ खोल दिए जाएं, तो खाली टंकी को एक-चौथाई भरने में कितना समय (घंटों में) लगेगा?"
+    },
+    "options": {
+      "en": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "hi": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Rate=1/4+1/22−1/22=1/4 per hour; one-fourth in 1 hour.",
+      "hi": "दर 1/4 प्रति घंटा; एक-चौथाई 1 घंटे में।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift12.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 38,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time-Work-Pipes",
+    "subtopic": "Time-Work-Pipes",
+    "chapter": "Time-Work-Pipes",
+    "question": {
+      "en": "A can do a certain work in the same time in which B and C together can do it. If A and B together could do it in 10 days and C alone in 50 days, then B alone could do it in:",
+      "hi": "A एक निश्चित काम को उतने ही समय में कर सकता है जितने समय में B और C मिलकर उसे कर सकते हैं। यदि A और B मिलकर इसे 10 दिनों में और C अकेले इसे 50 दिनों में कर सकता है, तो B अकेले इसे कितने दिनों में कर सकता है?"
+    },
+    "options": {
+      "en": [
+        "15 days",
+        "30 days",
+        "20 days",
+        "25 days"
+      ],
+      "hi": [
+        "15 दिन",
+        "30 दिन",
+        "20 दिन",
+        "25 दिन"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Let rates be a,b,c. a = b+c, a+b = 1/10, c = 1/50. So 2b + c = 1/10, giving 2b = 1/10 − 1/50 = 2/25, b = 1/25. B alone takes 25 days.",
+      "hi": "माना दरें a,b,c हैं। a = b+c, a+b = 1/10, c = 1/50। अतः 2b + c = 1/10, जिससे 2b = 1/10 − 1/50 = 2/25, b = 1/25। B अकेले 25 दिन लेगा।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-29Shift2Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 39,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "LCM-HCF",
+    "subtopic": "LCM-HCF",
+    "chapter": "LCM-HCF",
+    "question": {
+      "en": "Three numbers are in the ratio 4: 3: 13, and their LCM is 4524. Their HCF is:",
+      "hi": "तीन संख्याएँ 4: 3: 13 के अनुपात में हैं, और उनका LCM 4524 है। उनका HCF कितना है?"
+    },
+    "options": {
+      "en": [
+        "29",
+        "49",
+        "45",
+        "21"
+      ],
+      "hi": [
+        "29",
+        "49",
+        "45",
+        "21"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "LCM of ratio 4,3,13 = 156; 156h = 4524, HCF h = 29.",
+      "hi": "अनुपात का LCM = 156; 156h = 4524, HCF = 29।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift8.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 40,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "LCM-HCF",
+    "subtopic": "LCM-HCF",
+    "chapter": "LCM-HCF",
+    "question": {
+      "en": "Which of the following pairs of numbers is not coprime?",
+      "hi": "निम्नलिखित में से संख्याओं का कौन-सा युग्म सह-अभाज्य नहीं है?"
+    },
+    "options": {
+      "en": [
+        "(171, 273)",
+        "(173, 351)",
+        "(127, 257)",
+        "(177, 827)"
+      ],
+      "hi": [
+        "(171, 273)",
+        "(173, 351)",
+        "(127, 257)",
+        "(177, 827)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "171 and 273 are both divisible by 3, so not coprime.",
+      "hi": "171 और 273 दोनों 3 से विभाज्य हैं, अतः सह-अभाज्य नहीं।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift6.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 41,
+    "shiftQuestionNo": 41,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "SI-CI",
+    "subtopic": "SI-CI",
+    "chapter": "SI-CI",
+    "question": {
+      "en": "A sum, when invested at 20% simple interest per annum, amounts to ₹5,040 after 3 years. What is the simple interest (in ₹) on the same sum at the same rate in 2 years?",
+      "hi": "एक राशि को 20% वार्षिक साधारण ब्याज दर पर निवेश करने पर 3 वर्षों में वह ₹5,040 हो जाती है। उसी राशि पर उसी ब्याज दर से 2 वर्षों में साधारण ब्याज (₹में) कितना होगा?"
+    },
+    "options": {
+      "en": [
+        "5,040",
+        "1,260",
+        "630",
+        "2,520"
+      ],
+      "hi": [
+        "5,040",
+        "1,260",
+        "630",
+        "2,520"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using si=prt/100; ci=p[(1+r/100)ⁿ−1], the correct answer is 1,260.",
+      "hi": "ब्याज सूत्र का उपयोग करने पर सही उत्तर 1,260 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift27.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 42,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "SI-CI",
+    "subtopic": "SI-CI",
+    "chapter": "SI-CI",
+    "question": {
+      "en": "What sum (in ₹) will earn a simple interest of ₹1,320 in 4 years at 12% per year rate of interest?",
+      "hi": "निम्नलिखित में से किस राशि (₹में) पर12% की वार्षिक ब्याज दर से 4 वर्षों में ₹1,320 का साधारण ब्याज प्राप्त होगा?"
+    },
+    "options": {
+      "en": [
+        "1,375",
+        "633.6",
+        "5,500",
+        "2,750"
+      ],
+      "hi": [
+        "1,375",
+        "633.6",
+        "5,500",
+        "2,750"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Using si=prt/100; ci=p[(1+r/100)ⁿ−1], the correct answer is 2,750.",
+      "hi": "ब्याज सूत्र का उपयोग करने पर सही उत्तर 2,750 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift26.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 43,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Average-Age-Clock-Calendar",
+    "subtopic": "Average-Age-Clock-Calendar",
+    "chapter": "Average-Age-Clock-Calendar",
+    "question": {
+      "en": "The ratio of the age of a father and his son at present is 6:1. After 5 years from now, the ratio will become 7:2. Find the present age of the son.",
+      "hi": "वर्तमान में पिता और पुत्र की आयु का अनुपात 6: 1 है। 5 वर्ष बाद, यह अनुपात 7: 2 हो जाएगा। पुत्र की वर्तमान आयु ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "7 years",
+        "5 years",
+        "4 years",
+        "8 years"
+      ],
+      "hi": [
+        "7 वर्ष",
+        "5 वर्ष",
+        "4 वर्ष",
+        "8 वर्ष"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Father 6s, son s; (6s+5)/(s+5)=7/2 gives s=5 years.",
+      "hi": "पुत्र की आयु 5 वर्ष।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift14.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 44,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Average-Age-Clock-Calendar",
+    "subtopic": "Average-Age-Clock-Calendar",
+    "chapter": "Average-Age-Clock-Calendar",
+    "question": {
+      "en": "Five years ago, Rahul was twice as old as his brother. If Rahul is 10 years older than his brother, what is Rahul’s present age?",
+      "hi": "पाँच वर्ष पहले, राहुल की आयु अपने भाई की दोगुनी थी। यदि राहुल अपने भाई से 10 वर्ष बड़ा है, तो राहुल की वर्तमान आयु कितनी है?"
+    },
+    "options": {
+      "en": [
+        "20 years",
+        "30 years",
+        "15 years",
+        "25 years"
+      ],
+      "hi": [
+        "20 वर्ष",
+        "30 वर्ष",
+        "15 वर्ष",
+        "25 वर्ष"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Using ratio parts / average = total ÷ count, the correct answer is 25 years.",
+      "hi": "अनुपात / औसत संबंध का उपयोग करने पर सही उत्तर 25 वर्ष है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift26.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 45,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry-Trig",
+    "subtopic": "Geometry-Trig",
+    "chapter": "Geometry-Trig",
+    "question": {
+      "en": "ABCD is a quadrilateral in which AB ∥ DC, and E and F are the mid points of the diagonals AC and BD, respectively. If AB = 14 cm, BC = 64 cm, DC = 72 cm, and AD = 47 cm, then what is the length (in cm) of EF?",
+      "hi": "ABCD एक चतुर्भुज है जिसमें AB || DC है, तथा E और F क्रमशः विकर्ण AC और BD के मध्य बिंदु हैं। यदि AB = 14 cm, BC = 64 cm, DC = 72 cm और AD = 47 cm है, तो EF की लंबाई (cm में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "29",
+        "31",
+        "27",
+        "28"
+      ],
+      "hi": [
+        "29",
+        "31",
+        "27",
+        "28"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Using area, volume and diagonal-midpoint relations, the correct answer is 29.",
+      "hi": "क्षेत्रफल/आयतन सूत्र का उपयोग करने पर सही उत्तर 29 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift31.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 46,
+    "shiftQuestionNo": 46,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry-Trig",
+    "subtopic": "Geometry-Trig",
+    "chapter": "Geometry-Trig",
+    "question": {
+      "en": "A triangle has sides of lengths 5 cm, 12 cm, and 13 cm. If a perpendicular is drawn from the vertex opposite the longest side to the longest side, what is the length of the perpendicular? (Rounded off to two decimal places)",
+      "hi": "एक त्रिभुज की भुजाओं की लंबाई 5 cm, 12 cm, और 13 cm है। यदि सबसे लंबी भुजा के सम्मुख शीर्ष से सबसे लंबी भुजा पर एक लंब खींचा जाए, तो लंब की लंबाई क्या होगी? (उत्तर को दो दशमलव स्थानों तक पूर्णांकित कीजिए)"
+    },
+    "options": {
+      "en": [
+        "5.37 cm",
+        "4.62 cm",
+        "5.08 cm",
+        "6.51 cm"
+      ],
+      "hi": [
+        "5.37 cm",
+        "4.62 cm",
+        "5.08 cm",
+        "6.51 cm"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using area, volume and diagonal-midpoint relations, the correct answer is 4.62 cm.",
+      "hi": "क्षेत्रफल/आयतन सूत्र का उपयोग करने पर सही उत्तर 4.62 cm है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift32.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 47,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration",
+    "subtopic": "Mensuration",
+    "chapter": "Mensuration",
+    "question": {
+      "en": "A pentagon is divided into three triangles by drawing diagonals from one of its vertices. The areas of two of these triangles are 24 cm² and 30 cm². The third triangle has a base of 12 cm and a height of 38 cm. What is the area (in cm²) of the pentagon?",
+      "hi": "एक पंचभुज को उसके एक शीर्ष से विकर्ण खींचकर तीन त्रिभुजों में विभाजित किया जाता है। इनमें से दो त्रिभुजों का क्षेत्रफल क्रमशः 24 cm² और 30 cm² है। तीसरे त्रिभुज का आधार 12 cm और ऊँचाई 38 cm है। पंचभुज का क्षेत्रफल (cm2 में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "228",
+        "275",
+        "282",
+        "242"
+      ],
+      "hi": [
+        "228",
+        "275",
+        "282",
+        "242"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Using area, volume and diagonal-midpoint relations, the correct answer is 282.",
+      "hi": "क्षेत्रफल/आयतन सूत्र का उपयोग करने पर सही उत्तर 282 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift29.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 48,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Mensuration",
+    "subtopic": "Mensuration",
+    "chapter": "Mensuration",
+    "question": {
+      "en": "A floor is paved with 500 identical parallelogram-shaped tiles. The base and corresponding height of each tile are 8 cm and 6 cm, respectively. What is the total area of the floor covered by the tiles (in cm²)?",
+      "hi": "एक फर्श पर 500 समरूप समांतर चतुर्भुज की आकृति की टाइलें बिछी हैं। प्रत्येक टाइल का आधार और उसकी संगत ऊँचाई क्रमशः 8 cm और 6 cm है। टाइलों द्वारा कवर किए गए फर्श का कुल क्षेत्रफल (cm2 में) कितना है?"
+    },
+    "options": {
+      "en": [
+        "28,000",
+        "24,000",
+        "20,000",
+        "26,000"
+      ],
+      "hi": [
+        "28,000",
+        "24,000",
+        "20,000",
+        "26,000"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using area, volume and diagonal-midpoint relations, the correct answer is 24,000.",
+      "hi": "क्षेत्रफल/आयतन सूत्र का उपयोग करने पर सही उत्तर 24,000 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift30.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 49,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra",
+    "subtopic": "Algebra",
+    "chapter": "Algebra",
+    "question": {
+      "en": "Find the value of m which satisfies (28/8)¹⁷ × (8/28)²⁰ × (28/8)³ = (8/28)^(9m + 14).",
+      "hi": "m का मान ज्ञात कीजिए, जो समीकरण (28/8)¹⁷ × (8/28)²⁰ × (28/8)³ = (8/28)^(9m + 14) को संतुष्ट करता है।"
+    },
+    "options": {
+      "en": [
+        "13/9",
+        "−13/9",
+        "−14/9",
+        "14/9"
+      ],
+      "hi": [
+        "13/9",
+        "−13/9",
+        "−14/9",
+        "14/9"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "LHS = (8/28)^(20−17−3)=(8/28)⁰, so 9m+14=0, m=−14/9.",
+      "hi": "बायाँ पक्ष = (8/28)⁰, अतः 9m+14=0, m=−14/9।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift10.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 50,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra",
+    "subtopic": "Algebra",
+    "chapter": "Algebra",
+    "question": {
+      "en": "If (3⁻²² + 3⁻¹⁹ + 3⁻¹⁷ + 3⁻¹⁶) = k(3⁻²⁴), then find the value of k.",
+      "hi": "यदि (3⁻²² + 3⁻¹⁹ + 3⁻¹⁷ + 3⁻¹⁶) = k(3⁻²⁴) है, तो k का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "3000",
+        "9000",
+        "900",
+        "1000"
+      ],
+      "hi": [
+        "3000",
+        "9000",
+        "900",
+        "1000"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using aᵐ×aⁿ=aᵐ⁺ⁿ; surd simplification, the correct answer is 9000.",
+      "hi": "घातांक/करणी नियम का उपयोग करने पर सही उत्तर 9000 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift26.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 51,
+    "shiftQuestionNo": 51,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Analogy/Odd-one",
+    "subtopic": "Analogy/Odd-one",
+    "chapter": "Analogy/Odd-one",
+    "question": {
+      "en": "Select the triad that follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern. JS-BJ-SB LU-DL-UD",
+      "hi": "उस त्रिक का चयन कीजिए, जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। JS-BJ-SB LU-DL-UD"
+    },
+    "options": {
+      "en": [
+        "NW-FN-WF",
+        "NW-FN-KL",
+        "NW-FN-WR",
+        "NW-FN-OP"
+      ],
+      "hi": [
+        "NW-FN-WF",
+        "NW-FN-KL",
+        "NW-FN-WR",
+        "NW-FN-OP"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "NW–FN–WF follows the letter-rotation pattern of both triads.",
+      "hi": "NW–FN–WF दोनों त्रिकों के पैटर्न का पालन करता है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift12.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 52,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Analogy/Odd-one",
+    "subtopic": "Analogy/Odd-one",
+    "chapter": "Analogy/Odd-one",
+    "question": {
+      "en": "BEGH is related to HKMN in a certain way based on the English alphabetical order. In the same way, FIKM is related to LOQS. To which of the following is LNPS related, following the same logic?",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, एक निश्चित तरीके से BEGH का संबंध HKMN से है। उसी प्रकार, FIKM का संबंध LOQS से है। समान तर्क का अनुसरण करते हुए, LNPS का संबंध निम्नलिखित में से किससे है?"
+    },
+    "options": {
+      "en": [
+        "RTVY",
+        "QSUX",
+        "KMOR",
+        "MOQT"
+      ],
+      "hi": [
+        "RTVY",
+        "QSUX",
+        "KMOR",
+        "MOQT"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Using same-pattern analogy / odd one out, the correct answer is RTVY.",
+      "hi": "समान पैटर्न / असंगत चयन का उपयोग करने पर सही उत्तर RTVY है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift32.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 53,
+    "shiftQuestionNo": 53,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Analogy/Odd-one",
+    "subtopic": "Analogy/Odd-one",
+    "chapter": "Analogy/Odd-one",
+    "question": {
+      "en": "ACE is related to BDF in a certain way. In the same way, GIK is related to HJL. To which of the following options is MOQ related, to following the same logic?",
+      "hi": "ACE, BDF से एक निश्चित प्रकार से संबंधित है। उसी प्रकार, GIK, HJL से संबंधित है। समान तर्क का अनुसरण करते हुए, MOQ निम्नलिखित में से किस विकल्प से संबंधित है?"
+    },
+    "options": {
+      "en": [
+        "OPQ",
+        "NPR",
+        "NPS",
+        "NOP"
+      ],
+      "hi": [
+        "OPQ",
+        "NPR",
+        "NPS",
+        "NOP"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Each letter moves forward 1 place: ACE → BDF and GIK → HJL. So MOQ → NPR.",
+      "hi": "प्रत्येक अक्षर एक स्थान आगे बढ़ता है: ACE → BDF और GIK → HJL। अतः MOQ → NPR।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-26Shift1Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 54,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Analogy/Odd-one",
+    "subtopic": "Analogy/Odd-one",
+    "chapter": "Analogy/Odd-one",
+    "question": {
+      "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which pair does not belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter-cluster.)",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित प्रकार से समान हैं, और इस प्रकार एक समूह बनाते हैं। कौन-सा युग्म उस समूह से संबंधित नहीं है? (ध्यान दें: असंगत अक्षर-समूह, उस अक्षर-समूह में व्यंजनों/स्वरों की संख्या या उनके स्थान पर आधारित नहीं है।)"
+    },
+    "options": {
+      "en": [
+        "VS-PU",
+        "YV-SW",
+        "RO-LQ",
+        "TQ-NS"
+      ],
+      "hi": [
+        "VS-PU",
+        "YV-SW",
+        "RO-LQ",
+        "TQ-NS"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "In VS-PU, RO-LQ and TQ-NS the first letter moves back 6 places and the second moves forward 2 places. In YV-SW the second letter V moves only 1 place to W, so it is the odd one out.",
+      "hi": "VS-PU, RO-LQ और TQ-NS में पहला अक्षर 6 स्थान पीछे और दूसरा अक्षर 2 स्थान आगे जाता है। YV-SW में दूसरा अक्षर V केवल 1 स्थान आगे W बनता है, अतः यही असंगत है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-26Shift1Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 55,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Series",
+    "subtopic": "Series",
+    "chapter": "Series",
+    "question": {
+      "en": "What should come in place of ‘?’ in the given series? 92 109 143 194 262?",
+      "hi": "दी गई शृंखला में '?' के स्थान पर क्या आएगा? 92 109 143 194 262?"
+    },
+    "options": {
+      "en": [
+        "345",
+        "349",
+        "351",
+        "347"
+      ],
+      "hi": [
+        "345",
+        "349",
+        "351",
+        "347"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "Differences 17, 34, 51, 68, next 85: 262 + 85 = 347.",
+      "hi": "अंतर 17, 34, 51, 68, अगला 85: 262 + 85 = 347।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift8.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 56,
+    "shiftQuestionNo": 56,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Series",
+    "subtopic": "Series",
+    "chapter": "Series",
+    "question": {
+      "en": "Refer to the given series and answer the question that follows. All numbers are single-digit numbers only. (Left) 8 5 2 8 8 2 3 1 8 8 9 6 6 4 8 6 2 9 9 2 4 6 9 (Right) How many such odd digits are there, each of which is immediately preceded by an odd digit and also immediately followed by an odd digit?",
+      "hi": "निम्नलिखित शृंखला का संदर्भ लीजिए तथा दिए गए प्रश्न का उत्तर दीजिए। सभी संख्याएं केवल एकल-अंकीय संख्याएं हैं। (बाएँ) 8 5 2 8 8 2 3 1 8 8 9 6 6 4 8 6 2 9 9 2 4 6 9 (दाएँ) ऐसे कितने विषम अंक हैं, जिनमें से प्रत्येक के ठीक पहले एक विषम अंक है तथा ठीक बाद भी एक विषम अंक है?"
+    },
+    "options": {
+      "en": [
+        "Two",
+        "None",
+        "One",
+        "Three"
+      ],
+      "hi": [
+        "दो",
+        "एक भी नहीं",
+        "एक",
+        "तीन"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using operation substitution and careful counting, the correct answer is None.",
+      "hi": "संक्रिया प्रतिस्थापन / गिनती का उपयोग करने पर सही उत्तर एक भी नहीं है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift25.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 57,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Series",
+    "subtopic": "Series",
+    "chapter": "Series",
+    "question": {
+      "en": "Which of the following options should come in place of the question mark (?) in the given series based on the English alphabetical order? RJZ, PMW, NPT, LSQ, ?",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर निम्नलिखित में से कौन-सा विकल्प आना चाहिए? RJZ, PMW, NPT, LSQ, ?"
+    },
+    "options": {
+      "en": [
+        "IVN",
+        "JVN",
+        "JUN",
+        "IVM"
+      ],
+      "hi": [
+        "IVN",
+        "JVN",
+        "JUN",
+        "IVM"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "First letters decrease by 2, second increase by 3 and third decrease by 3: R→P→N→L→J, J→M→P→S→V, Z→W→T→Q→N. Hence JVN.",
+      "hi": "पहले अक्षर 2 घटते हैं, दूसरे 3 बढ़ते हैं और तीसरे 3 घटते हैं: R→P→N→L→J, J→M→P→S→V, Z→W→T→Q→N। अतः JVN।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift1Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 58,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Series",
+    "subtopic": "Series",
+    "chapter": "Series",
+    "question": {
+      "en": "Refer to the following number and symbol series and answer the question that follows. Counting to be done from left to right only.\n(Left) 9 # 2 6 @ 8 $ Ω 1 * £ 5 7 & % 4 3 (Right)\nHow many such symbols are there, each of which is immediately preceded by a number and also immediately followed by a symbol?",
+      "hi": "निम्नलिखित संख्याओं और प्रतीकों की श्रृंखला को देखिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। संख्याओं और प्रतीकों की गिनती केवल बाएं से दाएं ही की जानी चाहिए।\n(बाएं) 9 # 2 6 @ 8 $ Ω 1 * £ 5 7 & % 4 3 (दाएं)\nउपरोक्त श्रृंखला में ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक संख्या है और ठीक बाद एक प्रतीक है?"
+    },
+    "options": {
+      "en": [
+        "More than two",
+        "One",
+        "Zero",
+        "Two"
+      ],
+      "hi": [
+        "दो से अधिक",
+        "एक",
+        "शून्य",
+        "दो"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "The symbols $, * and & are each immediately preceded by a number and immediately followed by a symbol. That is three, i.e. more than two.",
+      "hi": "प्रतीक $, * और & प्रत्येक के ठीक पहले संख्या और ठीक बाद प्रतीक है। ये तीन हैं, अर्थात दो से अधिक।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-29Shift3Bilingual.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 59,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Math Operations",
+    "subtopic": "Math Operations",
+    "chapter": "Math Operations",
+    "question": {
+      "en": "If 'A' stands for '÷', 'B' stands for '×', 'C' stands for '+' and 'D' stands for '−', what will come in place of the question mark '?' in the following equation? 34D54C18A18B324 = ?",
+      "hi": "यदि 'A' का अर्थ '÷', 'B' का अर्थ '×', 'C' का अर्थ '+', और 'D' का अर्थ '−' है, तो निम्नलिखित समीकरण में प्रश्न चिह्न '?' के स्थान पर क्या आएगा? 34D54C18A18B324 = ?"
+    },
+    "options": {
+      "en": [
+        "202",
+        "204",
+        "404",
+        "304"
+      ],
+      "hi": [
+        "202",
+        "204",
+        "404",
+        "304"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "34 − 54 + 18 ÷ 18 × 324 = 34 − 54 + 324 = 304.",
+      "hi": "34 − 54 + 18 ÷ 18 × 324 = 34 − 54 + 324 = 304।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift2Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Math Operations",
+    "subtopic": "Math Operations",
+    "chapter": "Math Operations",
+    "question": {
+      "en": "Which two numbers should be interchanged to make the given equation correct?\n72 − 56 + (13 + 19) × 2 − 95 ÷ 5 + 17 = 76\n(Note: Interchange should be done of entire number and not individual digits of a given number.)",
+      "hi": "दिए गए समीकरण को सही बनाने के लिए किन दो संख्याओं को आपस में बदलना चाहिए?\n72 − 56 + (13 + 19) × 2 − 95 ÷ 5 + 17 = 76\n(नोट: पूरी संख्या का आदान-प्रदान करना है, किसी संख्या के अलग-अलग अंकों का नहीं।)"
+    },
+    "options": {
+      "en": [
+        "19 and 5",
+        "19 and 17",
+        "17 and 56",
+        "13 and 17"
+      ],
+      "hi": [
+        "19 और 5",
+        "19 और 17",
+        "17 और 56",
+        "13 और 17"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Interchanging 19 and 17 gives 72 − 56 + (13+17)×2 − 19 + 19 = 76.",
+      "hi": "19 और 17 बदलने पर 72 − 56 + (13+17)×2 − 19 + 19 = 76 मिलता है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-25Shift2Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Math Operations",
+    "subtopic": "Math Operations",
+    "chapter": "Math Operations",
+    "question": {
+      "en": "Which two numbers should be interchanged to make the given equation correct?\n63 − 45 + 14 + (81 ÷ 9) × 4 + 18 × 3 = 114\n(Note: Interchange should be done of the entire number and not individual digits of a given number.)",
+      "hi": "दिए गए समीकरण को सही बनाने के लिए किन दो संख्याओं को आपस में बदला जाना चाहिए?\n63 − 45 + 14 + (81 ÷ 9) × 4 + 18 × 3 = 114\n(ध्यान दें: संपूर्ण संख्या को आपस में बदला जाना चाहिए, न कि दी गई संख्या के अलग-अलग अंकों को।)"
+    },
+    "options": {
+      "en": [
+        "4 and 3",
+        "14 and 18",
+        "45 and 81",
+        "63 and 81"
+      ],
+      "hi": [
+        "4 और 3",
+        "14 और 18",
+        "45 और 81",
+        "63 और 81"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Interchanging 14 and 18: 63 − 45 + 18 + (81÷9)×4 + 14×3 = 18 + 36 + 42 + 18 = 114.",
+      "hi": "14 और 18 बदलने पर: 63 − 45 + 18 + (81÷9)×4 + 14×3 = 114।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-27Shift1Bilingual.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 62,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating/Ranking",
+    "subtopic": "Seating/Ranking",
+    "chapter": "Seating/Ranking",
+    "question": {
+      "en": "Seven boxes A, B, C, D, E, F and G are kept one over the other but not necessarily in the same order. Only one box is kept above C. A is not the topmost box. Only two boxes are kept below D. G is kept below D but above F. E is kept below A. How many boxes are kept between A and E?",
+      "hi": "सात बक्से A, B, C, D, E, F और G एक के ऊपर एक रखे हैं, लेकिन जरूरी नहीं कि इसी क्रम में हों। C के ऊपर केवल एक बक्सा रखा है। A सबसे ऊपर नहीं रखा है। D के नीचे केवल दो बक्से रखे हैं। G, D के नीचे लेकिन F के ऊपर रखा है। E, A के नीचे रखा है। A और E के बीच कितने बक्से रखे हैं?"
+    },
+    "options": {
+      "en": [
+        "Three",
+        "Two",
+        "None",
+        "One"
+      ],
+      "hi": [
+        "तीन",
+        "दो",
+        "एक भी नहीं",
+        "एक"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Top to bottom: B, C, A, E, D, G, F. No box is between A and E.",
+      "hi": "ऊपर से नीचे: B, C, A, E, D, G, F। A और E के बीच कोई बक्सा नहीं है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift8.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 63,
+    "shiftQuestionNo": 63,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating/Ranking",
+    "subtopic": "Seating/Ranking",
+    "chapter": "Seating/Ranking",
+    "question": {
+      "en": "Seven people, Mayank, Nidhi, Palak, Rakesh, Surya, Tina and Vivek, are sitting in a row, facing north. Only two people sit to the right of Rakesh. Nidhi sits to the immediate left of Vivek and Vivek sits third to the left of Rakesh. Palak sits third to the right of Tina, but Palak does not sit at any extreme ends. Rakesh is not an immediate neighbour of Mayank. How many people sit between Tina and Vivek?",
+      "hi": "सात व्यक्ति, मयंक, निधि, पलक, राकेश, सूर्या, टीना और विवेक एक पंक्ति में उत्तर दिशा की ओर अभिमुख होकर बैठे हैं। राकेश के दाईं ओर केवल दो व्यक्ति बैठे हैं। निधि, विवेक के ठीक बाएं पड़ोस में बैठी है और विवेक, राकेश के बाईं ओर तीसरे स्थान पर बैठा है। पलक, टीना के दाईं ओर तीसरे स्थान पर बैठी है, लेकिन पलक किसी भी छोर पर नहीं बैठी है। राकेश, मयंक का निकटतम पड़ोसी नहीं है। टीना और विवेक के बीच कितने व्यक्ति बैठे हैं?"
+    },
+    "options": {
+      "en": [
+        "None",
+        "One",
+        "Two",
+        "Three"
+      ],
+      "hi": [
+        "एक भी नहीं",
+        "एक",
+        "दो",
+        "तीन"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Tina sits immediately right of Vivek, so none sit between them.",
+      "hi": "टीना और विवेक के बीच कोई नहीं बैठा है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift3.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 64,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating/Ranking",
+    "subtopic": "Seating/Ranking",
+    "chapter": "Seating/Ranking",
+    "question": {
+      "en": "A, B, C, D, E and F are sitting around a circular table facing the centre. A sits second to the left of B. E sits to an immediate left of A. C sits to the immediate right of F. What is the position of C with respect to D?",
+      "hi": "A, B, C, D, E और F एक वृत्ताकार मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं। A, B के बाईं ओर से दूसरे स्थान पर बैठा है। E, A के ठीक बाईं ओर बैठा है। C, F के ठीक दाईं ओर बैठा है। D के सापेक्ष में C का स्थान क्या है?"
+    },
+    "options": {
+      "en": [
+        "Immediate right",
+        "Second to the left",
+        "Second to the right",
+        "Third to the left"
+      ],
+      "hi": [
+        "ठीक दाईं ओर",
+        "बाईं ओर से दूसरा",
+        "दाईं ओर से दूसरा",
+        "बाईं ओर से तीसरा"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "A is second to the left of B with E immediately left of A, and C immediately right of F. This puts C opposite D — third to the left of D.",
+      "hi": "A, B के बाईं ओर से दूसरे स्थान पर है और E, A के ठीक बाईं ओर है, तथा C, F के ठीक दाईं ओर है। इससे C, D के सामने आता है — D के बाईं ओर से तीसरा।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-26Shift3Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 65,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relation/Direction",
+    "subtopic": "Blood Relation/Direction",
+    "chapter": "Blood Relation/Direction",
+    "question": {
+      "en": "Mr. Vasu starts from Point A and drives 23 km towards the south. He then takes a left turn, drives 19 km, turns left and drives 36 km. He then takes a left turn and drives 19 km, turns left drives 9 km. He then takes a right turn and drives 5 km. He takes a final left turn, drives 4 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90-degree turns only unless specified.)",
+      "hi": "मिस्टर वासु बिंदु A से ड्राइव करना प्रारंभ करता है और दक्षिण की ओर 23 km ड्राइव करता है। वह बाएँ मुड़ता है और 19 km ड्राइव करता है, फिर बाएँ मुड़ता है और 36 km ड्राइव करता है। फिर से बाएँ मुड़ता है और 19 km ड्राइव करता है, फिर से बाएँ मुड़ता है और 9 km ड्राइव करता है। वह दाएँ मुड़ता है और 5 km ड्राइव करता है। वह अंतिम बाएँ मुड़ता है और 4 km ड्राइव करके बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ केवल 90 डिग्री के मोड़ हैं।)"
+    },
+    "options": {
+      "en": [
+        "5 km to the east",
+        "8 km to the north",
+        "4 km to the west",
+        "7 km to the south"
+      ],
+      "hi": [
+        "5 km, पूर्व की ओर",
+        "8 km, उत्तर की ओर",
+        "4 km, पश्चिम की ओर",
+        "7 km, दक्षिण की ओर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "The path ends 5 km west of A, so drive 5 km east to return.",
+      "hi": "मार्ग A से 5 km पश्चिम में समाप्त होता है, अतः लौटने के लिए 5 km पूर्व चलना होगा।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift16.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 66,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relation/Direction",
+    "subtopic": "Blood Relation/Direction",
+    "chapter": "Blood Relation/Direction",
+    "question": {
+      "en": "P is the daughter of Q. Q is the wife of S. T is the mother of X. T is the sister of S. How is T related to P?",
+      "hi": "P, Q की पुत्री है। Q, S की पत्नी है। T, X की माता है। T, S की बहन है। T का P से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Mother",
+        "Sister",
+        "Father's sister",
+        "Husband's sister"
+      ],
+      "hi": [
+        "माता",
+        "बहन",
+        "पिता की बहन",
+        "पति की बहन"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "T is sister of P’s father S, i.e. father’s sister.",
+      "hi": "T, P के पिता की बहन है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift3.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 67,
+    "shiftQuestionNo": 67,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relation/Direction",
+    "subtopic": "Blood Relation/Direction",
+    "chapter": "Blood Relation/Direction",
+    "question": {
+      "en": "Town A lies to the southwest of Town R. Town D lies to the east of Town A. Town T lies to the southeast of Town D. Town R lies to the north of Town T. Town M lies to the southeast of Town T. What is the position of Town M with respect to Town D?",
+      "hi": "टाउन A, टाउन R के दक्षिण-पश्चिम में स्थित है। टाउन D, टाउन A के पूर्व में स्थित है। टाउन T, टाउन D के दक्षिण-पूर्व में स्थित है। टाउन R, टाउन T के उत्तर में स्थित है। टाउन M, टाउन T के दक्षिण-पूर्व में स्थित है। टाउन D के सापेक्ष में टाउन M की स्थिति क्या है?"
+    },
+    "options": {
+      "en": [
+        "Northeast",
+        "Southeast",
+        "Northwest",
+        "Southwest"
+      ],
+      "hi": [
+        "उत्तर-पूर्व",
+        "दक्षिण-पूर्व",
+        "उत्तर-पश्चिम",
+        "दक्षिण-पश्चिम"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "T is southeast of D and M is southeast of T, so M is to the southeast of D.",
+      "hi": "T, D के दक्षिण-पूर्व में है और M, T के दक्षिण-पूर्व में है, इसलिए M, D के दक्षिण-पूर्व में है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-26Shift3Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 68,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism/Statement",
+    "subtopic": "Syllogism/Statement",
+    "chapter": "Syllogism/Statement",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusions logically follow/s from the given statements. Statements: All routers are dongles. All routers are phones. Conclusion (I): Some dongles are phones Conclusion (II): All phones are routers",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। आपको दिए गए कथनों को सत्य मानना है, भले ही वे सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको यह तय करना है कि दिए गए कौन-से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: सभी राउटर, डोंगल हैं। सभी राउटर, फोन हैं। निष्कर्ष (I): कुछ डोंगल, फोन हैं। निष्कर्ष (II): सभी फोन, राउटर हैं।"
+    },
+    "options": {
+      "en": [
+        "Both conclusions (I) and (II) follow",
+        "Only conclusion (II) follows",
+        "Only conclusion (I) follows",
+        "Neither conclusion (I) nor (II) follows"
+      ],
+      "hi": [
+        "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+        "केवल निष्कर्ष (II) अनुसरण करता है",
+        "केवल निष्कर्ष (I) अनुसरण करता है",
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Routers are both dongles and phones, so some dongles are phones; only (I) follows.",
+      "hi": "राउटर डोंगल और फोन दोनों हैं, अतः कुछ डोंगल फोन हैं; केवल (I)।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift7.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 69,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism/Statement",
+    "subtopic": "Syllogism/Statement",
+    "chapter": "Syllogism/Statement",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion(s) logically follow(s) from the given statements. Statements: Some butters are vegetables. All scales are vegetables. Conclusions (I) Some butters are scales. Conclusions (II) All vegetables are scales.",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। आपको दिए गए कथनों को सत्य मानना है, भले ही वे सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत हों। आपको यह निर्धारित करना है कि दिए गए कथनों से कौन-से कथन, निष्कर्षों का तार्किक रूप से अनुसरण करते हैं। कथन: कुछ मक्खन, सब्जियाँ हैं। सभी तराजू, सब्जियाँ हैं। निष्कर्ष (I): कुछ मक्खन, तराजू हैं। निष्कर्ष (II): सभी सब्जियाँ, तराजू हैं।"
+    },
+    "options": {
+      "en": [
+        "Only conclusion (I) follows",
+        "Neither conclusion (I) nor (II) follows",
+        "Only conclusion (II) follows",
+        "Both conclusions (I) and (II) follow"
+      ],
+      "hi": [
+        "केवल निष्कर्ष (I) अनुसरण करता है",
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+        "केवल निष्कर्ष (II) अनुसरण करता है",
+        "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using all/some/no conclusion logic, the correct answer is Neither conclusion (I) nor (II) follows.",
+      "hi": "कथन-निष्कर्ष तर्क का उपयोग करने पर सही उत्तर न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift30.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 70,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism/Statement",
+    "subtopic": "Syllogism/Statement",
+    "chapter": "Syllogism/Statement",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusions logically follow/s from the given statements. Statements: All cakes are biscuits. All pizzas are biscuits. Conclusion (I): Some cakes are pizzas Conclusion (II): Some biscuits are pizzas",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको दिए गए कथनों को सत्य मानना होगा, भले ही ये सामान्यत: ज्ञात तथ्यों से भिन्न प्रतीत होते हों। आपको तय करना होगा कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष, दिए गए कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं। कथन: सभी केक, बिस्कुट हैं। सभी पिज्जा, बिस्कुट हैं। निष्कर्ष (I): कुछ केक, पिज्जा हैं। निष्कर्ष (II): कुछ बिस्कुट, पिज्जा हैं।"
+    },
+    "options": {
+      "en": [
+        "Only conclusion (I) follows",
+        "Neither conclusion (I) nor (II) follows",
+        "Both conclusions (I) and (II) follow",
+        "Only conclusion (II) follows"
+      ],
+      "hi": [
+        "केवल निष्कर्ष (I) अनुसरण करता है",
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+        "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं",
+        "केवल निष्कर्ष (II) अनुसरण करता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "All pizzas are biscuits gives some biscuits are pizzas; I does not follow.",
+      "hi": "केवल निष्कर्ष II अनुसरण करता है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift3.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 71,
+    "shiftQuestionNo": 71,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding",
+    "subtopic": "Coding-Decoding",
+    "chapter": "Coding-Decoding",
+    "question": {
+      "en": "In a certain code language, ‘tale jaw bow’ is coded as 'vl ud np' and ‘law bow fresh’ is coded as ‘pq re ud’. How is ‘bow’ coded in the given language?",
+      "hi": "एक निश्चित कूट भाषा में, ‘tale jaw bow’ को 'vl ud np' के रूप में कूटबद्ध किया जाता है और ‘law bow fresh’ को ‘pq re ud’ के रूप में कूटबद्ध किया जाता है। दी गई भाषा में ‘bow’ को किस प्रकार कूटबद्ध किया जाएगा?"
+    },
+    "options": {
+      "en": [
+        "vl",
+        "ud",
+        "np",
+        "pq"
+      ],
+      "hi": [
+        "vl",
+        "ud",
+        "np",
+        "pq"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Using common element coding, the correct answer is ud.",
+      "hi": "उभयनिष्ठ शब्द/अक्षर कूट का उपयोग करने पर सही उत्तर ud है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift31.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 72,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding",
+    "subtopic": "Coding-Decoding",
+    "chapter": "Coding-Decoding",
+    "question": {
+      "en": "In a certain code language, J × Q means ‘J is the sister of Q’, J ÷ Q means ‘J is the father of Q’, J + Q means ‘J is the husband of Q’ and J – Q means ‘J is the mother of Q’. Based on the above, how is S related to W if ‘S + T – U ÷ V × W × Y’?",
+      "hi": "किसी निश्चित कूट भाषा में, J × Q का अर्थ है कि 'J, Q की बहन है', J ÷ Q का अर्थ है कि 'J, Q का पिता है', J + Q का अर्थ है कि 'J, Q का पति है' और J – Q का अर्थ है कि 'J, Q की माता है'। उपरोक्त के आधार पर, यदि 'S + T - U ÷ V × W × Y' है, तो S का W से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Mother's father",
+        "Wife's brother",
+        "Mother's brother",
+        "Father's father"
+      ],
+      "hi": [
+        "माता के पिता",
+        "पत्नी का भाई",
+        "माता का भाई",
+        "पिता के पिता"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "en": "S is father of U, and U is father of W, so S is W’s father’s father.",
+      "hi": "S, W के पिता के पिता हैं।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift2.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 73,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding",
+    "subtopic": "Coding-Decoding",
+    "chapter": "Coding-Decoding",
+    "question": {
+      "en": "In a certain code language, A ← B means ‘A is the wife of B’, A ≥ B means ‘A is the brother of B’, A @ B means ‘A is the father of B’, and A £ B means ‘A is the daughter of B’. Based on the above, how is P related to U if 'P £ D ← M @ L ≥ U’?",
+      "hi": "एक निश्चित कूट भाषा में, A ← B का अर्थ है कि ‘A, B की पत्नी है’, A ≥ B का अर्थ है कि ‘A, B का भाई है’, A @ B का अर्थ है कि ‘A, B का पिता है’, और A £ B का अर्थ है कि ‘A, B की पुत्री है’। उपरोक्त के आधार पर, यदि 'P £ D ← M @ L ≥ U’ हो, तो P का U से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Mother",
+        "Daughter",
+        "Sister",
+        "Wife"
+      ],
+      "hi": [
+        "माता",
+        "पुत्री",
+        "बहन",
+        "पत्नी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Using family relation chain, the correct answer is Sister.",
+      "hi": "पारिवारिक संबंध श्रृंखला का उपयोग करने पर सही उत्तर बहन है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift31.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 74,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Venn",
+    "subtopic": "Venn",
+    "chapter": "Venn",
+    "question": {
+      "en": "Select the Venn diagram that best illustrates the relationship between the following classes. Carrot, Apples, Lime",
+      "hi": "निम्नलिखित वर्गों के बीच संबंध को सर्वोत्तम रूप से दर्शाने वाले वेन आरेख का चयन कीजिए। गाजर, सेब, नींबू"
+    },
+    "options": {
+      "en": [
+        "Two overlapping circles",
+        "Three intersecting circles in a line",
+        "Three separate disjoint circles",
+        "Two concentric circles and one separate circle"
+      ],
+      "hi": [
+        "Two overlapping circles",
+        "Three intersecting circles in a line",
+        "Three separate disjoint circles",
+        "Two intersecting circles"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Carrot, apples and lime are three separate items with no overlap, so they are shown by three separate disjoint circles.",
+      "hi": "गाजर, सेब और नींबू तीन अलग वस्तुएँ हैं जिनमें कोई अतिव्यापन नहीं है, अतः इन्हें तीन अलग असंबद्ध वृत्तों से दर्शाया जाएगा।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2025Shift8Bilingual.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 75,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Venn",
+    "subtopic": "Venn",
+    "chapter": "Venn",
+    "question": {
+      "en": "Select the Venn diagram that best illustrates the relationship between the following classes. Dogs, Cats, Animals",
+      "hi": "उस वेन आरेख का चयन कीजिए जो निम्नलिखित वर्गों के बीच संबंध को सर्वोत्तम रूप से दर्शाता है। कुत्ते, बिल्लियाँ, जानवर"
+    },
+    "options": {
+      "en": [
+        "Three mutually intersecting circles overlapping each other",
+        "Two separate circles inside a large circle",
+        "Three completely separate disjoint circles",
+        "Two overlapping circles and one separate circle"
+      ],
+      "hi": [
+        "तीन परस्पर प्रतिच्छेद करते हुए वृत्त",
+        "एक बड़े वृत्त के अंदर दो अलग-अलग वृत्त",
+        "तीन पूरी तरह अलग-अलग असंबद्ध वृत्त",
+        "दो परस्पर प्रतिच्छेद करते वृत्त और एक अलग वृत्त"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Dogs and cats are two separate classes with no overlap, and both lie inside the class of animals: two separate circles inside a large circle.",
+      "hi": "कुत्ते और बिल्लियाँ दो अलग वर्ग हैं जिनमें कोई अतिव्यापन नहीं है, और दोनों जानवरों के वर्ग के अंदर आते हैं: एक बड़े वृत्त के अंदर दो अलग-अलग वृत्त।"
+    },
+    "sourceExam": "Fresh (Venn pool exhausted)",
+    "sourceFile": "fresh-authored",
+    "difficulty": "easy"
+  },
+  {
+    "id": 76,
+    "shiftQuestionNo": 76,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Analytical/Decision",
+    "subtopic": "Analytical/Decision",
+    "chapter": "Analytical/Decision",
+    "question": {
+      "en": "Given below is a cause followed by three effects numbered I, II and III. Read the cause carefully and decide which of the three can be a/the possible effect(s).\nCause - A major train accident occurred at Katpadi Junction last night, where seven bogies of G.T. Express derailed and fell across the tracks.\nEffect I - Many trains on the Katpadi - Chennai route are running several hours late today.\nEffect II - Long queues were seen at the railway ticket booking counters in Bangalore.\nEffect III - Railways has decided to run two holiday special trains between Kolkata and Patna from October to December 2023.",
+      "hi": "नीचे एक कारण दिया गया है जिसके बाद I, II और III क्रमांकित संभावित प्रभाव दिए गए हैं। कारण को ध्यान से पढ़िए और तय कीजिए कि तीनों में से कौन-सा/कौन-से संभावित प्रभाव हो सकता है/सकते हैं।\nकारण - कल रात काटपाडी जंक्शन पर एक बड़ा रेल हादसा हुआ, जहां जी.टी. एक्सप्रेस की सात बोगियां दुर्घटनाग्रस्त हो गईं और पटरी से उतरकर पटरी के पार जा गिरी।\nप्रभाव I - काटपाडी-चेन्नई मार्ग पर कई ट्रेनें आज कई घंटो की देरी से चल रही हैं।\nप्रभाव II - बेंगलुरु में रेलवे टिकट बुकिंग काउंटरों पर लंबी कतारें देखी गईं।\nप्रभाव III - रेलवे ने अक्टूबर से दिसंबर 2023 तक कोलकाता और पटना के बीच दो हॉलिडे स्पेशल ट्रेनें चलाने का फैसला किया है।"
+    },
+    "options": {
+      "en": [
+        "Both I and II are possible effects.",
+        "Only I is a possible effect.",
+        "Both II and III are possible effects.",
+        "Only II is a possible effect."
+      ],
+      "hi": [
+        "I और II दोनों संभावित प्रभाव हैं।",
+        "केवल I ही संभावित प्रभाव है।",
+        "II और III दोनों संभावित प्रभाव हैं।",
+        "केवल II संभावित प्रभाव है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Derailment blocking tracks at Katpadi would delay trains on the Katpadi–Chennai route (I). Queues in Bangalore and holiday specials between Kolkata and Patna are unrelated. Only I is a possible effect.",
+      "hi": "काटपाडी पर पटरी अवरुद्ध होने से काटपाडी–चेन्नई मार्ग की ट्रेनें देरी से चलेंगी (I)। बेंगलुरु में कतारें और कोलकाता–पटना हॉलिडे स्पेशल असंबंधित हैं। केवल I संभावित प्रभाव है।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-26Shift2Bilingual.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 77,
+    "shiftQuestionNo": 77,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Analytical/Decision",
+    "subtopic": "Analytical/Decision",
+    "chapter": "Analytical/Decision",
+    "question": {
+      "en": "In this question, two statements, I and II, have been given. These statements maybe independent causes, or effects of independent causes or a common cause. One of the statements maybe the effect of the other statement. Read both the statements and select the correct answer. I. Most teachers of school X have left the school and joined school Y. II. The football team of school X has won the champion's trophy in the inter-city football championship.",
+      "hi": "इस प्रश्न में, दो कथन I और II दिए गए हैं। ये कथन स्वतंत्र कारण हो सकते हैं, या स्वतंत्र कारण या किसी सामान्य कारण के प्रभाव भी हो सकते हैं। एक कथन, दूसरे कथन का प्रभाव भी हो सकता है। दोनों कथनों को पढ़िए और सही उत्तर का चयन कीजिए। I. विद्यालय X के अधिकांश शिक्षक यह विद्यालय छोड़कर विद्यालय Y में सम्मिलित हो गए हैं। II. विद्यालय X की फुटबॉल टीम ने इंटर-सिटी फुटबॉल चैंपियनशिप में चैंपियन की ट्रॉफी जीती है।"
+    },
+    "options": {
+      "en": [
+        "Both I and II are independent causes.",
+        "Both I and II are effects of independent causes.",
+        "II is the cause and I is its possible effect.",
+        "I is the cause and II is its possible effect."
+      ],
+      "hi": [
+        "I और II दोनों स्वतंत्र कारण हैं।",
+        "I, और II, दोनों स्वतंत्र कारणों के प्रभाव हैं।",
+        "II कारण है और I इसका संभावित प्रभाव है।",
+        "I कारण है और II इसका संभावित प्रभाव है।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Teachers leaving and the football win are unrelated events — effects of independent causes.",
+      "hi": "शिक्षकों का जाना और फुटबॉल जीत असंबंधित घटनाएं हैं — स्वतंत्र कारणों के प्रभाव।"
+    },
+    "sourceExam": "RRB ALP CBT-1",
+    "sourceFile": "alp2024Cbt1-2024-11-28Shift2Bilingual.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 78,
+    "shiftQuestionNo": 78,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Alphabet/Word",
+    "subtopic": "Alphabet/Word",
+    "chapter": "Alphabet/Word",
+    "question": {
+      "en": "Each vowel in the word REFERTILIZES is changed to the second letter immediately following it in the English alphabetical order, and each consonant is changed to the second letter immediately preceding it in the English alphabetical order. Which of the following letters will appear exactly twice in the group of letters thus formed?",
+      "hi": "शब्द REFERTILIZES के प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके बाद आने वाले ठीक दूसरे अक्षर से बदल दिया जाता है और प्रत्येक व्यंजन को अंग्रेजी वर्णमाला क्रम में उसके पहले आने वाले ठीक दूसरे अक्षर से बदल दिया जाता है। इस प्रकार बने अक्षरों के समूह में निम्नलिखित में से कौन-सा अक्षर ठीक दो बार आएगा?"
+    },
+    "options": {
+      "en": [
+        "R",
+        "X",
+        "K",
+        "G"
+      ],
+      "hi": [
+        "R",
+        "X",
+        "K",
+        "G"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Transformed word: PGDGPRKJKXGQ; K appears exactly twice.",
+      "hi": "परिवर्तित शब्द: PGDGPRKJKXGQ; K ठीक दो बार आता है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift6.json",
+    "difficulty": "moderate"
+  },
+  {
+    "id": 79,
+    "shiftQuestionNo": 79,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Alphabet/Word",
+    "subtopic": "Alphabet/Word",
+    "chapter": "Alphabet/Word",
+    "question": {
+      "en": "The position(s) of how many letters will remain unchanged if each letter in the word DEPARTS is arranged in the English alphabetical order?",
+      "hi": "यदि DEPARTS शब्द के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाए तो कितने अक्षरों की स्थिति अपरिवर्तित रहेगी?"
+    },
+    "options": {
+      "en": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ],
+      "hi": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Using alphabet position shifts, the correct answer is 1.",
+      "hi": "वर्णमाला स्थान परिवर्तन का उपयोग करने पर सही उत्तर 1 है।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift27.json",
+    "difficulty": "easy"
+  },
+  {
+    "id": 80,
+    "shiftQuestionNo": 80,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "DI/Table",
+    "subtopic": "DI/Table",
+    "chapter": "DI/Table",
+    "question": {
+      "en": "The frequency distribution of the hourly wages rate of 100 employees of a paper mill is follows. Find the median wage rate (in ₹). Wages rate(in₹) 54-56 56-58 58-60 60-62 62-64 Number of workers 20 20 20 20 20",
+      "hi": "एक पेपर मिल के 100 कर्मचारियोंं की प्रति घंटा मजदूरी दर का बारंबारता बंटन नीचे दिया गया है। माध्यिका मजदूरी दर (₹में) ज्ञात कीजिए। मजदूरी दर (₹में) 54-56 56-58 58-60 60-62 62-64 कर्मचारियोंं की संख्या 20 20 20 20 20"
+    },
+    "options": {
+      "en": [
+        "58.9",
+        "56.3",
+        "59",
+        "56.8"
+      ],
+      "hi": [
+        "58.9",
+        "56.3",
+        "59",
+        "56.8"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Cumulative frequencies are 20, 40, 60, 80, 100, so the median class (50th worker) is 58-60. Median = 58 + ((50-40)/20) × 2 = ₹59.",
+      "hi": "संचयी बारंबारताएँ 20, 40, 60, 80, 100 हैं, अतः माध्यिका वर्ग (50वाँ कर्मचारी) 58-60 है। माध्यिका = 58 + ((50-40)/20) × 2 = ₹59।"
+    },
+    "sourceExam": "RRB NTPC UG",
+    "sourceFile": "rrbNtpcUg2025Cbt1_shift25.json",
+    "difficulty": "hard"
+  },
+  {
+    "id": 81,
+    "shiftQuestionNo": 81,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Wimbledon",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who won the Wimbledon 2026 women's singles title, defeating Karolína Muchová in an all-Czech final?",
+      "hi": "विंबलडन 2026 महिला एकल खिताब किसने जीता, जिसने ऑल-चेक फाइनल में कैरोलिना मुचोवा को हराया?"
+    },
+    "options": {
+      "en": [
+        "Linda Nosková",
+        "Iga Świątek",
+        "Aryna Sabalenka",
+        "Coco Gauff"
+      ],
+      "hi": [
+        "लिंडा नोस्कोवा",
+        "इगा स्वियातेक",
+        "आर्यना सबालेंका",
+        "कोको गॉफ"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "en": "Linda Nosková beat Karolína Muchová 6-2, 5-7, 6-3 on 11 July 2026 to win her first Grand Slam title.",
+      "hi": "लिंडा नोस्कोवा ने 11 जुलाई 2026 को कैरोलिना मुचोवा को 6-2, 5-7, 6-3 से हराकर अपना पहला ग्रैंड स्लैम खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 82,
+    "shiftQuestionNo": 82,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "FIFA World Cup",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who won the Golden Boot as the top scorer of the FIFA World Cup 2026 with 10 goals?",
+      "hi": "10 गोल के साथ FIFA विश्व कप 2026 के शीर्ष स्कोरर के रूप में गोल्डन बूट किसने जीता?"
+    },
+    "options": {
+      "en": [
+        "Lionel Messi",
+        "Kylian Mbappé",
+        "Ferran Torres",
+        "Harry Kane"
+      ],
+      "hi": [
+        "लियोनेल मेसी",
+        "किलियन एम्बाप्पे",
+        "फेरान टोरेस",
+        "हैरी केन"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "France's Kylian Mbappé finished with 10 goals and won the adidas Golden Boot at the FIFA World Cup 2026, which ended on 19 July 2026.",
+      "hi": "फ्रांस के किलियन एम्बाप्पे ने 10 गोल किए और 19 जुलाई 2026 को समाप्त हुए FIFA विश्व कप 2026 में एडिडास गोल्डन बूट जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 83,
+    "shiftQuestionNo": 83,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Commonwealth Games",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Which Indian weightlifter won a third consecutive Commonwealth Games gold medal at Glasgow 2026?",
+      "hi": "किस भारतीय भारोत्तोलक ने ग्लासगो 2026 में लगातार तीसरा राष्ट्रमंडल खेल स्वर्ण पदक जीता?"
+    },
+    "options": {
+      "en": [
+        "Lovlina Borgohain",
+        "Jaismine Lamboria",
+        "Mirabai Chanu",
+        "Bindyarani Devi"
+      ],
+      "hi": [
+        "लवलीना बोरगोहैन",
+        "जैसमिन लांबोरिया",
+        "मीराबाई चानू",
+        "बिंद्यारानी देवी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Mirabai Chanu won the women's 48 kg weightlifting gold at the Glasgow Commonwealth Games (23 July–2 August 2026), her third consecutive CWG gold after 2018 and 2022.",
+      "hi": "मीराबाई चानू ने ग्लासगो राष्ट्रमंडल खेलों (23 जुलाई–2 अगस्त 2026) में महिला 48 किग्रा भारोत्तोलन स्वर्ण जीता, जो 2018 और 2022 के बाद उनका लगातार तीसरा CWG स्वर्ण था।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 84,
+    "shiftQuestionNo": 84,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Commonwealth Games",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "How many gold medals did Indian boxers win at the Glasgow Commonwealth Games 2026, a record for any nation in boxing at a single Games?",
+      "hi": "ग्लासगो राष्ट्रमंडल खेल 2026 में भारतीय मुक्केबाजों ने कितने स्वर्ण पदक जीते, जो एक ही खेलों में मुक्केबाजी में किसी भी देश का रिकॉर्ड है?"
+    },
+    "options": {
+      "en": [
+        "5",
+        "6",
+        "7",
+        "10"
+      ],
+      "hi": [
+        "5",
+        "6",
+        "7",
+        "10"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Indian boxers won 10 medals including 7 gold at Glasgow 2026, the highest boxing gold tally by any nation at a single Commonwealth Games.",
+      "hi": "भारतीय मुक्केबाजों ने ग्लासगो 2026 में 7 स्वर्ण सहित 10 पदक जीते, जो एक ही राष्ट्रमंडल खेलों में किसी भी देश का सर्वाधिक मुक्केबाजी स्वर्ण है।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 85,
+    "shiftQuestionNo": 85,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Women's Asia Cup Cricket",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "India won a record eighth Women's T20 Asia Cup title in September 2026 by defeating which team in the final at Dubai?",
+      "hi": "भारत ने सितंबर 2026 में दुबई में फाइनल में किस टीम को हराकर रिकॉर्ड आठवाँ महिला T20 एशिया कप खिताब जीता?"
+    },
+    "options": {
+      "en": [
+        "Bangladesh",
+        "Pakistan",
+        "Sri Lanka",
+        "Thailand"
+      ],
+      "hi": [
+        "बांग्लादेश",
+        "पाकिस्तान",
+        "श्रीलंका",
+        "थाईलैंड"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "India beat defending champions Sri Lanka by 72 runs in Dubai on 13 September 2026 to win a record-extending eighth Women's Asia Cup title.",
+      "hi": "भारत ने 13 सितंबर 2026 को दुबई में गत चैंपियन श्रीलंका को 72 रन से हराकर रिकॉर्ड आठवाँ महिला एशिया कप खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 86,
+    "shiftQuestionNo": 86,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Asian Games Shooting",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who became the first Indian woman to win a trap shooting gold medal at the Asian Games, at Aichi-Nagoya in September 2026?",
+      "hi": "सितंबर 2026 में आइची-नागोया में एशियाई खेलों में ट्रैप शूटिंग स्वर्ण पदक जीतने वाली पहली भारतीय महिला कौन बनीं?"
+    },
+    "options": {
+      "en": [
+        "Manu Bhaker",
+        "Neeru Dhanda",
+        "Suruchi Singh",
+        "Esha Singh"
+      ],
+      "hi": [
+        "मनु भाकर",
+        "नीरू ढांडा",
+        "सुरुचि सिंह",
+        "ईशा सिंह"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Neeru Dhanda won the women's trap gold with an Asian record score of 28 on 29 September 2026, becoming the first Indian woman to win Asian Games trap gold.",
+      "hi": "नीरू ढांडा ने 29 सितंबर 2026 को एशियाई रिकॉर्ड 28 अंक के साथ महिला ट्रैप स्वर्ण जीता और एशियाई खेलों में ट्रैप स्वर्ण जीतने वाली पहली भारतीय महिला बनीं।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 87,
+    "shiftQuestionNo": 87,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Asian Games Archery",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who became the first Indian to win an individual recurve archery title at the Asian Games, at Aichi-Nagoya 2026?",
+      "hi": "आइची-नागोया 2026 में एशियाई खेलों में व्यक्तिगत रिकर्व तीरंदाजी खिताब जीतने वाली पहली भारतीय कौन बनीं?"
+    },
+    "options": {
+      "en": [
+        "Ankita Bhakat",
+        "Deepika Kumari",
+        "Kumkum Mohod",
+        "Jyothi Surekha Vennam"
+      ],
+      "hi": [
+        "अंकिता भकत",
+        "दीपिका कुमारी",
+        "कुमकुम मोहोड",
+        "ज्योति सुरेखा वेन्नम"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "17-year-old Kumkum Mohod won the women's individual recurve gold at the 2026 Asian Games, the first individual recurve title by an Indian at the Games.",
+      "hi": "17 वर्षीय कुमकुम मोहोड ने 2026 एशियाई खेलों में महिला व्यक्तिगत रिकर्व स्वर्ण जीता, जो खेलों में किसी भारतीय का पहला व्यक्तिगत रिकर्व खिताब था।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": 88,
+    "shiftQuestionNo": 88,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "World Wrestling",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who became the first Indian woman to win a senior World Wrestling Championships gold medal, in the 59 kg category at Astana in October 2026?",
+      "hi": "अक्टूबर 2026 में अस्ताना में 59 किग्रा वर्ग में वरिष्ठ विश्व कुश्ती चैंपियनशिप स्वर्ण पदक जीतने वाली पहली भारतीय महिला कौन बनीं?"
+    },
+    "options": {
+      "en": [
+        "Vinesh Phogat",
+        "Manisha Bhanwala",
+        "Antim Panghal",
+        "Sakshi Malik"
+      ],
+      "hi": [
+        "विनेश फोगाट",
+        "मनीषा भानवाला",
+        "अंतिम पंघाल",
+        "साक्षी मलिक"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Manisha Bhanwala won the 59 kg freestyle gold at Astana in late October 2026, becoming the first Indian woman to win a senior world wrestling title.",
+      "hi": "मनीषा भानवाला ने अक्टूबर 2026 के अंत में अस्ताना में 59 किग्रा फ्रीस्टाइल स्वर्ण जीता और वरिष्ठ विश्व कुश्ती खिताब जीतने वाली पहली भारतीय महिला बनीं।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 89,
+    "shiftQuestionNo": 89,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "World Billiards",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Pankaj Advani won the WBL World Billiards Championship in October 2026 to claim which career world title number?",
+      "hi": "पंकज आडवाणी ने अक्टूबर 2026 में WBL विश्व बिलियर्ड्स चैंपियनशिप जीतकर करियर का कौन-सा विश्व खिताब हासिल किया?"
+    },
+    "options": {
+      "en": [
+        "25th",
+        "27th",
+        "29th",
+        "31st"
+      ],
+      "hi": [
+        "25वाँ",
+        "27वाँ",
+        "29वाँ",
+        "31वाँ"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Pankaj Advani beat England's Robert Hall 1,906–1,206 in the final on 23 October 2026 for his 29th career world title across billiards and snooker.",
+      "hi": "पंकज आडवाणी ने 23 अक्टूबर 2026 को फाइनल में इंग्लैंड के रॉबर्ट हॉल को 1,906–1,206 से हराकर बिलियर्ड्स और स्नूकर में करियर का 29वाँ विश्व खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "hard"
+  },
+  {
+    "id": 90,
+    "shiftQuestionNo": 90,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Hylo Open Badminton",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who won the women's singles title at the Hylo Open 2026 badminton tournament in Saarbrücken, Germany?",
+      "hi": "जर्मनी के सारब्रुकेन में हाइलो ओपन 2026 बैडमिंटन टूर्नामेंट का महिला एकल खिताब किसने जीता?"
+    },
+    "options": {
+      "en": [
+        "An Se-young",
+        "PV Sindhu",
+        "Akane Yamaguchi",
+        "Line Kjærsfeldt"
+      ],
+      "hi": [
+        "आन से-यंग",
+        "पीवी सिंधु",
+        "अकाने यामागुची",
+        "लिने क्यार्सफेल्ट"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "PV Sindhu beat Denmark's Line Kjærsfeldt 21-12, 21-14 in the final on 1 November 2026, becoming the first Indian woman to win the Hylo Open singles title.",
+      "hi": "पीवी सिंधु ने 1 नवंबर 2026 को फाइनल में डेनमार्क की लिने क्यार्सफेल्ट को 21-12, 21-14 से हराया और हाइलो ओपन एकल खिताब जीतने वाली पहली भारतीय महिला बनीं।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 91,
+    "shiftQuestionNo": 91,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Formula One",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who became the youngest Formula One world champion in history in November 2026, at the age of 20?",
+      "hi": "नवंबर 2026 में 20 वर्ष की आयु में इतिहास के सबसे युवा फॉर्मूला वन विश्व चैंपियन कौन बने?"
+    },
+    "options": {
+      "en": [
+        "Max Verstappen",
+        "Lando Norris",
+        "Kimi Antonelli",
+        "Oscar Piastri"
+      ],
+      "hi": [
+        "मैक्स वर्स्टाप्पेन",
+        "लैंडो नॉरिस",
+        "किमी एंटोनेली",
+        "ऑस्कर पियास्त्री"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Mercedes driver Kimi Antonelli clinched the 2026 Formula One title at the Mexico City Grand Prix on 1 November 2026, aged 20, becoming the youngest champion in F1 history.",
+      "hi": "मर्सिडीज ड्राइवर किमी एंटोनेली ने 1 नवंबर 2026 को मेक्सिको सिटी ग्रैंड प्रिक्स में 20 वर्ष की आयु में 2026 फॉर्मूला वन खिताब जीता और F1 इतिहास के सबसे युवा चैंपियन बने।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 92,
+    "shiftQuestionNo": 92,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Asian Champions Trophy Hockey",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "India beat Japan 4-1 in November 2026 to win which edition-number title of the Men's Asian Champions Trophy hockey tournament?",
+      "hi": "भारत ने नवंबर 2026 में जापान को 4-1 से हराकर पुरुष एशियाई चैंपियंस ट्रॉफी हॉकी टूर्नामेंट का कौन-सा खिताब जीता?"
+    },
+    "options": {
+      "en": [
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "hi": [
+        "चौथा",
+        "पाँचवाँ",
+        "छठा",
+        "सातवाँ"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "India beat Japan 4-1 in the final in Punjab in November 2026 to win a record sixth Men's Asian Champions Trophy title.",
+      "hi": "भारत ने नवंबर 2026 में पंजाब में फाइनल में जापान को 4-1 से हराकर रिकॉर्ड छठा पुरुष एशियाई चैंपियंस ट्रॉफी खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 93,
+    "shiftQuestionNo": 93,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Kumamoto Masters Badminton",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who became the first Indian to win the Kumamoto Masters Japan badminton title in November 2026?",
+      "hi": "नवंबर 2026 में कुमामोटो मास्टर्स जापान बैडमिंटन खिताब जीतने वाले पहले भारतीय कौन बने?"
+    },
+    "options": {
+      "en": [
+        "HS Prannoy",
+        "Kidambi Srikanth",
+        "Lakshya Sen",
+        "Satwiksairaj Rankireddy"
+      ],
+      "hi": [
+        "एचएस प्रणय",
+        "किदांबी श्रीकांत",
+        "लक्ष्य सेन",
+        "सात्विकसाईराज रंकीरेड्डी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Lakshya Sen beat Japan's Koki Watanabe in the final on 15 November 2026 to become the first Indian to win the Kumamoto Masters Japan title.",
+      "hi": "लक्ष्य सेन ने 15 नवंबर 2026 को फाइनल में जापान के कोकी वातानाबे को हराकर कुमामोटो मास्टर्स जापान खिताब जीतने वाले पहले भारतीय बने।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 94,
+    "shiftQuestionNo": 94,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "SAFF Championship",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "India won a record 10th SAFF Championship football title in November 2026 by defeating which team in the final at Dhaka?",
+      "hi": "भारत ने नवंबर 2026 में ढाका में फाइनल में किस टीम को हराकर रिकॉर्ड 10वाँ SAFF चैंपियनशिप फुटबॉल खिताब जीता?"
+    },
+    "options": {
+      "en": [
+        "Bangladesh",
+        "Pakistan",
+        "Nepal",
+        "Maldives"
+      ],
+      "hi": [
+        "बांग्लादेश",
+        "पाकिस्तान",
+        "नेपाल",
+        "मालदीव"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "India beat Pakistan 2-1 in the SAFF Championship final at Dhaka on 17 November 2026 to win a record 10th title.",
+      "hi": "भारत ने 17 नवंबर 2026 को ढाका में SAFF चैंपियनशिप फाइनल में पाकिस्तान को 2-1 से हराकर रिकॉर्ड 10वाँ खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 95,
+    "shiftQuestionNo": 95,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Women's Asian Champions Trophy Hockey",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "India won a record fourth Women's Asian Champions Trophy hockey title in November 2026 by beating which team 3-1 in the final at Bhopal?",
+      "hi": "भारत ने नवंबर 2026 में भोपाल में फाइनल में किस टीम को 3-1 से हराकर रिकॉर्ड चौथा महिला एशियाई चैंपियंस ट्रॉफी हॉकी खिताब जीता?"
+    },
+    "options": {
+      "en": [
+        "Japan",
+        "South Korea",
+        "China",
+        "Malaysia"
+      ],
+      "hi": [
+        "जापान",
+        "दक्षिण कोरिया",
+        "चीन",
+        "मलेशिया"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "India beat China 3-1 in the final at Bhopal on 28 November 2026 to win a record fourth Women's Asian Champions Trophy title.",
+      "hi": "भारत ने 28 नवंबर 2026 को भोपाल में फाइनल में चीन को 3-1 से हराकर रिकॉर्ड चौथा महिला एशियाई चैंपियंस ट्रॉफी खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 96,
+    "shiftQuestionNo": 96,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Cricket Record",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "In November 2026, Vaibhav Sooryavanshi set the world record for the fastest double century in List A cricket by reaching 200 in how many balls?",
+      "hi": "नवंबर 2026 में वैभव सूर्यवंशी ने लिस्ट A क्रिकेट में सबसे तेज दोहरे शतक का विश्व रिकॉर्ड कितनी गेंदों में 200 रन बनाकर बनाया?"
+    },
+    "options": {
+      "en": [
+        "42 balls",
+        "47 balls",
+        "52 balls",
+        "57 balls"
+      ],
+      "hi": [
+        "42 गेंद",
+        "47 गेंद",
+        "52 गेंद",
+        "57 गेंद"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "Vaibhav Sooryavanshi reached 200 off 52 balls for India A against the UAE on 24 November 2026, the fastest double century in List A cricket.",
+      "hi": "वैभव सूर्यवंशी ने 24 नवंबर 2026 को UAE के विरुद्ध इंडिया A के लिए 52 गेंदों में 200 रन बनाए, जो लिस्ट A क्रिकेट का सबसे तेज दोहरा शतक है।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 97,
+    "shiftQuestionNo": 97,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Syed Mushtaq Ali Trophy",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Which team won the Syed Mushtaq Ali Trophy 2026-27, defeating Andhra by seven wickets in the final at Nagpur?",
+      "hi": "किस टीम ने नागपुर में फाइनल में आंध्र को सात विकेट से हराकर सैयद मुश्ताक अली ट्रॉफी 2026-27 जीती?"
+    },
+    "options": {
+      "en": [
+        "Mumbai",
+        "Baroda",
+        "Tamil Nadu",
+        "Punjab"
+      ],
+      "hi": [
+        "मुंबई",
+        "बड़ौदा",
+        "तमिलनाडु",
+        "पंजाब"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Baroda defeated Andhra by seven wickets in the final at Nagpur on 6 December 2026 to win a record-equalling third Syed Mushtaq Ali Trophy title.",
+      "hi": "बड़ौदा ने 6 दिसंबर 2026 को नागपुर में फाइनल में आंध्र को सात विकेट से हराकर रिकॉर्ड की बराबरी करने वाला तीसरा सैयद मुश्ताक अली ट्रॉफी खिताब जीता।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 98,
+    "shiftQuestionNo": 98,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "World Chess Championship",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Who defeated India's D. Gukesh in December 2026 to become the 19th World Chess Champion?",
+      "hi": "दिसंबर 2026 में भारत के डी. गुकेश को हराकर 19वें विश्व शतरंज चैंपियन कौन बने?"
+    },
+    "options": {
+      "en": [
+        "Magnus Carlsen",
+        "Javokhir Sindarov",
+        "Fabiano Caruana",
+        "R. Praggnanandhaa"
+      ],
+      "hi": [
+        "मैग्नस कार्लसन",
+        "जावोखिर सिंदारोव",
+        "फैबियानो कारुआना",
+        "आर. प्रज्ञानानंद"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Uzbekistan's Javokhir Sindarov beat defending champion D. Gukesh 7.5–5.5 in Geneva in December 2026 to become the 19th World Chess Champion.",
+      "hi": "उज्बेकिस्तान के जावोखिर सिंदारोव ने दिसंबर 2026 में जिनेवा में गत चैंपियन डी. गुकेश को 7.5–5.5 से हराकर 19वें विश्व शतरंज चैंपियन बने।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  },
+  {
+    "id": 99,
+    "shiftQuestionNo": 99,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "ISSF Awards",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "Which Indian shooter was named the ISSF Woman Pistol Shooter of the Year 2026?",
+      "hi": "किस भारतीय निशानेबाज को ISSF महिला पिस्टल शूटर ऑफ द ईयर 2026 चुना गया?"
+    },
+    "options": {
+      "en": [
+        "Manu Bhaker",
+        "Esha Singh",
+        "Rhythm Sangwan",
+        "Suruchi Singh"
+      ],
+      "hi": [
+        "मनु भाकर",
+        "ईशा सिंह",
+        "रिदम सांगवान",
+        "सुरुचि सिंह"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "en": "Esha Singh was named the ISSF Woman Pistol Shooter of the Year 2026 in the federation's year-end honours announced in December 2026.",
+      "hi": "ईशा सिंह को दिसंबर 2026 में घोषित महासंघ के वर्षांत सम्मान में ISSF महिला पिस्टल शूटर ऑफ द ईयर 2026 चुना गया।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "moderate"
+  },
+  {
+    "id": 100,
+    "shiftQuestionNo": 100,
+    "section": "General Awareness & Current Affairs",
+    "subject": "General Awareness & Current Affairs",
+    "topic": "Current Affairs — Sports",
+    "subtopic": "Under-19 Women's Asia Cup",
+    "chapter": "Current Affairs",
+    "question": {
+      "en": "India retained the Under-19 Women's T20 Asia Cup title in December 2026 by defeating which team by 65 runs in the final at Dubai?",
+      "hi": "भारत ने दिसंबर 2026 में दुबई में फाइनल में किस टीम को 65 रन से हराकर अंडर-19 महिला T20 एशिया कप खिताब बरकरार रखा?"
+    },
+    "options": {
+      "en": [
+        "Bangladesh",
+        "Pakistan",
+        "Sri Lanka",
+        "Nepal"
+      ],
+      "hi": [
+        "बांग्लादेश",
+        "पाकिस्तान",
+        "श्रीलंका",
+        "नेपाल"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "en": "India beat Sri Lanka by 65 runs in the final at Dubai on 20 December 2026 to retain the Under-19 Women's T20 Asia Cup title.",
+      "hi": "भारत ने 20 दिसंबर 2026 को दुबई में फाइनल में श्रीलंका को 65 रन से हराकर अंडर-19 महिला T20 एशिया कप खिताब बरकरार रखा।"
+    },
+    "sourceExam": "Current Affairs (latest months)",
+    "sourceFile": null,
+    "difficulty": "easy"
+  }
+]

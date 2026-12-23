@@ -1,0 +1,3602 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "Inside a bar magnet, the direction of magnetic field lines is from its:",
+   "hi": "एक छड़-चुंबक के अंदर, चुंबक के चुंबकीय क्षेत्र रेखाओं की दिशा ________ होती है?"
+  },
+  "options": {
+   "en": [
+    "North pole to its South pole",
+    "South pole to its North pole",
+    "always perpendicular to the North pole",
+    "always perpendicular to the South pole"
+   ],
+   "hi": [
+    "उत्तरी ध्रुव से इसके दक्षिणी ध्रुव तक",
+    "दक्षिणी ध्रुव से इसके उत्तरी ध्रुव तक",
+    "हमेशा उत्तरी ध्रुव के लंबवत",
+    "हमेशा दक्षिणी ध्रुव के लंबवत"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Inside a magnet, field lines run from the south pole to the north pole; outside they run north to south.",
+   "hi": "चुंबक के अंदर क्षेत्र रेखाएँ दक्षिणी ध्रुव से उत्तरी ध्रुव की ओर जाती हैं; बाहर उत्तरी से दक्षिणी की ओर।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift6.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Why do covalently bonded compounds have low boiling point?",
+   "hi": "सहसंयोजक रूप (covalently bonded) से आबंधित यौगिकों का क्वथनांक कम क्यों होता है?"
+  },
+  "options": {
+   "en": [
+    "Have strong covalent bond within molecules but weak intermolecular force",
+    "Have weak covalent bond within molecules but weak intermolecular force",
+    "Have strong covalent bond within molecules and also strong intermolecular force",
+    "Have strong intermolecular force within molecules but weak covalent bond"
+   ],
+   "hi": [
+    "अणुओं के भीतर प्रबल सहसंयोजक आबंध होता है, किंतु अंतर-आणविक बल दुर्बल होता है।",
+    "अणुओं के भीतर दुर्बल सहसंयोजक आबंध होता है, किंतु अंतर-आणविक बल दुर्बल होता है।",
+    "अणुओं के भीतर प्रबल सहसंयोजक आबंध और प्रबल अंतर-आणविक बल भी होता है।",
+    "अणुओं के भीतर प्रबल अंतर-आणविक बल होता है, किंतु सहसंयोजक आबंध दुर्बल होता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Covalent molecules have weak intermolecular forces, so little energy is needed to separate them and boiling points are low.",
+   "hi": "सहसंयोजक अणुओं के बीच अंतर-आणविक बल दुर्बल होते हैं, इसलिए क्वथनांक कम होता है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-27Shift1Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Which of the following is the rod-shaped structure found in the nucleus only when the cell is about to divide?",
+   "hi": "निम्नलिखित में से कौन-सी छड़ के आकार की संरचना है जो केंद्रक में केवल तभी पाई जाती है जब कोशिका विभाजित होने वाली होती है?"
+  },
+  "options": {
+   "en": [
+    "Chromosomes",
+    "Mitochondria",
+    "Chromatin",
+    "Lysosomes"
+   ],
+   "hi": [
+    "गुणसूत्र",
+    "माइटोकॉन्ड्रिया",
+    "क्रोमैटिन",
+    "लाइसोसोम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "When a cell is about to divide, chromatin condenses into rod-shaped chromosomes.",
+   "hi": "कोशिका विभाजन से पहले क्रोमैटिन संघनित होकर छड़-आकार के गुणसूत्र बनाता है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift7.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "When a body falls freely under gravity, then which of the following quantities DOES NOT remain constant:",
+   "hi": "जब कोई पिंड गुरुत्वाकर्षण के अंतर्गत स्वतंत्र रूप से गिरता है, तो निम्नलिखित राशियों में से कौन-सी राशि स्थिर नहीं रहती है?"
+  },
+  "options": {
+   "en": [
+    "Acceleration",
+    "Universal Gravitational Constant",
+    "Mass",
+    "Distance"
+   ],
+   "hi": [
+    "त्वरण",
+    "सार्वत्रिक गुरुत्वाकर्षण नियतांक",
+    "द्रव्यमान",
+    "दूरी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "In free fall, acceleration, mass and g stay constant, but the distance fallen keeps increasing.",
+   "hi": "मुक्त पतन में त्वरण, द्रव्यमान और g नियत रहते हैं, परंतु तय की गई दूरी बढ़ती रहती है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift16.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Which of the following techniques is used to separate colloidal particles from the mixture?",
+   "hi": "मिश्रण से कोलाइडल कणों को अलग करने के लिए निम्नलिखित में से किस तकनीक का उपयोग किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Filtration",
+    "Centrifugation",
+    "Evaporation",
+    "Distillation"
+   ],
+   "hi": [
+    "निस्यंदन (छानने की प्रक्रिया)",
+    "अपकेंद्रीकरण",
+    "वाष्पीकरण",
+    "आसवन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Centrifugation spins the mixture so colloidal particles settle and can be separated.",
+   "hi": "अपकेंद्रीकरण में मिश्रण को घुमाने से कोलाइडी कण बैठ जाते हैं और अलग किए जा सकते हैं।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift1.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "The ______ moves water and minerals obtained from the soil while ______ transports products of photosynthesis from the leaves where they are synthesised to other parts of the plant.",
+   "hi": "__________ मृदा से प्राप्त जल तथा खनिज पदार्थों का वहन करता है, जबकि __________ उन पत्तियों, जहां प्रकाश संश्लेषण के उत्पाद संश्लेषित होते हैं, से इनका पौधे के अन्य भागों तक वहन करता है।"
+  },
+  "options": {
+   "en": [
+    "collenchyma, parenchyma",
+    "phloem, xylem",
+    "parenchyma, collenchyma",
+    "xylem, phloem"
+   ],
+   "hi": [
+    "कॉलेन्काइमा, पैरेन्काइमा",
+    "फ्लोएम, जाइलम",
+    "पैरेन्काइमा, क्लोरेन्काइमा",
+    "जाइलम, फ्लोएम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Xylem carries water and minerals upward from roots; phloem translocates food from leaves to other parts.",
+   "hi": "जाइलम जड़ों से जल और खनिज ऊपर ले जाता है; फ्लोएम पत्तियों से भोजन अन्य भागों तक पहुँचाता है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-28Shift1Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "When a white light falls on a glass prism, ______ colour undergoes maximum deviation.",
+   "hi": "जब श्वेत प्रकाश कांच के प्रिज्म पर पड़ता है, तो किस वर्ण में अधिकतम विचलन होता है।"
+  },
+  "options": {
+   "en": [
+    "Blue",
+    "Yellow",
+    "Violet",
+    "Red"
+   ],
+   "hi": [
+    "नीला",
+    "पीला",
+    "बैंगनी",
+    "लाल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Violet light has the shortest wavelength in visible light and is deviated the most by a prism.",
+   "hi": "बैंगनी प्रकाश की तरंगदैर्ध्य सबसे कम होती है, इसलिए प्रिज़्म में उसका विचलन सबसे अधिक होता है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift11.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Which of the following represents the ratio by mass of hydrogen to oxygen atoms (H:O) in a water molecule?",
+   "hi": "जल के अणु में हाइड्रोजन व ऑक्सीजन परमाणुओं के द्रव्यमान का अनुपात (H:O) निम्नलिखित में से कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "1 : 4",
+    "3 : 8",
+    "1 : 8",
+    "1 : 2"
+   ],
+   "hi": [
+    "1 : 4",
+    "3 : 8",
+    "1 : 8",
+    "1 : 2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "In H₂O, mass of H = 2, mass of O = 16, ratio H:O = 2:16 = 1:8.",
+   "hi": "H₂O में H का द्रव्यमान = 2, O का द्रव्यमान = 16, अनुपात H:O = 2:16 = 1:8।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-28Shift3Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Cells of the meristematic tissue are very active, but they lack:",
+   "hi": "विभज्योतक ऊतक (meristematic tissue) की कोशिकाएं अत्यधिक क्रियाशील होती हैं, लेकिन उनके पास ______ का अभाव होता है।"
+  },
+  "options": {
+   "en": [
+    "dense cytoplasm",
+    "vacuoles",
+    "thin cellulose walls",
+    "prominent nuclei"
+   ],
+   "hi": [
+    "बहुत अधिक कोशिकाद्रव्य",
+    "रसधानी",
+    "पतली कोशिका भित्ति",
+    "स्पष्ट केंद्रक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Meristematic cells have dense cytoplasm and prominent nuclei but lack vacuoles.",
+   "hi": "विभज्योतक कोशिकाओं में सघन कोशिकाद्रव्य और स्पष्ट केंद्रक होते हैं, परंतु रसधानियों का अभाव होता है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-27Shift2Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "A spherical mirror, whose reflecting surface faces towards the centre of the sphere, is called a ________.",
+   "hi": "एक गोलीय दर्पण, जिसका परावर्तक पृष्ठ गोले के केंद्र की ओर होता है, क्या कहलाता है?"
+  },
+  "options": {
+   "en": [
+    "concave mirror",
+    "plano-convex mirror",
+    "plane mirror",
+    "convex mirror"
+   ],
+   "hi": [
+    "अवतल दर्पण",
+    "समतल-उत्तल दर्पण",
+    "समतल दर्पण",
+    "उत्तल दर्पण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "A mirror whose reflecting surface curves inward, towards the centre of the sphere, is a concave mirror.",
+   "hi": "जिस दर्पण का परावर्तक पृष्ठ गोले के केंद्र की ओर धँसा हो, वह अवतल दर्पण है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift17.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "How many water molecules are present in plaster of Paris?",
+   "hi": "प्लास्टर ऑफ पेरिस (plaster of Paris) में जल के कितने अणु उपस्थित होते हैं?"
+  },
+  "options": {
+   "en": [
+    "One molecule of water",
+    "Zero molecules of water",
+    "Half molecules of water",
+    "Three molecules of water"
+   ],
+   "hi": [
+    "जल का एक अणु",
+    "जल का शून्य अणु",
+    "जल का आधा अणु",
+    "जल के तीन अणु"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Plaster of Paris is CaSO4·½H2O, so it contains half a molecule of water of crystallisation.",
+   "hi": "प्लास्टर ऑफ पेरिस CaSO4·½H2O है, अतः इसमें क्रिस्टलन जल का आधा अणु होता है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift21.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Select the correct option for liquid connective tissue.",
+   "hi": "तरल संयोजी ऊतक के लिए सही विकल्प का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Cartilage",
+    "Adipose connective tissue",
+    "Blood",
+    "Areolar connective tissue"
+   ],
+   "hi": [
+    "उपास्थि",
+    "वसामय संयोजी ऊतक",
+    "रक्त",
+    "एरिओलर संयोजी ऊतक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Blood is the liquid connective tissue; cartilage and adipose tissue are solid/semi-solid.",
+   "hi": "रक्त तरल संयोजी ऊतक है; उपास्थि और वसामय ऊतक ठोस/अर्ध-ठोस हैं।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-29Shift1Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "A motorcycle starting from rest attains a velocity of 30 $\\text{m s}^{-1}$ in 10 s. Assuming that the acceleration is uniform, find the distance travelled by the motorcycle to attain this velocity.",
+   "hi": "विराम अवस्था से आरंभ होने वाली एक मोटरसाइकिल 10 s (सेकंड) में 30 $\\text{m s}^{-1}$ का वेग प्राप्त कर लेती है। यह मानते हुए कि यदि त्वरण एकसमान है, तो इस वेग को प्राप्त करने के लिए मोटरसाइकिल द्वारा तय की गई दूरी ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "250 m",
+    "300 m",
+    "150 m",
+    "270 m"
+   ],
+   "hi": [
+    "250 m",
+    "300 m",
+    "150 m",
+    "270 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Average velocity = (0+30)/2 = 15 m/s; distance = 15×10 = 150 m.",
+   "hi": "औसत वेग 15 m/s है; दूरी = 15×10 = 150 m।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift11.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "The sodium or potassium salts of which acid are defined as soaps?",
+   "hi": "किस अम्ल के सोडियम या पोटेशियम लवण को साबुन के रूप में परिभाषित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Hydrochloric acid",
+    "Carboxylic acid",
+    "Sulphuric acid",
+    "Nitric acid"
+   ],
+   "hi": [
+    "हाइड्रोक्लोरिक अम्ल (Hydrochloric acid)",
+    "कार्बोक्सिलिक अम्ल (Carboxylic acid)",
+    "सल्फ्यूरिक अम्ल (Sulphuric acid)",
+    "नाइट्रिक अम्ल (Nitric acid)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Soaps are the sodium or potassium salts of long-chain carboxylic (fatty) acids.",
+   "hi": "साबुन लंबी श्रृंखला वाले कार्बोक्सिलिक (वसीय) अम्लों के सोडियम या पोटेशियम लवण होते हैं।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "In which of the following organisms can individuals change sex, indicating that sex is NOT genetically determined?",
+   "hi": "निम्नलिखित में से कौन-सा प्राणी अपना लिंग परिवर्तन कर सकता है, जो यह दर्शाता है कि लिंग आनुवांशिक रूप से निर्धारित नहीं होता है?"
+  },
+  "options": {
+   "en": [
+    "Ostriches",
+    "Lizards",
+    "Frogs",
+    "Snails"
+   ],
+   "hi": [
+    "शुतुरमुर्ग",
+    "छिपकलियां",
+    "मेंढक",
+    "घोंघे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "In snails, individuals can change sex, showing sex is not purely genetically determined.",
+   "hi": "घोंघों में व्यक्ति लिंग बदल सकते हैं, जिससे पता चलता है कि लिंग केवल आनुवंशिक रूप से निर्धारित नहीं होता।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift6.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "The distance from the focus point of a mirror to the pole is known as:",
+   "hi": "दर्पण के फोकस बिंदु से ध्रुव तक की दूरी को क्या कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "centre of curvature",
+    "radius of curvature",
+    "aperture",
+    "focal length"
+   ],
+   "hi": [
+    "वक्रता केंद्र (centre of curvature)",
+    "वक्रता त्रिज्या (radius of curvature)",
+    "द्वारक (aperture)",
+    "फोकल लम्बाई (focal length)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "The distance from the pole of a mirror to its principal focus is the focal length.",
+   "hi": "दर्पण के ध्रुव से मुख्य फोकस तक की दूरी फोकस दूरी कहलाती है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Which of the following is the correct statement about colloidal solutions?",
+   "hi": "कोलाइडल विलयन के बारे में निम्नलिखित में से कौन-सा कथन सही है?"
+  },
+  "options": {
+   "en": [
+    "The size of particles of the colloid is not too small.",
+    "A colloidal solution is a homogeneous mixture.",
+    "Colloids do not scatter a beam of light passing through them and make its path visible.",
+    "The components of a colloidal solution are the dispersed phase and the dispersion medium."
+   ],
+   "hi": [
+    "कोलाइडी कणों का आकार बहुत छोटा नहीं होता है।",
+    "कोलाइडल विलयन एक समांगी मिश्रण होता है।",
+    "कोलाइडल विलयन के कण, इनसे गुजर रही प्रकाश की किरण को फैलाते नहीं हैं और उसके मार्ग को दृश्य बनाते हैं।",
+    "कोलाइडल विलयन के अवयव परिक्षिप्त प्रावस्था और परिक्षेपण माध्यम हैं।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "A colloid is a heterogeneous mixture of a dispersed phase in a dispersion medium and it scatters light (Tyndall effect).",
+   "hi": "कोलॉइड परिक्षिप्त प्रावस्था और परिक्षेपण माध्यम का विषमांगी मिश्रण है और प्रकाश प्रकीर्णित करता है (टिंडल प्रभाव)।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-29Shift2Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "In which of the following life processes is the creation of a DNA copy, a basic event?",
+   "hi": "निम्नलिखित में से किस जीवन प्रक्रिया में डीएनए (DNA) प्रतिलिपि का निर्माण एक आधारभूत घटना है?"
+  },
+  "options": {
+   "en": [
+    "Excretion",
+    "Respiration",
+    "Reproduction",
+    "Circulation"
+   ],
+   "hi": [
+    "मलोत्सर्जन",
+    "श्वसन",
+    "प्रजनन",
+    "परिसंचरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Creating a copy of DNA is a basic event in reproduction, so traits pass to the next generation.",
+   "hi": "DNA की प्रति बनाना प्रजनन की मूल घटना है, जिससे लक्षण अगली पीढ़ी में जाते हैं।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift6.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "If 400 J of heat is produced each second in a 4 Ω resistance, then the current flowing across the resistor is:",
+   "hi": "यदि 4 Ω प्रतिरोध में प्रत्येक सेकंड 400 J ऊष्मा उत्पन्न होती है, तो प्रतिरोधक में प्रवाहित धारा कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "10 A",
+    "20 A",
+    "40 A",
+    "30 A"
+   ],
+   "hi": [
+    "10 A",
+    "20 A",
+    "40 A",
+    "30 A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Heat per second H=I²R, so 400=I²×4, I²=100 and I=10 A.",
+   "hi": "प्रति सेकंड ऊष्मा H=I²R है, अतः 400=I²×4 से I=10 A।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift10.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "During the decomposition reaction of lead nitrate, the observed brown colour fumes are of which gas?",
+   "hi": "लेड नाइट्रेट की अपघटन अभिक्रिया के दौरान भूरे रंग का धुंआ किस गैस का होता है?"
+  },
+  "options": {
+   "en": [
+    "Nitrogen gas",
+    "Hydrogen gas",
+    "Nitrogen dioxide gas",
+    "Ozone gas"
+   ],
+   "hi": [
+    "नाइट्रोजन गैस",
+    "हाइड्रोजन गैस",
+    "नाइट्रोजन डाइऑक्साइड गैस",
+    "ओजोन गैस"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Lead nitrate decomposes on heating giving brown nitrogen dioxide (NO2) fumes.",
+   "hi": "लेड नाइट्रेट गर्म करने पर अपघटित होकर भूरे रंग की नाइट्रोजन डाइऑक्साइड (NO2) गैस देता है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift10.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Which sexually transmitted diseases are caused by a viruses?",
+   "hi": "निम्नलिखित में से कौन-से यौन संचारित रोग वायरस के कारण होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Warts and Gonorrhoea",
+    "Gonorrhoea and Syphilis",
+    "Syphilis and AIDS",
+    "Warts and AIDS"
+   ],
+   "hi": [
+    "मस्से और सूजाक",
+    "सूजाक और सिफिलिस",
+    "सिफिलिस और एड्स",
+    "मस्से और एड्स"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Genital warts (HPV) and AIDS (HIV) are viral; gonorrhoea and syphilis are bacterial.",
+   "hi": "मस्से (HPV) और एड्स (HIV) वायरसजनित हैं; सूजाक और सिफिलिस जीवाणुजनित हैं।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-26Shift2Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "Uniform circular motion is described by which of the following examples?",
+   "hi": "निम्नलिखित में से किस उदाहरण द्वारा एकसमान वृत्तीय गति का वर्णन किया गया है?"
+  },
+  "options": {
+   "en": [
+    "A rain drop falling from the sky",
+    "A car moving on a straight road",
+    "A monkey jumping from one tree to another",
+    "motion of clock hands"
+   ],
+   "hi": [
+    "आसमान से गिरती हुई बारिश की एक बूंद",
+    "सीधी सड़क पर गतिमान एक कार",
+    "एक पेड़ से दूसरे पेड़ पर कूदता हुआ एक बंदर",
+    "घड़ी की सुइयों की गति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Clock hands move in a circle at constant speed, so this is uniform circular motion.",
+   "hi": "घड़ी की सुइयाँ नियत चाल से वृत्त में घूमती हैं, अतः यह एकसमान वृत्तीय गति है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-29Shift2Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "The atomic number of phosphorus atom is:",
+   "hi": "फॉस्फोरस परमाणु की परमाणु संख्या क्या है?"
+  },
+  "options": {
+   "en": [
+    "15",
+    "16",
+    "17",
+    "14"
+   ],
+   "hi": [
+    "15",
+    "16",
+    "17",
+    "14"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Phosphorus has 15 protons, so its atomic number is 15.",
+   "hi": "फॉस्फोरस में 15 प्रोटॉन होते हैं, अतः उसकी परमाणु संख्या 15 है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift3.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Cranial nerves arising from the brain and spinal nerves arising from the spinal cord together constitute the:",
+   "hi": "मस्तिष्क से निकलने वाली कपाल तंत्रिकाएं और मेरुरज्जु से निकलने वाली मेरु तंत्रिकाएं मिलकर किसका निर्माण करती हैं?"
+  },
+  "options": {
+   "en": [
+    "autonomic nervous system",
+    "central nervous system",
+    "peripheral nervous system",
+    "endocrine system"
+   ],
+   "hi": [
+    "स्वायत्त तंत्रिका तंत्र (autonomic nervous system)",
+    "केंद्रीय तंत्रिका तंत्र (central nervous system)",
+    "परिधीय तंत्रिका तंत्र (peripheral nervous system)",
+    "अंतःस्रावी तंत्र (endocrine system)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Cranial and spinal nerves together form the peripheral nervous system.",
+   "hi": "कपाल और मेरु तंत्रिकाएँ मिलकर परिधीय तंत्रिका तंत्र बनाती हैं।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift17.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "What can be formed by a coil of many circular turns of insulated copper wire wrapped closely in the shape of a cylinder?",
+   "hi": "पास-पास सटाकर लिपटे विद्युतरोधी तांबे के तार की बेलन की आकृति की अनेक फेरों वाली कुंडली से क्या बनाया जा सकता है?"
+  },
+  "options": {
+   "en": [
+    "Circular coil",
+    "Solenoid",
+    "Straight conductor",
+    "Toroid"
+   ],
+   "hi": [
+    "वृत्ताकार कुंडली (Circular coil)",
+    "परिनालिका (Solenoid)",
+    "सीधा चालक (Straight conductor)",
+    "टोरॉयड (Toroid)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Many circular turns of insulated copper wire wound as a cylinder form a solenoid.",
+   "hi": "बेलन के आकार में लपेटी गई विद्युतरोधी ताँबे के तार की अनेक वृत्ताकार कुंडलियाँ परिनालिका बनाती हैं।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-29Shift2Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "Suresh spends 30% of his income on petrol, $\\frac{1}{4}$ of the remaining income on house rent, and the balance on food. If he spends ₹300 on petrol, then what is his expenditure on house rent?",
+   "hi": "सुरेश अपनी आय का 30% पेट्रोल पर, शेष आय का $\\frac{1}{4}$ घर के किराए पर और शेष भोजन पर खर्च करता है। यदि वह पेट्रोल पर ₹300 खर्च करता है, तो घर के किराए पर उसका खर्च क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹525",
+    "₹1,000",
+    "₹675",
+    "₹175"
+   ],
+   "hi": [
+    "₹525",
+    "₹1,000",
+    "₹675",
+    "₹175"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "30% of income = ₹300, so income = ₹1,000. Remaining ₹700; house rent = 1/4 of 700 = ₹175.",
+   "hi": "आय का 30% = ₹300, अतः आय ₹1,000; शेष ₹700 का 1/4 = ₹175 मकान किराया।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift13.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Distance-Train-Boat",
+  "subtopic": "Time-Distance-Train-Boat",
+  "chapter": "Time-Distance-Train-Boat",
+  "question": {
+   "en": "Two trains of equal lengths cross a stationary pole in 12 seconds and 16 seconds, respectively. How long will it take for the trains to cross each other when running in opposite directions? (Write your answer rounded off to two decimal places.)",
+   "hi": "समान लंबाई की दो ट्रेनें एक स्थिर खंभे को क्रमशः 12 सेकंड और 16 सेकंड में पार करती हैं। विपरीत दिशाओं में चलते हुए दोनों ट्रेनों को एक-दूसरे को पार करने में कितना समय लगेगा? (अपने उत्तर को दशमलव के दो स्थानों तक पूर्णांकित कीजिए।)"
+  },
+  "options": {
+   "en": [
+    "14.53 seconds",
+    "15.43 seconds",
+    "12.61 seconds",
+    "13.71 seconds"
+   ],
+   "hi": [
+    "14.53 सेकंड",
+    "15.43 सेकंड",
+    "12.61 सेकंड",
+    "13.71 सेकंड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "For equal length L, speeds are L/12 and L/16. Crossing time = 2L/(L/12+L/16) = 13.71 seconds.",
+   "hi": "समान लंबाई L के लिए चालें L/12 और L/16 हैं। पार करने का समय = 2L/(L/12+L/16) = 13.71 सेकंड।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift22.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number-BODMAS-Fraction",
+  "subtopic": "Number-BODMAS-Fraction",
+  "chapter": "Number-BODMAS-Fraction",
+  "question": {
+   "en": "The smallest 3-digit natural number that is completely divisible by 8 and 12 is:",
+   "hi": "तीन अंकों की वह सबसे छोटी प्राकृत संख्या कौन-सी है, जो 8 और 12 से पूर्णतः विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "124",
+    "120",
+    "108",
+    "144"
+   ],
+   "hi": [
+    "124",
+    "120",
+    "108",
+    "144"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "LCM of 8 and 12 is 24; the smallest 3-digit multiple of 24 is 120.",
+   "hi": "8 और 12 का LCM 24 है; 24 का सबसे छोटा तीन-अंकीय गुणज 120 है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift4.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Work-Pipes",
+  "subtopic": "Time-Work-Pipes",
+  "chapter": "Time-Work-Pipes",
+  "question": {
+   "en": "Rahul can do a piece of work in 20 days whereas Rohan can do the same work in 30 days. Both started the work together and worked for 6 days with full efficiency, and in the next 6 days with half of their efficiencies. In how many days will the remaining work be finished if both work with their full efficiencies for the remaining period?",
+   "hi": "राहुल एक काम को 20 दिनों में कर सकता है जबकि रोहन उसी काम को 30 दिनों में कर सकता है। दोनों ने साथ मिलकर काम शुरू किया और 6 दिनों तक पूरी कुशलता के साथ काम किया, और अगले 6 दिनों में अपनी आधी कुशलता के साथ काम किया। यदि शेष अवधि के लिए दोनों अपनी पूरी कुशलता के साथ काम करते हैं तो शेष काम पूरा होने में कितने दिन लगेंगे?"
+  },
+  "options": {
+   "en": [
+    "5 days",
+    "3 days",
+    "7 days",
+    "10 days"
+   ],
+   "hi": [
+    "5 दिन",
+    "3 दिन",
+    "7 दिन",
+    "10 दिन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Together rate = 1/20+1/30 = 1/12. Work done = 6/12 + 6/24 = 3/4. Remaining 1/4 at rate 1/12 takes 3 days.",
+   "hi": "संयुक्त दर 1/12 है। किया गया काम = 6/12+6/24 = 3/4; शेष 1/4 काम में 3 दिन लगेंगे।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift13.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "LCM-HCF",
+  "subtopic": "LCM-HCF",
+  "chapter": "LCM-HCF",
+  "question": {
+   "en": "The sum of two numbers is 52 and their LCM is 627. The two numbers are:",
+   "hi": "दो संख्याओं का योगफल 52 है और उनका लघुत्तम समापवर्त्य (LCM) 627 है। वे दोनों संख्याएं ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "12, 40",
+    "17, 35",
+    "19, 33",
+    "24, 28"
+   ],
+   "hi": [
+    "12, 40",
+    "17, 35",
+    "19, 33",
+    "24, 28"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "19+33=52 and LCM(19,33)=627, so the numbers are 19 and 33.",
+   "hi": "19+33=52 और LCM(19,33)=627, अतः संख्याएँ 19 और 33 हैं।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift31.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "SI-CI",
+  "subtopic": "SI-CI",
+  "chapter": "SI-CI",
+  "question": {
+   "en": "A man invests 1/3 of his income at 7% simple interest, 1/4 of his income at 8% simple interest and the remainder at 10% simple interest. If his total interest for 1 year is ₹561, then his income is:",
+   "hi": "एक व्यक्ति अपनी आय का 1/3 भाग 7% साधारण ब्याज पर, 1/4 भाग 8% साधारण ब्याज पर और शेष 10% साधारण ब्याज पर निवेश करता है। यदि 1 वर्ष का उसका कुल ब्याज ₹561 है, तो उसकी आय है:"
+  },
+  "options": {
+   "en": [
+    "₹4500",
+    "₹6600",
+    "₹7500",
+    "₹3000"
+   ],
+   "hi": [
+    "₹4500",
+    "₹6600",
+    "₹7500",
+    "₹3000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Interest rate on income = (1/3×7)+(1/4×8)+(5/12×10) = 8.5%. Income = 561/0.085 = ₹6,600.",
+   "hi": "आय पर ब्याज दर 8.5% है। आय = 561/0.085 = ₹6,600।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-25Shift3Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average-Age-Clock-Calendar",
+  "subtopic": "Average-Age-Clock-Calendar",
+  "chapter": "Average-Age-Clock-Calendar",
+  "question": {
+   "en": "The average weight (in kg) of a family of five members whose weights are 40 kg, 49 kg, 56 kg, 74 kg and 36 kg is:",
+   "hi": "पांच सदस्यों वाले उस परिवार का औसत वजन (kg में) कितना है, जिनका वजन 40 kg, 49 kg, 56 kg, 74 kg और 36 kg है?"
+  },
+  "options": {
+   "en": [
+    "53",
+    "52",
+    "50",
+    "51"
+   ],
+   "hi": [
+    "53",
+    "52",
+    "50",
+    "51"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Sum = 40+49+56+74+36 = 255; average = 255/5 = 51 kg.",
+   "hi": "योग = 255; औसत = 255/5 = 51 kg।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift9.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry-Trig",
+  "subtopic": "Geometry-Trig",
+  "chapter": "Geometry-Trig",
+  "question": {
+   "en": "Simplify: $\\frac{(\\tan A - \\cot B)}{(\\tan B - \\cot A)}$",
+   "hi": "$\\frac{(\\tan A - \\cot B)}{(\\tan B - \\cot A)}$ को सरल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\tan B \\cot A$",
+    "$\\tan A \\cot B$",
+    "$\\sin B \\cos A$",
+    "$\\sin A \\cos B$"
+   ],
+   "hi": [
+    "$\\tan B \\cot A$",
+    "$\\tan A \\cot B$",
+    "$\\sin B \\cos A$",
+    "$\\sin A \\cos B$"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Writing cot B=1/tan B and cot A=1/tan A, the fraction simplifies to tan A / tan B = tan A cot B.",
+   "hi": "cot B=1/tan B और cot A=1/tan A रखने पर भिन्न tan A cot B में सरल हो जाती है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift28.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration",
+  "subtopic": "Mensuration",
+  "chapter": "Mensuration",
+  "question": {
+   "en": "The volume of a cylinder is 5500 m³. Find its diameter of base if the height of the cylinder is 70 m. [Use π = 22/7]",
+   "hi": "एक बेलन का आयतन 5500 m³ है। यदि बेलन 70 m ऊंचा है तो इसके आधार का व्यास ज्ञात कीजिए। [π = 22/7 का प्रयोग करें]"
+  },
+  "options": {
+   "en": [
+    "12 m",
+    "8 m",
+    "10 m",
+    "5 m"
+   ],
+   "hi": [
+    "12 m",
+    "8 m",
+    "10 m",
+    "5 m"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "πr²h=5500 with π=22/7 and h=70 gives r²=25, r=5 m, so diameter = 10 m.",
+   "hi": "πr²h=5500 से r²=25, r=5 m, अतः व्यास 10 m है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-28Shift1Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra",
+  "subtopic": "Algebra",
+  "chapter": "Algebra",
+  "question": {
+   "en": "The present age of Person A is 5 years more than twice the age of Person B. If Person B is 15 years old, what is the present age (in years) of Person A?",
+   "hi": "व्यक्ति A की वर्तमान आयु, व्यक्ति B की आयु के दोगुने से 5 वर्ष अधिक है। यदि व्यक्ति B की आयु 15 वर्ष है, तो व्यक्ति A की वर्तमान आयु (वर्ष में) कितनी है?"
+  },
+  "options": {
+   "en": [
+    "35",
+    "34",
+    "32",
+    "33"
+   ],
+   "hi": [
+    "35",
+    "34",
+    "32",
+    "33"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "A = 2×15+5 = 35 years.",
+   "hi": "A की आयु = 2×15+5 = 35 वर्ष।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift5.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "DI/Table",
+  "subtopic": "DI/Table",
+  "chapter": "DI/Table",
+  "question": {
+   "en": "Study the table given below and answer the question. The table shows the sale and profits of Company X.\nYear | Sale (in cr) | Profits (in cr)\n2019 | 20 | 2\n2020 | 25 | 4\n2021 | 30 | 6\n2022 | 32 | 6.5\n2023 | 34 | 7\nWhat were the profits as a percentage of sale in 2021?",
+   "hi": "नीचे दी गई तालिका का अध्ययन कीजिए और प्रश्न का उत्तर दीजिए। तालिका में कंपनी X की बिक्री और लाभ को दर्शाया गया है।\nYear | Sale (in cr) | Profits (in cr)\n2019 | 20 | 2\n2020 | 25 | 4\n2021 | 30 | 6\n2022 | 32 | 6.5\n2023 | 34 | 7\nसंदर्भ: Year – वर्ष, Sale (in cr) – बिक्री (करोड़ों में), Profits (in cr) – लाभ (करोड़ों में)\n2021 में बिक्री के प्रतिशत के रूप में लाभ कितना था?"
+  },
+  "options": {
+   "en": [
+    "20%",
+    "25%",
+    "15%",
+    "10%"
+   ],
+   "hi": [
+    "20%",
+    "25%",
+    "15%",
+    "10%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "In 2021, profit/sale = 6/30 × 100 = 20%.",
+   "hi": "2021 में लाभ/बिक्री = 6/30 × 100 = 20%।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift17.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "Pallavi bought a toy for ₹578, decorated it at a cost of ₹14 and sold the toy for ₹476. Find the loss or profit percentage.",
+   "hi": "पल्लवी ने एक खिलौना ₹578 में खरीदा, उसे ₹14 की लागत से सजाया और खिलौने को ₹476 में बेच दिया। हानि या लाभ प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "$\\frac{735}{37}$% profit",
+    "725% loss",
+    "$\\frac{725}{37}$% profit",
+    "$\\frac{725}{37}$% loss"
+   ],
+   "hi": [
+    "$\\frac{735}{37}\\%$ लाभ",
+    "725% हानि",
+    "$\\frac{725}{37}$% लाभ",
+    "$\\frac{725}{37}\\%$ हानि"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Cost price = 578+14 = ₹592; loss = 592−476 = ₹116; loss% = 116/592×100 = 725/37% loss.",
+   "hi": "क्रय मूल्य = 578+14 = ₹592; हानि = ₹116; हानि% = 116/592×100 = 725/37% हानि।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift36.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Distance-Train-Boat",
+  "subtopic": "Time-Distance-Train-Boat",
+  "chapter": "Time-Distance-Train-Boat",
+  "question": {
+   "en": "Yash travels 252 km at 63 km/hr, the next 891 km at 99 km/hr and the next 183 km at 61 km/hr. What is his average speed (in km/hr) for the whole journey? (Round off your answer to two decimal places)",
+   "hi": "यश, 252 km की यात्रा 63 km/hr की चाल से करता है, अगली 891 km की यात्रा 99 km/h की चाल से करता है तथा उससे अगली 183 km की यात्रा 61 km/h की चाल से करता है। संपूर्ण यात्रा में उसकी औसत चाल (km/hr में) ज्ञात कीजिए। (अपने उत्तर को दशमलव के दो स्थानों तक पूर्णांकित कीजिए)"
+  },
+  "options": {
+   "en": [
+    "88.59",
+    "84.55",
+    "79.83",
+    "82.88"
+   ],
+   "hi": [
+    "88.59",
+    "84.55",
+    "79.83",
+    "82.88"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Times are 252/63=4 h, 891/99=9 h and 183/61=3 h. Average speed = 1326/16 = 82.88 km/hr.",
+   "hi": "समय क्रमशः 4, 9 और 3 घंटे हैं। औसत चाल = 1326/16 = 82.88 km/hr।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift9.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number-BODMAS-Fraction",
+  "subtopic": "Number-BODMAS-Fraction",
+  "chapter": "Number-BODMAS-Fraction",
+  "question": {
+   "en": "Simplify: 0.375 + 3/8 − 0.125",
+   "hi": "0.375 + 3/8 − 0.125 को सरल कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.75",
+    "0.875",
+    "0.5",
+    "0.625"
+   ],
+   "hi": [
+    "0.75",
+    "0.875",
+    "0.5",
+    "0.625"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "0.375 + 0.375 − 0.125 = 0.625.",
+   "hi": "0.375 + 0.375 − 0.125 = 0.625।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift31.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Work-Pipes",
+  "subtopic": "Time-Work-Pipes",
+  "chapter": "Time-Work-Pipes",
+  "question": {
+   "en": "Pipe A can fill a tank in 17 hours, pipe B can fill the same tank in 24 hours and pipe C can fill the same tank in 18 hours. The time taken by them to fill the same tank if they operate together is::",
+   "hi": "पाइप A किसी टैंक को 17 घंटे में भर सकता है, पाइप B उसी टैंक को 24 घंटे में भर सकता है और पाइप C उसी टैंक को 18 घंटे में भर सकता है। जब तीनों पाइप एक-साथ चालू कर दिए जाते हैं, तो टैंक को भरने में कितना समय लगेगा?"
+  },
+  "options": {
+   "en": [
+    "$6\\frac{78}{191}$ hours",
+    "$16\\frac{78}{191}$ hours",
+    "$13\\frac{78}{191}$ hours",
+    "$10\\frac{78}{191}$ hours"
+   ],
+   "hi": [
+    "$6\\frac{78}{191}$ घंटे",
+    "$16\\frac{78}{191}$ घंटे",
+    "$13\\frac{78}{191}$ घंटे",
+    "$10\\frac{78}{191}$ घंटे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Combined rate = 1/17+1/24+1/18 = 191/1224 tank/hour, so time = 1224/191 = 6 78/191 hours.",
+   "hi": "संयुक्त दर = 1/17+1/24+1/18 = 191/1224 टैंक/घंटा, अतः समय = 6 78/191 घंटे।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift49.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "LCM-HCF",
+  "subtopic": "LCM-HCF",
+  "chapter": "LCM-HCF",
+  "question": {
+   "en": "The LCM of the numbers 3, 77 and 33 is:",
+   "hi": "संख्याएँ 3, 77 और 33 का LCM ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "462",
+    "231",
+    "77",
+    "242"
+   ],
+   "hi": [
+    "462",
+    "231",
+    "77",
+    "242"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "3=3, 77=7×11 and 33=3×11, so LCM = 3×7×11 = 231.",
+   "hi": "3=3, 77=7×11, 33=3×11, अतः LCM = 3×7×11 = 231।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt2_shift1.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "SI-CI",
+  "subtopic": "SI-CI",
+  "chapter": "SI-CI",
+  "question": {
+   "en": "A person invested ₹56,000 at a rate of 12% per annum simple interest for 3 years. Find the amount (in ₹) he will receive after 3 years.",
+   "hi": "एक व्यक्ति ने 3 वर्षों के लिए 12% वार्षिक साधारण ब्याज की दर से ₹56,000 का निवेश किया। 3 वर्षों के बाद उसे प्राप्त होने वाली राशि (₹ में) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "76,160",
+    "75,160",
+    "78,160",
+    "77,160"
+   ],
+   "hi": [
+    "76,160",
+    "75,160",
+    "78,160",
+    "77,160"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "SI = 56,000×12×3/100 = ₹20,160; amount = 56,000+20,160 = ₹76,160.",
+   "hi": "साधारण ब्याज = ₹20,160; राशि = 56,000+20,160 = ₹76,160।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift9Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average-Age-Clock-Calendar",
+  "subtopic": "Average-Age-Clock-Calendar",
+  "chapter": "Average-Age-Clock-Calendar",
+  "question": {
+   "en": "The average of first 165 even numbers is",
+   "hi": "प्रथम 165 सम संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "165.5",
+    "166.5",
+    "166",
+    "167"
+   ],
+   "hi": [
+    "165.5",
+    "166.5",
+    "166",
+    "167"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Average of first n even numbers is n+1; for n=165 it is 166.",
+   "hi": "प्रथम n सम संख्याओं का औसत n+1 होता है; n=165 पर औसत 166 है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift33.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry-Trig",
+  "subtopic": "Geometry-Trig",
+  "chapter": "Geometry-Trig",
+  "question": {
+   "en": "The value of $\\frac{\\sin^2 48^\\circ + \\sin^2 42^\\circ}{\\tan^2 40^\\circ - \\operatorname{cosec}^2 50^\\circ}$ is:",
+   "hi": "$\\frac{\\sin^2 48^\\circ + \\sin^2 42^\\circ}{\\tan^2 40^\\circ - \\operatorname{cosec}^2 50^\\circ}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "0",
+    "-1"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "0",
+    "-1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Numerator = sin²48°+cos²48° = 1. Denominator = tan²40°−sec²40° = −1. Value = −1.",
+   "hi": "अंश = 1 और हर = tan²40°−sec²40° = −1, अतः मान −1 है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift18.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration",
+  "subtopic": "Mensuration",
+  "chapter": "Mensuration",
+  "question": {
+   "en": "Find the surface area of a cube, whose each side measures 9 cm.",
+   "hi": "उस घन का पृष्ठीय क्षेत्रफल ज्ञात कीजिए जिसकी प्रत्येक भुजा की माप 9 cm है।"
+  },
+  "options": {
+   "en": [
+    "729 cm2",
+    "324 cm2",
+    "486 cm2",
+    "364 cm2"
+   ],
+   "hi": [
+    "729 cm2",
+    "324 cm2",
+    "486 cm2",
+    "364 cm2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Surface area of cube = 6×9² = 486 cm².",
+   "hi": "घन का पृष्ठीय क्षेत्रफल = 6×9² = 486 cm²।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift48.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra",
+  "subtopic": "Algebra",
+  "chapter": "Algebra",
+  "question": {
+   "en": "If the third proportional of 9 and 51 be x, then what is the value of x?",
+   "hi": "यदि 9 और 51 का तृतीयानुपाती x हो, तो x का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "289",
+    "291",
+    "288",
+    "287"
+   ],
+   "hi": [
+    "289",
+    "291",
+    "288",
+    "287"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Third proportional x satisfies 9:51 = 51:x, so x = 51²/9 = 289.",
+   "hi": "तृतीयानुपाती के लिए 9:51 = 51:x, अतः x = 51²/9 = 289।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift35.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "The income of Raman is ₹80,200. He saves 7.5% of his income. If his income increases by 34% and expenditure increases by 40%, then his savings will:",
+   "hi": "रमन की आय ₹80,200 है। वह अपनी आय के 7.5% की बचत करता है। यदि उसकी आय में 34% की वृद्धि होती है और खर्च में 40% की वृद्धि होती है, तो उसकी बचत में ___________________ होगी।"
+  },
+  "options": {
+   "en": [
+    "decrease by ₹2,404",
+    "increase by ₹2,404",
+    "increase by ₹2,403",
+    "decrease by ₹2,406"
+   ],
+   "hi": [
+    "₹2,404 की कमी",
+    "₹2,404 की वृद्धि",
+    "₹2,403 की वृद्धि",
+    "₹2,406 की कमी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Initial savings = 7.5% of 80,200 = ₹6,015. New income ₹1,07,468 and new expenditure ₹1,03,859 give savings ₹3,609, a decrease of ₹2,406.",
+   "hi": "प्रारंभिक बचत ₹6,015; नई आय ₹1,07,468 और नया व्यय ₹1,03,859 होने से बचत ₹3,609 रहती है, अर्थात ₹2,406 की कमी।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift42.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Distance-Train-Boat",
+  "subtopic": "Time-Distance-Train-Boat",
+  "chapter": "Time-Distance-Train-Boat",
+  "question": {
+   "en": "A man driving a car at a speed of 48 km/hr crosses a bridge in 4.6 minutes. Find the length of the bridge.",
+   "hi": "एक व्यक्ति 48 km/hr की चाल से कार चलाकर एक पुल को 4.6 मिनट में पार करता है। पुल की लंबाई ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "2.75 km",
+    "4.35 km",
+    "3.92 km",
+    "3.68 km"
+   ],
+   "hi": [
+    "2.75 km",
+    "4.35 km",
+    "3.92 km",
+    "3.68 km"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Distance = 48 × 4.6/60 = 3.68 km.",
+   "hi": "दूरी = 48 × 4.6/60 = 3.68 km।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift48.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number-BODMAS-Fraction",
+  "subtopic": "Number-BODMAS-Fraction",
+  "chapter": "Number-BODMAS-Fraction",
+  "question": {
+   "en": "Which of the following numbers is divisible by 24?",
+   "hi": "निम्नलिखित में से कौन-सी संख्या 24 से विभाज्य है?"
+  },
+  "options": {
+   "en": [
+    "73,40,390",
+    "79,91,987",
+    "68,30,908",
+    "71,32,968"
+   ],
+   "hi": [
+    "73,40,390",
+    "79,91,987",
+    "68,30,908",
+    "71,32,968"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "71,32,968 is divisible by 3 and by 8, hence by 24; the other options fail one of these tests.",
+   "hi": "71,32,968, 3 और 8 दोनों से विभाज्य है, अतः 24 से विभाज्य है; अन्य विकल्प असफल होते हैं।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift32.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Work-Pipes",
+  "subtopic": "Time-Work-Pipes",
+  "chapter": "Time-Work-Pipes",
+  "question": {
+   "en": "A can complete a piece of work in 20 days and B can do the same work in 15 days. B worked alone for 6 days and left. In how many days can A complete the remaining work alone?",
+   "hi": "A एक कार्य को 20 दिन में पूरा कर सकता है और B उसी कार्य को 15 दिन में पूरा कर सकता है। B ने अकेले 6 दिन कार्य किया और चला गया। A अकेले शेष कार्य को कितने दिन में पूरा कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "12",
+    "10 1/2",
+    "16"
+   ],
+   "hi": [
+    "10",
+    "12",
+    "10 1/2",
+    "16"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "B does 6/15 = 2/5 of work; remaining 3/5. A needs (3/5)×20 = 12 days.",
+   "hi": "B कार्य का 6/15 = 2/5 करता है; शेष 3/5। A को (3/5)×20 = 12 दिन लगेंगे।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-28Shift1Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "The ratio of milk to water in 10 litres of a mixture is 3 : 2. The quantity of water in the mixture is:",
+   "hi": "10 लीटर के एक मिश्रण में दूध और पानी का अनुपात 3 : 2 है। मिश्रण में पानी की मात्रा ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "6 litres",
+    "4 litres",
+    "5 litres",
+    "10 litres"
+   ],
+   "hi": [
+    "6 लीटर",
+    "4 लीटर",
+    "5 लीटर",
+    "10 लीटर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Water = 2/(3+2) × 10 = 4 litres.",
+   "hi": "पानी = 2/(3+2) × 10 = 4 लीटर।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift5.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "Select the triad that follows the same pattern as the one followed by the two triads given below. Both triads follow the same pattern. KF - MH - NP MH - OJ - PR",
+   "hi": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। KF - MH - NP MH - OJ - PR"
+  },
+  "options": {
+   "en": [
+    "QL - SN - TV",
+    "QL - SN - TU",
+    "RL - SM - TU",
+    "RL - SN - TU"
+   ],
+   "hi": [
+    "QL - SN - TV",
+    "QL - SN - TU",
+    "RL - SM - TU",
+    "RL - SN - TU"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Each step adds +2 to the first letter and +2 to the second: KF→MH→NP. Hence QL→SN→TV.",
+   "hi": "प्रत्येक चरण में दोनों अक्षरों में +2 होता है: KF→MH→NP, अतः QL→SN→TV।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift17.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "Refer to the following number and symbol series and answer the question that follows. Counting to be done from left to right only. (Left) 5 3 % 4 6 & 8 $ 7 * Ω 9 # 1 2 & @ £ (Right) How many such symbols are there, each of which is immediately preceded by a symbol and also immediately followed by a symbol?",
+   "hi": "निम्नलिखित संख्याओं और प्रतीकों की श्रृंखला को देखिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। संख्याओं और प्रतीकों की गिनती केवल बाएं से दाएं ही की जानी चाहिए। (बाएं) 5 3 % 4 6 & 8 $ 7 * Ω 9 # 1 2 & @ £ (दाएं) उपरोक्त श्रृंखला में ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक प्रतीक है और ठीक बाद भी एक प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "Zero",
+    "One",
+    "More than two",
+    "Two"
+   ],
+   "hi": [
+    "शून्य",
+    "एक",
+    "दो से अधिक",
+    "दो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Only one symbol has a symbol immediately before and after it in the series.",
+   "hi": "शृंखला में केवल एक प्रतीक ऐसा है जिसके ठीक पहले और ठीक बाद दोनों प्रतीक हैं।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-28Shift3Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Math Operations",
+  "subtopic": "Math Operations",
+  "chapter": "Math Operations",
+  "question": {
+   "en": "What will come in place of the question mark (?) in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged? 42 + 75 × 3−11 ÷ 3 = ?",
+   "hi": "यदि ‘+’ और ‘−’ को परस्पर बदल दिया जाए तथा ‘×’ और ‘÷’ को परस्पर बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? 42 + 75 × 3 − 11 ÷ 3 = ?"
+  },
+  "options": {
+   "en": [
+    "23",
+    "50",
+    "43",
+    "32"
+   ],
+   "hi": [
+    "23",
+    "50",
+    "43",
+    "32"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "After interchange: 42 − 75 ÷ 3 + 11 × 3 = 42 − 25 + 33 = 50.",
+   "hi": "बदलाव के बाद: 42 − 75 ÷ 3 + 11 × 3 = 50।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift18.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating/Ranking",
+  "subtopic": "Seating/Ranking",
+  "chapter": "Seating/Ranking",
+  "question": {
+   "en": "Seven boxes A, B, C, D, E, F and G are kept one over the other but not necessarily in the same order. D is kept immediately above A. G is kept immediately above B. Only E is kept above C. Only two boxes are kept above D. G is not kept at the third position from the bottom. How many boxes are kept above G?",
+   "hi": "सात डिब्बे A, B, C, D, E, F और G एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं कि इसी क्रम में हों। D को A के ठीक ऊपर रखा गया है। G को B के ठीक ऊपर रखा गया है। के वल E को C के ऊपर रखा गया है। D के ऊपर के वल दो डिब्बे रखे गए हैं। G को नीचे से तीसरे स्थान पर नहीं रखा गया है। G के ऊपर कितने डिब्बे रखे गए हैं?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "4",
+    "3",
+    "5"
+   ],
+   "hi": [
+    "2",
+    "4",
+    "3",
+    "5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Top to bottom the order is E, C, D, A, F, G, B, so 5 boxes are above G.",
+   "hi": "ऊपर से नीचे क्रम E, C, D, A, F, G, B है, अतः G के ऊपर 5 डिब्बे हैं।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift40.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation/Direction",
+  "subtopic": "Blood Relation/Direction",
+  "chapter": "Blood Relation/Direction",
+  "question": {
+   "en": "T is the daughter of A. A is married to M. M is the son of K. K is married to J. J is the father of D. D is the brother of N. G is the son of N. How is K related to T?",
+   "hi": "T, A की पुत्री है। A का विवाह M से हुआ है। M, K का पुत्र है। K का विवाह J से हुआ है। J, D का पिता है। D, N का भाई है। G, N का पुत्र है। K का T से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Mother's brother",
+    "Mother's father",
+    "Father's father",
+    "Father's mother"
+   ],
+   "hi": [
+    "माता का भाई",
+    "माता के पिता",
+    "पिता के पिता",
+    "पिता की माता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "M is T's father and K is M's mother (J is the father), so K is T's father's mother.",
+   "hi": "M, T के पिता हैं और K, M की माता हैं, अतः K, T के पिता की माता हैं।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift1.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism/Statement",
+  "subtopic": "Syllogism/Statement",
+  "chapter": "Syllogism/Statement",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statement: No Oranges are Apricots. All Apricots are Apples. Conclusion I: No Apples are Oranges. Conclusion II: Some Oranges are Apples.",
+   "hi": "दिए गए कथनों और निष्कर्षों का ध्यानपूर्वक अध्ययन कीजिए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही यह सामान्यत: ज्ञात तथ्यों से भिन्न प्रतीत हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: कोई भी संतरा, खुबानी नहीं है। सभी खुबानी, सेब हैं। निष्कर्ष 1: कोई भी सेब, संतरा नहीं है। निष्कर्ष 2: कुछ संतरा, सेब हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows",
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "No orange is an apricot, but apples may still include oranges, so neither conclusion necessarily follows.",
+   "hi": "कोई संतरा खुबानी नहीं है, फिर भी सेब में संतरे हो सकते हैं, अतः कोई निष्कर्ष निश्चित रूप से नहीं निकलता।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift28.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "subtopic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, 'know me better' is coded as 'jf bu pd' and 'better know something' is coded as 'bu jf ls'. What is the code for 'something' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'know me Better' को 'jf bu pd' लिखा जाता है और 'better Know something' को 'bu jf ls' लिखा जाता है। उस कूट भाषा में 'something' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "ls",
+    "pd",
+    "bu",
+    "jf"
+   ],
+   "hi": [
+    "ls",
+    "pd",
+    "bu",
+    "jf"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Common words know/better take codes jf/bu, leaving something = ls.",
+   "hi": "सामान्य शब्द know/better के कोड jf/bu हैं, शेष something = ls है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-27Shift2Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analytical/Decision",
+  "subtopic": "Analytical/Decision",
+  "chapter": "Analytical/Decision",
+  "question": {
+   "en": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Q. Four students – Kabir, Mansi, Nupur, and Rakesh – scored different marks. Who scored the second highest marks? (I) Kabir scored more than Mansi but less than Nupur. (II) Rakesh scored less than Nupur but more than Kabir.",
+   "hi": "एक प्रश्न के बाद दो कथन दिए गए हैं, जिन्हें (I) और (II) क्रमांकित किया गया है। आपको यह तय करना है कि क्या कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है। दोनों कथनों को पढ़ें और उचित उत्तर चुनें। Q. चार विद्यार्थियों - कबीर, मानसी, नूपुर और राके श - ने अलग-अलग अंक प्राप्त किए। दूसरे सबसे अधिक अंक किसने प्राप्त किए? (I) कबीर ने मानसी से अधिक लेकिन नूपुर से कम अंक प्राप्त किए। (II) राके श ने नूपुर से कम लेकिन कबीर से अधिक अंक प्राप्त किए।"
+  },
+  "options": {
+   "en": [
+    "Data in both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question",
+    "Data in both statements I and II together are NOT sufficient to answer the question",
+    "Data in Statement II alone is sufficient to answer the question while data in Statement I is not",
+    "Data in Statement I alone is sufficient to answer the question while data in Statement II is not"
+   ],
+   "hi": [
+    "प्रश्न का उत्तर देने के लिए कथन I और II दोनों में दी गई जानकारी एक साथ पर्याप्त है (केवल कथन I या केवल कथन II में दी गई जानकारी पर्याप्त नहीं है)।",
+    "कथन I और II में दी गई जानकारी मिलकर भी प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन II में दी गई जानकारी ही प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी पर्याप्त नहीं है।",
+    "कथन I में दी गई जानकारी ही प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी पर्याप्त नहीं है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Together: Nupur > Rakesh > Kabir > Mansi, so Rakesh is second highest; neither statement alone fixes this.",
+   "hi": "दोनों साथ लेने पर Nupur > Rakesh > Kabir > Mansi, अतः दूसरा सर्वोच्च Rakesh है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift10Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet/Word",
+  "subtopic": "Alphabet/Word",
+  "chapter": "Alphabet/Word",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? ZEK UZF PUA KPV?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? ZEK UZF PUA KPV?"
+  },
+  "options": {
+   "en": [
+    "DKR",
+    "PFY",
+    "FKQ",
+    "EGP"
+   ],
+   "hi": [
+    "DKR",
+    "PFY",
+    "FKQ",
+    "EGP"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Each letter moves back 5 places: ZEK→UZF→PUA→KPV→FKQ.",
+   "hi": "प्रत्येक अक्षर 5 स्थान पीछे जाता है: ZEK→UZF→PUA→KPV→FKQ।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift25.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Venn",
+  "subtopic": "Venn",
+  "chapter": "Venn",
+  "question": {
+   "en": "Select the venn diagram that best illustrates the relationship between the following classes. Rabbits, Ants, Lions",
+   "hi": "निम्नलिखित वर्गों के बीच संबंध को सर्वोत्तम रूप से दर्शाने वाले वेन आरेख का चयन करें। खरगोश, चींटियां, शेर Ans"
+  },
+  "options": {
+   "en": [
+    "One circle inside another and one separate circle",
+    "Three circles in a line intersecting",
+    "Two separate circles inside a large circle",
+    "Three completely separate disjoint circles"
+   ],
+   "hi": [
+    "एक वृत्त दूसरे के अंदर और एक अलग वृत्त",
+    "एक रेखा में तीन परस्पर प्रतिच्छेद करते वृत्त",
+    "एक बड़े वृत्त के अंदर दो अलग-अलग वृत्त",
+    "तीन पूरी तरह से अलग-अलग असंबद्ध वृत्त"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Rabbits, ants and lions are three separate classes with no overlap, so three disjoint circles fit.",
+   "hi": "खरगोश, चींटियाँ और शेर तीन अलग वर्ग हैं, अतः तीन असंबद्ध वृत्त सही हैं।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift3Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "Select the triad that follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern. FORK – ORKF – RKFO TUCK – UCKT – CKTU",
+   "hi": "उस त्रिक का चयन कीजिए, जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। FORK – ORKF – RKFO TUCK – UCKT – CKTU"
+  },
+  "options": {
+   "en": [
+    "THEM - MTHE - EMTH",
+    "CLOT - CTLO - COTL",
+    "FUND - UNFD - NFUD",
+    "BAKE - AKEB - KEBA"
+   ],
+   "hi": [
+    "THEM - MTHE - EMTH",
+    "CLOT - CTLO - COTL",
+    "FUND - UNFD - NFUD",
+    "BAKE - AKEB - KEBA"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "The first letter moves to the end at each step: FORK→ORKF→RKFO. Hence BAKE→AKEB→KEBA.",
+   "hi": "प्रत्येक चरण में पहला अक्षर अंत में जाता है: FORK→ORKF→RKFO, अतः BAKE→AKEB→KEBA।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift30.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 214 201 190 181 174 ?",
+   "hi": "नीचे दी गई शृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आना चाहिए? 214 201 190 181 174 ?"
+  },
+  "options": {
+   "en": [
+    "167",
+    "171",
+    "165",
+    "169"
+   ],
+   "hi": [
+    "167",
+    "171",
+    "165",
+    "169"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Differences decrease by 2: −13, −11, −9, −7, so next is −5; 174−5=169.",
+   "hi": "अंतर 2-2 घटता है: −13, −11, −9, −7, अतः अगला −5; 174−5=169।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift1Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Math Operations",
+  "subtopic": "Math Operations",
+  "chapter": "Math Operations",
+  "question": {
+   "en": "What will come in place of the question mark (?) in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged? 28 + 125 × 5−12 ÷ 3 = ?",
+   "hi": "यदि ‘+’ और ‘−’ को परस्पर बदल दिया जाए तथा ‘×’ और ‘÷’ को परस्पर बदल दिया जाए, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा? 28 + 125 × 5 − 12 ÷ 3 = ?"
+  },
+  "options": {
+   "en": [
+    "21",
+    "46",
+    "39",
+    "28"
+   ],
+   "hi": [
+    "21",
+    "46",
+    "39",
+    "28"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "After interchange: 28 − 125 ÷ 5 + 12 × 3 = 28 − 25 + 36 = 39.",
+   "hi": "बदलाव के बाद: 28 − 125 ÷ 5 + 12 × 3 = 39।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift12.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating/Ranking",
+  "subtopic": "Seating/Ranking",
+  "chapter": "Seating/Ranking",
+  "question": {
+   "en": "Each of A, C, I, M, O, Q and W has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. W has an exam on Friday. Exactly 3 people have exams between A and M, neither of whom has on exam on Sunday. Q has an exam immediately after I. O has an exam immediately before M. How many people have exams after Q?",
+   "hi": "A, C, I, M, O, Q और W में से प्रत्येक की परीक्षा, सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन होती है। W की परीक्षा शुक्रवार को है। A और M के बीच केवल 3 लोगों की परीक्षा है, जिनमें से किसी की भी परीक्षा रविवार को नहीं है। Q की परीक्षा I के ठीक बाद है। O की परीक्षा M से ठीक पहले है। Q के बाद कितने लोगों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ],
+   "hi": [
+    "2",
+    "1",
+    "3",
+    "4"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "The week order is O, M, I, Q, W, A, C (Monday to Sunday), so 3 people have exams after Q.",
+   "hi": "सोमवार से रविवार का क्रम O, M, I, Q, W, A, C है, अतः Q के बाद 3 लोगों की परीक्षा है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift7Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation/Direction",
+  "subtopic": "Blood Relation/Direction",
+  "chapter": "Blood Relation/Direction",
+  "question": {
+   "en": "Mr. Tuff starts from Point A and drives 7 km towards the east. He then takes a left turn and drives 2 km, then turns left and drives 9 km. He then takes a left turn and drives 9 km. He takes a final left turn, drives 2 km and stops at Point P. How far (shortest distance) and in which direction should he drive in order to reach Point A again? (All turns are 90-degree turns only unless specified.)",
+   "hi": "मि. टफ, बिंदु A से ड्राइव करना शुरू करता है और पूर्व की ओर 7 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 2 km ड्राइव करता है, फिर बाएं मुड़ता है और 9 km ड्राइव करता है। वह फिर से बाएं मुड़ता है और 9 km ड्राइव करता है। वह अंतिम बार बाएं मुड़ता है और 2 km ड्राइव करके बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ के वल 90-डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "7 km to the north",
+    "7 km to the south",
+    "6 km to the south",
+    "8 km to the west"
+   ],
+   "hi": [
+    "7 km, उत्तर की ओर",
+    "7 km, दक्षिण की ओर",
+    "6 km, दक्षिण की ओर",
+    "8 km, पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Net displacement is 7 km south of A, so he must drive 7 km to the north to return.",
+   "hi": "A से कुल विस्थापन 7 km दक्षिण है, अतः वापस लौटने के लिए 7 km उत्तर जाना होगा।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift24.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism/Statement",
+  "subtopic": "Syllogism/Statement",
+  "chapter": "Syllogism/Statement",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts and decide which conclusion(s) logically follow(s) from the given statements.\nStatements:\nSome books are trees.\nAll trees are mats.\nAll mats are ponds.\nConclusions:\n(I) Some ponds are books.\n(II) Some mats are books.",
+   "hi": "नीचे दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको मानना है कि दिए गए कथन सत्य हैं चाहे वे सामान्यतः ज्ञात तथ्यों से अलग प्रतीत होते हों और निश्चय करना है कि कौन-सा/कौन-से निष्कर्ष तार्किक रूप से दिए गए कथन/कथनों का अनुसरण करता है/करते हैं।\nकथन:\nकुछ पुस्तकें, पेड़ हैं।\nसभी पेड़, चटाई हैं।\nसभी चटाई, तालाब हैं।\nनिष्कर्ष:\n(I) कुछ तालाब, पुस्तकें हैं।\n(II) कुछ चटाई, पुस्तकें हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows.",
+    "Neither conclusion (I) nor (II) follows."
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।",
+    "केवल निष्कर्ष (II) अनुसरण करता है।",
+    "केवल निष्कर्ष (I) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Some books are trees, all trees are mats and all mats are ponds, so some mats and some ponds are books. Both follow.",
+   "hi": "कुछ पुस्तकें पेड़ हैं, सभी पेड़ चटाई और सभी चटाई तालाब हैं, अतः दोनों निष्कर्ष अनुसरण करते हैं।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift14.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "subtopic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, 'climb the mountains' is coded as 'js bg md' and 'climb the tree' is coded as 'bg cx js'. What is the code for 'tree' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'climb the mountains' को 'js bg md' लिखा जाता है और 'climb the tree' को 'bg cx js' लिखा जाता है। उस कूट भाषा में 'tree' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "bg",
+    "cx",
+    "js",
+    "md"
+   ],
+   "hi": [
+    "bg",
+    "cx",
+    "js",
+    "md"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Common words climb/the take codes js/bg, leaving tree = cx.",
+   "hi": "सामान्य शब्द climb/the के कोड js/bg हैं, शेष tree = cx है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-26Shift1Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analytical/Decision",
+  "subtopic": "Analytical/Decision",
+  "chapter": "Analytical/Decision",
+  "question": {
+   "en": "A question is followed by two statements numbered (I) and (II). You have to decide whether the data provided in the statements are sufficient to answer the question. Read both the statements and decide the appropriate answer. Q. Four runners – Ravi, Sahil, Tarun, and Uday – run at different speeds. Who is the fastest? (I) Tarun runs faster than Ravi but slower than Sahil. (II) Uday runs slower than Sahil but faster than Tarun.",
+   "hi": "एक प्रश्न के बाद दो कथन दिए गए हैं, जिन्हें (I) और (II) क्रमांकित किया गया है। आपको यह तय करना है कि क्या कथनों में दी गई जानकारी प्रश्न का उत्तर देने के लिए पर्याप्त है। दोनों कथनों को पढ़ें और उचित उत्तर चुनें। Q. चार धावक - रवि, साहिल, तरुण और उदय - अलग-अलग गति से दौड़ते हैं। सबसे तेज़ कौन है? (I) तरुण, रवि से तेज़ लेकिन साहिल से धीमा दौड़ता है। (II) उदय, साहिल से धीमा लेकिन तरुण से तेज़ दौड़ता है।"
+  },
+  "options": {
+   "en": [
+    "Data in both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer the question",
+    "Data in both statements I and II together are NOT sufficient to answer the question",
+    "Data in Statement II alone is sufficient to answer the question while data in Statement I is not",
+    "Data in Statement I alone is sufficient to answer the question while data in Statement II is not"
+   ],
+   "hi": [
+    "प्रश्न का उत्तर देने के लिए कथन I और II दोनों में दी गई जानकारी एक साथ पर्याप्त है (केवल कथन I या केवल कथन II में दी गई जानकारी पर्याप्त नहीं है)।",
+    "कथन I और II में दी गई जानकारी मिलकर भी प्रश्न का उत्तर देने के लिए पर्याप्त नहीं है।",
+    "कथन II में दी गई जानकारी ही प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन I में दी गई जानकारी पर्याप्त नहीं है।",
+    "कथन I में दी गई जानकारी ही प्रश्न का उत्तर देने के लिए पर्याप्त है, जबकि कथन II में दी गई जानकारी पर्याप्त नहीं है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Together: Sahil > Uday > Tarun > Ravi, so Sahil is fastest; neither statement alone fixes this.",
+   "hi": "दोनों साथ लेने पर Sahil सबसे तेज़ है; अकेला कोई कथन पर्याप्त नहीं है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift10Bilingual.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet/Word",
+  "subtopic": "Alphabet/Word",
+  "chapter": "Alphabet/Word",
+  "question": {
+   "en": "Which of the following options should come in place of the question mark (?) in the given series based on the English alphabetical order?\nBDG, DFI, FHK, HJM, JLO, ?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर निम्नलिखित में से कौन-सा विकल्प आना चाहिए?\nBDG, DFI, FHK, HJM, JLO, ?"
+  },
+  "options": {
+   "en": [
+    "LNQ",
+    "OPR",
+    "POR",
+    "NLQ"
+   ],
+   "hi": [
+    "LNQ",
+    "OPR",
+    "POR",
+    "NLQ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Each letter moves forward 2 places: BDG→DFI→FHK→HJM→JLO→LNQ.",
+   "hi": "प्रत्येक अक्षर 2 स्थान आगे जाता है, अतः अगला LNQ है।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2024Cbt1-2024-11-26Shift2Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Venn",
+  "subtopic": "Venn",
+  "chapter": "Venn",
+  "question": {
+   "en": "Select the Venn diagram that best illustrates the relationship between the following classes. Roses, Flowers, Plants",
+   "hi": "उस वेन आरेख का चयन कीजिए जो निम्नलिखित वर्गों के बीच संबंध को सर्वोत्तम रूप से दर्शाता है। गुलाब, फूल, पौधे"
+  },
+  "options": {
+   "en": [
+    "Two separate circles inside a large circle",
+    "Three mutually intersecting circles overlapping each other",
+    "Three concentric circles, one inside another",
+    "Three completely separate disjoint circles"
+   ],
+   "hi": [
+    "एक बड़े वृत्त के अंदर दो अलग-अलग वृत्त",
+    "तीन परस्पर प्रतिच्छेद करते हुए वृत्त",
+    "तीन संकेंद्रीय वृत्त, एक दूसरे के अंदर",
+    "तीन पूरी तरह अलग-अलग असंबद्ध वृत्त"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "All roses are flowers and all flowers are plants, so the circles nest one inside another: three concentric circles.",
+   "hi": "सभी गुलाब फूल हैं और सभी फूल पौधे हैं, अतः वृत्त एक दूसरे के अंदर स्थित होंगे: तीन संकेंद्रीय वृत्त।"
+  },
+  "sourceExam": "Fresh (Venn pool exhausted)",
+  "sourceFile": "fresh-authored",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "Select the triad that follows the same pattern as that followed by the two sets of triads given below. Both triads follow the same pattern. BATH –HBAT –THBA TOYS –STOY -YSTO",
+   "hi": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के सेटों के समान पैटर्न का अनुसरण करता है। दोनों त्रिक समान पैटर्न का अनुसरण करते हैं। BATH –HBAT –THBA TOYS –STOY -YSTO"
+  },
+  "options": {
+   "en": [
+    "ABLE-EABL-LEAB",
+    "LOVE- OVEL -VELO",
+    "TOMB -OMTB -MTOB",
+    "CART - ACTR - CTAR"
+   ],
+   "hi": [
+    "ABLE-EABL-LEAB",
+    "LOVE- OVEL -VELO",
+    "TOMB -OMTB -MTOB",
+    "CART - ACTR - CTAR"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "In each step the last letter moves to the front: BATH → HBAT → THBA and TOYS → STOY → YSTO. Applying the same rule, ABLE → EABL → LEAB.",
+   "hi": "प्रत्येक चरण में अंतिम अक्षर आगे आ जाता है: BATH → HBAT → THBA और TOYS → STOY → YSTO। यही नियम लगाने पर ABLE → EABL → LEAB बनता है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift29.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 1091 1092 1096 1105 1121 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिन्ह (?) के स्थान पर क्या आएगा? 1091 1092 1096 1105 1121 ?"
+  },
+  "options": {
+   "en": [
+    "1131",
+    "1141",
+    "1136",
+    "1146"
+   ],
+   "hi": [
+    "1131",
+    "1141",
+    "1136",
+    "1146"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Differences are +1, +4, +9, +16 (squares), so next +25 gives 1146.",
+   "hi": "अंतर +1, +4, +9, +16 (वर्ग) हैं, अतः अगला +25 देने पर 1146 आता है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift56.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Math Operations",
+  "subtopic": "Math Operations",
+  "chapter": "Math Operations",
+  "question": {
+   "en": "18 is related to 325 following a certain logic. Following the same logic, 6 is related to 37. which of the following is 17 related, following the same logic? (NOTE : Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. E.g. 13 – Operations on 13 such as adding / subtracting /multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed)",
+   "hi": "एक निश्चित तर्क का अनुसरण करते हुए 18 का संबंध 325 से है। उसी तर्क का अनुसरण करते हुए, 6 का संबंध 37 से है। उसी तर्क का अनुसरण करते हुए 17 का संबंध निम्नलिखित में से किससे है? (नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना, संक्रियाएं के वल पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए, 13 लीजिए - 13 पर संक्रियाएं, जैसे 13 में जोड़ ना/घटाना/गुणा करना आदि, की जा सकती हैं। 13 को 1 और 3 में तोड़ ना तथा फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "290",
+    "288",
+    "291",
+    "292"
+   ],
+   "hi": [
+    "290",
+    "288",
+    "291",
+    "292"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "The logic is n²+1: 18²+1=325 and 6²+1=37, so 17²+1=290.",
+   "hi": "तर्क n²+1 है: 18²+1=325, 6²+1=37, अतः 17²+1=290।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift2Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating/Ranking",
+  "subtopic": "Seating/Ranking",
+  "chapter": "Seating/Ranking",
+  "question": {
+   "en": "D, E, F, G, L, M and N are sitting around a circular table facing the centre. Only one person sits between F and G when counted from the right of F. Only one person sits between G and D when counted from right of G. Only one person sits between F and L when counted from left of F. Only two people sit between E and D when counted from left of D. Only one person sits between N and L when counted from right of N. Who sits to the immediate right and left of M, respectively?",
+   "hi": "D, E, F, G, L, M और N एक वृत्ताकार मेज के चारों ओर मेज के केंद्र की ओर मुख करके बैठे हैं। F के दाईं ओर से गिनने पर F और G के बीच में केवल एक व्यक्ति बैठा है। G के दाईं ओर से गिनने पर G और D के बीच में केवल एक व्यक्ति बैठा है। F के बाईं ओर से गिनने पर F और L के बीच में केवल एक व्यक्ति बैठा है। D के बाईं ओर से गिनने पर E और D के बीच में केवल दो व्यक्ति बैठे हैं। N के दाईं ओर से गिनने पर N और L के बीच में केवल एक व्यक्ति बैठा है। M के क्रमशः ठीक दाईं ओर तथा ठीक बाईं ओर कौन-कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "E and N",
+    "N and E",
+    "F and L",
+    "D and E"
+   ],
+   "hi": [
+    "E और N",
+    "N और E",
+    "F और L",
+    "D और E"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Arranging the conditions around the table places F to the immediate right of M and L to the immediate left.",
+   "hi": "शर्तों को व्यवस्थित करने पर M के ठीक दाईं ओर F और ठीक बाईं ओर L बैठता है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift17.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation/Direction",
+  "subtopic": "Blood Relation/Direction",
+  "chapter": "Blood Relation/Direction",
+  "question": {
+   "en": "Darshan starts from Point Y and drives 6 km towards west. He then takes a right turn and drives 8 km. He then turns right and drives 11 km. He takes a final right turn, drives 8 km and stops at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90- degree turns only, unless specified.)",
+   "hi": "दर्शन बिंदु Y से यात्रा शुरू करता है और पश्चिम की ओर 6 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 8 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 11 km ड्राइव करता है। अंतत: वह दाएं मुड़ता है, 8 km ड्राइव करता है और बिंदु Z पर रुक जाता है। बिंदु Y पर फिर से पहुंचने के लिए उसे कितनी दूरी (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक अन्यथा विनिर्दिष्ट न किया गया हो, सभी मोड़ के वल 90-डिग्री के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "4 km towards north",
+    "6 km towards south",
+    "4 km towards east",
+    "5 km towards west"
+   ],
+   "hi": [
+    "4 km, उत्तर की ओर",
+    "6 km, दक्षिण की ओर",
+    "4 km, पूर्व की ओर",
+    "5 km, पश्चिम की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Net displacement is 5 km east of Y, so he must drive 5 km towards west to return.",
+   "hi": "Y से कुल विस्थापन 5 km पूर्व है, अतः वापस लौटने के लिए 5 km पश्चिम जाना होगा।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift15.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism/Statement",
+  "subtopic": "Syllogism/Statement",
+  "chapter": "Syllogism/Statement",
+  "question": {
+   "en": "Read the given statement(s) and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s). Statements: All desktops are fans. All fans are cups. Conclusions: (I) Some cups are fans. (II) All desktops are cups.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन-सा कथन का तार्किक रूप से अनुसरण करता है। कथन: सभी डेस्कटॉप, पंखे हैं। सभी पंखे, कप हैं। निष्कर्ष: (I) कुछ कप, पंखे हैं। (II) सभी डेस्कटॉप, कप हैं।"
+  },
+  "options": {
+   "en": [
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (I) follows",
+    "Only conclusion (II) follows",
+    "Neither conclusion (I) nor (II) follows"
+   ],
+   "hi": [
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "केवल निष्कर्ष (II) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और (II) अनुसरण करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "All desktops are fans and all fans are cups, so all desktops are cups and some cups are fans. Both follow.",
+   "hi": "सभी डेस्कटॉप पंखे हैं और सभी पंखे कप हैं, अतः दोनों निष्कर्ष अनुसरण करते हैं।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift30.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "subtopic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘EARS’ is coded as ‘4259’ and ‘SARI’ is coded as ‘9725’. What is the code for ‘I’ in the given code language?",
+   "hi": "एक निश्चित कू ट भाषा में, ‘EARS’ को ‘4259’ के रूप में और ‘SARI’ को ‘9725’ के रूप में कू टबद्ध किया जाता है। दी गई कू ट भाषा में ‘I’ के लिए कू ट क्या है?"
+  },
+  "options": {
+   "en": [
+    "9",
+    "7",
+    "5",
+    "2"
+   ],
+   "hi": [
+    "9",
+    "7",
+    "5",
+    "2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Common letters A, R, S share codes 2, 5, 9, leaving I = 7.",
+   "hi": "सामान्य अक्षरों A, R, S के कोड 2, 5, 9 हैं, शेष I = 7 है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift10.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "QX 18 is related to SS 4 in a certain way. In the same way, EL 10 is related to GG -4. To which of the following is IJ 5 related, following the same logic?",
+   "hi": "एक निश्चित तरीके से QX 18 का संबंध SS 4 से है। उसी प्रकार, EL 10 का संबंध GG -4 से है। उसी तर्क का अनुसरण करते हुए, IJ 5 का संबंध निम्नलिखित में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "TR -5",
+    "KE -9",
+    "KL -11",
+    "HF -8"
+   ],
+   "hi": [
+    "TR -5",
+    "KE -9",
+    "KL -11",
+    "HF -8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "First letter +2, second −5, number −14; IJ 5 → KE −9.",
+   "hi": "पहला अक्षर +2, दूसरा −5, संख्या −14; IJ 5 → KE −9।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift1.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? FJN 45, DHL 40, BFJ 35, ZDH 30, XBF 25, ?",
+   "hi": "दी गई शृंखला को तार्किक रूप से पूर्ण बनाने के लिए, प्रश्न-चिह्न (?) को निम्नलिखित में से किस अक्षर-संख्या समूह द्वारा प्रतिस्थापित किया जाना चाहिए? FJN 45, DHL 40, BFJ 35, ZDH 30, XBF 25, ?"
+  },
+  "options": {
+   "en": [
+    "VZD 20",
+    "VZE 20",
+    "VUD 20",
+    "UZD 20"
+   ],
+   "hi": [
+    "VZD 20",
+    "VZE 20",
+    "VUD 20",
+    "UZD 20"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Each letter moves back 2 and the number decreases by 5: XBF 25 → VZD 20.",
+   "hi": "प्रत्येक अक्षर 2 पीछे जाता है और संख्या 5 घटती है: XBF 25 → VZD 20।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift1.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "GST Collection",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Gross GST collection in October 2026 was approximately what amount, the second-highest monthly collection since GST began?",
+   "hi": "अक्टूबर 2026 में सकल GST संग्रह लगभग कितना था, जो GST शुरू होने के बाद दूसरा सबसे अधिक मासिक संग्रह था?"
+  },
+  "options": {
+   "en": [
+    "₹2.31 lakh crore",
+    "₹1.81 lakh crore",
+    "₹2.16 lakh crore",
+    "₹1.95 lakh crore"
+   ],
+   "hi": [
+    "₹2.31 लाख करोड़",
+    "₹1.81 लाख करोड़",
+    "₹2.16 लाख करोड़",
+    "₹1.95 लाख करोड़"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Gross GST collection was ₹2,31,290 crore in October 2026, up 22.9% year on year and the second-highest monthly collection since July 2017 (GSTN/RBI November 2026 Bulletin).",
+   "hi": "अक्टूबर 2026 में सकल GST संग्रह ₹2,31,290 करोड़ था, जो वार्षिक आधार पर 22.9% अधिक और जुलाई 2017 के बाद दूसरा सबसे अधिक मासिक संग्रह था।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "Sagarmala 2.0",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "What is the total budgetary outlay of Sagarmala 2.0, approved by the Union Cabinet in December 2026?",
+   "hi": "दिसंबर 2026 में केंद्रीय मंत्रिमंडल द्वारा स्वीकृत सागरमाला 2.0 का कुल बजटीय परिव्यय कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹3,530 crore",
+    "₹14,500 crore",
+    "₹8,872.85 crore",
+    "₹10,000 crore"
+   ],
+   "hi": [
+    "₹3,530 करोड़",
+    "₹14,500 करोड़",
+    "₹8,872.85 करोड़",
+    "₹10,000 करोड़"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "The Cabinet approved Sagarmala 2.0 on 9 December 2026 with an outlay of ₹8,872.85 crore for FY 2026–27 to FY 2035–36 (PIB).",
+   "hi": "मंत्रिमंडल ने 9 दिसंबर 2026 को सागरमाला 2.0 को ₹8,872.85 करोड़ परिव्यय के साथ स्वीकृति दी।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Kavach",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In November 2026, Kavach was commissioned on the 119-km Bandikui–Bawal section of which route?",
+   "hi": "नवंबर 2026 में 119 km लंबे बांदीकुई–बावल खंड पर कवच चालू किया गया, जो किस मार्ग का भाग है?"
+  },
+  "options": {
+   "en": [
+    "Delhi–Mumbai route",
+    "Delhi–Jaipur route",
+    "Delhi–Howrah route",
+    "Jaipur–Ahmedabad route"
+   ],
+   "hi": [
+    "दिल्ली–मुंबई मार्ग",
+    "दिल्ली–जयपुर मार्ग",
+    "दिल्ली–हावड़ा मार्ग",
+    "जयपुर–अहमदाबाद मार्ग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Indian Railways commissioned Kavach on the 119-km Bandikui–Bawal section of the Delhi–Jaipur route on 30 November 2026.",
+   "hi": "भारतीय रेलवे ने 30 नवंबर 2026 को दिल्ली–जयपुर मार्ग के 119 km बांदीकुई–बावल खंड पर कवच चालू किया।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "Exports",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "India's merchandise exports in October 2026 reached a record level of about:",
+   "hi": "अक्टूबर 2026 में भारत का वस्तु निर्यात रिकॉर्ड स्तर पर लगभग कितना पहुँचा?"
+  },
+  "options": {
+   "en": [
+    "$37.5 billion",
+    "$49.5 billion",
+    "$42.6 billion",
+    "$89.4 billion"
+   ],
+   "hi": [
+    "$37.5 अरब",
+    "$49.5 अरब",
+    "$42.6 अरब",
+    "$89.4 अरब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Merchandise exports rose 45.1% year on year to a record $49.5 billion in October 2026, as reported in the RBI November 2026 Bulletin.",
+   "hi": "RBI के नवंबर 2026 बुलेटिन के अनुसार अक्टूबर 2026 में वस्तु निर्यात 45.1% बढ़कर रिकॉर्ड $49.5 अरब हो गया।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "Energy Storage VGF",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The Viability Gap Funding scheme approved in November 2026 will support how much grid-scale energy storage capacity?",
+   "hi": "नवंबर 2026 में स्वीकृत व्यवहार्यता अंतर वित्तपोषण योजना कितनी ग्रिड-स्तरीय ऊर्जा भंडारण क्षमता का समर्थन करेगी?"
+  },
+  "options": {
+   "en": [
+    "92 GWh",
+    "30 GWh",
+    "60 GWh",
+    "411 GWh"
+   ],
+   "hi": [
+    "92 GWh",
+    "30 GWh",
+    "60 GWh",
+    "411 GWh"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "On 4 November 2026 the Cabinet approved a ₹14,500 crore VGF scheme for 92 GWh of grid-scale storage (60 GWh pumped, 30 GWh battery, 2 GWh emerging).",
+   "hi": "4 नवंबर 2026 को मंत्रिमंडल ने 92 GWh ग्रिड-स्तरीय भंडारण के लिए ₹14,500 करोड़ की VGF योजना स्वीकृत की।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Amrit Bharat 3.0",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The first Amrit Bharat Express 3.0, rolled out in November 2026, ran on which route?",
+   "hi": "नवंबर 2026 में शुरू की गई पहली अमृत भारत एक्सप्रेस 3.0 किस मार्ग पर चली?"
+  },
+  "options": {
+   "en": [
+    "New Delhi–Patna",
+    "Saharsa–Lokmanya Tilak Terminus",
+    "Muzaffarpur–Charlapalli",
+    "Chhapra–Anand Vihar Terminal"
+   ],
+   "hi": [
+    "नई दिल्ली–पटना",
+    "सहरसा–लोकमान्य तिलक टर्मिनस",
+    "मुजफ्फरपुर–चारलापल्ली",
+    "छपरा–आनंद विहार टर्मिनल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "The first Amrit Bharat Express 3.0 with AC and non-AC coaches was rolled out on the New Delhi–Patna route on 12 November 2026.",
+   "hi": "AC और non-AC कोचों वाली पहली अमृत भारत एक्सप्रेस 3.0, 12 नवंबर 2026 को नई दिल्ली–पटना मार्ग पर शुरू हुई।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "Current Account Deficit",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "India's current account deficit in Q2 FY 2026–27 (July–September 2026) was:",
+   "hi": "वित्त वर्ष 2026–27 की दूसरी तिमाही (जुलाई–सितंबर 2026) में भारत का चालू खाता घाटा कितना था?"
+  },
+  "options": {
+   "en": [
+    "$25.4 billion (1.4% of GDP)",
+    "$18.8 billion (2.1% of GDP)",
+    "$19.2 billion (2.0% of GDP)",
+    "$88.6 billion (2.0% of GDP)"
+   ],
+   "hi": [
+    "$25.4 अरब (GDP का 1.4%)",
+    "$18.8 अरब (GDP का 2.1%)",
+    "$19.2 अरब (GDP का 2.0%)",
+    "$88.6 अरब (GDP का 2.0%)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "RBI data released on 1 December 2026 put the Q2 FY27 current account deficit at $19.2 billion, or 2.0% of GDP.",
+   "hi": "1 दिसंबर 2026 को जारी RBI आंकड़ों के अनुसार Q2 FY27 में चालू खाता घाटा $19.2 अरब, अर्थात GDP का 2.0% था।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "hard"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "Coir Vikas Yojana",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The Coir Vikas Yojana was approved for continuation during 2026–27 to 2030–31 with a total outlay of:",
+   "hi": "कॉयर विकास योजना को 2026–27 से 2030–31 तक जारी रखने की स्वीकृति कुल कितने परिव्यय के साथ दी गई?"
+  },
+  "options": {
+   "en": [
+    "₹1,141 crore",
+    "₹459.03 crore",
+    "₹7,395.55 crore",
+    "₹1,856 crore"
+   ],
+   "hi": [
+    "₹1,141 करोड़",
+    "₹459.03 करोड़",
+    "₹7,395.55 करोड़",
+    "₹1,856 करोड़"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "PIB reported on 22 December 2026 that Coir Vikas Yojana continuation for the 16th Finance Commission cycle carries an outlay of ₹459.03 crore.",
+   "hi": "PIB ने 22 दिसंबर 2026 को बताया कि कॉयर विकास योजना के जारी रहने का परिव्यय ₹459.03 करोड़ है।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "hard"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Freight Loading",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "How much freight did Indian Railways load in September 2026?",
+   "hi": "सितंबर 2026 में भारतीय रेलवे ने कितना माल लदान किया?"
+  },
+  "options": {
+   "en": [
+    "140.63 million tonnes",
+    "135.35 million tonnes",
+    "127.52 million tonnes",
+    "119 million tonnes"
+   ],
+   "hi": [
+    "140.63 मिलियन टन",
+    "135.35 मिलियन टन",
+    "127.52 मिलियन टन",
+    "119 मिलियन टन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Freight loading in September 2026 was 135.35 million tonnes, up 6.14% from 127.52 million tonnes in September 2025.",
+   "hi": "सितंबर 2026 में माल लदान 135.35 मिलियन टन था, जो सितंबर 2025 के 127.52 मिलियन टन से 6.14% अधिक था।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "Forex Reserves",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "India's foreign exchange reserves in the week ended 4 December 2026 stood at about:",
+   "hi": "4 दिसंबर 2026 को समाप्त सप्ताह में भारत का विदेशी मुद्रा भंडार लगभग कितना था?"
+  },
+  "options": {
+   "en": [
+    "$747.6 billion",
+    "$717.06 billion",
+    "$699.4 billion",
+    "$698.59 billion"
+   ],
+   "hi": [
+    "$747.6 अरब",
+    "$717.06 अरब",
+    "$699.4 अरब",
+    "$698.59 अरब"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Forex reserves were $698.59 billion in the week ended 4 December 2026, down $0.8 billion in the week (RBI weekly data).",
+   "hi": "4 दिसंबर 2026 को समाप्त सप्ताह में विदेशी मुद्रा भंडार $698.59 अरब था, जो सप्ताह में $0.8 अरब घटा था।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "Critical Mineral Processing",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The CAPEX Support Scheme to Promote Critical Mineral Processing, approved in November 2026, mainly supports processing plants for which two minerals?",
+   "hi": "नवंबर 2026 में स्वीकृत महत्वपूर्ण खनिज प्रसंस्करण CAPEX सहायता योजना मुख्यतः किन दो खनिजों के प्रसंस्करण संयंत्रों का समर्थन करती है?"
+  },
+  "options": {
+   "en": [
+    "Copper and aluminium",
+    "Zinc and lead",
+    "Lithium and nickel",
+    "Iron and manganese"
+   ],
+   "hi": [
+    "ताँबा और एल्युमीनियम",
+    "जस्ता और सीसा",
+    "लिथियम और निकल",
+    "लोहा और मैंगनीज"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Approved on 4 November 2026 with ₹2,814 crore, the scheme gives 30% capital subsidy for two lithium and two nickel processing plants (PIB).",
+   "hi": "4 नवंबर 2026 को ₹2,814 करोड़ के साथ स्वीकृत यह योजना दो लिथियम और दो निकल प्रसंस्करण संयंत्रों को 30% पूंजी सब्सिडी देती है।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Amrit Bharat Services",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "After 14 Amrit Bharat services were regularised in August 2026, the total number of Amrit Bharat services reached:",
+   "hi": "अगस्त 2026 में 14 अमृत भारत सेवाओं को नियमित करने के बाद अमृत भारत सेवाओं की कुल संख्या कितनी हो गई?"
+  },
+  "options": {
+   "en": [
+    "43",
+    "72",
+    "86",
+    "100"
+   ],
+   "hi": [
+    "43",
+    "72",
+    "86",
+    "100"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "PIB reported on 13 September 2026 that regularising 14 services in August 2026 took total Amrit Bharat services to 86.",
+   "hi": "PIB ने 13 सितंबर 2026 को बताया कि अगस्त 2026 में 14 सेवाएँ नियमित होने से कुल अमृत भारत सेवाएँ 86 हो गईं।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "Unemployment",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "As per the PLFS monthly bulletin, India's overall unemployment rate (age 15+) in November 2026 was:",
+   "hi": "PLFS मासिक बुलेटिन के अनुसार नवंबर 2026 में भारत की कुल बेरोज़गारी दर (15+ आयु) कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "4.7%",
+    "4.9%",
+    "6.3%",
+    "3.9%"
+   ],
+   "hi": [
+    "4.7%",
+    "4.9%",
+    "6.3%",
+    "3.9%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "The PLFS bulletin released on 15 December 2026 reported overall unemployment (15+) at 4.7% in November 2026, down from 4.9% in October.",
+   "hi": "15 दिसंबर 2026 को जारी PLFS बुलेटिन के अनुसार नवंबर 2026 में कुल बेरोज़गारी दर 4.7% थी, जो अक्टूबर के 4.9% से कम थी।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "Fertiliser Subsidy",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The tentative budgetary requirement for Nutrient-Based Subsidy on P&K fertilisers for Rabi 2026–27 is about:",
+   "hi": "रबी 2026–27 के लिए P&K उर्वरकों पर पोषक तत्व आधारित सब्सिडी की संभावित बजटीय आवश्यकता लगभग कितनी है?"
+  },
+  "options": {
+   "en": [
+    "₹37,952 crore",
+    "₹62,370 crore",
+    "₹53,428 crore",
+    "₹10,016 crore"
+   ],
+   "hi": [
+    "₹37,952 करोड़",
+    "₹62,370 करोड़",
+    "₹53,428 करोड़",
+    "₹10,016 करोड़"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "The Cabinet approved Rabi 2026–27 NBS rates on 11 November 2026 with a tentative outlay of about ₹62,370 crore for 1 October 2026 to 31 March 2027.",
+   "hi": "मंत्रिमंडल ने 11 नवंबर 2026 को रबी 2026–27 NBS दरों को लगभग ₹62,370 करोड़ के संभावित परिव्यय के साथ स्वीकृति दी।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Non-AC Coaches",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "At the December 2026 Rail Seva Puraskar ceremony, Indian Railways announced plans to introduce how many new non-AC coaches?",
+   "hi": "दिसंबर 2026 के रेल सेवा पुरस्कार समारोह में भारतीय रेलवे ने कितने नए non-AC कोच शुरू करने की योजना घोषित की?"
+  },
+  "options": {
+   "en": [
+    "1,000",
+    "12,000",
+    "1,300",
+    "57"
+   ],
+   "hi": [
+    "1,000",
+    "12,000",
+    "1,300",
+    "57"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "On 12 December 2026 at Jaipur, the Railway Minister announced 12,000 new non-AC coaches and 1,000 new trains in the coming year.",
+   "hi": "12 दिसंबर 2026 को जयपुर में रेल मंत्री ने 12,000 नए non-AC कोच और 1,000 नई ट्रेनों की घोषणा की।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "RBI Policy Rates",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "After the RBI's December 2026 monetary policy decision, the Standing Deposit Facility (SDF) rate stood at:",
+   "hi": "RBI के दिसंबर 2026 मौद्रिक नीति निर्णय के बाद स्थायी जमा सुविधा (SDF) दर कितनी थी?"
+  },
+  "options": {
+   "en": [
+    "6.00%",
+    "5.75%",
+    "6.25%",
+    "5.50%"
+   ],
+   "hi": [
+    "6.00%",
+    "5.75%",
+    "6.25%",
+    "5.50%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "On 4 December 2026 the MPC raised the repo rate to 6.00%; the SDF rate was adjusted to 5.75% and MSF/Bank Rate to 6.25%.",
+   "hi": "4 दिसंबर 2026 को MPC ने रेपो दर 6.00% की; SDF दर 5.75% और MSF/बैंक दर 6.25% हुई।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "CGFMU",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In November 2026, the Credit Guarantee Fund for Micro Units (CGFMU) was extended up to which date?",
+   "hi": "नवंबर 2026 में सूक्ष्म इकाइयों के लिए क्रेडिट गारंटी कोष (CGFMU) को किस तिथि तक बढ़ाया गया?"
+  },
+  "options": {
+   "en": [
+    "31 March 2029",
+    "31 March 2030",
+    "31 March 2031",
+    "31 March 2036"
+   ],
+   "hi": [
+    "31 मार्च 2029",
+    "31 मार्च 2030",
+    "31 मार्च 2031",
+    "31 मार्च 2036"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "On 11 November 2026 the Cabinet extended CGFMU for five years up to 31 March 2031 with a ₹5,000 crore corpus to support PMMY loans.",
+   "hi": "11 नवंबर 2026 को मंत्रिमंडल ने CGFMU को ₹5,000 करोड़ कोष के साथ 31 मार्च 2031 तक बढ़ाया।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "New Express Train",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The Jaipur (Khatipura)–Tatanagar–Santragachi Express was flagged off in which month of 2026?",
+   "hi": "जयपुर (खातीपुरा)–टाटानगर–संतरागाछी एक्सप्रेस को 2026 के किस महीने में हरी झंडी दिखाई गई?"
+  },
+  "options": {
+   "en": [
+    "August 2026",
+    "September 2026",
+    "October 2026",
+    "December 2026"
+   ],
+   "hi": [
+    "अगस्त 2026",
+    "सितंबर 2026",
+    "अक्टूबर 2026",
+    "दिसंबर 2026"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "The Jaipur (Khatipura)–Tatanagar–Santragachi Express was flagged off on 26 October 2026 (PIB).",
+   "hi": "जयपुर (खातीपुरा)–टाटानगर–संतरागाछी एक्सप्रेस को 26 अक्टूबर 2026 को हरी झंडी दिखाई गई।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Economy",
+  "subtopic": "Nominal GDP",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Nominal GDP growth in Q2 FY 2026–27 (July–September 2026) was estimated at:",
+   "hi": "वित्त वर्ष 2026–27 की दूसरी तिमाही में नाममात्र GDP वृद्धि कितनी अनुमानित थी?"
+  },
+  "options": {
+   "en": [
+    "7.9%",
+    "7.8%",
+    "12.5%",
+    "10.3%"
+   ],
+   "hi": [
+    "7.9%",
+    "7.8%",
+    "12.5%",
+    "10.3%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "NSO data released on 30 November 2026 estimated nominal GDP growth at 12.5% in Q2 FY27, while real GDP grew 7.9%.",
+   "hi": "30 नवंबर 2026 को जारी NSO आंकड़ों के अनुसार Q2 FY27 में नाममात्र GDP वृद्धि 12.5% और वास्तविक GDP वृद्धि 7.9% थी।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Schemes",
+  "subtopic": "Fast Track Special Courts",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The continuation of Fast Track Special Courts (including POCSO courts), approved in late 2026, carries a total financial outlay of about:",
+   "hi": "2026 के अंत में स्वीकृत फास्ट ट्रैक विशेष न्यायालयों (POCSO न्यायालयों सहित) को जारी रखने का कुल वित्तीय परिव्यय लगभग कितना है?"
+  },
+  "options": {
+   "en": [
+    "₹3,788.04 crore",
+    "₹4,371.10 crore",
+    "₹2,814 crore",
+    "₹8,872.85 crore"
+   ],
+   "hi": [
+    "₹3,788.04 करोड़",
+    "₹4,371.10 करोड़",
+    "₹2,814 करोड़",
+    "₹8,872.85 करोड़"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Cabinet decisions reported in December 2026 approved FTSC continuation for five years with a total outlay of ₹3,788.04 crore.",
+   "hi": "दिसंबर 2026 में बताए गए मंत्रिमंडल निर्णयों के अनुसार FTSC को पाँच वर्ष जारी रखने का परिव्यय ₹3,788.04 करोड़ है।"
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ }
+]
