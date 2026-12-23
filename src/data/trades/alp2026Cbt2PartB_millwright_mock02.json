@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Materials, Welding & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A weld with porosity (gas holes) commonly results from:",
+   "hi": "सरंध्रता (गैस छिद्र) वाला वेल्ड सामान्यतः किससे होता है?"
+  },
+  "options": {
+   "en": [
+    "Clean joint surfaces",
+    "Perfect gas coverage",
+    "Correct dry electrodes",
+    "Moisture/contamination, damp electrodes or inadequate shielding"
+   ],
+   "hi": [
+    "साफ जोड़ सतह",
+    "पूर्ण गैस आवरण",
+    "सही शुष्क इलेक्ट्रोड",
+    "नमी/संदूषण, गीले इलेक्ट्रोड या अपर्याप्त शील्डिंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Moisture/contamination or poor shielding.",
+   "keyConcept": "Weld porosity causes",
+   "en": "Gas from moisture, oil, rust or lost shielding gets trapped as pores; clean joint, dry electrodes, restore shielding.",
+   "hi": "नमी, तेल, जंग या खोई शील्डिंग गैस छिद्र रूप फँसती है; जोड़ साफ, इलेक्ट्रोड शुष्क, शील्डिंग बहाल करें।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A dial test indicator has least count 0.01 mm. If needle moves 35 divisions, movement is:",
+   "hi": "डायल टेस्ट इंडिकेटर अल्पतमांक 0.01 मिमी है। सुई 35 विभाजन हिले तो गति है:"
+  },
+  "options": {
+   "en": [
+    "0.35 mm",
+    "0.035 mm",
+    "35 mm",
+    "3.5 mm"
+   ],
+   "hi": [
+    "0.35 मिमी",
+    "0.035 मिमी",
+    "35 मिमी",
+    "3.5 मिमी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Divisions times least count.",
+   "keyConcept": "Dial indicator reading",
+   "en": "Movement = divisions × least count = 35×0.01 = 0.35 mm.",
+   "hi": "गति = विभाजन × अल्पतमांक = 35×0.01 = 0.35 मिमी।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A torque wrench 'clicks' at set torque. The operator should:",
+   "hi": "टॉर्क रेंच निर्धारित टॉर्क पर 'क्लिक' करता है। ऑपरेटर को:"
+  },
+  "options": {
+   "en": [
+    "Use it as a hammer",
+    "Ignore click and tighten by feel",
+    "Stop tightening at the click; further pull over-torques the bolt",
+    "Pull further one full turn"
+   ],
+   "hi": [
+    "हथौड़े रूप में उपयोग करें",
+    "क्लिक अनदेखा कर अनुभव से कसें",
+    "क्लिक पर कसना रोकें; आगे खींचना बोल्ट अतिटॉर्क करेगा",
+    "आगे एक पूर्ण चक्कर खींचें"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Stop at the click.",
+   "keyConcept": "Torque wrench use",
+   "en": "The click signals set torque reached; continued pulling exceeds it and can yield the bolt or distort the joint.",
+   "hi": "क्लिक निर्धारित टॉर्क पहुँचना दर्शाता है; आगे खींचना उसे पार कर बोल्ट यील्ड या जोड़ विकृत कर सकता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A combination square can be used to check:",
+   "hi": "कॉम्बिनेशन स्क्वायर किसे जाँचने हेतु है?"
+  },
+  "options": {
+   "en": [
+    "Thread pitch",
+    "Only temperature",
+    "90° and 45° angles, depth and marking lines",
+    "Surface roughness"
+   ],
+   "hi": [
+    "चूड़ी पिच",
+    "केवल ताप",
+    "90° व 45° कोण, गहराई व चिह्न रेखाएँ",
+    "पृष्ठ खुरदरापन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Angles, marking and depth in one tool.",
+   "keyConcept": "Combination square",
+   "en": "Combination square head gives right-angle and mitre faces; rule/scale and depth rod help marking and depth checks.",
+   "hi": "कॉम्बिनेशन स्क्वायर शीर्ष समकोण व माइटर फलक देता है; रूल/पैमाना व गहराई छड़ चिह्न व गहराई जाँच सहायता करते हैं।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Grease nipple (Alemite) on a bearing housing is for:",
+   "hi": "बेयरिंग आवास पर ग्रीस निपल (एलेमाइट) किस हेतु है?"
+  },
+  "options": {
+   "en": [
+    "Measuring temperature",
+    "Draining oil",
+    "Locking the shaft",
+    "Injecting grease with a grease gun into the bearing"
+   ],
+   "hi": [
+    "ताप मापना",
+    "तेल निकालना",
+    "शाफ्ट लॉक करना",
+    "ग्रीस गन से बेयरिंग में ग्रीस डालना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Grease gun connection point.",
+   "keyConcept": "Grease nipple function",
+   "en": "The nipple's spring ball valve lets grease in under gun pressure and seals against dirt/backflow.",
+   "hi": "निपल का स्प्रिंग बॉल वाल्व गन दाब में ग्रीस अंदर देता व गंदगी/पश्चप्रवाह रोकता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Pumps, Compressors & Conveyors • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Air receiver in compressor system mainly:",
+   "hi": "कंप्रेसर तंत्र में वायु रिसीवर मुख्यतः:"
+  },
+  "options": {
+   "en": [
+    "Increases compressor speed",
+    "Filters inlet air",
+    "Stores compressed air, smooths pulsations and drops condensate",
+    "Cools motor"
+   ],
+   "hi": [
+    "कंप्रेसर गति बढ़ाता है",
+    "इनलेट वायु फिल्टर करता है",
+    "संपीड़ित वायु संग्रहित, स्पंदन सुगम व संघनित जल गिराता है",
+    "मोटर ठंडा करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Storage, pulsation smoothing, condensate drop.",
+   "keyConcept": "Air receiver function",
+   "en": "Receiver buffers demand peaks, stabilises pressure and allows water/oil to settle and drain.",
+   "hi": "रिसीवर माँग शिखर बफर, दाब स्थिर व जल/तेल बैठकर निकलने देता है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Chain drive lubrication failure will first show as:",
+   "hi": "चेन ड्राइव स्नेहन विफलता पहले दिखेगी:"
+  },
+  "options": {
+   "en": [
+    "Stiff links, rusty/red dust and increased wear/noise",
+    "No effect at all",
+    "Chain becoming longer instantly to double",
+    "Sprocket teeth growing"
+   ],
+   "hi": [
+    "कठोर कड़ियाँ, जंग/लाल धूल व बढ़ा घिसाव/शोर",
+    "कोई प्रभाव नहीं",
+    "चेन तुरंत दोगुनी लंबी होना",
+    "स्प्रोकेट दाँत बढ़ना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Stiff links and red dust signal dry chain.",
+   "keyConcept": "Chain lubrication failure",
+   "en": "Dry chain pins/bushes wear rapidly, links stiffen and reddish fretting dust appears; lubricate with correct oil and method.",
+   "hi": "शुष्क चेन पिन/बुश तेज़ घिसते हैं, कड़ियाँ कठोर व लाल फ्रेटिंग धूल दिखती है; सही तेल व विधि से स्नेहन करें।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "VFD (variable frequency drive) controls AC motor speed by varying:",
+   "hi": "VFD (परिवर्ती आवृत्ति ड्राइव) AC मोटर गति किसे बदलकर नियंत्रित करता है?"
+  },
+  "options": {
+   "en": [
+    "Only motor paint",
+    "Bearing size",
+    "Supply frequency (and voltage proportionally)",
+    "Cable length"
+   ],
+   "hi": [
+    "केवल मोटर रंग",
+    "बेयरिंग आकार",
+    "आपूर्ति आवृत्ति (व आनुपातिक वोल्टेज)",
+    "केबल लंबाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Vary frequency and voltage together.",
+   "keyConcept": "VFD speed control",
+   "en": "Motor synchronous speed follows supply frequency; VFD varies frequency and voltage (V/f) for smooth speed control and soft start.",
+   "hi": "मोटर तुल्यकालिक गति आपूर्ति आवृत्ति अनुसरण करती है; VFD आवृत्ति व वोल्टेज (V/f) बदलकर सुगम गति नियंत्रण व सॉफ्ट स्टार्ट देता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Laser shaft alignment mainly improves:",
+   "hi": "लेज़र शाफ्ट संरेखण मुख्यतः सुधारता है:"
+  },
+  "options": {
+   "en": [
+    "Motor power rating",
+    "Oil viscosity",
+    "Belt length",
+    "Accuracy and speed of alignment measurement"
+   ],
+   "hi": [
+    "मोटर शक्ति रेटिंग",
+    "तेल श्यानता",
+    "बेल्ट लंबाई",
+    "संरेखण मापन सटीकता व गति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Precise measurement and shim calculation.",
+   "keyConcept": "Laser alignment",
+   "en": "Laser systems measure offset/angularity precisely and compute shim moves, faster and more repeatable than rim-and-face dial methods.",
+   "hi": "लेज़र तंत्र ऑफसेट/कोणीयता सटीक माप शिम गति गणना करते हैं, रिम-फेस डायल विधि से शीघ्र व पुनरावृत्तियोग्य।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Helical gears compared with spur gears generally:",
+   "hi": "हेलिकल गियर स्पर गियर तुलना में सामान्यतः:"
+  },
+  "options": {
+   "en": [
+    "Cannot transmit power",
+    "Are always noisier",
+    "Run quieter and smoother due to gradual tooth engagement, but produce axial thrust",
+    "Produce no axial thrust"
+   ],
+   "hi": [
+    "शक्ति संचारित नहीं कर सकते",
+    "सदैव अधिक शोर करते हैं",
+    "क्रमिक दाँत संलग्नता से शांत व सुगम चलते हैं, पर अक्षीय प्रणोद उत्पन्न करते हैं",
+    "कोई अक्षीय प्रणोद नहीं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Helical is quieter but gives axial thrust.",
+   "keyConcept": "Helical vs spur gear",
+   "en": "Helical teeth engage gradually, giving quiet smooth drive for higher speeds, but helix angle creates axial thrust needing thrust bearings.",
+   "hi": "हेलिकल दाँत क्रमशः संलग्न होते हैं, उच्च गति हेतु शांत सुगम ड्राइव देते हैं, पर हेलिक्स कोण अक्षीय प्रणोद बनाता है जिसे प्रणोद बेयरिंग चाहिए।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Pumps, Compressors & Conveyors • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Bucket elevator is used for:",
+   "hi": "बकेट एलिवेटर उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Pumping liquids",
+    "Lifting bulk material vertically",
+    "Compressing air",
+    "Horizontal long-distance conveying only"
+   ],
+   "hi": [
+    "द्रव पंप करना",
+    "थोक पदार्थ ऊर्ध्वाधर उठाना",
+    "वायु संपीड़न",
+    "केवल क्षैतिज लंबी दूरी वहन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Vertical bulk lifting.",
+   "keyConcept": "Bucket elevator",
+   "en": "Buckets on belt/chain scoop and lift bulk solids vertically, discharging at head pulley.",
+   "hi": "बेल्ट/चेन पर बकेट थोक ठोस उठाकर ऊर्ध्वाधर ले जाते हैं, हेड पुली पर निकालते हैं।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Hydraulic filter clogging indicator shows red. Action:",
+   "hi": "हाइड्रोलिक फिल्टर बंद सूचक लाल दिखाता है। कार्रवाई:"
+  },
+  "options": {
+   "en": [
+    "Replace/clean filter element as specified; check contamination source",
+    "Remove filter permanently",
+    "Ignore until pump fails",
+    "Increase pressure to force oil through"
+   ],
+   "hi": [
+    "निर्दिष्ट अनुसार फिल्टर तत्व बदलें/साफ करें; संदूषण स्रोत जाँचें",
+    "फिल्टर स्थायी हटाएँ",
+    "पंप विफल होने तक अनदेखा करें",
+    "तेल बलपूर्वक भेजने हेतु दाब बढ़ाएँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Replace element, find contamination source.",
+   "keyConcept": "Hydraulic filter clogging",
+   "en": "Clogged filter bypasses unfiltered oil or starves pump; replace element and find why contamination rose.",
+   "hi": "बंद फिल्टर बिना फिल्टर तेल बायपास या पंप भूखा करता है; तत्व बदलें व संदूषण बढ़ने कारण खोजें।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "In first-angle projection, the top view is placed:",
+   "hi": "प्रथम-कोण प्रक्षेपण में शीर्ष दृश्य रखा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Below the front view",
+    "Inside front view",
+    "Always on left",
+    "Above the front view"
+   ],
+   "hi": [
+    "सामने दृश्य के नीचे",
+    "सामने दृश्य अंदर",
+    "सदैव बाएँ",
+    "सामने दृश्य के ऊपर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "First angle puts top view below front view.",
+   "keyConcept": "First angle projection",
+   "en": "First-angle: view from above is placed below front view; third-angle places top view above. Check the projection symbol on the drawing.",
+   "hi": "प्रथम-कोण: ऊपर से दृश्य सामने दृश्य नीचे रखा जाता है; तृतीय-कोण शीर्ष दृश्य ऊपर रखता है। ड्राइंग प्रक्षेपण प्रतीक जाँचें।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A bench vice jaw plates are serrated mainly to:",
+   "hi": "बेंच वाइस जबड़ा प्लेट दाँतेदार मुख्यतः इसलिए हैं:"
+  },
+  "options": {
+   "en": [
+    "Make vice lighter",
+    "Protect paint",
+    "Measure job size",
+    "Grip the workpiece firmly without slipping"
+   ],
+   "hi": [
+    "वाइस हल्का करना",
+    "रंग रक्षा",
+    "कार्य आकार मापना",
+    "कार्य को बिना फिसले दृढ़ पकड़ना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Serrations grip the work.",
+   "keyConcept": "Bench vice jaws",
+   "en": "Serrations bite slightly into the work surface for grip; soft jaws are used when surface finish must be protected.",
+   "hi": "दाँते कार्य सतह में हल्का धँसकर पकड़ देते हैं; पृष्ठ परिष्करण रक्षा हेतु नरम जबड़े उपयोग होते हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Pumps, Compressors & Conveyors • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Pump gland packing leaking excessively after adjustment suggests:",
+   "hi": "समायोजन बाद पंप ग्लैंड पैकिंग अत्यधिक रिसती है, दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Pump speed too low always",
+    "Packing worn/shaft sleeve grooved; repack and inspect sleeve",
+    "Suction pressure too high only",
+    "Packing too new"
+   ],
+   "hi": [
+    "पंप गति सदैव बहुत कम",
+    "पैकिंग घिसी/शाफ्ट स्लीव खाँचेदार; पुनः पैक व स्लीव निरीक्षण करें",
+    "केवल सक्शन दाब बहुत अधिक",
+    "पैकिंग बहुत नई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Excess leak means worn packing/sleeve.",
+   "keyConcept": "Pump gland packing",
+   "en": "Some drip leakage lubricates packing, but excessive leak after tightening means worn packing or grooved sleeve — repack, do not over-tighten and burn packing.",
+   "hi": "कुछ बूंद रिसाव पैकिंग स्नेहन करता है, पर कसने बाद अत्यधिक रिसाव घिसी पैकिंग या खाँचेदार स्लीव अर्थात — पुनः पैक करें, अधिक कसकर पैकिंग न जलाएँ।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "In a gearbox assembly, gear backlash means:",
+   "hi": "गियरबॉक्स असेंबली में गियर बैकलैश का अर्थ है:"
+  },
+  "options": {
+   "en": [
+    "Gear backlash is always zero in good gears",
+    "Clearance between mating tooth flanks when in mesh",
+    "Tooth height",
+    "Gear centre distance"
+   ],
+   "hi": [
+    "अच्छे गियर में बैकलैश सदैव शून्य",
+    "मेश में साथी दाँत किनारों बीच क्लीयरेंस",
+    "दाँत ऊँचाई",
+    "गियर केंद्र दूरी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Backlash is flank clearance, small but necessary.",
+   "keyConcept": "Gear backlash",
+   "en": "A small backlash prevents jamming from thermal expansion and allows lubricant film; excess backlash causes noise and impact on reversal.",
+   "hi": "छोटा बैकलैश ताप विस्तार से जाम रोकता व स्नेहक परत देता है; अधिक बैकलैश शोर व उलटाव पर आघात करता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A drill breaks frequently at breakthrough. A good practice is:",
+   "hi": "ड्रिल सफलता बिंदु पर बार-बार टूटता है। अच्छी प्रथा है:"
+  },
+  "options": {
+   "en": [
+    "Increase feed suddenly at exit",
+    "Pull drill sideways",
+    "Stop coolant at exit",
+    "Ease feed as drill is about to break through"
+   ],
+   "hi": [
+    "निकास पर फीड अचानक बढ़ाएँ",
+    "ड्रिल बगल खींचें",
+    "निकास पर शीतलक बंद करें",
+    "ड्रिल बाहर निकलने वाला हो तो फीड हल्का करें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ease feed at breakthrough to prevent grabbing.",
+   "keyConcept": "Drilling breakthrough",
+   "en": "At breakthrough the drill grabs; reducing feed prevents snatching and breakage, especially in thin material.",
+   "hi": "बाहर निकलते समय ड्रिल पकड़ता है; फीड घटाने से झटका व टूटना रुकता है, विशेषकर पतले पदार्थ में।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Indexing head with 40:1 worm ratio: crank turns for one spindle revolution are:",
+   "hi": "40:1 वर्म अनुपात वाले इंडेक्सिंग हेड में एक स्पिंडल चक्कर हेतु क्रैंक चक्कर हैं:"
+  },
+  "options": {
+   "en": [
+    "20 turns",
+    "40 turns",
+    "80 turns",
+    "1 turn"
+   ],
+   "hi": [
+    "20 चक्कर",
+    "40 चक्कर",
+    "80 चक्कर",
+    "1 चक्कर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Crank turns per division = 40/N.",
+   "keyConcept": "Dividing head ratio",
+   "en": "40:1 means 40 crank turns rotate spindle once; for N divisions, crank turns = 40/N per division.",
+   "hi": "40:1 अर्थात 40 क्रैंक चक्कर स्पिंडल एक बार घुमाते हैं; N विभाजन हेतु प्रति विभाजन क्रैंक चक्कर = 40/N।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Housekeeping in a maintenance bay mainly prevents:",
+   "hi": "रखरखाव क्षेत्र में हाउसकीपिंग मुख्यतः रोकती है:"
+  },
+  "options": {
+   "en": [
+    "Need for PPE",
+    "Machine wear completely",
+    "Slips, trips, fire risk and lost tools/parts",
+    "All electrical faults"
+   ],
+   "hi": [
+    "PPE आवश्यकता",
+    "मशीन घिसाव पूर्णतः",
+    "फिसलन, ठोकर, अग्नि खतरा व टूल/पुर्जा खोना",
+    "सभी विद्युत दोष"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Clean bay prevents slips, fire and lost parts.",
+   "keyConcept": "Workshop housekeeping",
+   "en": "Oil spills, scattered parts and waste cause slips/trips and fire; clean bays also make leaks and missing tools visible.",
+   "hi": "तेल फैलाव, बिखरे पुर्जे व कचरा फिसलन/ठोकर व अग्नि करते हैं; साफ क्षेत्र रिसाव व गुम टूल भी दिखाता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A shaft keyway is milled too wide; key rocks sideways. Correct repair is:",
+   "hi": "शाफ्ट कुंजी-खाँचा बहुत चौड़ा मिल किया गया; कुंजी बगल डोलती है। सही मरम्मत है:"
+  },
+  "options": {
+   "en": [
+    "Weld key to shaft casually",
+    "Re-machine keyway to next standard size and fit matching key, or repair shaft properly",
+    "Pack with paper strips",
+    "Use a thinner key"
+   ],
+   "hi": [
+    "कुंजी शाफ्ट से अनौपचारिक वेल्ड करें",
+    "कुंजी-खाँचा अगले मानक आकार पुनः मशीन कर मिलती कुंजी लगाएँ, या शाफ्ट उचित मरम्मत करें",
+    "कागज़ पट्टी भरें",
+    "पतली कुंजी उपयोग करें"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Loose key must be properly re-fitted, not packed.",
+   "keyConcept": "Keyway repair",
+   "en": "A loose key rocks, frets and can shear; proper fit needs correct keyway width and key — packing or casual welding is unsafe.",
+   "hi": "ढीली कुंजी डोलती, फ्रेट करती व कट सकती है; उचित फिट हेतु सही खाँचा चौड़ाई व कुंजी चाहिए — भराव या अनौपचारिक वेल्ड असुरक्षित है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A limit switch in automation is used to:",
+   "hi": "स्वचालन में लिमिट स्विच उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Store PLC program",
+    "Increase motor torque",
+    "Measure temperature",
+    "Detect position/end of travel of moving part"
+   ],
+   "hi": [
+    "PLC कार्यक्रम संग्रहित करना",
+    "मोटर बलाघूर्ण बढ़ाना",
+    "ताप मापना",
+    "चल भाग स्थिति/यात्रा अंत पहचानना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Position/end-of-travel detection.",
+   "keyConcept": "Limit switch function",
+   "en": "Actuator of limit switch is pressed by moving part at set position, sending signal to control circuit/PLC.",
+   "hi": "लिमिट स्विच एक्ट्यूएटर निर्धारित स्थिति पर चल भाग से दबता है, नियंत्रण परिपथ/PLC को संकेत भेजता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A lifting hook has its throat opening visibly widened. This indicates:",
+   "hi": "उठान हुक का गला खुलाव स्पष्ट बढ़ा है। यह दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Hook is now stronger",
+    "Hook has been overloaded; withdraw from service",
+    "Only paint has stretched",
+    "Safe for lighter loads without inspection"
+   ],
+   "hi": [
+    "हुक अब मज़बूत है",
+    "हुक अतिभारित हुआ है; सेवा से हटाएँ",
+    "केवल रंग खिंचा है",
+    "बिना निरीक्षण हल्के भार हेतु सुरक्षित"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Widened throat means overload damage.",
+   "keyConcept": "Lifting hook inspection",
+   "en": "Throat opening increase is permanent deformation from overload; the hook must be removed and not straightened or derated by guess.",
+   "hi": "गला खुलाव बढ़ना अतिभार से स्थायी विकृति है; हुक हटाना चाहिए, सीधा या अनुमान से भार घटाना नहीं।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A job dimension is 25.00 ±0.05 mm. Acceptable size range is:",
+   "hi": "कार्य विमा 25.00 ±0.05 मिमी है। स्वीकार्य आकार परास है:"
+  },
+  "options": {
+   "en": [
+    "24.95 to 25.05 mm",
+    "25.00 to 25.05 mm only",
+    "24.50 to 25.50 mm",
+    "25.05 to 25.10 mm"
+   ],
+   "hi": [
+    "24.95 से 25.05 मिमी",
+    "केवल 25.00 से 25.05 मिमी",
+    "24.50 से 25.50 मिमी",
+    "25.05 से 25.10 मिमी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Add and subtract tolerance from basic size.",
+   "keyConcept": "Tolerance limits",
+   "en": "Limits = 25.00−0.05=24.95 and 25.00+0.05=25.05 mm; any size within is acceptable.",
+   "hi": "सीमाएँ = 25.00−0.05=24.95 व 25.00+0.05=25.05 मिमी; बीच का कोई आकार स्वीकार्य है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Bolt tightening in a flange joint should follow:",
+   "hi": "फ्लैंज जोड़ में बोल्ट कसना किस क्रम से हो?"
+  },
+  "options": {
+   "en": [
+    "Tighten one side completely first",
+    "Round in circle fully tightening each bolt once",
+    "Only alternate bolts",
+    "Cross/star pattern in stages to even gasket compression"
+   ],
+   "hi": [
+    "पहले एक ओर पूर्ण कसना",
+    "वृत्त में प्रत्येक बोल्ट एक बार पूर्ण कसना",
+    "केवल एकांतर बोल्ट",
+    "गैस्केट संपीड़न समान हेतु चरणों में क्रॉस/स्टार क्रम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Star pattern in stages for even sealing.",
+   "keyConcept": "Flange bolt tightening",
+   "en": "Star-pattern staged tightening compresses the gasket evenly and prevents flange distortion and leakage.",
+   "hi": "स्टार-क्रम चरणबद्ध कसना गैस्केट समान संपीड़ित कर फ्लैंज विकृति व रिसाव रोकता है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Sine bar of 200 mm length is set with slip gauges height 100 mm. Angle set is:",
+   "hi": "200 मिमी साइन बार स्लिप गेज ऊँचाई 100 मिमी से स्थापित है। स्थापित कोण है:"
+  },
+  "options": {
+   "en": [
+    "30°",
+    "60°",
+    "45°",
+    "15°"
+   ],
+   "hi": [
+    "30°",
+    "60°",
+    "45°",
+    "15°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "sin of angle equals slip height over bar length.",
+   "keyConcept": "Sine bar calculation",
+   "en": "sinθ = height/length = 100/200 = 0.5, so θ = 30°.",
+   "hi": "sinθ = ऊँचाई/लंबाई = 100/200 = 0.5, अतः θ = 30°।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Knurling on lathe is done to:",
+   "hi": "लेथ पर नर्लिंग इसलिए है:"
+  },
+  "options": {
+   "en": [
+    "Produce rough grip pattern on cylindrical surface",
+    "Reduce diameter accurately",
+    "Polish surface mirror finish",
+    "Cut threads"
+   ],
+   "hi": [
+    "बेलनाकार सतह पर खुरदरा पकड़ पैटर्न बनाना",
+    "व्यास सटीक घटाना",
+    "सतह दर्पण परिष्करण",
+    "चूड़ी काटना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Grip pattern by embossing.",
+   "keyConcept": "Knurling purpose",
+   "en": "Knurling rollers emboss diamond/straight pattern by pressure for hand grip, slightly raising diameter.",
+   "hi": "नर्लिंग रोलर दाब से हीरा/सीधा पैटर्न उभारते हैं हाथ पकड़ हेतु, व्यास हल्का बढ़ता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Capacitor in single-phase induction motor (capacitor-start) mainly:",
+   "hi": "एकल-फेज़ प्रेरण मोटर में संधारित्र (संधारित्र-स्टार्ट) मुख्यतः:"
+  },
+  "options": {
+   "en": [
+    "Acts as fuse",
+    "Stores fuel",
+    "Increases shaft diameter",
+    "Provides phase shift in start winding for starting torque"
+   ],
+   "hi": [
+    "फ्यूज़ रूप कार्य करता है",
+    "ईंधन संग्रहित करता है",
+    "शाफ्ट व्यास बढ़ाता है",
+    "प्रारंभ बलाघूर्ण हेतु स्टार्ट वाइंडिंग में फेज़ स्थानांतरण देता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Phase shift creates starting torque.",
+   "keyConcept": "Capacitor start motor",
+   "en": "Capacitor shifts current phase in auxiliary winding, creating rotating field component for starting.",
+   "hi": "संधारित्र सहायक वाइंडिंग धारा फेज़ खिसकाता है, प्रारंभ हेतु घूर्णन क्षेत्र घटक बनाता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Pneumatic air preparation: water separator removes:",
+   "hi": "वातिल वायु तैयारी: जल सेपरेटर हटाता है:"
+  },
+  "options": {
+   "en": [
+    "Dust of all sizes completely",
+    "Oil vapour completely",
+    "Condensed water droplets from compressed air",
+    "All pressure"
+   ],
+   "hi": [
+    "सभी आकार धूल पूर्णतः",
+    "तेल वाष्प पूर्णतः",
+    "संपीड़ित वायु से संघनित जल बूंदें",
+    "सारा दाब"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Removes condensed water droplets.",
+   "keyConcept": "Air water separator",
+   "en": "Separator/filter bowl collects condensed water and larger particles; drain regularly or water reaches valves/cylinders causing corrosion.",
+   "hi": "सेपरेटर/फिल्टर बाउल संघनित जल व बड़े कण एकत्र करता है; नियमित निकालें वरना जल वाल्व/सिलिंडर पहुँच क्षरण करता है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Colour code: a fire extinguisher suitable for electrical fires is typically:",
+   "hi": "रंग कोड: विद्युत अग्नि हेतु उपयुक्त अग्निशामक सामान्यतः है:"
+  },
+  "options": {
+   "en": [
+    "Foam extinguisher used freely on live panel",
+    "Sand bucket only",
+    "Water extinguisher",
+    "CO₂ extinguisher"
+   ],
+   "hi": [
+    "जीवंत पैनल पर स्वतंत्र फोम अग्निशामक",
+    "केवल रेत बाल्टी",
+    "जल अग्निशामक",
+    "CO₂ अग्निशामक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "CO₂ for electrical fires; never water on live gear.",
+   "keyConcept": "Fire extinguisher selection",
+   "en": "CO₂ is non-conductive and leaves no residue, suitable for electrical fires; water/foam conduct electricity and must not be used on live equipment.",
+   "hi": "CO₂ अचालक है व अवशेष नहीं छोड़ता, विद्युत अग्नि हेतु उपयुक्त है; जल/फोम विद्युत चालक हैं, जीवंत उपकरण पर नहीं उपयोग करने चाहिए।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Before using a portable electric drill with metal body, check that:",
+   "hi": "धातु बॉडी वाले पोर्टेबल विद्युत ड्रिल उपयोग से पहले जाँचें कि:"
+  },
+  "options": {
+   "en": [
+    "Chuck key is tied to cable",
+    "Drill is painted",
+    "Earth continuity/cable insulation is sound, or it is double-insulated type",
+    "Speed is maximum"
+   ],
+   "hi": [
+    "चक कुंजी केबल से बँधी है",
+    "ड्रिल रंगा है",
+    "अर्थ निरंतरता/केबल इन्सुलेशन ठीक है, या वह द्वि-इन्सुलेटेड प्रकार है",
+    "गति अधिकतम है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Check earth/insulation before use.",
+   "keyConcept": "Portable tool electrical safety",
+   "en": "A faulty earth or damaged cable can make the metal body live; double-insulated tools are marked and need no earth.",
+   "hi": "दोषपूर्ण अर्थ या क्षतिग्रस्त केबल धातु बॉडी जीवंत कर सकती है; द्वि-इन्सुलेटेड टूल चिह्नित होते हैं व अर्थ नहीं चाहिए।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Outside caliper with steel rule measurement is less accurate mainly because:",
+   "hi": "स्टील रूल संग बाह्य कैलिपर माप कम सटीक मुख्यतः क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "Rule has no markings",
+    "Caliper legs are metal",
+    "It depends on feel/transfer to rule, adding error",
+    "It measures only length"
+   ],
+   "hi": [
+    "रूल पर चिह्न नहीं",
+    "कैलिपर टाँगें धातु हैं",
+    "यह अनुभव/रूल स्थानांतरण पर निर्भर है, त्रुटि जुड़ती है",
+    "केवल लंबाई मापता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Feel and transfer add error.",
+   "keyConcept": "Transfer measurement error",
+   "en": "Transfer instruments add feel and reading errors; direct-reading micrometer/caliper is preferred for precision.",
+   "hi": "स्थानांतरण यंत्र अनुभव व पाठ्यांक त्रुटि जोड़ते हैं; परिशुद्धता हेतु प्रत्यक्ष-पाठ्य माइक्रोमीटर/कैलिपर पसंद है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A crane load chart must be consulted because capacity:",
+   "hi": "क्रेन भार चार्ट देखना आवश्यक है क्योंकि क्षमता:"
+  },
+  "options": {
+   "en": [
+    "Decreases as working radius increases",
+    "Depends only on hook colour",
+    "Is same at all radii",
+    "Increases with radius"
+   ],
+   "hi": [
+    "कार्य त्रिज्या बढ़ने पर घटती है",
+    "केवल हुक रंग पर निर्भर",
+    "सभी त्रिज्या पर समान है",
+    "त्रिज्या संग बढ़ती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Capacity drops as radius increases.",
+   "keyConcept": "Crane load chart",
+   "en": "Rated capacity falls with radius (boom outreach); exceeding chart capacity risks tipping/structural failure.",
+   "hi": "रेटेड क्षमता त्रिज्या (बूम पहुँच) संग घटती है; चार्ट क्षमता पार करना पलटने/संरचना विफलता खतरा है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A maintenance history card/logbook is useful mainly to:",
+   "hi": "रखरखाव इतिहास कार्ड/लॉगबुक मुख्यतः उपयोगी है:"
+  },
+  "options": {
+   "en": [
+    "Track failures, repairs and parts to spot repeat problems",
+    "Hide breakdowns",
+    "Decorate office",
+    "Replace inspection"
+   ],
+   "hi": [
+    "विफलता, मरम्मत व पुर्जे ट्रैक कर दोहराई समस्याएँ पहचानना",
+    "ब्रेकडाउन छिपाना",
+    "कार्यालय सजाना",
+    "निरीक्षण बदलना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "History reveals repeat failure patterns.",
+   "keyConcept": "Maintenance records",
+   "en": "Recorded history reveals repeat failures, MTBF trends and parts consumption for better planning.",
+   "hi": "अभिलेखित इतिहास दोहराई विफलता, MTBF प्रवृत्ति व पुर्जा खपत दिखाकर बेहतर योजना देता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Overhauling a machine means:",
+   "hi": "मशीन ओवरहॉलिंग अर्थात:"
+  },
+  "options": {
+   "en": [
+    "Only washing machine",
+    "Running at overload",
+    "Dismantling, inspecting, repairing/replacing worn parts and reassembling to restore condition",
+    "Painting only"
+   ],
+   "hi": [
+    "केवल मशीन धोना",
+    "अतिभार चलाना",
+    "खोलना, निरीक्षण, घिसे पुर्जे मरम्मत/बदलना व पुनः जोड़कर स्थिति बहाल करना",
+    "केवल रंगना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Strip, inspect, renew, reassemble, test.",
+   "keyConcept": "Machine overhaul",
+   "en": "Overhaul is major restoration: strip, inspect, renew worn components, reassemble, test and recommission.",
+   "hi": "ओवरहॉल प्रमुख बहाली है: खोलना, निरीक्षण, घिसे घटक नवीनीकरण, पुनः जोड़ना, परीक्षण व पुनः चालू करना।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "PLC scan cycle broadly consists of:",
+   "hi": "PLC स्कैन चक्र व्यापकतः शामिल है:"
+  },
+  "options": {
+   "en": [
+    "Start all motors together",
+    "Read inputs, execute program, update outputs",
+    "Charge battery, paint panel",
+    "Only print program"
+   ],
+   "hi": [
+    "सभी मोटर साथ शुरू करना",
+    "निवेश पढ़ना, कार्यक्रम चलाना, आउटपुट अद्यतन",
+    "बैटरी चार्ज, पैनल रंग",
+    "केवल कार्यक्रम छापना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Read inputs, solve logic, write outputs.",
+   "keyConcept": "PLC scan cycle",
+   "en": "Each scan: input image updated, ladder/logic executed, output image written to terminals — repeatedly.",
+   "hi": "प्रत्येक स्कैन: निवेश छवि अद्यतन, लैडर/तर्क चलाना, आउटपुट छवि टर्मिनल लिखना — बार-बार।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "During lathe turning of a shaft, coolant is used mainly to:",
+   "hi": "शाफ्ट की लेथ टर्निंग के दौरान शीतलक मुख्यतः इसलिए उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Increases tool wear",
+    "Makes job heavier",
+    "Replaces correct speed",
+    "Removes heat, reduces friction and flushes chips"
+   ],
+   "hi": [
+    "टूल घिसाव बढ़ाता है",
+    "कार्य भारी करता है",
+    "सही गति बदलता है",
+    "ताप हटाता, घर्षण घटाता व चिप्स बहाता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Cool, lubricate and flush chips.",
+   "keyConcept": "Cutting fluid function",
+   "en": "Cutting fluid cools tool/work, lubricates, improves finish/tool life and washes chips from the cutting zone.",
+   "hi": "कर्तन द्रव टूल/कार्य ठंडा, स्नेहन, परिष्करण/टूल आयु सुधार व कर्तन क्षेत्र से चिप्स बहाता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Milling cutter teeth are sharpened mainly on:",
+   "hi": "मिलिंग कटर दाँत मुख्यतः कहाँ तीखे किए जाते हैं?"
+  },
+  "options": {
+   "en": [
+    "The shank only",
+    "The land/face as per cutter type, maintaining clearance angle",
+    "The hub",
+    "The arbor"
+   ],
+   "hi": [
+    "केवल शैंक पर",
+    "कटर प्रकार अनुसार लैंड/फलक पर, क्लीयरेंस कोण बनाए रखकर",
+    "हब पर",
+    "आर्बर पर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Restore edge and clearance angle.",
+   "keyConcept": "Milling cutter sharpening",
+   "en": "Resharpening restores cutting edge and clearance; wrong grinding destroys tooth geometry and causes rubbing/heat.",
+   "hi": "पुनः तीखा करना कर्तन किनारा व क्लीयरेंस पुनः देता है; गलत घिसाई दाँत ज्यामिति नष्ट कर रगड़/ताप करती है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A worm gear drive is chosen mainly when:",
+   "hi": "वर्म गियर ड्राइव मुख्यतः तब चुना जाता है जब:"
+  },
+  "options": {
+   "en": [
+    "No lubrication is available ever",
+    "Shafts are parallel and ratio 1:1",
+    "Exact same speed needed",
+    "Large speed reduction in single stage with shafts at 90° is needed"
+   ],
+   "hi": [
+    "कभी स्नेहन उपलब्ध नहीं",
+    "शाफ्ट समानांतर व अनुपात 1:1 है",
+    "ठीक समान गति चाहिए",
+    "एक चरण में बड़ा गति न्यूनीकरण व शाफ्ट 90° पर चाहिए"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "High single-stage reduction at 90 degrees.",
+   "keyConcept": "Worm gear application",
+   "en": "Worm drives give high reduction (e.g. 40:1) in one stage between non-parallel, non-intersecting shafts, often self-locking.",
+   "hi": "वर्म ड्राइव असमानांतर, अप्रतिच्छेदी शाफ्ट बीच एक चरण में उच्च न्यूनीकरण (जैसे 40:1) देता है, प्रायः स्व-लॉकिंग।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Thread cutting on lathe: pitch of thread produced depends on:",
+   "hi": "लेथ पर चूड़ी कर्तन: बनी चूड़ी पिच निर्भर करती है:"
+  },
+  "options": {
+   "en": [
+    "Coolant flow",
+    "Tool colour",
+    "Chuck size only",
+    "Lead screw pitch and change gear ratio setting"
+   ],
+   "hi": [
+    "शीतलक प्रवाह",
+    "टूल रंग",
+    "केवल चक आकार",
+    "लीड स्क्रू पिच व चेंज गियर अनुपात सेटिंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Gear ratio sets carriage advance per revolution.",
+   "keyConcept": "Lathe thread cutting",
+   "en": "The carriage must advance one thread pitch per spindle revolution, set by lead screw and gear train ratio.",
+   "hi": "कैरिज को प्रति स्पिंडल चक्कर एक चूड़ी पिच आगे बढ़ना चाहिए, लीड स्क्रू व गियर ट्रेन अनुपात से निर्धारित।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Materials, Welding & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "In MIG welding, shielding gas mainly:",
+   "hi": "MIG वेल्डिंग में शील्डिंग गैस मुख्यतः:"
+  },
+  "options": {
+   "en": [
+    "Replaces power source",
+    "Protects molten weld pool from atmospheric contamination",
+    "Increases wire diameter",
+    "Cools welder"
+   ],
+   "hi": [
+    "शक्ति स्रोत बदलती है",
+    "पिघले वेल्ड पूल को वायुमंडलीय संदूषण से बचाती है",
+    "तार व्यास बढ़ाती है",
+    "वेल्डर ठंडा करती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Gas shield protects weld pool.",
+   "keyConcept": "MIG shielding gas",
+   "en": "Argon/CO₂ shield excludes oxygen/nitrogen from arc and pool, preventing porosity and oxidation.",
+   "hi": "आर्गन/CO₂ शील्ड आर्क व पूल से ऑक्सीजन/नाइट्रोजन दूर रखती है, सरंध्रता व ऑक्सीकरण रोकती है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A check valve that allows free flow one way and controlled flow the other (with throttle) is:",
+   "hi": "एक दिशा मुक्त प्रवाह व दूसरी नियंत्रित प्रवाह (थ्रॉटल सहित) देने वाला चेक वाल्व है:"
+  },
+  "options": {
+   "en": [
+    "Pressure reducing valve",
+    "Relief valve",
+    "Throttle-check (one-way flow control) valve",
+    "Sequence valve"
+   ],
+   "hi": [
+    "दाब न्यूनीकरण वाल्व",
+    "रिलीफ वाल्व",
+    "थ्रॉटल-चेक (एक-दिशा प्रवाह नियंत्रण) वाल्व",
+    "सीक्वेंस वाल्व"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Check plus throttle in parallel.",
+   "keyConcept": "One-way flow control valve",
+   "en": "One-way flow control combines check and throttle in parallel — free flow one direction, metered flow in the other.",
+   "hi": "एक-दिशा प्रवाह नियंत्रण समानांतर चेक व थ्रॉटल जोड़ता है — एक दिशा मुक्त, दूसरी मापित प्रवाह।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Balancing a fan impeller after blade repair is needed to:",
+   "hi": "ब्लेड मरम्मत बाद पंखा इम्पेलर संतुलन आवश्यक है:"
+  },
+  "options": {
+   "en": [
+    "Increase fan colour",
+    "Prevent vibration and bearing damage from unbalance",
+    "Reduce air flow",
+    "Make impeller heavier on one side"
+   ],
+   "hi": [
+    "पंखा रंग बढ़ाना",
+    "असंतुलन से कंपन व बेयरिंग क्षति रोकना",
+    "वायु प्रवाह घटाना",
+    "इम्पेलर एक ओर भारी करना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Repair upsets balance; rebalance to stop vibration.",
+   "keyConcept": "Fan balancing",
+   "en": "Repair changes mass distribution; static/dynamic balancing restores smooth running and bearing life.",
+   "hi": "मरम्मत द्रव्यमान वितरण बदलती है; स्थैतिक/गतिक संतुलन सुगम चलन व बेयरिंग आयु बहाल करता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A thermocouple measures temperature by:",
+   "hi": "थर्मोकपल ताप किससे मापता है?"
+  },
+  "options": {
+   "en": [
+    "Small voltage generated at junction of two dissimilar metals",
+    "Colour change of paint",
+    "Expansion of mercury",
+    "Resistance change of copper wire only"
+   ],
+   "hi": [
+    "दो भिन्न धातु संधि पर उत्पन्न छोटा वोल्टेज",
+    "रंग परिवर्तन",
+    "पारा विस्तार",
+    "केवल ताँबा तार प्रतिरोध परिवर्तन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Dissimilar metals generate temperature voltage.",
+   "keyConcept": "Thermocouple principle",
+   "en": "Seebeck effect: dissimilar-metal junction produces millivolt signal proportional to temperature difference.",
+   "hi": "सीबेक प्रभाव: भिन्न-धातु संधि ताप अंतर आनुपातिक मिलीवोल्ट संकेत उत्पन्न करती है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "OR gate output is HIGH when:",
+   "hi": "OR गेट आउटपुट HIGH होता है जब:"
+  },
+  "options": {
+   "en": [
+    "Inputs are equal only",
+    "Any one or more inputs are HIGH",
+    "All inputs LOW",
+    "No input connected"
+   ],
+   "hi": [
+    "केवल निवेश समान",
+    "कोई एक या अधिक निवेश HIGH हों",
+    "सभी निवेश LOW",
+    "कोई निवेश जुड़ा नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Any HIGH input gives HIGH output.",
+   "keyConcept": "OR gate logic",
+   "en": "OR gives HIGH if at least one input is HIGH; only all-LOW gives LOW output.",
+   "hi": "OR कम से कम एक निवेश HIGH पर HIGH देता है; केवल सभी LOW पर LOW आउटपुट।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "In turning, depth of cut is:",
+   "hi": "टर्निंग में कर्तन गहराई है:"
+  },
+  "options": {
+   "en": [
+    "Radial distance tool penetrates into work per pass",
+    "Feed per revolution",
+    "Tool nose radius",
+    "Spindle speed"
+   ],
+   "hi": [
+    "प्रति पास टूल कार्य में त्रिज्य प्रवेश दूरी",
+    "प्रति चक्कर फीड",
+    "टूल नोज़ त्रिज्या",
+    "स्पिंडल गति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Radial infeed; diameter drops by 2×depth.",
+   "keyConcept": "Depth of cut",
+   "en": "Depth of cut is radial infeed; diameter reduces by twice the depth of cut in turning.",
+   "hi": "कर्तन गहराई त्रिज्य इनफीड है; टर्निंग में व्यास कर्तन गहराई के दोगुने से घटता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Pumps, Compressors & Conveyors • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Positive displacement pump (gear pump) delivery is mainly proportional to:",
+   "hi": "धनात्मक विस्थापन पंप (गियर पंप) वितरण मुख्यतः आनुपातिक है:"
+  },
+  "options": {
+   "en": [
+    "Discharge pressure only",
+    "Pipe length only",
+    "Suction tank colour",
+    "Speed (rpm), nearly independent of pressure within rating"
+   ],
+   "hi": [
+    "केवल डिस्चार्ज दाब",
+    "केवल पाइप लंबाई",
+    "सक्शन टंकी रंग",
+    "गति (rpm), रेटिंग में दाब से लगभग स्वतंत्र"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Flow proportional to speed.",
+   "keyConcept": "Positive displacement pump",
+   "en": "Gear pump moves fixed volume per revolution, so flow rises with speed; pressure is set by load/relief, and relief protection is essential.",
+   "hi": "गियर पंप प्रति चक्कर स्थिर आयतन भेजता है, प्रवाह गति संग बढ़ता है; दाब भार/रिलीफ से निर्धारित, रिलीफ रक्षा आवश्यक है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Lathe bed ways are usually:",
+   "hi": "लेथ बेड वे सामान्यतः होते हैं:"
+  },
+  "options": {
+   "en": [
+    "Made of wood",
+    "Left rough cast",
+    "Coated with paint only",
+    "Hardened and ground for wear resistance and accuracy"
+   ],
+   "hi": [
+    "लकड़ी बने",
+    "खुरदरे ढले छोड़े",
+    "केवल रंग लेपित",
+    "घिसाव प्रतिरोध व सटीकता हेतु कठोरीकृत व घिसे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Hardened ground ways preserve accuracy.",
+   "keyConcept": "Lathe bed ways",
+   "en": "Bed ways guide carriage/tailstock; hardening and grinding keep them accurate and wear-resistant over long service.",
+   "hi": "बेड वे कैरिज/टेलस्टॉक निर्देशित करते हैं; कठोरीकरण व घिसाई लंबे सेवा में सटीक व घिसाव-प्रतिरोधी रखती है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Belt tension too high causes:",
+   "hi": "बेल्ट तनाव बहुत अधिक होने से होता है:"
+  },
+  "options": {
+   "en": [
+    "Excess bearing load, shaft bending and belt wear",
+    "Better efficiency without limit",
+    "No slip ever and longer life always",
+    "Pulley diameter increase"
+   ],
+   "hi": [
+    "अधिक बेयरिंग भार, शाफ्ट झुकाव व बेल्ट घिसाव",
+    "बिना सीमा बेहतर दक्षता",
+    "कभी स्लिप नहीं व सदैव लंबी आयु",
+    "पुली व्यास वृद्धि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Too much tension overloads bearings and shafts.",
+   "keyConcept": "Belt over-tension",
+   "en": "Over-tension loads bearings/shafts and stretches belt; correct tension is just enough to transmit load without slip.",
+   "hi": "अतितनाव बेयरिंग/शाफ्ट भारित व बेल्ट खींचता है; सही तनाव बिना स्लिप भार संचार हेतु पर्याप्त मात्र है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A relay coil rated 24 V DC connected to 230 V AC will:",
+   "hi": "24 V DC रेटेड रिले कॉइल 230 V AC से जोड़ने पर:"
+  },
+  "options": {
+   "en": [
+    "Reduce voltage safely",
+    "Become a transformer",
+    "Burn out / be damaged quickly",
+    "Work perfectly"
+   ],
+   "hi": [
+    "वोल्टेज सुरक्षित घटाएगी",
+    "ट्रांसफॉर्मर बनेगी",
+    "जल जाएगी / शीघ्र क्षतिग्रस्त होगी",
+    "पूर्ण कार्य करेगी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Match coil voltage and type to supply.",
+   "keyConcept": "Relay coil rating",
+   "en": "Coil voltage/type must match supply; gross overvoltage destroys insulation and coil, a fire risk.",
+   "hi": "कॉइल वोल्टेज/प्रकार आपूर्ति मिलना चाहिए; अत्यधिक वोल्टेज इन्सुलेशन व कॉइल नष्ट करता है, अग्नि खतरा।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Velocity ratio of a belt drive where driver 200 mm, driven 50 mm, driver speed 720 rpm: driven speed is:",
+   "hi": "बेल्ट ड्राइव वेग अनुपात जहाँ चालक 200 मिमी, चालित 50 मिमी, चालक गति 720 rpm: चालित गति है:"
+  },
+  "options": {
+   "en": [
+    "2880 rpm",
+    "180 rpm",
+    "360 rpm",
+    "720 rpm"
+   ],
+   "hi": [
+    "2880 rpm",
+    "180 rpm",
+    "360 rpm",
+    "720 rpm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Smaller driven pulley increases speed.",
+   "keyConcept": "Belt speed-up ratio",
+   "en": "N2=720×200/50=2880 rpm; smaller driven pulley speeds up.",
+   "hi": "N2=720×200/50=2880 rpm; छोटी चालित पुली गति बढ़ाती है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Flat belt drive with open belt: both pulleys rotate:",
+   "hi": "खुली बेल्ट वाले समतल बेल्ट ड्राइव में दोनों पुली घूमती हैं:"
+  },
+  "options": {
+   "en": [
+    "Direction changes each minute",
+    "Only driver rotates",
+    "In the same direction",
+    "In opposite directions"
+   ],
+   "hi": [
+    "दिशा प्रति मिनट बदलती है",
+    "केवल चालक घूमती है",
+    "समान दिशा में",
+    "विपरीत दिशाओं में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Open belt same direction, crossed opposite.",
+   "keyConcept": "Open vs crossed belt",
+   "en": "Open belt gives same-direction rotation; crossed belt reverses direction and increases wrap angle.",
+   "hi": "खुली बेल्ट समान-दिशा घूर्णन देती है; क्रॉस बेल्ट दिशा उलटकर रैप कोण बढ़ाती है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Electrical, PLC & Automation • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Fuse rating for a circuit should be:",
+   "hi": "परिपथ हेतु फ्यूज़ रेटिंग होनी चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Slightly above normal load current, below cable safe capacity",
+    "As high as available",
+    "Equal to short-circuit current",
+    "Much below load current"
+   ],
+   "hi": [
+    "सामान्य भार धारा से थोड़ी ऊपर, केबल सुरक्षित क्षमता से नीचे",
+    "उपलब्ध अधिकतम",
+    "लघुपरिपथ धारा बराबर",
+    "भार धारा से बहुत नीचे"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Above load, below cable capacity.",
+   "keyConcept": "Fuse selection",
+   "en": "Fuse must carry normal load without nuisance blowing yet melt before cable/equipment overheats on fault.",
+   "hi": "फ्यूज़ सामान्य भार बिना अनावश्यक उड़े ले जाए पर दोष पर केबल/उपकरण गर्म होने से पहले पिघले।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A spare part criticality analysis (VED) classifies spares as:",
+   "hi": "स्पेयर पुर्जा क्रिटिकैलिटी विश्लेषण (VED) स्पेयर वर्गीकृत करता है:"
+  },
+  "options": {
+   "en": [
+    "Variable, Easy, Difficult",
+    "Very Expensive Daily",
+    "Vital, Essential, Desirable",
+    "Vendor, Engineer, Driver"
+   ],
+   "hi": [
+    "परिवर्ती, सरल, कठिन",
+    "बहुत महँगा दैनिक",
+    "वाइटल, एसेंशियल, डिज़ायरेबल",
+    "विक्रेता, इंजीनियर, चालक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Vital-Essential-Desirable spare ranking.",
+   "keyConcept": "VED analysis",
+   "en": "VED ranks spares by consequence of stock-out: Vital (production stops), Essential, Desirable — guiding stock levels.",
+   "hi": "VED स्टॉक समाप्ति परिणाम से स्पेयर क्रम देता है: वाइटल (उत्पादन रुके), एसेंशियल, डिज़ायरेबल — स्टॉक स्तर मार्गदर्शन।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Surface roughness symbol Ra value smaller means surface is:",
+   "hi": "पृष्ठ खुरदरापन प्रतीक Ra मान छोटा अर्थात पृष्ठ है:"
+  },
+  "options": {
+   "en": [
+    "Smoother/finer finish",
+    "Rougher finish",
+    "Harder material",
+    "Larger size"
+   ],
+   "hi": [
+    "चिकना/महीन परिष्करण",
+    "खुरदरा परिष्करण",
+    "कठोर पदार्थ",
+    "बड़ा आकार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Smaller Ra means smoother surface.",
+   "keyConcept": "Surface finish Ra",
+   "en": "Ra is average roughness height; smaller Ra means finer, smoother surface.",
+   "hi": "Ra औसत खुरदरापन ऊँचाई है; छोटा Ra अर्थात महीन, चिकना पृष्ठ।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Accumulator in hydraulic system mainly:",
+   "hi": "हाइड्रोलिक तंत्र में एक्युमुलेटर मुख्यतः:"
+  },
+  "options": {
+   "en": [
+    "Stores pressurised oil energy, absorbs shocks/supplies peak flow",
+    "Filters oil",
+    "Measures pressure",
+    "Cools oil"
+   ],
+   "hi": [
+    "दाबित तेल ऊर्जा संग्रहित, झटके अवशोषित/शिखर प्रवाह देता है",
+    "तेल फिल्टर करता है",
+    "दाब मापता है",
+    "तेल ठंडा करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Stores pressurised energy.",
+   "keyConcept": "Hydraulic accumulator",
+   "en": "Gas-charged accumulator stores energy, smooths pulsations, compensates leakage and can provide emergency flow.",
+   "hi": "गैस-चार्ज एक्युमुलेटर ऊर्जा संग्रहित, स्पंदन सुगम, रिसाव पूर्ति व आपात प्रवाह दे सकता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Materials, Welding & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Annealing a steel machine component mainly:",
+   "hi": "स्टील मशीन घटक की एनीलिंग मुख्यतः:"
+  },
+  "options": {
+   "en": [
+    "Makes steel brittle",
+    "Softens steel, relieves stresses and improves machinability by slow cooling",
+    "Removes all iron",
+    "Hardens steel maximum"
+   ],
+   "hi": [
+    "स्टील भंगुर बनाती है",
+    "धीमे शीतलन से स्टील नरम, प्रतिबल दूर व मशीननीयता सुधारती है",
+    "सारा लौह हटाती है",
+    "स्टील अधिकतम कठोर करती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Slow cool to soften and relieve stress.",
+   "keyConcept": "Annealing purpose",
+   "en": "Heating above critical and furnace cooling gives soft, stress-free structure easy to machine/form.",
+   "hi": "क्रांतिक से ऊपर गर्म कर भट्टी शीतलन नरम, प्रतिबल-मुक्त संरचना देता है जो मशीन/आकार हेतु सरल है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Double-acting cylinder extends with force greater than retracts (same pressure) because:",
+   "hi": "द्वि-क्रियाशील सिलिंडर समान दाब पर वापसी से अधिक बल से बढ़ता है क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "Rod side area is smaller due to rod cross-section",
+    "Pressure changes",
+    "Cushion absorbs force",
+    "Seals differ in colour"
+   ],
+   "hi": [
+    "रॉड अनुप्रस्थ-काट कारण रॉड पक्ष क्षेत्रफल छोटा है",
+    "दाब बदलता है",
+    "कुशन बल अवशोषित करता है",
+    "सील रंग भिन्न है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Rod reduces effective area on retract.",
+   "keyConcept": "Cylinder extend vs retract force",
+   "en": "Extend force = P×full piston area; retract force = P×(piston−rod area), hence smaller.",
+   "hi": "बढ़त बल = P×पूर्ण पिस्टन क्षेत्रफल; वापसी बल = P×(पिस्टन−रॉड क्षेत्रफल), अतः छोटा।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Condition monitoring by vibration is an example of:",
+   "hi": "कंपन द्वारा स्थिति निगरानी उदाहरण है:"
+  },
+  "options": {
+   "en": [
+    "Breakdown maintenance",
+    "Painting schedule",
+    "Predictive maintenance",
+    "No maintenance"
+   ],
+   "hi": [
+    "ब्रेकडाउन रखरखाव",
+    "रंग अनुसूची",
+    "पूर्वानुमान रखरखाव",
+    "कोई रखरखाव नहीं"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Condition data predicts failure.",
+   "keyConcept": "Predictive maintenance",
+   "en": "Measuring condition (vibration, temperature, oil debris) to predict failure and plan repair is predictive maintenance.",
+   "hi": "विफलता पूर्वानुमान व मरम्मत योजना हेतु स्थिति (कंपन, ताप, तेल मलबा) मापना पूर्वानुमान रखरखाव है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Chisel cutting edge angle for general work on mild steel is about:",
+   "hi": "माइल्ड स्टील सामान्य कार्य हेतु चीजल कर्तन किनारा कोण लगभग है:"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "60°",
+    "30°",
+    "120°"
+   ],
+   "hi": [
+    "90°",
+    "60°",
+    "30°",
+    "120°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "60 degrees for mild steel chiselling.",
+   "keyConcept": "Chisel edge angle",
+   "en": "About 60° included angle suits mild steel; softer metals use smaller, harder metals larger edge angles.",
+   "hi": "लगभग 60° सम्मिलित कोण माइल्ड स्टील हेतु उपयुक्त है; नरम धातु छोटा, कठोर धातु बड़ा किनारा कोण उपयोग करती है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Which guarding is correct for a rotating shaft coupling near a walkway?",
+   "hi": "पैदल मार्ग निकट घूर्णन शाफ्ट कपलिंग हेतु सही गार्डिंग कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Warning board only, no guard",
+    "Painted yellow line on floor only",
+    "Fixed enclosed guard covering coupling and shaft ends",
+    "Loose cloth cover"
+   ],
+   "hi": [
+    "केवल चेतावनी बोर्ड, गार्ड नहीं",
+    "केवल फर्श पर पीली रेखा",
+    "कपलिंग व शाफ्ट छोर ढकता स्थिर बंद गार्ड",
+    "ढीला कपड़ा आवरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Physical fixed guard for rotating coupling.",
+   "keyConcept": "Machine guarding",
+   "en": "Rotating parts near people need a fixed physical guard; paint lines and boards do not prevent entanglement with clothing/hair.",
+   "hi": "लोगों निकट घूर्णन भागों को स्थिर भौतिक गार्ड चाहिए; रंग रेखा व बोर्ड कपड़े/बाल फँसना नहीं रोकते।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Materials, Welding & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Stainless steel parts in a plant resist rust mainly due to:",
+   "hi": "प्लांट में स्टेनलेस स्टील भाग जंग का प्रतिरोध मुख्यतः किस कारण करते हैं?"
+  },
+  "options": {
+   "en": [
+    "High carbon content",
+    "Paint layer",
+    "Nickel making it magnetic",
+    "Chromium forming passive oxide film"
+   ],
+   "hi": [
+    "उच्च कार्बन मात्रा",
+    "रंग परत",
+    "निकेल चुंबकीय बनाना",
+    "क्रोमियम निष्क्रिय ऑक्साइड परत बनाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Chromium passive film.",
+   "keyConcept": "Stainless steel corrosion resistance",
+   "en": "Chromium (≥ about 10.5%) forms a thin self-healing passive chromium-oxide film protecting underlying steel.",
+   "hi": "क्रोमियम (≥ लगभग 10.5%) पतली स्व-उपचार निष्क्रिय क्रोमियम-ऑक्साइड परत बनाकर नीचे स्टील बचाता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Thrust bearing is used to take:",
+   "hi": "प्रणोद बेयरिंग किसे लेने हेतु है?"
+  },
+  "options": {
+   "en": [
+    "Heat only",
+    "Axial load along the shaft",
+    "Belt tension only",
+    "Only radial load"
+   ],
+   "hi": [
+    "केवल ताप",
+    "शाफ्ट अनुदिश अक्षीय भार",
+    "केवल बेल्ट तनाव",
+    "केवल त्रिज्य भार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Thrust bearing takes axial load.",
+   "keyConcept": "Thrust bearing",
+   "en": "Thrust bearings support axial loads; journal/radial bearings support loads perpendicular to shaft axis.",
+   "hi": "प्रणोद बेयरिंग अक्षीय भार समर्थित करते हैं; जर्नल/त्रिज्य बेयरिंग शाफ्ट अक्ष लंबवत भार समर्थित करते हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Hydraulic cylinder cushioning at stroke end:",
+   "hi": "स्ट्रोक अंत पर हाइड्रोलिक सिलिंडर कुशनिंग:"
+  },
+  "options": {
+   "en": [
+    "Stops oil supply to pump",
+    "Measures stroke",
+    "Increases final speed",
+    "Decelerates piston to prevent end-cap impact"
+   ],
+   "hi": [
+    "पंप तेल आपूर्ति रोकती है",
+    "स्ट्रोक मापती है",
+    "अंतिम गति बढ़ाती है",
+    "अंत-ढक्कन आघात रोकने हेतु पिस्टन मंद करती है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Throttled exhaust slows piston at end.",
+   "keyConcept": "Cylinder cushioning",
+   "en": "Cushion traps oil at end of stroke, throttling exhaust so piston slows before hitting cap.",
+   "hi": "कुशन स्ट्रोक अंत पर तेल फँसाकर निकास थ्रॉटल करता है ताकि पिस्टन ढक्कन टकराने से पहले धीमा हो।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Materials, Welding & Heat Treatment • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Case hardening (carburising) is used to get:",
+   "hi": "केस कठोरीकरण (कार्बुराइज़िंग) इसलिए है:"
+  },
+  "options": {
+   "en": [
+    "Magnetic surface only",
+    "Uniform brittleness throughout",
+    "Hard wear-resistant surface with tough core",
+    "Soft surface with hard core"
+   ],
+   "hi": [
+    "केवल चुंबकीय सतह",
+    "सर्वत्र समान भंगुरता",
+    "कठोर घिसाव-प्रतिरोधी सतह व सहनशील कोर",
+    "नरम सतह व कठोर कोर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Hard case, tough core.",
+   "keyConcept": "Case hardening",
+   "en": "Carbon is diffused into surface of low-carbon steel then quenched: hard case resists wear, tough core absorbs shock — gears, pins.",
+   "hi": "निम्न-कार्बन स्टील सतह में कार्बन विसरित कर शमन: कठोर केस घिसाव रोकता है, सहनशील कोर झटका अवशोषित करता है — गियर, पिन।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Pumps, Compressors & Conveyors • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Screw conveyor is suitable for:",
+   "hi": "स्क्रू कन्वेयर उपयुक्त है:"
+  },
+  "options": {
+   "en": [
+    "Pumping water",
+    "Moving bulk granular/powder material in enclosed trough",
+    "Lifting people",
+    "High-speed parcel sorting only"
+   ],
+   "hi": [
+    "जल पंप करना",
+    "बंद ट्रफ में थोक दानेदार/पाउडर पदार्थ भेजना",
+    "लोग उठाना",
+    "केवल उच्च-गति पार्सल छँटाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Bulk solids in enclosed trough.",
+   "keyConcept": "Screw conveyor application",
+   "en": "Rotating helical screw pushes bulk solids along trough, enclosed and compact for powders/granules.",
+   "hi": "घूर्णन हेलिकल स्क्रू थोक ठोस ट्रफ अनुदिश धकेलता है, पाउडर/दानों हेतु बंद व सघन।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Safety & Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A worker must grind a small job on a pedestal grinder. Correct method is:",
+   "hi": "कर्मी को पेडेस्टल ग्राइंडर पर छोटा कार्य घिसना है। सही विधि है:"
+  },
+  "options": {
+   "en": [
+    "Hold job firmly, use tool rest adjusted close to wheel, wear goggles",
+    "Hold job in a cloth and press hard on wheel side",
+    "Remove tool rest for better access",
+    "Grind on the side face of the wheel"
+   ],
+   "hi": [
+    "कार्य दृढ़ पकड़ें, टूल रेस्ट पहिए निकट समायोजित करें, चश्मा पहनें",
+    "कार्य कपड़े में पकड़ पहिया किनारे पर ज़ोर दबाएँ",
+    "बेहतर पहुँच हेतु टूल रेस्ट हटाएँ",
+    "पहिए के पार्श्व फलक पर घिसें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Close tool-rest gap, goggles, no side grinding.",
+   "keyConcept": "Pedestal grinder safety",
+   "en": "Tool rest gap should be small (about 2-3 mm) so work cannot jam between rest and wheel; side grinding can break a straight wheel.",
+   "hi": "टूल रेस्ट अंतर छोटा (लगभग 2-3 मिमी) हो ताकि कार्य रेस्ट व पहिए बीच न फँसे; पार्श्व घिसाई सीधा पहिया तोड़ सकती है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Grinding wheel grade 'hard' means:",
+   "hi": "ग्राइंडिंग पहिया ग्रेड 'कठोर' अर्थात:"
+  },
+  "options": {
+   "en": [
+    "Grains are hardest material",
+    "Bond holds grains strongly; wheel wears slowly",
+    "Wheel cannot break",
+    "Wheel is for hard material only always"
+   ],
+   "hi": [
+    "कण कठोरतम पदार्थ हैं",
+    "बंध कण दृढ़ पकड़ता है; पहिया धीरे घिसता है",
+    "पहिया टूट नहीं सकता",
+    "पहिया सदैव केवल कठोर पदार्थ हेतु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Grade is bond strength, not grain hardness.",
+   "keyConcept": "Grinding wheel grade",
+   "en": "Grade denotes bond strength, not grain hardness: hard grade retains grains longer, soft grade releases dull grains readily — soft wheels often suit hard workpieces.",
+   "hi": "ग्रेड बंध शक्ति दर्शाता है, कण कठोरता नहीं: कठोर ग्रेड कण लंबे रखता है, नरम ग्रेड कुंद कण शीघ्र छोड़ता है — नरम पहिया प्रायः कठोर कार्य हेतु उपयुक्त।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Hydraulic pump flow 40 L/min at 150 bar. Hydraulic power is about:",
+   "hi": "हाइड्रोलिक पंप प्रवाह 40 लीटर/मिनट 150 bar पर। हाइड्रोलिक शक्ति लगभग है:"
+  },
+  "options": {
+   "en": [
+    "1 kW",
+    "60 kW",
+    "10 kW",
+    "6 kW"
+   ],
+   "hi": [
+    "1 kW",
+    "60 kW",
+    "10 kW",
+    "6 kW"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "kW = bar × L/min / 600.",
+   "keyConcept": "Hydraulic power calculation",
+   "en": "P(kW)= pressure(bar)×flow(L/min)/600 =150×40/600=10 kW.",
+   "hi": "P(kW)= दाब(bar)×प्रवाह(लीटर/मिनट)/600 =150×40/600=10 kW।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Which gauge checks internal diameter of a bore quickly for go/no-go in production?",
+   "hi": "उत्पादन में बोर आंतरिक व्यास गो/नो-गो शीघ्र जाँचने वाला गेज कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Plug gauge",
+    "Snap gauge",
+    "Radius gauge",
+    "Ring gauge"
+   ],
+   "hi": [
+    "प्लग गेज",
+    "स्नैप गेज",
+    "त्रिज्या गेज",
+    "रिंग गेज"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Plug gauge for bores, ring gauge for shafts.",
+   "keyConcept": "Plug gauge application",
+   "en": "Plug gauges check holes/bores: GO end must enter, NO-GO must not. Ring/snap gauges check external diameters.",
+   "hi": "प्लग गेज छिद्र/बोर जाँचते हैं: GO छोर प्रवेश करे, NO-GO नहीं। रिंग/स्नैप गेज बाह्य व्यास जाँचते हैं।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Oldham coupling is used where shafts have:",
+   "hi": "ओल्डहम कपलिंग वहाँ है जहाँ शाफ्ट में है:"
+  },
+  "options": {
+   "en": [
+    "Large angular misalignment only",
+    "Parallel offset misalignment",
+    "Different speeds",
+    "No torque"
+   ],
+   "hi": [
+    "केवल बड़ा कोणीय असंरेखण",
+    "समानांतर ऑफसेट असंरेखण",
+    "भिन्न गति",
+    "कोई बलाघूर्ण नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "For parallel shaft offset.",
+   "keyConcept": "Oldham coupling",
+   "en": "Oldham's floating centre disc with perpendicular tongues accommodates parallel offset between shafts.",
+   "hi": "ओल्डहम की लंबवत जीभ वाली तैरती केंद्र डिस्क शाफ्ट बीच समानांतर ऑफसेट समायोजित करती है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Maintenance & Erection • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Soft foot in a machine means:",
+   "hi": "मशीन में सॉफ्ट फुट अर्थात:"
+  },
+  "options": {
+   "en": [
+    "Machine feet are made of rubber always",
+    "Foundation is too strong",
+    "Level is perfect",
+    "One foot does not sit flat; tightening bolts distorts frame"
+   ],
+   "hi": [
+    "मशीन पैर सदैव रबर बने",
+    "नींव बहुत मज़बूत है",
+    "स्तर पूर्ण है",
+    "एक पैर समतल नहीं बैठता; बोल्ट कसने से फ्रेम विकृत होता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Uneven foot distorts frame on tightening.",
+   "keyConcept": "Soft foot",
+   "en": "Soft foot causes frame distortion and misalignment when bolts are tightened; correct with shims/feeler check at each foot.",
+   "hi": "सॉफ्ट फुट बोल्ट कसने पर फ्रेम विकृति व असंरेखण करता है; प्रत्येक पैर शिम/फीलर जाँच से सुधारें।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Power Transmission • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A flexible coupling is used between motor and pump mainly to:",
+   "hi": "मोटर व पंप बीच लचीला कपलिंग मुख्यतः इसलिए है:"
+  },
+  "options": {
+   "en": [
+    "Replace bearings",
+    "Act as a brake",
+    "Increase speed ratio",
+    "Accommodate small misalignment and damp shock/vibration"
+   ],
+   "hi": [
+    "बेयरिंग बदलना",
+    "ब्रेक रूप कार्य करना",
+    "गति अनुपात बढ़ाना",
+    "छोटा असंरेखण समायोजित व झटका/कंपन मंद करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Flexibility absorbs misalignment and shock.",
+   "keyConcept": "Flexible coupling purpose",
+   "en": "Flexible elements allow slight parallel/angular misalignment and absorb torsional shock, protecting shafts and bearings.",
+   "hi": "लचीले तत्व हल्का समानांतर/कोणीय असंरेखण देते व मरोड़ झटका अवशोषित कर शाफ्ट व बेयरिंग बचाते हैं।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Machine Tools • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A boring operation enlarges:",
+   "hi": "बोरिंग क्रिया बढ़ाती है:"
+  },
+  "options": {
+   "en": [
+    "External diameter",
+    "An existing hole to accurate size/position",
+    "Thread pitch",
+    "Keyway width only"
+   ],
+   "hi": [
+    "बाह्य व्यास",
+    "विद्यमान छिद्र सटीक आकार/स्थिति तक",
+    "चूड़ी पिच",
+    "केवल कुंजी-खाँचा चौड़ाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Boring trues and enlarges existing holes.",
+   "keyConcept": "Boring operation",
+   "en": "Boring uses a single-point tool to enlarge and true an existing hole, correcting position as well as size.",
+   "hi": "बोरिंग एकल-बिंदु टूल से विद्यमान छिद्र बढ़ाकर सही करता है, आकार सहित स्थिति भी सुधारता है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Fitting & Measurement • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A thread pitch gauge is used to determine:",
+   "hi": "चूड़ी पिच गेज किसे निर्धारित करने हेतु है?"
+  },
+  "options": {
+   "en": [
+    "Thread length",
+    "Bolt strength grade",
+    "Pitch (and profile) of a screw thread",
+    "Thread material"
+   ],
+   "hi": [
+    "चूड़ी लंबाई",
+    "बोल्ट शक्ति ग्रेड",
+    "पेंच चूड़ी की पिच (व प्रोफाइल)",
+    "चूड़ी पदार्थ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Pitch gauge leaves match thread pitch.",
+   "keyConcept": "Thread pitch gauge",
+   "en": "Matching leaves of the pitch gauge to the thread identifies pitch/profile; length and grade are checked otherwise.",
+   "hi": "पिच गेज पत्तियाँ चूड़ी से मिलाने से पिच/प्रोफाइल पता चलता है; लंबाई व ग्रेड अन्यथा जाँचते हैं।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Millwright Maintenance Mechanic",
+  "subject": "Millwright Maintenance Mechanic",
+  "topic": "Hydraulics & Pneumatics • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "In a pneumatic fixture the clamp must close fully before the drill unit advances. Which valve starts the second motion only after a set pressure is reached?",
+   "hi": "वातिल फिक्सचर में ड्रिल इकाई आगे बढ़ने से पहले क्लैंप पूर्ण बंद होना चाहिए। कौन-सा वाल्व निर्धारित दाब पहुँचने बाद ही दूसरी गति शुरू करता है?"
+  },
+  "options": {
+   "en": [
+    "Air filter",
+    "Sequence valve",
+    "Flow meter",
+    "Relief valve dumping to tank"
+   ],
+   "hi": [
+    "वायु फिल्टर",
+    "सीक्वेंस वाल्व",
+    "प्रवाह मीटर",
+    "टंकी में छोड़ने वाला रिलीफ वाल्व"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Second motion after set pressure reached.",
+   "keyConcept": "Sequence valve",
+   "en": "Sequence valve opens at set pressure, ensuring one motion (e.g. clamping) completes before the next begins.",
+   "hi": "सीक्वेंस वाल्व निर्धारित दाब पर खुलता है, एक गति (जैसे क्लैंप) पूर्ण बाद अगली शुरू सुनिश्चित करता है।"
+  }
+ }
+]

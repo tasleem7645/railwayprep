@@ -4,8 +4,11 @@
 // previous Part B papers. Batch 1: Electrician + Fitter, 5 mocks each.
 // Batch 2: Mechanic Diesel + Electronics Mechanic + Mechanic Motor
 // Vehicle, 5 mocks each. Medium trades (RAC, Turner, Machinist, Wireman,
-// Instrument Mechanic, Tractor Mechanic): 3 mocks each.
-// Access per trade: Mock 01 free, Mock 02 login, Mocks 03-05 Pass Pro.
+// Instrument Mechanic, Tractor Mechanic): 3 mocks each. Small trades
+// (Mechanic Radio & TV, Armature & Coil Winder, Millwright Maintenance
+// Mechanic): 2 mocks each.
+// Access per trade: Mock 01 free, Mock 02 login, Mocks 03-05 Pass Pro;
+// small trades Mock 01 free, Mock 02 Pass Pro.
 const TRADES = [
   { key: 'electrician', name: 'Electrician', branch: 'Electrical', mocks: 5 },
   { key: 'fitter', name: 'Fitter', branch: 'Mechanical', mocks: 5 },
@@ -18,6 +21,9 @@ const TRADES = [
   { key: 'wireman', name: 'Wireman', branch: 'Electrical', mocks: 3 },
   { key: 'instrument', name: 'Instrument Mechanic', branch: 'Electronics', mocks: 3 },
   { key: 'tractor', name: 'Tractor Mechanic', branch: 'Automobile', mocks: 3 },
+  { key: 'radio-tv', name: 'Mechanic Radio & TV', branch: 'Electronics', mocks: 2 },
+  { key: 'armature', name: 'Armature & Coil Winder', branch: 'Electrical', mocks: 2 },
+  { key: 'millwright', name: 'Millwright Maintenance Mechanic', branch: 'Mechanical', mocks: 2 },
 ];
 
 const ACCESS = [
@@ -29,7 +35,7 @@ const ACCESS = [
 ];
 
 export const ALP2026_CBT2_PARTB_MOCK_TESTS = TRADES.flatMap(({ key, name, branch, mocks }) =>
-  ACCESS.slice(0, mocks).map(({ no, accessTier, badge, badgeColor }) => ({
+  (mocks === 2 ? [ACCESS[0], ACCESS[2]] : ACCESS.slice(0, mocks)).map(({ no, accessTier, badge, badgeColor }) => ({
     id: `rrb-alp-cbt2-partb-${key}-mock-${no}`,
     examYear: 'alp-2026-cbt2-partb-mock',
     examCycle: '2026',
