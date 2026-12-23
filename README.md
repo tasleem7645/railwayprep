@@ -27,3 +27,4 @@ Live Portal: **https://railwayprep.com**
 - Shareable 1080×1350 HD Scorecard PNG with QR code & Masked Roll Number privacy toggle, Printable A4 Audit PDF, and Live CBT Re-Attempt for wrong questions.
 
 <!-- rebuild: Hindi options order fix (PR #110) production deploy retrigger, 2026-12-23 -->
+<!-- rebuild: payment fix (PR #137) production deploy retrigger after build OOM, 2026-12-23 -->
