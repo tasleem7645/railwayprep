@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft, BadgeIndianRupee, BookOpen, CheckCircle2, ChevronDown, CircleHelp,
-  CreditCard, LifeBuoy, LogIn, Mail, MessageCircle, MonitorSmartphone, Send, ShieldCheck, Ticket,
+  CreditCard, ImagePlus, LifeBuoy, LogIn, Mail, MessageCircle, MonitorSmartphone, SearchCheck, Send, ShieldCheck, Star, Ticket, X,
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { HELP_TOPICS } from '../utils/helpBotKnowledge';
@@ -118,6 +118,17 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
   const [myTickets, setMyTickets] = useState([]);
   const [replyDraft, setReplyDraft] = useState({});
   const [replyNote, setReplyNote] = useState({});
+  const [threadMsgs, setThreadMsgs] = useState({});
+  const [shot, setShot] = useState(null); // {name, dataUrl}
+  const [fbRating, setFbRating] = useState(0);
+  const [fbCat, setFbCat] = useState('Website');
+  const [fbText, setFbText] = useState('');
+  const [fbState, setFbState] = useState('idle');
+  const [satRating, setSatRating] = useState({});
+  const [satDone, setSatDone] = useState({});
+  const [trackEmail, setTrackEmail] = useState('');
+  const [trackNo, setTrackNo] = useState('');
+  const [trackResult, setTrackResult] = useState(null);
 
   const cat = CATEGORIES.find((c) => c.id === catId) || null;
   const isPaymentLike = catId === 'payment' || catId === 'refund';
@@ -161,7 +172,18 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
     if (!user) return;
     const { data } = await supabase.from('support_tickets')
       .select('*').eq('user_id', user.id).order('created_at', { ascending: false }).limit(10);
-    if (Array.isArray(data)) setMyTickets(data);
+    if (Array.isArray(data)) {
+      setMyTickets(data);
+      if (data.length) {
+        const { data: msgs } = await supabase.from('support_ticket_messages')
+          .select('id,ticket_id,sender,body,created_at')
+          .in('ticket_id', data.map((t) => t.id))
+          .order('created_at', { ascending: true }).limit(500);
+        const grouped = {};
+        (msgs || []).forEach((m) => { (grouped[m.ticket_id] ||= []).push(m); });
+        setThreadMsgs(grouped);
+      }
+    }
   };
   useEffect(() => { loadMyTickets().catch(() => {}); }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -173,6 +195,86 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       window.history.replaceState({}, '', url);
     } catch {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const pickScreenshot = (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return;
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      setShot({ name: file.name, dataUrl: canvas.toDataURL('image/jpeg', 0.72) });
+      URL.revokeObjectURL(img.src);
+    };
+    img.src = URL.createObjectURL(file);
+  };
+
+  // Upload to the private bucket when it exists (live migration); until then
+  // keep the compressed image with the ticket so the preview works end to end.
+  const uploadScreenshot = async () => {
+    if (!shot) return null;
+    try {
+      const blob = await (await fetch(shot.dataUrl)).blob();
+      const path = `${user?.id || 'guest'}/${Date.now()}.jpg`;
+      const { error } = await supabase.storage.from('support-screenshots')
+        .upload(path, blob, { contentType: 'image/jpeg', upsert: false });
+      if (!error) return path;
+    } catch {}
+    return shot.dataUrl.length < 600000 ? shot.dataUrl : null;
+  };
+
+  const submitFeedback = async (e) => {
+    e.preventDefault();
+    if (!fbRating || fbState === 'sending') return;
+    setFbState('sending');
+    const row = {
+      user_id: user?.id || null, email: user?.email || null,
+      rating: fbRating, category: fbCat, message: fbText.trim() || null,
+      page_url: window.location.pathname,
+    };
+    let { error } = await supabase.from('user_feedback').insert(row);
+    if (error && user) {
+      // Preview-safe fallback until the feedback table migration is live:
+      // the feedback still reaches the admin inbox as a feedback ticket.
+      ({ error } = await supabase.from('support_tickets').insert({
+        user_id: user.id, email: user.email, category: 'feedback',
+        subject: `[Feedback] ${fbCat} — ${fbRating}/5 stars`,
+        message: fbText.trim() || '(rating only)',
+        meta: { feedback_rating: fbRating, feedback_category: fbCat },
+      }));
+    }
+    setFbState(error ? 'error' : 'sent');
+    if (!error) { setFbText(''); setFbRating(0); }
+  };
+
+  const submitSatisfaction = async (ticket) => {
+    const rating = satRating[ticket.id] || 0;
+    if (!rating || !user) return;
+    let { error } = await supabase.from('support_tickets')
+      .update({ satisfaction_rating: rating }).eq('id', ticket.id);
+    if (error) {
+      ({ error } = await supabase.from('support_ticket_messages').insert({
+        ticket_id: ticket.id, sender: 'student',
+        body: `[Satisfaction: ${rating}/5] Thank you for the support.`,
+      }));
+    }
+    if (!error) { setSatDone((p) => ({ ...p, [ticket.id]: rating })); loadMyTickets().catch(() => {}); }
+  };
+
+  const trackGuestTicket = async (e) => {
+    e.preventDefault();
+    setTrackResult({ loading: true });
+    const no = Number(String(trackNo).replace(/[^0-9]/g, ''));
+    const { data, error } = await supabase.rpc('guest_support_ticket_status', {
+      p_email: trackEmail.trim(), p_ticket_no: no || null,
+    });
+    if (error || !data) {
+      setTrackResult({ error: 'Ticket not found with this email and number, or guest tracking opens with the next update. Reply will still come to your email.' });
+    } else setTrackResult({ data });
   };
 
   const submit = async (e) => {
@@ -192,12 +294,18 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
     }
     if (detail.trim()) lines.push(catId === 'notes' ? `Subject/Chapter: ${detail.trim()}` : `Exam/Test: ${detail.trim()}`);
     const body = lines.join('\n');
+    const screenshotUrl = await uploadScreenshot();
+    const meta = {
+      ...(detail.trim() ? { detail: detail.trim() } : {}),
+      ...(screenshotUrl ? { screenshot_url: screenshotUrl } : {}),
+    };
     const extended = {
       user_id: user?.id || null, email: finalEmail, subject, message: body,
       category: cat.id, issue_type: issue || null,
       payment_id: isPaymentLike ? (paymentId.trim() || null) : null,
       amount: isPaymentLike && amount ? Number(amount) : null,
-      meta: detail.trim() ? { detail: detail.trim() } : null,
+      screenshot_url: screenshotUrl,
+      meta: Object.keys(meta).length ? meta : null,
     };
     let data; let error;
     if (!user) {
@@ -222,7 +330,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       setState(user ? 'error' : 'guest-blocked');
       return;
     }
-    setCreated(data || { id: '', subject });
+    setCreated(data || { id: '', subject }); setShot(null);
     setState('sent');
     setMessage('');
     loadMyTickets().catch(() => {});
@@ -297,6 +405,65 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
               </button>
             ))}
           </div>
+
+
+          {/* Give Feedback — Option 1 */}
+          <div className="mt-6 rounded-3xl border border-[#F0D9C4] dark:border-[#4A2E14] bg-[#FFF9F3] dark:bg-[#1D1409] p-4 sm:p-6">
+            <h2 className="text-lg font-extrabold text-[#102A43] dark:text-white flex items-center gap-2">
+              <Star className="w-5 h-5 text-[#C24E0A]" /> Give Feedback
+            </h2>
+            <p className="mt-1 text-[13px] text-[#5B7288] dark:text-[#9FB8CF]">How is RailwayPrep working for you? Your rating and suggestion reach the team directly.</p>
+            {fbState === 'sent' ? (
+              <p className="mt-4 rounded-2xl bg-[#EFF8F2] dark:bg-[#0C231A] px-4 py-3 text-sm font-bold text-[#14532D] dark:text-[#A7E8C3]">Thank you for your feedback. It has been recorded.</p>
+            ) : (
+              <form onSubmit={submitFeedback} className="mt-4">
+                <div className="flex items-center gap-1" role="radiogroup" aria-label="Your rating">
+                  {[1,2,3,4,5].map((n) => (
+                    <button key={n} type="button" aria-label={`${n} star`} onClick={() => setFbRating(n)} className="cursor-pointer p-0.5">
+                      <Star className={`w-8 h-8 ${n <= fbRating ? 'fill-[#F59E0B] text-[#F59E0B]' : 'text-[#C9DCEC] dark:text-[#33506E]'}`} />
+                    </button>
+                  ))}
+                  <span className="ml-2 text-sm font-bold text-[#33506E] dark:text-[#C9DCEC]">{fbRating ? `${fbRating}/5` : 'Tap to rate'}</span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {['Website', 'Mock Tests', 'Notes', 'Pass Pro', 'App'].map((c) => (
+                    <button key={c} type="button" onClick={() => setFbCat(c)}
+                      className={`rounded-full px-3 py-1.5 text-[12.5px] font-bold border cursor-pointer ${fbCat === c ? 'bg-[#C24E0A] border-[#C24E0A] text-white' : 'bg-white dark:bg-[#0F1B2D] border-[#C9DCEC] dark:border-[#2A3B52] text-[#33506E] dark:text-[#C9DCEC]'}`}>{c}</button>
+                  ))}
+                </div>
+                <textarea rows={3} value={fbText} onChange={(e) => setFbText(e.target.value)}
+                  placeholder="Your suggestion (optional) — what should we improve?" className={`${inputCls} mt-3`} />
+                {fbState === 'error' && <p className="mt-2 text-sm font-semibold text-[#B3261E]">Feedback could not be sent. Please log in and try again, or email {SUPPORT_EMAIL}.</p>}
+                <button type="submit" disabled={!fbRating || fbState === 'sending'}
+                  className="mt-3 inline-flex items-center gap-2 rounded-xl bg-[#C24E0A] hover:bg-[#A84308] disabled:opacity-50 text-white text-sm font-extrabold px-5 py-2.5 cursor-pointer">
+                  <Send className="w-4 h-4" /> {fbState === 'sending' ? 'Sending…' : 'Send feedback'}
+                </button>
+              </form>
+            )}
+          </div>
+
+          {/* Guest ticket tracking */}
+          {!user && (
+            <div className="mt-6 rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] p-4 sm:p-6">
+              <h2 className="text-lg font-extrabold text-[#102A43] dark:text-white flex items-center gap-2">
+                <SearchCheck className="w-5 h-5 text-[#C24E0A]" /> Track your ticket
+              </h2>
+              <p className="mt-1 text-[13px] text-[#5B7288] dark:text-[#9FB8CF]">Sent a ticket without logging in? Check its status with your email and ticket number.</p>
+              <form onSubmit={trackGuestTicket} className="mt-3 grid sm:grid-cols-[1fr_160px_auto] gap-2.5">
+                <input type="email" required value={trackEmail} onChange={(e) => setTrackEmail(e.target.value)} placeholder="Your email" className={inputCls} />
+                <input required value={trackNo} onChange={(e) => setTrackNo(e.target.value)} placeholder="RP-1001" className={inputCls} />
+                <button type="submit" className="rounded-xl bg-[#102A43] dark:bg-[#1D4E79] text-white text-sm font-extrabold px-5 py-2.5 cursor-pointer">Track</button>
+              </form>
+              {trackResult?.loading && <p className="mt-3 text-sm text-[#5B7288]">Checking…</p>}
+              {trackResult?.error && <p className="mt-3 text-sm font-semibold text-[#7A4A08] dark:text-[#F6D48A]">{trackResult.error}</p>}
+              {trackResult?.data && (
+                <p className="mt-3 rounded-2xl bg-[#F5F8FC] dark:bg-[#132238] px-4 py-3 text-sm text-[#102A43] dark:text-[#E8F1FA]">
+                  <b>RP-{trackResult.data.ticket_no}</b> — {trackResult.data.subject}<br />
+                  Status: <b>{trackResult.data.status === 'answered' ? 'Replied — please check your email' : trackResult.data.status === 'closed' ? 'Closed' : 'Open — our team is checking'}</b>
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Instant answers */}
           <h2 className="mt-8 text-lg font-extrabold text-[#102A43] dark:text-white">Instant answers</h2>
@@ -412,6 +579,23 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
               <textarea id="sup-msg" required rows={4} value={message} onChange={(e) => setMessage(e.target.value)}
                 placeholder={cat.placeholder} className={inputCls} />
             </div>
+
+            <div className="mt-4">
+              <label className={labelCls}>Screenshot (optional)</label>
+              {shot ? (
+                <div className="flex items-center gap-3">
+                  <img src={shot.dataUrl} alt="Attached screenshot" className="w-20 h-14 object-cover rounded-xl border border-[#DFE9F2]" />
+                  <span className="text-[12.5px] font-semibold text-[#33506E] dark:text-[#C9DCEC] break-all">{shot.name}</span>
+                  <button type="button" onClick={() => setShot(null)} className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#B3261E] cursor-pointer"><X className="w-4 h-4" /> Remove</button>
+                </div>
+              ) : (
+                <label className="inline-flex items-center gap-2 rounded-xl border border-dashed border-[#C9DCEC] dark:border-[#2A3B52] px-4 py-2.5 text-sm font-bold text-[#33506E] dark:text-[#C9DCEC] cursor-pointer">
+                  <ImagePlus className="w-4 h-4 text-[#C24E0A]" /> Attach screenshot
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => pickScreenshot(e.target.files?.[0])} />
+                </label>
+              )}
+              <p className="mt-1.5 text-[11.5px] text-[#8AA0B4]">Payment screenshot is fine — never attach a card photo, UPI PIN or OTP.</p>
+            </div>
             {/* Honeypot: hidden from students, catches spam bots on guest tickets */}
             <input type="text" value={honeypot} onChange={(e) => setHoneypot(e.target.value)}
               className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
@@ -471,11 +655,53 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                   </div>
                   <p className="mt-2 font-bold text-sm text-[#102A43] dark:text-white">{t.subject}</p>
                   <p className="mt-1 text-sm whitespace-pre-wrap text-[#3D5A74] dark:text-[#C9DCEC]">{t.message}</p>
-                  {t.admin_reply && (
+                  {/* Status timeline — Option 2 */}
+                  <div className="mt-3 flex items-center gap-1.5 text-[11px] font-extrabold">
+                    {['Received', 'In Progress', 'Resolved'].map((step, i) => {
+                      const done = t.status === 'closed' ? true : t.status === 'answered' ? i <= 1 : i === 0;
+                      return (
+                        <React.Fragment key={step}>
+                          {i > 0 && <span className={`h-0.5 flex-1 rounded ${done ? 'bg-[#1B7A43]' : 'bg-[#DFE9F2] dark:bg-[#22344C]'}`} />}
+                          <span className={done ? 'text-[#1B7A43] dark:text-[#4ADE80]' : 'text-[#8AA0B4]'}>{step}</span>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                  {(t.screenshot_url || t.meta?.screenshot_url) && String(t.screenshot_url || t.meta.screenshot_url).startsWith('data:') && (
+                    <img src={t.screenshot_url || t.meta.screenshot_url} alt="Ticket screenshot" className="mt-3 max-w-[220px] rounded-2xl border border-[#DFE9F2]" />
+                  )}
+                  {/* Chat thread */}
+                  {(threadMsgs[t.id] || []).length > 0 ? (
+                    <div className="mt-3 space-y-2">
+                      {(threadMsgs[t.id] || []).map((m) => (
+                        <div key={m.id} className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${m.sender === 'admin' ? 'bg-[#F5F8FC] dark:bg-[#132238]' : 'ml-auto bg-[#FFF1E6] dark:bg-[#3A2410]'}`}>
+                          <p className="text-[10.5px] font-extrabold uppercase tracking-wide text-[#8AA0B4]">{m.sender === 'admin' ? 'RailwayPrep Support' : 'You'} · {fmtDate(m.created_at)}</p>
+                          <p className="mt-0.5 text-sm whitespace-pre-wrap text-[#102A43] dark:text-[#E8F1FA]">{m.body}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : t.admin_reply && (
                     <div className="mt-3 rounded-2xl bg-[#F5F8FC] dark:bg-[#132238] px-4 py-3">
                       <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#33506E] dark:text-[#9FB8CF]">RailwayPrep Support</p>
                       <p className="mt-1 text-sm whitespace-pre-wrap text-[#102A43] dark:text-[#E8F1FA]">{t.admin_reply}</p>
                     </div>
+                  )}
+                  {/* Satisfaction rating after reply/resolve */}
+                  {(t.status === 'answered' || t.status === 'closed') && (
+                    satDone[t.id] || t.satisfaction_rating ? (
+                      <p className="mt-3 text-[13px] font-bold text-[#14532D] dark:text-[#A7E8C3]">You rated this support {satDone[t.id] || t.satisfaction_rating}/5. Thank you.</p>
+                    ) : (
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
+                        <span className="text-[13px] font-bold text-[#33506E] dark:text-[#C9DCEC]">Was this helpful?</span>
+                        {[1,2,3,4,5].map((n) => (
+                          <button key={n} type="button" aria-label={`${n} star`} onClick={() => setSatRating((p) => ({ ...p, [t.id]: n }))} className="cursor-pointer">
+                            <Star className={`w-6 h-6 ${n <= (satRating[t.id] || 0) ? 'fill-[#F59E0B] text-[#F59E0B]' : 'text-[#C9DCEC] dark:text-[#33506E]'}`} />
+                          </button>
+                        ))}
+                        <button type="button" disabled={!satRating[t.id]} onClick={() => submitSatisfaction(t)}
+                          className="rounded-lg bg-[#C24E0A] disabled:opacity-40 text-white text-[12.5px] font-extrabold px-3 py-1.5 cursor-pointer">Submit rating</button>
+                      </div>
+                    )
                   )}
                   {t.status !== 'closed' && (
                     <div className="mt-3 flex gap-2">

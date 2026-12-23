@@ -524,6 +524,19 @@ async function runAlertScan(adminClient: SupabaseClient, botToken: string, chatI
     if (await sendAlertOnce(adminClient, botToken, chatId, 'ticket', `ticket:${t.id}`,
       `💬 <b>New support ticket</b>\nKya hua: "${escHtml(String(t.subject || 'Ticket').slice(0, 80))}"\nTumhe kya karna hai: Bot ke Support section se reply karein.`)) sent.push('ticket');
   }
+  // Payment/refund ticket 4 ghante se zyada open (SLA alert, ek baar per ticket)
+  try {
+    const fourHoursAgo = new Date(Date.now() - 4 * 3600 * 1000).toISOString();
+    const { data: overdue } = await adminClient.from('support_tickets')
+      .select('id,ticket_no,subject,category,created_at')
+      .eq('status', 'open').in('category', ['payment', 'refund'])
+      .lte('created_at', fourHoursAgo).limit(20);
+    for (const t of overdue || []) {
+      const hours = Math.floor((Date.now() - new Date(t.created_at).getTime()) / 3600000);
+      if (await sendAlertOnce(adminClient, botToken, chatId, 'ticket', `ticket_sla:${t.id}`,
+        `🚨 <b>Payment support ticket overdue</b>\nKya hua: Ticket ${t.ticket_no ? `RP-${t.ticket_no}` : ''} (${escHtml(String(t.category))}) ${hours} ghante se open hai.\nTumhe kya karna hai: Admin panel ke Support Inbox se turant reply karein.`)) sent.push('ticket_sla');
+    }
+  } catch (_e) { /* SLA scan must never break other alerts */ }
   // Pass expiry 7 din ke andar (roz ek baar per student)
   const in7 = new Date(Date.now() + 7 * 86400 * 1000).toISOString();
   const { data: expiring } = await adminClient.from('profiles').select('id,full_name,pass_pro_expires_at')
