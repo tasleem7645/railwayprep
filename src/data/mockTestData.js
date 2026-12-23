@@ -125,12 +125,14 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionDistribution: {
-      'General Science': 10,
+      'General Science': 8,
       'Mathematics': 24,
-      'General Intelligence & Reasoning': 41
+      'General Intelligence & Reasoning': 41,
+      'General Awareness': 2
     },
     sectionSummary: `Covers: General Science & GK (10), Maths (24), Reasoning (41)`,
     questionSource: { file: './alp2026Shift1Bilingual.json' }
@@ -155,9 +157,9 @@ export const RAILWAY_TESTS = [
     maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
+    sections: ['General Science', 'General Awareness'],
     sectionSummary: `Covers: Pure General Science & GK / CA (10 Questions)`,
-    questionSource: { file: './alp2026Shift1Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift1Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 3. Sectional Test - Mathematics (Shift 1)
@@ -234,12 +236,14 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionDistribution: {
-      'General Science': 10,
+      'General Science': 8,
       'Mathematics': 25,
-      'General Intelligence & Reasoning': 40
+      'General Intelligence & Reasoning': 40,
+      'General Awareness': 2
     },
     sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
     questionSource: { file: './alp2026Shift2Bilingual.json' }
@@ -264,9 +268,9 @@ export const RAILWAY_TESTS = [
     maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
+    sections: ['General Science', 'General Awareness'],
     sectionSummary: `Covers: Pure General Science & GK / CA (10 Questions)`,
-    questionSource: { file: './alp2026Shift2Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2026Shift2Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 7. Sectional Test - Mathematics (Shift 2)
@@ -343,14 +347,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionDistribution: {
-      'General Science': 13,
-      'Mathematics': 22,
-      'General Intelligence & Reasoning': 40
+      'General Science': 8,
+      'Mathematics': 25,
+      'General Intelligence & Reasoning': 40,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (13), Maths (22), Reasoning (40)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
     questionSource: { file: './alp2026Shift3Bilingual.json' }
   },
 
@@ -368,14 +374,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '03/11/2026',
     shiftTime: 'Shift 3',
     shiftName: '03 Nov Shift 3',
-    durationMinutes: 15,
-    totalQuestions: 13,
-    maxMarks: 13,
+    durationMinutes: 12,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK / CA (13 Questions)`,
-    questionSource: { file: './alp2026Shift3Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK / CA (10 Questions)`,
+    questionSource: { file: './alp2026Shift3Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 11. Sectional Test - Mathematics (Shift 3)
@@ -392,13 +398,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '03/11/2026',
     shiftTime: 'Shift 3',
     shiftName: '03 Nov Shift 3',
-    durationMinutes: 25,
-    totalQuestions: 22,
-    maxMarks: 22,
+    durationMinutes: 28,
+    totalQuestions: 25,
+    maxMarks: 25,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (22 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
     questionSource: { file: './alp2026Shift3Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1111,14 +1117,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionCounts: {
-      'General Science': 10,
-      'Mathematics': 25,
-      'General Intelligence & Reasoning': 40
+      'General Science': 8,
+      'Mathematics': 26,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (26), Reasoning (39)`,
     questionSource: { file: './alp2025Shift1Bilingual.json' }
   },
 
@@ -1141,9 +1149,9 @@ export const RAILWAY_TESTS = [
     maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
+    sections: ['General Science', 'General Awareness'],
     sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
-    questionSource: { file: './alp2025Shift1Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2025Shift1Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 39. Sectional Test - Mathematics (2025 Shift 1)
@@ -1160,13 +1168,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '13/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '13 Feb Shift 1',
-    durationMinutes: 25,
-    totalQuestions: 25,
-    maxMarks: 25,
+    durationMinutes: 26,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Shift1Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1184,13 +1192,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '13/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '13 Feb Shift 1',
-    durationMinutes: 35,
-    totalQuestions: 40,
-    maxMarks: 40,
+    durationMinutes: 34,
+    totalQuestions: 39,
+    maxMarks: 39,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (40 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (39 Questions)`,
     questionSource: { file: './alp2025Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1221,14 +1229,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionCounts: {
-      'General Science': 16,
-      'Mathematics': 20,
-      'General Intelligence & Reasoning': 39
+      'General Science': 8,
+      'Mathematics': 26,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (16), Maths (20), Reasoning (39)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (26), Reasoning (39)`,
     questionSource: { file: './alp2025Shift2Bilingual.json' }
   },
 
@@ -1246,14 +1256,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '16 Feb Shift 1',
-    durationMinutes: 15,
-    totalQuestions: 16,
-    maxMarks: 16,
+    durationMinutes: 9,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (16 Questions)`,
-    questionSource: { file: './alp2025Shift2Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift2Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 43. Sectional Test - Mathematics (2025 Shift 2)
@@ -1270,13 +1280,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '16 Feb Shift 1',
-    durationMinutes: 25,
-    totalQuestions: 20,
-    maxMarks: 20,
+    durationMinutes: 32,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (20 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Shift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1331,14 +1341,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionCounts: {
-      'General Science': 10,
-      'Mathematics': 20,
-      'General Intelligence & Reasoning': 45
+      'General Science': 8,
+      'Mathematics': 25,
+      'General Intelligence & Reasoning': 40,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (10), Maths (20), Reasoning (45)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
     questionSource: { file: './alp2025Shift3Bilingual.json' }
   },
 
@@ -1361,9 +1373,9 @@ export const RAILWAY_TESTS = [
     maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
+    sections: ['General Science', 'General Awareness'],
     sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
-    questionSource: { file: './alp2025Shift3Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    questionSource: { file: './alp2025Shift3Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 47. Sectional Test - Mathematics (2025 Shift 3)
@@ -1380,13 +1392,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '16 Feb Shift 2',
-    durationMinutes: 25,
-    totalQuestions: 20,
-    maxMarks: 20,
+    durationMinutes: 31,
+    totalQuestions: 25,
+    maxMarks: 25,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (20 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
     questionSource: { file: './alp2025Shift3Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1404,13 +1416,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '16 Feb Shift 2',
-    durationMinutes: 35,
-    totalQuestions: 45,
-    maxMarks: 45,
+    durationMinutes: 31,
+    totalQuestions: 40,
+    maxMarks: 40,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (45 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (40 Questions)`,
     questionSource: { file: './alp2025Shift3Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1441,14 +1453,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionCounts: {
-      'General Science': 12,
-      'Mathematics': 17,
-      'General Intelligence & Reasoning': 46
+      'General Science': 7,
+      'Mathematics': 26,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 3
     },
-    sectionSummary: `Covers: General Science & GK (12), Maths (17), Reasoning (46)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (26), Reasoning (39)`,
     questionSource: { file: './alp2025Shift4Bilingual.json' }
   },
 
@@ -1466,14 +1480,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '16 Feb Shift 3',
-    durationMinutes: 15,
-    totalQuestions: 12,
-    maxMarks: 12,
+    durationMinutes: 12,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (12 Questions)`,
-    questionSource: { file: './alp2025Shift4Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift4Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 51. Sectional Test - Mathematics (2025 Shift 4)
@@ -1490,13 +1504,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '16 Feb Shift 3',
-    durationMinutes: 25,
-    totalQuestions: 17,
-    maxMarks: 17,
+    durationMinutes: 38,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (17 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Shift4Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1514,13 +1528,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '16/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '16 Feb Shift 3',
-    durationMinutes: 35,
-    totalQuestions: 46,
-    maxMarks: 46,
+    durationMinutes: 30,
+    totalQuestions: 39,
+    maxMarks: 39,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (46 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (39 Questions)`,
     questionSource: { file: './alp2025Shift4Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1551,14 +1565,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionCounts: {
-      'General Science': 15,
-      'Mathematics': 10,
-      'General Intelligence & Reasoning': 50
+      'General Science': 8,
+      'Mathematics': 25,
+      'General Intelligence & Reasoning': 40,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (15), Maths (10), Reasoning (50)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
     questionSource: { file: './alp2025Shift5Bilingual.json' }
   },
 
@@ -1576,14 +1592,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '17 Feb Shift 1',
-    durationMinutes: 15,
-    totalQuestions: 15,
-    maxMarks: 15,
+    durationMinutes: 10,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (15 Questions)`,
-    questionSource: { file: './alp2025Shift5Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift5Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 55. Sectional Test - Mathematics (2025 Shift 5)
@@ -1600,13 +1616,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '17 Feb Shift 1',
-    durationMinutes: 25,
-    totalQuestions: 10,
-    maxMarks: 10,
+    durationMinutes: 62,
+    totalQuestions: 25,
+    maxMarks: 25,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (10 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
     questionSource: { file: './alp2025Shift5Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1624,13 +1640,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '17 Feb Shift 1',
-    durationMinutes: 35,
-    totalQuestions: 50,
-    maxMarks: 50,
+    durationMinutes: 28,
+    totalQuestions: 40,
+    maxMarks: 40,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (50 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (40 Questions)`,
     questionSource: { file: './alp2025Shift5Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1661,14 +1677,16 @@ export const RAILWAY_TESTS = [
       'All Sections',
       'General Science',
       'Mathematics',
-      'General Intelligence & Reasoning'
+      'General Intelligence & Reasoning',
+      'General Awareness'
     ],
     sectionCounts: {
-      'General Science': 14,
-      'Mathematics': 17,
-      'General Intelligence & Reasoning': 44
+      'General Science': 8,
+      'Mathematics': 25,
+      'General Intelligence & Reasoning': 40,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (14), Maths (17), Reasoning (44)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (25), Reasoning (40)`,
     questionSource: { file: './alp2025Shift6Bilingual.json' }
   },
 
@@ -1686,14 +1704,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '17 Feb Shift 2',
-    durationMinutes: 15,
-    totalQuestions: 14,
-    maxMarks: 14,
+    durationMinutes: 11,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (14 Questions)`,
-    questionSource: { file: './alp2025Shift6Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift6Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 59. Sectional Test - Mathematics (2025 Shift 6)
@@ -1710,13 +1728,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '17 Feb Shift 2',
-    durationMinutes: 25,
-    totalQuestions: 17,
-    maxMarks: 17,
+    durationMinutes: 37,
+    totalQuestions: 25,
+    maxMarks: 25,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (17 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (25 Questions)`,
     questionSource: { file: './alp2025Shift6Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1734,13 +1752,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '17 Feb Shift 2',
-    durationMinutes: 35,
-    totalQuestions: 44,
-    maxMarks: 44,
+    durationMinutes: 32,
+    totalQuestions: 40,
+    maxMarks: 40,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (44 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (40 Questions)`,
     questionSource: { file: './alp2025Shift6Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1766,17 +1784,14 @@ export const RAILWAY_TESTS = [
     maxMarks: 75,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: [
-      'General Science',
-      'Mathematics',
-      'General Intelligence & Reasoning'
-    ],
+    sections: ['General Science', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
     sectionCounts: {
-      'General Science': 16,
-      'Mathematics': 17,
-      'General Intelligence & Reasoning': 42
+      'General Science': 8,
+      'Mathematics': 26,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (16), Maths (17), Reasoning (42)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (26), Reasoning (39)`,
     questionSource: { file: './alp2025Shift7Bilingual.json' }
   },
 
@@ -1794,14 +1809,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '17 Feb Shift 3',
-    durationMinutes: 15,
-    totalQuestions: 16,
-    maxMarks: 16,
+    durationMinutes: 9,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (16 Questions)`,
-    questionSource: { file: './alp2025Shift7Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift7Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 63. Sectional Test - Mathematics (2025 Shift 7)
@@ -1818,13 +1833,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '17 Feb Shift 3',
-    durationMinutes: 25,
-    totalQuestions: 17,
-    maxMarks: 17,
+    durationMinutes: 38,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (17 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Shift7Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1842,13 +1857,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '17/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '17 Feb Shift 3',
-    durationMinutes: 35,
-    totalQuestions: 42,
-    maxMarks: 42,
+    durationMinutes: 32,
+    totalQuestions: 39,
+    maxMarks: 39,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (39 Questions)`,
     questionSource: { file: './alp2025Shift7Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1874,17 +1889,14 @@ export const RAILWAY_TESTS = [
     maxMarks: 75,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: [
-      'General Science',
-      'Mathematics',
-      'General Intelligence & Reasoning'
-    ],
+    sections: ['General Science', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
     sectionCounts: {
-      'General Science': 11,
-      'Mathematics': 22,
-      'General Intelligence & Reasoning': 42
+      'General Science': 7,
+      'Mathematics': 27,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (11), Maths (22), Reasoning (42)`,
+    sectionSummary: `Covers: General Science & GK (9), Maths (27), Reasoning (39)`,
     questionSource: { file: './alp2025Shift8Bilingual.json' }
   },
 
@@ -1902,14 +1914,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '18 Feb Shift 1',
-    durationMinutes: 15,
-    totalQuestions: 11,
-    maxMarks: 11,
+    durationMinutes: 12,
+    totalQuestions: 9,
+    maxMarks: 9,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (11 Questions)`,
-    questionSource: { file: './alp2025Shift8Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (9 Questions)`,
+    questionSource: { file: './alp2025Shift8Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 67. Sectional Test - Mathematics (2025 Shift 8)
@@ -1926,13 +1938,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '18 Feb Shift 1',
-    durationMinutes: 25,
-    totalQuestions: 22,
-    maxMarks: 22,
+    durationMinutes: 31,
+    totalQuestions: 27,
+    maxMarks: 27,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (22 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (27 Questions)`,
     questionSource: { file: './alp2025Shift8Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -1950,13 +1962,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 1',
     shiftName: '18 Feb Shift 1',
-    durationMinutes: 35,
-    totalQuestions: 42,
-    maxMarks: 42,
+    durationMinutes: 32,
+    totalQuestions: 39,
+    maxMarks: 39,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (42 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (39 Questions)`,
     questionSource: { file: './alp2025Shift8Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -1982,17 +1994,14 @@ export const RAILWAY_TESTS = [
     maxMarks: 75,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: [
-      'General Science',
-      'Mathematics',
-      'General Intelligence & Reasoning'
-    ],
+    sections: ['General Science', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
     sectionCounts: {
-      'General Science': 15,
-      'Mathematics': 17,
-      'General Intelligence & Reasoning': 43
+      'General Science': 8,
+      'Mathematics': 26,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (15), Maths (17), Reasoning (43)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (26), Reasoning (39)`,
     questionSource: { file: './alp2025Shift9Bilingual.json' }
   },
 
@@ -2010,14 +2019,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '18 Feb Shift 2',
-    durationMinutes: 15,
-    totalQuestions: 15,
-    maxMarks: 15,
+    durationMinutes: 10,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (15 Questions)`,
-    questionSource: { file: './alp2025Shift9Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift9Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 71. Sectional Test - Mathematics (2025 Shift 9)
@@ -2034,13 +2043,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '18 Feb Shift 2',
-    durationMinutes: 25,
-    totalQuestions: 17,
-    maxMarks: 17,
+    durationMinutes: 38,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (17 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Shift9Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -2058,13 +2067,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 2',
     shiftName: '18 Feb Shift 2',
-    durationMinutes: 35,
-    totalQuestions: 43,
-    maxMarks: 43,
+    durationMinutes: 32,
+    totalQuestions: 39,
+    maxMarks: 39,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (43 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (39 Questions)`,
     questionSource: { file: './alp2025Shift9Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -2090,17 +2099,14 @@ export const RAILWAY_TESTS = [
     maxMarks: 75,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: [
-      'General Science',
-      'Mathematics',
-      'General Intelligence & Reasoning'
-    ],
+    sections: ['General Science', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
     sectionCounts: {
-      'General Science': 15,
-      'Mathematics': 19,
-      'General Intelligence & Reasoning': 41
+      'General Science': 8,
+      'Mathematics': 26,
+      'General Intelligence & Reasoning': 39,
+      'General Awareness': 2
     },
-    sectionSummary: `Covers: General Science & GK (15), Maths (19), Reasoning (41)`,
+    sectionSummary: `Covers: General Science & GK (10), Maths (26), Reasoning (39)`,
     questionSource: { file: './alp2025Shift10Bilingual.json' }
   },
 
@@ -2118,14 +2124,14 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '18 Feb Shift 3',
-    durationMinutes: 15,
-    totalQuestions: 15,
-    maxMarks: 15,
+    durationMinutes: 10,
+    totalQuestions: 10,
+    maxMarks: 10,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['General Science'],
-    sectionSummary: `Covers: Pure General Science & GK (15 Questions)`,
-    questionSource: { file: './alp2025Shift10Bilingual.json', sectionFilter: 'General Science', reindex: true }
+    sections: ['General Science', 'General Awareness'],
+    sectionSummary: `Covers: Pure General Science & GK (10 Questions)`,
+    questionSource: { file: './alp2025Shift10Bilingual.json', sectionFilter: ['General Science', 'General Awareness'], reindex: true }
   },
 
   // 75. Sectional Test - Mathematics (2025 Shift 10)
@@ -2142,13 +2148,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '18 Feb Shift 3',
-    durationMinutes: 25,
-    totalQuestions: 19,
-    maxMarks: 19,
+    durationMinutes: 34,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (19 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Shift10Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -2166,13 +2172,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '18/02/2026',
     shiftTime: 'Shift 3',
     shiftName: '18 Feb Shift 3',
-    durationMinutes: 35,
-    totalQuestions: 41,
-    maxMarks: 41,
+    durationMinutes: 33,
+    totalQuestions: 39,
+    maxMarks: 39,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (41 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (39 Questions)`,
     questionSource: { file: './alp2025Shift10Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
@@ -2185,7 +2191,7 @@ export const RAILWAY_TESTS = [
     id: 'rrb-alp-2025-cbt2-mock-01',
     examYear: 'alp-2025-cbt2',
     title: 'RRB ALP 2025 CBT-2 Part A: Official Full Mock Test (28 Jul Shift 1)',
-    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
+    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths & Reasoning',
     exam: 'RRB ALP CBT-2 Part A',
     stage: 'CBT-2',
     category: 'official',
@@ -2200,8 +2206,8 @@ export const RAILWAY_TESTS = [
     maxMarks: 100,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
-    sectionSummary: 'Part A Pattern: 42 BS&E • 19 Maths • 19 Reasoning • 20 General Awareness',
+    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
+    sectionSummary: 'Part A: 43 BS&E • 26 Maths • 31 Reasoning',
     questionSource: { file: './alp2025Cbt2Shift1Bilingual.json' }
   },
 
@@ -2219,13 +2225,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '28/07/2026',
     shiftTime: 'Shift 1',
     shiftName: '28 Jul Shift 1',
-    durationMinutes: 35,
-    totalQuestions: 42,
-    maxMarks: 42,
+    durationMinutes: 36,
+    totalQuestions: 43,
+    maxMarks: 43,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Basic Science & Engineering'],
-    sectionSummary: `Covers: Pure Basic Science & Engineering (42 Questions)`,
+    sectionSummary: `Covers: Pure Basic Science & Engineering (43 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
 
@@ -2243,13 +2249,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '28/07/2026',
     shiftTime: 'Shift 1',
     shiftName: '28 Jul Shift 1',
-    durationMinutes: 25,
-    totalQuestions: 19,
-    maxMarks: 19,
+    durationMinutes: 34,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (19 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift1Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -2267,46 +2273,24 @@ export const RAILWAY_TESTS = [
     shiftDate: '28/07/2026',
     shiftTime: 'Shift 1',
     shiftName: '28 Jul Shift 1',
-    durationMinutes: 25,
-    totalQuestions: 19,
-    maxMarks: 19,
+    durationMinutes: 41,
+    totalQuestions: 31,
+    maxMarks: 31,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (19 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (31 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
-  // 81. Sectional - General Awareness (CBT-2 Shift 1)
-  {
-    id: 'rrb-alp-2025-cbt2-sec-ga-s1',
-    examYear: 'alp-2025-cbt2',
-    title: 'RRB ALP CBT-2: General Awareness Sectional (Shift 1)',
-    subTitle: 'Current Affairs, Science & Technology, Sports, Awards & Indian Polity',
-    exam: 'RRB ALP CBT-2 Part A',
-    stage: 'CBT-2',
-    category: 'sectional',
-    badge: 'Sectional • GA',
-    badgeColor: 'emerald',
-    shiftDate: '28/07/2026',
-    shiftTime: 'Shift 1',
-    shiftName: '28 Jul Shift 1',
-    durationMinutes: 10,
-    totalQuestions: 20,
-    maxMarks: 20,
-    positiveMarks: 1.0,
-    negativeMarks: 0.33,
-    sections: ['General Awareness'],
-    sectionSummary: `Covers: General Awareness & Current Affairs (20 Questions)`,
-    questionSource: { file: './alp2025Cbt2Shift1Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
-  },
+
 
   // 82. Full Mock Test 2 - CBT-2 Part A (28 Jul Shift 2) - PASS PRO
   {
     id: 'rrb-alp-2025-cbt2-mock-02',
     examYear: 'alp-2025-cbt2',
     title: 'RRB ALP 2025 CBT-2 Part A: Official Full Mock Test (28 Jul Shift 2)',
-    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
+    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths & Reasoning',
     exam: 'RRB ALP CBT-2 Part A',
     stage: 'CBT-2',
     category: 'official',
@@ -2321,8 +2305,8 @@ export const RAILWAY_TESTS = [
     maxMarks: 100,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
-    sectionSummary: 'Part A Pattern: 45 BS&E • 17 Maths • 21 Reasoning • 17 General Awareness',
+    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
+    sectionSummary: 'Part A: 46 BS&E • 26 Maths • 28 Reasoning',
     questionSource: { file: './alp2025Cbt2Shift2Bilingual.json' }
   },
 
@@ -2340,13 +2324,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '28/07/2026',
     shiftTime: 'Shift 2',
     shiftName: '28 Jul Shift 2',
-    durationMinutes: 35,
-    totalQuestions: 45,
-    maxMarks: 45,
+    durationMinutes: 36,
+    totalQuestions: 46,
+    maxMarks: 46,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Basic Science & Engineering'],
-    sectionSummary: `Covers: Pure Basic Science & Engineering (45 Questions)`,
+    sectionSummary: `Covers: Pure Basic Science & Engineering (46 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
 
@@ -2364,13 +2348,13 @@ export const RAILWAY_TESTS = [
     shiftDate: '28/07/2026',
     shiftTime: 'Shift 2',
     shiftName: '28 Jul Shift 2',
-    durationMinutes: 25,
-    totalQuestions: 17,
-    maxMarks: 17,
+    durationMinutes: 38,
+    totalQuestions: 26,
+    maxMarks: 26,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['Mathematics'],
-    sectionSummary: `Covers: Pure Mathematics (17 Questions)`,
+    sectionSummary: `Covers: Pure Mathematics (26 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
 
@@ -2388,39 +2372,17 @@ export const RAILWAY_TESTS = [
     shiftDate: '28/07/2026',
     shiftTime: 'Shift 2',
     shiftName: '28 Jul Shift 2',
-    durationMinutes: 25,
-    totalQuestions: 21,
-    maxMarks: 21,
+    durationMinutes: 33,
+    totalQuestions: 28,
+    maxMarks: 28,
     positiveMarks: 1.0,
     negativeMarks: 0.33,
     sections: ['General Intelligence & Reasoning'],
-    sectionSummary: `Covers: Pure Reasoning & Intelligence (21 Questions)`,
+    sectionSummary: `Covers: Pure Reasoning & Intelligence (28 Questions)`,
     questionSource: { file: './alp2025Cbt2Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
 
-  // 86. Sectional - General Awareness (CBT-2 Shift 2)
-  {
-    id: 'rrb-alp-2025-cbt2-sec-ga-s2',
-    examYear: 'alp-2025-cbt2',
-    title: 'RRB ALP CBT-2: General Awareness Sectional (Shift 2)',
-    subTitle: 'Current Affairs, Science & Technology, Sports, Awards & Indian Polity',
-    exam: 'RRB ALP CBT-2 Part A',
-    stage: 'CBT-2',
-    category: 'sectional',
-    badge: 'Sectional • GA',
-    badgeColor: 'emerald',
-    shiftDate: '28/07/2026',
-    shiftTime: 'Shift 2',
-    shiftName: '28 Jul Shift 2',
-    durationMinutes: 10,
-    totalQuestions: 17,
-    maxMarks: 17,
-    positiveMarks: 1.0,
-    negativeMarks: 0.33,
-    sections: ['General Awareness'],
-    sectionSummary: `Covers: General Awareness & Current Affairs (17 Questions)`,
-    questionSource: { file: './alp2025Cbt2Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
-  },
+
 
   // RRB ALP 2024 CBT-2 PART A: 4 full shifts + sectionals + chapter-wise sets
   // ALP CBT-2 Full Mocks (2026 Pattern): Mock 01 pilot + 3 sectionals

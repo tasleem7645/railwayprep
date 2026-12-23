@@ -3,7 +3,7 @@
 
 // Per-examYear counts, recounted from the full catalog 2026-12-22 (scripts/test_catalog_counts.mjs guards drift).
 export const HOME_CATALOG_COUNTS = {
-  total: 8483,
+  total: 8477,
   'ssc-gd-2026': 567,
   'ssc-gd-2025': 398,
   'ssc-mts-2025': 409,
@@ -37,9 +37,9 @@ export const HOME_CATALOG_COUNTS = {
   'ntpc-ug-cbt2-pool': 15,
   'ntpc-ug-2025': 225,
   'alp-2025-cbt1': 40,
-  'alp-2025-cbt2': 10,
+  'alp-2025-cbt2': 8,
   'alp-2024-cbt1': 104,
-  'alp-2024-cbt2': 44,
+  'alp-2024-cbt2': 40,
   'alp-2025-cbt2-part-b': 30,
   'alp-2024-cbt2-part-b': 195,
   'je-2024-cbt1': 77,
@@ -73,7 +73,7 @@ export const HOME_EXAM_TEST_COUNTS = {
   'ntpc-grad': 459,
   'ntpc-ug': 620,
   tech3: 164,
-  alp: 588,
+  alp: 582,
   groupd: 805,
   technician: 164,
   je: 274,

@@ -2,8 +2,8 @@
 //
 // These are floor ("+") claims, deliberately at or below the real catalog
 // size so every surface can show the same number without overstating:
-// - Mock-test catalog currently holds 8,404 tests (recounted 2026-12-22:
-//   3,197 RRB — ALP 539, NTPC 1,079, Group D 775, Technician 164, JE 274,
+// - Mock-test catalog currently holds 8,477 tests (recounted 2026-12-23:
+//   3,270 RRB — ALP 582, NTPC 1,079, Group D 805, Technician 164, JE 274,
 //   RPF 366 — plus 5,207 SSC: GD 965, MTS 409, CGL 658, CHSL 1,261,
 //   Delhi Police Constable 383, Selection Post 201, Stenographer 187,
 //   SSC JE 411, SI Delhi Police & CAPF 294, JHT 106, DP Head Constable 303,

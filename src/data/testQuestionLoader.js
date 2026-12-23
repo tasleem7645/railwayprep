@@ -99,7 +99,8 @@ async function loadRawShiftFile(file) {
 function applySourceFilters(raw, spec, rootOverrideSection = null) {
   let derived = Array.isArray(raw) ? raw : (raw?.questions || []);
   if (spec.sectionFilter) {
-    derived = derived.filter((q) => q.section === spec.sectionFilter);
+    const wanted = Array.isArray(spec.sectionFilter) ? spec.sectionFilter : [spec.sectionFilter];
+    derived = derived.filter((q) => wanted.includes(q.section));
   }
   if (spec.chapterFilter) {
     derived = derived.filter((q) => q.chapter === spec.chapterFilter);

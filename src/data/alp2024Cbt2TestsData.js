@@ -4,22 +4,22 @@ export const ALP2024_CBT2_PART_A_TESTS = [
   {
     id: 'rrb-alp-2024-cbt2-part-a-mock-01', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (02 May 2025 Shift 1)',
-    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
+    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths & Reasoning',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
     isFreeDemo: true, accessTier: 'free', shiftDate: '02/05/2025', shiftTime: 'Shift 1 (09:30 AM - 12:00 PM)', shiftName: '02 May 2025 Shift 1',
     durationMinutes: 90, totalQuestions: 100, maxMarks: 100, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
-    sectionSummary: 'Part A Pattern: 40 BS&E • 25 Maths • 25 Reasoning • 10 General Awareness',
+    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
+    sectionSummary: 'Part A: 50 BS&E • 25 Maths • 25 Reasoning',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json' }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s1', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (02 May 2025 Shift 1)',
-    subTitle: '40 Questions • BS&E • Bilingual with solutions',
+    subTitle: '50 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
     isFreeDemo: true, accessTier: 'free', shiftDate: '02/05/2025', shiftTime: 'Shift 1 (09:30 AM - 12:00 PM)', shiftName: '02 May 2025 Shift 1',
-    durationMinutes: 35, totalQuestions: 40, maxMarks: 40, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (40 Questions)',
+    durationMinutes: 44, totalQuestions: 50, maxMarks: 50, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (50 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
@@ -42,86 +42,68 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     sections: ['General Intelligence & Reasoning'], sectionSummary: 'Covers: Reasoning (25 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
-  {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s1', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
-    title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (02 May 2025 Shift 1)',
-    subTitle: '10 Questions • General Awareness • Bilingual with solutions',
-    exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
-    isFreeDemo: true, accessTier: 'free', shiftDate: '02/05/2025', shiftTime: 'Shift 1 (09:30 AM - 12:00 PM)', shiftName: '02 May 2025 Shift 1',
-    durationMinutes: 10, totalQuestions: 10, maxMarks: 10, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Awareness'], sectionSummary: 'Covers: General Awareness (10 Questions)',
-    questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
-  },
+
   {
     id: 'rrb-alp-2024-cbt2-part-a-mock-02', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (02 May 2025 Shift 2)',
-    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
+    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths & Reasoning',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '02/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '02 May 2025 Shift 2',
     durationMinutes: 90, totalQuestions: 100, maxMarks: 100, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
-    sectionSummary: 'Part A Pattern: 40 BS&E • 25 Maths • 25 Reasoning • 10 General Awareness',
+    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
+    sectionSummary: 'Part A: 50 BS&E • 26 Maths • 24 Reasoning',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json' }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (02 May 2025 Shift 2)',
-    subTitle: '40 Questions • BS&E • Bilingual with solutions',
+    subTitle: '50 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '02/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '02 May 2025 Shift 2',
-    durationMinutes: 35, totalQuestions: 40, maxMarks: 40, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (40 Questions)',
+    durationMinutes: 44, totalQuestions: 50, maxMarks: 50, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (50 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-sec-maths-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Maths Sectional (02 May 2025 Shift 2)',
-    subTitle: '25 Questions • Maths • Bilingual with solutions',
+    subTitle: '26 Questions • Maths • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Maths', badgeColor: 'indigo',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '02/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '02 May 2025 Shift 2',
-    durationMinutes: 25, totalQuestions: 25, maxMarks: 25, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Mathematics'], sectionSummary: 'Covers: Maths (25 Questions)',
+    durationMinutes: 26, totalQuestions: 26, maxMarks: 26, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Mathematics'], sectionSummary: 'Covers: Maths (26 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'Mathematics', reindex: true }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-sec-reasoning-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Reasoning Sectional (02 May 2025 Shift 2)',
-    subTitle: '25 Questions • Reasoning • Bilingual with solutions',
+    subTitle: '24 Questions • Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • Reasoning', badgeColor: 'purple',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '02/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '02 May 2025 Shift 2',
-    durationMinutes: 25, totalQuestions: 25, maxMarks: 25, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Intelligence & Reasoning'], sectionSummary: 'Covers: Reasoning (25 Questions)',
+    durationMinutes: 24, totalQuestions: 24, maxMarks: 24, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['General Intelligence & Reasoning'], sectionSummary: 'Covers: Reasoning (24 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
-  {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s2', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
-    title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (02 May 2025 Shift 2)',
-    subTitle: '10 Questions • General Awareness • Bilingual with solutions',
-    exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
-    isFreeDemo: false, accessTier: 'pass', shiftDate: '02/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '02 May 2025 Shift 2',
-    durationMinutes: 10, totalQuestions: 10, maxMarks: 10, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Awareness'], sectionSummary: 'Covers: General Awareness (10 Questions)',
-    questionSource: { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
-  },
+
   {
     id: 'rrb-alp-2024-cbt2-part-a-mock-03', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (06 May 2025 Shift 1)',
-    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
+    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths & Reasoning',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '06/05/2025', shiftTime: 'Shift 1 (09:30 AM - 12:00 PM)', shiftName: '06 May 2025 Shift 1',
     durationMinutes: 90, totalQuestions: 100, maxMarks: 100, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
-    sectionSummary: 'Part A Pattern: 40 BS&E • 25 Maths • 25 Reasoning • 10 General Awareness',
+    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
+    sectionSummary: 'Part A: 50 BS&E • 25 Maths • 25 Reasoning',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json' }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s3', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (06 May 2025 Shift 1)',
-    subTitle: '40 Questions • BS&E • Bilingual with solutions',
+    subTitle: '50 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '06/05/2025', shiftTime: 'Shift 1 (09:30 AM - 12:00 PM)', shiftName: '06 May 2025 Shift 1',
-    durationMinutes: 35, totalQuestions: 40, maxMarks: 40, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (40 Questions)',
+    durationMinutes: 44, totalQuestions: 50, maxMarks: 50, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (50 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
@@ -144,35 +126,26 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     sections: ['General Intelligence & Reasoning'], sectionSummary: 'Covers: Reasoning (25 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
-  {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s3', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
-    title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (06 May 2025 Shift 1)',
-    subTitle: '10 Questions • General Awareness • Bilingual with solutions',
-    exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
-    isFreeDemo: false, accessTier: 'pass', shiftDate: '06/05/2025', shiftTime: 'Shift 1 (09:30 AM - 12:00 PM)', shiftName: '06 May 2025 Shift 1',
-    durationMinutes: 10, totalQuestions: 10, maxMarks: 10, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Awareness'], sectionSummary: 'Covers: General Awareness (10 Questions)',
-    questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
-  },
+
   {
     id: 'rrb-alp-2024-cbt2-part-a-mock-04', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Full Mock Test (06 May 2025 Shift 2)',
-    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths, Reasoning & General Awareness',
+    subTitle: '100 Qs • 90 Mins • Basic Science & Engineering, Maths & Reasoning',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'official', badge: 'CBT-2 Part A • 2024', badgeColor: 'teal',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '06/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '06 May 2025 Shift 2',
     durationMinutes: 90, totalQuestions: 100, maxMarks: 100, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning', 'General Awareness'],
-    sectionSummary: 'Part A Pattern: 40 BS&E • 25 Maths • 25 Reasoning • 10 General Awareness',
+    sections: ['Basic Science & Engineering', 'Mathematics', 'General Intelligence & Reasoning'],
+    sectionSummary: 'Part A: 50 BS&E • 25 Maths • 25 Reasoning',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json' }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-sec-bse-s4', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: BS&E Sectional (06 May 2025 Shift 2)',
-    subTitle: '40 Questions • BS&E • Bilingual with solutions',
+    subTitle: '50 Questions • BS&E • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • BS&E', badgeColor: 'amber',
     isFreeDemo: false, accessTier: 'pass', shiftDate: '06/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '06 May 2025 Shift 2',
-    durationMinutes: 35, totalQuestions: 40, maxMarks: 40, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (40 Questions)',
+    durationMinutes: 44, totalQuestions: 50, maxMarks: 50, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Basic Science & Engineering'], sectionSummary: 'Covers: BS&E (50 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', reindex: true }
   },
   {
@@ -195,16 +168,7 @@ export const ALP2024_CBT2_PART_A_TESTS = [
     sections: ['General Intelligence & Reasoning'], sectionSummary: 'Covers: Reasoning (25 Questions)',
     questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', reindex: true }
   },
-  {
-    id: 'rrb-alp-2024-cbt2-part-a-sec-ga-s4', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
-    title: 'RRB ALP 2024 CBT-2 Part A: General Awareness Sectional (06 May 2025 Shift 2)',
-    subTitle: '10 Questions • General Awareness • Bilingual with solutions',
-    exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'sectional', badge: 'Sectional • General Awareness', badgeColor: 'emerald',
-    isFreeDemo: false, accessTier: 'pass', shiftDate: '06/05/2025', shiftTime: 'Shift 2 (02:30 PM - 05:00 PM)', shiftName: '06 May 2025 Shift 2',
-    durationMinutes: 10, totalQuestions: 10, maxMarks: 10, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Awareness'], sectionSummary: 'Covers: General Awareness (10 Questions)',
-    questionSource: { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'General Awareness', reindex: true }
-  },
+
   {
     id: 'rrb-alp-2024-cbt2-part-a-chapter-basic-electricity', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Basic Electricity Chapter-wise Set',
@@ -298,41 +262,41 @@ export const ALP2024_CBT2_PART_A_TESTS = [
   {
     id: 'rrb-alp-2024-cbt2-part-a-chapter-computer-it-and-e-governance', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Computer, IT and E-Governance Chapter-wise Set',
-    subTitle: '18 Questions • All 4 Shifts • General Awareness • Bilingual with solutions',
+    subTitle: '19 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Computer, IT and E-Governance', badgeColor: 'blue',
     isFreeDemo: false, accessTier: 'pass', shiftName: 'All 4 Shifts',
-    durationMinutes: 16, totalQuestions: 18, maxMarks: 18, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Awareness'], sectionSummary: 'Chapter-wise practice from all 4 shifts (18 Questions)',
+    durationMinutes: 17, totalQuestions: 19, maxMarks: 19, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Basic Science & Engineering'], sectionSummary: 'Chapter-wise practice from all 4 shifts (19 Questions)',
     questionSource: { files: [
-        { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Computer, IT and E-Governance' },
-        { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Computer, IT and E-Governance' },
-        { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Computer, IT and E-Governance' },
-        { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Computer, IT and E-Governance' }
+        { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Computer, IT and E-Governance' },
+        { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Computer, IT and E-Governance' },
+        { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Computer, IT and E-Governance' },
+        { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Computer, IT and E-Governance' }
     ], reindex: true, dedupe: true }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-chapter-environment-energy-and-general-awareness', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Environment, Energy and General Awareness Chapter-wise Set',
-    subTitle: '22 Questions • All 4 Shifts • General Awareness • Bilingual with solutions',
+    subTitle: '23 Questions • All 4 Shifts • Basic Science & Engineering • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Environment, Energy and General Awareness', badgeColor: 'blue',
     isFreeDemo: false, accessTier: 'pass', shiftName: 'All 4 Shifts',
-    durationMinutes: 20, totalQuestions: 22, maxMarks: 22, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Awareness'], sectionSummary: 'Chapter-wise practice from all 4 shifts (22 Questions)',
+    durationMinutes: 20, totalQuestions: 23, maxMarks: 23, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['Basic Science & Engineering'], sectionSummary: 'Chapter-wise practice from all 4 shifts (23 Questions)',
     questionSource: { files: [
-        { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Environment, Energy and General Awareness' },
-        { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Environment, Energy and General Awareness' },
-        { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Environment, Energy and General Awareness' },
-        { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'General Awareness', chapterFilter: 'Environment, Energy and General Awareness' }
+        { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Environment, Energy and General Awareness' },
+        { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Environment, Energy and General Awareness' },
+        { file: './alp2024Cbt2PartA-2025-05-06Shift1Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Environment, Energy and General Awareness' },
+        { file: './alp2024Cbt2PartA-2025-05-06Shift2Bilingual.json', sectionFilter: 'Basic Science & Engineering', chapterFilter: 'Environment, Energy and General Awareness' }
     ], reindex: true, dedupe: true }
   },
   {
     id: 'rrb-alp-2024-cbt2-part-a-chapter-analogy-odd-one-out-and-number-patterns', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Analogy, Odd One Out and Number Patterns Chapter-wise Set',
-    subTitle: '18 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
+    subTitle: '16 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Analogy, Odd One Out and Number Patterns', badgeColor: 'blue',
     isFreeDemo: false, accessTier: 'pass', shiftName: 'All 4 Shifts',
-    durationMinutes: 18, totalQuestions: 18, maxMarks: 18, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Intelligence & Reasoning'], sectionSummary: 'Chapter-wise practice from all 4 shifts (18 Questions)',
+    durationMinutes: 16, totalQuestions: 16, maxMarks: 16, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['General Intelligence & Reasoning'], sectionSummary: 'Chapter-wise practice from all 4 shifts (16 Questions)',
     questionSource: { files: [
         { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', chapterFilter: 'Analogy, Odd One Out and Number Patterns' },
         { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', chapterFilter: 'Analogy, Odd One Out and Number Patterns' },
@@ -358,11 +322,11 @@ export const ALP2024_CBT2_PART_A_TESTS = [
   {
     id: 'rrb-alp-2024-cbt2-part-a-chapter-mathematical-operations-direction-and-di', examYear: 'alp-2024-cbt2', examCycle: '2024', cen: 'CEN 01/2024',
     title: 'RRB ALP 2024 CBT-2 Part A: Mathematical Operations, Direction and DI Chapter-wise Set',
-    subTitle: '15 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
+    subTitle: '14 Questions • All 4 Shifts • General Intelligence & Reasoning • Bilingual with solutions',
     exam: 'RRB ALP CBT-2 Part A', stage: 'CBT-2', category: 'chapter-wise', badge: 'Chapter-wise • Mathematical Operations, Direction and DI', badgeColor: 'blue',
     isFreeDemo: false, accessTier: 'pass', shiftName: 'All 4 Shifts',
-    durationMinutes: 14, totalQuestions: 15, maxMarks: 15, positiveMarks: 1.0, negativeMarks: 0.33,
-    sections: ['General Intelligence & Reasoning'], sectionSummary: 'Chapter-wise practice from all 4 shifts (15 Questions)',
+    durationMinutes: 13, totalQuestions: 14, maxMarks: 14, positiveMarks: 1.0, negativeMarks: 0.33,
+    sections: ['General Intelligence & Reasoning'], sectionSummary: 'Chapter-wise practice from all 4 shifts (14 Questions)',
     questionSource: { files: [
         { file: './alp2024Cbt2PartA-2025-05-02Shift1Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', chapterFilter: 'Mathematical Operations, Direction and DI' },
         { file: './alp2024Cbt2PartA-2025-05-02Shift2Bilingual.json', sectionFilter: 'General Intelligence & Reasoning', chapterFilter: 'Mathematical Operations, Direction and DI' },

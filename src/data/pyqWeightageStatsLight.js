@@ -11,13 +11,13 @@ export const PYQ_WEIGHTAGE_STATS = {
       "subjects": [
         {
           "subject": "General Awareness & GK",
-          "totalCount": 6348,
+          "totalCount": 6338,
           "chapters": [
             {
               "chapter": "Awards, Sports, Books & Summits",
-              "count": 1173,
-              "avgPerShift": 5.33,
-              "pctInSubject": 18.5,
+              "count": 1179,
+              "avgPerShift": 5.36,
+              "pctInSubject": 18.6,
               "tier": "MUST DO",
               "topTopics": [
                 "General Awareness & Current Affairs",
@@ -27,8 +27,8 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Science, Tech & Computers",
-              "count": 1025,
-              "avgPerShift": 4.66,
+              "count": 1023,
+              "avgPerShift": 4.65,
               "pctInSubject": 16.1,
               "tier": "MUST DO",
               "topTopics": [
@@ -39,9 +39,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Indian Polity & Constitution",
-              "count": 896,
-              "avgPerShift": 4.07,
-              "pctInSubject": 14.1,
+              "count": 906,
+              "avgPerShift": 4.12,
+              "pctInSubject": 14.3,
               "tier": "MUST DO",
               "topTopics": [
                 "Static GK - Indian Polity",
@@ -51,8 +51,8 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Economy, Banking & Schemes",
-              "count": 824,
-              "avgPerShift": 3.75,
+              "count": 823,
+              "avgPerShift": 3.74,
               "pctInSubject": 13,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -65,13 +65,13 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "Mathematics",
-          "totalCount": 6079,
+          "totalCount": 6172,
           "chapters": [
             {
               "chapter": "Number System, HCF/LCM & Simplification",
-              "count": 1096,
-              "avgPerShift": 4.98,
-              "pctInSubject": 18,
+              "count": 1038,
+              "avgPerShift": 4.72,
+              "pctInSubject": 16.8,
               "tier": "MUST DO",
               "topTopics": [
                 "VBODMAS & Exact Simplification Order: Roots/Brackets -> Of -> ÷ -> × -> +/−",
@@ -81,9 +81,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Trigonometry & Heights",
-              "count": 849,
-              "avgPerShift": 3.86,
-              "pctInSubject": 14,
+              "count": 914,
+              "avgPerShift": 4.15,
+              "pctInSubject": 14.8,
               "tier": "MUST DO",
               "topTopics": [
                 "Quantitative Aptitude",
@@ -93,8 +93,8 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Ratio, Proportion & Mixture",
-              "count": 834,
-              "avgPerShift": 3.79,
+              "count": 848,
+              "avgPerShift": 3.85,
               "pctInSubject": 13.7,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -107,13 +107,13 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "Reasoning & Intelligence",
-          "totalCount": 6679,
+          "totalCount": 6659,
           "chapters": [
             {
               "chapter": "Analogy & Classification (Odd One Out)",
-              "count": 1013,
-              "avgPerShift": 4.6,
-              "pctInSubject": 15.2,
+              "count": 1047,
+              "avgPerShift": 4.76,
+              "pctInSubject": 15.7,
               "tier": "MUST DO",
               "topTopics": [
                 "Blood Relations",
@@ -123,9 +123,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Series & Missing Numbers",
-              "count": 933,
-              "avgPerShift": 4.24,
-              "pctInSubject": 14,
+              "count": 948,
+              "avgPerShift": 4.31,
+              "pctInSubject": 14.2,
               "tier": "MUST DO",
               "topTopics": [
                 "Analytical & Verbal Reasoning",
@@ -135,9 +135,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Mathematical Operations & Sets",
-              "count": 857,
-              "avgPerShift": 3.9,
-              "pctInSubject": 12.8,
+              "count": 864,
+              "avgPerShift": 3.93,
+              "pctInSubject": 13,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Mathematical Operations & Number Analogy",
@@ -147,9 +147,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Blood Relations & Direction Sense",
-              "count": 839,
-              "avgPerShift": 3.81,
-              "pctInSubject": 12.6,
+              "count": 851,
+              "avgPerShift": 3.87,
+              "pctInSubject": 12.8,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Direction & Distance Sense",
@@ -159,9 +159,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Coding-Decoding & Letter Patterns",
-              "count": 787,
-              "avgPerShift": 3.58,
-              "pctInSubject": 11.8,
+              "count": 795,
+              "avgPerShift": 3.61,
+              "pctInSubject": 11.9,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Coding-Decoding & Letter Series",
