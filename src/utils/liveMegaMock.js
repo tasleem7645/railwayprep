@@ -1,6 +1,7 @@
 import {
   getLiveUnlockMsForId,
   hasAnyQuestionSource,
+  isRailwayTest,
   selectMixedSourceCandidates,
 } from './liveMixedPaper.js';
 
@@ -55,7 +56,7 @@ function getIsoWeekPartsIst(nowMs = Date.now()) {
 export function getWeeklyMegaMockStatus(railwayTests = [], nowMs = Date.now()) {
   const eligible = (Array.isArray(railwayTests) ? railwayTests : []).filter(
     (t) =>
-      t &&
+      isRailwayTest(t) &&
       t.category !== 'sectional' &&
       t.stage !== 'CBT-2 Part B' &&
       !String(t.id || '').includes('part-b') &&
@@ -64,7 +65,7 @@ export function getWeeklyMegaMockStatus(railwayTests = [], nowMs = Date.now()) {
       Number(t.totalQuestions || 0) >= 75
   );
 
-  const pool = [...(eligible.length > 0 ? eligible : Array.isArray(railwayTests) ? railwayTests : [])]
+  const pool = [...(eligible.length > 0 ? eligible : (Array.isArray(railwayTests) ? railwayTests : []).filter(isRailwayTest))]
     .sort((a, b) => String(a.id).localeCompare(String(b.id)));
   const {
     weekNo,
@@ -103,6 +104,7 @@ export function getWeeklyMegaMockStatus(railwayTests = [], nowMs = Date.now()) {
       liveUnlocksAtMs: unlocksAtMs,
       liveMixConfig: {
         liveTestId,
+        board: 'railway',
         mode: 'full',
         blueprintTestId: blueprint.id,
         targetCount: Number(blueprint.totalQuestions || 75),

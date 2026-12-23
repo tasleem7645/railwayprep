@@ -46,6 +46,31 @@ export function shuffleWithRng(arr, rng) {
   return out;
 }
 
+/**
+ * Board separation (standing rule: SSC and Railway never mix).
+ * The Daily/Subject/Weekend Live contests on the Railway homepage are
+ * Railway-only. A test is SSC when its id/examYear is ssc-* or its exam
+ * label says SSC (e.g. SSC JE must never enter the RRB JE rotation).
+ * A future SSC Daily Live must opt in explicitly with board: 'ssc' and
+ * its own live ids/leaderboard — it must not reuse the Railway pools.
+ */
+export function isSscTest(test) {
+  if (!test) return false;
+  return (
+    /^ssc-/i.test(String(test.id || '')) ||
+    /^ssc-/i.test(String(test.examYear || '')) ||
+    /\bSSC\b/.test(String(test.exam || ''))
+  );
+}
+
+export function isRailwayTest(test) {
+  return Boolean(test) && !isSscTest(test);
+}
+
+export function testMatchesLiveBoard(test, board = 'railway') {
+  return board === 'ssc' ? isSscTest(test) : isRailwayTest(test);
+}
+
 export function hasAnyQuestionSource(test) {
   if (!test?.questionSource) return false;
   if (typeof test.questionSource.file === 'string' && test.questionSource.file) return true;
@@ -207,9 +232,12 @@ export function selectMixedSourceCandidates({
   blueprintTest,
   poolTests = [],
   maxSources = 8,
+  board = 'railway',
 } = {}) {
-  const cleanPool = (Array.isArray(poolTests) ? poolTests : []).filter(hasAnyQuestionSource);
-  if (!cleanPool.length) return blueprintTest ? [blueprintTest] : [];
+  const cleanPool = (Array.isArray(poolTests) ? poolTests : []).filter(
+    (t) => hasAnyQuestionSource(t) && testMatchesLiveBoard(t, board)
+  );
+  if (!cleanPool.length) return blueprintTest && testMatchesLiveBoard(blueprintTest, board) ? [blueprintTest] : [];
 
   const targetCount = Number(blueprintTest?.totalQuestions || 0);
   const targetSectionsKey = Array.isArray(blueprintTest?.sections)
@@ -257,6 +285,7 @@ export async function assembleLiveMixedQuestions({
     blueprintTestId = null,
     targetCount = 75,
     mode = 'full',
+    board = 'railway',
   } = liveMixConfig;
 
   const cacheKey = `${liveTestId}|${blueprintTestId || ''}|${targetCount}`;
@@ -267,9 +296,9 @@ export async function assembleLiveMixedQuestions({
   const byId = new Map((catalogTests || []).map((t) => [t.id, t]));
   const candidates = candidateIds
     .map((id) => byId.get(id))
-    .filter((t) => t && hasAnyQuestionSource(t));
+    .filter((t) => t && hasAnyQuestionSource(t) && testMatchesLiveBoard(t, board));
 
-  if (!candidates.length && blueprintTestId && byId.get(blueprintTestId)) {
+  if (!candidates.length && blueprintTestId && byId.get(blueprintTestId) && testMatchesLiveBoard(byId.get(blueprintTestId), board)) {
     candidates.push(byId.get(blueprintTestId));
   }
   if (!candidates.length) return [];

@@ -10,8 +10,12 @@ import {
 import {
   getLiveUnlockMsForId,
   hasAnyQuestionSource,
+  isRailwayTest,
+  isSscTest,
   selectMixedSourceCandidates,
 } from './liveMixedPaper.js';
+
+export { isRailwayTest, isSscTest };
 
 export {
   LIVE_WINDOW_START_HOUR_IST,
@@ -21,7 +25,9 @@ export {
 };
 
 /**
- * Daily All-India Live Test schedule (IST).
+ * Daily All-India Railway Live Test schedule (IST). Railway-only pools:
+ * SSC tests (incl. SSC JE) are excluded here; SSC gets its own Daily Live
+ * only after a separate user decision (own ids, board and prize rule).
  *
  * One full-length live mock every day, rotating across the exams that have
  * real papers in the test bank (NTPC → ALP → Group D → Technician; RPF/JE
@@ -45,6 +51,8 @@ const LIVE_ATTEMPTS_KEY = 'railwayprep_live_daily_attempts_v1';
 
 export function classifyLiveExam(test) {
   if (!test) return null;
+  // SSC JE is not RRB JE: SSC papers never enter the Railway rotation.
+  if (isSscTest(test)) return null;
   const hay = `${test.exam || ''} ${test.title || ''} ${test.id || ''}`.toLowerCase();
   if (hay.includes('ntpc')) return 'ntpc';
   if (hay.includes('group d') || hay.includes('groupd') || hay.includes('level-1') || hay.includes('level 1')) return 'group-d';
@@ -55,7 +63,8 @@ export function classifyLiveExam(test) {
   return null;
 }
 
-function isFullLivePaper(test) {
+export function isFullLivePaper(test) {
+  if (!isRailwayTest(test)) return false;
   if (!hasAnyQuestionSource(test)) return false;
   if (test.category === 'sectional') return false;
   if (test.stage === 'CBT-2 Part B') return false;
@@ -64,9 +73,9 @@ function isFullLivePaper(test) {
   return questions >= 75;
 }
 
-function isSubjectLivePaper(test) {
+export function isSubjectLivePaper(test) {
   return Boolean(
-    test &&
+    isRailwayTest(test) &&
       test.category === 'sectional' &&
       hasAnyQuestionSource(test) &&
       Number(test.totalQuestions || 0) >= 10
@@ -149,6 +158,7 @@ function entryForDayIndex(tests, dayIndex, nowMs) {
       liveUnlocksAtMs: endsAtMs,
       liveMixConfig: {
         liveTestId,
+        board: 'railway',
         mode: kind === 'daily' ? 'full' : 'subject',
         blueprintTestId: blueprint.id,
         targetCount: Number(blueprint.totalQuestions || 75),

@@ -14,7 +14,7 @@ import {
 // Automatic leaderboard: every student with a scored attempt is included.
 // Only safe fields come back from get_leaderboard (first name, target exam,
 // best score %, accuracy, attempts) — never email or full name.
-export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, initialPeriod = null }) {
+export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, initialPeriod = null, board = 'railway' }) {
   const [period, setPeriod] = useState(initialPeriod || 'daily');
   const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
   const [rows, setRows] = useState(null); // null = loading
@@ -65,7 +65,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
     setRows(null);
     setFailed(false);
     import('../lib/supabaseClient')
-      .then(({ supabase }) => supabase.rpc('get_leaderboard', { p_period: period, p_limit: limit }))
+      .then(({ supabase }) => supabase.rpc('get_leaderboard', { p_period: period, p_limit: limit, p_board: board }))
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) {
@@ -84,7 +84,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
     return () => {
       cancelled = true;
     };
-  }, [period, limit, visible]);
+  }, [period, limit, visible, board]);
 
   const initials = (name = '') => {
     const parts = String(name).trim().split(/\s+/).filter(Boolean);
@@ -107,7 +107,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="flex items-center gap-2 text-[17px] sm:text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
               <Trophy className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
-              All-India Leaderboard
+              {board === 'ssc' ? 'All-India SSC Leaderboard' : 'All-India Railway Leaderboard'}
             </h2>
             {rewardsCfg.active && (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
@@ -119,7 +119,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
           <p className="mt-1 text-[12.5px] text-[#475569] dark:text-[#94A3B8]">
             {rewardsCfg.active
               ? `${formatLeaderboardCycleTag(rewardsCfg.activePeriod)} · Top toppers win Wallet Cash & Pass Pro.`
-              : 'Ranked by best mock test score across RailwayPrep.'}
+              : board === 'ssc' ? 'Ranked by best SSC mock test score.' : 'Ranked by best Railway mock test score. SSC has its own leaderboard.'}
           </p>
         </div>
 
