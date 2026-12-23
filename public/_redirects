@@ -58,3 +58,8 @@
 
 # Guessed short URL for the Answer Key Checker -> canonical tools route
 /answer-key-checker /tools/rrb-answer-key-calculator 301
+
+# Admin + dashboard SPA routes: refresh/deep-link must serve the app shell
+/admin /index.html 200
+/admin/* /index.html 200
+/dashboard /index.html 200
