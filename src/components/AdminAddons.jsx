@@ -93,6 +93,7 @@ export default function AdminAddons({
   const [busy, setBusy] = useState(false);
   const [loadingRows, setLoadingRows] = useState(true);
   const [threadMsgs, setThreadMsgs] = useState({});
+  const [feedbackRows, setFeedbackRows] = useState([]);
 
   const f = (k, v) => setForm((s) => ({ ...s, [k]: v }));
 
@@ -167,13 +168,16 @@ export default function AdminAddons({
           // loading them the admin never sees the student's follow-up.
           const { data: msgs } = await supabase
             .from('support_ticket_messages')
-            .select('id,ticket_id,sender,message,created_at')
+            .select('id,ticket_id,sender,body,created_at')
             .in('ticket_id', data.map((r) => r.id))
             .order('created_at', { ascending: true })
             .limit(500);
           const grouped = {};
           (msgs || []).forEach((m) => { (grouped[m.ticket_id] ||= []).push(m); });
           setThreadMsgs(grouped);
+          const { data: fb } = await supabase.from('user_feedback')
+            .select('*').order('created_at', { ascending: false }).limit(100);
+          setFeedbackRows(fb || []);
         }
       }
     }
@@ -826,13 +830,64 @@ export default function AdminAddons({
 
   if (view === 'support') {
     const catFilter = form.__supportCat || 'all';
-    const shown = rows.filter((r) => catFilter === 'all' || (r.category || 'other') === catFilter);
+    const priFilter = form.__supportPri || 'all';
+    const ageH = (r) => (Date.now() - new Date(r.created_at).getTime()) / 3600000;
+    const isOverdue = (r) => r.status === 'open' && ['payment', 'refund'].includes(r.category) && ageH(r) > 4;
+    const slaLabel = (r) => {
+      if (r.status === 'closed') return 'Closed';
+      const h = ageH(r);
+      const age = h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : h < 48 ? `${h.toFixed(1)} h` : `${(h / 24).toFixed(1)} days`;
+      return isOverdue(r) ? `SLA overdue — waiting ${age}` : `Waiting ${age}`;
+    };
+    const fbTickets = rows.filter((r) => r.category === 'feedback');
+    const allFeedback = [
+      ...feedbackRows.map((x) => ({ id: x.id, rating: x.rating, category: x.category, message: x.message, email: x.email, created_at: x.created_at })),
+      ...fbTickets.map((x) => ({ id: x.id, rating: x.meta?.feedback_rating, category: x.meta?.feedback_category || 'Feedback', message: x.message, email: x.email, created_at: x.created_at })),
+    ];
+    const avgRating = allFeedback.filter((x) => x.rating).length
+      ? (allFeedback.reduce((a, x) => a + Number(x.rating || 0), 0) / allFeedback.filter((x) => x.rating).length).toFixed(1) : '—';
+    const shown = rows
+      .filter((r) => catFilter === 'all' || (r.category || 'other') === catFilter)
+      .filter((r) => priFilter === 'all' || (priFilter === 'overdue' ? isOverdue(r) : r.status === priFilter))
+      .sort((a, b) => (isOverdue(b) - isOverdue(a)) || (new Date(a.created_at) - new Date(b.created_at)));
     return (
     <section className="space-y-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[
+          ['Open tickets', rows.filter((r) => r.status === 'open').length],
+          ['Payment SLA overdue (4h+)', rows.filter(isOverdue).length],
+          ['Feedback received', allFeedback.length],
+          ['Average feedback rating', avgRating === '—' ? '—' : `${avgRating} / 5`],
+        ].map(([label, value]) => (
+          <div key={label} className={cardCls}>
+            <p className={labelCls}>{label}</p>
+            <p className="text-2xl font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">{value}</p>
+          </div>
+        ))}
+      </div>
+      {allFeedback.length > 0 && (
+        <div className={cardCls}>
+          <h3 className={titleCls}>Latest feedback</h3>
+          <div className="mt-2 space-y-1.5">
+            {allFeedback.slice(0, 5).map((x) => (
+              <p key={x.id} className="text-sm text-[#33475C] dark:text-[#CBD5E1]">
+                <b>{x.rating ? `${x.rating}/5` : '—'}</b> · {x.category || 'Feedback'} · {x.message || '(rating only)'}
+                <span className="block text-[11px] text-[#64748B]">{x.email || ''} · {new Date(x.created_at).toLocaleString('en-IN')}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
-        {['all', 'payment', 'refund', 'test', 'account', 'notes', 'other'].map((c) => (
+        {['all', 'payment', 'refund', 'test', 'account', 'notes', 'feedback', 'other'].map((c) => (
           <button key={c} type="button" onClick={() => f('__supportCat', c)}
             className={catFilter === c ? btnCls : ghostCls}>{c === 'all' ? 'All tickets' : c}</button>
+        ))}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {[['all', 'All status'], ['overdue', 'SLA overdue'], ['open', 'Open'], ['answered', 'Answered'], ['closed', 'Closed']].map(([v, label]) => (
+          <button key={v} type="button" onClick={() => f('__supportPri', v)}
+            className={priFilter === v ? btnCls : ghostCls}>{label}</button>
         ))}
       </div>
       {shown.map((r) => (
@@ -840,11 +895,19 @@ export default function AdminAddons({
           <p className={labelCls}>{r.ticket_no ? `RP-${r.ticket_no} • ` : ''}{r.category || 'other'} • {r.status} • {r.email || ''}{r.payment_id ? ` • ${r.payment_id}` : ''}{r.amount ? ` • Rs ${r.amount}` : ''}</p>
           <h3 className={titleCls + ' mt-1'}>{r.subject}</h3>
           <p className={subCls + ' whitespace-pre-wrap'}>{r.message}</p>
+          <p className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${isOverdue(r) ? 'bg-[#FDECEC] text-[#B3261E] dark:bg-[#3A1414] dark:text-[#FCA5A5]' : 'bg-[#EDF2F7] text-[#5B7288] dark:bg-[#1B2A40] dark:text-[#9FB8CF]'}`}>{slaLabel(r)}</p>
+          {(r.screenshot_url || r.meta?.screenshot_url) && String(r.screenshot_url || r.meta.screenshot_url).startsWith('data:') && (
+            <img src={r.screenshot_url || r.meta.screenshot_url} alt="Student screenshot" className="mt-2 max-w-[280px] rounded-2xl border border-[#DFE3E8]" />
+          )}
+          {(r.screenshot_url && !String(r.screenshot_url).startsWith('data:')) && (
+            <p className="mt-2 text-[12px] font-semibold text-[#64748B]">Screenshot attached: {r.screenshot_url}</p>
+          )}
+          {r.satisfaction_rating && <p className="mt-2 text-sm font-bold text-[#14532D] dark:text-[#A7E8C3]">Student satisfaction: {r.satisfaction_rating}/5</p>}
           {(threadMsgs[r.id] || []).length > 0 && (
             <div className="mt-2 space-y-1.5">
               {(threadMsgs[r.id] || []).map((m) => (
                 <p key={m.id} className={`text-sm rounded-xl px-3 py-2 ${m.sender === 'admin' ? 'bg-[#ECFDF5] dark:bg-[#0F2419] text-[#1C2733] dark:text-[#F8FAFC]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#1C2733] dark:text-[#F8FAFC]'}`}>
-                  <b>{m.sender === 'admin' ? 'Admin' : 'Student'}:</b> {m.message}
+                  <b>{m.sender === 'admin' ? 'Admin' : 'Student'}:</b> {m.body || m.message}
                   <span className="block text-[11px] text-[#64748B] dark:text-[#94A3B8]">{new Date(m.created_at).toLocaleString('en-IN')}</span>
                 </p>
               ))}
