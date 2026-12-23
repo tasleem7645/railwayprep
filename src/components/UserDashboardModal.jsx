@@ -925,6 +925,23 @@ export default function UserDashboardModal({
                 <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
                 <span>Change Password</span>
               </button>
+              {!hasPassPro && (
+                <div className="p-4 rounded-2xl bg-gradient-to-r from-[#FFF7ED] to-white dark:from-[#431407]/60 dark:to-[#141822] border border-[#EA580C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="text-xs">
+                    <div className="font-black text-[#9A3412] dark:text-[#FDBA74] text-sm">Welcome Offer — Pass Pro for ₹49</div>
+                    <p className="text-[#3D4A57] dark:text-[#CBD5E1] mt-0.5">
+                      ₹99 − ₹40 Study Wallet − ₹10 Welcome Gift = <span className="font-black">₹49 for 18 months</span>. One payment, no auto-debit.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { onClose(); onOpenPassPro('paid', 'pass_pro_annual'); }}
+                    className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs shrink-0 cursor-pointer transition-all"
+                  >
+                    Claim for ₹49
+                  </button>
+                </div>
+              )}
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#EA580C]/10 via-rose-500/10 to-white dark:from-[#EA580C]/20 dark:via-rose-500/10 dark:to-[#141822] border border-[#EA580C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">

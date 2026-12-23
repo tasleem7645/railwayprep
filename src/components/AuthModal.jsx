@@ -512,7 +512,7 @@ export default function AuthModal({
         saveExamPreferences(examPreferences);
         trackEvent('sign_up', { method: cleanedMobile ? 'email_mobile' : 'email' });
         if (data?.session) {
-          if (onAuthSuccess) onAuthSuccess(data.session);
+          if (onAuthSuccess) onAuthSuccess(data.session, { reason: 'signup' });
           onClose?.();
         } else if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
           setAccountExists(true);
@@ -719,7 +719,7 @@ export default function AuthModal({
       }
       trackEvent('sign_up_verified', { method: 'email_otp' });
       saveExamPreferences(examPreferences);
-      if (session && onAuthSuccess) onAuthSuccess(session);
+      if (session && onAuthSuccess) onAuthSuccess(session, { reason: 'signup' });
       onClose?.();
     } catch (err) {
       setFieldErrors((prev) => ({
