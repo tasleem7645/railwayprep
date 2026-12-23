@@ -2741,3 +2741,20 @@ html.rp-android-app {
   0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
   50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
 }
+
+/* Phone "Desktop site" mode: Chrome forces a ~980px layout viewport on a
+   ~390px screen, so the desktop layout renders squeezed and tiny, colours
+   washed out. A coarse pointer at tablet width is that case (real desktops
+   have a fine pointer) — step the type scale up so it stays readable. */
+@media (min-width: 768px) and (max-width: 1180px) and (pointer: coarse) {
+  :root .text-xs { font-size: 15px; }
+  :root .text-sm { font-size: 17.5px; }
+  :root .text-base { font-size: 18.5px; }
+  :root .text-lg { font-size: 20px; }
+  :root .text-xl { font-size: 24px; }
+  :root .text-2xl { font-size: 30px; }
+  :root [class~="text-[12px]"], :root [class~="text-[12.5px]"] { font-size: 15px; }
+  :root [class~="text-[13px]"], :root [class~="text-[13.5px]"] { font-size: 16px; }
+  :root [class~="text-[14px]"], :root [class~="text-[15px]"] { font-size: 17.5px; }
+  body { font-size: 17.5px; }
+}
