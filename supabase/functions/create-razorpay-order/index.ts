@@ -22,15 +22,18 @@ const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; 
   // never be sold as a separate plan again.
 };
 
-const COUPON_DISCOUNTS_INR: Record<string, number> = {
-  NY49: 50,
-  NY50: 50,
-  RAIL10: 10,
-  ALP20: 10,
-  EXAM10: 10,
-  PARA10: 10,
-  GIFT10: 10,
-  MAHA20: 20,
+// Manual checkout coupons. NY49/NY50 were removed on 2026-12-23: a manual
+// Rs50 code let the student pay Rs49 while keeping the whole Rs40 Study
+// Wallet (double benefit) and leaked onto Maha Pack (Rs149 -> Rs59 with
+// wallet). The Rs49 offer now always uses the wallet first, then the
+// automatic gift fills the rest. MAHA20 is locked to the Maha Pack plan.
+const COUPON_DISCOUNTS_INR: Record<string, { discountInr: number; planKey?: string }> = {
+  RAIL10: { discountInr: 10 },
+  ALP20: { discountInr: 10 },
+  EXAM10: { discountInr: 10 },
+  PARA10: { discountInr: 10 },
+  GIFT10: { discountInr: 10 },
+  MAHA20: { discountInr: 20, planKey: 'maha_pack_vip' },
 };
 
 Deno.serve(async (req) => {
@@ -146,18 +149,32 @@ Deno.serve(async (req) => {
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     let walletBalance = 0;
-    let referralCount = 0;
+    // Checkout tier counts PAID referrals only (2026-12-23): a friend who
+    // merely signed up no longer unlocks the Rs39/Rs29 tier. One paid
+    // referral = one referral_credits row (friend paid Rs49+ for Pass Pro,
+    // status earned/redeemed; a full refund reverses it and the tier drops).
+    // profiles.referral_count stays the signup/invite count for display.
+    let paidReferralCount = 0;
     if (plan.maxDiscountInr > 0) {
       const { data: profRow } = await adminClient
         .from('profiles')
-        .select('wallet_balance_inr, referral_count')
+        .select('wallet_balance_inr')
         .eq('id', user.id)
         .maybeSingle();
       walletBalance = Math.max(0, Number(profRow?.wallet_balance_inr || 0));
-      referralCount = Math.max(0, Number(profRow?.referral_count || 0));
+      const { count: paidRefs } = await adminClient
+        .from('referral_credits')
+        .select('id', { count: 'exact', head: true })
+        .eq('referrer_id', user.id)
+        .in('status', ['earned', 'redeemed']);
+      paidReferralCount = Math.max(0, Number(paidRefs || 0));
     }
 
-    const rawCouponDiscount = plan.maxDiscountInr > 0 ? (COUPON_DISCOUNTS_INR[rawCoupon] || 0) : 0;
+    const couponRule = COUPON_DISCOUNTS_INR[rawCoupon];
+    const rawCouponDiscount = plan.maxDiscountInr > 0 && couponRule
+      && (!couponRule.planKey || couponRule.planKey === planKey)
+      ? couponRule.discountInr
+      : 0;
 
     // Pending pass-duration entitlement (prize add-on): minimum Rs49 actual
     // payment is a condition of the extra duration, referral tier cannot
@@ -182,11 +199,11 @@ Deno.serve(async (req) => {
       tierMaxDiscount = Math.max(0, plan.amountInr - 49);
       maxWalletRedeem = Math.min(40, tierMaxDiscount);
     } else if (planKey === 'pass_pro_annual') {
-      if (referralCount >= 2) {
+      if (paidReferralCount >= 2) {
         tierMinPayable = 29;
         tierMaxDiscount = Math.max(0, plan.amountInr - 29);
         maxWalletRedeem = tierMaxDiscount;
-      } else if (referralCount === 1) {
+      } else if (paidReferralCount === 1) {
         tierMinPayable = 39;
         tierMaxDiscount = Math.max(0, plan.amountInr - 39);
         maxWalletRedeem = tierMaxDiscount;
@@ -206,7 +223,7 @@ Deno.serve(async (req) => {
       planKey === 'pass_pro_annual'
         ? (useWallet
             ? Number(Math.max(0, tierMaxDiscount - couponApplied - walletUsedInr).toFixed(2))
-            : ((referralCount <= 0 || hasPendingEntitlement) && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
+            : ((paidReferralCount <= 0 || hasPendingEntitlement) && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
         : 0;
     const totalDiscount = Math.min(tierMaxDiscount, couponApplied + autoCouponInr + walletUsedInr);
     const effectiveInr = Math.max(tierMinPayable, Number((plan.amountInr - totalDiscount).toFixed(2)));
@@ -245,7 +262,7 @@ Deno.serve(async (req) => {
 
     const noteParts = [];
     if (couponApplied > 0) noteParts.push(`Coupon: ${rawCoupon} (-₹${couponApplied})`);
-    if (autoCouponInr > 0) noteParts.push(`NewYear Auto NY49 (-₹${autoCouponInr})`);
+    if (autoCouponInr > 0) noteParts.push(`Auto Offer (-₹${autoCouponInr})`);
     if (walletUsedInr > 0) noteParts.push(`Wallet: -₹${walletUsedInr}`);
 
     const { error: insertErr } = await adminClient.from('pass_pro_payments').insert({

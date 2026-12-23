@@ -7,6 +7,7 @@ import { MONETIZATION_CONFIG, isPlaceholderValue } from '../config/monetizationC
 import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { trackEvent } from '../analytics';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance, WALLET_WELCOME_GIFT_INR } from '../utils/studyWallet';
+import { usePaidReferralCount } from '../utils/paidReferralCount';
 import { isAdFreeUser } from '../utils/passType';
 import { pricingFaqs } from '../data/aeoAnswerData';
 import PassProValueSection from './PriceComparisonSection';
@@ -68,6 +69,8 @@ export default function PricingPageView({
   const [calcPlanKey, setCalcPlanKey] = useState('pass_pro_annual');
   const [applyRail10, setApplyRail10] = useState(false);
   const [applyWallet, setApplyWallet] = useState(true);
+  // Calculator tier = paid referrals only (friend bought Rs49+), not signups.
+  const paidReferralCount = usePaidReferralCount(user);
 
   useEffect(() => {
     trackEvent('pricing_view', { has_pass_pro: hasPassPro });
@@ -89,10 +92,10 @@ export default function PricingPageView({
       walletBalance: actualWallet,
       couponDiscountInr: calcPlanKey === 'maha_pack_vip' && applyRail10 ? 10 : 0,
       useWallet: applyWallet,
-      referralCount: Number(profile?.referral_count || 0),
+      paidReferralCount,
       autoCheckoutOffer: calcPlanKey === 'pass_pro_annual',
     });
-  }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet, profile?.referral_count]);
+  }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet, paidReferralCount]);
 
   const faqs = useMemo(
     () => pricingFaqs(annualPrice, annualValidity, referral.requiredCount, referral.maxSeats),

@@ -118,14 +118,12 @@ export const MONETIZATION_CONFIG = {
       },
     },
     coupons: [
-      { code: 'NY49', discountInr: 50, label: 'New Year Limited Offer — Checkout Special', active: true },
-      { code: 'NY50', discountInr: 50, label: 'New Year Limited Offer — Flat ₹50 OFF', active: true },
       { code: 'RAIL10', discountInr: 10, label: 'Launch Offer — Flat ₹10 OFF', active: true },
       { code: 'PARA10', discountInr: 10, label: 'Paramedical Key Special — ₹10 OFF', active: true },
       { code: 'GIFT10', discountInr: 10, label: 'Welcome Gift — ₹10 OFF', active: true },
       { code: 'ALP20', discountInr: 10, label: 'ALP Special — ₹10 OFF', active: true },
       { code: 'EXAM10', discountInr: 10, label: 'Exam Season — ₹10 OFF', active: true },
-      { code: 'MAHA20', discountInr: 20, label: 'Maha Pack — Flat ₹20 OFF', active: true },
+      { code: 'MAHA20', discountInr: 20, label: 'Maha Pack — Flat ₹20 OFF', active: true, planKey: 'maha_pack_vip' },
     ],
     wallet: {
       welcomeGiftInr: 40,
@@ -269,7 +267,7 @@ export const MONETIZATION_CONFIG = {
   },
 };
 
-export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONFIG.payments.passProPrice) => {
+export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONFIG.payments.passProPrice, planKey = 'pass_pro_annual') => {
   const cleanCode = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
   const base = Number(basePrice || 99);
   if (!cleanCode) {
@@ -279,6 +277,9 @@ export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONF
   const hit = list.find((c) => c.active !== false && String(c.code || '').toUpperCase() === cleanCode);
   if (!hit) {
     return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'Invalid or expired promo code.' };
+  }
+  if (hit.planKey && hit.planKey !== planKey) {
+    return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'This coupon is valid only on the Maha Pack VIP plan.' };
   }
   const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 29)));
   const finalPrice = Math.max(29, base - discountInr);

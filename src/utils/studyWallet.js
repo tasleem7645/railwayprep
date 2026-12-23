@@ -28,8 +28,10 @@ export function getWalletPlanCap(planKey = 'pass_pro_annual', basePriceOverride 
   return { basePrice, maxDiscountInr, minPayableInr };
 }
 
-export function resolveSilentCheckoutTier(referralCount = 0, basePrice = 99) {
-  const refs = Math.max(0, Number(referralCount || 0));
+// paidReferralCount = friends who actually bought Pass Pro for Rs49+
+// (referral_credits earned/redeemed), NOT signup invites.
+export function resolveSilentCheckoutTier(paidReferralCount = 0, basePrice = 99) {
+  const refs = Math.max(0, Number(paidReferralCount || 0));
   const base = Math.max(19, Number(basePrice || 99));
   if (refs >= 2) {
     const floor = Math.min(base, 29);
@@ -63,7 +65,7 @@ export function resolveSilentCheckoutTier(referralCount = 0, basePrice = 99) {
 
 /**
  * Pure checkout calculator combining optional coupon + Study Wallet balance
- * and silent checkout-only tier resolution (0 refer -> ₹49, 1 refer -> ₹39, 2+ -> ₹29).
+ * and silent checkout-only tier resolution (0 paid referrals -> ₹49, 1 -> ₹39, 2+ -> ₹29).
  */
 export function computeWalletCheckoutQuote({
   planKey = 'pass_pro_annual',
@@ -71,7 +73,7 @@ export function computeWalletCheckoutQuote({
   walletBalance = 0,
   couponDiscountInr = 0,
   useWallet = true,
-  referralCount = 0,
+  paidReferralCount = 0,
   autoCheckoutOffer = false,
   minPayableFloorInr = 0,
 } = {}) {
@@ -83,7 +85,7 @@ export function computeWalletCheckoutQuote({
     // condition), referral tier does not apply. Mirrors create-razorpay-order.
     const tier = minPayableFloorInr >= 49
       ? resolveSilentCheckoutTier(0, base)
-      : resolveSilentCheckoutTier(referralCount, base);
+      : resolveSilentCheckoutTier(paidReferralCount, base);
     const rawCoupon = tier.tierMaxDiscountInr > 0 ? Math.max(0, Number(couponDiscountInr || 0)) : 0;
     const manualCouponApplied = Number(Math.min(rawCoupon, tier.tierMaxDiscountInr).toFixed(2));
     const remainingHeadroom = Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied);
@@ -95,7 +97,7 @@ export function computeWalletCheckoutQuote({
     // without deducting more wallet than the user actually owns.
     const autoCouponApplied = useWallet
       ? Number(Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied - walletApplied).toFixed(2))
-      : ((referralCount <= 0 || minPayableFloorInr >= 49) && manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
+      : ((paidReferralCount <= 0 || minPayableFloorInr >= 49) && manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
 
     const couponApplied = Number((manualCouponApplied + autoCouponApplied).toFixed(2));
     const totalDiscount = Number(Math.min(tier.tierMaxDiscountInr, couponApplied + walletApplied).toFixed(2));
@@ -117,7 +119,7 @@ export function computeWalletCheckoutQuote({
       // then label it "offer price ₹49", not a ₹40 wallet + ₹10 gift split
       // the student does not actually have.
       autoOfferCoversWalletGap: autoCouponApplied > 10,
-      autoCouponCode: autoCouponApplied > 0 ? 'NY49' : '',
+      autoCouponCode: autoCouponApplied > 0 ? 'AUTO_OFFER' : '',
       couponApplied,
       maxWalletUsable,
       walletApplied,
