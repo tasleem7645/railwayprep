@@ -13,6 +13,23 @@ const IST_OFFSET_MS = 5.5 * 3600 * 1000;
 const DAY_MS = 86_400_000;
 const LIVE_ATTEMPTS_KEY = 'railwayprep_live_mega_attempts_v1';
 
+/**
+ * SSC board check (same convention as the leaderboard board filter:
+ * test_id 'ssc-%' = SSC, everything else = Railway). The catalog passed in
+ * as `railwayTests` is actually the full Railway + SSC catalog, so the
+ * Weekend Mega pool must exclude SSC explicitly — Railway and SSC stay
+ * separate everywhere. examYear / exam are checked too so a future SSC
+ * series with a different id prefix still cannot slip into the pool.
+ */
+export function isSscTest(test) {
+  if (!test) return false;
+  return (
+    String(test.id || '').toLowerCase().startsWith('ssc-') ||
+    String(test.examYear || '').toLowerCase().startsWith('ssc-') ||
+    /\bssc\b/i.test(String(test.exam || ''))
+  );
+}
+
 function getIsoWeekPartsIst(nowMs = Date.now()) {
   const ist = new Date(nowMs + IST_OFFSET_MS);
   const dow = ist.getUTCDay(); // 0=Sun, 1=Mon..5=Fri, 6=Sat
@@ -53,9 +70,14 @@ function getIsoWeekPartsIst(nowMs = Date.now()) {
 }
 
 export function getWeeklyMegaMockStatus(railwayTests = [], nowMs = Date.now()) {
-  const eligible = (Array.isArray(railwayTests) ? railwayTests : []).filter(
+  // Railway-only pool: SSC papers never enter the Weekend Mega Mock,
+  // neither as blueprint nor as mixed-paper candidates (candidates are
+  // drawn from this same pool below).
+  const catalog = (Array.isArray(railwayTests) ? railwayTests : []).filter(
+    (t) => t && !isSscTest(t)
+  );
+  const eligible = catalog.filter(
     (t) =>
-      t &&
       t.category !== 'sectional' &&
       t.stage !== 'CBT-2 Part B' &&
       !String(t.id || '').includes('part-b') &&
@@ -64,8 +86,9 @@ export function getWeeklyMegaMockStatus(railwayTests = [], nowMs = Date.now()) {
       Number(t.totalQuestions || 0) >= 75
   );
 
-  const pool = [...(eligible.length > 0 ? eligible : Array.isArray(railwayTests) ? railwayTests : [])]
-    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const pool = [...(eligible.length > 0 ? eligible : catalog)].sort((a, b) =>
+    String(a.id).localeCompare(String(b.id))
+  );
   const {
     weekNo,
     weekKey,
@@ -131,6 +154,7 @@ export function getWeeklyMegaMockStatus(railwayTests = [], nowMs = Date.now()) {
   return {
     phase,
     isWeekendLive,
+    poolSize: pool.length,
     weekKey,
     prevWeekKey,
     liveTestId,
