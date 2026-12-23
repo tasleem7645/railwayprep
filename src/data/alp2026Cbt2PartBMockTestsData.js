@@ -3,14 +3,16 @@
 // ITI trade syllabus with the chapter weightage and question types of the
 // previous Part B papers. Batch 1: Electrician + Fitter, 5 mocks each.
 // Batch 2: Mechanic Diesel + Electronics Mechanic + Mechanic Motor
-// Vehicle, 5 mocks each.
+// Vehicle, 5 mocks each. Machinist + Wireman: 3 mocks each.
 // Access per trade: Mock 01 free, Mock 02 login, Mocks 03-05 Pass Pro.
 const TRADES = [
-  { key: 'electrician', name: 'Electrician', branch: 'Electrical' },
-  { key: 'fitter', name: 'Fitter', branch: 'Mechanical' },
-  { key: 'diesel', name: 'Mechanic Diesel', branch: 'Automobile' },
-  { key: 'electronics', name: 'Electronics Mechanic', branch: 'Electronics' },
-  { key: 'mmv', name: 'Mechanic Motor Vehicle', branch: 'Automobile' },
+  { key: 'electrician', name: 'Electrician', branch: 'Electrical', mocks: 5 },
+  { key: 'fitter', name: 'Fitter', branch: 'Mechanical', mocks: 5 },
+  { key: 'diesel', name: 'Mechanic Diesel', branch: 'Automobile', mocks: 5 },
+  { key: 'electronics', name: 'Electronics Mechanic', branch: 'Electronics', mocks: 5 },
+  { key: 'mmv', name: 'Mechanic Motor Vehicle', branch: 'Automobile', mocks: 5 },
+  { key: 'machinist', name: 'Machinist', branch: 'Mechanical', mocks: 3 },
+  { key: 'wireman', name: 'Wireman', branch: 'Electrical', mocks: 3 },
 ];
 
 const ACCESS = [
@@ -21,8 +23,8 @@ const ACCESS = [
   { no: '05', accessTier: 'pass', badge: 'PRO', badgeColor: 'blue' },
 ];
 
-export const ALP2026_CBT2_PARTB_MOCK_TESTS = TRADES.flatMap(({ key, name, branch }) =>
-  ACCESS.map(({ no, accessTier, badge, badgeColor }) => ({
+export const ALP2026_CBT2_PARTB_MOCK_TESTS = TRADES.flatMap(({ key, name, branch, mocks }) =>
+  ACCESS.slice(0, mocks).map(({ no, accessTier, badge, badgeColor }) => ({
     id: `rrb-alp-cbt2-partb-${key}-mock-${no}`,
     examYear: 'alp-2026-cbt2-partb-mock',
     examCycle: '2026',
