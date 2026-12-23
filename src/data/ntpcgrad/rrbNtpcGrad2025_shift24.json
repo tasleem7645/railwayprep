@@ -70,6 +70,74 @@
     "subSection": "GK"
   },
   {
+    "id": 41,
+    "shiftQuestionNo": 3,
+    "hiQuestionNo": 71,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A dealer buys two articles X and Y for ₹3,500 each. He marks each of them at the same price. He sells X by giving two successive discounts of 45% and 60% and still earns ₹889 as profit. If he sells Y at a single discount of 69%, then what is the profit percentage on Y?",
+      "hi": "एक व्यापारी दो वस्तुओं, X और Y, प्रत्येक को ₹3,500 की दर से खरीदता है। वह दोनों वस्तुओं पर समान मूल्य अंकित करता है। वह X को, 45% और 60% की दो क्रमिक छू टें देकर बेचता है और लाभ के रूप में ₹889 अर्जित करता है। यदि वह Y को 69% की एकल छू ट पर बेचता है, तो Y पर लाभ प्रतिशत ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "75%",
+        "76.7%",
+        "75.7%",
+        "76%"
+      ],
+      "hi": [
+        "75%",
+        "76.7%",
+        "75.7%",
+        "76%"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Profit, Loss & Discount",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (76.7%) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (76.7%) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 4,
+    "hiQuestionNo": 87,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "What is the value of $\\operatorname{cosec}^2 63^\\circ + 3\\sec^2 56^\\circ - 3\\cot^2 34^\\circ - \\tan^2 27^\\circ$?",
+      "hi": "$\\operatorname{cosec}^2 63^\\circ + 3\\sec^2 56^\\circ - 3\\cot^2 34^\\circ - \\tan^2 27^\\circ$ का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "hi": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (4) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (4) सही उत्तर है।"
+    }
+  },
+  {
     "id": 3,
     "shiftQuestionNo": 5,
     "hiQuestionNo": 32,
@@ -103,6 +171,40 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (विशाल भारतीय मरुस्थल) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 6,
+    "hiQuestionNo": 49,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A shopkeeper purchased 67 dozens of articles at the rate of ₹300 per dozen. He sold each one of them at the rate of ₹34. What percentage profit did he make?",
+      "hi": "एक दुकानदार ने ₹300 प्रति दर्जन की दर से 67 दर्जन वस्तुएं खरीदीं। उसने प्रत्येक वस्तु को ₹34 की दर से बेचा। उसका लाभ प्रतिशत ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "36%",
+        "34%",
+        "37%",
+        "38%"
+      ],
+      "hi": [
+        "36%",
+        "34%",
+        "37%",
+        "38%"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Profit, Loss & Discount",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (36%) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (36%) सही उत्तर है।"
+    }
   },
   {
     "id": 4,
@@ -175,6 +277,108 @@
     "subSection": "GK"
   },
   {
+    "id": 71,
+    "shiftQuestionNo": 9,
+    "hiQuestionNo": 46,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete?\nNON 40 LML 30 JKJ 20 HIH 10 ?",
+      "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई शृंखला में प्रश्न चिह्न (?) को प्रतिस्थापित करके इसे तार्किक रूप से पूर्ण बना देगा?\nNON 40 LML 30 JKJ 20 HIH 10 ?"
+    },
+    "options": {
+      "en": [
+        "FFE 5",
+        "FNW 7",
+        "FGF 0",
+        "FHE 0"
+      ],
+      "hi": [
+        "FFE 5",
+        "FNW 7",
+        "FGF 0",
+        "FHE 0"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Coding-Decoding & Letter Series",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (FGF 0) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (FGF 0) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 10,
+    "hiQuestionNo": 7,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A building contractor employs 25 skilled workers and 5 unskilled workers. To a skilled worker he pays ₹30 per hour and to an unskilled worker ₹24 per hour. The average wage per hour (in ₹) paid by the contractor is:",
+      "hi": "एक बिल्डिंग ठे के दार 25 कु शल श्रमिकों और 5 अकु शल श्रमिकों को काम पर रखता है। एक कु शल श्रमिक को वह ₹30 प्रति घंटा और एक अकु शल श्रमिक को ₹24 प्रति घंटा की दर से भुगतान करता है। ठे के दार द्वारा भुगतान की जाने वाली प्रति घंटा औसत मजदूरी (₹ में) ज्ञात करें।"
+    },
+    "options": {
+      "en": [
+        "25",
+        "27",
+        "29",
+        "32"
+      ],
+      "hi": [
+        "25",
+        "27",
+        "29",
+        "32"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Time, Work, Speed & Unitary Method",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (29) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (29) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 11,
+    "hiQuestionNo": 21,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "P and Q can complete a piece of work in 20 days and 30 days, respectively. They decide to work alternatively; one day P and next day Q, until the job is finished. How many days will it take for the work to be completed, if P starts the work?",
+      "hi": "P और Q एक कार्य को क्रमशः 20 और 30 दिनों में पूरा कर सकते हैं। वे एकांतर रूप से, एक दिन P और अगले दिन Q, कार्य करने का निर्णय लेते हैं, जब कि तक कि कार्य पूरा न हो जाए। यदि कार्य की शुरूआत P द्वारा की जाती है, तो कार्य पूरा होने में कितने दिन लगेंगे?"
+    },
+    "options": {
+      "en": [
+        "21 days",
+        "18 days",
+        "25 days",
+        "24 days"
+      ],
+      "hi": [
+        "21 दिन",
+        "18 दिन",
+        "25 दिन",
+        "24 दिन"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Time, Work, Speed & Unitary Method",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (24 days) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (24 दिन) सही उत्तर है।"
+    }
+  },
+  {
     "id": 6,
     "shiftQuestionNo": 12,
     "hiQuestionNo": 66,
@@ -245,6 +449,77 @@
     "subSection": "GK"
   },
   {
+    "id": 46,
+    "shiftQuestionNo": 14,
+    "hiQuestionNo": 2,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Two taps can fill a cistern in 4 hours and 29 hours respectively. A third tap can empty it in 29 hours. How long (in hours) will it take to fill one-fourth of the empty cistern, if all of them are opened together?",
+      "hi": "दो नल एक टंकी को क्रमशः 4 घंटे और 29 घंटे में भर सकते हैं। तीसरा नल उसे 29 घंटे में खाली कर सकता है।\nयदि सभी नल एक साथ खोले जाएं, तो खाली टंकी को एक चौथाई भरने में कितना समय (घंटों में) लगेगा?"
+    },
+    "options": {
+      "en": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "hi": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Time, Work, Speed & Unitary Method",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (1) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (1) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 15,
+    "hiQuestionNo": 61,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "In the given figure, find the value of x if $P \\parallel Q$ is given.\n\n![fig](/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg)",
+      "hi": "दी गई आकृ ति में, यदि $P \\parallel Q$ दिया गया है, तो x का मान ज्ञात कीजिए।\n\n![fig](/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg)"
+    },
+    "options": {
+      "en": [
+        "66",
+        "68",
+        "72",
+        "70"
+      ],
+      "hi": [
+        "66",
+        "68",
+        "72",
+        "70"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (66) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (66) सही उत्तर है।"
+    },
+    "image_en": "/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg",
+    "image": "/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg",
+    "image_hi": "/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg"
+  },
+  {
     "id": 8,
     "shiftQuestionNo": 16,
     "hiQuestionNo": 18,
@@ -278,6 +553,244 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (सत्ता का कंपनी से क्राउन को हस्तांतरण) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 17,
+    "hiQuestionNo": 72,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "The area of a square is 5184 cm 2 . Its perimeter is equal to the perimeter of a regular hexagon. What is the area (in cm 2 ) of the hexagon?",
+      "hi": "एक वर्ग का क्षेत्रफल 5184 cm 2 है। इसका परिमाप एक सम षट्भुज के परिमाप के बराबर है। षट्भुज का क्षेत्रफल (cm 2 में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "$3432\\sqrt{3}$",
+        "$3456\\sqrt{3}$",
+        "3472",
+        "3434"
+      ],
+      "hi": [
+        "$3432\\sqrt{3}$",
+        "$3456\\sqrt{3}$",
+        "3472",
+        "3434"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Geometry, Mensuration & Trigonometry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Given Expression/Figure) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (दिया गया चित्र/व्यंजक) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 18,
+    "hiQuestionNo": 53,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which of the following letter-clusters should replace # and % so that the pattern and relationship followed between the letter-cluster pair on the left side of :: is the same as that on the right side of :: ?\n# : ONQ :: LKN :",
+      "hi": "निम्नलिखित में से किस अक्षर समूह द्वारा # और % को प्रतिस्थापित किया जाना चाहिए ताकि :: के बाईं ओर के अक्षर समूह युग्म के बीच अनुसरण किया गया पैटर्न और संबंध, :: के दाईं ओर के अक्षर समूह युग्म के बीच अनुसरण किए गए पैटर्न और संबंध के समान हो?\n# : ONQ :: LKN : %"
+    },
+    "options": {
+      "en": [
+        "# = QPS , % = JIL",
+        "# = RQU , % = KPM",
+        "# = QUV , % = JLP",
+        "# = RUS , % = KON"
+      ],
+      "hi": [
+        "# = QPS , % = JIL",
+        "# = RQU , % = KPM",
+        "# = QUV , % = JLP",
+        "# = RUS , % = KON"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Coding-Decoding & Letter Series",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (# = QPS , % = JIL) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (# = QPS , % = JIL) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 19,
+    "hiQuestionNo": 67,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Based on the English alphabetical order, three of the following four letter cluster pairs are alike in a certain way and thus form a group. Which is the one that does not belong to that group? (Note: The odd man out is not based on the number of consonants/vowels or their position in the letter cluster)",
+      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार वे एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है?\n(नोट: असंगत अक्षर-समूह युग्म, उसमें व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+    },
+    "options": {
+      "en": [
+        "IK-MO",
+        "KM-OQ",
+        "NP-RT",
+        "CE-HJ"
+      ],
+      "hi": [
+        "IK-MO",
+        "KM-OQ",
+        "NP-RT",
+        "CE-HJ"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Blood Relations",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (CE-HJ) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (CE-HJ) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 20,
+    "hiQuestionNo": 20,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "If $p^2 + 3p = 3$, then the value of $(p + 4)^3 + \\frac{1}{(p + 4)^3}$ is:",
+      "hi": "यदि $p^2 + 3p = 3$ है, तो $(p + 4)^3 + \\frac{1}{(p + 4)^3}$ का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "104",
+        "55",
+        "52",
+        "110"
+      ],
+      "hi": [
+        "104",
+        "55",
+        "52",
+        "110"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (110) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (110) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 21,
+    "hiQuestionNo": 25,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Boat A, whose speed in still water is 10 km/h, goes downstream from city P to city Q in 3 hours. Boat B goes from city Q to city P in 5 hours. What will be the time taken (in hours) by boat B to travel from city P to city Q, if the speed of the stream is 5 km/h?",
+      "hi": "स्थिर जल में नाव A की चाल 10 km/h है। नाव A को धारा की दिशा में शहर P से शहर Q तक पहुँचने में 3 घंटे का समय लगता है। शहर Q से शहर P तक पहुँचने में नाव B को 5 घंटे का समय लगता है। यदि धारा की चाल 5 km/h है, तो नाव B को शहर P से शहर Q तक पहुँचने में कितना समय (घंटों में) लगेगा?"
+    },
+    "options": {
+      "en": [
+        "3",
+        "$2\\frac{7}{19}$",
+        "$3\\frac{4}{15}$",
+        "4"
+      ],
+      "hi": [
+        "3",
+        "$2\\frac{7}{19}$",
+        "$3\\frac{4}{15}$",
+        "4"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Time, Work, Speed & Unitary Method",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Given Expression/Figure) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (दिया गया चित्र/व्यंजक) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 22,
+    "hiQuestionNo": 28,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement & Puzzles • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Seven boxes, A, B, C, D, E, F and G, are kept one over the other but not necessarily in the same order. Only B is kept above C. Only E is kept between C and F. Only A is kept below G. How many boxes are kept between C and",
+      "hi": "सात बॉक्स, A, B, C, D, E, F और G एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं है कि वे इसी क्रम में रखे गए हों। के वल B को C के ऊपर रखा गया है। के वल E को C और F के बीच रखा गया है। के वल A को G के नीचे रखा गया है। C और G के बीच कितने बॉक्स रखे गए हैं?"
+    },
+    "options": {
+      "en": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "hi": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Seating Arrangement & Puzzles",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (3) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (3) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 23,
+    "hiQuestionNo": 14,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation?\n22 A 11 C 3 B 7 D 6 = ?",
+      "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा?\n22 A 11 C 3 B 7 D 6 = ?"
+    },
+    "options": {
+      "en": [
+        "15",
+        "14",
+        "17",
+        "13"
+      ],
+      "hi": [
+        "15",
+        "14",
+        "17",
+        "13"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Mathematical Operations & Number Analogy",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (17) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (17) सही उत्तर है।"
+    }
   },
   {
     "id": 9,
@@ -315,6 +828,40 @@
     "subSection": "GK"
   },
   {
+    "id": 76,
+    "shiftQuestionNo": 25,
+    "hiQuestionNo": 23,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Blood Relations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "SP 12 is related to WT 16 in a certain way. In the same way, MJ 15 is related to QN 19. To which of the following is EB 24 related, following the same logic?",
+      "hi": "एक निश्चित तरीके से SP 12 का संबंध WT 16 से है। उसी प्रकार, MJ 15 का संबंध QN 19 से है। उसी तर्क का अनुसरण करते हुए, EB 24 का संबंध निम्नलिखित में से किससे है?"
+    },
+    "options": {
+      "en": [
+        "JG 29",
+        "JF 28",
+        "IF 28",
+        "IG 29"
+      ],
+      "hi": [
+        "JG 29",
+        "JF 28",
+        "IF 28",
+        "IG 29"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Blood Relations",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (IF 28) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (IF 28) सही उत्तर है।"
+    }
+  },
+  {
     "id": 10,
     "shiftQuestionNo": 26,
     "hiQuestionNo": 10,
@@ -350,6 +897,40 @@
     "subSection": "GK"
   },
   {
+    "id": 51,
+    "shiftQuestionNo": 27,
+    "hiQuestionNo": 88,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Simple & Compound Interest • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Arjun has ₹1394 with him. He divides this amount between his two sons, Kartik and Ishan, and asks them to invest their respective shares at a compound interest rate of 5% per annum, compounded annually. It is observed that Kartik’s investment amounts to the same value after 17 years as Ishan’s investment does after 18 years. How much (in ₹) did Arjun give to Ishan?",
+      "hi": "अर्जुन के पास ₹1394 हैं। वह इस धनराशि को अपने दो बेटों, कार्तिक और ईशान के बीच बांट देता है और उन्हें अपने-अपने हिस्से को 5% वार्षिक चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजिक) पर निवेश करने के लिए कहता है।\nयह पाया गया कि 17 वर्षों के बाद कार्तिक को प्राप्त मिश्रधन,18 वर्षों के बाद ईशान को प्राप्त मिश्रधन के बराबर है। अर्जुन ने ईशान को कितनी धनराशि (₹ में) दी थी?"
+    },
+    "options": {
+      "en": [
+        "680",
+        "530",
+        "814",
+        "714"
+      ],
+      "hi": [
+        "680",
+        "530",
+        "814",
+        "714"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Simple & Compound Interest",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (680) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (680) सही उत्तर है।"
+    }
+  },
+  {
     "id": 11,
     "shiftQuestionNo": 28,
     "hiQuestionNo": 57,
@@ -383,6 +964,40 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (ताप्ती) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 29,
+    "hiQuestionNo": 65,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Simple & Compound Interest • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "In what duration (in years) will ₹9,000 fetch a simple interest of ₹720 at 4% per annum rate of interest?",
+      "hi": "कितने वर्षों में ₹9,000 पर 4% वार्षिक ब्याज दर से ₹720 साधारण ब्याज प्राप्त होगा?"
+    },
+    "options": {
+      "en": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ],
+      "hi": [
+        "1",
+        "3",
+        "4",
+        "2"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Simple & Compound Interest",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (2) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (2) सही उत्तर है।"
+    }
   },
   {
     "id": 12,
@@ -525,6 +1140,74 @@
     "subSection": "GK"
   },
   {
+    "id": 53,
+    "shiftQuestionNo": 34,
+    "hiQuestionNo": 24,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "In a circular race of 1850 m, Aman and Suman start from the same point and at the same time with speeds of 22 km/h and 15 km/h, respectively. After how long will they meet again for the first time on the track when they are running in the opposite direction?",
+      "hi": "1850 m की एक वृत्तीय दौड़ में, अमन और सुमन एक ही बिंदु से एक ही समय पर क्रमशः 22 km/h और 15 km/h की चाल से दौड़ना शुरू करते हैं। कितने समय बाद वे विपरीत दिशा में दौड़ते हुए ट्रैक पर पहली बार मिलेंगे?"
+    },
+    "options": {
+      "en": [
+        "180 seconds",
+        "189 seconds",
+        "170 seconds",
+        "172 seconds"
+      ],
+      "hi": [
+        "180 सेकंड",
+        "189 सेकंड",
+        "170 सेकंड",
+        "172 सेकंड"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Geometry, Mensuration & Trigonometry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (180 seconds) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (180 सेकंड) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 77,
+    "shiftQuestionNo": 35,
+    "hiQuestionNo": 77,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "In a certain code language,\nA + B means ‘A is the mother of B’\nA - B means ‘A is the son of B’\nA × B means ‘A is the brother of B’\nA ÷ B means ‘A is the daughter of B’\nBased on the above, how is M related to K if ‘M - V × T ÷ S + K’?",
+      "hi": "एक निश्चित कू ट भाषा में,\nA + B का अर्थ है कि ‘A, B की माता है’\nA - B का अर्थ है कि ‘A, B का पुत्र है’\nA × B का अर्थ है कि ‘A, B का भाई है’\nA ÷ B का अर्थ है कि ‘A, B की पुत्री है’\nउपरोक्त के आधार पर, यदि ‘M - V × T ÷ S + K’ है, तो M का K से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Brother’s son",
+        "Brother",
+        "Daughter’s son",
+        "Sister’s son"
+      ],
+      "hi": [
+        "भाई का पुत्र",
+        "भाई",
+        "पुत्री का पुत्र",
+        "बहन का पुत्र"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Coding-Decoding & Letter Series",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Brother’s son) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (भाई का पुत्र) सही उत्तर है।"
+    }
+  },
+  {
     "id": 16,
     "shiftQuestionNo": 36,
     "hiQuestionNo": 13,
@@ -558,6 +1241,74 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (1024 टेराबाइट) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 78,
+    "shiftQuestionNo": 37,
+    "hiQuestionNo": 94,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. For example, 13 – Operations on 13 such as adding/deleting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) (11, 20, 215) (10, 15, 145)",
+      "hi": "उस सेट का चयन कीजिए, जिसमें संख्याएं उसी प्रकार से संबंधित हैं जिस प्रकार निम्नलिखित सेटों की संख्याएं संबंधित हैं।\n(नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना संक्रियाएं के वल पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए, 13 लीजिए - 13 पर संक्रियाएं, जैसे 13 में जोड़ना/घटाना/गुणा करना, की जा सकती हैं। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है।) (11, 20, 215) (10, 15, 145)"
+    },
+    "options": {
+      "en": [
+        "(13, 16, 208)",
+        "(7, 17, 88)",
+        "(11, 9, 94)",
+        "(11, 15, 125)"
+      ],
+      "hi": [
+        "(13, 16, 208)",
+        "(7, 17, 88)",
+        "(11, 9, 94)",
+        "(11, 15, 125)"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Mathematical Operations & Number Analogy",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C ((11, 9, 94)) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C ((11, 9, 94)) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 38,
+    "hiQuestionNo": 51,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Evaluate: (-9) - (-56) ÷ (-14) + (-4) × 9",
+      "hi": "(-9) - (-56) ÷ (-14) + (-4) × 9 का मान ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "-51",
+        "-49",
+        "-48",
+        "-52"
+      ],
+      "hi": [
+        "-51",
+        "-49",
+        "-48",
+        "-52"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (-49) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (-49) सही उत्तर है।"
+    }
   },
   {
     "id": 17,
@@ -628,6 +1379,40 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (अपघटन अभिक्रिया) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 41,
+    "hiQuestionNo": 6,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Solve the following system of 3 equations in 3 unknowns. 2x + y − 3z = −4 4x − 2y + z = 9 3x + 5y − 2z = 5",
+      "hi": "3 चरों वाले, निम्नलिखित 3 समीकरणों के निकाय को हल कीजिए। 2x + y − 3z = −4 4x − 2y + z = 9 3x + 5y − 2z = 5"
+    },
+    "options": {
+      "en": [
+        "x = 2, y = −1, z = −3",
+        "x = 2, y = 1, z = 3",
+        "x = −2, y = −1, z = 3",
+        "x = −2, y = 1, z = 3"
+      ],
+      "hi": [
+        "x = 2, y = −1, z = −3",
+        "x = 2, y = 1, z = 3",
+        "x = −2, y = −1, z = 3",
+        "x = −2, y = 1, z = 3"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Algebra & Equations",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (x = 2, y = 1, z = 3) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (x = 2, y = 1, z = 3) सही उत्तर है।"
+    }
   },
   {
     "id": 19,
@@ -735,6 +1520,40 @@
     "subSection": "GK"
   },
   {
+    "id": 79,
+    "shiftQuestionNo": 45,
+    "hiQuestionNo": 55,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Syllogism & Conclusions • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.\nStatements:\nAll cars are planes. Some planes are trains. Some trains are ships.\nConclusions:\n(I) Some cars are trains.\n(II) Some planes are ships.",
+      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्क पढ़िए। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही यह सामान्यत: ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं।\nकथन:\nसभी कार, विमान हैं। कु छ विमान, ट्रेन हैं। कु छ ट्रेन, जहाज हैं।\nनिष्कर्ष:\n(I) कु छ कार, ट्रेन हैं।\n(II) कु छ विमान, जहाज हैं।"
+    },
+    "options": {
+      "en": [
+        "Only conclusion (I) follows",
+        "Neither conclusion (I) nor (II) follows",
+        "Only conclusion (II) follows",
+        "Both conclusions (I) and (II) follow"
+      ],
+      "hi": [
+        "के वल निष्कर्ष (I) अनुसरण करता है।",
+        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+        "के वल निष्कर्ष (II) अनुसरण करता है।",
+        "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Syllogism & Conclusions",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Neither conclusion (I) nor (II) follows) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।) सही उत्तर है।"
+    }
+  },
+  {
     "id": 22,
     "shiftQuestionNo": 46,
     "hiQuestionNo": 43,
@@ -768,6 +1587,40 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (I, II और III) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 80,
+    "shiftQuestionNo": 47,
+    "hiQuestionNo": 22,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Below are given two sets of numbers. In each set of numbers, a certain mathematical operation on the first number results in the second number. Similarly, a certain mathematical operation on the second number results in the third number and so on. Which of the given options follows the same set of operations as in the question?\n(NOTE – A two/three-digit number cannot be broken into individual digits for operations. E.g. if 37 is followed by 10, the operation cannot be 3+7 as a two-digit number cannot be broken into individual digits.) 3 – 30 – 150 – 151 9 – 90 – 450 – 451",
+      "hi": "नीचे संख्याओं के दो समुच्चय दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर कु छ गणितीय संक्रियाएँ करके दूसरी संख्या प्राप्त की गई है। इसी प्रकार, दूसरी संख्या पर कु छ गणितीय संक्रियाएँ करके तीसरी संख्या प्राप्त की गई है और इसी प्रकार आगे भी संख्याएँ प्राप्त की गई हैं। दिए गए विकल्पों में से कौन-सा विकल्प प्रश्न में वर्णित संक्रियाओं के समान संक्रियाओं का अनुसरण करता है?\n(नोट: दो/तीन अंकों वाली संख्या को संक्रियाओं के लिए अलग-अलग अंकों में नहीं तोड़ा जा सकता है, उदाहरण के लिए, यदि 37 के बाद 10 है, तो संक्रिया 3 + 7 नहीं हो सकती है, क्योंकि दो अंकों वाली संख्या को अलग- अलग अंकों में नहीं तोड़ा जा सकता है) 3 – 30 – 150 – 151 9 – 90 – 450 – 451"
+    },
+    "options": {
+      "en": [
+        "6 – 60 – 30 – 150",
+        "12 – 120 – 600 – 601",
+        "15 – 150 – 750 – 749",
+        "8 – 80 – 400 – 40"
+      ],
+      "hi": [
+        "6 – 60 – 30 – 150",
+        "12 – 120 – 600 – 601",
+        "15 – 150 – 750 – 749",
+        "8 – 80 – 400 – 40"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Mathematical Operations & Number Analogy",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (12 – 120 – 600 – 601) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (12 – 120 – 600 – 601) सही उत्तर है।"
+    }
   },
   {
     "id": 23,
@@ -840,6 +1693,312 @@
     "subSection": "GK"
   },
   {
+    "id": 56,
+    "shiftQuestionNo": 50,
+    "hiQuestionNo": 29,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Select the correct option.",
+      "hi": "सही विकल्प का चयन कीजिए।"
+    },
+    "options": {
+      "en": [
+        "The diagonals of a square are equal and do not bisect each other.",
+        "The diagonals of a square are not equal and bisect each other.",
+        "The diagonals of a square are not equal and do not bisect each other.",
+        "The diagonals of a square are equal and bisect each other."
+      ],
+      "hi": [
+        "एक वर्ग के विकर्ण बराबर होते हैं और एक दूसरे को द्विभाजित नहीं करते हैं।",
+        "एक वर्ग के विकर्ण बराबर नहीं होते हैं और एक दूसरे को द्विभाजित करते हैं।",
+        "एक वर्ग के विकर्ण बराबर नहीं होते हैं और एक दूसरे को द्विभाजित नहीं करते हैं।",
+        "एक वर्ग के विकर्ण बराबर होते हैं और एक दूसरे को द्विभाजित करते हैं।"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Geometry, Mensuration & Trigonometry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (The diagonals of a square are equal and bisect each other.) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (एक वर्ग के विकर्ण बराबर होते हैं और एक दूसरे को द्विभाजित करते हैं।) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 81,
+    "shiftQuestionNo": 51,
+    "hiQuestionNo": 98,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number, Alphabet & Symbol Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "This question is based on the five, three-digit numbers given below.\n(Left) 746 154 798 123 145 (Right)\n(Example: 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE: All operations to be done from left to right. What will be the resultant if the third digit of the highest number is added to the second digit of the lowest number?",
+      "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है।\n(बाएं) 746 154 798 123 145 (दाएं)\n(उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7)\nनोटः सभी संक्रियाएं बाएं से दाएं की जानी हैं।\nयदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक में जोड़ दिया जाए तो परिणाम क्या होगा?"
+    },
+    "options": {
+      "en": [
+        "11",
+        "16",
+        "13",
+        "10"
+      ],
+      "hi": [
+        "11",
+        "16",
+        "13",
+        "10"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Number, Alphabet & Symbol Series",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (10) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (10) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 82,
+    "shiftQuestionNo": 52,
+    "hiQuestionNo": 9,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "In a certain code language,\nQ + W means ‘Q is the father of W',\nQ @ W means ‘Q is the brother of W',\nQ $ W means ‘Q is the mother of W', and\nQ # W means ‘Q is the sister of W'.\nBased on the above, how is N related to S if ' N @ R + K @ S ’?",
+      "hi": "एक निश्चित कू ट भाषा में,\nQ + W का अर्थ है कि ‘Q, W का पिता है’,\nQ @ W का अर्थ है कि ‘Q, W का भाई है’,\nQ $ W का अर्थ है कि ‘Q, W की माता है’, और\nQ # W का अर्थ है कि ‘Q, W की बहन है’।\nउपरोक्त के आधार पर, यदि ' N @ R + K @ S' हो, तो N का S से क्या संबंध है?"
+    },
+    "options": {
+      "en": [
+        "Son",
+        "Brother",
+        "Father's brother",
+        "Brother's son"
+      ],
+      "hi": [
+        "पुत्र",
+        "भाई",
+        "पिता का भाई",
+        "भाई का पुत्र"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Coding-Decoding & Letter Series",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Father's brother) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (पिता का भाई) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 53,
+    "hiQuestionNo": 3,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Form the quadratic equation whose roots are 3 and –2.",
+      "hi": "निम्न में से वह द्विघात समीकरण कौन-सा है, जिसके मूल 3 और –2 हैं?"
+    },
+    "options": {
+      "en": [
+        "x² – x – 6 = 0",
+        "x² – x + 6 = 0",
+        "x² + x + 6 = 0",
+        "x² + x – 6 = 0"
+      ],
+      "hi": [
+        "x² – x – 6 = 0",
+        "x² – x + 6 = 0",
+        "x² + x + 6 = 0",
+        "x² + x – 6 = 0"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Algebra & Equations",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (x² – x – 6 = 0) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (x² – x – 6 = 0) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 83,
+    "shiftQuestionNo": 54,
+    "hiQuestionNo": 89,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement & Puzzles • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Seven boxes, C, F, J, N, Q, S and V are kept one over the other but not necessarily in the same order. Only Q is kept above F. Only V is kept between J and S. Only N is kept below J. How many boxes are kept between C and N?",
+      "hi": "सात डिब्बे C, F, J, N, Q, S और V एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं कि इसी क्रम में रखे गए हों। के वल Q, F के ऊपर रखा गया है। J और S के बीच के वल V रखा गया है। के वल N, J के नीचे रखा गया है। C और N के बीच कितने डिब्बे रखे गए हैं?"
+    },
+    "options": {
+      "en": [
+        "Four",
+        "One",
+        "Three",
+        "Two"
+      ],
+      "hi": [
+        "चार",
+        "एक",
+        "तीन",
+        "दो"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Seating Arrangement & Puzzles",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Three) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (तीन) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 55,
+    "hiQuestionNo": 93,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A teacher needs to split 300 students into three groups so that the second and third groups have a ratio of 3 : 7, and the first and third groups have a ratio of 2 : 7. Which of the following is the correct number of students in the second group?",
+      "hi": "एक शिक्षक को 300 विद्यार्थियों को तीन समूहों में विभाजित करना है इस प्रकार कि दूसरे और तीसरे समूह में विद्यार्थियों का अनुपात 3 : 7 हो तथा पहले और तीसरे समूह में विद्यार्थियों का अनुपात 2 : 7 हो। निम्नलिखित में से दूसरे समूह में विद्यार्थियों की सही संख्या कौन-सी है?"
+    },
+    "options": {
+      "en": [
+        "88",
+        "64",
+        "75",
+        "72"
+      ],
+      "hi": [
+        "88",
+        "64",
+        "75",
+        "72"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Geometry, Mensuration & Trigonometry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (75) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (75) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 84,
+    "shiftQuestionNo": 56,
+    "hiQuestionNo": 83,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Seating Arrangement & Puzzles • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A, B, C, D, E, F and G sit around a circular table, facing the centre. D sits to the immediate left of G. F sits to the immediate left of C. C sits second to the left of E. A sits third to the left of G. Who sits third to the right of",
+      "hi": "A, B, C, D, E, F और G एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं।\nD, G के ठीक बाएँ पड़ोस में बैठा है। F, C के ठीक बाएँ पड़ोस में बैठा है। C, E के बाएँ से दूसरे स्थान पर बैठा है।\nA, G के बाएँ से तीसरे स्थान पर बैठा है।\nG के दाएँ से तीसरे स्थान पर कौन बैठा है?"
+    },
+    "options": {
+      "en": [
+        "C",
+        "F",
+        "A",
+        "E"
+      ],
+      "hi": [
+        "C",
+        "F",
+        "A",
+        "E"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Seating Arrangement & Puzzles",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (C) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (C) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 57,
+    "hiQuestionNo": 76,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A shopkeeper professes to sell his goods at a 35% loss but uses a false balance and gains 75%. The actual weight (rounded off to one decimal place) he uses for 1 kg is:",
+      "hi": "एक दुकानदार अपनी वस्तुओं को 35% हानि पर बेचने का दावा करता है, लेकिन वह सदोष तुला का उपयोग करके 75% का लाभ अर्जित करता है। 1 kg के लिए उसके द्वारा उपयोग किया गया वास्तविक वजन (एक दशमलव स्थान तक पूर्णांकित) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "371.4 gm",
+        "372.9 gm",
+        "376.5 gm",
+        "374.5 gm"
+      ],
+      "hi": [
+        "371.4 gm",
+        "372.9 gm",
+        "376.5 gm",
+        "374.5 gm"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Profit, Loss & Discount",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (371.4 gm) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (371.4 gm) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 85,
+    "shiftQuestionNo": 58,
+    "hiQuestionNo": 62,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Number, Alphabet & Symbol Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "This question is based on the five, three-digit numbers given below.\n(Left) 917 946 857 971 587 (Right)\n(Example: 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE: All operations to be done from left to right. What will be the resultant if the second digit of the highest number is added to the third digit of the lowest number?",
+      "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है।\n(बाएं) 917 946 857 971 587 (दाएं)\n(उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7)\nनोटः सभी संक्रियाएं बाएं से दाएं की जानी हैं।\nयदि सबसे बड़ी संख्या के दूसरे अंक को सबसे छोटी संख्या के तीसरे अंक में जोड़ दिया जाए तो परिणाम क्या प्राप्त होगा?"
+    },
+    "options": {
+      "en": [
+        "14",
+        "17",
+        "18",
+        "19"
+      ],
+      "hi": [
+        "14",
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Number, Alphabet & Symbol Series",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (14) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (14) सही उत्तर है।"
+    }
+  },
+  {
     "id": 25,
     "shiftQuestionNo": 59,
     "hiQuestionNo": 92,
@@ -873,6 +2032,74 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (सिस्टम सॉफ्टवेयर सीधे हार्डवेयर पर रन होता है; एप्लिके शन सॉफ्टवेयर, सिस्टम सॉफ्टवेयर लोड होने के बाद रन होता है) सही उत्तर है।"
     },
     "subSection": "GK"
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "hiQuestionNo": 5,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Average, Statistics & DI • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "The marks obtained by 12 students out of 50 are 24, 25, 32, 23, 40, 27, 30, 25, 20, 15, 16, 45. Find the median marks.",
+      "hi": "12 विद्यार्थियों द्वारा पूर्णांक 50 में से प्राप्त अंक क्रमशः 24, 25, 32, 23, 40, 27, 30, 25, 20, 15, 16, 45 हैं।\nउनकी माध्यिका अंक ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "25",
+        "27",
+        "23",
+        "24"
+      ],
+      "hi": [
+        "25",
+        "27",
+        "23",
+        "24"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Average, Statistics & DI",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (25) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (25) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "hiQuestionNo": 1,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Three positive integers, P, Q, and R, are such that the highest common factor of P and Q is 15, the highest common factor of Q and R is 10, and the highest common factor of R and P is 5. If the sum P + Q + R is as small as possible, the value of P × Q × R is:",
+      "hi": "तीन धनात्मक पूर्णांक P, Q और R इस प्रकार हैं कि P और Q का महत्तम समापवर्तक 15 है, Q और R का महत्तम समापवर्तक 10 है और R और P का महत्तम समापवर्तक 5 है। यदि P + Q + R का योग यथासंभव न्यूनतम हो, तो P × Q × R का मान कितना होगा?"
+    },
+    "options": {
+      "en": [
+        "4500",
+        "1500",
+        "3000",
+        "6000"
+      ],
+      "hi": [
+        "4500",
+        "1500",
+        "3000",
+        "6000"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (4500) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (4500) सही उत्तर है।"
+    }
   },
   {
     "id": 26,
@@ -910,6 +2137,40 @@
     "subSection": "GK"
   },
   {
+    "id": 86,
+    "shiftQuestionNo": 63,
+    "hiQuestionNo": 59,
+    "section": "General Intelligence & Reasoning",
+    "subject": "General Intelligence & Reasoning",
+    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Below are given two sets of numbers. In each set of numbers, a certain mathematical operation on the first number results in the second number. Similarly, a certain mathematical operation on the second number results in the third number, and so on. Which of the given options follows the same set of operations as in the question?\n(NOTE: A two-/three-digit number cannot be broken into individual digits for operations, e.g. if 37 is followed by 10, the operation cannot be 3 + 7, as a two-digit number cannot be broken into individual digits.) 14 – 196 – 186 – 166 ; 18 – 324 – 314 – 294",
+      "hi": "नीचे संख्याओं के दो समुच्चय दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर कु छ गणितीय संक्रियाएँ करके दूसरी संख्या प्राप्त की गई है। इसी प्रकार, दूसरी संख्या पर कु छ गणितीय संक्रियाएँ करके तीसरी संख्या प्राप्त की गई है और इसी प्रकार आगे भी संख्याएँ प्राप्त की गई हैं। दिए गए विकल्पों में से कौन-सा विकल्प प्रश्न में वर्णित संक्रियाओं के समान संक्रियाओं का अनुसरण करता है?\n(नोट: दो/तीन अंकों वाली संख्या को संक्रियाओं के लिए अलग-अलग अंकों में नहीं तोड़ा जा सकता है, उदाहरण के लिए, यदि 37 के बाद 10 है, तो संक्रिया 3 + 7 नहीं हो सकती है, क्योंकि दो अंकों वाली संख्या को अलग- अलग अंकों में नहीं तोड़ा जा सकता है) 14 – 196 – 186 – 166 ; 18 – 324 – 314 – 294"
+    },
+    "options": {
+      "en": [
+        "16 – 256 – 266 – 246",
+        "21 – 441 – 431 – 451",
+        "11 – 121 – 111 – 91",
+        "18 – 320 – 330 – 350"
+      ],
+      "hi": [
+        "16 – 256 – 266 – 246",
+        "21 – 441 – 431 – 451",
+        "11 – 121 – 111 – 91",
+        "18 – 320 – 330 – 350"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Mathematical Operations & Number Analogy",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (11 – 121 – 111 – 91) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (11 – 121 – 111 – 91) सही उत्तर है।"
+    }
+  },
+  {
     "id": 27,
     "shiftQuestionNo": 64,
     "hiQuestionNo": 12,
@@ -943,6 +2204,40 @@
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (रक्षा अनुसंधान एवं विकास संगठन) सही उत्तर है।"
     },
     "subSection": "CA"
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 65,
+    "hiQuestionNo": 97,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Percentage & Applications • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "20% of a number is more than 20% of 620 by 160. The number is:",
+      "hi": "किसी संख्या का 20%, 620 के 20% से 160 अधिक है। वह संख्या ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "1470",
+        "1270",
+        "1420",
+        "1520"
+      ],
+      "hi": [
+        "1470",
+        "1270",
+        "1420",
+        "1520"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Percentage & Applications",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (1420) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (1420) सही उत्तर है।"
+    }
   },
   {
     "id": 28,
@@ -1015,1958 +2310,6 @@
     "subSection": "CA"
   },
   {
-    "id": 30,
-    "shiftQuestionNo": 70,
-    "hiQuestionNo": 79,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "General Science - Physics • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "The foundational understanding of the law of inertia was established through the experiments of which physicist?",
-      "hi": "निम्नलिखित में से किस भौतिक विज्ञानी के प्रयोगों के माध्यम से जड़त्व नियम की मूलभूत समझ स्थापित हुई?"
-    },
-    "options": {
-      "en": [
-        "Galileo Galilei",
-        "Michael Faraday",
-        "Albert Einstein",
-        "Archimedes"
-      ],
-      "hi": [
-        "गैलीलियो गैलीली (Galileo Galilei)",
-        "माइकल फै राडे (Michael Faraday)",
-        "अल्बर्ट आइंस्टीन (Albert Einstein)",
-        "आर्किमिडीज़ (Archimedes)"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "General Science - Physics",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Galileo Galilei) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (गैलीलियो गैलीली (Galileo Galilei)) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 31,
-    "shiftQuestionNo": 75,
-    "hiQuestionNo": 69,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - History & Heritage • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which of the following institutions was set up during the Swadeshi movement?",
-      "hi": "निम्नलिखित में से किस संस्थान की स्थापना स्वदेशी आंदोलन के दौरान की गई थी?"
-    },
-    "options": {
-      "en": [
-        "Banaras Hindu University",
-        "Bethune School",
-        "Shantiniketan",
-        "Bengal National College"
-      ],
-      "hi": [
-        "बनारस हिंदू विश्वविद्यालय",
-        "बेथुन स्कू ल",
-        "शांतिनिके तन",
-        "बंगाल नेशनल कॉलेज"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Static GK - History & Heritage",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Bengal National College) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (बंगाल नेशनल कॉलेज) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 32,
-    "shiftQuestionNo": 77,
-    "hiQuestionNo": 80,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Geography & Ecology • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which climatic factor plays the most significant role in shaping the distribution of natural vegetation across India?",
-      "hi": "संपूर्ण भारत में प्राकृ तिक वनस्पति के वितरण को आकार देने में कौन-सा जलवायु कारक सबसे महत्वपूर्ण भूमिका निभाता है?"
-    },
-    "options": {
-      "en": [
-        "Altitudinal gradient",
-        "Annual precipitation (>250 cm)",
-        "Soil nutrient quality",
-        "Mean annual temperature variations"
-      ],
-      "hi": [
-        "तुंगता प्रवणता",
-        "वार्षिक वर्षा (>250 cm)",
-        "मृदा पोषक तत्व गुणवत्ता",
-        "औसत वार्षिक तापमान भिन्नताएँ"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Static GK - Geography & Ecology",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Annual precipitation (>250 cm)) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (वार्षिक वर्षा (>250 cm)) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 33,
-    "shiftQuestionNo": 79,
-    "hiQuestionNo": 47,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "General Science - Chemistry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which of the following elements in the periodic table is NOT classified as a metal?",
-      "hi": "आवर्त सारणी में निम्नलिखित में से किस तत्व को धातु के रूप में वर्गीकृ त नहीं किया जाता है?"
-    },
-    "options": {
-      "en": [
-        "Potassium",
-        "Calcium",
-        "Sodium",
-        "Sulfur"
-      ],
-      "hi": [
-        "पोटैशियम",
-        "कै ल्सियम",
-        "सोडियम",
-        "सल्फर"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "General Science - Chemistry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Sulfur) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (सल्फर) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 34,
-    "shiftQuestionNo": 83,
-    "hiQuestionNo": 44,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Current Affairs - Economy & Summits • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "In 2025, Hindustan Aeronautics Ltd (HAL) signed an MoU in Moscow with which foreign aerospace company to jointly produce the SJ-100 civil commuter aircraft in India?",
-      "hi": "2025 में, हिंदुस्तान एयरोनॉटिक्स लिमिटेड (HAL) ने भारत में संयुक्त रूप से SJ-100 सिविल कम्यूटर एयरक्राफ्ट बनाने के लिए मॉस्को में किस विदेशी एयरोस्पेस कंपनी के साथ समझौता ज्ञापन पर हस्ताक्षर किए?"
-    },
-    "options": {
-      "en": [
-        "Russia’s United Aircraft Corporation (PJSC-UAC)",
-        "Irkut Corporation",
-        "Roscosmos State Corporation for Space Activities",
-        "Sukhoi Civil Aircraft Company"
-      ],
-      "hi": [
-        "रूस की यूनाइटेड एयरक्राफ्ट कॉर्पोरेशन (PJSC-UAC) {Russia’s United Aircraft Corporation (PJSC-UAC)}",
-        "इर्कु ट कॉर्पोरेशन (Irkut Corporation)",
-        "स्पेस एक्टिविटीज़ के लिए रोस्कोस्मोस स्टेट कॉर्पोरेशन (Roscosmos State Corporation for Space Activities)",
-        "सुखोई सिविल एयरक्राफ्ट कंपनी (Sukhoi Civil Aircraft Company)"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Current Affairs - Economy & Summits",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Russia’s United Aircraft Corporation (PJSC-UAC)) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (रूस की यूनाइटेड एयरक्राफ्ट कॉर्पोरेशन (PJSC-UAC) {Russia’s United Aircraft Corporation (PJSC-UAC)}) सही उत्तर है।"
-    },
-    "subSection": "CA"
-  },
-  {
-    "id": 35,
-    "shiftQuestionNo": 84,
-    "hiQuestionNo": 82,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Arts, Culture & Books • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which of the following samitis was founded by Ashwini Kumar Dutt in Barisal?",
-      "hi": "निम्नलिखित में से किस समिति की स्थापना अश्विनी कु मार दत्त ने बरिशाल में की थी?"
-    },
-    "options": {
-      "en": [
-        "Anushilan Samiti",
-        "Jugantar Samiti",
-        "Bharat Mata Samiti",
-        "Swadesh Bandhab Samiti"
-      ],
-      "hi": [
-        "अनुशीलन समिति (Anushilan Samiti)",
-        "युगांतर समिति (Jugantar Samiti)",
-        "भारत माता समिति (Bharat Mata Samiti)",
-        "स्वदेश बांधव समिति (Swadesh Bandhab Samiti)"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Static GK - Arts, Culture & Books",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Swadesh Bandhab Samiti) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (स्वदेश बांधव समिति (Swadesh Bandhab Samiti)) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 36,
-    "shiftQuestionNo": 90,
-    "hiQuestionNo": 95,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Geography & Ecology • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which of the following is a compound wind instrument due to its use of two tubes for different functions?",
-      "hi": "निम्नलिखित में से कौन-सा, दो अलग-अलग कार्यों के लिए दो नलिकाओं के उपयोग के कारण एक मिश्रित सुषिर वाद्य है?"
-    },
-    "options": {
-      "en": [
-        "Magudi",
-        "Conch",
-        "Clarinet",
-        "Kombu"
-      ],
-      "hi": [
-        "मगुडी (Magudi)",
-        "शंख (Conch)",
-        "क्लैरिनेट (Clarinet)",
-        "कोम्बु (Kombu)"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Static GK - Geography & Ecology",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Magudi) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (मगुडी (Magudi)) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 37,
-    "shiftQuestionNo": 91,
-    "hiQuestionNo": 45,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Economy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "For which of the following was the industrial license not exempted during the 1991 reforms?",
-      "hi": "1991 के सुधारों के दौरान निम्नलिखित में से किसके लिए, औद्योगिक लाइसेंस में छू ट नहीं दी गई थी?"
-    },
-    "options": {
-      "en": [
-        "Steel",
-        "Food processing",
-        "Coal",
-        "Alcohol"
-      ],
-      "hi": [
-        "इस्पात",
-        "खाद्य प्रसंस्करण",
-        "कोयला",
-        "ऐल्कोहॉल"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Static GK - Economy",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Alcohol) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (ऐल्कोहॉल) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 38,
-    "shiftQuestionNo": 93,
-    "hiQuestionNo": 86,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Arts, Culture & Books • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Vikramshila University located in the Bhagalpur district of Bihar was founded by which of the following rulers?",
-      "hi": "बिहार के भागलपुर जिले में स्थित विक्रमशिला विश्वविद्यालय की स्थापना निम्नलिखित में से किस शासक ने की थी?"
-    },
-    "options": {
-      "en": [
-        "King Gopala",
-        "King Dharampala",
-        "King Devapala",
-        "King Mahipala"
-      ],
-      "hi": [
-        "राजा गोपाल",
-        "राजा धर्मपाल",
-        "राजा देवपाल",
-        "राजा महिपाल"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Static GK - Arts, Culture & Books",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (King Dharampala) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (राजा धर्मपाल) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 39,
-    "shiftQuestionNo": 97,
-    "hiQuestionNo": 38,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Arts, Culture & Books • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which index does NITI Aayog use to analyze poverty in India by considering multiple factors like education, health, and living standards?",
-      "hi": "नीति आयोग भारत में गरीबी का विश्लेषण करने के लिए किस सूचकांक का उपयोग करता है, जिसमें शिक्षा, स्वास्थ्य और जीवन स्तर जैसे कई कारकों पर विचार किया जाता है?"
-    },
-    "options": {
-      "en": [
-        "Human Development Index (HDI)",
-        "Consumer Price Index (CPI)",
-        "Income Poverty Index (IPI)",
-        "Multidimensional Poverty Index (MPI)"
-      ],
-      "hi": [
-        "मानव विकास सूचकांक (HDI)",
-        "उपभोक्ता मूल्य सूचकांक (CPI)",
-        "आय गरीबी सूचकांक (IPI)",
-        "बहुआयामी गरीबी सूचकांक (MPI)"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Static GK - Arts, Culture & Books",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Multidimensional Poverty Index (MPI)) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (बहुआयामी गरीबी सूचकांक (MPI)) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 40,
-    "shiftQuestionNo": 100,
-    "hiQuestionNo": 84,
-    "section": "General Awareness",
-    "subject": "General Awareness",
-    "topic": "Static GK - Economy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "What was a major reason for the slowdown in Total Factor Productivity (TFP) growth in the manufacturing sector, as found by Goldar and Kumari?",
-      "hi": "गोल्डर और कु मारी द्वारा किए गए अध्ययन के अनुसार, विनिर्माण क्षेत्र में कु ल साधन उत्पादकता (TFP) वृद्धि में कार्यमंदन का प्रमुख कारण क्या था?"
-    },
-    "options": {
-      "en": [
-        "Excessive regulation on exports",
-        "Shortage of skilled labour",
-        "Deterioration in capacity utilisation",
-        "Over-reliance on foreign capital"
-      ],
-      "hi": [
-        "निर्यात पर अत्यधिक नियमन",
-        "कु शल श्रमिकों की कमी",
-        "क्षमता उपयोग में गिरावट",
-        "विदेशी पूंजी पर अत्यधिक निर्भरता"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Static GK - Economy",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Deterioration in capacity utilisation) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (क्षमता उपयोग में गिरावट) सही उत्तर है।"
-    },
-    "subSection": "GK"
-  },
-  {
-    "id": 41,
-    "shiftQuestionNo": 3,
-    "hiQuestionNo": 71,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A dealer buys two articles X and Y for ₹3,500 each. He marks each of them at the same price. He sells X by giving two successive discounts of 45% and 60% and still earns ₹889 as profit. If he sells Y at a single discount of 69%, then what is the profit percentage on Y?",
-      "hi": "एक व्यापारी दो वस्तुओं, X और Y, प्रत्येक को ₹3,500 की दर से खरीदता है। वह दोनों वस्तुओं पर समान मूल्य अंकित करता है। वह X को, 45% और 60% की दो क्रमिक छू टें देकर बेचता है और लाभ के रूप में ₹889 अर्जित करता है। यदि वह Y को 69% की एकल छू ट पर बेचता है, तो Y पर लाभ प्रतिशत ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "75%",
-        "76.7%",
-        "75.7%",
-        "76%"
-      ],
-      "hi": [
-        "75%",
-        "76.7%",
-        "75.7%",
-        "76%"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Profit, Loss & Discount",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (76.7%) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (76.7%) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 42,
-    "shiftQuestionNo": 4,
-    "hiQuestionNo": 87,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "What is the value of $\\operatorname{cosec}^2 63^\\circ + 3\\sec^2 56^\\circ - 3\\cot^2 34^\\circ - \\tan^2 27^\\circ$?",
-      "hi": "$\\operatorname{cosec}^2 63^\\circ + 3\\sec^2 56^\\circ - 3\\cot^2 34^\\circ - \\tan^2 27^\\circ$ का मान ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "4",
-        "2",
-        "3",
-        "1"
-      ],
-      "hi": [
-        "4",
-        "2",
-        "3",
-        "1"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (4) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (4) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 43,
-    "shiftQuestionNo": 6,
-    "hiQuestionNo": 49,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A shopkeeper purchased 67 dozens of articles at the rate of ₹300 per dozen. He sold each one of them at the rate of ₹34. What percentage profit did he make?",
-      "hi": "एक दुकानदार ने ₹300 प्रति दर्जन की दर से 67 दर्जन वस्तुएं खरीदीं। उसने प्रत्येक वस्तु को ₹34 की दर से बेचा। उसका लाभ प्रतिशत ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "36%",
-        "34%",
-        "37%",
-        "38%"
-      ],
-      "hi": [
-        "36%",
-        "34%",
-        "37%",
-        "38%"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Profit, Loss & Discount",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (36%) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (36%) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 44,
-    "shiftQuestionNo": 10,
-    "hiQuestionNo": 7,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A building contractor employs 25 skilled workers and 5 unskilled workers. To a skilled worker he pays ₹30 per hour and to an unskilled worker ₹24 per hour. The average wage per hour (in ₹) paid by the contractor is:",
-      "hi": "एक बिल्डिंग ठे के दार 25 कु शल श्रमिकों और 5 अकु शल श्रमिकों को काम पर रखता है। एक कु शल श्रमिक को वह ₹30 प्रति घंटा और एक अकु शल श्रमिक को ₹24 प्रति घंटा की दर से भुगतान करता है। ठे के दार द्वारा भुगतान की जाने वाली प्रति घंटा औसत मजदूरी (₹ में) ज्ञात करें।"
-    },
-    "options": {
-      "en": [
-        "25",
-        "27",
-        "29",
-        "32"
-      ],
-      "hi": [
-        "25",
-        "27",
-        "29",
-        "32"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Time, Work, Speed & Unitary Method",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (29) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (29) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 45,
-    "shiftQuestionNo": 11,
-    "hiQuestionNo": 21,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "P and Q can complete a piece of work in 20 days and 30 days, respectively. They decide to work alternatively; one day P and next day Q, until the job is finished. How many days will it take for the work to be completed, if P starts the work?",
-      "hi": "P और Q एक कार्य को क्रमशः 20 और 30 दिनों में पूरा कर सकते हैं। वे एकांतर रूप से, एक दिन P और अगले दिन Q, कार्य करने का निर्णय लेते हैं, जब कि तक कि कार्य पूरा न हो जाए। यदि कार्य की शुरूआत P द्वारा की जाती है, तो कार्य पूरा होने में कितने दिन लगेंगे?"
-    },
-    "options": {
-      "en": [
-        "21 days",
-        "18 days",
-        "25 days",
-        "24 days"
-      ],
-      "hi": [
-        "21 दिन",
-        "18 दिन",
-        "25 दिन",
-        "24 दिन"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Time, Work, Speed & Unitary Method",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (24 days) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (24 दिन) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 46,
-    "shiftQuestionNo": 14,
-    "hiQuestionNo": 2,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Two taps can fill a cistern in 4 hours and 29 hours respectively. A third tap can empty it in 29 hours. How long (in hours) will it take to fill one-fourth of the empty cistern, if all of them are opened together?",
-      "hi": "दो नल एक टंकी को क्रमशः 4 घंटे और 29 घंटे में भर सकते हैं। तीसरा नल उसे 29 घंटे में खाली कर सकता है।\nयदि सभी नल एक साथ खोले जाएं, तो खाली टंकी को एक चौथाई भरने में कितना समय (घंटों में) लगेगा?"
-    },
-    "options": {
-      "en": [
-        "2",
-        "4",
-        "3",
-        "1"
-      ],
-      "hi": [
-        "2",
-        "4",
-        "3",
-        "1"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Time, Work, Speed & Unitary Method",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (1) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (1) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 47,
-    "shiftQuestionNo": 15,
-    "hiQuestionNo": 61,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "In the given figure, find the value of x if $P \\parallel Q$ is given.\n\n![fig](/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg)",
-      "hi": "दी गई आकृ ति में, यदि $P \\parallel Q$ दिया गया है, तो x का मान ज्ञात कीजिए।\n\n![fig](/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg)"
-    },
-    "options": {
-      "en": [
-        "66",
-        "68",
-        "72",
-        "70"
-      ],
-      "hi": [
-        "66",
-        "68",
-        "72",
-        "70"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (66) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (66) सही उत्तर है।"
-    },
-    "image_en": "/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg",
-    "image": "/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg",
-    "image_hi": "/images/ntpc-recreated/batch3-shift24-id47-parallel-pq.svg"
-  },
-  {
-    "id": 48,
-    "shiftQuestionNo": 17,
-    "hiQuestionNo": 72,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "The area of a square is 5184 cm 2 . Its perimeter is equal to the perimeter of a regular hexagon. What is the area (in cm 2 ) of the hexagon?",
-      "hi": "एक वर्ग का क्षेत्रफल 5184 cm 2 है। इसका परिमाप एक सम षट्भुज के परिमाप के बराबर है। षट्भुज का क्षेत्रफल (cm 2 में) ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "$3432\\sqrt{3}$",
-        "$3456\\sqrt{3}$",
-        "3472",
-        "3434"
-      ],
-      "hi": [
-        "$3432\\sqrt{3}$",
-        "$3456\\sqrt{3}$",
-        "3472",
-        "3434"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Geometry, Mensuration & Trigonometry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Given Expression/Figure) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 49,
-    "shiftQuestionNo": 20,
-    "hiQuestionNo": 20,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "If $p^2 + 3p = 3$, then the value of $(p + 4)^3 + \\frac{1}{(p + 4)^3}$ is:",
-      "hi": "यदि $p^2 + 3p = 3$ है, तो $(p + 4)^3 + \\frac{1}{(p + 4)^3}$ का मान ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "104",
-        "55",
-        "52",
-        "110"
-      ],
-      "hi": [
-        "104",
-        "55",
-        "52",
-        "110"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (110) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (110) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 50,
-    "shiftQuestionNo": 21,
-    "hiQuestionNo": 25,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Time, Work, Speed & Unitary Method • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Boat A, whose speed in still water is 10 km/h, goes downstream from city P to city Q in 3 hours. Boat B goes from city Q to city P in 5 hours. What will be the time taken (in hours) by boat B to travel from city P to city Q, if the speed of the stream is 5 km/h?",
-      "hi": "स्थिर जल में नाव A की चाल 10 km/h है। नाव A को धारा की दिशा में शहर P से शहर Q तक पहुँचने में 3 घंटे का समय लगता है। शहर Q से शहर P तक पहुँचने में नाव B को 5 घंटे का समय लगता है। यदि धारा की चाल 5 km/h है, तो नाव B को शहर P से शहर Q तक पहुँचने में कितना समय (घंटों में) लगेगा?"
-    },
-    "options": {
-      "en": [
-        "3",
-        "$2\\frac{7}{19}$",
-        "$3\\frac{4}{15}$",
-        "4"
-      ],
-      "hi": [
-        "3",
-        "$2\\frac{7}{19}$",
-        "$3\\frac{4}{15}$",
-        "4"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Time, Work, Speed & Unitary Method",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Given Expression/Figure) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 51,
-    "shiftQuestionNo": 27,
-    "hiQuestionNo": 88,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Simple & Compound Interest • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Arjun has ₹1394 with him. He divides this amount between his two sons, Kartik and Ishan, and asks them to invest their respective shares at a compound interest rate of 5% per annum, compounded annually. It is observed that Kartik’s investment amounts to the same value after 17 years as Ishan’s investment does after 18 years. How much (in ₹) did Arjun give to Ishan?",
-      "hi": "अर्जुन के पास ₹1394 हैं। वह इस धनराशि को अपने दो बेटों, कार्तिक और ईशान के बीच बांट देता है और उन्हें अपने-अपने हिस्से को 5% वार्षिक चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजिक) पर निवेश करने के लिए कहता है।\nयह पाया गया कि 17 वर्षों के बाद कार्तिक को प्राप्त मिश्रधन,18 वर्षों के बाद ईशान को प्राप्त मिश्रधन के बराबर है। अर्जुन ने ईशान को कितनी धनराशि (₹ में) दी थी?"
-    },
-    "options": {
-      "en": [
-        "680",
-        "530",
-        "814",
-        "714"
-      ],
-      "hi": [
-        "680",
-        "530",
-        "814",
-        "714"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Simple & Compound Interest",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (680) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (680) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 52,
-    "shiftQuestionNo": 29,
-    "hiQuestionNo": 65,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Simple & Compound Interest • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "In what duration (in years) will ₹9,000 fetch a simple interest of ₹720 at 4% per annum rate of interest?",
-      "hi": "कितने वर्षों में ₹9,000 पर 4% वार्षिक ब्याज दर से ₹720 साधारण ब्याज प्राप्त होगा?"
-    },
-    "options": {
-      "en": [
-        "1",
-        "3",
-        "4",
-        "2"
-      ],
-      "hi": [
-        "1",
-        "3",
-        "4",
-        "2"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Simple & Compound Interest",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (2) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (2) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 53,
-    "shiftQuestionNo": 34,
-    "hiQuestionNo": 24,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "In a circular race of 1850 m, Aman and Suman start from the same point and at the same time with speeds of 22 km/h and 15 km/h, respectively. After how long will they meet again for the first time on the track when they are running in the opposite direction?",
-      "hi": "1850 m की एक वृत्तीय दौड़ में, अमन और सुमन एक ही बिंदु से एक ही समय पर क्रमशः 22 km/h और 15 km/h की चाल से दौड़ना शुरू करते हैं। कितने समय बाद वे विपरीत दिशा में दौड़ते हुए ट्रैक पर पहली बार मिलेंगे?"
-    },
-    "options": {
-      "en": [
-        "180 seconds",
-        "189 seconds",
-        "170 seconds",
-        "172 seconds"
-      ],
-      "hi": [
-        "180 सेकंड",
-        "189 सेकंड",
-        "170 सेकंड",
-        "172 सेकंड"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Geometry, Mensuration & Trigonometry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (180 seconds) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (180 सेकंड) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 54,
-    "shiftQuestionNo": 38,
-    "hiQuestionNo": 51,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Evaluate: (-9) - (-56) ÷ (-14) + (-4) × 9",
-      "hi": "(-9) - (-56) ÷ (-14) + (-4) × 9 का मान ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "-51",
-        "-49",
-        "-48",
-        "-52"
-      ],
-      "hi": [
-        "-51",
-        "-49",
-        "-48",
-        "-52"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (-49) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (-49) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 55,
-    "shiftQuestionNo": 41,
-    "hiQuestionNo": 6,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Solve the following system of 3 equations in 3 unknowns. 2x + y − 3z = −4 4x − 2y + z = 9 3x + 5y − 2z = 5",
-      "hi": "3 चरों वाले, निम्नलिखित 3 समीकरणों के निकाय को हल कीजिए। 2x + y − 3z = −4 4x − 2y + z = 9 3x + 5y − 2z = 5"
-    },
-    "options": {
-      "en": [
-        "x = 2, y = −1, z = −3",
-        "x = 2, y = 1, z = 3",
-        "x = −2, y = −1, z = 3",
-        "x = −2, y = 1, z = 3"
-      ],
-      "hi": [
-        "x = 2, y = −1, z = −3",
-        "x = 2, y = 1, z = 3",
-        "x = −2, y = −1, z = 3",
-        "x = −2, y = 1, z = 3"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Algebra & Equations",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (x = 2, y = 1, z = 3) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (x = 2, y = 1, z = 3) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 56,
-    "shiftQuestionNo": 50,
-    "hiQuestionNo": 29,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Select the correct option.",
-      "hi": "सही विकल्प का चयन कीजिए।"
-    },
-    "options": {
-      "en": [
-        "The diagonals of a square are equal and do not bisect each other.",
-        "The diagonals of a square are not equal and bisect each other.",
-        "The diagonals of a square are not equal and do not bisect each other.",
-        "The diagonals of a square are equal and bisect each other."
-      ],
-      "hi": [
-        "एक वर्ग के विकर्ण बराबर होते हैं और एक दूसरे को द्विभाजित नहीं करते हैं।",
-        "एक वर्ग के विकर्ण बराबर नहीं होते हैं और एक दूसरे को द्विभाजित करते हैं।",
-        "एक वर्ग के विकर्ण बराबर नहीं होते हैं और एक दूसरे को द्विभाजित नहीं करते हैं।",
-        "एक वर्ग के विकर्ण बराबर होते हैं और एक दूसरे को द्विभाजित करते हैं।"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Geometry, Mensuration & Trigonometry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (The diagonals of a square are equal and bisect each other.) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (एक वर्ग के विकर्ण बराबर होते हैं और एक दूसरे को द्विभाजित करते हैं।) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 57,
-    "shiftQuestionNo": 53,
-    "hiQuestionNo": 3,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Algebra & Equations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Form the quadratic equation whose roots are 3 and –2.",
-      "hi": "निम्न में से वह द्विघात समीकरण कौन-सा है, जिसके मूल 3 और –2 हैं?"
-    },
-    "options": {
-      "en": [
-        "x² – x – 6 = 0",
-        "x² – x + 6 = 0",
-        "x² + x + 6 = 0",
-        "x² + x – 6 = 0"
-      ],
-      "hi": [
-        "x² – x – 6 = 0",
-        "x² – x + 6 = 0",
-        "x² + x + 6 = 0",
-        "x² + x – 6 = 0"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Algebra & Equations",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (x² – x – 6 = 0) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (x² – x – 6 = 0) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 58,
-    "shiftQuestionNo": 55,
-    "hiQuestionNo": 93,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A teacher needs to split 300 students into three groups so that the second and third groups have a ratio of 3 : 7, and the first and third groups have a ratio of 2 : 7. Which of the following is the correct number of students in the second group?",
-      "hi": "एक शिक्षक को 300 विद्यार्थियों को तीन समूहों में विभाजित करना है इस प्रकार कि दूसरे और तीसरे समूह में विद्यार्थियों का अनुपात 3 : 7 हो तथा पहले और तीसरे समूह में विद्यार्थियों का अनुपात 2 : 7 हो। निम्नलिखित में से दूसरे समूह में विद्यार्थियों की सही संख्या कौन-सी है?"
-    },
-    "options": {
-      "en": [
-        "88",
-        "64",
-        "75",
-        "72"
-      ],
-      "hi": [
-        "88",
-        "64",
-        "75",
-        "72"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Geometry, Mensuration & Trigonometry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (75) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (75) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 59,
-    "shiftQuestionNo": 57,
-    "hiQuestionNo": 76,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A shopkeeper professes to sell his goods at a 35% loss but uses a false balance and gains 75%. The actual weight (rounded off to one decimal place) he uses for 1 kg is:",
-      "hi": "एक दुकानदार अपनी वस्तुओं को 35% हानि पर बेचने का दावा करता है, लेकिन वह सदोष तुला का उपयोग करके 75% का लाभ अर्जित करता है। 1 kg के लिए उसके द्वारा उपयोग किया गया वास्तविक वजन (एक दशमलव स्थान तक पूर्णांकित) ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "371.4 gm",
-        "372.9 gm",
-        "376.5 gm",
-        "374.5 gm"
-      ],
-      "hi": [
-        "371.4 gm",
-        "372.9 gm",
-        "376.5 gm",
-        "374.5 gm"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Profit, Loss & Discount",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (371.4 gm) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (371.4 gm) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 60,
-    "shiftQuestionNo": 60,
-    "hiQuestionNo": 5,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Average, Statistics & DI • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "The marks obtained by 12 students out of 50 are 24, 25, 32, 23, 40, 27, 30, 25, 20, 15, 16, 45. Find the median marks.",
-      "hi": "12 विद्यार्थियों द्वारा पूर्णांक 50 में से प्राप्त अंक क्रमशः 24, 25, 32, 23, 40, 27, 30, 25, 20, 15, 16, 45 हैं।\nउनकी माध्यिका अंक ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "25",
-        "27",
-        "23",
-        "24"
-      ],
-      "hi": [
-        "25",
-        "27",
-        "23",
-        "24"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Average, Statistics & DI",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (25) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (25) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 61,
-    "shiftQuestionNo": 61,
-    "hiQuestionNo": 1,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Three positive integers, P, Q, and R, are such that the highest common factor of P and Q is 15, the highest common factor of Q and R is 10, and the highest common factor of R and P is 5. If the sum P + Q + R is as small as possible, the value of P × Q × R is:",
-      "hi": "तीन धनात्मक पूर्णांक P, Q और R इस प्रकार हैं कि P और Q का महत्तम समापवर्तक 15 है, Q और R का महत्तम समापवर्तक 10 है और R और P का महत्तम समापवर्तक 5 है। यदि P + Q + R का योग यथासंभव न्यूनतम हो, तो P × Q × R का मान कितना होगा?"
-    },
-    "options": {
-      "en": [
-        "4500",
-        "1500",
-        "3000",
-        "6000"
-      ],
-      "hi": [
-        "4500",
-        "1500",
-        "3000",
-        "6000"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (4500) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (4500) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 62,
-    "shiftQuestionNo": 65,
-    "hiQuestionNo": 97,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Percentage & Applications • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "20% of a number is more than 20% of 620 by 160. The number is:",
-      "hi": "किसी संख्या का 20%, 620 के 20% से 160 अधिक है। वह संख्या ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "1470",
-        "1270",
-        "1420",
-        "1520"
-      ],
-      "hi": [
-        "1470",
-        "1270",
-        "1420",
-        "1520"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Percentage & Applications",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (1420) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (1420) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 63,
-    "shiftQuestionNo": 74,
-    "hiQuestionNo": 15,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "The price of each article of type P, Q, and R is ₹280, ₹180 and ₹115, respectively. Ranu buys articles of each type in the ratio 4 : 4 : 3 for ₹6,555. How many articles of type Q did he purchase?",
-      "hi": "P, Q और R प्रकार की प्रत्येक वस्तु की कीमत क्रमशः ₹280, ₹180 और ₹115 है। रानू प्रत्येक प्रकार की वस्तुएँ 4 : 4 : 3 के अनुपात में ₹6,555 में खरीदता है। उसने Q प्रकार की कितनी वस्तुएँ खरीदीं?"
-    },
-    "options": {
-      "en": [
-        "12",
-        "9",
-        "20",
-        "18"
-      ],
-      "hi": [
-        "12",
-        "9",
-        "20",
-        "18"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Profit, Loss & Discount",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (12) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (12) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 64,
-    "shiftQuestionNo": 76,
-    "hiQuestionNo": 70,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Average, Statistics & DI • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "The average of the marks of 16 students in a class is 56. If the marks of each student are doubled, find the new average.",
-      "hi": "एक कक्षा के 16 विद्याथियों के अंकों का औसत 56 है। यदि प्रत्येक विद्यार्थी के अंक दोगुने कर दिए जाएं, तो नया औसत क्या होगा?"
-    },
-    "options": {
-      "en": [
-        "112",
-        "56",
-        "16",
-        "32"
-      ],
-      "hi": [
-        "112",
-        "56",
-        "16",
-        "32"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Average, Statistics & DI",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (112) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (112) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 65,
-    "shiftQuestionNo": 81,
-    "hiQuestionNo": 11,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "What value must be assigned to A so that the 8-digit number 493A9132 is divisible by 9?",
-      "hi": "A को दिया जाने वाला वह अधिकतम मान क्या है जिससे 8-अंकों वाली संख्या 493A9132, संख्या 9 से विभाज्य हो जाए?"
-    },
-    "options": {
-      "en": [
-        "5",
-        "7",
-        "9",
-        "2"
-      ],
-      "hi": [
-        "5",
-        "7",
-        "9",
-        "2"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (5) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (5) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 66,
-    "shiftQuestionNo": 82,
-    "hiQuestionNo": 78,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Ratio, Proportion, Partnership & Ages • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Salil’s salary is ₹18000 per month. He spends ₹5500 on house rent, ₹1500 on bills and the rest of the amount is his monthly savings. Find his savings (in ₹) in a year, if in the month of his birthday, he spent his complete monthly saving for birthday celebration.",
-      "hi": "सलिल का वेतन ₹18000 प्रति माह है। वह मकान किराए पर ₹5500, बिलों पर ₹1500 खर्च करता है और शेष राशि उसकी मासिक बचत है। यदि उसने अपने जन्मदिन के महीने में अपनी पूरी मासिक बचत जन्मदिन समारोह पर खर्च कर दी, तो एक वर्ष में उसकी बचत (₹ में) ज्ञात कीजिए।"
-    },
-    "options": {
-      "en": [
-        "99000",
-        "110000",
-        "132000",
-        "121000"
-      ],
-      "hi": [
-        "99000",
-        "110000",
-        "132000",
-        "121000"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Ratio, Proportion, Partnership & Ages",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (121000) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (121000) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 67,
-    "shiftQuestionNo": 88,
-    "hiQuestionNo": 34,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "If the mean of the following data is 45, find the value of X. Class 20-30 30-40 40-50 50-60 60-70 Frequency 49 19 25 21 X",
-      "hi": "यदि निम्नलिखित आंकड़े का माध्य 45 है, तो X का मान ज्ञात कीजिए। वर्ग 20-30 30-40 40-50 50-60 60-70 बारंबारता 49 19 25 21 X"
-    },
-    "options": {
-      "en": [
-        "48",
-        "26",
-        "42",
-        "32"
-      ],
-      "hi": [
-        "48",
-        "26",
-        "42",
-        "32"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (48) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (48) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 68,
-    "shiftQuestionNo": 89,
-    "hiQuestionNo": 100,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "The ratio of boys to girls in two sections A and B of a class is the same. Section A comprises of 36 boys and 24 girls. If there are 28 girls in section B, how many boys are there in that section?",
-      "hi": "एक कक्षा के दो सेक्शन A और B में लड़कों तथा लड़कियों का अनुपात समान है। सेक्शन A में 36 लड़के और 24 लड़कियां हैं। यदि सेक्शन B में 28 लड़कियां हैं, तो उस सेक्शन में कितने लड़के हैं?"
-    },
-    "options": {
-      "en": [
-        "42",
-        "40",
-        "45",
-        "48"
-      ],
-      "hi": [
-        "42",
-        "40",
-        "45",
-        "48"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Geometry, Mensuration & Trigonometry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (42) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (42) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 69,
-    "shiftQuestionNo": 92,
-    "hiQuestionNo": 4,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Find the value of y, satisfying $12 \\times 3 \\times 940 \\div \\sqrt{2209} = y + 716$",
-      "hi": "y का वह मान ज्ञात कीजिए, जो $12 \\times 3 \\times 940 \\div \\sqrt{2209} = y + 716$ को संतुष्ट करता है।"
-    },
-    "options": {
-      "en": [
-        "0",
-        "-6",
-        "3",
-        "4"
-      ],
-      "hi": [
-        "0",
-        "-6",
-        "3",
-        "4"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Number System, HCF/LCM & Simplification",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (4) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (4) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 70,
-    "shiftQuestionNo": 95,
-    "hiQuestionNo": 74,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A solid cone is cut into two pieces (a smaller cone and a frustum) of equal volume by making a cut parallel to its flat surface. The height of the small cone is equal to the diameter of the bigger flat area of the frustum. The radius of the small cone is ____ times its height.",
-      "hi": "एक ठोस शंकु को उसके समतल पृष्ठ के समानांतर दो बराबर आयतन वाले टुकड़ों (एक छोटा शंकु और एक छिन्नक) में काटा जाता है। छोटे शंकु की ऊँ चाई, छिन्नक के बड़े समतल क्षेत्र के व्यास के बराबर है। छोटे शंकु की त्रिज्या उसकी ऊँ चाई की _____________ गुना है।"
-    },
-    "options": {
-      "en": [
-        "$\\frac{1}{3\\sqrt[3]{3}}$",
-        "$\\frac{1}{\\sqrt[3]{2}}$",
-        "$\\frac{1}{2\\sqrt[3]{3}}$",
-        "$\\frac{1}{2\\sqrt[3]{2}}$"
-      ],
-      "hi": [
-        "$\\frac{1}{3\\sqrt[3]{3}}$",
-        "$\\frac{1}{\\sqrt[3]{2}}$",
-        "$\\frac{1}{2\\sqrt[3]{3}}$",
-        "$\\frac{1}{2\\sqrt[3]{2}}$"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Geometry, Mensuration & Trigonometry",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Given Expression/Figure) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (दिया गया चित्र/व्यंजक) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 71,
-    "shiftQuestionNo": 9,
-    "hiQuestionNo": 46,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete?\nNON 40 LML 30 JKJ 20 HIH 10 ?",
-      "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई शृंखला में प्रश्न चिह्न (?) को प्रतिस्थापित करके इसे तार्किक रूप से पूर्ण बना देगा?\nNON 40 LML 30 JKJ 20 HIH 10 ?"
-    },
-    "options": {
-      "en": [
-        "FFE 5",
-        "FNW 7",
-        "FGF 0",
-        "FHE 0"
-      ],
-      "hi": [
-        "FFE 5",
-        "FNW 7",
-        "FGF 0",
-        "FHE 0"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Coding-Decoding & Letter Series",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (FGF 0) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (FGF 0) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 72,
-    "shiftQuestionNo": 18,
-    "hiQuestionNo": 53,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Which of the following letter-clusters should replace # and % so that the pattern and relationship followed between the letter-cluster pair on the left side of :: is the same as that on the right side of :: ?\n# : ONQ :: LKN :",
-      "hi": "निम्नलिखित में से किस अक्षर समूह द्वारा # और % को प्रतिस्थापित किया जाना चाहिए ताकि :: के बाईं ओर के अक्षर समूह युग्म के बीच अनुसरण किया गया पैटर्न और संबंध, :: के दाईं ओर के अक्षर समूह युग्म के बीच अनुसरण किए गए पैटर्न और संबंध के समान हो?\n# : ONQ :: LKN : %"
-    },
-    "options": {
-      "en": [
-        "# = QPS , % = JIL",
-        "# = RQU , % = KPM",
-        "# = QUV , % = JLP",
-        "# = RUS , % = KON"
-      ],
-      "hi": [
-        "# = QPS , % = JIL",
-        "# = RQU , % = KPM",
-        "# = QUV , % = JLP",
-        "# = RUS , % = KON"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Coding-Decoding & Letter Series",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (# = QPS , % = JIL) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (# = QPS , % = JIL) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 73,
-    "shiftQuestionNo": 19,
-    "hiQuestionNo": 67,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Blood Relations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Based on the English alphabetical order, three of the following four letter cluster pairs are alike in a certain way and thus form a group. Which is the one that does not belong to that group? (Note: The odd man out is not based on the number of consonants/vowels or their position in the letter cluster)",
-      "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से एकसमान हैं और इस प्रकार वे एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है?\n(नोट: असंगत अक्षर-समूह युग्म, उसमें व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
-    },
-    "options": {
-      "en": [
-        "IK-MO",
-        "KM-OQ",
-        "NP-RT",
-        "CE-HJ"
-      ],
-      "hi": [
-        "IK-MO",
-        "KM-OQ",
-        "NP-RT",
-        "CE-HJ"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Blood Relations",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (CE-HJ) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (CE-HJ) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 74,
-    "shiftQuestionNo": 22,
-    "hiQuestionNo": 28,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Seating Arrangement & Puzzles • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Seven boxes, A, B, C, D, E, F and G, are kept one over the other but not necessarily in the same order. Only B is kept above C. Only E is kept between C and F. Only A is kept below G. How many boxes are kept between C and",
-      "hi": "सात बॉक्स, A, B, C, D, E, F और G एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं है कि वे इसी क्रम में रखे गए हों। के वल B को C के ऊपर रखा गया है। के वल E को C और F के बीच रखा गया है। के वल A को G के नीचे रखा गया है। C और G के बीच कितने बॉक्स रखे गए हैं?"
-    },
-    "options": {
-      "en": [
-        "2",
-        "4",
-        "3",
-        "1"
-      ],
-      "hi": [
-        "2",
-        "4",
-        "3",
-        "1"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Seating Arrangement & Puzzles",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (3) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (3) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 75,
-    "shiftQuestionNo": 23,
-    "hiQuestionNo": 14,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation?\n22 A 11 C 3 B 7 D 6 = ?",
-      "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा?\n22 A 11 C 3 B 7 D 6 = ?"
-    },
-    "options": {
-      "en": [
-        "15",
-        "14",
-        "17",
-        "13"
-      ],
-      "hi": [
-        "15",
-        "14",
-        "17",
-        "13"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Mathematical Operations & Number Analogy",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (17) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (17) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 76,
-    "shiftQuestionNo": 25,
-    "hiQuestionNo": 23,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Blood Relations • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "SP 12 is related to WT 16 in a certain way. In the same way, MJ 15 is related to QN 19. To which of the following is EB 24 related, following the same logic?",
-      "hi": "एक निश्चित तरीके से SP 12 का संबंध WT 16 से है। उसी प्रकार, MJ 15 का संबंध QN 19 से है। उसी तर्क का अनुसरण करते हुए, EB 24 का संबंध निम्नलिखित में से किससे है?"
-    },
-    "options": {
-      "en": [
-        "JG 29",
-        "JF 28",
-        "IF 28",
-        "IG 29"
-      ],
-      "hi": [
-        "JG 29",
-        "JF 28",
-        "IF 28",
-        "IG 29"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Blood Relations",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (IF 28) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (IF 28) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 77,
-    "shiftQuestionNo": 35,
-    "hiQuestionNo": 77,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "In a certain code language,\nA + B means ‘A is the mother of B’\nA - B means ‘A is the son of B’\nA × B means ‘A is the brother of B’\nA ÷ B means ‘A is the daughter of B’\nBased on the above, how is M related to K if ‘M - V × T ÷ S + K’?",
-      "hi": "एक निश्चित कू ट भाषा में,\nA + B का अर्थ है कि ‘A, B की माता है’\nA - B का अर्थ है कि ‘A, B का पुत्र है’\nA × B का अर्थ है कि ‘A, B का भाई है’\nA ÷ B का अर्थ है कि ‘A, B की पुत्री है’\nउपरोक्त के आधार पर, यदि ‘M - V × T ÷ S + K’ है, तो M का K से क्या संबंध है?"
-    },
-    "options": {
-      "en": [
-        "Brother’s son",
-        "Brother",
-        "Daughter’s son",
-        "Sister’s son"
-      ],
-      "hi": [
-        "भाई का पुत्र",
-        "भाई",
-        "पुत्री का पुत्र",
-        "बहन का पुत्र"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Coding-Decoding & Letter Series",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Brother’s son) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (भाई का पुत्र) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 78,
-    "shiftQuestionNo": 37,
-    "hiQuestionNo": 94,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets.\n(NOTE: Operations should be performed on the whole numbers, without breaking down the numbers into its constituent digits. For example, 13 – Operations on 13 such as adding/deleting/multiplying etc. to 13 can be performed. Breaking down 13 into 1 and 3 and then performing mathematical operations on 1 and 3 is not allowed.) (11, 20, 215) (10, 15, 145)",
-      "hi": "उस सेट का चयन कीजिए, जिसमें संख्याएं उसी प्रकार से संबंधित हैं जिस प्रकार निम्नलिखित सेटों की संख्याएं संबंधित हैं।\n(नोट: संख्याओं को उनके घटक अंकों में तोड़े बिना संक्रियाएं के वल पूर्ण संख्याओं पर की जानी चाहिए। उदाहरण के लिए, 13 लीजिए - 13 पर संक्रियाएं, जैसे 13 में जोड़ना/घटाना/गुणा करना, की जा सकती हैं। 13 को 1 और 3 में तोड़ना और फिर 1 और 3 पर गणितीय संक्रियाएं करने की अनुमति नहीं है।) (11, 20, 215) (10, 15, 145)"
-    },
-    "options": {
-      "en": [
-        "(13, 16, 208)",
-        "(7, 17, 88)",
-        "(11, 9, 94)",
-        "(11, 15, 125)"
-      ],
-      "hi": [
-        "(13, 16, 208)",
-        "(7, 17, 88)",
-        "(11, 9, 94)",
-        "(11, 15, 125)"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Mathematical Operations & Number Analogy",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C ((11, 9, 94)) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C ((11, 9, 94)) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 79,
-    "shiftQuestionNo": 45,
-    "hiQuestionNo": 55,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Syllogism & Conclusions • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.\nStatements:\nAll cars are planes. Some planes are trains. Some trains are ships.\nConclusions:\n(I) Some cars are trains.\n(II) Some planes are ships.",
-      "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्क पढ़िए। कथनों में दी गई जानकारी को सत्य मानते हुए, भले ही यह सामान्यत: ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता/करते है/हैं।\nकथन:\nसभी कार, विमान हैं। कु छ विमान, ट्रेन हैं। कु छ ट्रेन, जहाज हैं।\nनिष्कर्ष:\n(I) कु छ कार, ट्रेन हैं।\n(II) कु छ विमान, जहाज हैं।"
-    },
-    "options": {
-      "en": [
-        "Only conclusion (I) follows",
-        "Neither conclusion (I) nor (II) follows",
-        "Only conclusion (II) follows",
-        "Both conclusions (I) and (II) follow"
-      ],
-      "hi": [
-        "के वल निष्कर्ष (I) अनुसरण करता है।",
-        "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
-        "के वल निष्कर्ष (II) अनुसरण करता है।",
-        "निष्कर्ष (I) और (II), दोनों अनुसरण करते हैं।"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Syllogism & Conclusions",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Neither conclusion (I) nor (II) follows) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 80,
-    "shiftQuestionNo": 47,
-    "hiQuestionNo": 22,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Below are given two sets of numbers. In each set of numbers, a certain mathematical operation on the first number results in the second number. Similarly, a certain mathematical operation on the second number results in the third number and so on. Which of the given options follows the same set of operations as in the question?\n(NOTE – A two/three-digit number cannot be broken into individual digits for operations. E.g. if 37 is followed by 10, the operation cannot be 3+7 as a two-digit number cannot be broken into individual digits.) 3 – 30 – 150 – 151 9 – 90 – 450 – 451",
-      "hi": "नीचे संख्याओं के दो समुच्चय दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर कु छ गणितीय संक्रियाएँ करके दूसरी संख्या प्राप्त की गई है। इसी प्रकार, दूसरी संख्या पर कु छ गणितीय संक्रियाएँ करके तीसरी संख्या प्राप्त की गई है और इसी प्रकार आगे भी संख्याएँ प्राप्त की गई हैं। दिए गए विकल्पों में से कौन-सा विकल्प प्रश्न में वर्णित संक्रियाओं के समान संक्रियाओं का अनुसरण करता है?\n(नोट: दो/तीन अंकों वाली संख्या को संक्रियाओं के लिए अलग-अलग अंकों में नहीं तोड़ा जा सकता है, उदाहरण के लिए, यदि 37 के बाद 10 है, तो संक्रिया 3 + 7 नहीं हो सकती है, क्योंकि दो अंकों वाली संख्या को अलग- अलग अंकों में नहीं तोड़ा जा सकता है) 3 – 30 – 150 – 151 9 – 90 – 450 – 451"
-    },
-    "options": {
-      "en": [
-        "6 – 60 – 30 – 150",
-        "12 – 120 – 600 – 601",
-        "15 – 150 – 750 – 749",
-        "8 – 80 – 400 – 40"
-      ],
-      "hi": [
-        "6 – 60 – 30 – 150",
-        "12 – 120 – 600 – 601",
-        "15 – 150 – 750 – 749",
-        "8 – 80 – 400 – 40"
-      ]
-    },
-    "correctIndex": 1,
-    "correctIndexHi": 1,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
-      "keyConcept": "Mathematical Operations & Number Analogy",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (12 – 120 – 600 – 601) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (12 – 120 – 600 – 601) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 81,
-    "shiftQuestionNo": 51,
-    "hiQuestionNo": 98,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Number, Alphabet & Symbol Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "This question is based on the five, three-digit numbers given below.\n(Left) 746 154 798 123 145 (Right)\n(Example: 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE: All operations to be done from left to right. What will be the resultant if the third digit of the highest number is added to the second digit of the lowest number?",
-      "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है।\n(बाएं) 746 154 798 123 145 (दाएं)\n(उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7)\nनोटः सभी संक्रियाएं बाएं से दाएं की जानी हैं।\nयदि सबसे बड़ी संख्या के तीसरे अंक को सबसे छोटी संख्या के दूसरे अंक में जोड़ दिया जाए तो परिणाम क्या होगा?"
-    },
-    "options": {
-      "en": [
-        "11",
-        "16",
-        "13",
-        "10"
-      ],
-      "hi": [
-        "11",
-        "16",
-        "13",
-        "10"
-      ]
-    },
-    "correctIndex": 3,
-    "correctIndexHi": 3,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
-      "keyConcept": "Number, Alphabet & Symbol Series",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (10) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (10) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 82,
-    "shiftQuestionNo": 52,
-    "hiQuestionNo": 9,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Coding-Decoding & Letter Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "In a certain code language,\nQ + W means ‘Q is the father of W',\nQ @ W means ‘Q is the brother of W',\nQ $ W means ‘Q is the mother of W', and\nQ # W means ‘Q is the sister of W'.\nBased on the above, how is N related to S if ' N @ R + K @ S ’?",
-      "hi": "एक निश्चित कू ट भाषा में,\nQ + W का अर्थ है कि ‘Q, W का पिता है’,\nQ @ W का अर्थ है कि ‘Q, W का भाई है’,\nQ $ W का अर्थ है कि ‘Q, W की माता है’, और\nQ # W का अर्थ है कि ‘Q, W की बहन है’।\nउपरोक्त के आधार पर, यदि ' N @ R + K @ S' हो, तो N का S से क्या संबंध है?"
-    },
-    "options": {
-      "en": [
-        "Son",
-        "Brother",
-        "Father's brother",
-        "Brother's son"
-      ],
-      "hi": [
-        "पुत्र",
-        "भाई",
-        "पिता का भाई",
-        "भाई का पुत्र"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Coding-Decoding & Letter Series",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Father's brother) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (पिता का भाई) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 83,
-    "shiftQuestionNo": 54,
-    "hiQuestionNo": 89,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Seating Arrangement & Puzzles • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Seven boxes, C, F, J, N, Q, S and V are kept one over the other but not necessarily in the same order. Only Q is kept above F. Only V is kept between J and S. Only N is kept below J. How many boxes are kept between C and N?",
-      "hi": "सात डिब्बे C, F, J, N, Q, S और V एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं कि इसी क्रम में रखे गए हों। के वल Q, F के ऊपर रखा गया है। J और S के बीच के वल V रखा गया है। के वल N, J के नीचे रखा गया है। C और N के बीच कितने डिब्बे रखे गए हैं?"
-    },
-    "options": {
-      "en": [
-        "Four",
-        "One",
-        "Three",
-        "Two"
-      ],
-      "hi": [
-        "चार",
-        "एक",
-        "तीन",
-        "दो"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Seating Arrangement & Puzzles",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Three) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (तीन) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 84,
-    "shiftQuestionNo": 56,
-    "hiQuestionNo": 83,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Seating Arrangement & Puzzles • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "A, B, C, D, E, F and G sit around a circular table, facing the centre. D sits to the immediate left of G. F sits to the immediate left of C. C sits second to the left of E. A sits third to the left of G. Who sits third to the right of",
-      "hi": "A, B, C, D, E, F और G एक गोल मेज के परितः उसके केंद्र की ओर अभिमुख होकर बैठे हैं।\nD, G के ठीक बाएँ पड़ोस में बैठा है। F, C के ठीक बाएँ पड़ोस में बैठा है। C, E के बाएँ से दूसरे स्थान पर बैठा है।\nA, G के बाएँ से तीसरे स्थान पर बैठा है।\nG के दाएँ से तीसरे स्थान पर कौन बैठा है?"
-    },
-    "options": {
-      "en": [
-        "C",
-        "F",
-        "A",
-        "E"
-      ],
-      "hi": [
-        "C",
-        "F",
-        "A",
-        "E"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Seating Arrangement & Puzzles",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (C) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (C) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 85,
-    "shiftQuestionNo": 58,
-    "hiQuestionNo": 62,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Number, Alphabet & Symbol Series • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "This question is based on the five, three-digit numbers given below.\n(Left) 917 946 857 971 587 (Right)\n(Example: 697 – First digit = 6, second digit = 9 and third digit = 7) NOTE: All operations to be done from left to right. What will be the resultant if the second digit of the highest number is added to the third digit of the lowest number?",
-      "hi": "यह प्रश्न नीचे दी गई पांच, तीन-अंकीय संख्याओं पर आधारित है।\n(बाएं) 917 946 857 971 587 (दाएं)\n(उदाहरण- 697 - पहला अंक = 6, दूसरा अंक = 9 और तीसरा अंक = 7)\nनोटः सभी संक्रियाएं बाएं से दाएं की जानी हैं।\nयदि सबसे बड़ी संख्या के दूसरे अंक को सबसे छोटी संख्या के तीसरे अंक में जोड़ दिया जाए तो परिणाम क्या प्राप्त होगा?"
-    },
-    "options": {
-      "en": [
-        "14",
-        "17",
-        "18",
-        "19"
-      ],
-      "hi": [
-        "14",
-        "17",
-        "18",
-        "19"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Number, Alphabet & Symbol Series",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (14) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (14) सही उत्तर है।"
-    }
-  },
-  {
-    "id": 86,
-    "shiftQuestionNo": 63,
-    "hiQuestionNo": 59,
-    "section": "General Intelligence & Reasoning",
-    "subject": "General Intelligence & Reasoning",
-    "topic": "Mathematical Operations & Number Analogy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
-    "question": {
-      "en": "Below are given two sets of numbers. In each set of numbers, a certain mathematical operation on the first number results in the second number. Similarly, a certain mathematical operation on the second number results in the third number, and so on. Which of the given options follows the same set of operations as in the question?\n(NOTE: A two-/three-digit number cannot be broken into individual digits for operations, e.g. if 37 is followed by 10, the operation cannot be 3 + 7, as a two-digit number cannot be broken into individual digits.) 14 – 196 – 186 – 166 ; 18 – 324 – 314 – 294",
-      "hi": "नीचे संख्याओं के दो समुच्चय दिए गए हैं। संख्याओं के प्रत्येक समुच्चय में, पहली संख्या पर कु छ गणितीय संक्रियाएँ करके दूसरी संख्या प्राप्त की गई है। इसी प्रकार, दूसरी संख्या पर कु छ गणितीय संक्रियाएँ करके तीसरी संख्या प्राप्त की गई है और इसी प्रकार आगे भी संख्याएँ प्राप्त की गई हैं। दिए गए विकल्पों में से कौन-सा विकल्प प्रश्न में वर्णित संक्रियाओं के समान संक्रियाओं का अनुसरण करता है?\n(नोट: दो/तीन अंकों वाली संख्या को संक्रियाओं के लिए अलग-अलग अंकों में नहीं तोड़ा जा सकता है, उदाहरण के लिए, यदि 37 के बाद 10 है, तो संक्रिया 3 + 7 नहीं हो सकती है, क्योंकि दो अंकों वाली संख्या को अलग- अलग अंकों में नहीं तोड़ा जा सकता है) 14 – 196 – 186 – 166 ; 18 – 324 – 314 – 294"
-    },
-    "options": {
-      "en": [
-        "16 – 256 – 266 – 246",
-        "21 – 441 – 431 – 451",
-        "11 – 121 – 111 – 91",
-        "18 – 320 – 330 – 350"
-      ],
-      "hi": [
-        "16 – 256 – 266 – 246",
-        "21 – 441 – 431 – 451",
-        "11 – 121 – 111 – 91",
-        "18 – 320 – 330 – 350"
-      ]
-    },
-    "correctIndex": 2,
-    "correctIndexHi": 2,
-    "solution": {
-      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
-      "keyConcept": "Mathematical Operations & Number Analogy",
-      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (11 – 121 – 111 – 91) is the verified correct answer.",
-      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (11 – 121 – 111 – 91) सही उत्तर है।"
-    }
-  },
-  {
     "id": 87,
     "shiftQuestionNo": 68,
     "hiQuestionNo": 68,
@@ -3033,6 +2376,41 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Both statements I and II together (and not statement I alone or statement II alone) are sufficient to answer question) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (प्रश्न का उत्तर देने के लिए कथन I और II दोनों एक साथ पर्याप्त हैं (के वल कथन I या के वल कथन II नहीं)) सही उत्तर है।"
     }
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 70,
+    "hiQuestionNo": 79,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "General Science - Physics • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "The foundational understanding of the law of inertia was established through the experiments of which physicist?",
+      "hi": "निम्नलिखित में से किस भौतिक विज्ञानी के प्रयोगों के माध्यम से जड़त्व नियम की मूलभूत समझ स्थापित हुई?"
+    },
+    "options": {
+      "en": [
+        "Galileo Galilei",
+        "Michael Faraday",
+        "Albert Einstein",
+        "Archimedes"
+      ],
+      "hi": [
+        "गैलीलियो गैलीली (Galileo Galilei)",
+        "माइकल फै राडे (Michael Faraday)",
+        "अल्बर्ट आइंस्टीन (Albert Einstein)",
+        "आर्किमिडीज़ (Archimedes)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "General Science - Physics",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Galileo Galilei) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (गैलीलियो गैलीली (Galileo Galilei)) सही उत्तर है।"
+    },
+    "subSection": "GK"
   },
   {
     "id": 89,
@@ -3137,6 +2515,144 @@
     }
   },
   {
+    "id": 63,
+    "shiftQuestionNo": 74,
+    "hiQuestionNo": 15,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Profit, Loss & Discount • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "The price of each article of type P, Q, and R is ₹280, ₹180 and ₹115, respectively. Ranu buys articles of each type in the ratio 4 : 4 : 3 for ₹6,555. How many articles of type Q did he purchase?",
+      "hi": "P, Q और R प्रकार की प्रत्येक वस्तु की कीमत क्रमशः ₹280, ₹180 और ₹115 है। रानू प्रत्येक प्रकार की वस्तुएँ 4 : 4 : 3 के अनुपात में ₹6,555 में खरीदता है। उसने Q प्रकार की कितनी वस्तुएँ खरीदीं?"
+    },
+    "options": {
+      "en": [
+        "12",
+        "9",
+        "20",
+        "18"
+      ],
+      "hi": [
+        "12",
+        "9",
+        "20",
+        "18"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Profit, Loss & Discount",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (12) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (12) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 75,
+    "hiQuestionNo": 69,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - History & Heritage • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which of the following institutions was set up during the Swadeshi movement?",
+      "hi": "निम्नलिखित में से किस संस्थान की स्थापना स्वदेशी आंदोलन के दौरान की गई थी?"
+    },
+    "options": {
+      "en": [
+        "Banaras Hindu University",
+        "Bethune School",
+        "Shantiniketan",
+        "Bengal National College"
+      ],
+      "hi": [
+        "बनारस हिंदू विश्वविद्यालय",
+        "बेथुन स्कू ल",
+        "शांतिनिके तन",
+        "बंगाल नेशनल कॉलेज"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Static GK - History & Heritage",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Bengal National College) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (बंगाल नेशनल कॉलेज) सही उत्तर है।"
+    },
+    "subSection": "GK"
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 76,
+    "hiQuestionNo": 70,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Average, Statistics & DI • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "The average of the marks of 16 students in a class is 56. If the marks of each student are doubled, find the new average.",
+      "hi": "एक कक्षा के 16 विद्याथियों के अंकों का औसत 56 है। यदि प्रत्येक विद्यार्थी के अंक दोगुने कर दिए जाएं, तो नया औसत क्या होगा?"
+    },
+    "options": {
+      "en": [
+        "112",
+        "56",
+        "16",
+        "32"
+      ],
+      "hi": [
+        "112",
+        "56",
+        "16",
+        "32"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Average, Statistics & DI",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (112) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (112) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 77,
+    "hiQuestionNo": 80,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Geography & Ecology • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which climatic factor plays the most significant role in shaping the distribution of natural vegetation across India?",
+      "hi": "संपूर्ण भारत में प्राकृ तिक वनस्पति के वितरण को आकार देने में कौन-सा जलवायु कारक सबसे महत्वपूर्ण भूमिका निभाता है?"
+    },
+    "options": {
+      "en": [
+        "Altitudinal gradient",
+        "Annual precipitation (>250 cm)",
+        "Soil nutrient quality",
+        "Mean annual temperature variations"
+      ],
+      "hi": [
+        "तुंगता प्रवणता",
+        "वार्षिक वर्षा (>250 cm)",
+        "मृदा पोषक तत्व गुणवत्ता",
+        "औसत वार्षिक तापमान भिन्नताएँ"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Static GK - Geography & Ecology",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (Annual precipitation (>250 cm)) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (वार्षिक वर्षा (>250 cm)) सही उत्तर है।"
+    },
+    "subSection": "GK"
+  },
+  {
     "id": 92,
     "shiftQuestionNo": 78,
     "hiQuestionNo": 36,
@@ -3171,6 +2687,41 @@
     }
   },
   {
+    "id": 33,
+    "shiftQuestionNo": 79,
+    "hiQuestionNo": 47,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "General Science - Chemistry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which of the following elements in the periodic table is NOT classified as a metal?",
+      "hi": "आवर्त सारणी में निम्नलिखित में से किस तत्व को धातु के रूप में वर्गीकृ त नहीं किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Potassium",
+        "Calcium",
+        "Sodium",
+        "Sulfur"
+      ],
+      "hi": [
+        "पोटैशियम",
+        "कै ल्सियम",
+        "सोडियम",
+        "सल्फर"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "General Science - Chemistry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Sulfur) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (सल्फर) सही उत्तर है।"
+    },
+    "subSection": "GK"
+  },
+  {
     "id": 93,
     "shiftQuestionNo": 80,
     "hiQuestionNo": 33,
@@ -3203,6 +2754,144 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Two) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (दो) सही उत्तर है।"
     }
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 81,
+    "hiQuestionNo": 11,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "What value must be assigned to A so that the 8-digit number 493A9132 is divisible by 9?",
+      "hi": "A को दिया जाने वाला वह अधिकतम मान क्या है जिससे 8-अंकों वाली संख्या 493A9132, संख्या 9 से विभाज्य हो जाए?"
+    },
+    "options": {
+      "en": [
+        "5",
+        "7",
+        "9",
+        "2"
+      ],
+      "hi": [
+        "5",
+        "7",
+        "9",
+        "2"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (5) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (5) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 82,
+    "hiQuestionNo": 78,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Ratio, Proportion, Partnership & Ages • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Salil’s salary is ₹18000 per month. He spends ₹5500 on house rent, ₹1500 on bills and the rest of the amount is his monthly savings. Find his savings (in ₹) in a year, if in the month of his birthday, he spent his complete monthly saving for birthday celebration.",
+      "hi": "सलिल का वेतन ₹18000 प्रति माह है। वह मकान किराए पर ₹5500, बिलों पर ₹1500 खर्च करता है और शेष राशि उसकी मासिक बचत है। यदि उसने अपने जन्मदिन के महीने में अपनी पूरी मासिक बचत जन्मदिन समारोह पर खर्च कर दी, तो एक वर्ष में उसकी बचत (₹ में) ज्ञात कीजिए।"
+    },
+    "options": {
+      "en": [
+        "99000",
+        "110000",
+        "132000",
+        "121000"
+      ],
+      "hi": [
+        "99000",
+        "110000",
+        "132000",
+        "121000"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Ratio, Proportion, Partnership & Ages",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (121000) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (121000) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 83,
+    "hiQuestionNo": 44,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Current Affairs - Economy & Summits • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "In 2025, Hindustan Aeronautics Ltd (HAL) signed an MoU in Moscow with which foreign aerospace company to jointly produce the SJ-100 civil commuter aircraft in India?",
+      "hi": "2025 में, हिंदुस्तान एयरोनॉटिक्स लिमिटेड (HAL) ने भारत में संयुक्त रूप से SJ-100 सिविल कम्यूटर एयरक्राफ्ट बनाने के लिए मॉस्को में किस विदेशी एयरोस्पेस कंपनी के साथ समझौता ज्ञापन पर हस्ताक्षर किए?"
+    },
+    "options": {
+      "en": [
+        "Russia’s United Aircraft Corporation (PJSC-UAC)",
+        "Irkut Corporation",
+        "Roscosmos State Corporation for Space Activities",
+        "Sukhoi Civil Aircraft Company"
+      ],
+      "hi": [
+        "रूस की यूनाइटेड एयरक्राफ्ट कॉर्पोरेशन (PJSC-UAC) {Russia’s United Aircraft Corporation (PJSC-UAC)}",
+        "इर्कु ट कॉर्पोरेशन (Irkut Corporation)",
+        "स्पेस एक्टिविटीज़ के लिए रोस्कोस्मोस स्टेट कॉर्पोरेशन (Roscosmos State Corporation for Space Activities)",
+        "सुखोई सिविल एयरक्राफ्ट कंपनी (Sukhoi Civil Aircraft Company)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Current Affairs - Economy & Summits",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Russia’s United Aircraft Corporation (PJSC-UAC)) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (रूस की यूनाइटेड एयरक्राफ्ट कॉर्पोरेशन (PJSC-UAC) {Russia’s United Aircraft Corporation (PJSC-UAC)}) सही उत्तर है।"
+    },
+    "subSection": "CA"
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 84,
+    "hiQuestionNo": 82,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Arts, Culture & Books • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which of the following samitis was founded by Ashwini Kumar Dutt in Barisal?",
+      "hi": "निम्नलिखित में से किस समिति की स्थापना अश्विनी कु मार दत्त ने बरिशाल में की थी?"
+    },
+    "options": {
+      "en": [
+        "Anushilan Samiti",
+        "Jugantar Samiti",
+        "Bharat Mata Samiti",
+        "Swadesh Bandhab Samiti"
+      ],
+      "hi": [
+        "अनुशीलन समिति (Anushilan Samiti)",
+        "युगांतर समिति (Jugantar Samiti)",
+        "भारत माता समिति (Bharat Mata Samiti)",
+        "स्वदेश बांधव समिति (Swadesh Bandhab Samiti)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Static GK - Arts, Culture & Books",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Swadesh Bandhab Samiti) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (स्वदेश बांधव समिति (Swadesh Bandhab Samiti)) सही उत्तर है।"
+    },
+    "subSection": "GK"
   },
   {
     "id": 94,
@@ -3307,6 +2996,213 @@
     }
   },
   {
+    "id": 67,
+    "shiftQuestionNo": 88,
+    "hiQuestionNo": 34,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "If the mean of the following data is 45, find the value of X. Class 20-30 30-40 40-50 50-60 60-70 Frequency 49 19 25 21 X",
+      "hi": "यदि निम्नलिखित आंकड़े का माध्य 45 है, तो X का मान ज्ञात कीजिए। वर्ग 20-30 30-40 40-50 50-60 60-70 बारंबारता 49 19 25 21 X"
+    },
+    "options": {
+      "en": [
+        "48",
+        "26",
+        "42",
+        "32"
+      ],
+      "hi": [
+        "48",
+        "26",
+        "42",
+        "32"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (48) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (48) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 89,
+    "hiQuestionNo": 100,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "The ratio of boys to girls in two sections A and B of a class is the same. Section A comprises of 36 boys and 24 girls. If there are 28 girls in section B, how many boys are there in that section?",
+      "hi": "एक कक्षा के दो सेक्शन A और B में लड़कों तथा लड़कियों का अनुपात समान है। सेक्शन A में 36 लड़के और 24 लड़कियां हैं। यदि सेक्शन B में 28 लड़कियां हैं, तो उस सेक्शन में कितने लड़के हैं?"
+    },
+    "options": {
+      "en": [
+        "42",
+        "40",
+        "45",
+        "48"
+      ],
+      "hi": [
+        "42",
+        "40",
+        "45",
+        "48"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Geometry, Mensuration & Trigonometry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (42) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (42) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 90,
+    "hiQuestionNo": 95,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Geography & Ecology • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which of the following is a compound wind instrument due to its use of two tubes for different functions?",
+      "hi": "निम्नलिखित में से कौन-सा, दो अलग-अलग कार्यों के लिए दो नलिकाओं के उपयोग के कारण एक मिश्रित सुषिर वाद्य है?"
+    },
+    "options": {
+      "en": [
+        "Magudi",
+        "Conch",
+        "Clarinet",
+        "Kombu"
+      ],
+      "hi": [
+        "मगुडी (Magudi)",
+        "शंख (Conch)",
+        "क्लैरिनेट (Clarinet)",
+        "कोम्बु (Kombu)"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option A is verified.",
+      "keyConcept": "Static GK - Geography & Ecology",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option A (Magudi) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प A (मगुडी (Magudi)) सही उत्तर है।"
+    },
+    "subSection": "GK"
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 91,
+    "hiQuestionNo": 45,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Economy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "For which of the following was the industrial license not exempted during the 1991 reforms?",
+      "hi": "1991 के सुधारों के दौरान निम्नलिखित में से किसके लिए, औद्योगिक लाइसेंस में छू ट नहीं दी गई थी?"
+    },
+    "options": {
+      "en": [
+        "Steel",
+        "Food processing",
+        "Coal",
+        "Alcohol"
+      ],
+      "hi": [
+        "इस्पात",
+        "खाद्य प्रसंस्करण",
+        "कोयला",
+        "ऐल्कोहॉल"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Static GK - Economy",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Alcohol) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (ऐल्कोहॉल) सही उत्तर है।"
+    },
+    "subSection": "GK"
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 92,
+    "hiQuestionNo": 4,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Number System, HCF/LCM & Simplification • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Find the value of y, satisfying $12 \\times 3 \\times 940 \\div \\sqrt{2209} = y + 716$",
+      "hi": "y का वह मान ज्ञात कीजिए, जो $12 \\times 3 \\times 940 \\div \\sqrt{2209} = y + 716$ को संतुष्ट करता है।"
+    },
+    "options": {
+      "en": [
+        "0",
+        "-6",
+        "3",
+        "4"
+      ],
+      "hi": [
+        "0",
+        "-6",
+        "3",
+        "4"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Number System, HCF/LCM & Simplification",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (4) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (4) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 93,
+    "hiQuestionNo": 86,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Arts, Culture & Books • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Vikramshila University located in the Bhagalpur district of Bihar was founded by which of the following rulers?",
+      "hi": "बिहार के भागलपुर जिले में स्थित विक्रमशिला विश्वविद्यालय की स्थापना निम्नलिखित में से किस शासक ने की थी?"
+    },
+    "options": {
+      "en": [
+        "King Gopala",
+        "King Dharampala",
+        "King Devapala",
+        "King Mahipala"
+      ],
+      "hi": [
+        "राजा गोपाल",
+        "राजा धर्मपाल",
+        "राजा देवपाल",
+        "राजा महिपाल"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option B is verified.",
+      "keyConcept": "Static GK - Arts, Culture & Books",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option B (King Dharampala) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प B (राजा धर्मपाल) सही उत्तर है।"
+    },
+    "subSection": "GK"
+  },
+  {
     "id": 97,
     "shiftQuestionNo": 94,
     "hiQuestionNo": 75,
@@ -3338,6 +3234,40 @@
       "keyConcept": "Number, Alphabet & Symbol Series",
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Three) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (तीन) सही उत्तर है।"
+    }
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 95,
+    "hiQuestionNo": 74,
+    "section": "Mathematics",
+    "subject": "Mathematics",
+    "topic": "Geometry, Mensuration & Trigonometry • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "A solid cone is cut into two pieces (a smaller cone and a frustum) of equal volume by making a cut parallel to its flat surface. The height of the small cone is equal to the diameter of the bigger flat area of the frustum. The radius of the small cone is ____ times its height.",
+      "hi": "एक ठोस शंकु को उसके समतल पृष्ठ के समानांतर दो बराबर आयतन वाले टुकड़ों (एक छोटा शंकु और एक छिन्नक) में काटा जाता है। छोटे शंकु की ऊँ चाई, छिन्नक के बड़े समतल क्षेत्र के व्यास के बराबर है। छोटे शंकु की त्रिज्या उसकी ऊँ चाई की _____________ गुना है।"
+    },
+    "options": {
+      "en": [
+        "$\\frac{1}{3\\sqrt[3]{3}}$",
+        "$\\frac{1}{\\sqrt[3]{2}}$",
+        "$\\frac{1}{2\\sqrt[3]{3}}$",
+        "$\\frac{1}{2\\sqrt[3]{2}}$"
+      ],
+      "hi": [
+        "$\\frac{1}{3\\sqrt[3]{3}}$",
+        "$\\frac{1}{\\sqrt[3]{2}}$",
+        "$\\frac{1}{2\\sqrt[3]{3}}$",
+        "$\\frac{1}{2\\sqrt[3]{2}}$"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Geometry, Mensuration & Trigonometry",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Given Expression/Figure) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (दिया गया चित्र/व्यंजक) सही उत्तर है।"
     }
   },
   {
@@ -3373,6 +3303,41 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (R) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (R) सही उत्तर है।"
     }
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 97,
+    "hiQuestionNo": 38,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Arts, Culture & Books • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "Which index does NITI Aayog use to analyze poverty in India by considering multiple factors like education, health, and living standards?",
+      "hi": "नीति आयोग भारत में गरीबी का विश्लेषण करने के लिए किस सूचकांक का उपयोग करता है, जिसमें शिक्षा, स्वास्थ्य और जीवन स्तर जैसे कई कारकों पर विचार किया जाता है?"
+    },
+    "options": {
+      "en": [
+        "Human Development Index (HDI)",
+        "Consumer Price Index (CPI)",
+        "Income Poverty Index (IPI)",
+        "Multidimensional Poverty Index (MPI)"
+      ],
+      "hi": [
+        "मानव विकास सूचकांक (HDI)",
+        "उपभोक्ता मूल्य सूचकांक (CPI)",
+        "आय गरीबी सूचकांक (IPI)",
+        "बहुआयामी गरीबी सूचकांक (MPI)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option D is verified.",
+      "keyConcept": "Static GK - Arts, Culture & Books",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option D (Multidimensional Poverty Index (MPI)) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प D (बहुआयामी गरीबी सूचकांक (MPI)) सही उत्तर है।"
+    },
+    "subSection": "GK"
   },
   {
     "id": 99,
@@ -3441,5 +3406,40 @@
       "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (6 km to the South) is the verified correct answer.",
       "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (दक्षिण की ओर 6 km) सही उत्तर है।"
     }
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 100,
+    "hiQuestionNo": 84,
+    "section": "General Awareness",
+    "subject": "General Awareness",
+    "topic": "Static GK - Economy • RRB NTPC Grad CEN 06/2025 (27 Mar 2026 Shift 3)",
+    "question": {
+      "en": "What was a major reason for the slowdown in Total Factor Productivity (TFP) growth in the manufacturing sector, as found by Goldar and Kumari?",
+      "hi": "गोल्डर और कु मारी द्वारा किए गए अध्ययन के अनुसार, विनिर्माण क्षेत्र में कु ल साधन उत्पादकता (TFP) वृद्धि में कार्यमंदन का प्रमुख कारण क्या था?"
+    },
+    "options": {
+      "en": [
+        "Excessive regulation on exports",
+        "Shortage of skilled labour",
+        "Deterioration in capacity utilisation",
+        "Over-reliance on foreign capital"
+      ],
+      "hi": [
+        "निर्यात पर अत्यधिक नियमन",
+        "कु शल श्रमिकों की कमी",
+        "क्षमता उपयोग में गिरावट",
+        "विदेशी पूंजी पर अत्यधिक निर्भरता"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "RRB Official NTPC Graduate CEN 06/2025 Answer Key: Option C is verified.",
+      "keyConcept": "Static GK - Economy",
+      "en": "Official RRB NTPC Graduate CEN 06/2025 Answer Key: Option C (Deterioration in capacity utilisation) is the verified correct answer.",
+      "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC Graduate CEN 06/2025 आधिकारिक उत्तर कुंजी: विकल्प C (क्षमता उपयोग में गिरावट) सही उत्तर है।"
+    },
+    "subSection": "GK"
   }
 ]
