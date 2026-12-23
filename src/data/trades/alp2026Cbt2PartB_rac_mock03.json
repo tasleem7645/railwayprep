@@ -1,0 +1,2552 @@
+[
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "A hand expansion valve is adjusted by:",
+      "hi": "हैंड एक्सपैंशन वाल्व समायोजित होता है:"
+    },
+    "options": {
+      "en": [
+        "Manually turning hand wheel to set flow",
+        "Sensing bulb temperature automatically",
+        "Controller stepper motor",
+        "Float level in evaporator"
+      ],
+      "hi": [
+        "प्रवाह सेट हेतु हाथ पहिया घुमाकर",
+        "सेंसिंग बल्ब तापमान स्वतः से",
+        "कंट्रोलर स्टेपर मोटर से",
+        "इवैपोरेटर फ्लोट स्तर से"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Manual valve needs operator adjustment for load changes.",
+      "hi": "हस्त वाल्व लोड परिवर्तन हेतु संचालक समायोजन चाहता है।"
+    }
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Average of temperatures 24°C, 26°C and 28°C is:",
+      "hi": "24°C, 26°C व 28°C तापमान औसत है:"
+    },
+    "options": {
+      "en": [
+        "25°C",
+        "27°C",
+        "78°C",
+        "26°C"
+      ],
+      "hi": [
+        "25°C",
+        "27°C",
+        "78°C",
+        "26°C"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Refrigeration & AC Mechanic",
+      "en": "(24+26+28)/3 = 78/3 = 26°C.",
+      "hi": "(24+26+28)/3 = 78/3 = 26°C।"
+    }
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "Thermoelectric refrigeration works on:",
+      "hi": "तापविद्युत रेफ्रिजरेशन कार्य करता है:"
+    },
+    "options": {
+      "en": [
+        "Vapour absorption",
+        "Steam jet ejector",
+        "Peltier effect",
+        "Magnetic cooling only"
+      ],
+      "hi": [
+        "वाष्प अवशोषण पर",
+        "भाप जेट इजेक्टर पर",
+        "पेल्टियर प्रभाव पर",
+        "केवल चुंबकीय कूलिंग पर"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "DC through dissimilar junctions absorbs heat at cold junction (Peltier).",
+      "hi": "भिन्न संधियों से DC ठंडी संधि पर ऊष्मा लेता है (पेल्टियर)।"
+    }
+  },
+  {
+    "id": 4,
+    "shiftQuestionNo": 4,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "Thermal insulation material should have:",
+      "hi": "तापीय इन्सुलेशन पदार्थ में होना चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Metallic shine only",
+        "Low thermal conductivity",
+        "High density always",
+        "High thermal conductivity"
+      ],
+      "hi": [
+        "केवल धात्विक चमक",
+        "कम तापीय चालकता",
+        "हमेशा अधिक घनत्व",
+        "अधिक तापीय चालकता"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "Low k-value reduces heat transfer through insulation.",
+      "hi": "कम k-मान इन्सुलेशन से ऊष्मा स्थानांतरण घटाता है।"
+    }
+  },
+  {
+    "id": 5,
+    "shiftQuestionNo": 5,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "BLDC fan motor in modern AC is preferred because it:",
+      "hi": "आधुनिक AC में BLDC पंखा मोटर पसंद है क्योंकि यह:"
+    },
+    "options": {
+      "en": [
+        "Has no speed variation",
+        "Consumes less power with speed control",
+        "Needs brushes replaced monthly",
+        "Works only on DC battery"
+      ],
+      "hi": [
+        "गति परिवर्तन नहीं होता",
+        "गति नियंत्रण सहित कम बिजली लेती है",
+        "मासिक ब्रश बदलने पड़ते हैं",
+        "केवल DC बैटरी पर काम करती है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Brushless DC motors are efficient and electronically speed-controlled.",
+      "hi": "ब्रशलेस DC मोटर दक्ष व इलेक्ट्रॉनिक गति-नियंत्रित होती हैं।"
+    }
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Compressors & Refrigerants • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Compressors & Refrigerants",
+    "question": {
+      "en": "Compressor crankcase heater is used to:",
+      "hi": "कंप्रेसर क्रैंककेस हीटर उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Heat room air in winter",
+        "Increase oil viscosity permanently",
+        "Prevent refrigerant migration into oil during off cycle",
+        "Defrost evaporator coil"
+      ],
+      "hi": [
+        "सर्दियों में कमरा हवा गर्म करने के लिए",
+        "तेल श्यानता स्थायी बढ़ाने के लिए",
+        "बंद चक्र दौरान तेल में रेफ्रिजरेंट प्रवास रोकने के लिए",
+        "इवैपोरेटर कॉइल डीफ्रॉस्ट करने के लिए"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Compressors & Refrigerants",
+      "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+      "en": "Warm oil prevents refrigerant dissolving and foaming at start.",
+      "hi": "गर्म तेल रेफ्रिजरेंट घुलना व स्टार्ट पर झाग रोकता है।"
+    }
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "The symbol for surface roughness is generally:",
+      "hi": "सतह खुरदरापन चिह्न सामान्यतः होता है:"
+    },
+    "options": {
+      "en": [
+        "Check-mark like tick with value",
+        "Square with diagonal",
+        "Triangle with dot",
+        "Circle with cross"
+      ],
+      "hi": [
+        "मान सहित चेक-मार्क जैसा टिक",
+        "विकर्ण सहित वर्ग",
+        "बिंदु सहित त्रिभुज",
+        "क्रॉस सहित वृत्त"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+      "en": "Ra value is placed with the surface texture tick symbol.",
+      "hi": "Ra मान सतह बनावट टिक चिह्न के साथ रखा जाता है।"
+    }
+  },
+  {
+    "id": 8,
+    "shiftQuestionNo": 8,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "A circle of diameter 14 cm has circumference about:",
+      "hi": "14 cm व्यास वृत्त की परिधि लगभग है:"
+    },
+    "options": {
+      "en": [
+        "44 cm",
+        "154 cm",
+        "88 cm",
+        "22 cm"
+      ],
+      "hi": [
+        "44 cm",
+        "154 cm",
+        "88 cm",
+        "22 cm"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Refrigeration & AC Mechanic",
+      "en": "Circumference = πd = 22/7 × 14 = 44 cm.",
+      "hi": "परिधि = πd = 22/7 × 14 = 44 cm।"
+    }
+  },
+  {
+    "id": 9,
+    "shiftQuestionNo": 9,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "The standard rating condition for room AC capacity is generally based on outdoor temperature of about:",
+      "hi": "रूम AC क्षमता रेटिंग सामान्यतः बाहरी तापमान लगभग किस पर आधारित होती है?"
+    },
+    "options": {
+      "en": [
+        "15°C",
+        "25°C",
+        "35°C",
+        "45°C"
+      ],
+      "hi": [
+        "15°C",
+        "25°C",
+        "35°C",
+        "45°C"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Capacity ratings are quoted at standard conditions around 35°C outdoor dry bulb.",
+      "hi": "क्षमता रेटिंग लगभग 35°C बाहरी ड्राई बल्ब मानक स्थिति पर दी जाती है।"
+    }
+  },
+  {
+    "id": 10,
+    "shiftQuestionNo": 10,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Soft soldering of copper joints uses filler melting below about:",
+      "hi": "कॉपर जोड़ों की सॉफ्ट सोल्डरिंग में फिलर पिघलता है लगभग नीचे:"
+    },
+    "options": {
+      "en": [
+        "100°C",
+        "1085°C",
+        "450°C",
+        "1500°C"
+      ],
+      "hi": [
+        "100°C",
+        "1085°C",
+        "450°C",
+        "1500°C"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Soft solder melts below ~450°C; brazing filler melts above it.",
+      "hi": "सॉफ्ट सोल्डर ~450°C से नीचे पिघलता है; ब्रेज़िंग फिलर उससे ऊपर।"
+    }
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "Air cycle refrigeration is mainly used in:",
+      "hi": "एयर साइकिल रेफ्रिजरेशन मुख्यतः उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Domestic refrigerators",
+        "Aircraft air conditioning",
+        "Ice plants",
+        "Cold storages"
+      ],
+      "hi": [
+        "घरेलू रेफ्रिजरेटर में",
+        "विमान एयर कंडीशनिंग में",
+        "आइस प्लांट में",
+        "कोल्ड स्टोरेज में"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "Compressed air cycle suits aircraft where air is readily available.",
+      "hi": "संपीड़ित एयर साइकिल विमान हेतु उपयुक्त है जहाँ हवा आसानी उपलब्ध है।"
+    }
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Safety",
+    "question": {
+      "en": "A refrigerant leak in a confined space can cause:",
+      "hi": "बंद स्थान में रेफ्रिजरेंट रिसाव कर सकता है:"
+    },
+    "options": {
+      "en": [
+        "Better breathing comfort",
+        "Increased room cooling permanently",
+        "Oxygen displacement and suffocation risk",
+        "No health risk at all"
+      ],
+      "hi": [
+        "बेहतर श्वास आराम",
+        "स्थायी अधिक कमरा कूलिंग",
+        "ऑक्सीजन विस्थापन व दम घुटने जोखिम",
+        "बिल्कुल स्वास्थ्य जोखिम नहीं"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Refrigeration & AC Mechanic",
+      "en": "Heavy refrigerant vapour displaces oxygen; ventilate and evacuate.",
+      "hi": "भारी रेफ्रिजरेंट वाष्प ऑक्सीजन हटाती है; हवादार कर क्षेत्र खाली करें।"
+    }
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "In a deep freezer, temperature controller cut-out is set lower than refrigerator because:",
+      "hi": "डीप फ्रीज़र में तापमान नियंत्रक कट-आउट रेफ्रिजरेटर से कम रखा जाता है क्योंकि:"
+    },
+    "options": {
+      "en": [
+        "Frozen storage needs about -18°C or below",
+        "Cabinet has no insulation",
+        "Compressor is smaller always",
+        "Food needs warm storage"
+      ],
+      "hi": [
+        "जमा भंडारण हेतु लगभग -18°C या नीचे चाहिए",
+        "कैबिनेट में इन्सुलेशन नहीं होता",
+        "कंप्रेसर हमेशा छोटा होता है",
+        "भोजन हेतु गर्म भंडारण चाहिए"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Freezer must hold sub-zero storage temperature.",
+      "hi": "फ्रीज़र को शून्य से नीचे भंडारण तापमान रखना होता है।"
+    }
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Convert 5 HP to kilowatts approximately:",
+      "hi": "5 HP को लगभग किलोवाट में बदलिए:"
+    },
+    "options": {
+      "en": [
+        "0.373 kW",
+        "3.73 kW",
+        "37.3 kW",
+        "5 kW exactly"
+      ],
+      "hi": [
+        "0.373 kW",
+        "3.73 kW",
+        "37.3 kW",
+        "ठीक 5 kW"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Refrigeration & AC Mechanic",
+      "en": "1 HP ≈ 0.746 kW, so 5 HP ≈ 3.73 kW.",
+      "hi": "1 HP ≈ 0.746 kW, इसलिए 5 HP ≈ 3.73 kW।"
+    }
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "A broken-out section is used to show:",
+      "hi": "ब्रोकन-आउट सेक्शन उपयोग होता है दिखाने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Full object in isometric view",
+        "Thread pitch of a bolt",
+        "Internal detail of a small portion only",
+        "Hidden lines of whole object"
+      ],
+      "hi": [
+        "आइसोमेट्रिक दृश्य में पूरी वस्तु",
+        "बोल्ट थ्रेड पिच",
+        "केवल छोटे भाग का आंतरिक विवरण",
+        "पूरी वस्तु छिपी रेखाएँ"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+      "en": "Local section reveals inside detail where needed.",
+      "hi": "स्थानीय सेक्शन आवश्यकता स्थान आंतरिक विवरण दिखाता है।"
+    }
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Compressors & Refrigerants • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Compressors & Refrigerants",
+    "question": {
+      "en": "R-744 refrigerant refers to:",
+      "hi": "R-744 रेफ्रिजरेंट संदर्भित करता है:"
+    },
+    "options": {
+      "en": [
+        "Isobutane",
+        "Ammonia",
+        "Propane",
+        "Carbon dioxide"
+      ],
+      "hi": [
+        "आइसोब्यूटेन को",
+        "अमोनिया को",
+        "प्रोपेन को",
+        "कार्बन डाइऑक्साइड को"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Compressors & Refrigerants",
+      "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+      "en": "R-744 is CO2, used in transcritical systems at high pressure.",
+      "hi": "R-744 CO2 है, उच्च दबाव ट्रांसक्रिटिकल सिस्टम में उपयोग होता है।"
+    }
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Compressors & Refrigerants • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Compressors & Refrigerants",
+    "question": {
+      "en": "Semi-hermetic compressor differs from hermetic because it:",
+      "hi": "सेमी-हर्मेटिक कंप्रेसर हर्मेटिक से भिन्न है क्योंकि यह:"
+    },
+    "options": {
+      "en": [
+        "Has external belt drive",
+        "Uses no motor",
+        "Is always air cooled by water",
+        "Can be opened for repair with bolted housing"
+      ],
+      "hi": [
+        "बाहरी बेल्ट ड्राइव रखता है",
+        "मोटर उपयोग नहीं करता",
+        "हमेशा पानी से एयर कूल्ड होता है",
+        "बोल्ट हाउसिंग सहित मरम्मत हेतु खोला जा सकता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Compressors & Refrigerants",
+      "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+      "en": "Bolted semi-hermetic housing allows internal service.",
+      "hi": "बोल्ट सेमी-हर्मेटिक हाउसिंग आंतरिक सर्विस देती है।"
+    }
+  },
+  {
+    "id": 18,
+    "shiftQuestionNo": 18,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "Continuity test of a heating element with multimeter should show:",
+      "hi": "मल्टीमीटर से हीटिंग तत्व निरंतरता परीक्षण दर्शाना चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Some finite resistance if element is good",
+        "Zero resistance always if good",
+        "Infinite resistance if good",
+        "Capacitance value in µF"
+      ],
+      "hi": [
+        "तत्व सही हो तो कुछ सीमित प्रतिरोध",
+        "सही हो तो हमेशा शून्य प्रतिरोध",
+        "सही हो तो अनंत प्रतिरोध",
+        "µF में धारिता मान"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Good heater shows continuity with its rated resistance; open element shows infinity.",
+      "hi": "सही हीटर रेटेड प्रतिरोध सहित निरंतरता दर्शाता है; खुला तत्व अनंत दर्शाता है।"
+    }
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "A blast freezer is used to:",
+      "hi": "ब्लास्ट फ्रीज़र उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Chill water for drinking",
+        "Store ice cream at room temperature",
+        "Freeze food very quickly with high-velocity cold air",
+        "Defrost frozen food slowly"
+      ],
+      "hi": [
+        "पीने का पानी ठंडा करने के लिए",
+        "आइसक्रीम कमरा तापमान पर रखने के लिए",
+        "तेज़ वेग ठंडी हवा से भोजन बहुत जल्दी जमाने के लिए",
+        "जमा भोजन धीरे डीफ्रॉस्ट करने के लिए"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "High-velocity -30°C air freezes food rapidly preserving quality.",
+      "hi": "तेज़ वेग -30°C हवा भोजन जल्दी जमाकर गुणवत्ता बचाती है।"
+    }
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "Low-pressure cut-out in a plant protects against:",
+      "hi": "प्लांट में निम्न-दबाव कट-आउट रक्षा करता है:"
+    },
+    "options": {
+      "en": [
+        "Excess airflow",
+        "High room humidity",
+        "High voltage supply",
+        "Loss of refrigerant charge / very low suction pressure"
+      ],
+      "hi": [
+        "अधिक हवा प्रवाह से",
+        "अधिक कमरा आर्द्रता से",
+        "उच्च वोल्टेज आपूर्ति से",
+        "रेफ्रिजरेंट चार्ज हानि / बहुत कम सक्शन दबाव से"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "LP switch cuts compressor if suction pressure falls abnormally.",
+      "hi": "सक्शन दबाव असामान्य घटने पर LP स्विच कंप्रेसर बंद करता है।"
+    }
+  },
+  {
+    "id": 21,
+    "shiftQuestionNo": 21,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A fin comb is used to:",
+      "hi": "फिन कंघी उपयोग होती है:"
+    },
+    "options": {
+      "en": [
+        "Cut aluminium sheet",
+        "Straighten bent condenser/evaporator fins",
+        "Measure fin temperature",
+        "Comb refrigerant oil"
+      ],
+      "hi": [
+        "एल्युमीनियम शीट काटने के लिए",
+        "मुड़े कंडेनसर/इवैपोरेटर फिन सीधे करने के लिए",
+        "फिन तापमान मापने के लिए",
+        "रेफ्रिजरेंट तेल कंघी करने के लिए"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Straight fins restore airflow and heat transfer.",
+      "hi": "सीधे फिन हवा प्रवाह व ऊष्मा स्थानांतरण लौटाते हैं।"
+    }
+  },
+  {
+    "id": 22,
+    "shiftQuestionNo": 22,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A charging cylinder (dial-a-charge) helps in:",
+      "hi": "चार्जिंग सिलिंडर (डायल-ए-चार्ज) मदद करता है:"
+    },
+    "options": {
+      "en": [
+        "Evacuating system to microns",
+        "Adding measured quantity of refrigerant accurately",
+        "Measuring compressor current",
+        "Bending tube without kink"
+      ],
+      "hi": [
+        "सिस्टम माइक्रॉन तक इवैक्यूएट करने में",
+        "मापी मात्रा रेफ्रिजरेंट सही डालने में",
+        "कंप्रेसर धारा मापने में",
+        "बिना किंक ट्यूब मोड़ने में"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Graduated charging cylinder dispenses known refrigerant quantity.",
+      "hi": "अंशांकित चार्जिंग सिलिंडर ज्ञात रेफ्रिजरेंट मात्रा देता है।"
+    }
+  },
+  {
+    "id": 23,
+    "shiftQuestionNo": 23,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "A dirty cabin air filter in car AC results in:",
+      "hi": "कार AC में गंदा केबिन एयर फिल्टर परिणाम देता है:"
+    },
+    "options": {
+      "en": [
+        "Lower blower noise always",
+        "Reduced airflow and poor cooling",
+        "Better dehumidification",
+        "Increased compressor pressure ratio benefit"
+      ],
+      "hi": [
+        "हमेशा कम ब्लोअर शोर",
+        "कम हवा प्रवाह व कम कूलिंग",
+        "बेहतर डीह्यूमिडिफिकेशन",
+        "कंप्रेसर दबाव अनुपात लाभ वृद्धि"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Choked filter restricts blower airflow over evaporator.",
+      "hi": "बंद फिल्टर इवैपोरेटर पर ब्लोअर हवा रोकता है।"
+    }
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "In car AC, receiver drier is used with which expansion device?",
+      "hi": "कार AC में रिसीवर ड्रायर किस एक्सपैंशन डिवाइस के साथ उपयोग होता है?"
+    },
+    "options": {
+      "en": [
+        "Orifice tube with accumulator",
+        "Thermostatic expansion valve",
+        "Hand expansion valve",
+        "Capillary tube only"
+      ],
+      "hi": [
+        "एक्यूमुलेटर सहित ऑरिफिस ट्यूब",
+        "थर्मोस्टैटिक एक्सपैंशन वाल्व",
+        "हैंड एक्सपैंशन वाल्व",
+        "केवल कैपिलरी ट्यूब"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "TXV systems use receiver-drier on liquid line; orifice systems use accumulator.",
+      "hi": "TXV सिस्टम लिक्विड लाइन पर रिसीवर-ड्रायर उपयोग करते हैं; ऑरिफिस सिस्टम एक्यूमुलेटर।"
+    }
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "Voltage stabilizer for AC protects mainly against:",
+      "hi": "AC हेतु वोल्टेज स्टेबलाइज़र मुख्यतः रक्षा करता है:"
+    },
+    "options": {
+      "en": [
+        "Refrigerant leakage",
+        "Drain blockage",
+        "Low and high supply voltage fluctuations",
+        "Dirty air filter"
+      ],
+      "hi": [
+        "रेफ्रिजरेंट रिसाव से",
+        "ड्रेन बंद होने से",
+        "कम व अधिक आपूर्ति वोल्टेज उतार-चढ़ाव से",
+        "गंदे एयर फिल्टर से"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Stabilizer keeps output within safe range for compressor.",
+      "hi": "स्टेबलाइज़र आउटपुट कंप्रेसर हेतु सुरक्षित सीमा में रखता है।"
+    }
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "A split AC outdoor fan not running will cause:",
+      "hi": "स्प्लिट AC आउटडोर पंखा न चलने से होगा:"
+    },
+    "options": {
+      "en": [
+        "Low head pressure and overcooling",
+        "Faster defrosting",
+        "No effect on system",
+        "High head pressure and compressor tripping on overload"
+      ],
+      "hi": [
+        "कम हेड प्रेशर व अधिक कूलिंग",
+        "तेज़ डीफ्रॉस्टिंग",
+        "सिस्टम पर कोई प्रभाव नहीं",
+        "अधिक हेड प्रेशर व ओवरलोड पर कंप्रेसर ट्रिप"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Without condenser airflow heat cannot reject, pressure rises.",
+      "hi": "कंडेनसर हवा बिना ऊष्मा नहीं निकलती, दबाव बढ़ता है।"
+    }
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "Work done by 500 W motor in 2 hours in kWh is:",
+      "hi": "500 W मोटर द्वारा 2 घंटे कार्य kWh में है:"
+    },
+    "options": {
+      "en": [
+        "2 kWh",
+        "1 kWh",
+        "0.5 kWh",
+        "1000 kWh"
+      ],
+      "hi": [
+        "2 kWh",
+        "1 kWh",
+        "0.5 kWh",
+        "1000 kWh"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Refrigeration & AC Mechanic",
+      "en": "0.5 kW × 2 h = 1 kWh.",
+      "hi": "ऊर्जा = 0.5 kW × 2 h = 1 kWh।"
+    }
+  },
+  {
+    "id": 28,
+    "shiftQuestionNo": 28,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "A water cooler storage tank is generally made of:",
+      "hi": "वाटर कूलर भंडारण टंकी सामान्यतः बनी होती है:"
+    },
+    "options": {
+      "en": [
+        "Copper sheet always",
+        "Stainless steel for hygiene",
+        "Mild steel uncoated",
+        "Wooden planks"
+      ],
+      "hi": [
+        "हमेशा कॉपर शीट से",
+        "स्वच्छता हेतु स्टेनलेस स्टील से",
+        "बिना कोटिंग माइल्ड स्टील से",
+        "लकड़ी तख्तों से"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Stainless tank resists corrosion and is hygienic for drinking water.",
+      "hi": "स्टेनलेस टंकी जंग रोकती व पेयजल हेतु स्वच्छ है।"
+    }
+  },
+  {
+    "id": 29,
+    "shiftQuestionNo": 29,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "Fan coil unit (FCU) in a hotel room mainly consists of:",
+      "hi": "होटल कमरे में फैन कॉइल यूनिट (FCU) में मुख्यतः होता है:"
+    },
+    "options": {
+      "en": [
+        "Cooling coil, fan and filter",
+        "Cooling tower and pump",
+        "Compressor and condenser",
+        "Expansion valve and receiver only"
+      ],
+      "hi": [
+        "कूलिंग कॉइल, पंखा व फिल्टर",
+        "कूलिंग टावर व पंप",
+        "कंप्रेसर व कंडेनसर",
+        "केवल एक्सपैंशन वाल्व व रिसीवर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "FCU blows room air over chilled-water coil.",
+      "hi": "FCU कमरे हवा चिल्ड-वाटर कॉइल पर फेंकता है।"
+    }
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "Ice candy plant moulds are dipped in brine to:",
+      "hi": "आइस कैंडी प्लांट साँचे ब्राइन में डुबोए जाते हैं:"
+    },
+    "options": {
+      "en": [
+        "Freeze the candy mixture quickly",
+        "Wash the moulds with salt water",
+        "Add salt taste to candy",
+        "Melt the candy for packing"
+      ],
+      "hi": [
+        "कैंडी मिश्रण जल्दी जमाने के लिए",
+        "साँचे नमक पानी से धोने के लिए",
+        "कैंडी में नमक स्वाद जोड़ने के लिए",
+        "पैकिंग हेतु कैंडी पिघलाने के लिए"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Cold brine extracts heat through mould walls freezing contents.",
+      "hi": "ठंडा ब्राइन साँचा दीवारों से ऊष्मा निकालकर सामग्री जमाता है।"
+    }
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "A cold room door heater (frame heater) prevents:",
+      "hi": "कोल्ड रूम डोर हीटर (फ्रेम हीटर) रोकता है:"
+    },
+    "options": {
+      "en": [
+        "Condenser fan icing in summer",
+        "Compressor oil thickening",
+        "Ice formation and gasket freezing at door frame",
+        "Food spoilage inside room"
+      ],
+      "hi": [
+        "गर्मियों में कंडेनसर पंखा बर्फ",
+        "कंप्रेसर तेल गाढ़ा होना",
+        "डोर फ्रेम पर बर्फ व गैसकेट जमना",
+        "कमरे अंदर भोजन खराब होना"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Frame heater keeps door seal area above freezing.",
+      "hi": "फ्रेम हीटर डोर सील क्षेत्र हिमांक से ऊपर रखता है।"
+    }
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 32,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Recovery machine is used to:",
+      "hi": "रिकवरी मशीन उपयोग होती है:"
+    },
+    "options": {
+      "en": [
+        "Charge oil into compressor",
+        "Clean condenser fins with air",
+        "Test insulation resistance",
+        "Remove refrigerant from system into recovery cylinder"
+      ],
+      "hi": [
+        "कंप्रेसर में तेल चार्ज करने के लिए",
+        "हवा से कंडेनसर फिन साफ करने के लिए",
+        "इन्सुलेशन प्रतिरोध जाँचने के लिए",
+        "सिस्टम से रेफ्रिजरेंट रिकवरी सिलिंडर में निकालने के लिए"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Recovery prevents venting refrigerant to atmosphere during service.",
+      "hi": "रिकवरी सर्विस दौरान रेफ्रिजरेंट वायुमंडल में छोड़ना रोकती है।"
+    }
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "A pipe of 3/4 inch nominal size is approximately:",
+      "hi": "3/4 इंच नाममात्र आकार पाइप लगभग होता है:"
+    },
+    "options": {
+      "en": [
+        "9.5 mm",
+        "12.7 mm",
+        "19 mm",
+        "25.4 mm"
+      ],
+      "hi": [
+        "9.5 mm",
+        "12.7 mm",
+        "19 mm",
+        "25.4 mm"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Refrigeration & AC Mechanic",
+      "en": "3/4 × 25.4 ≈ 19.05 mm.",
+      "hi": "3/4 इंच = 3/4 × 25.4 ≈ 19.05 mm।"
+    }
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "Condenser of car AC is located:",
+      "hi": "कार AC का कंडेनसर स्थित होता है:"
+    },
+    "options": {
+      "en": [
+        "In front of radiator for airflow",
+        "Under the fuel tank",
+        "Behind rear seat",
+        "Inside passenger cabin"
+      ],
+      "hi": [
+        "हवा प्रवाह हेतु रेडिएटर के सामने",
+        "ईंधन टंकी नीचे",
+        "पिछली सीट पीछे",
+        "यात्री केबिन अंदर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Front-mounted condenser gets ram air and fan airflow.",
+      "hi": "सामने लगा कंडेनसर रैम हवा व पंखा हवा पाता है।"
+    }
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "In a supermarket refrigeration, multiplex system uses:",
+      "hi": "सुपरमार्केट रेफ्रिजरेशन में मल्टीप्लेक्स सिस्टम उपयोग करता है:"
+    },
+    "options": {
+      "en": [
+        "Manual ice cooling",
+        "No condenser fan",
+        "Multiple compressors in parallel for many display cases",
+        "One capillary for all cases"
+      ],
+      "hi": [
+        "हस्तचालित बर्फ कूलिंग",
+        "कोई कंडेनसर पंखा नहीं",
+        "कई डिस्प्ले केस हेतु समानांतर कई कंप्रेसर",
+        "सभी केस हेतु एक कैपिलरी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Parallel rack compressors serve varying loads efficiently.",
+      "hi": "समानांतर रैक कंप्रेसर बदलते लोड दक्षता से संभालते हैं।"
+    }
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 36,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "In a refrigerator, heat rejected at condenser equals:",
+      "hi": "रेफ्रिजरेटर में कंडेनसर पर निकाली ऊष्मा बराबर होती है:"
+    },
+    "options": {
+      "en": [
+        "Refrigerating effect alone",
+        "Refrigerating effect plus work input",
+        "Refrigerating effect minus work input",
+        "Work input alone"
+      ],
+      "hi": [
+        "केवल रेफ्रिजरेटिंग प्रभाव",
+        "रेफ्रिजरेटिंग प्रभाव जमा कार्य इनपुट",
+        "रेफ्रिजरेटिंग प्रभाव ऋण कार्य इनपुट",
+        "केवल कार्य इनपुट"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "Energy balance: Q_condenser = Q_evaporator + W.",
+      "hi": "ऊर्जा संतुलन: Q_कंडेनसर = Q_इवैपोरेटर + W।"
+    }
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 37,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "A relay contact welding shut will cause compressor to:",
+      "hi": "रिले संपर्क वेल्ड होकर बंद रहने से कंप्रेसर:"
+    },
+    "options": {
+      "en": [
+        "Run continuously without cut-off",
+        "Never start",
+        "Consume zero current",
+        "Run in reverse"
+      ],
+      "hi": [
+        "बिना कट-ऑफ लगातार चलेगा",
+        "कभी स्टार्ट नहीं होगा",
+        "शून्य धारा लेगा",
+        "उल्टा चलेगा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Welded contacts keep supply connected bypassing thermostat control.",
+      "hi": "वेल्ड संपर्क थर्मोस्टैट नियंत्रण bypass कर आपूर्ति जोड़े रखते हैं।"
+    }
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 38,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "The unit of enthalpy in refrigeration calculations is:",
+      "hi": "रेफ्रिजरेशन गणना में एन्थैल्पी इकाई है:"
+    },
+    "options": {
+      "en": [
+        "kg/m3",
+        "°C/kg",
+        "kW/kg",
+        "kJ/kg"
+      ],
+      "hi": [
+        "kg/m3",
+        "°C/kg",
+        "kW/kg",
+        "kJ/kg"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "Specific enthalpy is energy per unit mass, kJ/kg.",
+      "hi": "विशिष्ट एन्थैल्पी प्रति इकाई द्रव्यमान ऊर्जा है, kJ/kg।"
+    }
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 39,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "Grille and diffuser difference is that diffuser:",
+      "hi": "ग्रिल व डिफ्यूज़र में अंतर है कि डिफ्यूज़र:"
+    },
+    "options": {
+      "en": [
+        "Only returns air to AHU",
+        "Filters air with HEPA media",
+        "Spreads supply air in multiple directions",
+        "Measures duct pressure"
+      ],
+      "hi": [
+        "केवल AHU को हवा लौटाता है",
+        "HEPA माध्यम से हवा फिल्टर करता है",
+        "सप्लाई हवा कई दिशाओं में फैलाता है",
+        "डक्ट दबाव मापता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Diffusers distribute supply air evenly; grilles often for return.",
+      "hi": "डिफ्यूज़र सप्लाई हवा समान फैलाते हैं; ग्रिल अक्सर रिटर्न हेतु होती हैं।"
+    }
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 40,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "In a refrigerator, the condenser is often placed at back to:",
+      "hi": "रेफ्रिजरेटर में कंडेनसर अक्सर पीछे रखा जाता है:"
+    },
+    "options": {
+      "en": [
+        "Store liquid refrigerant",
+        "Reject heat to ambient air by natural convection",
+        "Support compressor weight",
+        "Absorb heat from food"
+      ],
+      "hi": [
+        "तरल रेफ्रिजरेंट संग्रह करने के लिए",
+        "प्राकृतिक संवहन से परिवेश हवा को ऊष्मा देने के लिए",
+        "कंप्रेसर भार सहारा देने के लिए",
+        "भोजन से ऊष्मा लेने के लिए"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Back condenser coils dissipate heat to surrounding air.",
+      "hi": "पीछे कंडेनसर कॉइल आसपास हवा को ऊष्मा देती है।"
+    }
+  },
+  {
+    "id": 41,
+    "shiftQuestionNo": 41,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "Dimension line arrowheads should touch:",
+      "hi": "आयाम रेखा तीर सिरे छूने चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Extension lines at both ends",
+        "Centre line of object",
+        "Title block edge",
+        "Border line of sheet"
+      ],
+      "hi": [
+        "दोनों सिरों पर एक्सटेंशन रेखाएँ",
+        "वस्तु केंद्र रेखा",
+        "टाइटल ब्लॉक किनारा",
+        "शीट सीमा रेखा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+      "en": "Arrows span between extension lines marking measured extent.",
+      "hi": "तीर मापी सीमा दर्शाने एक्सटेंशन रेखाओं बीच फैलते हैं।"
+    }
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 42,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "A high-pressure cut-out switch stops compressor when:",
+      "hi": "उच्च-दबाव कट-आउट स्विच कंप्रेसर रोकता है जब:"
+    },
+    "options": {
+      "en": [
+        "Suction pressure is normal",
+        "Discharge pressure exceeds safe limit",
+        "Room reaches set temperature",
+        "Drain water level rises"
+      ],
+      "hi": [
+        "सक्शन दबाव सामान्य हो",
+        "डिस्चार्ज दबाव सुरक्षित सीमा से अधिक हो",
+        "कमरा सेट तापमान पर पहुँचे",
+        "ड्रेन पानी स्तर बढ़े"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "HP switch protects against dangerous condensing pressure.",
+      "hi": "HP स्विच खतरनाक कंडेनसिंग दबाव से रक्षा करता है।"
+    }
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 43,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Calculation & Science • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Calculation & Science",
+    "question": {
+      "en": "If 20% of a refrigerant charge of 5 kg leaks, leaked quantity is:",
+      "hi": "यदि 5 kg रेफ्रिजरेंट चार्ज का 20% रिसता है, रिसी मात्रा है:"
+    },
+    "options": {
+      "en": [
+        "1 kg",
+        "0.2 kg",
+        "2 kg",
+        "4 kg"
+      ],
+      "hi": [
+        "1 kg",
+        "0.2 kg",
+        "2 kg",
+        "4 kg"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Calculation & Science",
+      "keyConcept": "Workshop Calculation & Science • Refrigeration & AC Mechanic",
+      "en": "20% of 5 kg = 1 kg.",
+      "hi": "5 kg का 20% = 1 kg।"
+    }
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 44,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "Boiling point of a refrigerant decreases when pressure:",
+      "hi": "रेफ्रिजरेंट क्वथनांक घटता है जब दबाव:"
+    },
+    "options": {
+      "en": [
+        "Increases",
+        "Remains atmospheric always",
+        "Becomes absolute zero",
+        "Decreases"
+      ],
+      "hi": [
+        "बढ़ता है",
+        "हमेशा वायुमंडलीय रहता है",
+        "निरपेक्ष शून्य होता है",
+        "घटता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "Lower pressure lowers saturation/boiling temperature.",
+      "hi": "कम दबाव संतृप्ति/क्वथन तापमान घटाता है।"
+    }
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 45,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "Evaporator coil material commonly used in split AC is:",
+      "hi": "स्प्लिट AC में इवैपोरेटर कॉइल पदार्थ सामान्यतः होता है:"
+    },
+    "options": {
+      "en": [
+        "Plastic tube with paper fins",
+        "Lead tube with wooden fins",
+        "Copper tube with aluminium fins",
+        "Cast iron tube with steel fins"
+      ],
+      "hi": [
+        "कागज़ फिन सहित प्लास्टिक ट्यूब",
+        "लकड़ी फिन सहित सीसा ट्यूब",
+        "एल्युमीनियम फिन सहित कॉपर ट्यूब",
+        "स्टील फिन सहित कास्ट आयरन ट्यूब"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Copper-aluminium fin coil gives good conduction and light weight.",
+      "hi": "कॉपर-एल्युमीनियम फिन कॉइल अच्छा चालन व हल्का भार देती है।"
+    }
+  },
+  {
+    "id": 46,
+    "shiftQuestionNo": 46,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "A higher ISEER/star rating of an AC indicates:",
+      "hi": "AC की अधिक ISEER/स्टार रेटिंग दर्शाती है:"
+    },
+    "options": {
+      "en": [
+        "Lower cooling capacity",
+        "Better seasonal energy efficiency",
+        "Higher noise level",
+        "Larger refrigerant charge always"
+      ],
+      "hi": [
+        "कम कूलिंग क्षमता",
+        "बेहतर मौसमी ऊर्जा दक्षता",
+        "अधिक शोर स्तर",
+        "हमेशा अधिक रेफ्रिजरेंट चार्ज"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "ISEER measures seasonal efficiency; higher is more efficient.",
+      "hi": "ISEER मौसमी दक्षता मापता है; अधिक मतलब अधिक दक्ष।"
+    }
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 47,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A reamer is used after drilling to:",
+      "hi": "ड्रिलिंग बाद रीमर उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Cut sheet metal",
+        "Bend copper tube",
+        "Finish hole to accurate size and smoothness",
+        "Make thread in hole"
+      ],
+      "hi": [
+        "शीट मेटल काटने के लिए",
+        "कॉपर ट्यूब मोड़ने के लिए",
+        "छेद को सही आकार व चिकनाई तक फिनिश करने के लिए",
+        "छेद में थ्रेड बनाने के लिए"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Reaming enlarges drilled hole slightly to precise diameter.",
+      "hi": "रीमिंग ड्रिल छेद को थोड़ा बड़ा कर सटीक व्यास देती है।"
+    }
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 48,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Safety",
+    "question": {
+      "en": "Hot work permit system ensures before brazing/welding:",
+      "hi": "ब्रेज़िंग/वेल्डिंग पूर्व हॉट वर्क परमिट प्रणाली सुनिश्चित करती है:"
+    },
+    "options": {
+      "en": [
+        "Refrigerant venting allowed",
+        "Faster work without checks",
+        "No PPE needed",
+        "Area checked for flammables, extinguisher and watcher arranged"
+      ],
+      "hi": [
+        "रेफ्रिजरेंट छोड़ना अनुमत",
+        "बिना जाँच तेज़ कार्य",
+        "PPE आवश्यक नहीं",
+        "क्षेत्र ज्वलनशील जाँच, अग्निशामक व निगरानीकर्ता व्यवस्था"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Refrigeration & AC Mechanic",
+      "en": "Permit controls fire risk with checks and standby extinguisher.",
+      "hi": "परमिट जाँच व तैयार अग्निशामक सहित आग जोखिम नियंत्रित करता है।"
+    }
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 49,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "Freehand sketching is mainly used for:",
+      "hi": "मुक्तहस्त स्केचिंग मुख्यतः उपयोग होती है:"
+    },
+    "options": {
+      "en": [
+        "Final manufacturing drawing always",
+        "Replacing dimensioning",
+        "Printing title block",
+        "Quick communication of idea before detailed drawing"
+      ],
+      "hi": [
+        "हमेशा अंतिम निर्माण ड्रॉइंग",
+        "आयामीकरण प्रतिस्थापन",
+        "टाइटल ब्लॉक छपाई",
+        "विस्तृत ड्रॉइंग पूर्व विचार का शीघ्र संचार"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+      "en": "Sketches convey concepts quickly without instruments.",
+      "hi": "स्केच बिना उपकरण विचार शीघ्र व्यक्त करते हैं।"
+    }
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 50,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "Chilled water system cools air by circulating:",
+      "hi": "चिल्ड वाटर सिस्टम हवा ठंडी करता है घुमाकर:"
+    },
+    "options": {
+      "en": [
+        "Cold water through cooling coils in AHU/FCU",
+        "Refrigerant directly in every room coil only",
+        "Brine through condenser tubes",
+        "Hot water in winter mode only"
+      ],
+      "hi": [
+        "AHU/FCU कूलिंग कॉइल में ठंडा पानी",
+        "केवल हर कमरा कॉइल में सीधे रेफ्रिजरेंट",
+        "कंडेनसर ट्यूब में ब्राइन",
+        "केवल सर्दी मोड में गर्म पानी"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Chiller produces chilled water distributed to air handling coils.",
+      "hi": "चिलर ठंडा पानी बनाकर एयर हैंडलिंग कॉइल तक भेजता है।"
+    }
+  },
+  {
+    "id": 51,
+    "shiftQuestionNo": 51,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Fundamentals • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Fundamentals",
+    "question": {
+      "en": "Entropy is a measure of:",
+      "hi": "एन्ट्रॉपी माप है:"
+    },
+    "options": {
+      "en": [
+        "Pressure energy only",
+        "Heat content only",
+        "Mass flow rate",
+        "Disorder/randomness of a system"
+      ],
+      "hi": [
+        "केवल दबाव ऊर्जा का",
+        "केवल ऊष्मा सामग्री का",
+        "द्रव्यमान प्रवाह दर का",
+        "सिस्टम की अव्यवस्था/यादृच्छिकता का"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Refrigeration Fundamentals",
+      "keyConcept": "Refrigeration Fundamentals • Refrigeration & AC Mechanic",
+      "en": "Entropy indicates degree of disorder; reversible adiabatic is isentropic.",
+      "hi": "एन्ट्रॉपी अव्यवस्था दर्शाती है; उत्क्रमणीय रुद्धोष्म आइसएन्ट्रॉपिक होता है।"
+    }
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 52,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "A solenoid valve in liquid line is used for:",
+      "hi": "लिक्विड लाइन में सोलनॉइड वाल्व उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Measuring refrigerant temperature",
+        "Increasing compressor speed",
+        "Automatic on-off control of refrigerant flow",
+        "Filtering moisture from refrigerant"
+      ],
+      "hi": [
+        "रेफ्रिजरेंट तापमान मापन",
+        "कंप्रेसर गति बढ़ाना",
+        "रेफ्रिजरेंट प्रवाह का स्वतः ऑन-ऑफ नियंत्रण",
+        "रेफ्रिजरेंट से नमी फिल्टर करना"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Electrically operated valve opens/closes with thermostat/controller signal.",
+      "hi": "विद्युत चालित वाल्व थर्मोस्टैट/कंट्रोलर संकेत से खुलता-बंद होता है।"
+    }
+  },
+  {
+    "id": 53,
+    "shiftQuestionNo": 53,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A spring bender/tube bender lever type gives bend with:",
+      "hi": "स्प्रिंग/लीवर ट्यूब बेंडर मोड़ देता है:"
+    },
+    "options": {
+      "en": [
+        "Sharp kink at bend point",
+        "Smooth radius without flattening tube",
+        "Threaded end automatically",
+        "Flared end automatically"
+      ],
+      "hi": [
+        "मोड़ बिंदु पर तेज़ किंक सहित",
+        "ट्यूब चपटा किए बिना चिकनी त्रिज्या सहित",
+        "स्वतः थ्रेड सिरा सहित",
+        "स्वतः फ्लेयर सिरा सहित"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Former supports tube producing uniform bend radius.",
+      "hi": "फॉर्मर ट्यूब सहारा देकर समान मोड़ त्रिज्या देता है।"
+    }
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 54,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "A pop rivet joint in duct fabrication is made using:",
+      "hi": "डक्ट निर्माण में पॉप रिवेट जोड़ बनाया जाता है:"
+    },
+    "options": {
+      "en": [
+        "Soldering iron only",
+        "Rivet gun pulling mandrel to form blind head",
+        "Brazing torch and filler rod",
+        "Flare nut and union"
+      ],
+      "hi": [
+        "केवल सोल्डरिंग आयरन से",
+        "रिवेट गन मैंड्रेल खींचकर ब्लाइंड हेड बनाकर",
+        "ब्रेज़िंग टॉर्च व फिलर रॉड से",
+        "फ्लेयर नट व यूनियन से"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Blind rivet joins sheets from one side.",
+      "hi": "ब्लाइंड रिवेट एक ओर से शीट जोड़ता है।"
+    }
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 55,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "A plate heat exchanger is preferred because it gives:",
+      "hi": "प्लेट हीट एक्सचेंजर पसंद है क्योंकि यह देता है:"
+    },
+    "options": {
+      "en": [
+        "Very low efficiency always",
+        "No gasket requirement ever",
+        "High heat transfer in compact size",
+        "Large refrigerant charge need"
+      ],
+      "hi": [
+        "हमेशा बहुत कम दक्षता",
+        "कभी गैसकेट आवश्यकता नहीं",
+        "छोटे आकार में अधिक ऊष्मा स्थानांतरण",
+        "अधिक रेफ्रिजरेंट चार्ज आवश्यकता"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Corrugated plates create turbulence and large surface area compactly.",
+      "hi": "नालीदार प्लेट छोटे आकार में विक्षोभ व बड़ा सतह क्षेत्र देती हैं।"
+    }
+  },
+  {
+    "id": 56,
+    "shiftQuestionNo": 56,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "Float valve in a flooded system maintains:",
+      "hi": "फ्लडेड सिस्टम में फ्लोट वाल्व बनाए रखता है:"
+    },
+    "options": {
+      "en": [
+        "Liquid level in evaporator/accumulator",
+        "Condenser fan speed",
+        "Superheat at compressor suction",
+        "Oil level in crankcase only"
+      ],
+      "hi": [
+        "इवैपोरेटर/एक्यूमुलेटर तरल स्तर",
+        "कंडेनसर पंखा गति",
+        "कंप्रेसर सक्शन सुपरहीट",
+        "केवल क्रैंककेस तेल स्तर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Float opens/closes feed to hold liquid level constant.",
+      "hi": "फ्लोट तरल स्तर स्थिर रखने फीड खोलता-बंद करता है।"
+    }
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 57,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "In a package AC unit, all components are housed:",
+      "hi": "पैकेज AC यूनिट में सभी भाग रखे होते हैं:"
+    },
+    "options": {
+      "en": [
+        "In separate indoor and outdoor units only",
+        "Inside the duct itself",
+        "In a single cabinet",
+        "Underground in a pit"
+      ],
+      "hi": [
+        "केवल अलग इंडोर व आउटडोर यूनिट में",
+        "स्वयं डक्ट अंदर",
+        "एक ही कैबिनेट में",
+        "भूमिगत गड्ढे में"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Package unit contains compressor, coils and fans in one casing.",
+      "hi": "पैकेज यूनिट में कंप्रेसर, कॉइल व पंखे एक केसिंग में होते हैं।"
+    }
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 58,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Torque wrench is used while tightening flare nut to:",
+      "hi": "फ्लेयर नट कसते समय टॉर्क रिंच उपयोग होता है:"
+    },
+    "options": {
+      "en": [
+        "Apply correct tightening force without cracking flare",
+        "Heat the joint uniformly",
+        "Measure refrigerant pressure",
+        "Cut tube to length"
+      ],
+      "hi": [
+        "फ्लेयर तोड़े बिना सही कसाव बल लगाने के लिए",
+        "जोड़ समान गर्म करने के लिए",
+        "रेफ्रिजरेंट दबाव मापने के लिए",
+        "ट्यूब लंबाई काटने के लिए"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Correct torque seals flare without splitting copper.",
+      "hi": "सही टॉर्क कॉपर तोड़े बिना फ्लेयर सील करता है।"
+    }
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 59,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "A muffler in discharge line reduces:",
+      "hi": "डिस्चार्ज लाइन में मफलर घटाता है:"
+    },
+    "options": {
+      "en": [
+        "Suction superheat",
+        "Refrigerant charge quantity",
+        "Oil viscosity",
+        "Pulsation noise from compressor"
+      ],
+      "hi": [
+        "सक्शन सुपरहीट",
+        "रेफ्रिजरेंट चार्ज मात्रा",
+        "तेल श्यानता",
+        "कंप्रेसर से स्पंदन शोर"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Discharge muffler dampens pressure pulsations and noise.",
+      "hi": "डिस्चार्ज मफलर दबाव स्पंदन व शोर घटाता है।"
+    }
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Compressors & Refrigerants • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Compressors & Refrigerants",
+    "question": {
+      "en": "A centrifugal compressor is suitable for:",
+      "hi": "अपकेंद्री कंप्रेसर उपयुक्त है:"
+    },
+    "options": {
+      "en": [
+        "Domestic refrigerator",
+        "Large capacity chilling plants",
+        "Small window AC",
+        "Car AC only"
+      ],
+      "hi": [
+        "घरेलू रेफ्रिजरेटर हेतु",
+        "बड़ी क्षमता चिलिंग प्लांट हेतु",
+        "छोटे विंडो AC हेतु",
+        "केवल कार AC हेतु"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Compressors & Refrigerants",
+      "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+      "en": "Centrifugal machines handle large volume flow in big chillers.",
+      "hi": "अपकेंद्री मशीन बड़े चिलर में अधिक आयतन प्रवाह संभालती है।"
+    }
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "A diode in electronic control board allows current to flow:",
+      "hi": "इलेक्ट्रॉनिक कंट्रोल बोर्ड में डायोड धारा बहने देता है:"
+    },
+    "options": {
+      "en": [
+        "Only in vacuum",
+        "Only when heated",
+        "In one direction only",
+        "In both directions equally"
+      ],
+      "hi": [
+        "केवल वैक्यूम में",
+        "केवल गर्म होने पर",
+        "केवल एक दिशा में",
+        "दोनों दिशाओं में समान"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Diode is unidirectional device used for rectification/protection.",
+      "hi": "डायोड एकदिशीय उपकरण है, रेक्टिफिकेशन/सुरक्षा हेतु उपयोग होता है।"
+    }
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 62,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "A bottle cooler with glass top (chest type) loses most cold air when:",
+      "hi": "काँच टॉप वाला बोतल कूलर (चेस्ट प्रकार) सबसे अधिक ठंडी हवा खोता है जब:"
+    },
+    "options": {
+      "en": [
+        "Bottles are fully loaded",
+        "Compressor is running",
+        "Condenser is clean",
+        "Sliding glass is left open"
+      ],
+      "hi": [
+        "बोतलें पूरी भरी होती हैं",
+        "कंप्रेसर चल रहा होता है",
+        "कंडेनसर साफ होता है",
+        "स्लाइडिंग काँच खुला छोड़ दिया जाता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Open top allows cold air escape and warm air entry.",
+      "hi": "खुला टॉप ठंडी हवा निकलने व गर्म हवा प्रवेश देता है।"
+    }
+  },
+  {
+    "id": 63,
+    "shiftQuestionNo": 63,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "Defrost timer in frost-free fridge switches between:",
+      "hi": "फ्रॉस्ट-फ्री फ्रिज में डीफ्रॉस्ट टाइमर बदलता है बीच:"
+    },
+    "options": {
+      "en": [
+        "Charging and evacuation",
+        "Star and delta connection",
+        "Summer and winter mode",
+        "Cooling mode and defrost heater mode"
+      ],
+      "hi": [
+        "चार्जिंग व इवैक्यूएशन",
+        "स्टार व डेल्टा कनेक्शन",
+        "गर्मी व सर्दी मोड",
+        "कूलिंग मोड व डीफ्रॉस्ट हीटर मोड"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Timer periodically stops compressor and energises defrost heater.",
+      "hi": "टाइमर समय-समय पर कंप्रेसर रोककर डीफ्रॉस्ट हीटर चालू करता है।"
+    }
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 64,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Air Conditioning Systems • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Air Conditioning Systems",
+    "question": {
+      "en": "Humidification in winter air conditioning is done to:",
+      "hi": "सर्दियों के एयर कंडीशनिंग में ह्यूमिडिफिकेशन किया जाता है:"
+    },
+    "options": {
+      "en": [
+        "Remove moisture from air",
+        "Increase refrigerant pressure",
+        "Add moisture to dry heated air",
+        "Cool air below dew point"
+      ],
+      "hi": [
+        "हवा से नमी हटाने के लिए",
+        "रेफ्रिजरेंट दबाव बढ़ाने के लिए",
+        "शुष्क गर्म हवा में नमी जोड़ने के लिए",
+        "हवा ड्यू पॉइंट से नीचे ठंडी करने के लिए"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Air Conditioning Systems",
+      "keyConcept": "Air Conditioning Systems • Refrigeration & AC Mechanic",
+      "en": "Heating lowers relative humidity; humidifier restores comfort moisture.",
+      "hi": "गर्म करने से आपेक्षिक आर्द्रता घटती है; ह्यूमिडिफायर आरामदायक नमी लौटाता है।"
+    }
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 65,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Safety",
+    "question": {
+      "en": "First aid for electric shock victim first step is:",
+      "hi": "बिजली झटका पीड़ित हेतु प्राथमिक उपचार पहला कदम है:"
+    },
+    "options": {
+      "en": [
+        "Give hot tea immediately",
+        "Switch off supply / separate victim with non-conducting material",
+        "Pour water on victim",
+        "Touch victim directly to pull away"
+      ],
+      "hi": [
+        "तुरंत गर्म चाय देना",
+        "आपूर्ति बंद करना / अचालक पदार्थ से पीड़ित अलग करना",
+        "पीड़ित पर पानी डालना",
+        "पीड़ित सीधे छूकर खींचना"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Refrigeration & AC Mechanic",
+      "en": "Isolate supply before touching victim to avoid rescuer shock.",
+      "hi": "पीड़ित छूने पूर्व आपूर्ति अलग करें ताकि बचावकर्ता को झटका न लगे।"
+    }
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 66,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Electrical Controls & Basic Electricity • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Electrical Controls & Basic Electricity",
+    "question": {
+      "en": "A fuse wire melts due to:",
+      "hi": "फ्यूज़ तार पिघलता है कारण:"
+    },
+    "options": {
+      "en": [
+        "Magnetic field of earth",
+        "Cold temperature",
+        "Refrigerant pressure",
+        "Heating effect of excess current"
+      ],
+      "hi": [
+        "पृथ्वी चुंबकीय क्षेत्र से",
+        "ठंडे तापमान से",
+        "रेफ्रिजरेंट दबाव से",
+        "अधिक धारा के ऊष्मीय प्रभाव से"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Electrical Controls & Basic Electricity",
+      "keyConcept": "Electrical Controls & Basic Electricity • Refrigeration & AC Mechanic",
+      "en": "Fuse element heats and melts under overcurrent, opening circuit.",
+      "hi": "फ्यूज़ तत्व अधिक धारा में गर्म होकर पिघलता व परिपथ खोलता है।"
+    }
+  },
+  {
+    "id": 67,
+    "shiftQuestionNo": 67,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Workshop Tools & Practice • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Workshop Tools & Practice",
+    "question": {
+      "en": "Tin snips are used for cutting:",
+      "hi": "टिन स्निप उपयोग होती हैं काटने के लिए:"
+    },
+    "options": {
+      "en": [
+        "Electrical cable insulation only",
+        "Steel rod",
+        "Copper tube",
+        "Sheet metal"
+      ],
+      "hi": [
+        "केवल विद्युत केबल इन्सुलेशन",
+        "स्टील रॉड",
+        "कॉपर ट्यूब",
+        "शीट मेटल"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Workshop Tools & Practice",
+      "keyConcept": "Workshop Tools & Practice • Refrigeration & AC Mechanic",
+      "en": "Snips shear thin sheet for duct/cabinet work.",
+      "hi": "स्निप डक्ट/कैबिनेट कार्य हेतु पतली शीट काटती हैं।"
+    }
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 68,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "Condenser approach temperature means difference between:",
+      "hi": "कंडेनसर अप्रोच तापमान अर्थ है अंतर बीच:"
+    },
+    "options": {
+      "en": [
+        "Room and outdoor temperature",
+        "Condensing temperature and entering cooling medium temperature",
+        "Liquid and vapour density",
+        "Suction and discharge temperature"
+      ],
+      "hi": [
+        "कमरा व बाहरी तापमान",
+        "कंडेनसिंग तापमान व प्रवेश शीतलन माध्यम तापमान",
+        "तरल व वाष्प घनत्व",
+        "सक्शन व डिस्चार्ज तापमान"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Approach indicates condenser heat-transfer effectiveness.",
+      "hi": "अप्रोच कंडेनसर ऊष्मा-स्थानांतरण प्रभावशीलता दर्शाता है।"
+    }
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 69,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "In orthographic projection, front view shows mainly:",
+      "hi": "ऑर्थोग्राफिक प्रक्षेपण में अग्र दृश्य मुख्यतः दिखाता है:"
+    },
+    "options": {
+      "en": [
+        "Length and height of object",
+        "Width and height only",
+        "Length and width only",
+        "True shape of inclined surface always"
+      ],
+      "hi": [
+        "वस्तु लंबाई व ऊँचाई",
+        "केवल चौड़ाई व ऊँचाई",
+        "केवल लंबाई व चौड़ाई",
+        "हमेशा झुकी सतह वास्तविक आकार"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+      "en": "Front view projects length × height; top view length × width.",
+      "hi": "अग्र दृश्य लंबाई × ऊँचाई; शीर्ष दृश्य लंबाई × चौड़ाई प्रक्षेपित करता है।"
+    }
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 70,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Safety • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Safety",
+    "question": {
+      "en": "Ladder safety while servicing outdoor unit requires:",
+      "hi": "आउटडोर यूनिट सर्विस दौरान सीढ़ी सुरक्षा चाहिए:"
+    },
+    "options": {
+      "en": [
+        "Ladder on firm level ground at correct angle, tied/secured",
+        "Standing on topmost rung",
+        "Ladder on oily floor loosely",
+        "Carrying compressor while climbing"
+      ],
+      "hi": [
+        "सही कोण पर दृढ़ समतल भूमि पर बंधी/सुरक्षित सीढ़ी",
+        "सबसे ऊपरी डंडे पर खड़ा होना",
+        "तेलीय फर्श पर ढीली सीढ़ी",
+        "चढ़ते समय कंप्रेसर ले जाना"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Safety",
+      "keyConcept": "Safety • Refrigeration & AC Mechanic",
+      "en": "Stable secured ladder and three-point contact prevent falls.",
+      "hi": "स्थिर सुरक्षित सीढ़ी व तीन-बिंदु संपर्क गिरना रोकते हैं।"
+    }
+  },
+  {
+    "id": 71,
+    "shiftQuestionNo": 71,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "The crisper box in refrigerator maintains:",
+      "hi": "रेफ्रिजरेटर में क्रिस्पर बॉक्स बनाए रखता है:"
+    },
+    "options": {
+      "en": [
+        "Vacuum for storage",
+        "Dry air for bottles",
+        "Freezing temperature for meat",
+        "Higher humidity for vegetables"
+      ],
+      "hi": [
+        "भंडारण हेतु वैक्यूम",
+        "बोतलों हेतु शुष्क हवा",
+        "मांस हेतु जमाव तापमान",
+        "सब्ज़ियों हेतु अधिक आर्द्रता"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Crisper retains moisture keeping vegetables fresh.",
+      "hi": "क्रिस्पर नमी रखकर सब्ज़ियाँ ताज़ा रखता है।"
+    }
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 72,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Compressors & Refrigerants • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Compressors & Refrigerants",
+    "question": {
+      "en": "R-290 refrigerant is:",
+      "hi": "R-290 रेफ्रिजरेंट है:"
+    },
+    "options": {
+      "en": [
+        "Ammonia, toxic",
+        "Carbon dioxide, high pressure",
+        "R-134a substitute non-flammable",
+        "Propane, highly flammable (A3)"
+      ],
+      "hi": [
+        "अमोनिया, विषैला",
+        "कार्बन डाइऑक्साइड, उच्च दबाव",
+        "R-134a प्रतिस्थापन अज्वलनशील",
+        "प्रोपेन, अत्यधिक ज्वलनशील (A3)"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Compressors & Refrigerants",
+      "keyConcept": "Compressors & Refrigerants • Refrigeration & AC Mechanic",
+      "en": "R-290 propane is A3 flammable hydrocarbon refrigerant.",
+      "hi": "R-290 प्रोपेन A3 ज्वलनशील हाइड्रोकार्बन रेफ्रिजरेंट है।"
+    }
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 73,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Condensers, Evaporators & Expansion Devices • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Condensers, Evaporators & Expansion Devices",
+    "question": {
+      "en": "Capillary tube length increase (same bore) will generally:",
+      "hi": "कैपिलरी ट्यूब लंबाई वृद्धि (समान छिद्र) सामान्यतः:"
+    },
+    "options": {
+      "en": [
+        "Reduce refrigerant flow rate",
+        "Increase condenser airflow",
+        "Stop compressor starting",
+        "Increase refrigerant flow rate"
+      ],
+      "hi": [
+        "रेफ्रिजरेंट प्रवाह दर घटाएगी",
+        "कंडेनसर हवा प्रवाह बढ़ाएगी",
+        "कंप्रेसर स्टार्ट रोकेगी",
+        "रेफ्रिजरेंट प्रवाह दर बढ़ाएगी"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Condensers, Evaporators & Expansion Devices",
+      "keyConcept": "Condensers, Evaporators & Expansion Devices • Refrigeration & AC Mechanic",
+      "en": "Longer restriction gives more pressure drop and less flow.",
+      "hi": "लंबा प्रतिबंध अधिक दबाव गिरावट व कम प्रवाह देता है।"
+    }
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 74,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Refrigeration Applications • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Refrigeration Applications",
+    "question": {
+      "en": "A refrigerator placed tight against wall with no clearance will:",
+      "hi": "दीवार से सटाकर बिना जगह रखा रेफ्रिजरेटर:"
+    },
+    "options": {
+      "en": [
+        "Overheat condenser and consume more power",
+        "Defrost automatically better",
+        "Cool faster with less power",
+        "Make less noise always"
+      ],
+      "hi": [
+        "कंडेनसर गर्म करेगा व अधिक बिजली लेगा",
+        "स्वतः बेहतर डीफ्रॉस्ट करेगा",
+        "कम बिजली से तेज़ ठंडा करेगा",
+        "हमेशा कम आवाज़ करेगा"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Refrigeration Applications",
+      "keyConcept": "Refrigeration Applications • Refrigeration & AC Mechanic",
+      "en": "Blocked airflow raises condensing temperature and energy use.",
+      "hi": "रुकी हवा कंडेनसिंग तापमान व ऊर्जा खपत बढ़ाती है।"
+    }
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 75,
+    "section": "Part B: Refrigeration & AC Mechanic",
+    "subject": "Refrigeration & AC Mechanic",
+    "topic": "Engineering Drawing • ALP CBT-2 Part B Mock Test 03",
+    "chapter": "Engineering Drawing",
+    "question": {
+      "en": "A phantom line indicates:",
+      "hi": "फैंटम रेखा दर्शाती है:"
+    },
+    "options": {
+      "en": [
+        "Alternate position or adjacent part outline",
+        "Hidden edge of hole",
+        "Cutting plane location",
+        "Centre axis of shaft"
+      ],
+      "hi": [
+        "वैकल्पिक स्थिति या आसन्न भाग रूपरेखा",
+        "छेद छिपा किनारा",
+        "काट तल स्थिति",
+        "शाफ्ट केंद्र अक्ष"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Engineering Drawing",
+      "keyConcept": "Engineering Drawing • Refrigeration & AC Mechanic",
+      "en": "Long dash-double short dash phantom lines show alternate/adjacent positions.",
+      "hi": "लंबी डैश-दोहरी छोटी डैश फैंटम रेखाएँ वैकल्पिक/आसन्न स्थिति दिखाती हैं।"
+    }
+  }
+]
