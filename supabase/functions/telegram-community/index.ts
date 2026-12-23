@@ -401,7 +401,7 @@ async function handleAiAsk(opts: {
         text:
           `⏳ Aaj ke Telegram AI limits poore ho gaye!\n` +
           `👑 Website par Unlimited Cached PYQs + 50/day AI paane ke liye dekhein:\n` +
-          `👉 <a href="${SITE_URL}/pricing?utm_source=tg_limit">RailwayPrep Pass Pro (₹39) / Maha VIP (₹129)</a>`,
+          `👉 <a href="${SITE_URL}/pricing?utm_source=tg_limit">RailwayPrep Pass Pro (₹49) / Maha VIP (₹129)</a>`,
       });
       return;
     }

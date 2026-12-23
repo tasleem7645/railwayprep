@@ -8,8 +8,8 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; minPayableInr: number; description: string }> = {
   pass_pro_annual: {
     amountInr: 99,
-    maxDiscountInr: 70,
-    minPayableInr: 29,
+    maxDiscountInr: 50,
+    minPayableInr: 49,
     description: 'RailwayPrep Pass Pro (1 Year + 6 Months Free · 547 Days)',
   },
   maha_pack_vip: {
@@ -22,15 +22,18 @@ const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; 
   // never be sold as a separate plan again.
 };
 
-const COUPON_DISCOUNTS_INR: Record<string, number> = {
-  NY49: 50,
-  NY50: 50,
-  RAIL10: 10,
-  ALP20: 10,
-  EXAM10: 10,
-  PARA10: 10,
-  GIFT10: 10,
-  MAHA20: 20,
+// Manual checkout coupons. NY49/NY50 were removed on 2026-12-23: a manual
+// Rs50 code let the student pay Rs49 while keeping the whole Rs40 Study
+// Wallet (double benefit) and leaked onto Maha Pack (Rs149 -> Rs59 with
+// wallet). The Rs49 offer now always uses the wallet first, then the
+// automatic gift fills the rest. MAHA20 is locked to the Maha Pack plan.
+const COUPON_DISCOUNTS_INR: Record<string, { discountInr: number; planKey?: string }> = {
+  RAIL10: { discountInr: 10 },
+  ALP20: { discountInr: 10 },
+  EXAM10: { discountInr: 10 },
+  PARA10: { discountInr: 10 },
+  GIFT10: { discountInr: 10 },
+  MAHA20: { discountInr: 20, planKey: 'maha_pack_vip' },
 };
 
 Deno.serve(async (req) => {
@@ -146,56 +149,31 @@ Deno.serve(async (req) => {
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     let walletBalance = 0;
-    let referralCount = 0;
     if (plan.maxDiscountInr > 0) {
       const { data: profRow } = await adminClient
         .from('profiles')
-        .select('wallet_balance_inr, referral_count')
+        .select('wallet_balance_inr')
         .eq('id', user.id)
         .maybeSingle();
       walletBalance = Math.max(0, Number(profRow?.wallet_balance_inr || 0));
-      referralCount = Math.max(0, Number(profRow?.referral_count || 0));
     }
 
-    const rawCouponDiscount = plan.maxDiscountInr > 0 ? (COUPON_DISCOUNTS_INR[rawCoupon] || 0) : 0;
+    const couponRule = COUPON_DISCOUNTS_INR[rawCoupon];
+    const rawCouponDiscount = plan.maxDiscountInr > 0 && couponRule
+      && (!couponRule.planKey || couponRule.planKey === planKey)
+      ? couponRule.discountInr
+      : 0;
 
-    // Pending pass-duration entitlement (prize add-on): minimum Rs49 actual
-    // payment is a condition of the extra duration, referral tier cannot
-    // take payable below Rs49 for these students.
-    let hasPendingEntitlement = false;
-    if (planKey === 'pass_pro_annual') {
-      const { data: entRow } = await adminClient
-        .from('pass_duration_entitlements')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('status', 'pending')
-        .limit(1)
-        .maybeSingle();
-      hasPendingEntitlement = Boolean(entRow);
-    }
-
-    let tierMinPayable = plan.minPayableInr;
-    let tierMaxDiscount = plan.maxDiscountInr;
-    let maxWalletRedeem = plan.maxDiscountInr;
-    if (planKey === 'pass_pro_annual' && hasPendingEntitlement) {
-      tierMinPayable = 49;
-      tierMaxDiscount = Math.max(0, plan.amountInr - 49);
-      maxWalletRedeem = Math.min(40, tierMaxDiscount);
-    } else if (planKey === 'pass_pro_annual') {
-      if (referralCount >= 2) {
-        tierMinPayable = 29;
-        tierMaxDiscount = Math.max(0, plan.amountInr - 29);
-        maxWalletRedeem = tierMaxDiscount;
-      } else if (referralCount === 1) {
-        tierMinPayable = 39;
-        tierMaxDiscount = Math.max(0, plan.amountInr - 39);
-        maxWalletRedeem = tierMaxDiscount;
-      } else {
-        tierMinPayable = 49;
-        tierMaxDiscount = Math.max(0, plan.amountInr - 49);
-        maxWalletRedeem = Math.min(40, tierMaxDiscount);
-      }
-    }
+    // Flat checkout rule for everyone (2026-12-23): Pass Pro pays Rs49
+    // (Rs99 - Rs40 wallet - Rs10 auto gift), Maha Pack floor Rs49. There
+    // is no referral price tier: a friend buying Rs49+ earns the referrer
+    // a Rs40 referral credit redeemable for a free 3-month Pass, and the
+    // Rs49 floor also keeps pending duration entitlements valid.
+    const tierMinPayable = plan.minPayableInr;
+    const tierMaxDiscount = plan.maxDiscountInr;
+    const maxWalletRedeem = planKey === 'pass_pro_annual'
+      ? Math.min(40, tierMaxDiscount)
+      : tierMaxDiscount;
 
     const couponApplied = Math.min(rawCouponDiscount, tierMaxDiscount);
     const remainingDiscountHeadroom = Math.max(0, tierMaxDiscount - couponApplied);
@@ -206,7 +184,7 @@ Deno.serve(async (req) => {
       planKey === 'pass_pro_annual'
         ? (useWallet
             ? Number(Math.max(0, tierMaxDiscount - couponApplied - walletUsedInr).toFixed(2))
-            : ((referralCount <= 0 || hasPendingEntitlement) && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
+            : (couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
         : 0;
     const totalDiscount = Math.min(tierMaxDiscount, couponApplied + autoCouponInr + walletUsedInr);
     const effectiveInr = Math.max(tierMinPayable, Number((plan.amountInr - totalDiscount).toFixed(2)));
@@ -245,7 +223,7 @@ Deno.serve(async (req) => {
 
     const noteParts = [];
     if (couponApplied > 0) noteParts.push(`Coupon: ${rawCoupon} (-₹${couponApplied})`);
-    if (autoCouponInr > 0) noteParts.push(`NewYear Auto NY49 (-₹${autoCouponInr})`);
+    if (autoCouponInr > 0) noteParts.push(`Auto Offer (-₹${autoCouponInr})`);
     if (walletUsedInr > 0) noteParts.push(`Wallet: -₹${walletUsedInr}`);
 
     const { error: insertErr } = await adminClient.from('pass_pro_payments').insert({

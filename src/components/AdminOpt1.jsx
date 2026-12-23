@@ -558,13 +558,14 @@ export function CouponControlScreen({ setMsg, onOpen }) {
       <section className={`${cardCls} p-4 sm:p-5 space-y-3`} aria-label="Hard-coded checkout coupons">
         <h3 className={`${titleCls} inline-flex items-center gap-2`}><Gift className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />Checkout Codes in Code (read-only)</h3>
         <p className={subCls}>
-          These codes live in the site config, not the database — expiry, one-time use and plan restriction do not apply to them yet.
-          In particular a Maha Pack code can currently be tried on Pass Pro checkout; moving these into the database is the pending fix.
+          These codes live in the site config, not the database — expiry and one-time use do not apply to them yet.
+          Plan lock is enforced in checkout: MAHA20 works only on Maha Pack VIP, and the old NY49/NY50 codes were removed
+          so the ₹40 Study Wallet is always used for the ₹49 offer.
         </p>
         <div className="flex flex-wrap gap-2">
           {hardcoded.map((c) => (
             <span key={c.code} className="rounded-xl border border-[#EEF2F6] dark:border-[#252B3B] px-3 py-2 text-[12.5px] font-bold text-[#111827] dark:text-[#F8FAFC]">
-              {c.code} <span className="text-[#64748B] dark:text-[#94A3B8]">· ₹{c.discountInr} off{c.active === false ? ' · off' : ''}</span>
+              {c.code} <span className="text-[#64748B] dark:text-[#94A3B8]">· ₹{c.discountInr} off{c.planKey === 'maha_pack_vip' ? ' · Maha Pack only' : ''}{c.active === false ? ' · off' : ''}</span>
             </span>
           ))}
         </div>

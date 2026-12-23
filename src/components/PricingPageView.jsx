@@ -81,7 +81,7 @@ export default function PricingPageView({
   const calcQuote = useMemo(() => {
     const base = calcPlanKey === 'maha_pack_vip' ? mahaPrice : annualPrice;
     // Same inputs as the /pass-pro checkout quote, including the auto
-    // checkout offer and referral tier, so the estimate matches the
+    // checkout offer, so the estimate matches the
     // payable there (Pass Pro: base ₹99 -> pay ₹49, not ₹59).
     return computeWalletCheckoutQuote({
       planKey: calcPlanKey,
@@ -89,10 +89,9 @@ export default function PricingPageView({
       walletBalance: actualWallet,
       couponDiscountInr: calcPlanKey === 'maha_pack_vip' && applyRail10 ? 10 : 0,
       useWallet: applyWallet,
-      referralCount: Number(profile?.referral_count || 0),
       autoCheckoutOffer: calcPlanKey === 'pass_pro_annual',
     });
-  }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet, profile?.referral_count]);
+  }, [calcPlanKey, annualPrice, mahaPrice, actualWallet, applyRail10, applyWallet]);
 
   const faqs = useMemo(
     () => pricingFaqs(annualPrice, annualValidity, referral.requiredCount, referral.maxSeats),

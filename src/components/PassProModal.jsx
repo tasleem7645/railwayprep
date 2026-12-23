@@ -205,7 +205,7 @@ export default function PassProModal({
         : Number(appliedCoupon.discountInr || 0);
       return { valid: true, code: appliedCoupon.code, discountInr: disc };
     }
-    return resolvePassProCoupon(appliedCoupon.code, activePlan.price);
+    return resolvePassProCoupon(appliedCoupon.code, activePlan.price, activePlan.key);
   }, [activePlan.key, activePlan.price, appliedCoupon]);
   const checkoutQuote = computeWalletCheckoutQuote({
     planKey: activePlan.key,
@@ -213,7 +213,6 @@ export default function PassProModal({
     walletBalance,
     couponDiscountInr: couponRes.discountInr || 0,
     useWallet: Boolean(useWallet),
-    referralCount: Number(profile?.referral_count || 0),
     autoCheckoutOffer: activeTab === 'paid',
     minPayableFloorInr: entitlementMonths ? 49 : 0,
   });
@@ -276,7 +275,7 @@ export default function PassProModal({
     }
     const codeToCheck = typeof rawCode === 'string' ? rawCode : couponInput;
     if (typeof rawCode === 'string') setCouponInput(rawCode);
-    const res = resolvePassProCoupon(codeToCheck, activePlan.price);
+    const res = resolvePassProCoupon(codeToCheck, activePlan.price, activePlan.key);
     if (res.valid) {
       setAppliedCoupon(res);
       setAbandonedCheckout(false);
@@ -744,7 +743,7 @@ export default function PassProModal({
               <div className="text-[13px] font-black text-white truncate">RailwayPrep Pass Pro</div>
               <div className="text-[10.5px] font-bold text-[#FDBA74] truncate">
                 {campaignActive
-                  ? 'Active Referral & Wallet Discount Available'
+                  ? 'Study Wallet Offer Available'
                   : 'One-Time Payment · Zero Auto-Renewal'}
               </div>
             </div>
