@@ -15,6 +15,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { jsonRes } from '../_shared/cors.ts';
 
+import { logSentEmail, providerIdFrom } from '../_shared/emailLog.ts';
+
 const FROM = 'RailwayPrep <no-reply@railwayprep.com>';
 const LOGIN_URL = 'https://railwayprep.com/login';
 
@@ -47,6 +49,7 @@ async function sendReminder(apiKey: string, to: string, fullName: string | null)
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  await logSentEmail({ to, subject: 'One step left: verify your RailwayPrep account', type: 'otp', providerId: await providerIdFrom(res) });
 }
 
 Deno.serve(async (req) => {

@@ -22,4 +22,4 @@ create index if not exists email_log_sent_at_idx on public.email_log(sent_at des
 alter table public.email_log enable row level security;
 drop policy if exists "Admin can read email log" on public.email_log;
 create policy "Admin can read email log" on public.email_log
-  for select using (((select auth.jwt()) ->> 'email') = 'mdtasleem7645@gmail.com');
+  for select using (public.is_admin_jwt());
