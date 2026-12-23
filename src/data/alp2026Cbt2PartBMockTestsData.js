@@ -3,7 +3,8 @@
 // ITI trade syllabus with the chapter weightage and question types of the
 // previous Part B papers. Batch 1: Electrician + Fitter, 5 mocks each.
 // Batch 2: Mechanic Diesel + Electronics Mechanic + Mechanic Motor
-// Vehicle, 5 mocks each. RAC + Turner: 3 mocks each.
+// Vehicle, 5 mocks each. Medium trades (RAC, Turner, Machinist, Wireman,
+// Instrument Mechanic, Tractor Mechanic): 3 mocks each.
 // Access per trade: Mock 01 free, Mock 02 login, Mocks 03-05 Pass Pro.
 const TRADES = [
   { key: 'electrician', name: 'Electrician', branch: 'Electrical', mocks: 5 },
@@ -13,6 +14,10 @@ const TRADES = [
   { key: 'mmv', name: 'Mechanic Motor Vehicle', branch: 'Automobile', mocks: 5 },
   { key: 'rac', name: 'Refrigeration & AC Mechanic', branch: 'Mechanical', mocks: 3 },
   { key: 'turner', name: 'Turner', branch: 'Mechanical', mocks: 3 },
+  { key: 'machinist', name: 'Machinist', branch: 'Mechanical', mocks: 3 },
+  { key: 'wireman', name: 'Wireman', branch: 'Electrical', mocks: 3 },
+  { key: 'instrument', name: 'Instrument Mechanic', branch: 'Electronics', mocks: 3 },
+  { key: 'tractor', name: 'Tractor Mechanic', branch: 'Automobile', mocks: 3 },
 ];
 
 const ACCESS = [
