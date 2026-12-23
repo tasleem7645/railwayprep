@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft, CheckCircle2, ChevronDown, CircleHelp, ImagePlus, LifeBuoy,
   Search, Send, Star, Ticket, X,
@@ -154,7 +154,29 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
   const [created, setCreated] = useState(null);
   const [fbRating, setFbRating] = useState(0);
   const [fbText, setFbText] = useState('');
+  const [sheetPos, setSheetPos] = useState(null); // desktop drag position {x,y}
+  const sheetRef = useRef(null);
+  const dragRef = useRef(null);
   const shot = useScreenshot(user);
+
+  // Desktop: drag the sheet by its header so it can be moved out of the
+  // way while reading the page behind it. Mobile keeps the bottom sheet.
+  const startDrag = (e) => {
+    if (window.innerWidth < 640) return;
+    if (e.target.closest('button')) return;
+    const rect = sheetRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    dragRef.current = { dx: e.clientX - rect.left, dy: e.clientY - rect.top, w: rect.width, h: rect.height };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+  const moveDrag = (e) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const x = Math.min(Math.max(8, e.clientX - d.dx), window.innerWidth - d.w - 8);
+    const y = Math.min(Math.max(8, e.clientY - d.dy), window.innerHeight - Math.min(d.h, window.innerHeight - 16) - 8);
+    setSheetPos({ x, y });
+  };
+  const endDrag = () => { dragRef.current = null; };
 
   const ctx = supportContextForTab(activeTab);
   useEffect(() => { if (user?.email) setEmail(user.email); }, [user?.email]);
@@ -232,7 +254,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
     if (!error) { setView('sent'); setCreated(null); setFbRating(0); setFbText(''); }
   };
 
-  const close = () => { setOpen(false); setView('faq'); setQuery(''); setState('idle'); };
+  const close = () => { setOpen(false); setView('faq'); setQuery(''); setState('idle'); setSheetPos(null); };
 
   return (
     <>
@@ -240,17 +262,22 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Help and support"
-        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center gap-1.5 rounded-full text-white rp-keep-white text-sm font-extrabold pl-3 pr-4 py-2.5 shadow-[0_10px_28px_rgba(14,124,134,0.45)] cursor-pointer bottom-[calc(var(--rp-ai-bottom)+64px)] md:bottom-[84px]"
-        style={{ background: TEAL }}
+        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center gap-2 rounded-full text-white rp-keep-white text-base font-extrabold pl-4 pr-5 py-3.5 min-h-[52px] shadow-[0_12px_30px_rgba(11,42,74,0.45)] ring-2 ring-white/70 cursor-pointer bottom-[calc(var(--rp-ai-bottom)+68px)] md:bottom-[88px]"
+        style={{ background: NAVY }}
       >
-        <CircleHelp className="w-5 h-5" /> Help
+        <CircleHelp className="w-6 h-6" /> Help
       </button>
 
       {open && (
         <div className="fixed inset-0 z-[80] print:hidden" role="dialog" aria-modal="true" aria-label="Help and support">
           <button type="button" aria-label="Close help" onClick={close} className="absolute inset-0 bg-[#0B2A4A]/35 cursor-pointer" />
-          <div className="absolute inset-x-0 bottom-0 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[min(560px,94vw)] max-h-[88dvh] sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl">
-            <div className="sticky top-0 bg-white px-5 pt-4 pb-3 border-b border-[#E4EDF5] z-10">
+          <div ref={sheetRef}
+            className={`absolute inset-x-0 bottom-0 sm:inset-x-auto sm:w-[min(560px,94vw)] max-h-[88dvh] sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl ${sheetPos ? '' : 'sm:right-5 sm:bottom-5'}`}
+            style={sheetPos ? { left: sheetPos.x, top: sheetPos.y } : undefined}>
+            <div
+              onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
+              title="Drag to move"
+              className="sticky top-0 bg-white px-5 pt-4 pb-3 border-b border-[#E4EDF5] z-10 sm:cursor-move sm:select-none sm:touch-none">
               <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#D7E3EE] sm:hidden" />
               <div className="flex items-center justify-between gap-3">
                 <h2 className="flex items-center gap-2 text-lg font-extrabold" style={{ color: NAVY }}>
