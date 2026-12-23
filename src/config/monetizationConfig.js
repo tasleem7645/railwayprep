@@ -131,7 +131,7 @@ export const MONETIZATION_CONFIG = {
       maxReferralsForWallet: 5,
       maxReferralWalletCapInr: 200,
       planCaps: {
-        pass_pro_annual: { maxDiscountInr: 70, minPayableInr: 29 },
+        pass_pro_annual: { maxDiscountInr: 50, minPayableInr: 49 },
         maha_pack_vip: { maxDiscountInr: 100, minPayableInr: 49 },
       },
     },
@@ -281,8 +281,8 @@ export const resolvePassProCoupon = (rawCode = '', basePrice = MONETIZATION_CONF
   if (hit.planKey && hit.planKey !== planKey) {
     return { valid: false, code: cleanCode, discountInr: 0, finalPrice: base, message: 'This coupon is valid only on the Maha Pack VIP plan.' };
   }
-  const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 29)));
-  const finalPrice = Math.max(29, base - discountInr);
+  const discountInr = Math.max(0, Math.min(Number(hit.discountInr || 0), Math.max(0, base - 49)));
+  const finalPrice = Math.max(49, base - discountInr);
   return {
     valid: true,
     code: hit.code,

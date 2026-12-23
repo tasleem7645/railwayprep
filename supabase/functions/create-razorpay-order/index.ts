@@ -8,8 +8,8 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 const PLAN_CATALOG: Record<string, { amountInr: number; maxDiscountInr: number; minPayableInr: number; description: string }> = {
   pass_pro_annual: {
     amountInr: 99,
-    maxDiscountInr: 70,
-    minPayableInr: 29,
+    maxDiscountInr: 50,
+    minPayableInr: 49,
     description: 'RailwayPrep Pass Pro (1 Year + 6 Months Free · 547 Days)',
   },
   maha_pack_vip: {
@@ -149,12 +149,6 @@ Deno.serve(async (req) => {
     const adminClient = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     let walletBalance = 0;
-    // Checkout tier counts PAID referrals only (2026-12-23): a friend who
-    // merely signed up no longer unlocks the Rs39/Rs29 tier. One paid
-    // referral = one referral_credits row (friend paid Rs49+ for Pass Pro,
-    // status earned/redeemed; a full refund reverses it and the tier drops).
-    // profiles.referral_count stays the signup/invite count for display.
-    let paidReferralCount = 0;
     if (plan.maxDiscountInr > 0) {
       const { data: profRow } = await adminClient
         .from('profiles')
@@ -162,12 +156,6 @@ Deno.serve(async (req) => {
         .eq('id', user.id)
         .maybeSingle();
       walletBalance = Math.max(0, Number(profRow?.wallet_balance_inr || 0));
-      const { count: paidRefs } = await adminClient
-        .from('referral_credits')
-        .select('id', { count: 'exact', head: true })
-        .eq('referrer_id', user.id)
-        .in('status', ['earned', 'redeemed']);
-      paidReferralCount = Math.max(0, Number(paidRefs || 0));
     }
 
     const couponRule = COUPON_DISCOUNTS_INR[rawCoupon];
@@ -176,43 +164,16 @@ Deno.serve(async (req) => {
       ? couponRule.discountInr
       : 0;
 
-    // Pending pass-duration entitlement (prize add-on): minimum Rs49 actual
-    // payment is a condition of the extra duration, referral tier cannot
-    // take payable below Rs49 for these students.
-    let hasPendingEntitlement = false;
-    if (planKey === 'pass_pro_annual') {
-      const { data: entRow } = await adminClient
-        .from('pass_duration_entitlements')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('status', 'pending')
-        .limit(1)
-        .maybeSingle();
-      hasPendingEntitlement = Boolean(entRow);
-    }
-
-    let tierMinPayable = plan.minPayableInr;
-    let tierMaxDiscount = plan.maxDiscountInr;
-    let maxWalletRedeem = plan.maxDiscountInr;
-    if (planKey === 'pass_pro_annual' && hasPendingEntitlement) {
-      tierMinPayable = 49;
-      tierMaxDiscount = Math.max(0, plan.amountInr - 49);
-      maxWalletRedeem = Math.min(40, tierMaxDiscount);
-    } else if (planKey === 'pass_pro_annual') {
-      if (paidReferralCount >= 2) {
-        tierMinPayable = 29;
-        tierMaxDiscount = Math.max(0, plan.amountInr - 29);
-        maxWalletRedeem = tierMaxDiscount;
-      } else if (paidReferralCount === 1) {
-        tierMinPayable = 39;
-        tierMaxDiscount = Math.max(0, plan.amountInr - 39);
-        maxWalletRedeem = tierMaxDiscount;
-      } else {
-        tierMinPayable = 49;
-        tierMaxDiscount = Math.max(0, plan.amountInr - 49);
-        maxWalletRedeem = Math.min(40, tierMaxDiscount);
-      }
-    }
+    // Flat checkout rule for everyone (2026-12-23): Pass Pro pays Rs49
+    // (Rs99 - Rs40 wallet - Rs10 auto gift), Maha Pack floor Rs49. There
+    // is no referral price tier: a friend buying Rs49+ earns the referrer
+    // a Rs40 referral credit redeemable for a free 3-month Pass, and the
+    // Rs49 floor also keeps pending duration entitlements valid.
+    const tierMinPayable = plan.minPayableInr;
+    const tierMaxDiscount = plan.maxDiscountInr;
+    const maxWalletRedeem = planKey === 'pass_pro_annual'
+      ? Math.min(40, tierMaxDiscount)
+      : tierMaxDiscount;
 
     const couponApplied = Math.min(rawCouponDiscount, tierMaxDiscount);
     const remainingDiscountHeadroom = Math.max(0, tierMaxDiscount - couponApplied);
@@ -223,7 +184,7 @@ Deno.serve(async (req) => {
       planKey === 'pass_pro_annual'
         ? (useWallet
             ? Number(Math.max(0, tierMaxDiscount - couponApplied - walletUsedInr).toFixed(2))
-            : ((paidReferralCount <= 0 || hasPendingEntitlement) && couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
+            : (couponApplied === 0 ? Math.min(10, tierMaxDiscount) : 0))
         : 0;
     const totalDiscount = Math.min(tierMaxDiscount, couponApplied + autoCouponInr + walletUsedInr);
     const effectiveInr = Math.max(tierMinPayable, Number((plan.amountInr - totalDiscount).toFixed(2)));

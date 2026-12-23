@@ -1832,7 +1832,7 @@ Deno.serve(async (req) => {
             tier,
             fresh_limit: limits.freshLimit,
             fresh_used: usage.fresh,
-            error: `Aaj ke Free AI doubts poore ho gaye (${limits.freshLimit} Fresh + Cached bonus). Maha Pack VIP (₹129 with MAHA20) ya Pass Pro (₹39) se Unlimited Cached AI unlock karein!`,
+            error: `Aaj ke Free AI doubts poore ho gaye (${limits.freshLimit} Fresh + Cached bonus). Maha Pack VIP (₹129 with MAHA20) ya Pass Pro (₹49) se Unlimited Cached AI unlock karein!`,
           },
           429
         );

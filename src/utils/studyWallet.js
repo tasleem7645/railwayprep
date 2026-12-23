@@ -14,7 +14,7 @@ export const WALLET_REFERRAL_CAP_INR = 200; // 5 × ₹40 = ₹200 (+ ₹40 sign
 export const PASS_PRO_OFFER_VALIDITY_DAYS = 547; // 1 Year + 6 Months Bonus
 
 export const WALLET_PLAN_CAPS = {
-  pass_pro_annual: { basePrice: 99, maxDiscountInr: 70, minPayableInr: 29 },
+  pass_pro_annual: { basePrice: 99, maxDiscountInr: 50, minPayableInr: 49 },
   maha_pack_vip: { basePrice: 149, maxDiscountInr: 100, minPayableInr: 49 },
 };
 
@@ -23,36 +23,17 @@ const SCRATCH_REVEALED_KEY = 'railwayprep_ak_gift_scratched_v1';
 export function getWalletPlanCap(planKey = 'pass_pro_annual', basePriceOverride = null) {
   const cap = WALLET_PLAN_CAPS[planKey] || WALLET_PLAN_CAPS.pass_pro_annual;
   const basePrice = Math.max(1, Number(basePriceOverride || cap.basePrice || 99));
-  const minPayableInr = Math.min(basePrice, Math.max(19, Number(cap.minPayableInr || 29)));
+  const minPayableInr = Math.min(basePrice, Math.max(19, Number(cap.minPayableInr || 49)));
   const maxDiscountInr = Math.max(0, Math.min(Number(cap.maxDiscountInr || 0), basePrice - minPayableInr));
   return { basePrice, maxDiscountInr, minPayableInr };
 }
 
-// paidReferralCount = friends who actually bought Pass Pro for Rs49+
-// (referral_credits earned/redeemed), NOT signup invites.
-export function resolveSilentCheckoutTier(paidReferralCount = 0, basePrice = 99) {
-  const refs = Math.max(0, Number(paidReferralCount || 0));
+// Pass Pro checkout offer is one flat rule for everyone: pay Rs49
+// (Rs99 - Rs40 Study Wallet - Rs10 auto gift). There is no referral
+// price tier; a friend buying Rs49+ earns a Rs40 referral credit that
+// redeems for a free 3-month Pass instead.
+export function resolveCheckoutOffer(basePrice = 99) {
   const base = Math.max(19, Number(basePrice || 99));
-  if (refs >= 2) {
-    const floor = Math.min(base, 29);
-    return {
-      tierKey: 'vip_2plus_referrals',
-      tierLabel: 'Top Referrer VIP Benefit',
-      tierFloorInr: floor,
-      tierMaxDiscountInr: Math.max(0, base - floor),
-      maxWalletRedeemInr: Math.max(0, base - floor),
-    };
-  }
-  if (refs === 1) {
-    const floor = Math.min(base, 39);
-    return {
-      tierKey: 'unlocked_1_referral',
-      tierLabel: '1-Friend Referral Benefit',
-      tierFloorInr: floor,
-      tierMaxDiscountInr: Math.max(0, base - floor),
-      maxWalletRedeemInr: Math.max(0, base - floor),
-    };
-  }
   const floor = Math.min(base, 49);
   return {
     tierKey: 'new_year_auto',
@@ -64,8 +45,9 @@ export function resolveSilentCheckoutTier(paidReferralCount = 0, basePrice = 99)
 }
 
 /**
- * Pure checkout calculator combining optional coupon + Study Wallet balance
- * and silent checkout-only tier resolution (0 paid referrals -> ₹49, 1 -> ₹39, 2+ -> ₹29).
+ * Pure checkout calculator combining optional coupon + Study Wallet balance.
+ * Pass Pro always resolves to the flat Rs49 offer; referrals never change
+ * the checkout price (they earn referral credit instead).
  */
 export function computeWalletCheckoutQuote({
   planKey = 'pass_pro_annual',
@@ -73,7 +55,6 @@ export function computeWalletCheckoutQuote({
   walletBalance = 0,
   couponDiscountInr = 0,
   useWallet = true,
-  paidReferralCount = 0,
   autoCheckoutOffer = false,
   minPayableFloorInr = 0,
 } = {}) {
@@ -81,11 +62,9 @@ export function computeWalletCheckoutQuote({
   const availWallet = Math.max(0, Number(walletBalance || 0));
 
   if (autoCheckoutOffer && planKey === 'pass_pro_annual') {
-    // Pending duration entitlement: payable floor Rs49 (extra duration
-    // condition), referral tier does not apply. Mirrors create-razorpay-order.
-    const tier = minPayableFloorInr >= 49
-      ? resolveSilentCheckoutTier(0, base)
-      : resolveSilentCheckoutTier(paidReferralCount, base);
+    // Flat Rs49 floor for everyone, including pending duration
+    // entitlement students. Mirrors create-razorpay-order.
+    const tier = resolveCheckoutOffer(base);
     const rawCoupon = tier.tierMaxDiscountInr > 0 ? Math.max(0, Number(couponDiscountInr || 0)) : 0;
     const manualCouponApplied = Number(Math.min(rawCoupon, tier.tierMaxDiscountInr).toFixed(2));
     const remainingHeadroom = Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied);
@@ -97,7 +76,7 @@ export function computeWalletCheckoutQuote({
     // without deducting more wallet than the user actually owns.
     const autoCouponApplied = useWallet
       ? Number(Math.max(0, tier.tierMaxDiscountInr - manualCouponApplied - walletApplied).toFixed(2))
-      : ((paidReferralCount <= 0 || minPayableFloorInr >= 49) && manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
+      : (manualCouponApplied === 0 ? Math.min(10, tier.tierMaxDiscountInr) : 0);
 
     const couponApplied = Number((manualCouponApplied + autoCouponApplied).toFixed(2));
     const totalDiscount = Number(Math.min(tier.tierMaxDiscountInr, couponApplied + walletApplied).toFixed(2));

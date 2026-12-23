@@ -7,7 +7,6 @@ import {
 } from 'lucide-react';
 import { MONETIZATION_CONFIG, isPlaceholderValue, resolvePassProCoupon } from '../config/monetizationConfig';
 import { computeWalletCheckoutQuote, getEffectiveWalletBalance } from '../utils/studyWallet';
-import { usePaidReferralCount } from '../utils/paidReferralCount';
 import { supabase } from '../lib/supabaseClient';
 import { loadRazorpayCheckout, preloadRazorpayCheckout } from '../utils/razorpayLoader';
 import {
@@ -195,8 +194,6 @@ export default function PassProModal({
   const walletBalanceRaw = getEffectiveWalletBalance(profile, user);
   const walletKnown = walletBalanceRaw !== null;
   const walletBalance = user ? (walletBalanceRaw ?? 0) : 40; // guest preview: ₹40 welcome wallet after free signup
-  // Checkout tier = paid referrals only (friend bought Rs49+), not signups.
-  const paidReferralCount = usePaidReferralCount(user);
   const couponRes = useMemo(() => {
     if (activePlan.key === 'cbat_express_15d' || !appliedCoupon?.valid) {
       return { valid: false, discountInr: 0 };
@@ -216,7 +213,6 @@ export default function PassProModal({
     walletBalance,
     couponDiscountInr: couponRes.discountInr || 0,
     useWallet: Boolean(useWallet),
-    paidReferralCount,
     autoCheckoutOffer: activeTab === 'paid',
     minPayableFloorInr: entitlementMonths ? 49 : 0,
   });
@@ -747,7 +743,7 @@ export default function PassProModal({
               <div className="text-[13px] font-black text-white truncate">RailwayPrep Pass Pro</div>
               <div className="text-[10.5px] font-bold text-[#FDBA74] truncate">
                 {campaignActive
-                  ? 'Active Referral & Wallet Discount Available'
+                  ? 'Study Wallet Offer Available'
                   : 'One-Time Payment · Zero Auto-Renewal'}
               </div>
             </div>
