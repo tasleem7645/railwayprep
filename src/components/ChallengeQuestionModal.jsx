@@ -10,6 +10,8 @@ import { MathText } from './QuestionContentRenderer';
 import { trackEvent } from '../utils/googleServices';
 
 export default function ChallengeQuestionModal({
+  user = null,
+  onOpenAuth = null,
   challengeParam,
   onClose,
   onStartMock,
@@ -93,7 +95,7 @@ export default function ChallengeQuestionModal({
             </h3>
             <p className="text-[13px] leading-relaxed text-[#3D4A57]">
               Attempt the same test — <strong className="text-[#102A43]">{ch.testTitle}</strong> — free,
-              in Hindi + English, with no login needed to start. Your result will be compared with{' '}
+              in Hindi + English — free with a free account. Your result will be compared with{' '}
               {ch.challengerName}&apos;s score.
             </p>
           </div>
@@ -170,6 +172,10 @@ export default function ChallengeQuestionModal({
   const isCorrect = selectedIdx === correctIdx;
 
   const handlePick = (idx) => {
+    if (!user) {
+      onOpenAuth?.('Create your free account to attempt this challenge. Your ₹40 Study Wallet is ready.');
+      return;
+    }
     if (isAnswered) return;
     setSelectedIdx(idx);
     trackEvent('challenge_answered', {

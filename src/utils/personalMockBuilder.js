@@ -9,7 +9,7 @@
  *
  * Honest by design: this is rule-based smart selection over official PYQs
  * from shifts the student can already open — no fabricated questions, no
- * locked content, free for everyone, no login required.
+ * locked content, free with a free account.
  */
 
 import { classifyQuestionTaxonomy } from './pyqTaxonomy.js';

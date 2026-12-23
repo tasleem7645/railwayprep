@@ -70,7 +70,7 @@ export default function NestedSubjectDrillPanel({
     const unlocked = [];
     const locked = [];
     for (const t of cbtTests) {
-      if (!getTestAccess || getTestAccess(t) === 'open') unlocked.push(t);
+      if (!getTestAccess || getTestAccess(t) !== 'pass_pro_required') unlocked.push(t);
       else locked.push(t);
     }
     return { unlockedTests: unlocked, lockedTests: locked };

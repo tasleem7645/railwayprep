@@ -142,7 +142,7 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
                 <Flame className="w-3.5 h-3.5" aria-hidden="true" /> Toughest Shift Questions
               </span>
               <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#4ADE80]">
-                Free · No Login Needed
+                Free with Signup
               </span>
             </div>
             <PdfLanguageSelector value={pdfLanguage} onChange={setPdfLanguage} compact variant="dark" />

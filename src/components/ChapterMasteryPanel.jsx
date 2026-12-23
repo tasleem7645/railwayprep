@@ -104,7 +104,7 @@ export default function ChapterMasteryPanel({
           {chapters.length} Chapters • {totalParts} Part Tests + Continue Practice
         </h2>
         <p className="mt-1 text-[13px] leading-relaxed text-[#5B6570] dark:text-[#94A3B8]">
-          Every chapter has fixed 50-question Part Tests with leaderboard (Part 1 free for everyone)
+          Every chapter has fixed 50-question Part Tests with leaderboard (Part 1 free with signup)
           and a Continue Practice smart set of 25 questions — unseen questions first, previously
           wrong questions mixed in for revision, no repeats until the chapter pool is finished.
           Mastery % is the share of the chapter you currently answer correctly.

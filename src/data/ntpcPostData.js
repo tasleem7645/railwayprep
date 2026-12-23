@@ -65,7 +65,7 @@ function faqsFor(post) {
     },
     {
       q: `How can I prepare for the ${post.name} exam?`,
-      a: `Selection is through ${post.selectionShort.replaceAll(' → ', ', ')}. Practise with free bilingual NTPC mock tests and topic-wise previous-year questions on RailwayPrep — a free mock test can be started without login.`,
+      a: `Selection is through ${post.selectionShort.replaceAll(' → ', ', ')}. Practise with free bilingual NTPC mock tests and topic-wise previous-year questions on RailwayPrep — a free mock test can be started after a free signup.`,
     },
   ];
   return faqs;

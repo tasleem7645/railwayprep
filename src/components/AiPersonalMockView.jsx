@@ -133,7 +133,7 @@ export default function AiPersonalMockView({
 
           <ul className="mt-5 flex flex-wrap gap-3 text-[12.5px] font-bold text-slate-200">
             <li className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" /> No login needed
+              <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" /> Free with signup
             </li>
             <li className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5">
               <ShieldCheck className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> Official PYQs · +1 / −1/3 marking
@@ -378,7 +378,7 @@ export default function AiPersonalMockView({
               {!user && typeof onOpenAuth === 'function' ? (
                 <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-3.5 space-y-2.5">
                   <p className="text-[12px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                    <strong className="text-[#111827] dark:text-white">No login needed.</strong> Sign in only if you want weak topics synced across devices.
+                    <strong className="text-[#111827] dark:text-white">Free with a free account.</strong> Sign up once and your weak topics stay synced across devices.
                   </p>
                   <button
                     type="button"

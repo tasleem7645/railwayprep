@@ -506,7 +506,7 @@ export function statusGenericFaqs(exam, label) {
     },
     {
       q: `Can I practise for ${exam.name} for free?`,
-      a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started without login.`,
+      a: `Yes. RailwayPrep offers free bilingual (Hindi + English) ${exam.name} practice through mock tests, previous-year questions and a daily quiz. A free mock test can be started after a free signup.`,
     },
   ];
 }
@@ -586,8 +586,8 @@ export const MOCK_TESTS_FAQS = [
     a: 'RailwayPrep has 8,300+ bilingual CBT mock tests across Railway (RRB) and SSC exams, kept in separate board sections so marking patterns never mix.',
   },
   {
-    q: 'Is the first mock test free without login?',
-    a: 'Yes. Shift 1 full papers open free without login, and Shifts 2 and 3 unlock free with a student account. The full series is included in Pass Pro (pay ₹49 for 18 months).',
+    q: 'Is the first mock test free?',
+    a: 'Yes. Shift 1, 2 and 3 full papers are free with a free student account. The full series is included in Pass Pro (pay ₹49 for 18 months).',
   },
   {
     q: 'Are mock tests available in Hindi and English?',

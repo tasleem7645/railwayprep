@@ -22,7 +22,7 @@ const FEATURE_MATRIX = [
   { name: 'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29)', free: '121 GD + 72 MTS + 163 CGL + 205 CHSL + 60 Delhi Police + 61 Selection Post + 37 Stenographer + 32 JE Civil + 24 JE Electrical + 27 JE Mechanical + 38 SI Delhi Police + 44 JHT + 70 DP Head Constable + 9 DP Driver Free', pro: 'All 5,207 Unlocked', maha: 'All 5,207 Unlocked' },
   { name: `${PYQ_COUNT_LABEL} Topic-Wise PYQ Bank & Mini CBTs`, free: 'Demo Access', pro: 'Unlimited Custom Drills', maha: 'Unlimited Custom Drills' },
   { name: '26 NCERT Class 9–10 Animated Pro Science Labs', free: 'Text Only', pro: 'All Interactive Labs', maha: 'All Interactive Labs' },
-  { name: 'A4 Bilingual Solved PDF Exports (Offline Study)', free: 'Shift 1 Only', pro: 'Unlimited Downloads', maha: 'Unlimited + Crash PDFs' },
+  { name: 'A4 Bilingual Solved PYQ PDF Exports (Offline Study)', free: 'All Shifts Free, No Login', pro: 'All Shifts Free, No Login', maha: 'All Shifts Free + Crash PDFs', freeCheck: true },
   { name: 'Mistake Notebook SRS & Speed Radar Analytics', free: 'Basic Track', pro: 'Full SRS + Analytics', maha: 'Full SRS + AI Plan' },
   { name: 'Unlimited AI Trick Tutor & Doubt Solver', free: 'Daily Quota', pro: 'Standard Access', maha: 'Unlimited AI Tutor' },
   { name: 'Ad-Free Interface (Paid Plan Only)', free: 'Ad-Supported', pro: '100% Ad-Free', maha: '100% Ad-Free VIP' },
@@ -348,7 +348,7 @@ export default function PricingPageView({
                 </p>
                 <ul className="mt-5 space-y-2.5 text-[13.5px] text-[#334155] dark:text-[#CBD5E1]">
                   {[
-                    'Railway: Shift 1 full paper of every exam (no login); Shifts 2 & 3 free after login',
+                    'Railway: every shift solved PYQ PDF free without login; Shift 1-3 mocks free after signup',
                     'SSC GD: 121 free tests — 28 Apr Shift 1 & 3, 29 Apr Shift 3 + every chapter Part 1',
                     'SSC MTS: 72 free tests — 4 Feb Shift 3, 5 Feb Shift 1 & 2 + every chapter Part 1',
                     'Complete NCERT Science bilingual text notes',
@@ -402,7 +402,7 @@ export default function PricingPageView({
                     'SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29)',
                     `${PYQ_COUNT_LABEL} Topic-Wise PYQs + Unlimited Mini CBTs`,
                     'All 26 NCERT Class 9–10 Animated Pro Science Labs',
-                    'Unlimited A4 Bilingual Solved PDF Exports',
+                    'All A4 Bilingual Solved PYQ PDFs (free for everyone, no login)',
                     '100% Ad-Free experience',
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">

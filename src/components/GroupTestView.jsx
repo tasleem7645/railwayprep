@@ -329,7 +329,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
                   <Users className="w-3 h-3" aria-hidden="true" />
-                  FREE COMMUNITY · NO LOGIN FOR GUESTS
+                  FREE COMMUNITY · FREE WITH SIGNUP
                 </span>
                 {isDemo && (
                   <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase">
@@ -570,7 +570,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
               <Users className="w-4 h-4" /> {busy === 'create' ? 'Creating room…' : 'Create Room & Invite Friends'}
             </button>
             <p className="flex items-center gap-1.5 text-xs text-[#64748B] dark:text-[#94A3B8]">
-              <Lock className="w-3.5 h-3.5 shrink-0" /> Private room — only members see room scores &amp; chats. Guests join free with a name.
+              <Lock className="w-3.5 h-3.5 shrink-0" /> Private room — only members see room scores &amp; chats. Friends join free with a name; attempting the test needs a free account.
             </p>
           </section>
 

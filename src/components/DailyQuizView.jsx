@@ -144,7 +144,25 @@ export default function DailyQuizView({
   };
 
   const [runnerSavedSession, setRunnerSavedSession] = useState(null);
+  // Login wall: daily quiz attempt needs a free account (reading current
+  // affairs / quiz list stays public). The tapped quiz auto-opens after
+  // signup via pendingQuizRef.
+  const pendingQuizRef = useRef(null);
+  const gateGuestQuiz = (quiz) => {
+    if (user?.id) return false;
+    pendingQuizRef.current = quiz || null;
+    onOpenAuth?.('Create your free account to attempt the Daily Quiz. Your ₹40 Study Wallet is ready.');
+    return true;
+  };
+  useEffect(() => {
+    if (!user?.id || !pendingQuizRef.current) return;
+    const quiz = pendingQuizRef.current;
+    pendingQuizRef.current = null;
+    setRunnerSavedSession(getSavedSession(dailyQuizSessionId(quiz.id)));
+    setActiveQuiz(quiz);
+  }, [user?.id]);
   const openQuiz = (quiz) => {
+    if (gateGuestQuiz(quiz)) return;
     setRunnerSavedSession(getSavedSession(dailyQuizSessionId(quiz.id)));
     setActiveQuiz(quiz);
   };
@@ -155,6 +173,7 @@ export default function DailyQuizView({
       cmsQuizzes.find((q) => dailyQuizSessionId(q.id) === sessionId) ||
       getVisibleDailyQuizzes().find((q) => dailyQuizSessionId(q.id) === sessionId);
     if (!quiz) return;
+    if (gateGuestQuiz(quiz)) return;
     setRunnerSavedSession(saved);
     setActiveQuiz(quiz);
   };

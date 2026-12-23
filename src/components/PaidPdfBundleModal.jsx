@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
-  X, Download, Printer, Crown, LogIn,
+  X, Download, Printer,
   Globe, BookOpen, CheckCircle2, AlertCircle, FileText
 } from 'lucide-react';
 import { EXAM_HIERARCHY } from '../utils/pyqTaxonomy';
@@ -47,7 +47,10 @@ export default function PaidPdfBundleModal({
     [shiftsList, selectedTestId]
   );
 
-  const accessStatus = selectedTest && getTestAccess ? getTestAccess(selectedTest) : 'open';
+  // ALL PYQ PDFs are open without login (23 Dec 2026) for organic and
+  // AI-assistant traffic. Only attempting a timed test needs signup.
+  const getPdfAccess = () => 'open';
+  const accessStatus = getPdfAccess(selectedTest);
 
   const handleSelectExam = (exKey) => {
     setExportError('');
@@ -65,15 +68,6 @@ export default function PaidPdfBundleModal({
 
   const handleExportPdf = async (mode = 'print') => {
     if (!selectedTest || generating) return;
-    if (accessStatus === 'login_required') {
-      if (onOpenAuth) onOpenAuth('Please sign in to download the solved PDFs for Shifts 2–3 free of charge.');
-      return;
-    }
-    if (accessStatus === 'pass_pro_required') {
-      if (onOpenPassPro) onOpenPassPro();
-      return;
-    }
-
     // Open blank window synchronously during click gesture to bypass mobile popup blockers
     const preWin = mode === 'print' ? window.open('', '_blank') : null;
     if (preWin) {
@@ -183,8 +177,8 @@ export default function PaidPdfBundleModal({
                 className="w-full min-h-[48px] px-3 py-2.5 rounded-md bg-white border border-[#C3CCD4] text-xs font-bold text-[#102A43] focus:outline-none focus:border-[#C24E0A] cursor-pointer"
               >
                 {shiftsList.map((t) => {
-                  const st = getTestAccess ? getTestAccess(t) : 'open';
-                  const tag = st === 'open' ? 'UNLOCKED' : st === 'login_required' ? 'FREE WITH LOGIN' : 'PASS PRO';
+                  const st = getPdfAccess(t);
+                  const tag = 'FREE PDF';
                   return (
                     <option key={t.id} value={t.id}>
                       {tag} — {t.title} ({t.totalQuestions} Qs)
@@ -290,39 +284,13 @@ export default function PaidPdfBundleModal({
                     <span>Download Offline Sheet</span>
                   </button>
                 </div>
-              ) : accessStatus === 'login_required' ? (
-                <button
-                  type="button"
-                  onClick={() => handleExportPdf('print')}
-                  className="w-full min-h-[48px] py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                >
-                  <LogIn className="w-4 h-4" />
-                  <span>Sign In Free to Unlock Shifts 2–3 PDFs</span>
-                </button>
-              ) : (
-                <div className="space-y-2.5 pt-1">
-                  <div className="p-3 rounded-lg bg-[#FFF7F2] border border-[#F0C9A8] text-[11px] leading-relaxed text-[#3D4A57]">
-                    The Shift 1 PDF for every examination is <strong className="text-[#1E7A46]">free</strong>. To unlock this shift&apos;s solved PDF, along with all 8,300+ mock tests and shift PDFs, choose <strong className="text-[#102A43]">Pass Pro (1 Year + 6 Months Free) — Pay ₹49 (base ₹99) <del className="opacity-70">₹350</del>, one-time payment, no auto-debit</strong> (+ ₹40 Signup &amp; ₹40/Refer bonus)!
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenPassPro && onOpenPassPro()}
-                    className="w-full min-h-[48px] py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <Crown className="w-4 h-4" aria-hidden="true" />
-                    <span>Unlock All Shift PDFs — 18M Offer (Pay ₹49, was ₹350)</span>
-                  </button>
-                </div>
-              )}
+              ) : null}
             </div>
           )}
 
-          {!hasPassPro && (
-            <div className="text-[11px] text-[#5B6570] text-center">
-              Tip: select <b className="text-[#102A43]">Shift 1</b> for any examination to download its PDF free of charge.
-              {!user && ' Shifts 2 and 3 are also free after sign-in.'}
-            </div>
-          )}
+          <div className="text-[11px] text-[#5B6570] text-center">
+            Every shift PDF is <b className="text-[#1E7A46]">free without login</b>. Sign up free only when you want to attempt a timed test.
+          </div>
         </div>
       </div>
     </div>

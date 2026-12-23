@@ -130,6 +130,37 @@ function clearPassProIntent() {
   } catch {}
 }
 
+// Login-wall return-to-test intent: when a guest taps Start on any test we
+// remember which test (sessionStorage, so a Google OAuth redirect round-trip
+// also returns to the same test) and auto-open it right after signup/login.
+const PENDING_TEST_INTENT_KEY = 'rp_pending_test_intent_v1';
+const PENDING_TEST_INTENT_TTL_MS = 30 * 60 * 1000;
+
+function savePendingTestIntent(intent) {
+  try {
+    sessionStorage.setItem(PENDING_TEST_INTENT_KEY, JSON.stringify({ ...intent, at: Date.now() }));
+  } catch {}
+}
+function readPendingTestIntent() {
+  try {
+    const raw = sessionStorage.getItem(PENDING_TEST_INTENT_KEY);
+    if (!raw) return null;
+    const intent = JSON.parse(raw);
+    if (!intent || Date.now() - Number(intent.at || 0) > PENDING_TEST_INTENT_TTL_MS) {
+      sessionStorage.removeItem(PENDING_TEST_INTENT_KEY);
+      return null;
+    }
+    return intent;
+  } catch {
+    return null;
+  }
+}
+function clearPendingTestIntent() {
+  try {
+    sessionStorage.removeItem(PENDING_TEST_INTENT_KEY);
+  } catch {}
+}
+
 // Preload funnel chunks on intent (hover / touch / focus / route entry) so
 // the first click never waits on a lazy-chunk download.
 const preloadedFunnelChunks = new Set();
@@ -1227,7 +1258,11 @@ export default function App() {
       // First-time signup: one-time congratulations offer screen. The
       // per-user flag is set the moment it shows, so a later login (or a
       // refresh) never shows it again. Old accounts never see it.
-      if (reason === 'signup' && newSession?.user?.id) {
+      if (reason === 'signup' && newSession?.user?.id && (pendingAuthLaunchRef.current || readPendingTestIntent())) {
+        // Return-to-test wins: the congratulations offer is deferred until
+        // the test the student came for is closed (see effect below).
+        try { localStorage.setItem(`rp_signup_offer_pending_${newSession.user.id}`, '1'); } catch (e) {}
+      } else if (reason === 'signup' && newSession?.user?.id) {
         const flagKey = `rp_signup_offer_shown_${newSession.user.id}`;
         try {
           if (!localStorage.getItem(flagKey)) {
@@ -1263,6 +1298,10 @@ export default function App() {
     const created = Date.parse(u.created_at || '');
     if (!created || Date.now() - created > 15 * 60 * 1000) return;
     if (readPassProIntent()) return;
+    if (readPendingTestIntent()) {
+      try { localStorage.setItem(`rp_signup_offer_pending_${u.id}`, '1'); } catch (e) {}
+      return;
+    }
     const flagKey = `rp_signup_offer_shown_${u.id}`;
     try {
       if (localStorage.getItem(flagKey)) return;
@@ -1797,6 +1836,16 @@ export default function App() {
 
   const handleResumeTest = async (testId) => {
     if (loadingTestId) return;
+    if (!session?.user) {
+      // Login wall: resuming any saved test also needs a free account;
+      // after signup the same saved test resumes automatically.
+      pendingAuthLaunchRef.current = { testId: testId || savedSessions[0]?.testId, isResume: true };
+      if (pendingAuthLaunchRef.current.testId) {
+        savePendingTestIntent({ testId: pendingAuthLaunchRef.current.testId, isResume: true });
+      }
+      openAuthPrompt('Create your free account to attempt this test. Your ₹40 Study Wallet is ready.', { mode: 'signup' });
+      return;
+    }
     const tId = testId || savedSessions[0]?.testId;
     const saved = getSavedSession(tId) || savedSessions.find((x) => x.testId === tId);
     if (!saved) return;
@@ -1862,8 +1911,13 @@ export default function App() {
       return undefined;
     }
     if (pending.testSnapshot?.questions?.length) {
-      if (isLivePortalTest(pending.testSnapshot) && !session?.user) {
+      if (!session?.user) {
+        // Login wall: a test left open before the wall does not reopen for
+        // a guest after refresh; signup returns to the same test.
         clearPendingOpenTest();
+        pendingAuthLaunchRef.current = { test: pending.testSnapshot };
+        savePendingTestIntent({ testId: pending.testSnapshot.id || pending.testId });
+        openAuthPrompt('Create your free account to attempt this test. Your ₹40 Study Wallet is ready.', { mode: 'signup' });
         return undefined;
       }
       setActiveSavedSession(null);
@@ -1912,19 +1966,27 @@ export default function App() {
     }
   };
 
-  // Access tiers: Shift 1 guest-free, Shifts 2-3 login-free, rest Pass Pro.
-  // Predicates live in utils/testAccess.js (unit-checked; Group D decided by
-  // exact groupDShiftNo only — id substrings like 'shift1' also match
+  // Access tiers (login wall, 23 Dec 2026): NO test opens without signup —
+  // Shift 1, Shifts 2-3 and daily quiz are free AFTER a free account, the
+  // rest is Pass Pro. Content pages (notes, PYQ questions, lists, checker)
+  // stay public; only attempting a test needs login. Predicates live in
+  // utils/testAccess.js (unit-checked; Group D decided by exact
+  // groupDShiftNo only — id substrings like 'shift1' also match
   // shift10-19/100/101 and must never grant free access).
   // Returns: 'open' | 'login_required' | 'pass_pro_required'
   const getTestAccess = (test) => {
-    if (isLivePortalTest(test)) {
-      return session?.user ? 'open' : 'login_required';
+    if (!session?.user) {
+      // Guests: free tiers show "Free with Login"; Pass Pro tiers keep
+      // their Pass Pro label (checkout itself asks for signup first).
+      if (isLivePortalTest(test) || isGuestDemoTest(test) || isLoginFreeTest(test)) {
+        return 'login_required';
+      }
+      if (MONETIZATION_CONFIG.payments.enablePaywall) return 'pass_pro_required';
+      return 'login_required';
     }
+    if (isLivePortalTest(test)) return 'open';
     if (isGuestDemoTest(test) || hasPassPro) return 'open';
-    if (isLoginFreeTest(test)) {
-      return session?.user ? 'open' : 'login_required';
-    }
+    if (isLoginFreeTest(test)) return 'open';
     if (MONETIZATION_CONFIG.payments.enablePaywall) {
       return 'pass_pro_required';
     }
@@ -1940,11 +2002,19 @@ export default function App() {
     if (loadingTestId) return;
     const access = getTestAccess(test);
     if (access === 'login_required') {
+      // Login wall: remember the exact test so signup returns straight to
+      // it (in-memory + sessionStorage for the Google redirect round-trip).
+      pendingAuthLaunchRef.current = { test, lang };
+      savePendingTestIntent({
+        testId: test?.id,
+        lang,
+        groupRoom: test?.groupRoom || null,
+        challengedBy: test?.challengedBy || null,
+      });
       if (isLivePortalTest(test)) {
-        pendingAuthLaunchRef.current = { test, lang };
-        openAuthPrompt('Free Login Required: Sign in in 1 tap to attempt the All-India Live Test, save your rank, 9 PM Mystery Gift & Certificate.');
+        openAuthPrompt('Free Login Required: Sign in in 1 tap to attempt the All-India Live Test, save your rank, 9 PM Mystery Gift & Certificate.', { mode: 'signup' });
       } else {
-        openAuthPrompt('Free Account Offer: log in in 10 seconds to unlock Shifts 2 and 3 free.');
+        openAuthPrompt('Create your free account to attempt this test. Your ₹40 Study Wallet is ready.', { mode: 'signup' });
       }
       return;
     }
@@ -2003,18 +2073,67 @@ export default function App() {
     }
   };
 
-  // Auto-launch any pending Live Test right after the guest completes free sign-in
+  // Auto-launch the pending test right after the guest completes signup/login
+  // (return-to-test). Falls back to the sessionStorage intent when signup
+  // came back through a Google OAuth full-page redirect.
   useEffect(() => {
-    if (!session?.user?.id || !pendingAuthLaunchRef.current) return;
+    if (!session?.user?.id) return;
     const pending = pendingAuthLaunchRef.current;
     pendingAuthLaunchRef.current = null;
-    if (pending.isResume && pending.testId) {
+    if (pending?.isResume && pending.testId) {
+      clearPendingTestIntent();
       handleResumeTest(pending.testId);
-    } else if (pending.test) {
-      handleStartMock(pending.test, pending.lang || selectedLang);
+      return;
     }
+    if (pending?.test) {
+      clearPendingTestIntent();
+      handleStartMock(pending.test, pending.lang || selectedLang);
+      return;
+    }
+    const intent = readPendingTestIntent();
+    if (!intent?.testId) return;
+    clearPendingTestIntent();
+    if (intent.isResume) {
+      handleResumeTest(intent.testId);
+      return;
+    }
+    (async () => {
+      let catalog = railwayTestsRef.current;
+      if (!catalog.some((t) => t.id === intent.testId)) {
+        catalog = await ensureFullCatalogLoaded();
+      }
+      const match = catalog.find((t) => t.id === intent.testId);
+      if (match) {
+        handleStartMock(
+          {
+            ...match,
+            ...(intent.groupRoom ? { groupRoom: intent.groupRoom, forceRestart: true } : {}),
+            ...(intent.challengedBy ? { challengedBy: intent.challengedBy } : {}),
+          },
+          intent.lang || selectedLang
+        );
+      }
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.user?.id]);
+
+  // Deferred congratulations offer: shown once the return-to-test attempt
+  // is closed, so it never covers the test the student signed up for.
+  useEffect(() => {
+    const u = session?.user;
+    if (!u?.id || activeTest || signupOfferOpen || hasPassPro) return;
+    try {
+      if (!localStorage.getItem(`rp_signup_offer_pending_${u.id}`)) return;
+      if (localStorage.getItem(`rp_signup_offer_shown_${u.id}`)) {
+        localStorage.removeItem(`rp_signup_offer_pending_${u.id}`);
+        return;
+      }
+      localStorage.removeItem(`rp_signup_offer_pending_${u.id}`);
+      localStorage.setItem(`rp_signup_offer_shown_${u.id}`, '1');
+    } catch (e) { return; }
+    setSignupOfferOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id, activeTest, signupOfferOpen]);
 
   // Redirect already signed-in users away from standalone /login and /signup pages
   useEffect(() => {
@@ -2237,6 +2356,10 @@ export default function App() {
   };
 
   const handleRetakeTest = async () => {
+    if (!session?.user) {
+      openAuthPrompt('Create your free account to attempt this test. Your ₹40 Study Wallet is ready.', { mode: 'signup' });
+      return;
+    }
     if (loadingTestId) return;
     const rawBase = testResult?.test || railwayTestsRef.current[0];
     if (!rawBase) return;
@@ -2383,8 +2506,22 @@ export default function App() {
   };
 
 
+  // Login wall for custom/generated tests that bypass handleStartMock
+  // (topic quiz, personal/adaptive/weak-topic mocks, mistake re-test).
+  // Returns true when the launch was blocked and signup was opened; the
+  // exact test auto-opens after signup via pendingAuthLaunchRef.
+  const blockGuestTestLaunch = (test) => {
+    if (session?.user) return false;
+    if (test?.questions?.length) {
+      pendingAuthLaunchRef.current = { test, lang: selectedLang };
+    }
+    openAuthPrompt('Create your free account to attempt this test. Your ₹40 Study Wallet is ready.', { mode: 'signup' });
+    return true;
+  };
+
   const handleLaunchCustomMock = (test) => {
     if (!test?.questions?.length) return;
+    if (blockGuestTestLaunch(test)) return;
     setIsDashboardOpen(false);
     setActiveSavedSession(getSavedSession(test.id));
     setActiveTest(test);
@@ -2393,6 +2530,7 @@ export default function App() {
 
   const handleLaunchPersonalMock = async (size = 25) => {
     if (launchingPersonalMock) return;
+    if (blockGuestTestLaunch(null)) return;
     setLaunchingPersonalMock(true);
     try {
       const [{ buildPersonalMock, getPersonalMockProfile }, fullCatalog] = await Promise.all([
@@ -2461,6 +2599,7 @@ export default function App() {
 
   const handleLaunchWeakMiniMock = async (weakItem) => {
     if (!weakItem || launchingWeakTopicKey) return;
+    if (blockGuestTestLaunch(null)) return;
     const topicKey = `${weakItem.subject}::${weakItem.topic}`;
     setLaunchingWeakTopicKey(topicKey);
     try {
@@ -2491,6 +2630,7 @@ export default function App() {
 
   const handleLaunchAdaptiveMock = async (arg = 30) => {
     if (launchingAdaptive) return;
+    if (blockGuestTestLaunch(null)) return;
     setLaunchingAdaptive(true);
     try {
       const opts = typeof arg === 'object' && arg !== null ? arg : { maxQuestions: Number(arg) || 30 };
@@ -3000,7 +3140,7 @@ export default function App() {
             />
           )}
           {activeTab === 'shift-questions' && (
-            <ShiftQuestionsView profile={profile} onOpenAuth={() => openAuthPrompt('')} onNavigateTab={handleNavigateFromFooter} />
+            <ShiftQuestionsView profile={profile} onOpenAuth={(msg) => openAuthPrompt(msg || '', { mode: 'signup' })} onNavigateTab={handleNavigateFromFooter} />
           )}
           {activeTab === 'mock-tests' && (
             <>
@@ -3037,6 +3177,7 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onStartTopicQuiz={(customQuiz) => {
+                if (blockGuestTestLaunch(customQuiz)) return;
                 setSavedSession(null);
                 setActiveTest(customQuiz);
               }}
@@ -3068,6 +3209,7 @@ export default function App() {
                 onOpenAuth={openAuthPrompt}
                 onOpenPassPro={(tab, pk) => openPassProModal(tab, pk)}
                 onStartTopicQuiz={(customQuiz) => {
+                  if (blockGuestTestLaunch(customQuiz)) return;
                   const existing = getSavedSession(customQuiz.id);
                   setActiveSavedSession(existing);
                   setActiveTest(existing?.testSnapshot || customQuiz);
@@ -3146,7 +3288,7 @@ export default function App() {
                 onNavigateTab={handleNavigateFromFooter}
                 user={session?.user || null}
                 hasPassPro={hasPassPro}
-                onOpenAuth={(msg) => openAuthPrompt(msg)}
+                onOpenAuth={(msg) => openAuthPrompt(msg, { mode: 'signup' })}
                 onOpenPassPro={(tab = 'paid', pk) => openPassProModal(tab, pk)} 
                 onOpenMistakes={() => setIsMistakeModalOpen(true)}
                 onRecordStudy={(payload) => { setStudyStreak(recordStudyActivity(payload)); setTimeout(() => refreshServerStreak(), 1200); }}
@@ -3246,6 +3388,7 @@ export default function App() {
                 onSelectTool={(toolKey) => setActiveTab(toolSubTabToRouteKey(toolKey), '')}
                 onStartMock={() => handleStartMock(railwayTests[0])}
                 onStartCustomQuiz={(customQuiz) => {
+                  if (blockGuestTestLaunch(customQuiz)) return;
                   const existing = getSavedSession(customQuiz.id);
                   setActiveSavedSession(existing);
                   setActiveTest(existing?.testSnapshot || customQuiz);
@@ -3575,6 +3718,7 @@ export default function App() {
               setMistakeInitialSubject('all');
             }} 
             onStartCustomTest={(customQuiz) => {
+              if (blockGuestTestLaunch(customQuiz)) return;
               setIsMistakeModalOpen(false);
               setMistakeInitialSubject('all');
               const existing = getSavedSession(customQuiz.id);
@@ -3645,6 +3789,8 @@ export default function App() {
         {/* Viral 1-Question Friend Challenge Modal */}
         {challengeParam && (
           <ChallengeQuestionModal
+            user={session?.user || null}
+            onOpenAuth={(msg) => openAuthPrompt(msg, { mode: 'signup' })}
             challengeParam={challengeParam}
             onClose={() => {
               setChallengeParam(null);

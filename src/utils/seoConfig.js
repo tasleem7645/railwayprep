@@ -1010,7 +1010,7 @@ export const LIVE_TEST_FAQS = [
   },
   {
     q: 'Is the daily live test free? Do I need to log in?',
-    a: 'Yes, the daily live test is completely free and can be started without login, in Hindi and English. Logging in with a free account additionally saves your attempt to your profile so your live rank is recorded against your name.',
+    a: 'Yes, the daily live test is completely free with a free account, in Hindi and English. Your attempt is saved to your profile so your live rank is recorded against your name.',
   },
   {
     q: 'What happens if I miss the live window?',
@@ -1059,9 +1059,9 @@ export const SEO_ROUTES = [
     path: '/mock-tests',
     // Count-free stable title (SEO/CTR fix 2026-12-19): the exact count
     // lives in the page body/H1; meta carries the rounded 8,000+ milestone.
-    title: 'Railway & SSC Mock Tests 2026 — Shift 1 Free | RailwayPrep',
+    title: 'Railway & SSC Mock Tests 2026 — Free Mock Tests | RailwayPrep',
     description:
-      '8,000+ bilingual CBT mock tests for RRB NTPC, ALP, Group D and SSC GD, MTS, CGL, CHSL. Shift 1 free without login, Hindi + English, instant result.',
+      '8,000+ bilingual CBT mock tests for RRB NTPC, ALP, Group D and SSC GD, MTS, CGL, CHSL. Free shift tests with signup, Hindi + English, instant result.',
     keywords: 'RRB ALP test series, RRB Group D mock test online, RRB Technician mock test, ALP CBT 2 trades, SSC GD test series, SSC MTS mock test online',
     changefreq: 'daily',
     priority: '0.95',
@@ -1394,7 +1394,7 @@ export const SEO_ROUTES = [
     path: '/live-tests',
     title: 'Daily All-India Live Test — Free RRB NTPC, ALP, Group D Mock with Live Rank | RailwayPrep PRO',
     description:
-      'Attempt today\u2019s free All-India Live Test (9 AM–9 PM IST), rotating daily across RRB NTPC, ALP, Group D and Technician papers. Bilingual Hindi + English, live leaderboard, rank and percentile. No login needed to start.',
+      'Attempt today\u2019s free All-India Live Test (9 AM–9 PM IST), rotating daily across RRB NTPC, ALP, Group D and Technician papers. Bilingual Hindi + English, live leaderboard, rank and percentile. Free with a free account.',
     keywords: 'RRB live test today, daily live mock test railway, NTPC live test, ALP live test, Group D live mock test, all India live test rank',
     changefreq: 'daily',
     priority: '0.9',
@@ -1430,7 +1430,7 @@ export const SEO_ROUTES = [
     path: '/challenge',
     title: 'Friend Challenge — Beat My Score | RailwayPrep PRO',
     description:
-      'A friend has challenged you to attempt the same railway CBT mock test on RailwayPrep and beat their score. Free, bilingual Hindi + English, no login needed to start.',
+      'A friend has challenged you to attempt the same railway CBT mock test on RailwayPrep and beat their score. Free, bilingual Hindi + English, free with a free account.',
     keywords: 'railway mock test challenge, beat my score RRB',
     changefreq: 'monthly',
     priority: '0.1',
@@ -1520,7 +1520,7 @@ export const SEO_ROUTES = [
     path: '/ai-personal-mock',
     title: 'AI Personal Mock Test — Built From Your Weak Topics, Free | RailwayPrep PRO',
     description:
-      'Free personalised RRB mock test built from your weak topics: 10, 25 or 50 bilingual Hindi + English questions selected from your performance, with weak-topic improvement tracking. No login needed.',
+      'Free personalised RRB mock test built from your weak topics: 10, 25 or 50 bilingual Hindi + English questions selected from your performance, with weak-topic improvement tracking. Free with a free account.',
     keywords: 'AI personal mock test railway, weak topic mock test RRB, personalised mock test NTPC ALP Group D',
     changefreq: 'weekly',
     priority: '0.9',
