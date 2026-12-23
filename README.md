@@ -25,3 +25,5 @@ Live Portal: **https://railwayprep.com**
 - Automated Single-Section Subject Split (Mathematics, Reasoning, General Science, Current Affairs) for unified RRB ALP CBT-1 papers.
 - Multi-Dimensional Live Rank Matrix across **Raw Marks** and **TCS Official Normalized Score** (Overall, Shift, Category, Zone, Shift+Category, Shift+Zone, Shift+Category+Zone, and Category+Zone).
 - Shareable 1080×1350 HD Scorecard PNG with QR code & Masked Roll Number privacy toggle, Printable A4 Audit PDF, and Live CBT Re-Attempt for wrong questions.
+
+<!-- rebuild: Hindi options order fix (PR #110) production deploy retrigger, 2026-12-23 -->
