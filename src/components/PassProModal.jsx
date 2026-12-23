@@ -22,6 +22,7 @@ import { trackEvent } from '../analytics';
 import { trackCheckoutStart } from '../utils/activityTracker';
 import { TEST_COUNT_LABEL } from '../constants';
 import { isAdFreeUser } from '../utils/passType';
+import { CheckoutHelpCard } from './SupportAccess';
 
 const SUPPORT_EMAIL = 'support@railwayprep.com';
 // Student-facing checkout failure: never show server/secret configuration
@@ -1588,6 +1589,7 @@ export default function PassProModal({
                       Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment. Paid but Pass not active?{' '}
                       <a href="/support?cat=payment" onClick={(e) => { if (!e.metaKey && !e.ctrlKey && onNavigateRoute) { e.preventDefault(); if (!isPage && onClose) onClose(); onNavigateRoute('support', '?cat=payment'); } }} className="text-[#EA580C] font-bold hover:underline">Payment help</a>{' '}or email {SUPPORT_EMAIL}.
                     </p>
+                    <CheckoutHelpCard onNavigateRoute={onNavigateRoute} onClose={onClose} isPage={isPage} />
                   </div>
                 )}
 
