@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Pipes, Valves & Pipe Fitting",
+  "question": {
+   "en": "Non-return valve allows flow:",
+   "hi": "नॉन-रिटर्न वाल्व प्रवाह अनुमति देता है:"
+  },
+  "options": {
+   "en": [
+    "No direction",
+    "Only when closed",
+    "In one direction only",
+    "Both directions"
+   ],
+   "hi": [
+    "किसी दिशा में नहीं",
+    "केवल बंद होने पर",
+    "केवल एक दिशा में",
+    "दोनों दिशाओं में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Pipes, Valves & Pipe Fitting. Check valve prevents reverse flow/backflow.",
+   "keyConcept": "Pipes, Valves & Pipe Fitting",
+   "en": "Check valve prevents reverse flow/backflow.",
+   "hi": "चेक वाल्व उल्टा प्रवाह रोकता है।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Drill sleeve is used to:",
+   "hi": "ड्रिल स्लीव का उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Hold job",
+    "Measure hole",
+    "Fit smaller taper shank drill in larger spindle",
+    "Sharpen drill"
+   ],
+   "hi": [
+    "जॉब पकड़ने के लिए",
+    "छेद मापने के लिए",
+    "छोटे टेपर शैंक ड्रिल को बड़े स्पिंडल में लगाने के लिए",
+    "ड्रिल तेज करने के लिए"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. Sleeve adapts Morse taper sizes between drill and machine.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "Sleeve adapts Morse taper sizes between drill and machine.",
+   "hi": "स्लीव ड्रिल और मशीन के बीच मोर्स टेपर आकार अनुकूलित करती है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Basic Electricity",
+  "question": {
+   "en": "Resistors 10 Ω and 10 Ω in parallel give equivalent:",
+   "hi": "10 Ω और 10 Ω प्रतिरोध समानांतर में तुल्य देते हैं:"
+  },
+  "options": {
+   "en": [
+    "10 Ω",
+    "100 Ω",
+    "5 Ω",
+    "20 Ω"
+   ],
+   "hi": [
+    "10 Ω",
+    "100 Ω",
+    "5 Ω",
+    "20 Ω"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Basic Electricity. Parallel: 1/R=1/10+1/10, so R=5 Ω.",
+   "keyConcept": "Basic Electricity",
+   "en": "Parallel: 1/R=1/10+1/10, so R=5 Ω.",
+   "hi": "समानांतर: 1/R=1/10+1/10, इसलिए R=5 Ω।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Helical gears run quieter than spur because:",
+   "hi": "हेलिकल गियर स्पर से शांत चलते हैं क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "Teeth are square",
+    "No contact",
+    "Speed is zero",
+    "Teeth engage gradually"
+   ],
+   "hi": [
+    "दाँत वर्ग हैं",
+    "संपर्क नहीं",
+    "गति शून्य है",
+    "दाँत धीरे-धीरे जुड़ते हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. Angled teeth give gradual, overlapping contact.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "Angled teeth give gradual, overlapping contact.",
+   "hi": "कोणीय दाँत धीरे-धीरे अतिव्याप्त संपर्क देते हैं।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Worm gear is used for:",
+   "hi": "वर्म गियर का उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Speed increase only",
+    "Parallel shafts only",
+    "No reduction",
+    "Large speed reduction in one stage"
+   ],
+   "hi": [
+    "केवल गति वृद्धि",
+    "केवल समानांतर शाफ्ट",
+    "कोई न्यूनीकरण नहीं",
+    "एक चरण में बड़ा गति न्यूनीकरण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. Worm and wheel give high ratio between perpendicular shafts.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "Worm and wheel give high ratio between perpendicular shafts.",
+   "hi": "वर्म और पहिया लंबवत शाफ्टों के बीच उच्च अनुपात देते हैं।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Pipes, Valves & Pipe Fitting",
+  "question": {
+   "en": "Elbow fitting changes pipe direction by:",
+   "hi": "एल्बो फिटिंग पाइप दिशा बदलती है:"
+  },
+  "options": {
+   "en": [
+    "360°",
+    "90° (or 45°)",
+    "180° only",
+    "10°"
+   ],
+   "hi": [
+    "360°",
+    "90° (या 45°)",
+    "केवल 180°",
+    "10°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Pipes, Valves & Pipe Fitting. Elbows are standard 90°/45° direction-change fittings.",
+   "keyConcept": "Pipes, Valves & Pipe Fitting",
+   "en": "Elbows are standard 90°/45° direction-change fittings.",
+   "hi": "एल्बो मानक 90°/45° दिशा-परिवर्तन फिटिंग हैं।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hydraulics & Pneumatics",
+  "question": {
+   "en": "Air compressor receiver drain valve removes:",
+   "hi": "वायु संपीडित्र रिसीवर ड्रेन वाल्व हटाता है:"
+  },
+  "options": {
+   "en": [
+    "Compressed air only",
+    "Oil from motor",
+    "Dust from room",
+    "Condensed water"
+   ],
+   "hi": [
+    "केवल संपीडित वायु",
+    "मोटर तेल",
+    "कमरे की धूल",
+    "संघनित पानी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Hydraulics & Pneumatics. Moisture condenses in receiver and must be drained daily.",
+   "keyConcept": "Hydraulics & Pneumatics",
+   "en": "Moisture condenses in receiver and must be drained daily.",
+   "hi": "रिसीवर में नमी संघनित होती है, रोज निकालनी चाहिए।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Bronze is alloy of:",
+   "hi": "कांस्य किसका मिश्रधातु है?"
+  },
+  "options": {
+   "en": [
+    "Iron and nickel",
+    "Lead and tin",
+    "Copper and tin",
+    "Copper and zinc"
+   ],
+   "hi": [
+    "लोहा और निकल",
+    "सीसा और टिन",
+    "ताँबा और टिन",
+    "ताँबा और जस्ता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. Bronze = copper + tin, used for bearings/bushes.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "Bronze = copper + tin, used for bearings/bushes.",
+   "hi": "कांस्य = ताँबा + टिन, बेयरिंग/बुश में उपयोग होता है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Steel rule reading accuracy is generally up to:",
+   "hi": "स्टील रूल की पाठ्यांक सटीकता सामान्यतः होती है:"
+  },
+  "options": {
+   "en": [
+    "0.5 mm",
+    "0.01 mm",
+    "0.001 mm",
+    "5 mm"
+   ],
+   "hi": [
+    "0.5 mm",
+    "0.01 mm",
+    "0.001 mm",
+    "5 mm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Graduations and eye estimation limit steel rule to about 0.5 mm.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Graduations and eye estimation limit steel rule to about 0.5 mm.",
+   "hi": "अंशांकन और आँख अनुमान स्टील रूल को लगभग 0.5 mm तक सीमित करते हैं।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hand Tools, Filing, Sawing & Chipping",
+  "question": {
+   "en": "Second cut file is:",
+   "hi": "सेकंड कट फाइल है:"
+  },
+  "options": {
+   "en": [
+    "A shape of file",
+    "Finer than bastard",
+    "Coarser than rough",
+    "For wood only"
+   ],
+   "hi": [
+    "फाइल का आकार",
+    "बास्टर्ड से महीन",
+    "रफ से खुरदरी",
+    "केवल लकड़ी के लिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Hand Tools, Filing, Sawing & Chipping. Grades go rough, bastard, second cut, smooth, dead smooth.",
+   "keyConcept": "Hand Tools, Filing, Sawing & Chipping",
+   "en": "Grades go rough, bastard, second cut, smooth, dead smooth.",
+   "hi": "ग्रेड क्रम: रफ, बास्टर्ड, सेकंड कट, स्मूथ, डेड स्मूथ।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Pitch circle diameter for module 3, teeth 30 is:",
+   "hi": "मॉड्यूल 3, दाँत 30 के लिए पिच वृत्त व्यास है:"
+  },
+  "options": {
+   "en": [
+    "10 mm",
+    "33 mm",
+    "60 mm",
+    "90 mm"
+   ],
+   "hi": [
+    "10 mm",
+    "33 mm",
+    "60 mm",
+    "90 mm"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. PCD = module × teeth = 3×30 = 90 mm.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "PCD = module × teeth = 3×30 = 90 mm.",
+   "hi": "PCD = मॉड्यूल × दाँत = 3×30 = 90 mm।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Spring washer prevents loosening by:",
+   "hi": "स्प्रिंग वॉशर ढीला होना किससे रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Cutting thread",
+    "Increasing bolt length",
+    "Maintaining axial tension/friction",
+    "Gluing nut"
+   ],
+   "hi": [
+    "चूड़ी काटकर",
+    "बोल्ट लंबाई बढ़ाकर",
+    "अक्षीय तनाव/घर्षण बनाए रखकर",
+    "नट चिपकाकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. Compressed spring washer keeps load on nut threads.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "Compressed spring washer keeps load on nut threads.",
+   "hi": "दबा स्प्रिंग वॉशर नट चूड़ियों पर भार बनाए रखता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Safety, Maintenance & 5S",
+  "question": {
+   "en": "Safety colour used for mandatory signs (e.g. wear eye protection) is:",
+   "hi": "अनिवार्य संकेतों (जैसे आँख सुरक्षा पहनें) के लिए सुरक्षा रंग है:"
+  },
+  "options": {
+   "en": [
+    "Green",
+    "Blue",
+    "Red",
+    "Yellow"
+   ],
+   "hi": [
+    "हरा",
+    "नीला",
+    "लाल",
+    "पीला"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Safety, Maintenance & 5S. Blue circular signs indicate mandatory action.",
+   "keyConcept": "Safety, Maintenance & 5S",
+   "en": "Blue circular signs indicate mandatory action.",
+   "hi": "नीले गोल संकेत अनिवार्य क्रिया दर्शाते हैं।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Vernier height gauge is used with:",
+   "hi": "वर्नियर हाइट गेज किसके साथ उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Surface plate",
+    "Bench vice",
+    "Lathe chuck",
+    "Anvil"
+   ],
+   "hi": [
+    "सरफेस प्लेट",
+    "बेंच वाइस",
+    "लेथ चक",
+    "निहाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Its base slides on surface plate while scriber marks height.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Its base slides on surface plate while scriber marks height.",
+   "hi": "इसका आधार सरफेस प्लेट पर सरकता है और स्क्राइबर ऊँचाई चिह्नित करता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Facing operation produces surface:",
+   "hi": "फेसिंग क्रिया सतह बनाती है:"
+  },
+  "options": {
+   "en": [
+    "Perpendicular to axis",
+    "Parallel to axis",
+    "Threaded",
+    "Knurled"
+   ],
+   "hi": [
+    "अक्ष के लंबवत",
+    "अक्ष के समानांतर",
+    "चूड़ीदार",
+    "नर्ल्ड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. Tool moves across end face, making it flat and square to axis.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "Tool moves across end face, making it flat and square to axis.",
+   "hi": "औजार सिरे पर चलकर उसे समतल और अक्ष के वर्ग बनाता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Welding, Brazing, Soldering, Sheet Metal & Riveting",
+  "question": {
+   "en": "Snap head rivet is used where:",
+   "hi": "स्नैप हेड रिवेट वहाँ उपयोग होता है जहाँ:"
+  },
+  "options": {
+   "en": [
+    "Temporary joint",
+    "Strong joint with protruding head is acceptable",
+    "Flush surface needed",
+    "No head needed"
+   ],
+   "hi": [
+    "अस्थायी जोड़",
+    "उभरा सिर स्वीकार्य मजबूत जोड़ चाहिए",
+    "समतल सतह चाहिए",
+    "सिर नहीं चाहिए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Welding, Brazing, Soldering, Sheet Metal & Riveting. Rounded snap head gives strength where projection is allowed.",
+   "keyConcept": "Welding, Brazing, Soldering, Sheet Metal & Riveting",
+   "en": "Rounded snap head gives strength where projection is allowed.",
+   "hi": "गोल स्नैप हेड वहाँ मजबूती देता है जहाँ उभार चलता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Stud is a fastener with:",
+   "hi": "स्टड वह फास्टनर है जिसमें:"
+  },
+  "options": {
+   "en": [
+    "Slot head",
+    "No threads",
+    "Threads at both ends, no head",
+    "Hex head"
+   ],
+   "hi": [
+    "स्लॉट हेड",
+    "चूड़ी नहीं",
+    "दोनों सिरों पर चूड़ी, हेड नहीं",
+    "हेक्स हेड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. One end screws into body, nut tightens on other end.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "One end screws into body, nut tightens on other end.",
+   "hi": "एक सिरा बॉडी में कसता है, दूसरे पर नट कसता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Safety, Maintenance & 5S",
+  "question": {
+   "en": "Which PPE protects ears in a noisy grinding shop?",
+   "hi": "शोर वाली ग्राइंडिंग शॉप में कान किस PPE से बचते हैं?"
+  },
+  "options": {
+   "en": [
+    "Ear muffs/plugs",
+    "Safety shoes",
+    "Apron",
+    "Gloves"
+   ],
+   "hi": [
+    "ईयर मफ/प्लग",
+    "सुरक्षा जूते",
+    "एप्रन",
+    "दस्ताने"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Safety, Maintenance & 5S. Ear muffs or plugs reduce noise reaching the ear.",
+   "keyConcept": "Safety, Maintenance & 5S",
+   "en": "Ear muffs or plugs reduce noise reaching the ear.",
+   "hi": "ईयर मफ या प्लग कान तक पहुँचने वाला शोर घटाते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Pipes, Valves & Pipe Fitting",
+  "question": {
+   "en": "Pipe wrench jaws are serrated to:",
+   "hi": "पाइप रिंच जॉ दाँतेदार होते हैं ताकि:"
+  },
+  "options": {
+   "en": [
+    "Cut pipe",
+    "Measure pipe",
+    "Polish pipe",
+    "Grip round pipe firmly"
+   ],
+   "hi": [
+    "पाइप काटें",
+    "पाइप मापें",
+    "पाइप चमकाएँ",
+    "गोल पाइप मजबूती से पकड़ें"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Pipes, Valves & Pipe Fitting. Serrations bite pipe surface for torque grip.",
+   "keyConcept": "Pipes, Valves & Pipe Fitting",
+   "en": "Serrations bite pipe surface for torque grip.",
+   "hi": "दाँते पाइप सतह पकड़कर टॉर्क ग्रिप देते हैं।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Stainless steel resists rust mainly due to:",
+   "hi": "स्टेनलेस स्टील जंग मुख्यतः किससे रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Zinc coating",
+    "Oil film",
+    "Chromium oxide layer",
+    "Paint"
+   ],
+   "hi": [
+    "जस्ता लेप",
+    "तेल फिल्म",
+    "क्रोमियम ऑक्साइड परत",
+    "पेंट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. Chromium forms passive oxide film protecting surface.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "Chromium forms passive oxide film protecting surface.",
+   "hi": "क्रोमियम निष्क्रिय ऑक्साइड फिल्म बनाकर सतह बचाता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Welding, Brazing, Soldering, Sheet Metal & Riveting",
+  "question": {
+   "en": "Gas welding flame with excess oxygen is:",
+   "hi": "अधिक ऑक्सीजन वाली गैस वेल्डिंग ज्वाला है:"
+  },
+  "options": {
+   "en": [
+    "Carburising flame",
+    "Neutral flame",
+    "Reducing flame",
+    "Oxidising flame"
+   ],
+   "hi": [
+    "कार्बुराइजिंग ज्वाला",
+    "तटस्थ ज्वाला",
+    "अपचायक ज्वाला",
+    "ऑक्सीकरण ज्वाला"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Welding, Brazing, Soldering, Sheet Metal & Riveting. Excess oxygen makes flame oxidising and harmful for most steels.",
+   "keyConcept": "Welding, Brazing, Soldering, Sheet Metal & Riveting",
+   "en": "Excess oxygen makes flame oxidising and harmful for most steels.",
+   "hi": "अधिक ऑक्सीजन ज्वाला को ऑक्सीकरण बनाती है, अधिकांश स्टील के लिए हानिकारक।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Workshop Calculation & Science",
+  "question": {
+   "en": "Volume of cube side 5 cm is:",
+   "hi": "भुजा 5 cm घन का आयतन है:"
+  },
+  "options": {
+   "en": [
+    "25 cm³",
+    "15 cm³",
+    "75 cm³",
+    "125 cm³"
+   ],
+   "hi": [
+    "25 cm³",
+    "15 cm³",
+    "75 cm³",
+    "125 cm³"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Workshop Calculation & Science. Volume = side³ = 125 cm³.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "Volume = side³ = 125 cm³.",
+   "hi": "आयतन = भुजा³ = 125 cm³।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Helix angle of drill affects:",
+   "hi": "ड्रिल का हेलिक्स कोण प्रभावित करता है:"
+  },
+  "options": {
+   "en": [
+    "Shank size",
+    "Chip removal and cutting action",
+    "Drill length only",
+    "Colour"
+   ],
+   "hi": [
+    "शैंक आकार",
+    "चिप निकासी और कटिंग क्रिया",
+    "केवल ड्रिल लंबाई",
+    "रंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. Flute helix guides chips out and sets rake at edge.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "Flute helix guides chips out and sets rake at edge.",
+   "hi": "फ्लूट हेलिक्स चिप बाहर ले जाता और किनारे पर रेक तय करता है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hand Tools, Filing, Sawing & Chipping",
+  "question": {
+   "en": "Soft jaws on bench vice protect:",
+   "hi": "बेंच वाइस पर सॉफ्ट जॉ किसकी रक्षा करते हैं?"
+  },
+  "options": {
+   "en": [
+    "Finished workpiece surface",
+    "Vice screw",
+    "Handle",
+    "Floor"
+   ],
+   "hi": [
+    "फिनिश कार्यवस्तु सतह",
+    "वाइस स्क्रू",
+    "हैंडल",
+    "फर्श"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Hand Tools, Filing, Sawing & Chipping. Copper/aluminium soft jaws prevent jaw marks on finished work.",
+   "keyConcept": "Hand Tools, Filing, Sawing & Chipping",
+   "en": "Copper/aluminium soft jaws prevent jaw marks on finished work.",
+   "hi": "ताँबा/एल्युमिनियम सॉफ्ट जॉ फिनिश कार्य पर जॉ निशान रोकते हैं।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Pipes, Valves & Pipe Fitting",
+  "question": {
+   "en": "Thread sealing tape (PTFE) on pipe threads:",
+   "hi": "पाइप चूड़ी पर थ्रेड सीलिंग टेप (PTFE):"
+  },
+  "options": {
+   "en": [
+    "Welds joint",
+    "Seals and lubricates joint",
+    "Cuts thread",
+    "Increases diameter greatly"
+   ],
+   "hi": [
+    "जोड़ वेल्ड करता है",
+    "जोड़ सील और स्नेहित करता है",
+    "चूड़ी काटता है",
+    "व्यास बहुत बढ़ाता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Pipes, Valves & Pipe Fitting. PTFE tape fills thread gaps preventing leakage.",
+   "keyConcept": "Pipes, Valves & Pipe Fitting",
+   "en": "PTFE tape fills thread gaps preventing leakage.",
+   "hi": "PTFE टेप चूड़ी अंतर भरकर रिसाव रोकता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hand Tools, Filing, Sawing & Chipping",
+  "question": {
+   "en": "Hacksaw blade teeth point:",
+   "hi": "हैक्सॉ ब्लेड के दाँत किस ओर होते हैं?"
+  },
+  "options": {
+   "en": [
+    "Backward",
+    "Sideways",
+    "Alternately up/down",
+    "Forward, away from handle"
+   ],
+   "hi": [
+    "पीछे",
+    "पार्श्व में",
+    "बारी-बारी ऊपर/नीचे",
+    "आगे, हैंडल से दूर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Hand Tools, Filing, Sawing & Chipping. Cutting occurs on forward stroke, so teeth face forward.",
+   "keyConcept": "Hand Tools, Filing, Sawing & Chipping",
+   "en": "Cutting occurs on forward stroke, so teeth face forward.",
+   "hi": "कटाई आगे स्ट्रोक में होती है, इसलिए दाँत आगे होते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Depth of cut in turning: diameter reduces from 60 to 56 mm in one pass. Depth is:",
+   "hi": "टर्निंग में कट गहराई: व्यास एक पास में 60 से 56 mm घटता है। गहराई है:"
+  },
+  "options": {
+   "en": [
+    "8 mm",
+    "1 mm",
+    "2 mm",
+    "4 mm"
+   ],
+   "hi": [
+    "8 mm",
+    "1 mm",
+    "2 mm",
+    "4 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. Radial depth = (60−56)/2 = 2 mm.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "Radial depth = (60−56)/2 = 2 mm.",
+   "hi": "त्रिज्य गहराई = (60−56)/2 = 2 mm।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hydraulics & Pneumatics",
+  "question": {
+   "en": "Hydraulic cylinder force = pressure × piston area. At 10 MPa on 0.01 m², force is:",
+   "hi": "हाइड्रोलिक सिलिंडर बल = दाब × पिस्टन क्षेत्रफल। 0.01 m² पर 10 MPa से बल है:"
+  },
+  "options": {
+   "en": [
+    "100 kN",
+    "10 kN",
+    "1 kN",
+    "1000 kN"
+   ],
+   "hi": [
+    "100 kN",
+    "10 kN",
+    "1 kN",
+    "1000 kN"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Hydraulics & Pneumatics. F=10×10⁶×0.01=100,000 N=100 kN.",
+   "keyConcept": "Hydraulics & Pneumatics",
+   "en": "F=10×10⁶×0.01=100,000 N=100 kN.",
+   "hi": "F=10×10⁶×0.01=100,000 N=100 kN।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Workshop Calculation & Science",
+  "question": {
+   "en": "Density = mass/volume. Mass 780 g, volume 100 cm³, density is:",
+   "hi": "घनत्व = द्रव्यमान/आयतन। द्रव्यमान 780 g, आयतन 100 cm³, घनत्व है:"
+  },
+  "options": {
+   "en": [
+    "78 g/cm³",
+    "0.78 g/cm³",
+    "780 g/cm³",
+    "7.8 g/cm³"
+   ],
+   "hi": [
+    "78 g/cm³",
+    "0.78 g/cm³",
+    "780 g/cm³",
+    "7.8 g/cm³"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Workshop Calculation & Science. 780/100 = 7.8 g/cm³, like steel.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "780/100 = 7.8 g/cm³, like steel.",
+   "hi": "780/100 = 7.8 g/cm³, स्टील जैसा।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Cast iron has carbon about:",
+   "hi": "ढलवाँ लोहे में कार्बन लगभग होता है:"
+  },
+  "options": {
+   "en": [
+    "0.1–0.3%",
+    "0.5–0.8%",
+    "6–8%",
+    "2–4%"
+   ],
+   "hi": [
+    "0.1–0.3%",
+    "0.5–0.8%",
+    "6–8%",
+    "2–4%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. High carbon gives cast iron fluidity and brittleness.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "High carbon gives cast iron fluidity and brittleness.",
+   "hi": "उच्च कार्बन ढलवाँ लोहे को तरलता और भंगुरता देता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hydraulics & Pneumatics",
+  "question": {
+   "en": "3/2 valve is commonly used to control:",
+   "hi": "3/2 वाल्व सामान्यतः नियंत्रित करता है:"
+  },
+  "options": {
+   "en": [
+    "Tank level",
+    "Single-acting cylinder",
+    "Double-acting cylinder",
+    "Motor speed"
+   ],
+   "hi": [
+    "टैंक स्तर",
+    "सिंगल-एक्टिंग सिलिंडर",
+    "डबल-एक्टिंग सिलिंडर",
+    "मोटर गति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Hydraulics & Pneumatics. 3 ports supply/exhaust one side of single-acting cylinder.",
+   "keyConcept": "Hydraulics & Pneumatics",
+   "en": "3 ports supply/exhaust one side of single-acting cylinder.",
+   "hi": "3 पोर्ट सिंगल-एक्टिंग सिलिंडर के एक ओर आपूर्ति/निकास करते हैं।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Countersinking produces:",
+   "hi": "काउंटरसिंकिंग बनाती है:"
+  },
+  "options": {
+   "en": [
+    "Conical seat for countersunk screw head",
+    "Flat seat",
+    "Thread",
+    "Square hole"
+   ],
+   "hi": [
+    "काउंटरसंक स्क्रू हेड के लिए शंक्वाकार सीट",
+    "समतल सीट",
+    "चूड़ी",
+    "वर्ग छेद"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. Conical enlargement matches countersunk head angle.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "Conical enlargement matches countersunk head angle.",
+   "hi": "शंक्वाकार बड़ा भाग काउंटरसंक हेड कोण से मिलता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Acme thread is commonly used for:",
+   "hi": "एक्मे चूड़ी सामान्यतः उपयोग होती है:"
+  },
+  "options": {
+   "en": [
+    "Lead screws/power transmission",
+    "Pipe joints",
+    "Bottle caps",
+    "Wood screws"
+   ],
+   "hi": [
+    "लीड स्क्रू/शक्ति संचार",
+    "पाइप जोड़",
+    "बोतल ढक्कन",
+    "लकड़ी स्क्रू"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. Trapezoidal Acme form is strong for transmitting motion/load.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "Trapezoidal Acme form is strong for transmitting motion/load.",
+   "hi": "समलंब एक्मे रूप गति/भार संचार के लिए मजबूत है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Grinding wheel specification 'A46' indicates:",
+   "hi": "ग्राइंडिंग पहिया विनिर्देश 'A46' दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Aluminium oxide abrasive, grit 46",
+    "Wheel diameter 46",
+    "Bond type only",
+    "Speed 46 rpm"
+   ],
+   "hi": [
+    "एल्युमिनियम ऑक्साइड अपघर्षक, ग्रिट 46",
+    "पहिया व्यास 46",
+    "केवल बंध प्रकार",
+    "गति 46 rpm"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. A = aluminium oxide, number = grit size.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "A = aluminium oxide, number = grit size.",
+   "hi": "A = एल्युमिनियम ऑक्साइड, संख्या = ग्रिट आकार।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Welding, Brazing, Soldering, Sheet Metal & Riveting",
+  "question": {
+   "en": "Arc welding current for 3.15 mm electrode is roughly:",
+   "hi": "3.15 mm इलेक्ट्रोड के लिए आर्क वेल्डिंग धारा लगभग है:"
+  },
+  "options": {
+   "en": [
+    "300–400 A",
+    "500 A",
+    "90–130 A",
+    "10–20 A"
+   ],
+   "hi": [
+    "300–400 A",
+    "500 A",
+    "90–130 A",
+    "10–20 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Welding, Brazing, Soldering, Sheet Metal & Riveting. About 30–40 A per mm of electrode diameter gives ~100–125 A.",
+   "keyConcept": "Welding, Brazing, Soldering, Sheet Metal & Riveting",
+   "en": "About 30–40 A per mm of electrode diameter gives ~100–125 A.",
+   "hi": "इलेक्ट्रोड व्यास के प्रति mm लगभग 30–40 A से ~100–125 A मिलता है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Limits, Fits, Tolerances & Gauges",
+  "question": {
+   "en": "Basic size is:",
+   "hi": "मूल आकार है:"
+  },
+  "options": {
+   "en": [
+    "Tolerance",
+    "Size from which limits are derived",
+    "Actual measured size",
+    "Maximum size"
+   ],
+   "hi": [
+    "टॉलरेंस",
+    "वह आकार जिससे सीमाएँ निकाली जाती हैं",
+    "वास्तविक मापा आकार",
+    "अधिकतम आकार"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Limits, Fits, Tolerances & Gauges. Deviations are applied to basic size to get limits.",
+   "keyConcept": "Limits, Fits, Tolerances & Gauges",
+   "en": "Deviations are applied to basic size to get limits.",
+   "hi": "मूल आकार पर विचलन लगाकर सीमाएँ मिलती हैं।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hydraulics & Pneumatics",
+  "question": {
+   "en": "Flow control valve in pneumatic cylinder circuit controls:",
+   "hi": "न्यूमेटिक सिलिंडर परिपथ में फ्लो कंट्रोल वाल्व नियंत्रित करता है:"
+  },
+  "options": {
+   "en": [
+    "Air pressure only",
+    "Temperature",
+    "Oil level",
+    "Piston speed"
+   ],
+   "hi": [
+    "केवल वायु दाब",
+    "तापमान",
+    "तेल स्तर",
+    "पिस्टन गति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Hydraulics & Pneumatics. Restricting exhaust/supply flow sets cylinder speed.",
+   "keyConcept": "Hydraulics & Pneumatics",
+   "en": "Restricting exhaust/supply flow sets cylinder speed.",
+   "hi": "निकास/आपूर्ति प्रवाह रोककर सिलिंडर गति तय होती है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Safety, Maintenance & 5S",
+  "question": {
+   "en": "Housekeeping in workshop mainly prevents:",
+   "hi": "कार्यशाला में हाउसकीपिंग मुख्यतः रोकती है:"
+  },
+  "options": {
+   "en": [
+    "Power failure",
+    "Trips, slips and fire hazards",
+    "Tool wear only",
+    "Noise"
+   ],
+   "hi": [
+    "बिजली विफलता",
+    "ठोकर, फिसलन और आग खतरे",
+    "केवल औजार घिसाव",
+    "शोर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Safety, Maintenance & 5S. Clear floors and stored materials remove common accident causes.",
+   "keyConcept": "Safety, Maintenance & 5S",
+   "en": "Clear floors and stored materials remove common accident causes.",
+   "hi": "साफ फर्श और रखी सामग्री सामान्य दुर्घटना कारण हटाते हैं।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Engineering Drawing",
+  "question": {
+   "en": "Sectional view shows:",
+   "hi": "खंड दृश्य दिखाता है:"
+  },
+  "options": {
+   "en": [
+    "Internal details as if cut",
+    "Only outer shape",
+    "Colour",
+    "Weight"
+   ],
+   "hi": [
+    "काटे गए जैसे आंतरिक विवरण",
+    "केवल बाहरी आकार",
+    "रंग",
+    "वजन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Engineering Drawing. Cutting plane reveals hidden internal features.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Cutting plane reveals hidden internal features.",
+   "hi": "कटिंग तल छिपे आंतरिक भाग प्रकट करता है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Feed in turning is expressed as:",
+   "hi": "टर्निंग में फीड व्यक्त होती है:"
+  },
+  "options": {
+   "en": [
+    "rpm",
+    "m/min",
+    "mm per revolution",
+    "mm per minute only"
+   ],
+   "hi": [
+    "rpm",
+    "m/min",
+    "mm प्रति चक्कर",
+    "केवल mm प्रति मिनट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. Feed is tool advance for each workpiece revolution.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "Feed is tool advance for each workpiece revolution.",
+   "hi": "फीड प्रत्येक कार्य चक्कर में औजार की आगे बढ़त है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Engineering Drawing",
+  "question": {
+   "en": "Dimension line arrowheads touch:",
+   "hi": "विमा रेखा के तीर-शीर्ष छूते हैं:"
+  },
+  "options": {
+   "en": [
+    "Hatching",
+    "Title block",
+    "Extension lines",
+    "Centre lines"
+   ],
+   "hi": [
+    "हैचिंग को",
+    "शीर्षक ब्लॉक को",
+    "एक्सटेंशन रेखाओं को",
+    "केंद्र रेखाओं को"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Engineering Drawing. Arrows span between extension lines from measured features.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Arrows span between extension lines from measured features.",
+   "hi": "तीर मापे भागों की एक्सटेंशन रेखाओं के बीच होते हैं।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Welding, Brazing, Soldering, Sheet Metal & Riveting",
+  "question": {
+   "en": "Undercut in welding is:",
+   "hi": "वेल्डिंग में अंडरकट है:"
+  },
+  "options": {
+   "en": [
+    "Groove melted into base metal at weld toe",
+    "Extra weld metal",
+    "Porosity",
+    "Crack in centre"
+   ],
+   "hi": [
+    "वेल्ड टो पर आधार धातु में पिघला खांचा",
+    "अतिरिक्त वेल्ड धातु",
+    "छिद्रता",
+    "केंद्र में दरार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Welding, Brazing, Soldering, Sheet Metal & Riveting. Undercut reduces thickness and concentrates stress at toe.",
+   "keyConcept": "Welding, Brazing, Soldering, Sheet Metal & Riveting",
+   "en": "Undercut reduces thickness and concentrates stress at toe.",
+   "hi": "अंडरकट मोटाई घटाता और टो पर तनाव केंद्रित करता है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Chain drive advantage over belt is:",
+   "hi": "बेल्ट की तुलना में चेन ड्राइव का लाभ है:"
+  },
+  "options": {
+   "en": [
+    "No lubrication",
+    "Cheaper always",
+    "No slip, positive drive",
+    "Silent always"
+   ],
+   "hi": [
+    "स्नेहन नहीं",
+    "हमेशा सस्ता",
+    "फिसलन नहीं, धनात्मक ड्राइव",
+    "हमेशा शांत"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. Sprocket teeth engage chain links positively without slip.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "Sprocket teeth engage chain links positively without slip.",
+   "hi": "स्प्रॉकेट दाँत चेन लिंक को बिना फिसलन पकड़ते हैं।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Toughness is ability to:",
+   "hi": "टफनेस वह क्षमता है:"
+  },
+  "options": {
+   "en": [
+    "Resist scratching",
+    "Conduct heat",
+    "Stretch into wire",
+    "Absorb energy before fracture"
+   ],
+   "hi": [
+    "खरोंच रोकना",
+    "ऊष्मा संचालन",
+    "तार में खिंचना",
+    "टूटने से पहले ऊर्जा अवशोषित करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. Tough material withstands impact without breaking.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "Tough material withstands impact without breaking.",
+   "hi": "टफ पदार्थ बिना टूटे झटका सहता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Outside micrometer measures in range typically:",
+   "hi": "आउटसाइड माइक्रोमीटर सामान्यतः किस परास में मापता है?"
+  },
+  "options": {
+   "en": [
+    "Angles 0–360°",
+    "0–25 mm, 25–50 mm etc.",
+    "0–300 mm in one piece",
+    "Only depth"
+   ],
+   "hi": [
+    "कोण 0–360°",
+    "0–25 mm, 25–50 mm आदि",
+    "एक ही में 0–300 mm",
+    "केवल गहराई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Micrometers are made in 25 mm ranges for accuracy.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Micrometers are made in 25 mm ranges for accuracy.",
+   "hi": "सटीकता के लिए माइक्रोमीटर 25 mm परासों में बनते हैं।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hand Tools, Filing, Sawing & Chipping",
+  "question": {
+   "en": "Scraping is done to:",
+   "hi": "स्क्रेपिंग किसलिए की जाती है?"
+  },
+  "options": {
+   "en": [
+    "Produce flat bearing surface with oil pockets",
+    "Cut threads",
+    "Drill holes",
+    "Bend sheet"
+   ],
+   "hi": [
+    "तेल पॉकेट सहित समतल बेयरिंग सतह बनाने के लिए",
+    "चूड़ी काटने के लिए",
+    "छेद ड्रिल करने के लिए",
+    "शीट मोड़ने के लिए"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Hand Tools, Filing, Sawing & Chipping. Scraped spots hold lubricant and give accurate flat contact.",
+   "keyConcept": "Hand Tools, Filing, Sawing & Chipping",
+   "en": "Scraped spots hold lubricant and give accurate flat contact.",
+   "hi": "स्क्रेप किए धब्बे स्नेहक रखते और सटीक समतल संपर्क देते हैं।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Welding, Brazing, Soldering, Sheet Metal & Riveting",
+  "question": {
+   "en": "Brazing filler commonly used for steel is:",
+   "hi": "स्टील के लिए सामान्य ब्रेज़िंग फिलर है:"
+  },
+  "options": {
+   "en": [
+    "Aluminium foil",
+    "Brass/bronze alloy",
+    "Lead solder",
+    "Pure iron"
+   ],
+   "hi": [
+    "एल्युमिनियम पन्नी",
+    "पीतल/कांस्य मिश्रधातु",
+    "सीसा सोल्डर",
+    "शुद्ध लोहा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Welding, Brazing, Soldering, Sheet Metal & Riveting. Copper-zinc filler melts above 450°C and wets steel.",
+   "keyConcept": "Welding, Brazing, Soldering, Sheet Metal & Riveting",
+   "en": "Copper-zinc filler melts above 450°C and wets steel.",
+   "hi": "ताँबा-जस्ता फिलर 450°C से ऊपर पिघलकर स्टील को भिगोता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Centre drill is used to:",
+   "hi": "सेंटर ड्रिल का उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Ream holes",
+    "Cut threads",
+    "Make centre hole for lathe centre",
+    "Drill large holes"
+   ],
+   "hi": [
+    "छेद रीम करने में",
+    "चूड़ी काटने में",
+    "लेथ सेंटर के लिए सेंटर छेद बनाने में",
+    "बड़े छेद ड्रिल करने में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. Combined drill/countersink makes seat for dead/live centre.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "Combined drill/countersink makes seat for dead/live centre.",
+   "hi": "संयुक्त ड्रिल/काउंटरसिंक डेड/लाइव सेंटर की सीट बनाता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Basic Electricity",
+  "question": {
+   "en": "Fuse in a circuit protects against:",
+   "hi": "परिपथ में फ्यूज किससे रक्षा करता है?"
+  },
+  "options": {
+   "en": [
+    "Overcurrent/short circuit",
+    "Low voltage",
+    "High resistance only",
+    "Noise"
+   ],
+   "hi": [
+    "अतिधारा/शॉर्ट सर्किट",
+    "कम वोल्टेज",
+    "केवल उच्च प्रतिरोध",
+    "शोर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Basic Electricity. Fuse wire melts and breaks circuit when current exceeds rating.",
+   "keyConcept": "Basic Electricity",
+   "en": "Fuse wire melts and breaks circuit when current exceeds rating.",
+   "hi": "धारा रेटिंग से अधिक होने पर फ्यूज तार पिघलकर परिपथ तोड़ता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Limits, Fits, Tolerances & Gauges",
+  "question": {
+   "en": "Sine bar is used to measure:",
+   "hi": "साइन बार का उपयोग मापने में होता है:"
+  },
+  "options": {
+   "en": [
+    "Diameter",
+    "Depth",
+    "Roughness",
+    "Angles accurately"
+   ],
+   "hi": [
+    "व्यास",
+    "गहराई",
+    "खुरदरापन",
+    "कोण सटीकता से"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Limits, Fits, Tolerances & Gauges. Using slip gauges, sin(angle)=height/length of bar.",
+   "keyConcept": "Limits, Fits, Tolerances & Gauges",
+   "en": "Using slip gauges, sin(angle)=height/length of bar.",
+   "hi": "स्लिप गेज से sin(कोण)=ऊँचाई/बार लंबाई।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Bottoming tap is used for:",
+   "hi": "बॉटमिंग टैप का उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Threading to bottom of blind hole",
+    "Starting thread",
+    "External thread",
+    "Reaming"
+   ],
+   "hi": [
+    "ब्लाइंड छेद की तली तक चूड़ी बनाने में",
+    "चूड़ी शुरू करने में",
+    "बाहरी चूड़ी में",
+    "रीमिंग में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. Short chamfer lets it cut full thread near hole bottom.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "Short chamfer lets it cut full thread near hole bottom.",
+   "hi": "छोटा चैम्फर छेद तली के पास पूरी चूड़ी काटता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Combination set includes:",
+   "hi": "कॉम्बिनेशन सेट में शामिल हैं:"
+  },
+  "options": {
+   "en": [
+    "Divider and scriber only",
+    "Rule, square head, protractor head, centre head",
+    "Only rule",
+    "Micrometer and caliper"
+   ],
+   "hi": [
+    "केवल डिवाइडर और स्क्राइबर",
+    "रूल, स्क्वायर हेड, प्रोट्रैक्टर हेड, सेंटर हेड",
+    "केवल रूल",
+    "माइक्रोमीटर और कैलिपर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Interchangeable heads on one rule do several layout jobs.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Interchangeable heads on one rule do several layout jobs.",
+   "hi": "एक रूल पर बदलने वाले हेड कई लेआउट कार्य करते हैं।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Lathe bed ways guide:",
+   "hi": "लेथ बेड वेज़ किसे मार्गदर्शन देते हैं?"
+  },
+  "options": {
+   "en": [
+    "Chuck jaws",
+    "Motor",
+    "Carriage and tailstock",
+    "Spindle only"
+   ],
+   "hi": [
+    "चक जॉ",
+    "मोटर",
+    "कैरिज और टेलस्टॉक",
+    "केवल स्पिंडल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. Precision ways keep carriage/tailstock aligned with spindle axis.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "Precision ways keep carriage/tailstock aligned with spindle axis.",
+   "hi": "सटीक वेज़ कैरिज/टेलस्टॉक को स्पिंडल अक्ष से संरेखित रखते हैं।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Welding, Brazing, Soldering, Sheet Metal & Riveting",
+  "question": {
+   "en": "Seam in sheet metal folding is made with:",
+   "hi": "शीट धातु मोड़ में सीम किससे बनती है?"
+  },
+  "options": {
+   "en": [
+    "Scriber",
+    "Divider",
+    "Punch only",
+    "Seaming tool / grooving tool"
+   ],
+   "hi": [
+    "स्क्राइबर",
+    "डिवाइडर",
+    "केवल पंच",
+    "सीमिंग औजार / ग्रूविंग औजार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Welding, Brazing, Soldering, Sheet Metal & Riveting. Grooving tool closes folded seam tightly.",
+   "keyConcept": "Welding, Brazing, Soldering, Sheet Metal & Riveting",
+   "en": "Grooving tool closes folded seam tightly.",
+   "hi": "ग्रूविंग औजार मुड़ी सीम को मजबूती से बंद करता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Try square checks:",
+   "hi": "ट्राई स्क्वायर जाँचता है:"
+  },
+  "options": {
+   "en": [
+    "Squareness (90°) of surfaces",
+    "Diameter",
+    "Thread pitch",
+    "Hardness"
+   ],
+   "hi": [
+    "सतहों की वर्गता (90°)",
+    "व्यास",
+    "चूड़ी पिच",
+    "कठोरता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Blade at 90° to stock checks right-angle faces.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Blade at 90° to stock checks right-angle faces.",
+   "hi": "स्टॉक से 90° ब्लेड समकोण सतहें जाँचता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Lathe, Machining, Grinding & Lapping",
+  "question": {
+   "en": "Honing is mainly for:",
+   "hi": "होनिंग मुख्यतः किसके लिए है?"
+  },
+  "options": {
+   "en": [
+    "Sheet cutting",
+    "Welding",
+    "Finishing internal cylindrical surfaces",
+    "External threads"
+   ],
+   "hi": [
+    "शीट काटना",
+    "वेल्डिंग",
+    "आंतरिक बेलनाकार सतह फिनिश करने के लिए",
+    "बाहरी चूड़ी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Lathe, Machining, Grinding & Lapping. Honing stones finish bores to size and surface texture.",
+   "keyConcept": "Lathe, Machining, Grinding & Lapping",
+   "en": "Honing stones finish bores to size and surface texture.",
+   "hi": "होनिंग पत्थर बोर को आकार और सतह बनावट तक फिनिश करते हैं।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Workshop Calculation & Science",
+  "question": {
+   "en": "A lever effort arm 40 cm, load arm 10 cm. Mechanical advantage is:",
+   "hi": "उत्तोलक प्रयास भुजा 40 cm, भार भुजा 10 cm। यांत्रिक लाभ है:"
+  },
+  "options": {
+   "en": [
+    "30",
+    "4",
+    "0.25",
+    "50"
+   ],
+   "hi": [
+    "30",
+    "4",
+    "0.25",
+    "50"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Workshop Calculation & Science. MA = effort arm/load arm = 40/10 = 4.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "MA = effort arm/load arm = 40/10 = 4.",
+   "hi": "MA = प्रयास भुजा/भार भुजा = 40/10 = 4।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Nitriding is a:",
+   "hi": "नाइट्राइडिंग है:"
+  },
+  "options": {
+   "en": [
+    "Painting process",
+    "Casting process",
+    "Surface hardening process using nitrogen",
+    "Welding process"
+   ],
+   "hi": [
+    "पेंट प्रक्रिया",
+    "ढलाई प्रक्रिया",
+    "नाइट्रोजन से सतह कठोरीकरण प्रक्रिया",
+    "वेल्डिंग प्रक्रिया"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. Nitrogen diffuses into surface forming hard nitrides.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "Nitrogen diffuses into surface forming hard nitrides.",
+   "hi": "नाइट्रोजन सतह में फैलकर कठोर नाइट्राइड बनाता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Safety, Maintenance & 5S",
+  "question": {
+   "en": "Before lifting a heavy job manually, a fitter should:",
+   "hi": "भारी जॉब हाथ से उठाने से पहले फिटर को चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Bend knees and keep back straight",
+    "Bend back fully",
+    "Twist while lifting",
+    "Lift with one hand"
+   ],
+   "hi": [
+    "घुटने मोड़ें और पीठ सीधी रखें",
+    "पीठ पूरी मोड़ें",
+    "उठाते समय मुड़ें",
+    "एक हाथ से उठाएँ"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Safety, Maintenance & 5S. Leg muscles do the lifting, protecting the back from strain.",
+   "keyConcept": "Safety, Maintenance & 5S",
+   "en": "Leg muscles do the lifting, protecting the back from strain.",
+   "hi": "पैर की मांसपेशियाँ उठाती हैं, पीठ तनाव से बचती है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Limits, Fits, Tolerances & Gauges",
+  "question": {
+   "en": "Hole 40.00–40.025, shaft 40.02–40.045. Fit is:",
+   "hi": "छेद 40.00–40.025, शाफ्ट 40.02–40.045। फिट है:"
+  },
+  "options": {
+   "en": [
+    "Clearance fit",
+    "Interference fit",
+    "Running fit only",
+    "Transition fit"
+   ],
+   "hi": [
+    "क्लीयरेंस फिट",
+    "इंटरफेरेंस फिट",
+    "केवल रनिंग फिट",
+    "ट्रांजिशन फिट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Limits, Fits, Tolerances & Gauges. Tolerance zones overlap, so clearance or interference may occur.",
+   "keyConcept": "Limits, Fits, Tolerances & Gauges",
+   "en": "Tolerance zones overlap, so clearance or interference may occur.",
+   "hi": "टॉलरेंस क्षेत्र अतिव्याप्त हैं, इसलिए क्लीयरेंस या इंटरफेरेंस हो सकता है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Safety, Maintenance & 5S",
+  "question": {
+   "en": "Lockout/tagout during maintenance ensures:",
+   "hi": "अनुरक्षण के दौरान लॉकआउट/टैगआउट सुनिश्चित करता है:"
+  },
+  "options": {
+   "en": [
+    "Oil is changed",
+    "Machine cannot be started accidentally",
+    "Machine runs faster",
+    "Tools are sharpened"
+   ],
+   "hi": [
+    "तेल बदला जाता है",
+    "मशीन गलती से चालू नहीं हो सकती",
+    "मशीन तेज चलती है",
+    "औजार तेज होते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Safety, Maintenance & 5S. Isolating and locking energy sources prevents unexpected start-up.",
+   "keyConcept": "Safety, Maintenance & 5S",
+   "en": "Isolating and locking energy sources prevents unexpected start-up.",
+   "hi": "ऊर्जा स्रोत अलग और लॉक करने से अप्रत्याशित चालू होना रुकता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Taper roller bearing can support:",
+   "hi": "टेपर रोलर बेयरिंग सहारा दे सकता है:"
+  },
+  "options": {
+   "en": [
+    "Only belt pull",
+    "Radial and axial loads",
+    "Only axial",
+    "No load"
+   ],
+   "hi": [
+    "केवल बेल्ट खिंचाव",
+    "रेडियल और अक्षीय भार",
+    "केवल अक्षीय",
+    "कोई भार नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. Angled rollers carry combined radial-thrust loads.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "Angled rollers carry combined radial-thrust loads.",
+   "hi": "कोणीय रोलर संयुक्त रेडियल-थ्रस्ट भार उठाते हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hand Tools, Filing, Sawing & Chipping",
+  "question": {
+   "en": "Cross-cut chisel is used for:",
+   "hi": "क्रॉस-कट चीजल का उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Cutting sheets",
+    "Riveting",
+    "Filing",
+    "Cutting keyways and grooves"
+   ],
+   "hi": [
+    "शीट काटने में",
+    "रिवेटिंग में",
+    "फाइलिंग में",
+    "कीवे और खांचे काटने में"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Hand Tools, Filing, Sawing & Chipping. Its narrow edge cuts grooves and keyways.",
+   "keyConcept": "Hand Tools, Filing, Sawing & Chipping",
+   "en": "Its narrow edge cuts grooves and keyways.",
+   "hi": "इसका संकरा किनारा खांचे और कीवे काटता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Normalising steel involves:",
+   "hi": "स्टील नॉर्मलाइजिंग में होता है:"
+  },
+  "options": {
+   "en": [
+    "Freezing",
+    "Heating above critical and air cooling",
+    "Water quenching",
+    "Oil quenching only"
+   ],
+   "hi": [
+    "जमाना",
+    "क्रांतिक से ऊपर गर्म कर वायु में ठंडा करना",
+    "पानी में बुझाना",
+    "केवल तेल में बुझाना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. Air cooling refines grain and gives uniform structure.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "Air cooling refines grain and gives uniform structure.",
+   "hi": "वायु शीतलन कण संरचना सुधारकर एकसमान बनाता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Ratchet stop in micrometer ensures:",
+   "hi": "माइक्रोमीटर में रैचेट स्टॉप सुनिश्चित करता है:"
+  },
+  "options": {
+   "en": [
+    "Faster reading",
+    "Zero error",
+    "Locking spindle permanently",
+    "Uniform measuring pressure"
+   ],
+   "hi": [
+    "तेज पाठ्यांक",
+    "शून्य त्रुटि",
+    "स्पिंडल स्थायी लॉक",
+    "एकसमान मापन दाब"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Ratchet slips at fixed torque, giving consistent pressure.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Ratchet slips at fixed torque, giving consistent pressure.",
+   "hi": "रैचेट निश्चित टॉर्क पर फिसलता है, एकसमान दाब देता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Bearing clearance too small may cause:",
+   "hi": "बेयरिंग क्लीयरेंस बहुत कम होने से हो सकता है:"
+  },
+  "options": {
+   "en": [
+    "Lower friction always",
+    "Overheating and seizure",
+    "Excess vibration only",
+    "Better lubrication"
+   ],
+   "hi": [
+    "हमेशा कम घर्षण",
+    "अतितापन और सीज़र",
+    "केवल अधिक कंपन",
+    "बेहतर स्नेहन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. Tight bearing has no room for oil film/expansion, so heats up.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "Tight bearing has no room for oil film/expansion, so heats up.",
+   "hi": "तंग बेयरिंग में तेल फिल्म/प्रसार की जगह नहीं, इसलिए गर्म होता है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Measuring & Marking Tools",
+  "question": {
+   "en": "Feeler gauge measures:",
+   "hi": "फीलर गेज मापता है:"
+  },
+  "options": {
+   "en": [
+    "Angles",
+    "Weight",
+    "Small gaps/clearances",
+    "Large diameters"
+   ],
+   "hi": [
+    "कोण",
+    "वजन",
+    "छोटे अंतर/क्लीयरेंस",
+    "बड़े व्यास"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Measuring & Marking Tools. Thin blades of known thickness test gap size.",
+   "keyConcept": "Measuring & Marking Tools",
+   "en": "Thin blades of known thickness test gap size.",
+   "hi": "ज्ञात मोटाई के पतले ब्लेड अंतर आकार जाँचते हैं।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Engineering Drawing",
+  "question": {
+   "en": "Centre line in drawing is drawn as:",
+   "hi": "ड्राइंग में केंद्र रेखा खींची जाती है:"
+  },
+  "options": {
+   "en": [
+    "Thick continuous",
+    "Dashed",
+    "Freehand",
+    "Long-short chain thin line"
+   ],
+   "hi": [
+    "मोटी सतत",
+    "डैश",
+    "मुक्तहस्त",
+    "लंबी-छोटी चेन पतली रेखा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Concept: Engineering Drawing. Chain thin line marks axes/centres of circles.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Chain thin line marks axes/centres of circles.",
+   "hi": "चेन पतली रेखा अक्ष/वृत्त केंद्र दर्शाती है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hydraulics & Pneumatics",
+  "question": {
+   "en": "Hydraulic pump converts:",
+   "hi": "हाइड्रोलिक पंप परिवर्तित करता है:"
+  },
+  "options": {
+   "en": [
+    "Heat to light",
+    "Pressure to temperature",
+    "Mechanical energy to hydraulic energy",
+    "Hydraulic to electrical"
+   ],
+   "hi": [
+    "ऊष्मा को प्रकाश में",
+    "दाब को तापमान में",
+    "यांत्रिक ऊर्जा को हाइड्रोलिक ऊर्जा में",
+    "हाइड्रोलिक को विद्युत में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Hydraulics & Pneumatics. Pump driven by motor creates flow/pressure in oil.",
+   "keyConcept": "Hydraulics & Pneumatics",
+   "en": "Pump driven by motor creates flow/pressure in oil.",
+   "hi": "मोटर चालित पंप तेल में प्रवाह/दाब बनाता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Metals, Alloys & Heat Treatment",
+  "question": {
+   "en": "Forging improves metal by:",
+   "hi": "फोर्जिंग धातु को किससे सुधारती है?"
+  },
+  "options": {
+   "en": [
+    "Making it porous",
+    "Refining grain structure",
+    "Adding carbon",
+    "Melting it"
+   ],
+   "hi": [
+    "छिद्रयुक्त बनाकर",
+    "कण संरचना सुधारकर",
+    "कार्बन मिलाकर",
+    "पिघलाकर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Metals, Alloys & Heat Treatment. Hot working aligns grain flow and increases strength.",
+   "keyConcept": "Metals, Alloys & Heat Treatment",
+   "en": "Hot working aligns grain flow and increases strength.",
+   "hi": "गर्म कार्य कण प्रवाह संरेखित कर मजबूती बढ़ाता है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hand Tools, Filing, Sawing & Chipping",
+  "question": {
+   "en": "A mallet is used where:",
+   "hi": "मैलेट वहाँ उपयोग होता है जहाँ:"
+  },
+  "options": {
+   "en": [
+    "Light blows without damaging surface are needed",
+    "Heavy forging is done",
+    "Cutting is done",
+    "Threading is done"
+   ],
+   "hi": [
+    "सतह खराब किए बिना हल्के प्रहार चाहिए",
+    "भारी फोर्जिंग होती है",
+    "कटाई होती है",
+    "चूड़ी बनती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Hand Tools, Filing, Sawing & Chipping. Wooden/rubber mallet gives soft blows for assembly.",
+   "keyConcept": "Hand Tools, Filing, Sawing & Chipping",
+   "en": "Wooden/rubber mallet gives soft blows for assembly.",
+   "hi": "लकड़ी/रबर मैलेट असेंबली के लिए नरम प्रहार देता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Drilling, Reaming, Taps, Threads & Fasteners",
+  "question": {
+   "en": "Tap drill for M12 × 1.75 is about:",
+   "hi": "M12 × 1.75 के लिए टैप ड्रिल लगभग है:"
+  },
+  "options": {
+   "en": [
+    "8.5 mm",
+    "14 mm",
+    "10.25 mm",
+    "12 mm"
+   ],
+   "hi": [
+    "8.5 mm",
+    "14 mm",
+    "10.25 mm",
+    "12 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Concept: Drilling, Reaming, Taps, Threads & Fasteners. 12 − 1.75 = 10.25 mm.",
+   "keyConcept": "Drilling, Reaming, Taps, Threads & Fasteners",
+   "en": "12 − 1.75 = 10.25 mm.",
+   "hi": "12 − 1.75 = 10.25 mm।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Limits, Fits, Tolerances & Gauges",
+  "question": {
+   "en": "Ring gauge NO-GO end checks shaft:",
+   "hi": "रिंग गेज का NO-GO सिरा शाफ्ट की जाँच करता है:"
+  },
+  "options": {
+   "en": [
+    "Thread pitch",
+    "Minimum size limit",
+    "Maximum size limit",
+    "Length"
+   ],
+   "hi": [
+    "चूड़ी पिच",
+    "न्यूनतम आकार सीमा",
+    "अधिकतम आकार सीमा",
+    "लंबाई"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Concept: Limits, Fits, Tolerances & Gauges. NO-GO ring must not pass, proving shaft not below lower limit.",
+   "keyConcept": "Limits, Fits, Tolerances & Gauges",
+   "en": "NO-GO ring must not pass, proving shaft not below lower limit.",
+   "hi": "NO-GO रिंग नहीं गुजरनी चाहिए, इससे शाफ्ट निचली सीमा से छोटा नहीं सिद्ध होता।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Bearings, Gears & Power Transmission",
+  "question": {
+   "en": "Flexible coupling accommodates:",
+   "hi": "फ्लेक्सिबल कपलिंग समायोजित करती है:"
+  },
+  "options": {
+   "en": [
+    "Small misalignment between shafts",
+    "Large speed change",
+    "Thread cutting",
+    "Bearing load"
+   ],
+   "hi": [
+    "शाफ्टों के बीच छोटा असंरेखण",
+    "बड़ा गति परिवर्तन",
+    "चूड़ी कटाई",
+    "बेयरिंग भार"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Bearings, Gears & Power Transmission. Elastic elements absorb slight angular/parallel misalignment.",
+   "keyConcept": "Bearings, Gears & Power Transmission",
+   "en": "Elastic elements absorb slight angular/parallel misalignment.",
+   "hi": "लचीले तत्व हल्का कोणीय/समानांतर असंरेखण अवशोषित करते हैं।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Fitter",
+  "subject": "Fitter",
+  "topic": "Fitter Trade • Hydraulics & Pneumatics",
+  "question": {
+   "en": "Quick exhaust valve helps cylinder:",
+   "hi": "क्विक एग्जॉस्ट वाल्व सिलिंडर की मदद करता है:"
+  },
+  "options": {
+   "en": [
+    "Return/extend faster by dumping air locally",
+    "Move slower",
+    "Stop midway",
+    "Increase pressure"
+   ],
+   "hi": [
+    "स्थानीय वायु निकालकर तेज लौटने/बढ़ने में",
+    "धीरे चलने में",
+    "बीच में रुकने में",
+    "दाब बढ़ाने में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Concept: Hydraulics & Pneumatics. Air exhausts near cylinder instead of through long valve path.",
+   "keyConcept": "Hydraulics & Pneumatics",
+   "en": "Air exhausts near cylinder instead of through long valve path.",
+   "hi": "वायु लंबे वाल्व मार्ग के बजाय सिलिंडर पास से निकलती है।"
+  }
+ }
+]
