@@ -38,6 +38,7 @@ import StreakCard from './StreakCard';
 import { ScoreGraph, FriendsPanel, PointsPassExtras, SettingsExtras } from './UserPanelExtras';
 import PassDaysRemaining from './PassDaysRemaining';
 import EmailLogPanel from './EmailLogPanel';
+import ReferralCreditPanel from './ReferralCreditPanel';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
@@ -1296,7 +1297,7 @@ export default function UserDashboardModal({
                       <div className="text-right">
                         <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">Referrals</div>
                         <div className="text-sm font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">
-                          {profile?.referral_count || 0} / 5 Friends
+                          {profile?.referral_count || 0} Friends
                         </div>
                       </div>
                     </div>
@@ -1926,7 +1927,7 @@ export default function UserDashboardModal({
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
                   <div className="text-[#5B6570] dark:text-[#94A3B8]">Verified Referrals</div>
                   <div className="text-[#EA580C] dark:text-[#FF8A3D] font-black text-sm mt-1">
-                    {profile?.referral_count || 0} / 5 Friends (+₹40/friend)
+                    {profile?.referral_count || 0} Friends referred
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
@@ -1943,16 +1944,18 @@ export default function UserDashboardModal({
                 </div>
               </div>
 
+              <ReferralCreditPanel user={user} profile={profile} onRefreshProfile={onRefreshProfile} />
+
               {/* Direct Referral Link Generator */}
               <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#252B3B] space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-black text-[#1D6FB8] dark:text-[#60A5FA] uppercase tracking-wide">
                       <Gift className="w-4 h-4" />
-                      <span>Direct Referral Invite Link (₹40 Signup + ₹40/Refer Upto 5 Friends)</span>
+                      <span>Direct Referral Invite Link — Friend Buys Pass, You Get a Free 3-Month Pass</span>
                     </div>
                     <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
-                      Share this direct link with friends. When they sign up and verify through it, your count updates automatically.
+                      Share this direct link with friends. When a friend buys Pass Pro for ₹49 or more, you earn a ₹40 referral credit for a free 3-month Pass. No limit.
                     </p>
                   </div>
                   <button

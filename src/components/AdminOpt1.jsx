@@ -575,3 +575,104 @@ export function CouponControlScreen({ setMsg, onOpen }) {
     </div>
   );
 }
+
+// Referral Credit setting + earned/redeemed/reversed list.
+// Rule: friend pays Rs49+ for Pass Pro -> referrer earns one credit ->
+// redeem for a 3-month Referral Pass at Rs0 (ads still show).
+export function ReferralCreditScreen({ setMsg, onOpen360 }) {
+  const [cfg, setCfg] = useState({ enabled: true, credit_inr: 40, min_friend_payment_inr: 49, pass_months: 3, refund_reversal: true });
+  const [rows, setRows] = useState([]);
+  const [names, setNames] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true); setError('');
+    const [{ data: setting, error: e1 }, { data: credits, error: e2 }] = await Promise.all([
+      supabase.from('site_settings').select('value').eq('key', 'referral_credit_config').maybeSingle(),
+      supabase.from('referral_credits')
+        .select('id, referrer_id, referred_user_id, credit_inr, pass_months, status, earned_at, redeemed_at')
+        .order('earned_at', { ascending: false }).limit(100),
+    ]);
+    if (e1 || e2) setError((e1 || e2).message);
+    if (setting?.value) setCfg((c) => ({ ...c, ...setting.value }));
+    setRows(credits || []);
+    const ids = [...new Set((credits || []).flatMap((r) => [r.referrer_id, r.referred_user_id]))];
+    if (ids.length) {
+      const { data: profs } = await supabase.from('profiles').select('id, full_name').in('id', ids);
+      setNames(Object.fromEntries((profs || []).map((p) => [p.id, p.full_name || 'Student'])));
+    }
+    setLoading(false);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const save = async () => {
+    setSaving(true);
+    const { data, error: err } = await supabase.rpc('admin_update_referral_credit_config', { p_config: cfg });
+    setSaving(false);
+    if (err) setMsg?.(`Referral setting could not save: ${err.message}`);
+    else { setCfg((c) => ({ ...c, ...data })); setMsg?.('Referral Credit setting saved. New referrals use the new values; earned credits do not change.'); }
+  };
+  const num = (k) => (e) => setCfg((c) => ({ ...c, [k]: Number(e.target.value) }));
+  const counts = rows.reduce((a, r) => ({ ...a, [r.status]: (a[r.status] || 0) + 1 }), {});
+
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="font-display text-[26px] leading-tight font-black text-[#0B2A4A] dark:text-[#F8FAFC]">Referral Credit Setting</h2>
+        <p className={subCls}>Friend buys Pass Pro at the minimum payment → referrer earns one credit → redeem for a free Referral Pass. No limit. Signup Bonus stays checkout discount only. Referral Pass shows ads.</p>
+      </div>
+      <div className={`${cardCls} p-4 sm:p-5 space-y-4`}>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <label className="space-y-1"><span className={subCls}>Credit amount (₹)</span>
+            <input type="number" min="0" className={`${inputCls} w-full`} value={cfg.credit_inr} onChange={num('credit_inr')} /></label>
+          <label className="space-y-1"><span className={subCls}>Friend minimum payment (₹)</span>
+            <input type="number" min="1" className={`${inputCls} w-full`} value={cfg.min_friend_payment_inr} onChange={num('min_friend_payment_inr')} /></label>
+          <label className="space-y-1"><span className={subCls}>Pass duration (months)</span>
+            <input type="number" min="1" max="24" className={`${inputCls} w-full`} value={cfg.pass_months} onChange={num('pass_months')} /></label>
+        </div>
+        <div className="flex flex-wrap gap-4 text-[13px] font-bold text-[#111827] dark:text-[#E2E8F0]">
+          <label className="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={!!cfg.enabled} onChange={(e) => setCfg((c) => ({ ...c, enabled: e.target.checked }))} /> Referral credit on
+          </label>
+          <label className="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={!!cfg.refund_reversal} onChange={(e) => setCfg((c) => ({ ...c, refund_reversal: e.target.checked }))} /> Reverse credit on full refund
+          </label>
+        </div>
+        <button type="button" onClick={save} disabled={saving}
+          className="min-h-[40px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-50 px-4 py-2 text-[13px] font-black text-white rp-keep-white cursor-pointer">
+          {saving ? 'Saving…' : 'Save Setting'}
+        </button>
+      </div>
+      <div className={`${cardCls} p-4 sm:p-5 space-y-3`}>
+        <h3 className={`${titleCls} inline-flex items-center gap-2`}><Gift className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+          Credits — Earned {counts.earned || 0} · Redeemed {counts.redeemed || 0} · Reversed {counts.reversed || 0}</h3>
+        {loading && <p className={subCls}>Loading credits…</p>}
+        {error && <p className="text-sm font-semibold text-[#BE123C] dark:text-[#FDA4AF]">Credits could not load: {error}</p>}
+        {!loading && !error && rows.length === 0 && (
+          <p className={subCls}>No referral credit earned yet. The first credit appears when a referred friend buys Pass Pro for ₹{cfg.min_friend_payment_inr} or more.</p>
+        )}
+        <ul className="divide-y divide-[#EEF2F6] dark:divide-[#252B3B]">
+          {rows.map((r) => (
+            <li key={r.id} className="py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px]">
+              <span>
+                <button type="button" className="font-bold text-[#1D6FB8] dark:text-[#60A5FA] cursor-pointer"
+                  onClick={() => onOpen360?.(r.referrer_id, 'Referral Credit', names[r.referrer_id])}>
+                  {names[r.referrer_id] || 'Student'}
+                </button>
+                <span className={subCls}> ← friend </span>
+                <button type="button" className="font-bold text-[#1D6FB8] dark:text-[#60A5FA] cursor-pointer"
+                  onClick={() => onOpen360?.(r.referred_user_id, 'Referral Credit', names[r.referred_user_id])}>
+                  {names[r.referred_user_id] || 'Student'}
+                </button>
+                <span className={subCls}> · ₹{r.credit_inr} · {fmtTime(r.earned_at)}</span>
+              </span>
+              <span className="font-black uppercase text-[11px] text-[#EA580C]">{r.status}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

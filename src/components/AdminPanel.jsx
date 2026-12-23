@@ -22,7 +22,7 @@ import { isAdFreeUser } from '../utils/passType';
 import AdminVerifiedBadge from './AdminVerifiedBadge';
 import AbandonedLeadsPanel from './AbandonedLeadsPanel';
 import EmailLogPanel from './EmailLogPanel';
-import { TodayScreen, LeadsScreen, LiveControlScreen, BackupHealthScreen, EntitlementsScreen, CouponControlScreen } from './AdminOpt1';
+import { TodayScreen, LeadsScreen, LiveControlScreen, BackupHealthScreen, EntitlementsScreen, CouponControlScreen, ReferralCreditScreen } from './AdminOpt1';
 import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference, findDuplicateSuspectIds } from '../utils/paymentState';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
@@ -53,6 +53,7 @@ const ADMIN_DOMAINS = [
       { key: 'ledger', icon: Download, title: 'Income & CRM Exports', desc: 'Google Sheet sync, CSV, ITR PDF & Bot setup', keywords: 'ledger csv itr pdf sheets backup' },
       { key: 'coupons', icon: Gift, title: 'Coupons & Checkout Offers', desc: 'Free pass days, points & discount % codes', keywords: 'coupon promo discount code' },
       { key: 'couponcontrol', icon: TicketPercent, title: 'Coupon Control', desc: 'Expiry, one-time use, on/off & usage', keywords: 'coupon control expiry one time max uses plan' },
+      { key: 'referralcredit', icon: Gift, title: 'Referral Credit Setting', desc: 'Rs40 credit, friend Rs49+ payment, 3-month Pass, on/off', keywords: 'referral credit setting bonus friend payment' },
       { key: 'emaillog', icon: Mail, title: 'Email Log', desc: 'Sent, opened, clicked & bounced student emails', keywords: 'email log mail opened clicked bounced resend' },
     ],
   },
@@ -1181,6 +1182,9 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             )}
             {!subViewOpen && view === 'couponcontrol' && (
               <CouponControlScreen setMsg={setMsg} onOpen={open} />
+            )}
+            {!subViewOpen && view === 'referralcredit' && (
+              <ReferralCreditScreen setMsg={setMsg} onOpen360={(uid, backLbl, name) => open360(uid, backLbl, name)} />
             )}
 
             {/* CMS 2.0 Visual Builder */}
