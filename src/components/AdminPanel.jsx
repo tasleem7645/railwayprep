@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bot, CalendarClock, CalendarDays,
   CheckCircle2, ClipboardList, Crown, Download, Eye, Flag, Gift, History, LayoutDashboard,
-  Flame, HeartPulse, LifeBuoy, Mail, Megaphone, Plus, Printer, RefreshCw, Repeat, RotateCcw, Search, Send, Settings, TicketPercent, Trophy,
-  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
+  Flame, HeartPulse, LifeBuoy, Mail, Megaphone, Menu, Plus, Printer, RefreshCw, Repeat, RotateCcw, Search, Send, Settings, TicketPercent, Trophy,
+  ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, X, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
 import AdminAddons from './AdminAddons';
@@ -179,6 +179,15 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [view, setView] = useState(null);
   const [refreshTick, setRefreshTick] = useState(0);
   const [activeMobileDomain, setActiveMobileDomain] = useState('revenue');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setMobileMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow; };
+  }, [mobileMenuOpen]);
   const [globalQuery, setGlobalQuery] = useState('');
   const [stats, setStats] = useState(null);
   const [pending, setPending] = useState(null);
@@ -584,6 +593,74 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const crmTotalPages = Math.max(1, Math.ceil(crmTotal / CRM_PAGE_SIZE));
   const subViewOpen = Boolean(student360State || membershipModalUser || drilldownState);
   const currentMobileGroup = ADMIN_DOMAINS.find((d) => d.id === activeMobileDomain) || ADMIN_DOMAINS[0];
+
+  // One shared left-menu body: desktop rail (md+) and the mobile
+  // slide-in drawer render the exact same pinned + domain sections.
+  const renderAdminNav = (onSelect = null) => (
+    <>
+      <div className="space-y-1">
+        <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">Pinned — Daily Work</p>
+        <div className="space-y-0.5">
+          {PINNED_ITEMS.map((item) => {
+            const active = view === item.key && !subViewOpen;
+            const badge = item.key ? badgeForKey(item.key) : null;
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => { open(item.key); if (onSelect) onSelect(); }}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 md:py-2 rounded-xl text-[13px] md:text-[12.5px] font-bold cursor-pointer transition-colors ${
+                  active ? 'bg-[#08203A] text-white rp-keep-white shadow-[inset_3px_0_0_#EA580C]' : 'text-[#C7D8EA] hover:bg-white/10 hover:text-white'
+                }`}
+              >
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <Icon className="w-4 h-4 md:w-3.5 md:h-3.5 shrink-0 text-[#FB923C]" aria-hidden="true" />
+                  <span className="truncate">{item.title}</span>
+                </span>
+                {badge && Number(badge.text) > 0 && badge.urgent && (
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {ADMIN_DOMAINS.map((domain) => (
+        <div key={domain.id} className="space-y-1">
+          <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">{domain.label}</p>
+          <div className="space-y-0.5">
+            {domain.items.map((item) => {
+              const active = view === item.key && !subViewOpen;
+              const badge = badgeForKey(item.key);
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => { open(item.key); if (onSelect) onSelect(); }}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 md:py-2 rounded-xl text-[13px] md:text-[12.5px] font-bold cursor-pointer transition-colors ${
+                    active ? 'bg-[#08203A] text-white rp-keep-white shadow-[inset_3px_0_0_#EA580C]' : 'text-[#C7D8EA] hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <Icon className="w-4 h-4 md:w-3.5 md:h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{item.title}</span>
+                  </span>
+                  {badge && Number(badge.text) > 0 && (
+                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums ${
+                      active ? 'bg-white/20 text-white rp-keep-white' : badge.crit ? 'bg-[#DC2626] text-white rp-keep-white' : badge.urgent ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white/10 text-[#C7D8EA]'
+                    }`}>{badge.text}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </>
+  );
+
   // Settled = approved/verified, matching the server RPCs. Prefer the
   // whole-table RPC total over the loaded (latest 500) slice.
   const settledPayments = payments.filter((x) => ['approved', 'verified'].includes(x.status));
@@ -736,7 +813,18 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
         ) : null}
 
         {/* Mobile Domain + Module Switcher (Zero Click-Wall on Phones) */}
-        <div className="xl:hidden space-y-2.5">
+        <div className="md:hidden space-y-2.5">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open admin menu"
+            aria-expanded={mobileMenuOpen}
+            className="w-full min-h-[46px] rounded-xl bg-[#0B2A4A] text-white rp-keep-white px-4 py-2.5 text-sm font-extrabold inline-flex items-center gap-2.5 cursor-pointer shadow-sm active:bg-[#08203A]"
+          >
+            <Menu className="w-5 h-5 text-[#FB923C]" aria-hidden="true" />
+            <span>Admin Menu</span>
+            <span className="ml-auto text-[11px] font-bold text-[#8FB3D9] truncate">{view ? (VIEW_META[view]?.title || '') : 'Today'}</span>
+          </button>
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Pinned daily work">
             {PINNED_ITEMS.map((item) => {
               const active = view === item.key && !subViewOpen;
@@ -826,87 +914,45 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           )}
         </div>
 
+        {/* Mobile left slide-in menu (drawer) — same sections as desktop rail */}
+        <div className={`md:hidden fixed inset-0 z-[120] ${mobileMenuOpen ? '' : 'pointer-events-none'}`} aria-hidden={!mobileMenuOpen}>
+          <button
+            type="button"
+            aria-label="Close admin menu"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`absolute inset-0 w-full h-full bg-[#0B2A4A]/60 backdrop-blur-[2px] cursor-pointer transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100' : 'opacity-0'}`}
+          />
+          <aside
+            aria-label="Admin menu"
+            className={`rp-keep-dark absolute left-0 top-0 h-full w-[84vw] max-w-[320px] bg-[#0B2A4A] text-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+          >
+            <div className="flex items-center justify-between gap-3 px-4 pt-5 pb-3 border-b border-white/10 shrink-0">
+              <div className="min-w-0">
+                <p className="text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">RailwayPrep</p>
+                <p className="text-base font-black text-white rp-keep-white truncate">Admin Menu</p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-10 h-10 shrink-0 rounded-xl bg-white/10 hover:bg-white/20 inline-flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-5 h-5 text-white" aria-hidden="true" />
+              </button>
+            </div>
+            <nav className="flex-1 overflow-y-auto p-3 space-y-4 pb-8">
+              {renderAdminNav(() => setMobileMenuOpen(false))}
+            </nav>
+          </aside>
+        </div>
+
         {/* Desktop Option 2 Sticky Left-Rail SaaS Workstation + Right Embedded Workspace */}
-        <div className="flex flex-col lg:flex-row gap-6 items-start">
+        <div className="flex flex-col md:flex-row gap-4 xl:gap-6 items-start">
 
           {/* Sticky Charcoal Left Sidebar (Desktop) */}
-          <aside className="hidden xl:block w-[268px] shrink-0 sticky top-20" aria-label="Admin domains navigation">
+          <aside className="hidden md:block w-[224px] xl:w-[268px] shrink-0 sticky top-20" aria-label="Admin domains navigation">
             <nav className="rp-keep-dark rounded-2xl bg-[#0B2A4A] border border-[#12365E] p-3 text-white shadow-sm space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
-              <div className="space-y-1">
-                <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">Pinned — Daily Work</p>
-                <div className="space-y-0.5">
-                  {PINNED_ITEMS.map((item) => {
-                    const active = view === item.key && !subViewOpen;
-                    const badge = item.key ? badgeForKey(item.key) : null;
-                    const Icon = item.icon;
-                    return (
-                      <button
-                        key={item.title}
-                        type="button"
-                        onClick={() => open(item.key)}
-                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[12.5px] font-bold cursor-pointer transition-colors ${
-                          active ? 'bg-[#08203A] text-white rp-keep-white shadow-[inset_3px_0_0_#EA580C]' : 'text-[#C7D8EA] hover:bg-white/10 hover:text-white'
-                        }`}
-                      >
-                        <span className="inline-flex items-center gap-2 min-w-0">
-                          <Icon className="w-3.5 h-3.5 shrink-0 text-[#FB923C]" aria-hidden="true" />
-                          <span className="truncate">{item.title}</span>
-                        </span>
-                        {badge && Number(badge.text) > 0 && badge.urgent && (
-                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {ADMIN_DOMAINS.map((domain) => (
-                <div key={domain.id} className="space-y-1">
-                  <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">
-                    {domain.label}
-                  </p>
-                  <div className="space-y-0.5">
-                    {domain.items.map((item) => {
-                      const active = view === item.key && !subViewOpen;
-                      const badge = badgeForKey(item.key);
-                      const Icon = item.icon;
-                      return (
-                        <button
-                          key={item.key}
-                          type="button"
-                          onClick={() => open(item.key)}
-                          className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[12.5px] font-bold cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-[#08203A] text-white rp-keep-white shadow-[inset_3px_0_0_#EA580C]'
-                              : 'text-[#C7D8EA] hover:bg-white/10 hover:text-white'
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-2 min-w-0">
-                            <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            <span className="truncate">{item.title}</span>
-                          </span>
-                          {badge && Number(badge.text) > 0 && (
-                            <span
-                              className={`px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums ${
-                                active
-                                  ? 'bg-white/20 text-white rp-keep-white'
-                                  : badge.crit
-                                  ? 'bg-[#DC2626] text-white rp-keep-white'
-                                  : badge.urgent
-                                  ? 'bg-[#EA580C] text-white rp-keep-white'
-                                  : 'bg-white/10 text-[#C7D8EA]'
-                              }`}
-                            >
-                              {badge.text}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
+              {renderAdminNav()}
             </nav>
           </aside>
 
