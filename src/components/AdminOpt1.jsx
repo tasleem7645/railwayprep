@@ -100,7 +100,7 @@ function LeadRow({ lead, onOpen360 }) {
           <span className="rounded-full bg-slate-100 dark:bg-[#1C2230] px-2 py-0.5 text-[10px] font-black uppercase text-[#475569] dark:text-[#CBD5E1]">{examOf(p)}</span>
           <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${TIER_STYLE[lead.tier]}`}>{lead.tier}</span>
         </span>
-        <span className="block truncate text-[12.5px] text-[#475569] dark:text-[#94A3B8]">{lead.reason}</span>
+        <span className="block text-[12.5px] leading-snug text-[#475569] dark:text-[#94A3B8]">{lead.reason}</span>
       </span>
       <span className="hidden sm:inline shrink-0 text-[12px] font-extrabold text-[#0B2A4A] dark:text-[#93C5FD]">Student 360</span>
       <ChevronRight className="shrink-0 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
