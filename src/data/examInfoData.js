@@ -212,6 +212,10 @@ const ntpcPaper = (n, date, shift) => ({
   landingRoute: 'rrb-ntpc',
 });
 
+// Honest per-shift question counts: a few source questions were
+// unrecoverable (formula images lost in OCR) and are not replaced with
+// filler, so some papers carry fewer than the official 100 questions.
+const GROUPD_2025_QUESTION_COUNTS = { 1: 100, 2: 98, 3: 99, 4: 100, 5: 99, 6: 99, 7: 100, 8: 98 };
 const groupDPaper = (n, date, shift) => ({
   slug: `rrb-group-d-2025-shift-${n}`,
   examKey: 'group-d',
@@ -219,9 +223,9 @@ const groupDPaper = (n, date, shift) => ({
   title: `RRB Group D 2025 Previous Year Paper — ${date} Shift ${shift}`,
   shiftLabel: `${date} Shift ${shift}`,
   cen: 'CEN 09/2025',
-  totalQuestions: 100,
+  totalQuestions: GROUPD_2025_QUESTION_COUNTS[n] ?? 100,
   durationMinutes: 90,
-  sectionSummary: 'Reasoning 30 | Mathematics 25 | General Science 25 | General Awareness 20',
+  sectionSummary: `Reasoning 30 | Mathematics ${(GROUPD_2025_QUESTION_COUNTS[n] ?? 100) - 75} | General Science 25 | General Awareness 20`,
   file: `groupd/rrbGroupD2025_shift${n}.json`,
   testId: `rrb-groupd-2025-shift${n}`,
   mockHref: '/mock-tests?exam=groupd',
