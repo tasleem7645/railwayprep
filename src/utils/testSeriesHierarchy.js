@@ -102,7 +102,7 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-2 Part B (15 ITI Trades)',
         shortLabel: 'CBT-2 Part B',
         patternInfo: '75 Technical Qs • 60 Mins • Qualifying Trade Test',
-        years: ['2025', '2024'],
+        years: ['2026', '2025', '2024'],
         isTradeStage: true,
         modes: ['full', 'chapter', 'subject'],
       },
@@ -239,11 +239,17 @@ export const EXAM_CATALOG_DEFS = [
         label: 'Level-1 Single Stage CBT',
         shortLabel: 'Level-1 CBT',
         patternInfo: '100 Qs • 90 Mins • Science 25 • Maths 25 • Reas 30 • GA 20',
-        years: ['2025', '2024'],
+        years: ['2026', '2025', '2024'],
         modes: ['full', 'sectional', 'chapter', 'subject'],
       },
     ],
     years: [
+      {
+        key: '2026',
+        label: 'Full Mocks (2026 Pattern)',
+        shortLabel: 'Full Mocks 2026',
+        subtitle: 'Exam-pattern full mocks • Latest current affairs • Bilingual with solutions',
+      },
       {
         key: '2025',
         label: '2025 Exam Cycle (CEN 09/2025)',
@@ -470,7 +476,7 @@ export const EXAM_CATALOG_DEFS = [
     title: 'SSC CHSL (10+2)',
     shortTitle: 'SSC CHSL',
     badge: '1,261 Tests · Tier-I 1,183 + Tier-II 78 + Typing',
-    sublabel: 'Tier-I 2025/2024/2023 · Tier-II PYQ papers 2024/2023/2022 (merit 360) · Typing/Skill practice',
+    sublabel: 'Tier-I 2025/2024/2023 · Tier-II PYQ papers 2025/2024/2023/2022 (merit 360) · Typing/Skill practice',
     forceStageStep: true,
     stages: [
       {
@@ -486,7 +492,7 @@ export const EXAM_CATALOG_DEFS = [
         label: 'Tier-II (Merit 360)',
         shortLabel: 'Tier-II',
         patternInfo: '135 Qs • Maths 30 + Reasoning 30 + English 40 + GA 20 (+3/−1) • Merit 360 • Computer 15 qualifying • Sectional timer 30/30/40/20/15',
-        years: ['2024', '2023', '2022', 'pooled'],
+        years: ['2025', '2024', '2023', '2022', 'pooled'],
         modes: ['full', 'sectional', 'chapter'],
       },
       {
@@ -502,14 +508,14 @@ export const EXAM_CATALOG_DEFS = [
     years: [
       {
         key: '2025',
-        label: '2025 Exam Cycle — Tier-I (Held Nov 2025)',
-        shortLabel: '2025 Tier-I',
-        subtitle: 'Held 12–30 Nov 2025 • 50 Shifts (12 Nov Shift 1 not included) • Full + Sectional + Chapter-wise',
+        label: '2025 Exam Cycle — Tier-I + Tier-II',
+        shortLabel: '2025',
+        subtitle: 'Tier-I held 12–30 Nov 2025 (50 Shifts, 12 Nov Shift 1 not included) • Tier-II held 10 Apr 2026 • Full + Sectional + Chapter-wise',
       },
       { key: '2024', label: '2024 Exam Cycle — Tier-I + Tier-II', shortLabel: '2024', subtitle: 'Tier-I PYQ papers + Tier-II held on 18 Nov 2024 • Full + Sectional + Chapter-wise' },
       { key: '2023', label: '2023 Exam Cycle — Tier-I + Tier-II', shortLabel: '2023', subtitle: 'Tier-I PYQ papers + Tier-II held on 2 Nov 2023 & 10 Jan 2024 • Full + Sectional + Chapter-wise' },
       { key: '2022', label: '2022 Exam Cycle — Tier-II', shortLabel: '2022', subtitle: 'Tier-II PYQ held on 26 Jun 2023 • Full + Sectional' },
-      { key: 'pooled', label: 'Chapter-wise (Tier-II Cycles 2022–2024)', shortLabel: 'Chapter-wise Pool', subtitle: 'Tier-II chapter pools combined across 2022–2024 cycles — pick Chapter-wise mode' },
+      { key: 'pooled', label: 'Chapter-wise (Tier-II Cycles 2022–2025)', shortLabel: 'Chapter-wise Pool', subtitle: 'Tier-II chapter pools combined across 2022–2025 cycles — pick Chapter-wise mode' },
     ],
   },
   {
@@ -1006,6 +1012,12 @@ export function classifyCatalogTest(test) {
     return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt2-a', modeKey, sectionKey };
   }
 
+  // ALP CBT-2 Part B Trade Mocks (2026 Pattern) — qualifying trade mocks
+  // for the CEN 01/2026 cycle, under CBT-2 Part B with the trade filter.
+  if (ey === 'alp-2026-cbt2-partb-mock' || String(test.id || '').startsWith('rrb-alp-cbt2-partb-')) {
+    return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt2-b', modeKey, sectionKey };
+  }
+
   // CEN 01/2024 CBT-1 (held 25-29 Nov 2024) stays in the 2024 cycle.
   if (ey === 'alp-2024-cbt1' || String(test.id || '').startsWith('rrb-alp-2024-cbt1-')) {
     return { examKey: 'alp', yearKey: '2024', cbtKey: 'cbt1', modeKey, sectionKey };
@@ -1026,6 +1038,12 @@ export function classifyCatalogTest(test) {
   // RRB Group D 2024 (CEN 08/2024, held Nov 2025-Feb 2026) — explicit,
   // checked before the generic Group D branch below, which forces year
   // 2025 and would silently mix the 2024 cycle into 2025.
+  // Group D Full Mocks (2026 Pattern) — exam-pattern mocks on the last
+  // held Level-1 pattern; checked before the generic Group D branch,
+  // which forces year 2025.
+  if (ey === 'groupd-2026-full-mock' || String(test.id || '').startsWith('rrb-groupd-full-mock-')) {
+    return { examKey: 'groupd', yearKey: '2026', cbtKey: 'level1', modeKey, sectionKey };
+  }
   if (ey === 'groupd-2024' || String(test.id || '').startsWith('rrb-groupd-2024-')) {
     return { examKey: 'groupd', yearKey: '2024', cbtKey: 'level1', modeKey, sectionKey };
   }
@@ -1154,6 +1172,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'ntpc-ug-2024') {
     return { examKey: 'ntpc-ug', yearKey: '2024', cbtKey: 'cbt1', modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'groupd-2026-full-mock' || k === 'groupd-2026') {
+    return { examKey: 'groupd', yearKey: '2026', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'groupd-2024') {
     return { examKey: 'groupd', yearKey: '2024', cbtKey: 'level1', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -1213,6 +1234,9 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'alp') {
     return { examKey: 'alp', yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
+  if (k === 'ssc-chsl-tier2-2025' || k === 'chsl-tier2-2025' || k === 'ssc-chsl-2025-tier2') {
+    return { examKey: 'ssc-chsl', yearKey: '2025', cbtKey: 'tier2', modeKey: null, sectionKey: null, tradeKey: null };
+  }
   if (k === 'ssc-chsl-tier2' || k === 'chsl-tier2' || k === 'ssc-chsl-tier-2') {
     return { examKey: 'ssc-chsl', yearKey: '2024', cbtKey: 'tier2', modeKey: null, sectionKey: null, tradeKey: null };
   }
@@ -1267,7 +1291,10 @@ export function mapTrackKeyToNestedState(trackKey) {
   if (k === 'ssc-selection-post' || k === 'selection-post' || k === 'sscsp') {
     return { examKey: 'ssc-selection-post', yearKey: '2025', cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
   }
-  if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'ssc-gd-2025' || k === 'sscgd') {
+  if (k === 'ssc-gd-2025') {
+    return { examKey: 'ssc-gd', yearKey: '2025', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
+  }
+  if (k === 'ssc-gd' || k === 'ssc-gd-2026' || k === 'sscgd') {
     return { examKey: 'ssc-gd', yearKey: '2026', cbtKey: 'cbt', modeKey: null, sectionKey: null, tradeKey: null };
   }
   return { examKey: null, yearKey: null, cbtKey: null, modeKey: null, sectionKey: null, tradeKey: null };
@@ -1336,7 +1363,9 @@ export function normalizeSelection(raw) {
 
   // Year: normalize legacy params, auto-fill ONLY if this exam has 1 year
   let yearKey = raw.yearKey || null;
-  if (def.key === 'groupd' && (yearKey === '2026' || yearKey === 'all')) yearKey = '2025';
+  // Group D year 2026 is the Full Mocks (2026 Pattern) series — keep it.
+  // Only the legacy 'all' param falls back to the 2025 cycle.
+  if (def.key === 'groupd' && yearKey === 'all') yearKey = '2025';
   if (def.key === 'tech3' && yearKey === 'all') yearKey = '2024';
 
   if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {

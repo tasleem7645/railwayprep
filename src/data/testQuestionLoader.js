@@ -9,6 +9,8 @@ const questionModules = import.meta.glob([
   './je*.json',
   './rpf*.json',
   './groupd/*.json',
+  // Group D Full Mocks (2026 Pattern) question files.
+  './groupD*.json',
   // Group D 2024 pre-generated pooled chapter files (one lazy chunk each;
   // './groupd/*.json' alone does not match this subfolder).
   './groupd/chapters2024/*.json',
