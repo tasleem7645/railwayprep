@@ -9,7 +9,7 @@ import {
   TrainFront,
   Zap,
 } from 'lucide-react';
-import { getCurrentAffairsEntries, formatEntryDate } from '../data/currentAffairsData';
+import { getCurrentAffairsEntries, formatEntryDate, latestDatedEntry, entryAgeLabel } from '../data/currentAffairsData';
 import { getVisibleDailyQuizzes } from '../data/dailyQuizzesData';
 import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
 import TelegramCta from './TelegramCta';
@@ -77,8 +77,15 @@ export default function DailyAffairsView({
   };
 
   const tags = useMemo(() => ['All', ...new Set(entries.map((c) => c.tag))], [entries]);
-  const datedEntries = useMemo(() => entries.filter((e) => e.date), [entries]);
-  const latestDated = datedEntries[0] || null;
+  const datedEntries = useMemo(
+    () => entries.filter((e) => e.date).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))),
+    [entries]
+  );
+  // CMS rows are prepended unsorted, so always derive the newest dated
+  // capsule by date, never by position.
+  const latestDated = latestDatedEntry(entries);
+  const latestAge = latestDated ? entryAgeLabel(latestDated, lang, todayIso) : '';
+  const latestDateLabel = latestDated ? formatEntryDate(latestDated, lang) : '';
   const railwayEntries = useMemo(
     () =>
       entries.filter(
@@ -151,7 +158,7 @@ export default function DailyAffairsView({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
                 <Calendar className="w-3 h-3" aria-hidden="true" />
-                {hasTodayEntry ? (hi ? 'आज' : 'TODAY') : (hi ? 'नवीनतम कैप्सूल' : 'LATEST CAPSULE')} · {hasTodayEntry || !latestDated ? todayLabel : formatEntryDate(latestDated, lang)}
+                {hasTodayEntry ? (hi ? 'आज' : 'TODAY') : (hi ? 'अंतिम अपडेट' : 'LAST UPDATED')} · {hasTodayEntry || !latestDated ? todayLabel : `${latestDateLabel} (${latestAge})`}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
                 {entries.length} {hi ? 'कैप्सूल' : 'High-Yield Capsules'}
@@ -159,7 +166,7 @@ export default function DailyAffairsView({
             </div>
 
             <h1 className="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
-              {hi ? `रेलवे करंट अफेयर्स — ${hasTodayEntry || !latestDated ? todayLabel : formatEntryDate(latestDated, lang)}` : `Railway Current Affairs & Morning GK Digest`}
+              {hi ? `रेलवे करंट अफेयर्स — ${hasTodayEntry || !latestDated ? todayLabel : `${latestDateLabel} (${latestAge})`}` : hasTodayEntry || !latestDated ? `Railway Current Affairs — ${todayLabel}` : `Railway Current Affairs — Last Updated ${latestDateLabel} (${latestAge})`}
             </h1>
             <p className="mt-1.5 text-[13.5px] text-slate-300 max-w-3xl leading-relaxed">
               {hi
@@ -177,8 +184,8 @@ export default function DailyAffairsView({
                   <Zap className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {hi
-                      ? `आज का 10Q डेली क्विज़ शुरू करें`
-                      : `Start Today ${featuredQuiz.questionsCount}Q Daily Quiz →`}
+                      ? `10Q डेली क्विज़ शुरू करें`
+                      : `Start ${featuredQuiz.questionsCount}Q Daily Quiz →`}
                   </span>
                 </button>
               )}
@@ -233,7 +240,7 @@ export default function DailyAffairsView({
                   ? '✓ आज का नया करंट अफेयर्स कैप्सूल प्रकाशित है।'
                   : '✓ Today’s dated Current Affairs capsule is live.'
                 : latestDated
-                  ? `${hi ? 'नवीनतम कैप्सूल:' : 'Latest capsule:'} ${formatEntryDate(latestDated, lang)}`
+                  ? `${hi ? 'अंतिम अपडेट:' : 'Last updated:'} ${latestDateLabel} (${latestAge})`
                   : hi
                     ? 'एवरग्रीन रेलवे GK कैप्सूल नीचे उपलब्ध हैं।'
                     : 'Evergreen high-yield capsules ready below.'}
@@ -246,8 +253,8 @@ export default function DailyAffairsView({
       {!hasTodayEntry && (
         <p className="text-[13px] px-4 py-3 rounded-xl border border-amber-200 dark:border-amber-800/60 bg-amber-50/70 dark:bg-amber-950/35 text-[#92400E] dark:text-[#FCD34D] leading-relaxed">
           {hi
-            ? 'आज का नया दिनांकित कैप्सूल अभी जोड़ा नहीं गया है — नीचे नवीनतम व एवरग्रीन रेलवे कैप्सूल उपलब्ध हैं। रोज़ के अपडेट Telegram पर भी आते हैं।'
-            : "Today's new dated capsule has not been added yet — the latest dated & evergreen railway capsules are below."}
+            ? `आज (${todayLabel}) का नया कैप्सूल अभी जोड़ा नहीं गया है। अंतिम दिनांकित कैप्सूल ${latestDateLabel} का है (${latestAge}) — नीचे वही व एवरग्रीन रेलवे कैप्सूल उपलब्ध हैं।`
+            : `No capsule for today (${todayLabel}) has been added yet. The latest dated capsule is from ${latestDateLabel} (${latestAge}) — it and the evergreen railway capsules are below.`}
         </p>
       )}
 
@@ -422,7 +429,7 @@ export default function DailyAffairsView({
         compact
         placement="current-affairs"
         lang={lang}
-        title={hi ? 'रोज़ सुबह Telegram पर GK कैप्सूल व क्विज़ पाएँ' : 'Get the Morning GK Capsule & Quiz on Telegram Daily'}
+        title={hi ? 'Telegram पर GK कैप्सूल व क्विज़ पाएँ' : 'Get GK Capsules & Quizzes on Telegram'}
         subtitle={`${community.telegramChannelName} · ${community.telegramAlertsChannelName}`}
       />
     </div>
