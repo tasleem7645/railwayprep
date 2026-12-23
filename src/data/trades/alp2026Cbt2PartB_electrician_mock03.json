@@ -1,0 +1,2477 @@
+[
+  {
+    "id": 1,
+    "shiftQuestionNo": 1,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding pole pitch.",
+      "hi": "पोल पिच के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Temperature rating of winding insulation such as Class B 130°C",
+        "Contact changes state after set time from coil energisation",
+        "Distance between centres of adjacent poles measured in slots",
+        "Speed of rotating magnetic field equal to 120f/P rpm"
+      ],
+      "hi": [
+        "वाइंडिंग इन्सुलेशन की तापमान रेटिंग जैसे वर्ग B 130°C",
+        "कुंडली ऊर्जित होने के निर्धारित समय बाद संपर्क स्थिति बदलता है",
+        "स्लॉट में मापी गई आसन्न ध्रुवों के केंद्रों के बीच दूरी",
+        "घूर्णी चुंबकीय क्षेत्र की गति 120f/P rpm के बराबर"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "Pole pitch: Distance between centres of adjacent poles measured in slots. The other options describe different trade items/concepts, so they do not match pole pitch.",
+      "hi": "पोल पिच: स्लॉट में मापी गई आसन्न ध्रुवों के केंद्रों के बीच दूरी। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे पोल पिच से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 2,
+    "shiftQuestionNo": 2,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "What is the inductive reactance of a 0.2 H inductor at 50 Hz (approx.)?",
+      "hi": "50 Hz पर 0.2 H इंडक्टर का प्रेरणिक प्रतिघात (लगभग) कितना है?"
+    },
+    "options": {
+      "en": [
+        "31.4 Ω",
+        "125.6 Ω",
+        "94.2 Ω",
+        "62.8 Ω"
+      ],
+      "hi": [
+        "31.4 Ω",
+        "125.6 Ω",
+        "94.2 Ω",
+        "62.8 Ω"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: AC Circuits (Single & Three Phase). Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Circuits (Single & Three Phase)",
+      "en": "XL = 2πfL = 2 × 3.14 × 50 × 0.2 ≈ 62.8 Ω.",
+      "hi": "XL = 2πfL = 2 × 3.14 × 50 × 0.2 ≈ 62.8 Ω।"
+    }
+  },
+  {
+    "id": 3,
+    "shiftQuestionNo": 3,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify service mains. Which description is correct?",
+      "hi": "एक प्रशिक्षु को सर्विस मेन्स की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Feeders radiate from substation; fault affects all consumers beyond it",
+        "Cable connecting distributor to consumer's meter board",
+        "Should not exceed permissible limit, about 5% as per IE rules practice",
+        "Carries bulk power at high voltage over long distances"
+      ],
+      "hi": [
+        "फीडर सबस्टेशन से फैलते हैं; दोष उससे आगे के सभी उपभोक्ताओं को प्रभावित करता है",
+        "डिस्ट्रीब्यूटर को उपभोक्ता के मीटर बोर्ड से जोड़ने वाली केबल",
+        "अनुमेय सीमा से अधिक नहीं होना चाहिए, IE नियम अभ्यास अनुसार लगभग 5%",
+        "लंबी दूरी पर उच्च वोल्टेज पर थोक शक्ति ले जाती है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Service mains: Cable connecting distributor to consumer's meter board. The other options describe different trade items/concepts, so they do not match service mains.",
+      "hi": "सर्विस मेन्स: डिस्ट्रीब्यूटर को उपभोक्ता के मीटर बोर्ड से जोड़ने वाली केबल। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सर्विस मेन्स से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 4,
+    "shiftQuestionNo": 4,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "What is meant by soft starter in Electrician trade theory?",
+      "hi": "इलेक्ट्रीशियन ट्रेड थ्योरी में सॉफ्ट स्टार्टर से क्या अभिप्राय है?"
+    },
+    "options": {
+      "en": [
+        "Rotor design giving high starting torque with good running efficiency",
+        "Difference between synchronous speed and rotor speed divided by synchronous speed",
+        "Series motor that runs on both AC and DC at high speed",
+        "Gradually raises voltage to motor reducing starting current and jerk"
+      ],
+      "hi": [
+        "अच्छी रनिंग दक्षता सहित उच्च स्टार्टिंग टॉर्क देने वाला रोटर डिज़ाइन",
+        "तुल्यकालिक गति और रोटर गति का अंतर विभाजित तुल्यकालिक गति",
+        "AC और DC दोनों पर उच्च गति से चलने वाली श्रेणी मोटर",
+        "स्टार्टिंग धारा और झटका घटाते हुए मोटर को वोल्टेज धीरे-धीरे बढ़ाता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "Soft starter: Gradually raises voltage to motor reducing starting current and jerk. The other options describe different trade items/concepts, so they do not match soft starter.",
+      "hi": "सॉफ्ट स्टार्टर: स्टार्टिंग धारा और झटका घटाते हुए मोटर को वोल्टेज धीरे-धीरे बढ़ाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सॉफ्ट स्टार्टर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 5,
+    "shiftQuestionNo": 5,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify slip of induction motor. Which description is correct?",
+      "hi": "एक प्रशिक्षु को इंडक्शन मोटर की स्लिप की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Standard metal rail on which MCBs, contactors and terminals mount in panels",
+        "Difference between synchronous speed and rotor speed divided by synchronous speed",
+        "Distance between centres of adjacent poles measured in slots",
+        "Holds starter ON and releases it when supply fails, preventing auto-restart"
+      ],
+      "hi": [
+        "मानक धातु रेल जिस पर पैनलों में MCB, कॉन्टैक्टर और टर्मिनल लगते हैं",
+        "तुल्यकालिक गति और रोटर गति का अंतर विभाजित तुल्यकालिक गति",
+        "स्लॉट में मापी गई आसन्न ध्रुवों के केंद्रों के बीच दूरी",
+        "स्टार्टर को ON रखती है और आपूर्ति विफल होने पर छोड़कर ऑटो-रीस्टार्ट रोकती है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "Slip of induction motor: Difference between synchronous speed and rotor speed divided by synchronous speed. The other options describe different trade items/concepts, so they do not match slip of induction motor.",
+      "hi": "इंडक्शन मोटर की स्लिप: तुल्यकालिक गति और रोटर गति का अंतर विभाजित तुल्यकालिक गति। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे इंडक्शन मोटर की स्लिप से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 6,
+    "shiftQuestionNo": 6,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes V-curve of synchronous motor?",
+      "hi": "तुल्यकालिक मोटर का V-वक्र का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Lamps that indicate correct moment to close alternator breaker",
+        "Armature winding is stationary so high voltage is taken from fixed terminals",
+        "Ratio of EMF with short-pitched coil to full-pitch coil EMF",
+        "Graph between armature current and field current at constant load"
+      ],
+      "hi": [
+        "अल्टरनेटर ब्रेकर बंद करने का सही क्षण दर्शाने वाले लैंप",
+        "आर्मेचर वाइंडिंग स्थिर होती है इसलिए उच्च वोल्टेज स्थिर टर्मिनलों से लिया जाता है",
+        "शॉर्ट-पिच कुंडली EMF और फुल-पिच कुंडली EMF का अनुपात",
+        "स्थिर लोड पर आर्मेचर धारा और फील्ड धारा के बीच ग्राफ"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Alternator & Synchronous Machines. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Alternator & Synchronous Machines",
+      "en": "V-curve of synchronous motor: Graph between armature current and field current at constant load. The other options describe different trade items/concepts, so they do not match V-curve of synchronous motor.",
+      "hi": "तुल्यकालिक मोटर का V-वक्र: स्थिर लोड पर आर्मेचर धारा और फील्ड धारा के बीच ग्राफ। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे तुल्यकालिक मोटर का V-वक्र से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 7,
+    "shiftQuestionNo": 7,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which option best explains NAND gate?",
+      "hi": "कौन-सा विकल्प NAND गेट को सर्वोत्तम रूप से समझाता है?"
+    },
+    "options": {
+      "en": [
+        "Coloured bands indicating resistance value and tolerance",
+        "Operates in reverse breakdown for voltage regulation",
+        "Doped with trivalent impurity; holes are majority carriers",
+        "AND followed by NOT; output LOW only when all inputs HIGH"
+      ],
+      "hi": [
+        "प्रतिरोध मान और सहनशीलता दर्शाने वाली रंगीन पट्टियाँ",
+        "वोल्टेज नियमन के लिए विपरीत ब्रेकडाउन में कार्य करता है",
+        "त्रिसंयोजक अशुद्धि से डोपित; होल बहुसंख्यक वाहक हैं",
+        "AND के बाद NOT; आउटपुट केवल तब LOW जब सभी इनपुट HIGH हों"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "NAND gate: AND followed by NOT; output LOW only when all inputs HIGH. The other options describe different trade items/concepts, so they do not match NAND gate.",
+      "hi": "NAND गेट: AND के बाद NOT; आउटपुट केवल तब LOW जब सभी इनपुट HIGH हों। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे NAND गेट से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 8,
+    "shiftQuestionNo": 8,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes bayonet cap lamp base?",
+      "hi": "बायोनेट कैप लैंप बेस का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Wiring method where phase loops from point to point without joints",
+        "Two-pin push-and-twist base common in Indian household lamps",
+        "Light output in lumens per watt of electrical power consumed",
+        "Trips when earth leakage current exceeds its rated sensitivity like 30 mA"
+      ],
+      "hi": [
+        "वायरिंग विधि जहाँ फेज बिना जोड़ के बिंदु से बिंदु लूप होता है",
+        "भारतीय घरेलू लैंपों में सामान्य दो-पिन पुश-एंड-ट्विस्ट बेस",
+        "खपत विद्युत शक्ति के प्रति वाट ल्यूमेन में प्रकाश उत्पादन",
+        "अर्थ लीकेज धारा 30 mA जैसी रेटेड संवेदनशीलता से अधिक होने पर ट्रिप होता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "Bayonet cap lamp base: Two-pin push-and-twist base common in Indian household lamps. The other options describe different trade items/concepts, so they do not match bayonet cap lamp base.",
+      "hi": "बायोनेट कैप लैंप बेस: भारतीय घरेलू लैंपों में सामान्य दो-पिन पुश-एंड-ट्विस्ट बेस। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे बायोनेट कैप लैंप बेस से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 9,
+    "shiftQuestionNo": 9,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which option best explains twist drill?",
+      "hi": "कौन-सा विकल्प ट्विस्ट ड्रिल को सर्वोत्तम रूप से समझाता है?"
+    },
+    "options": {
+      "en": [
+        "Cuts internal threads inside a drilled hole",
+        "Makes round holes in metal, wood and other materials",
+        "Measures very small thickness or diameter to 0.01 mm accuracy",
+        "Restores breathing of an electric-shock victim who has stopped breathing"
+      ],
+      "hi": [
+        "ड्रिल किए छेद के अंदर आंतरिक चूड़ी काटता है",
+        "धातु, लकड़ी और अन्य सामग्रियों में गोल छेद बनाता है",
+        "बहुत छोटी मोटाई या व्यास 0.01 मिमी सटीकता से मापता है",
+        "साँस बंद हो चुके बिजली-झटका पीड़ित की साँस बहाल करता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Twist drill: Makes round holes in metal, wood and other materials. The other options describe different trade items/concepts, so they do not match twist drill.",
+      "hi": "ट्विस्ट ड्रिल: धातु, लकड़ी और अन्य सामग्रियों में गोल छेद बनाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे ट्विस्ट ड्रिल से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 10,
+    "shiftQuestionNo": 10,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, micrometer refers to:",
+      "hi": "ट्रेड अभ्यास में, माइक्रोमीटर से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "Measures and marks angles in degrees on a drawing",
+        "Draws horizontal parallel lines on a drawing sheet",
+        "Measures very small thickness or diameter to 0.01 mm accuracy",
+        "Discharges stored charge of a line before starting maintenance work"
+      ],
+      "hi": [
+        "ड्रॉइंग पर कोणों को डिग्री में मापता और अंकित करता है",
+        "ड्रॉइंग शीट पर क्षैतिज समानांतर रेखाएँ खींचता है",
+        "बहुत छोटी मोटाई या व्यास 0.01 मिमी सटीकता से मापता है",
+        "रखरखाव शुरू करने से पहले लाइन का संचित आवेश डिस्चार्ज करती है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Micrometer: Measures very small thickness or diameter to 0.01 mm accuracy. The other options describe different trade items/concepts, so they do not match micrometer.",
+      "hi": "माइक्रोमीटर: बहुत छोटी मोटाई या व्यास 0.01 मिमी सटीकता से मापता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे माइक्रोमीटर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 11,
+    "shiftQuestionNo": 11,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding DIN rail.",
+      "hi": "DIN रेल के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Holds starter ON and releases it when supply fails, preventing auto-restart",
+        "Temperature rating of winding insulation such as Class B 130°C",
+        "Standard metal rail on which MCBs, contactors and terminals mount in panels",
+        "Contact changes state after set time from coil energisation"
+      ],
+      "hi": [
+        "स्टार्टर को ON रखती है और आपूर्ति विफल होने पर छोड़कर ऑटो-रीस्टार्ट रोकती है",
+        "वाइंडिंग इन्सुलेशन की तापमान रेटिंग जैसे वर्ग B 130°C",
+        "मानक धातु रेल जिस पर पैनलों में MCB, कॉन्टैक्टर और टर्मिनल लगते हैं",
+        "कुंडली ऊर्जित होने के निर्धारित समय बाद संपर्क स्थिति बदलता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "DIN rail: Standard metal rail on which MCBs, contactors and terminals mount in panels. The other options describe different trade items/concepts, so they do not match DIN rail.",
+      "hi": "DIN रेल: मानक धातु रेल जिस पर पैनलों में MCB, कॉन्टैक्टर और टर्मिनल लगते हैं। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे DIN रेल से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 12,
+    "shiftQuestionNo": 12,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A 200 Ah battery supplies a steady load current of 20 A. For how many hours can it ideally supply the load?",
+      "hi": "एक 200 Ah बैटरी 20 A की स्थिर लोड धारा देती है। आदर्श रूप से यह कितने घंटे लोड दे सकती है?"
+    },
+    "options": {
+      "en": [
+        "5 hours",
+        "20 hours",
+        "15 hours",
+        "10 hours"
+      ],
+      "hi": [
+        "5 hours",
+        "20 hours",
+        "15 hours",
+        "10 hours"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Cells, Batteries, UPS & Domestic Appliances. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Cells, Batteries, UPS & Domestic Appliances",
+      "en": "Time = capacity/current = 200 Ah / 20 A = 10 hours (ideal, ignoring losses).",
+      "hi": "समय = क्षमता/धारा = 200 Ah / 20 A = 10 घंटे (आदर्श, हानियों को छोड़कर)।"
+    }
+  },
+  {
+    "id": 13,
+    "shiftQuestionNo": 13,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A rectangular panel plate is 7 m long and 6 m wide. What is its area?",
+      "hi": "एक आयताकार पैनल प्लेट 7 m लंबी और 6 m चौड़ी है। इसका क्षेत्रफल कितना है?"
+    },
+    "options": {
+      "en": [
+        "42 m²",
+        "21 m²",
+        "84 m²",
+        "63 m²"
+      ],
+      "hi": [
+        "42 m²",
+        "21 m²",
+        "84 m²",
+        "63 m²"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Area of rectangle = length × breadth = 7 × 6 = 42 m².",
+      "hi": "आयत का क्षेत्रफल = लंबाई × चौड़ाई = 7 × 6 = 42 m²।"
+    }
+  },
+  {
+    "id": 14,
+    "shiftQuestionNo": 14,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "What is meant by rubber mat in Electrician trade theory?",
+      "hi": "इलेक्ट्रीशियन ट्रेड थ्योरी में रबर मैट से क्या अभिप्राय है?"
+    },
+    "options": {
+      "en": [
+        "Makes round holes in metal, wood and other materials",
+        "Heats the joint so solder melts and bonds the conductors",
+        "Cuts internal threads inside a drilled hole",
+        "Insulates the operator standing in front of a live panel from earth"
+      ],
+      "hi": [
+        "धातु, लकड़ी और अन्य सामग्रियों में गोल छेद बनाता है",
+        "जोड़ को गर्म करता है ताकि सोल्डर पिघलकर चालकों को जोड़ दे",
+        "ड्रिल किए छेद के अंदर आंतरिक चूड़ी काटता है",
+        "लाइव पैनल के सामने खड़े ऑपरेटर को अर्थ से इन्सुलेट करता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Rubber mat: Insulates the operator standing in front of a live panel from earth. The other options describe different trade items/concepts, so they do not match rubber mat.",
+      "hi": "रबर मैट: लाइव पैनल के सामने खड़े ऑपरेटर को अर्थ से इन्सुलेट करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे रबर मैट से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 15,
+    "shiftQuestionNo": 15,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which option best explains potential transformer (PT)?",
+      "hi": "कौन-सा विकल्प पोटेंशियल ट्रांसफार्मर (PT) को सर्वोत्तम रूप से समझाता है?"
+    },
+    "options": {
+      "en": [
+        "Steps down high voltage for metering and protection",
+        "Works on both AC and DC but scale is non-uniform",
+        "Directly indicates power factor of an AC load",
+        "High resistance in series that extends voltage range of the meter"
+      ],
+      "hi": [
+        "मीटरिंग और सुरक्षा के लिए उच्च वोल्टेज घटाता है",
+        "AC और DC दोनों पर कार्य करता है परंतु स्केल असमान होता है",
+        "AC लोड का पावर फैक्टर सीधे दर्शाता है",
+        "श्रेणी उच्च प्रतिरोध जो मीटर की वोल्टेज सीमा बढ़ाता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Electrical Measuring Instruments. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Electrical Measuring Instruments",
+      "en": "Potential transformer (PT): Steps down high voltage for metering and protection. The other options describe different trade items/concepts, so they do not match potential transformer (PT).",
+      "hi": "पोटेंशियल ट्रांसफार्मर (PT): मीटरिंग और सुरक्षा के लिए उच्च वोल्टेज घटाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे पोटेंशियल ट्रांसफार्मर (PT) से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 16,
+    "shiftQuestionNo": 16,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "no-load characteristic of DC generator is best defined as:",
+      "hi": "DC जनरेटर की नो-लोड विशेषता की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Graph between generated EMF and field current at constant speed",
+        "Motor having both series and shunt field windings",
+        "Armature winding with only two parallel paths regardless of poles",
+        "Winding on poles that produces main magnetic flux when excited"
+      ],
+      "hi": [
+        "स्थिर गति पर उत्पन्न EMF और फील्ड धारा के बीच ग्राफ",
+        "श्रेणी और शंट दोनों फील्ड वाइंडिंग वाली मोटर",
+        "ध्रुवों की परवाह किए बिना केवल दो समांतर पथ वाली आर्मेचर वाइंडिंग",
+        "ध्रुवों पर वाइंडिंग जो उत्तेजित होने पर मुख्य चुंबकीय फ्लक्स उत्पन्न करती है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "No-load characteristic of DC generator: Graph between generated EMF and field current at constant speed. The other options describe different trade items/concepts, so they do not match no-load characteristic of DC generator.",
+      "hi": "DC जनरेटर की नो-लोड विशेषता: स्थिर गति पर उत्पन्न EMF और फील्ड धारा के बीच ग्राफ। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे DC जनरेटर की नो-लोड विशेषता से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 17,
+    "shiftQuestionNo": 17,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding capacitive reactance.",
+      "hi": "धारितीय प्रतिघात के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Opposition of a capacitor to AC, equal to 1/(2πfC) ohms",
+        "Total opposition of an AC circuit combining resistance and reactance",
+        "Condition where XL equals XC and current is maximum in series circuit",
+        "Carries unbalanced current back to the source in a star system"
+      ],
+      "hi": [
+        "संधारित्र द्वारा AC का विरोध, 1/(2πfC) ओम के बराबर",
+        "प्रतिरोध और प्रतिघात को मिलाकर AC परिपथ का कुल विरोध",
+        "वह स्थिति जहाँ XL, XC के बराबर होता है और श्रेणी परिपथ में धारा अधिकतम होती है",
+        "स्टार प्रणाली में असंतुलित धारा को स्रोत तक वापस ले जाता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: AC Circuits (Single & Three Phase). Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Circuits (Single & Three Phase)",
+      "en": "Capacitive reactance: Opposition of a capacitor to AC, equal to 1/(2πfC) ohms. The other options describe different trade items/concepts, so they do not match capacitive reactance.",
+      "hi": "धारितीय प्रतिघात: संधारित्र द्वारा AC का विरोध, 1/(2πfC) ओम के बराबर। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे धारितीय प्रतिघात से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 18,
+    "shiftQuestionNo": 18,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "safety helmet is best defined as:",
+      "hi": "सुरक्षा हेलमेट की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Protects the head from falling objects and impact",
+        "Measures internal, external and depth dimensions precisely",
+        "Marks the centre point before drilling a hole",
+        "Insulates the operator standing in front of a live panel from earth"
+      ],
+      "hi": [
+        "गिरती वस्तुओं और आघात से सिर की रक्षा करता है",
+        "आंतरिक, बाहरी और गहराई के माप सटीकता से मापता है",
+        "छेद ड्रिल करने से पहले केंद्र बिंदु अंकित करता है",
+        "लाइव पैनल के सामने खड़े ऑपरेटर को अर्थ से इन्सुलेट करता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Safety helmet: Protects the head from falling objects and impact. The other options describe different trade items/concepts, so they do not match safety helmet.",
+      "hi": "सुरक्षा हेलमेट: गिरती वस्तुओं और आघात से सिर की रक्षा करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सुरक्षा हेलमेट से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 19,
+    "shiftQuestionNo": 19,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "What is the synchronous speed of a 6-pole alternator generating 50 Hz supply?",
+      "hi": "50 Hz आपूर्ति उत्पन्न करने वाले 6-ध्रुव अल्टरनेटर की तुल्यकालिक गति कितनी है?"
+    },
+    "options": {
+      "en": [
+        "500 rpm",
+        "2000 rpm",
+        "1500 rpm",
+        "1000 rpm"
+      ],
+      "hi": [
+        "500 rpm",
+        "2000 rpm",
+        "1500 rpm",
+        "1000 rpm"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Alternator & Synchronous Machines. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Alternator & Synchronous Machines",
+      "en": "Ns = 120f/P = 120×50/6 = 1000 rpm.",
+      "hi": "Ns = 120f/P = 120×50/6 = 1000 rpm।"
+    }
+  },
+  {
+    "id": 20,
+    "shiftQuestionNo": 20,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes luminous efficacy?",
+      "hi": "ज्योति दक्षता का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Wires drawn through PVC or metal pipes for mechanical protection",
+        "Allows a lamp to be controlled from three or more locations",
+        "Wires laid in wooden or PVC casing covered by a cap",
+        "Light output in lumens per watt of electrical power consumed"
+      ],
+      "hi": [
+        "यांत्रिक सुरक्षा के लिए PVC या धातु पाइपों से खींचे गए तार",
+        "लैंप को तीन या अधिक स्थानों से नियंत्रित करने देता है",
+        "कैप से ढके लकड़ी या PVC केसिंग में बिछाए गए तार",
+        "खपत विद्युत शक्ति के प्रति वाट ल्यूमेन में प्रकाश उत्पादन"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "Luminous efficacy: Light output in lumens per watt of electrical power consumed. The other options describe different trade items/concepts, so they do not match luminous efficacy.",
+      "hi": "ज्योति दक्षता: खपत विद्युत शक्ति के प्रति वाट ल्यूमेन में प्रकाश उत्पादन। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे ज्योति दक्षता से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 21,
+    "shiftQuestionNo": 21,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify armature core. Which description is correct?",
+      "hi": "एक प्रशिक्षु को आर्मेचर कोर की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Motor with very high starting torque, used in traction and cranes",
+        "EMF induced in armature opposing supply voltage, limiting armature current",
+        "Laminated iron core carrying armature winding and magnetic flux",
+        "Graph between generated EMF and field current at constant speed"
+      ],
+      "hi": [
+        "बहुत उच्च स्टार्टिंग टॉर्क वाली मोटर, ट्रैक्शन और क्रेन में उपयोग",
+        "आर्मेचर में प्रेरित EMF जो आपूर्ति वोल्टेज का विरोध कर आर्मेचर धारा सीमित करता है",
+        "आर्मेचर वाइंडिंग और चुंबकीय फ्लक्स वहन करने वाला लैमिनेटेड लौह कोर",
+        "स्थिर गति पर उत्पन्न EMF और फील्ड धारा के बीच ग्राफ"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "Armature core: Laminated iron core carrying armature winding and magnetic flux. The other options describe different trade items/concepts, so they do not match armature core.",
+      "hi": "आर्मेचर कोर: आर्मेचर वाइंडिंग और चुंबकीय फ्लक्स वहन करने वाला लैमिनेटेड लौह कोर। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे आर्मेचर कोर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 22,
+    "shiftQuestionNo": 22,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about TRIAC?",
+      "hi": "TRIAC के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Protects circuits from voltage surges by conducting above threshold",
+        "Region near PN junction depleted of free charge carriers",
+        "Transfers signal by light giving electrical isolation between circuits",
+        "Bidirectional thyristor controlling AC power in both half cycles"
+      ],
+      "hi": [
+        "थ्रेशोल्ड से ऊपर चालक होकर परिपथों को वोल्टेज सर्ज से बचाता है",
+        "PN संधि के पास मुक्त आवेश वाहकों से रहित क्षेत्र",
+        "प्रकाश द्वारा सिग्नल स्थानांतरित कर परिपथों के बीच विद्युत अलगाव देता है",
+        "दोनों अर्ध चक्रों में AC शक्ति नियंत्रित करने वाला द्विदिश थायरिस्टर"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "TRIAC: Bidirectional thyristor controlling AC power in both half cycles. The other options describe different trade items/concepts, so they do not match TRIAC.",
+      "hi": "TRIAC: दोनों अर्ध चक्रों में AC शक्ति नियंत्रित करने वाला द्विदिश थायरिस्टर। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे TRIAC से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 23,
+    "shiftQuestionNo": 23,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify voltage stabilizer. Which description is correct?",
+      "hi": "एक प्रशिक्षु को वोल्टेज स्टेबलाइज़र की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Keeps output voltage constant despite input voltage fluctuations",
+        "Provides phase shift for starting and running the fan motor",
+        "Nichrome wire coil that converts electrical energy into heat",
+        "Produces alternating magnetic field that heats the vessel base directly"
+      ],
+      "hi": [
+        "इनपुट वोल्टेज उतार-चढ़ाव के बावजूद आउटपुट वोल्टेज स्थिर रखता है",
+        "फैन मोटर को शुरू करने और चलाने के लिए कला विस्थापन देता है",
+        "नाइक्रोम तार कुंडली जो विद्युत ऊर्जा को ताप में बदलती है",
+        "प्रत्यावर्ती चुंबकीय क्षेत्र उत्पन्न करती है जो बर्तन के आधार को सीधे गर्म करता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Cells, Batteries, UPS & Domestic Appliances. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Cells, Batteries, UPS & Domestic Appliances",
+      "en": "Voltage stabilizer: Keeps output voltage constant despite input voltage fluctuations. The other options describe different trade items/concepts, so they do not match voltage stabilizer.",
+      "hi": "वोल्टेज स्टेबलाइज़र: इनपुट वोल्टेज उतार-चढ़ाव के बावजूद आउटपुट वोल्टेज स्थिर रखता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे वोल्टेज स्टेबलाइज़र से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 24,
+    "shiftQuestionNo": 24,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify solder. Which description is correct?",
+      "hi": "एक प्रशिक्षु को सोल्डर की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Cross-linked polyethylene insulated cable with higher temperature rating than PVC",
+        "Outermost layer protecting armouring from soil corrosion and moisture",
+        "Tin-lead alloy that melts at low temperature to join conductors",
+        "Removes oxide film so solder flows and bonds properly"
+      ],
+      "hi": [
+        "PVC से उच्च तापमान रेटिंग वाली क्रॉस-लिंक्ड पॉलीएथिलीन इन्सुलेटेड केबल",
+        "आर्मरिंग को मिट्टी क्षरण और नमी से बचाने वाली सबसे बाहरी परत",
+        "कम तापमान पर पिघलकर चालकों को जोड़ने वाला टिन-लेड मिश्रधातु",
+        "ऑक्साइड परत हटाता है ताकि सोल्डर ठीक से बहे और जुड़े"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Wires, Cables, Joints & Soldering. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wires, Cables, Joints & Soldering",
+      "en": "Solder: Tin-lead alloy that melts at low temperature to join conductors. The other options describe different trade items/concepts, so they do not match solder.",
+      "hi": "सोल्डर: कम तापमान पर पिघलकर चालकों को जोड़ने वाला टिन-लेड मिश्रधातु। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सोल्डर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 25,
+    "shiftQuestionNo": 25,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes short-circuit ratio?",
+      "hi": "शॉर्ट-सर्किट अनुपात का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Armature winding is stationary so high voltage is taken from fixed terminals",
+        "Ratio of EMF with short-pitched coil to full-pitch coil EMF",
+        "Ratio of field current for rated voltage on open circuit to that for rated armature current on short circuit",
+        "Smooth solid rotor used in high-speed turbo alternators"
+      ],
+      "hi": [
+        "आर्मेचर वाइंडिंग स्थिर होती है इसलिए उच्च वोल्टेज स्थिर टर्मिनलों से लिया जाता है",
+        "शॉर्ट-पिच कुंडली EMF और फुल-पिच कुंडली EMF का अनुपात",
+        "ओपन सर्किट पर रेटेड वोल्टेज के फील्ड धारा और शॉर्ट सर्किट पर रेटेड आर्मेचर धारा के फील्ड धारा का अनुपात",
+        "उच्च-गति टर्बो अल्टरनेटरों में उपयोग होने वाला चिकना ठोस रोटर"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Alternator & Synchronous Machines. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Alternator & Synchronous Machines",
+      "en": "Short-circuit ratio: Ratio of field current for rated voltage on open circuit to that for rated armature current on short circuit. The other options describe different trade items/concepts, so they do not match short-circuit ratio.",
+      "hi": "शॉर्ट-सर्किट अनुपात: ओपन सर्किट पर रेटेड वोल्टेज के फील्ड धारा और शॉर्ट सर्किट पर रेटेड आर्मेचर धारा के फील्ड धारा का अनुपात। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे शॉर्ट-सर्किट अनुपात से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 26,
+    "shiftQuestionNo": 26,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "lead sheath is best defined as:",
+      "hi": "लेड शीथ की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Tin-lead alloy that melts at low temperature to join conductors",
+        "Protects cable insulation from moisture entering the cable",
+        "Taps a branch conductor from a main run conductor",
+        "Cross-linked polyethylene insulated cable with higher temperature rating than PVC"
+      ],
+      "hi": [
+        "कम तापमान पर पिघलकर चालकों को जोड़ने वाला टिन-लेड मिश्रधातु",
+        "केबल इन्सुलेशन को केबल में प्रवेश करती नमी से बचाती है",
+        "मुख्य रन चालक से शाखा चालक निकालता है",
+        "PVC से उच्च तापमान रेटिंग वाली क्रॉस-लिंक्ड पॉलीएथिलीन इन्सुलेटेड केबल"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Wires, Cables, Joints & Soldering. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wires, Cables, Joints & Soldering",
+      "en": "Lead sheath: Protects cable insulation from moisture entering the cable. The other options describe different trade items/concepts, so they do not match lead sheath.",
+      "hi": "लेड शीथ: केबल इन्सुलेशन को केबल में प्रवेश करती नमी से बचाती है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे लेड शीथ से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 27,
+    "shiftQuestionNo": 27,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "An ideal transformer steps 660 V down to 220 V and primary current is 6 A. What is secondary current?",
+      "hi": "एक आदर्श ट्रांसफार्मर 660 V को 220 V तक घटाता है और प्राथमिक धारा 6 A है। द्वितीयक धारा कितनी है?"
+    },
+    "options": {
+      "en": [
+        "9 A",
+        "36 A",
+        "18 A",
+        "27 A"
+      ],
+      "hi": [
+        "9 A",
+        "36 A",
+        "18 A",
+        "27 A"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Transformers. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Transformers",
+      "en": "For ideal transformer VpIp = VsIs, so Is = 660×6/220 = 18 A.",
+      "hi": "आदर्श ट्रांसफार्मर के लिए VpIp = VsIs, अतः Is = 660×6/220 = 18 A।"
+    }
+  },
+  {
+    "id": 28,
+    "shiftQuestionNo": 28,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, Zener diode refers to:",
+      "hi": "ट्रेड अभ्यास में, ज़ेनर डायोड से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "Bidirectional thyristor controlling AC power in both half cycles",
+        "Operates in reverse breakdown for voltage regulation",
+        "Emits light when forward biased, used as indicator and lamp",
+        "Protects circuits from voltage surges by conducting above threshold"
+      ],
+      "hi": [
+        "दोनों अर्ध चक्रों में AC शक्ति नियंत्रित करने वाला द्विदिश थायरिस्टर",
+        "वोल्टेज नियमन के लिए विपरीत ब्रेकडाउन में कार्य करता है",
+        "अग्र अभिनत होने पर प्रकाश उत्सर्जित करता है, संकेतक और लैंप के रूप में उपयोग",
+        "थ्रेशोल्ड से ऊपर चालक होकर परिपथों को वोल्टेज सर्ज से बचाता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "Zener diode: Operates in reverse breakdown for voltage regulation. The other options describe different trade items/concepts, so they do not match Zener diode.",
+      "hi": "ज़ेनर डायोड: वोल्टेज नियमन के लिए विपरीत ब्रेकडाउन में कार्य करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे ज़ेनर डायोड से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 29,
+    "shiftQuestionNo": 29,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Average load over a day is 400 kW and maximum load is 800 kW. What is load factor?",
+      "hi": "एक दिन में औसत लोड 400 kW और अधिकतम लोड 800 kW है। लोड फैक्टर कितना है?"
+    },
+    "options": {
+      "en": [
+        "0.5",
+        "0.25",
+        "1",
+        "0.75"
+      ],
+      "hi": [
+        "0.5",
+        "0.25",
+        "1",
+        "0.75"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Load factor = average load / maximum load = 400/800 = 0.5.",
+      "hi": "लोड फैक्टर = औसत लोड / अधिकतम लोड = 400/800 = 0.5।"
+    }
+  },
+  {
+    "id": 30,
+    "shiftQuestionNo": 30,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "earth resistance is best defined as:",
+      "hi": "अर्थ प्रतिरोध की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Light output in lumens per watt of electrical power consumed",
+        "Resistance between earth electrode and general mass of earth",
+        "Trips when earth leakage current exceeds its rated sensitivity like 30 mA",
+        "Wires drawn through PVC or metal pipes for mechanical protection"
+      ],
+      "hi": [
+        "खपत विद्युत शक्ति के प्रति वाट ल्यूमेन में प्रकाश उत्पादन",
+        "अर्थ इलेक्ट्रोड और पृथ्वी के सामान्य द्रव्यमान के बीच प्रतिरोध",
+        "अर्थ लीकेज धारा 30 mA जैसी रेटेड संवेदनशीलता से अधिक होने पर ट्रिप होता है",
+        "यांत्रिक सुरक्षा के लिए PVC या धातु पाइपों से खींचे गए तार"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "Earth resistance: Resistance between earth electrode and general mass of earth. The other options describe different trade items/concepts, so they do not match earth resistance.",
+      "hi": "अर्थ प्रतिरोध: अर्थ इलेक्ट्रोड और पृथ्वी के सामान्य द्रव्यमान के बीच प्रतिरोध। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे अर्थ प्रतिरोध से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 31,
+    "shiftQuestionNo": 31,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "filter capacitor in rectifier is best defined as:",
+      "hi": "रेक्टिफायर में फिल्टर संधारित्र की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Operates in reverse breakdown for voltage regulation",
+        "Smooths pulsating DC by charging at peak and discharging between peaks",
+        "Doped with trivalent impurity; holes are majority carriers",
+        "Bidirectional thyristor controlling AC power in both half cycles"
+      ],
+      "hi": [
+        "वोल्टेज नियमन के लिए विपरीत ब्रेकडाउन में कार्य करता है",
+        "शिखर पर आवेशित और शिखरों के बीच डिस्चार्ज होकर स्पंदित DC चिकना करता है",
+        "त्रिसंयोजक अशुद्धि से डोपित; होल बहुसंख्यक वाहक हैं",
+        "दोनों अर्ध चक्रों में AC शक्ति नियंत्रित करने वाला द्विदिश थायरिस्टर"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "Filter capacitor in rectifier: Smooths pulsating DC by charging at peak and discharging between peaks. The other options describe different trade items/concepts, so they do not match filter capacitor in rectifier.",
+      "hi": "रेक्टिफायर में फिल्टर संधारित्र: शिखर पर आवेशित और शिखरों के बीच डिस्चार्ज होकर स्पंदित DC चिकना करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे रेक्टिफायर में फिल्टर संधारित्र से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 32,
+    "shiftQuestionNo": 32,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A three-phase load takes line current 15 A at 415 V line voltage and 0.8 power factor. What is the real power (approx.)?",
+      "hi": "एक त्रि-कला लोड 415 V लाइन वोल्टेज और 0.8 पावर फैक्टर पर 15 A लाइन धारा लेता है। वास्तविक शक्ति (लगभग) कितनी है?"
+    },
+    "options": {
+      "en": [
+        "4312.5 W",
+        "17250 W",
+        "12937.5 W",
+        "8625 W"
+      ],
+      "hi": [
+        "4312.5 W",
+        "17250 W",
+        "12937.5 W",
+        "8625 W"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: AC Circuits (Single & Three Phase). Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Circuits (Single & Three Phase)",
+      "en": "P = √3 × VL × IL × pf = 1.732 × 415 × 15 × 0.8 ≈ 8625 W.",
+      "hi": "P = √3 × VL × IL × pf = 1.732 × 415 × 15 × 0.8 ≈ 8625 W।"
+    }
+  },
+  {
+    "id": 33,
+    "shiftQuestionNo": 33,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding immersion rod.",
+      "hi": "इमर्शन रॉड के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Heats water directly by a sheathed element dipped in the bucket",
+        "Nichrome wire coil that converts electrical energy into heat",
+        "Produces alternating magnetic field that heats the vessel base directly",
+        "UPS where load always runs through inverter, giving zero transfer time"
+      ],
+      "hi": [
+        "बाल्टी में डूबे शीथ्ड तत्व से पानी सीधे गर्म करता है",
+        "नाइक्रोम तार कुंडली जो विद्युत ऊर्जा को ताप में बदलती है",
+        "प्रत्यावर्ती चुंबकीय क्षेत्र उत्पन्न करती है जो बर्तन के आधार को सीधे गर्म करता है",
+        "UPS जहाँ लोड हमेशा इन्वर्टर से चलता है, शून्य स्थानांतरण समय देता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Cells, Batteries, UPS & Domestic Appliances. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Cells, Batteries, UPS & Domestic Appliances",
+      "en": "Immersion rod: Heats water directly by a sheathed element dipped in the bucket. The other options describe different trade items/concepts, so they do not match immersion rod.",
+      "hi": "इमर्शन रॉड: बाल्टी में डूबे शीथ्ड तत्व से पानी सीधे गर्म करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे इमर्शन रॉड से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 34,
+    "shiftQuestionNo": 34,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, copper loss in transformer refers to:",
+      "hi": "ट्रेड अभ्यास में, ट्रांसफार्मर में ताँबा हानि से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "I²R loss in windings that varies with load current",
+        "Absorbs moisture from air entering the conservator tank",
+        "Raises AC voltage and lowers current for transmission",
+        "Allows oil expansion and keeps main tank always full of oil"
+      ],
+      "hi": [
+        "वाइंडिंग में I²R हानि जो लोड धारा के साथ बदलती है",
+        "कंज़र्वेटर टैंक में प्रवेश करने वाली हवा से नमी सोखता है",
+        "ट्रांसमिशन के लिए AC वोल्टेज बढ़ाता और धारा घटाता है",
+        "तेल प्रसार की अनुमति देता है और मुख्य टैंक हमेशा तेल से भरा रखता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Transformers. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Transformers",
+      "en": "Copper loss in transformer: I²R loss in windings that varies with load current. The other options describe different trade items/concepts, so they do not match copper loss in transformer.",
+      "hi": "ट्रांसफार्मर में ताँबा हानि: वाइंडिंग में I²R हानि जो लोड धारा के साथ बदलती है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे ट्रांसफार्मर में ताँबा हानि से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 35,
+    "shiftQuestionNo": 35,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify series generator application. Which description is correct?",
+      "hi": "एक प्रशिक्षु को श्रेणी जनरेटर अनुप्रयोग की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Collects current from commutator and is self-lubricating",
+        "Motor with very high starting torque, used in traction and cranes",
+        "EMF induced in armature opposing supply voltage, limiting armature current",
+        "Used as booster to compensate voltage drop in feeders"
+      ],
+      "hi": [
+        "कम्यूटेटर से धारा संग्रह करता है और स्व-चिकनाई वाला होता है",
+        "बहुत उच्च स्टार्टिंग टॉर्क वाली मोटर, ट्रैक्शन और क्रेन में उपयोग",
+        "आर्मेचर में प्रेरित EMF जो आपूर्ति वोल्टेज का विरोध कर आर्मेचर धारा सीमित करता है",
+        "फीडरों में वोल्टेज ड्रॉप की भरपाई के लिए बूस्टर के रूप में उपयोग"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "Series generator application: Used as booster to compensate voltage drop in feeders. The other options describe different trade items/concepts, so they do not match series generator application.",
+      "hi": "श्रेणी जनरेटर अनुप्रयोग: फीडरों में वोल्टेज ड्रॉप की भरपाई के लिए बूस्टर के रूप में उपयोग। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे श्रेणी जनरेटर अनुप्रयोग से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 36,
+    "shiftQuestionNo": 36,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about electric iron heating element?",
+      "hi": "इलेक्ट्रिक आयरन हीटिंग तत्व के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "UPS where load always runs through inverter, giving zero transfer time",
+        "Continuous low-current charging to keep a battery fully charged",
+        "Keeping battery on constant voltage charge ready for emergency use",
+        "Nichrome wire coil that converts electrical energy into heat"
+      ],
+      "hi": [
+        "UPS जहाँ लोड हमेशा इन्वर्टर से चलता है, शून्य स्थानांतरण समय देता है",
+        "बैटरी को पूर्ण आवेशित रखने के लिए सतत निम्न-धारा चार्जिंग",
+        "बैटरी को आपातकालीन उपयोग के लिए स्थिर वोल्टेज चार्ज पर रखना",
+        "नाइक्रोम तार कुंडली जो विद्युत ऊर्जा को ताप में बदलती है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Cells, Batteries, UPS & Domestic Appliances. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Cells, Batteries, UPS & Domestic Appliances",
+      "en": "Electric iron heating element: Nichrome wire coil that converts electrical energy into heat. The other options describe different trade items/concepts, so they do not match electric iron heating element.",
+      "hi": "इलेक्ट्रिक आयरन हीटिंग तत्व: नाइक्रोम तार कुंडली जो विद्युत ऊर्जा को ताप में बदलती है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे इलेक्ट्रिक आयरन हीटिंग तत्व से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 37,
+    "shiftQuestionNo": 37,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about resistor colour code?",
+      "hi": "प्रतिरोधक रंग कोड के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Coloured bands indicating resistance value and tolerance",
+        "Doped with trivalent impurity; holes are majority carriers",
+        "Bidirectional thyristor controlling AC power in both half cycles",
+        "Emits light when forward biased, used as indicator and lamp"
+      ],
+      "hi": [
+        "प्रतिरोध मान और सहनशीलता दर्शाने वाली रंगीन पट्टियाँ",
+        "त्रिसंयोजक अशुद्धि से डोपित; होल बहुसंख्यक वाहक हैं",
+        "दोनों अर्ध चक्रों में AC शक्ति नियंत्रित करने वाला द्विदिश थायरिस्टर",
+        "अग्र अभिनत होने पर प्रकाश उत्सर्जित करता है, संकेतक और लैंप के रूप में उपयोग"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "Resistor colour code: Coloured bands indicating resistance value and tolerance. The other options describe different trade items/concepts, so they do not match resistor colour code.",
+      "hi": "प्रतिरोधक रंग कोड: प्रतिरोध मान और सहनशीलता दर्शाने वाली रंगीन पट्टियाँ। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे प्रतिरोधक रंग कोड से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 38,
+    "shiftQuestionNo": 38,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes sectional view?",
+      "hi": "सेक्शनल दृश्य का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Shows internal details by imagining the object cut by a plane",
+        "Marks the centre point before drilling a hole",
+        "Insulates the operator standing in front of a live panel from earth",
+        "Warns of high voltage danger at substations and live installations"
+      ],
+      "hi": [
+        "वस्तु को तल से कटा मानकर आंतरिक विवरण दिखाता है",
+        "छेद ड्रिल करने से पहले केंद्र बिंदु अंकित करता है",
+        "लाइव पैनल के सामने खड़े ऑपरेटर को अर्थ से इन्सुलेट करता है",
+        "सबस्टेशन और लाइव इंस्टॉलेशन पर उच्च वोल्टेज खतरे की चेतावनी देता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Sectional view: Shows internal details by imagining the object cut by a plane. The other options describe different trade items/concepts, so they do not match sectional view.",
+      "hi": "सेक्शनल दृश्य: वस्तु को तल से कटा मानकर आंतरिक विवरण दिखाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सेक्शनल दृश्य से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 39,
+    "shiftQuestionNo": 39,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding demand factor.",
+      "hi": "डिमांड फैक्टर के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Ratio of maximum demand to total connected load",
+        "Protects transmission line based on impedance up to fault point",
+        "Cable connecting distributor to consumer's meter board",
+        "Automatically interrupts fault current and can be reclosed"
+      ],
+      "hi": [
+        "अधिकतम माँग और कुल जुड़े लोड का अनुपात",
+        "दोष बिंदु तक प्रतिबाधा के आधार पर ट्रांसमिशन लाइन की रक्षा करता है",
+        "डिस्ट्रीब्यूटर को उपभोक्ता के मीटर बोर्ड से जोड़ने वाली केबल",
+        "दोष धारा स्वतः बाधित करता है और पुनः बंद किया जा सकता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Demand factor: Ratio of maximum demand to total connected load. The other options describe different trade items/concepts, so they do not match demand factor.",
+      "hi": "डिमांड फैक्टर: अधिकतम माँग और कुल जुड़े लोड का अनुपात। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे डिमांड फैक्टर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 40,
+    "shiftQuestionNo": 40,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes dynamometer instrument?",
+      "hi": "डायनेमोमीटर उपकरण का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Directly indicates power factor of an AC load",
+        "Used as wattmeter for both AC and DC power measurement",
+        "High resistance in series that extends voltage range of the meter",
+        "Measures voltage, current and resistance in one instrument"
+      ],
+      "hi": [
+        "AC लोड का पावर फैक्टर सीधे दर्शाता है",
+        "AC और DC दोनों शक्ति मापन के लिए वाटमीटर के रूप में उपयोग होता है",
+        "श्रेणी उच्च प्रतिरोध जो मीटर की वोल्टेज सीमा बढ़ाता है",
+        "एक ही उपकरण में वोल्टेज, धारा और प्रतिरोध मापता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Electrical Measuring Instruments. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Electrical Measuring Instruments",
+      "en": "Dynamometer instrument: Used as wattmeter for both AC and DC power measurement. The other options describe different trade items/concepts, so they do not match dynamometer instrument.",
+      "hi": "डायनेमोमीटर उपकरण: AC और DC दोनों शक्ति मापन के लिए वाटमीटर के रूप में उपयोग होता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे डायनेमोमीटर उपकरण से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 41,
+    "shiftQuestionNo": 41,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about thermal power plant?",
+      "hi": "ताप विद्युत संयंत्र के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Cable connecting distributor to consumer's meter board",
+        "Burns coal to produce steam that drives turbine and alternator",
+        "Automatically interrupts fault current and can be reclosed",
+        "Feeders radiate from substation; fault affects all consumers beyond it"
+      ],
+      "hi": [
+        "डिस्ट्रीब्यूटर को उपभोक्ता के मीटर बोर्ड से जोड़ने वाली केबल",
+        "कोयला जलाकर भाप उत्पन्न करता है जो टरबाइन और अल्टरनेटर चलाती है",
+        "दोष धारा स्वतः बाधित करता है और पुनः बंद किया जा सकता है",
+        "फीडर सबस्टेशन से फैलते हैं; दोष उससे आगे के सभी उपभोक्ताओं को प्रभावित करता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Thermal power plant: Burns coal to produce steam that drives turbine and alternator. The other options describe different trade items/concepts, so they do not match thermal power plant.",
+      "hi": "ताप विद्युत संयंत्र: कोयला जलाकर भाप उत्पन्न करता है जो टरबाइन और अल्टरनेटर चलाती है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे ताप विद्युत संयंत्र से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 42,
+    "shiftQuestionNo": 42,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, carbon brush refers to:",
+      "hi": "ट्रेड अभ्यास में, कार्बन ब्रश से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "Collects current from commutator and is self-lubricating",
+        "EMF induced in armature opposing supply voltage, limiting armature current",
+        "Graph between generated EMF and field current at constant speed",
+        "Small magnetism remaining in poles that helps voltage build-up"
+      ],
+      "hi": [
+        "कम्यूटेटर से धारा संग्रह करता है और स्व-चिकनाई वाला होता है",
+        "आर्मेचर में प्रेरित EMF जो आपूर्ति वोल्टेज का विरोध कर आर्मेचर धारा सीमित करता है",
+        "स्थिर गति पर उत्पन्न EMF और फील्ड धारा के बीच ग्राफ",
+        "ध्रुवों में शेष छोटा चुंबकत्व जो वोल्टेज निर्माण में सहायता करता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "Carbon brush: Collects current from commutator and is self-lubricating. The other options describe different trade items/concepts, so they do not match carbon brush.",
+      "hi": "कार्बन ब्रश: कम्यूटेटर से धारा संग्रह करता है और स्व-चिकनाई वाला होता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे कार्बन ब्रश से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 43,
+    "shiftQuestionNo": 43,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify IP rating of motor. Which description is correct?",
+      "hi": "एक प्रशिक्षु को मोटर की IP रेटिंग की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Difference between synchronous speed and rotor speed divided by synchronous speed",
+        "Series motor that runs on both AC and DC at high speed",
+        "Degree of protection against dust and water ingress",
+        "Standard metal rail on which MCBs, contactors and terminals mount in panels"
+      ],
+      "hi": [
+        "तुल्यकालिक गति और रोटर गति का अंतर विभाजित तुल्यकालिक गति",
+        "AC और DC दोनों पर उच्च गति से चलने वाली श्रेणी मोटर",
+        "धूल और पानी प्रवेश के विरुद्ध सुरक्षा की डिग्री",
+        "मानक धातु रेल जिस पर पैनलों में MCB, कॉन्टैक्टर और टर्मिनल लगते हैं"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "IP rating of motor: Degree of protection against dust and water ingress. The other options describe different trade items/concepts, so they do not match IP rating of motor.",
+      "hi": "मोटर की IP रेटिंग: धूल और पानी प्रवेश के विरुद्ध सुरक्षा की डिग्री। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे मोटर की IP रेटिंग से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 44,
+    "shiftQuestionNo": 44,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding looping-in system.",
+      "hi": "लूपिंग-इन प्रणाली के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Trips when earth leakage current exceeds its rated sensitivity like 30 mA",
+        "Wires drawn through PVC or metal pipes for mechanical protection",
+        "Allows a lamp to be controlled from three or more locations",
+        "Wiring method where phase loops from point to point without joints"
+      ],
+      "hi": [
+        "अर्थ लीकेज धारा 30 mA जैसी रेटेड संवेदनशीलता से अधिक होने पर ट्रिप होता है",
+        "यांत्रिक सुरक्षा के लिए PVC या धातु पाइपों से खींचे गए तार",
+        "लैंप को तीन या अधिक स्थानों से नियंत्रित करने देता है",
+        "वायरिंग विधि जहाँ फेज बिना जोड़ के बिंदु से बिंदु लूप होता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "Looping-in system: Wiring method where phase loops from point to point without joints. The other options describe different trade items/concepts, so they do not match looping-in system.",
+      "hi": "लूपिंग-इन प्रणाली: वायरिंग विधि जहाँ फेज बिना जोड़ के बिंदु से बिंदु लूप होता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे लूपिंग-इन प्रणाली से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 45,
+    "shiftQuestionNo": 45,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about vernier caliper?",
+      "hi": "वर्नियर कैलिपर के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Measures internal, external and depth dimensions precisely",
+        "Insulates the operator standing in front of a live panel from earth",
+        "Warns of high voltage danger at substations and live installations",
+        "Makes round holes in metal, wood and other materials"
+      ],
+      "hi": [
+        "आंतरिक, बाहरी और गहराई के माप सटीकता से मापता है",
+        "लाइव पैनल के सामने खड़े ऑपरेटर को अर्थ से इन्सुलेट करता है",
+        "सबस्टेशन और लाइव इंस्टॉलेशन पर उच्च वोल्टेज खतरे की चेतावनी देता है",
+        "धातु, लकड़ी और अन्य सामग्रियों में गोल छेद बनाता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Vernier caliper: Measures internal, external and depth dimensions precisely. The other options describe different trade items/concepts, so they do not match vernier caliper.",
+      "hi": "वर्नियर कैलिपर: आंतरिक, बाहरी और गहराई के माप सटीकता से मापता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे वर्नियर कैलिपर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 46,
+    "shiftQuestionNo": 46,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Two resistors of 20 Ω and 30 Ω are connected in series. What is the total resistance?",
+      "hi": "20 Ω और 30 Ω के दो प्रतिरोधक श्रेणी में जुड़े हैं। कुल प्रतिरोध कितना है?"
+    },
+    "options": {
+      "en": [
+        "25 Ω",
+        "100 Ω",
+        "50 Ω",
+        "75 Ω"
+      ],
+      "hi": [
+        "25 Ω",
+        "100 Ω",
+        "50 Ω",
+        "75 Ω"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electricity, DC Circuits, Magnetism & Capacitors. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electricity, DC Circuits, Magnetism & Capacitors",
+      "en": "In series resistances add: R = 20 + 30 = 50 Ω.",
+      "hi": "श्रेणी में प्रतिरोध जुड़ते हैं: R = 20 + 30 = 50 Ω।"
+    }
+  },
+  {
+    "id": 47,
+    "shiftQuestionNo": 47,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, DC series motor refers to:",
+      "hi": "ट्रेड अभ्यास में, DC श्रेणी मोटर से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "Motor with very high starting torque, used in traction and cranes",
+        "Graph between generated EMF and field current at constant speed",
+        "Small magnetism remaining in poles that helps voltage build-up",
+        "Motor having both series and shunt field windings"
+      ],
+      "hi": [
+        "बहुत उच्च स्टार्टिंग टॉर्क वाली मोटर, ट्रैक्शन और क्रेन में उपयोग",
+        "स्थिर गति पर उत्पन्न EMF और फील्ड धारा के बीच ग्राफ",
+        "ध्रुवों में शेष छोटा चुंबकत्व जो वोल्टेज निर्माण में सहायता करता है",
+        "श्रेणी और शंट दोनों फील्ड वाइंडिंग वाली मोटर"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "DC series motor: Motor with very high starting torque, used in traction and cranes. The other options describe different trade items/concepts, so they do not match DC series motor.",
+      "hi": "DC श्रेणी मोटर: बहुत उच्च स्टार्टिंग टॉर्क वाली मोटर, ट्रैक्शन और क्रेन में उपयोग। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे DC श्रेणी मोटर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 48,
+    "shiftQuestionNo": 48,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "open-circuit test of transformer is best defined as:",
+      "hi": "ट्रांसफार्मर का ओपन-सर्किट परीक्षण की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Thin insulated sheets reduce eddy current loss in the core",
+        "Absorbs moisture from air entering the conservator tank",
+        "Raises AC voltage and lowers current for transmission",
+        "Performed at rated voltage to find iron loss and magnetising current"
+      ],
+      "hi": [
+        "पतली इन्सुलेटेड शीट कोर में भँवर धारा हानि घटाती हैं",
+        "कंज़र्वेटर टैंक में प्रवेश करने वाली हवा से नमी सोखता है",
+        "ट्रांसमिशन के लिए AC वोल्टेज बढ़ाता और धारा घटाता है",
+        "लौह हानि और चुंबकन धारा ज्ञात करने के लिए रेटेड वोल्टेज पर किया जाता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Transformers. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Transformers",
+      "en": "Open-circuit test of transformer: Performed at rated voltage to find iron loss and magnetising current. The other options describe different trade items/concepts, so they do not match open-circuit test of transformer.",
+      "hi": "ट्रांसफार्मर का ओपन-सर्किट परीक्षण: लौह हानि और चुंबकन धारा ज्ञात करने के लिए रेटेड वोल्टेज पर किया जाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे ट्रांसफार्मर का ओपन-सर्किट परीक्षण से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 49,
+    "shiftQuestionNo": 49,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, distance relay refers to:",
+      "hi": "ट्रेड अभ्यास में, डिस्टेंस रिले से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "Automatically interrupts fault current and can be reclosed",
+        "Feeders radiate from substation; fault affects all consumers beyond it",
+        "Should not exceed permissible limit, about 5% as per IE rules practice",
+        "Protects transmission line based on impedance up to fault point"
+      ],
+      "hi": [
+        "दोष धारा स्वतः बाधित करता है और पुनः बंद किया जा सकता है",
+        "फीडर सबस्टेशन से फैलते हैं; दोष उससे आगे के सभी उपभोक्ताओं को प्रभावित करता है",
+        "अनुमेय सीमा से अधिक नहीं होना चाहिए, IE नियम अभ्यास अनुसार लगभग 5%",
+        "दोष बिंदु तक प्रतिबाधा के आधार पर ट्रांसमिशन लाइन की रक्षा करता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Distance relay: Protects transmission line based on impedance up to fault point. The other options describe different trade items/concepts, so they do not match distance relay.",
+      "hi": "डिस्टेंस रिले: दोष बिंदु तक प्रतिबाधा के आधार पर ट्रांसमिशन लाइन की रक्षा करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे डिस्टेंस रिले से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 50,
+    "shiftQuestionNo": 50,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A 1380 W heater works on 230 V single-phase supply. What current does it draw?",
+      "hi": "एक 1380 W हीटर 230 V एकल-कला आपूर्ति पर कार्य करता है। यह कितनी धारा लेता है?"
+    },
+    "options": {
+      "en": [
+        "3 A",
+        "12 A",
+        "6 A",
+        "9 A"
+      ],
+      "hi": [
+        "3 A",
+        "12 A",
+        "6 A",
+        "9 A"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "For a resistive load I = P/V = 1380/230 = 6 A. Fuse/MCB rating must be above this current.",
+      "hi": "प्रतिरोधी लोड के लिए I = P/V = 1380/230 = 6 A। फ्यूज/MCB रेटिंग इस धारा से ऊपर होनी चाहिए।"
+    }
+  },
+  {
+    "id": 51,
+    "shiftQuestionNo": 51,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about electric current?",
+      "hi": "विद्युत धारा के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Property of a coil opposing change in its own current",
+        "Rate of flow of electric charge, measured in amperes",
+        "Sum of currents entering a junction equals sum leaving it",
+        "Opposition offered by a material to the flow of current, in ohms"
+      ],
+      "hi": [
+        "कुंडली का अपने ही धारा परिवर्तन का विरोध करने का गुण",
+        "विद्युत आवेश के प्रवाह की दर, एम्पीयर में मापी जाती है",
+        "संधि में प्रवेश करने वाली धाराओं का योग उससे निकलने वाली धाराओं के योग के बराबर होता है",
+        "सामग्री द्वारा धारा प्रवाह का विरोध, ओम में"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electricity, DC Circuits, Magnetism & Capacitors. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electricity, DC Circuits, Magnetism & Capacitors",
+      "en": "Electric current: Rate of flow of electric charge, measured in amperes. The other options describe different trade items/concepts, so they do not match electric current.",
+      "hi": "विद्युत धारा: विद्युत आवेश के प्रवाह की दर, एम्पीयर में मापी जाती है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे विद्युत धारा से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 52,
+    "shiftQuestionNo": 52,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about soldering iron?",
+      "hi": "सोल्डरिंग आयरन के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Measures very small thickness or diameter to 0.01 mm accuracy",
+        "Restores breathing of an electric-shock victim who has stopped breathing",
+        "Heats the joint so solder melts and bonds the conductors",
+        "Measures and marks angles in degrees on a drawing"
+      ],
+      "hi": [
+        "बहुत छोटी मोटाई या व्यास 0.01 मिमी सटीकता से मापता है",
+        "साँस बंद हो चुके बिजली-झटका पीड़ित की साँस बहाल करता है",
+        "जोड़ को गर्म करता है ताकि सोल्डर पिघलकर चालकों को जोड़ दे",
+        "ड्रॉइंग पर कोणों को डिग्री में मापता और अंकित करता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Soldering iron: Heats the joint so solder melts and bonds the conductors. The other options describe different trade items/concepts, so they do not match soldering iron.",
+      "hi": "सोल्डरिंग आयरन: जोड़ को गर्म करता है ताकि सोल्डर पिघलकर चालकों को जोड़ दे। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सोल्डरिंग आयरन से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 53,
+    "shiftQuestionNo": 53,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "What is meant by induction type energy meter in Electrician trade theory?",
+      "hi": "इलेक्ट्रीशियन ट्रेड थ्योरी में इंडक्शन प्रकार ऊर्जा मीटर से क्या अभिप्राय है?"
+    },
+    "options": {
+      "en": [
+        "Used as wattmeter for both AC and DC power measurement",
+        "Aluminium disc rotates due to eddy currents proportional to energy",
+        "Works on both AC and DC but scale is non-uniform",
+        "Directly indicates power factor of an AC load"
+      ],
+      "hi": [
+        "AC और DC दोनों शक्ति मापन के लिए वाटमीटर के रूप में उपयोग होता है",
+        "ऊर्जा के समानुपाती भँवर धाराओं से एल्युमिनियम डिस्क घूमती है",
+        "AC और DC दोनों पर कार्य करता है परंतु स्केल असमान होता है",
+        "AC लोड का पावर फैक्टर सीधे दर्शाता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Electrical Measuring Instruments. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Electrical Measuring Instruments",
+      "en": "Induction type energy meter: Aluminium disc rotates due to eddy currents proportional to energy. The other options describe different trade items/concepts, so they do not match induction type energy meter.",
+      "hi": "इंडक्शन प्रकार ऊर्जा मीटर: ऊर्जा के समानुपाती भँवर धाराओं से एल्युमिनियम डिस्क घूमती है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे इंडक्शन प्रकार ऊर्जा मीटर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 54,
+    "shiftQuestionNo": 54,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which of the following is correct about back EMF in DC motor?",
+      "hi": "DC मोटर में बैक EMF के बारे में निम्नलिखित में से कौन-सा सही है?"
+    },
+    "options": {
+      "en": [
+        "Small magnetism remaining in poles that helps voltage build-up",
+        "EMF induced in armature opposing supply voltage, limiting armature current",
+        "Motor having both series and shunt field windings",
+        "Armature winding with only two parallel paths regardless of poles"
+      ],
+      "hi": [
+        "ध्रुवों में शेष छोटा चुंबकत्व जो वोल्टेज निर्माण में सहायता करता है",
+        "आर्मेचर में प्रेरित EMF जो आपूर्ति वोल्टेज का विरोध कर आर्मेचर धारा सीमित करता है",
+        "श्रेणी और शंट दोनों फील्ड वाइंडिंग वाली मोटर",
+        "ध्रुवों की परवाह किए बिना केवल दो समांतर पथ वाली आर्मेचर वाइंडिंग"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "Back EMF in DC motor: EMF induced in armature opposing supply voltage, limiting armature current. The other options describe different trade items/concepts, so they do not match back EMF in DC motor.",
+      "hi": "DC मोटर में बैक EMF: आर्मेचर में प्रेरित EMF जो आपूर्ति वोल्टेज का विरोध कर आर्मेचर धारा सीमित करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे DC मोटर में बैक EMF से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 55,
+    "shiftQuestionNo": 55,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes danger board?",
+      "hi": "खतरा बोर्ड का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Heats the joint so solder melts and bonds the conductors",
+        "Warns of high voltage danger at substations and live installations",
+        "Cuts internal threads inside a drilled hole",
+        "Measures very small thickness or diameter to 0.01 mm accuracy"
+      ],
+      "hi": [
+        "जोड़ को गर्म करता है ताकि सोल्डर पिघलकर चालकों को जोड़ दे",
+        "सबस्टेशन और लाइव इंस्टॉलेशन पर उच्च वोल्टेज खतरे की चेतावनी देता है",
+        "ड्रिल किए छेद के अंदर आंतरिक चूड़ी काटता है",
+        "बहुत छोटी मोटाई या व्यास 0.01 मिमी सटीकता से मापता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Danger board: Warns of high voltage danger at substations and live installations. The other options describe different trade items/concepts, so they do not match danger board.",
+      "hi": "खतरा बोर्ड: सबस्टेशन और लाइव इंस्टॉलेशन पर उच्च वोल्टेज खतरे की चेतावनी देता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे खतरा बोर्ड से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 56,
+    "shiftQuestionNo": 56,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding three-point starter.",
+      "hi": "थ्री-पॉइंट स्टार्टर के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Laminated iron core carrying armature winding and magnetic flux",
+        "Collects current from commutator and is self-lubricating",
+        "Starts DC shunt motor limiting starting current with resistance steps",
+        "Motor with very high starting torque, used in traction and cranes"
+      ],
+      "hi": [
+        "आर्मेचर वाइंडिंग और चुंबकीय फ्लक्स वहन करने वाला लैमिनेटेड लौह कोर",
+        "कम्यूटेटर से धारा संग्रह करता है और स्व-चिकनाई वाला होता है",
+        "प्रतिरोध चरणों से स्टार्टिंग धारा सीमित कर DC शंट मोटर शुरू करता है",
+        "बहुत उच्च स्टार्टिंग टॉर्क वाली मोटर, ट्रैक्शन और क्रेन में उपयोग"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: DC Generator & DC Motor. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "DC Generator & DC Motor",
+      "en": "Three-point starter: Starts DC shunt motor limiting starting current with resistance steps. The other options describe different trade items/concepts, so they do not match three-point starter.",
+      "hi": "थ्री-पॉइंट स्टार्टर: प्रतिरोध चरणों से स्टार्टिंग धारा सीमित कर DC शंट मोटर शुरू करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे थ्री-पॉइंट स्टार्टर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 57,
+    "shiftQuestionNo": 57,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which option best explains busbar?",
+      "hi": "कौन-सा विकल्प बसबार को सर्वोत्तम रूप से समझाता है?"
+    },
+    "options": {
+      "en": [
+        "Ratio of maximum demand to total connected load",
+        "Thick conductor bar distributing power to multiple feeders in substation",
+        "Burns coal to produce steam that drives turbine and alternator",
+        "Protects transmission line based on impedance up to fault point"
+      ],
+      "hi": [
+        "अधिकतम माँग और कुल जुड़े लोड का अनुपात",
+        "सबस्टेशन में कई फीडरों को शक्ति वितरित करने वाली मोटी चालक छड़",
+        "कोयला जलाकर भाप उत्पन्न करता है जो टरबाइन और अल्टरनेटर चलाती है",
+        "दोष बिंदु तक प्रतिबाधा के आधार पर ट्रांसमिशन लाइन की रक्षा करता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Busbar: Thick conductor bar distributing power to multiple feeders in substation. The other options describe different trade items/concepts, so they do not match busbar.",
+      "hi": "बसबार: सबस्टेशन में कई फीडरों को शक्ति वितरित करने वाली मोटी चालक छड़। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे बसबार से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 58,
+    "shiftQuestionNo": 58,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify wattmeter. Which description is correct?",
+      "hi": "एक प्रशिक्षु को वाटमीटर की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Steps down high voltage for metering and protection",
+        "Used as wattmeter for both AC and DC power measurement",
+        "Works on both AC and DC but scale is non-uniform",
+        "Measures real electrical power in watts"
+      ],
+      "hi": [
+        "मीटरिंग और सुरक्षा के लिए उच्च वोल्टेज घटाता है",
+        "AC और DC दोनों शक्ति मापन के लिए वाटमीटर के रूप में उपयोग होता है",
+        "AC और DC दोनों पर कार्य करता है परंतु स्केल असमान होता है",
+        "वाट में वास्तविक विद्युत शक्ति मापता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Electrical Measuring Instruments. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Electrical Measuring Instruments",
+      "en": "Wattmeter: Measures real electrical power in watts. The other options describe different trade items/concepts, so they do not match wattmeter.",
+      "hi": "वाटमीटर: वाट में वास्तविक विद्युत शक्ति मापता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे वाटमीटर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 59,
+    "shiftQuestionNo": 59,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In a right-angled triangle the two sides around the right angle are 5 cm and 12 cm. What is the hypotenuse?",
+      "hi": "एक समकोण त्रिभुज में समकोण के आसपास की दो भुजाएँ 5 cm और 12 cm हैं। कर्ण कितना है?"
+    },
+    "options": {
+      "en": [
+        "6.5 cm",
+        "26 cm",
+        "13 cm",
+        "19.5 cm"
+      ],
+      "hi": [
+        "6.5 cm",
+        "26 cm",
+        "13 cm",
+        "19.5 cm"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "By Pythagoras theorem, hypotenuse = √(5² + 12²) = √169 = 13 cm.",
+      "hi": "पाइथागोरस प्रमेय से, कर्ण = √(5² + 12²) = √169 = 13 cm।"
+    }
+  },
+  {
+    "id": 60,
+    "shiftQuestionNo": 60,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify ceiling fan capacitor. Which description is correct?",
+      "hi": "एक प्रशिक्षु को सीलिंग फैन संधारित्र की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Produces alternating magnetic field that heats the vessel base directly",
+        "UPS where load always runs through inverter, giving zero transfer time",
+        "Provides phase shift for starting and running the fan motor",
+        "Continuous low-current charging to keep a battery fully charged"
+      ],
+      "hi": [
+        "प्रत्यावर्ती चुंबकीय क्षेत्र उत्पन्न करती है जो बर्तन के आधार को सीधे गर्म करता है",
+        "UPS जहाँ लोड हमेशा इन्वर्टर से चलता है, शून्य स्थानांतरण समय देता है",
+        "फैन मोटर को शुरू करने और चलाने के लिए कला विस्थापन देता है",
+        "बैटरी को पूर्ण आवेशित रखने के लिए सतत निम्न-धारा चार्जिंग"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Cells, Batteries, UPS & Domestic Appliances. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Cells, Batteries, UPS & Domestic Appliances",
+      "en": "Ceiling fan capacitor: Provides phase shift for starting and running the fan motor. The other options describe different trade items/concepts, so they do not match ceiling fan capacitor.",
+      "hi": "सीलिंग फैन संधारित्र: फैन मोटर को शुरू करने और चलाने के लिए कला विस्थापन देता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सीलिंग फैन संधारित्र से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 61,
+    "shiftQuestionNo": 61,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "What is 12% of 500?",
+      "hi": "500 का 12% कितना है?"
+    },
+    "options": {
+      "en": [
+        "30",
+        "120",
+        "60",
+        "90"
+      ],
+      "hi": [
+        "30",
+        "120",
+        "60",
+        "90"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "12% of 500 = (12/100) × 500 = 60.",
+      "hi": "500 का 12% = (12/100) × 500 = 60।"
+    }
+  },
+  {
+    "id": 62,
+    "shiftQuestionNo": 62,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which option best explains control transformer in panel?",
+      "hi": "कौन-सा विकल्प पैनल में कंट्रोल ट्रांसफार्मर को सर्वोत्तम रूप से समझाता है?"
+    },
+    "options": {
+      "en": [
+        "Degree of protection against dust and water ingress",
+        "Rotor design giving high starting torque with good running efficiency",
+        "Difference between synchronous speed and rotor speed divided by synchronous speed",
+        "Steps down voltage for contactor coils and control circuit"
+      ],
+      "hi": [
+        "धूल और पानी प्रवेश के विरुद्ध सुरक्षा की डिग्री",
+        "अच्छी रनिंग दक्षता सहित उच्च स्टार्टिंग टॉर्क देने वाला रोटर डिज़ाइन",
+        "तुल्यकालिक गति और रोटर गति का अंतर विभाजित तुल्यकालिक गति",
+        "कॉन्टैक्टर कुंडलियों और नियंत्रण परिपथ के लिए वोल्टेज घटाता है"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "Control transformer in panel: Steps down voltage for contactor coils and control circuit. The other options describe different trade items/concepts, so they do not match control transformer in panel.",
+      "hi": "पैनल में कंट्रोल ट्रांसफार्मर: कॉन्टैक्टर कुंडलियों और नियंत्रण परिपथ के लिए वोल्टेज घटाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे पैनल में कंट्रोल ट्रांसफार्मर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 63,
+    "shiftQuestionNo": 63,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify armouring of a cable. Which description is correct?",
+      "hi": "एक प्रशिक्षु को केबल की आर्मरिंग की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Taps a branch conductor from a main run conductor",
+        "Cross-linked polyethylene insulated cable with higher temperature rating than PVC",
+        "Steel wire or strip layer giving mechanical protection to underground cables",
+        "Outermost layer protecting armouring from soil corrosion and moisture"
+      ],
+      "hi": [
+        "मुख्य रन चालक से शाखा चालक निकालता है",
+        "PVC से उच्च तापमान रेटिंग वाली क्रॉस-लिंक्ड पॉलीएथिलीन इन्सुलेटेड केबल",
+        "भूमिगत केबलों को यांत्रिक सुरक्षा देने वाली स्टील तार या पट्टी परत",
+        "आर्मरिंग को मिट्टी क्षरण और नमी से बचाने वाली सबसे बाहरी परत"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Wires, Cables, Joints & Soldering. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wires, Cables, Joints & Soldering",
+      "en": "Armouring of a cable: Steel wire or strip layer giving mechanical protection to underground cables. The other options describe different trade items/concepts, so they do not match armouring of a cable.",
+      "hi": "केबल की आर्मरिंग: भूमिगत केबलों को यांत्रिक सुरक्षा देने वाली स्टील तार या पट्टी परत। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे केबल की आर्मरिंग से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 64,
+    "shiftQuestionNo": 64,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which option best explains distribution board?",
+      "hi": "कौन-सा विकल्प डिस्ट्रीब्यूशन बोर्ड को सर्वोत्तम रूप से समझाता है?"
+    },
+    "options": {
+      "en": [
+        "Splits incoming supply into separate circuits with MCBs or fuses",
+        "Resistance between earth electrode and general mass of earth",
+        "Wiring method where phase loops from point to point without joints",
+        "Light output in lumens per watt of electrical power consumed"
+      ],
+      "hi": [
+        "आने वाली आपूर्ति को MCB या फ्यूज सहित अलग परिपथों में बाँटता है",
+        "अर्थ इलेक्ट्रोड और पृथ्वी के सामान्य द्रव्यमान के बीच प्रतिरोध",
+        "वायरिंग विधि जहाँ फेज बिना जोड़ के बिंदु से बिंदु लूप होता है",
+        "खपत विद्युत शक्ति के प्रति वाट ल्यूमेन में प्रकाश उत्पादन"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "Distribution board: Splits incoming supply into separate circuits with MCBs or fuses. The other options describe different trade items/concepts, so they do not match distribution board.",
+      "hi": "डिस्ट्रीब्यूशन बोर्ड: आने वाली आपूर्ति को MCB या फ्यूज सहित अलग परिपथों में बाँटता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे डिस्ट्रीब्यूशन बोर्ड से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 65,
+    "shiftQuestionNo": 65,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "centre punch is best defined as:",
+      "hi": "सेंटर पंच की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Warns of high voltage danger at substations and live installations",
+        "Marks the centre point before drilling a hole",
+        "Makes round holes in metal, wood and other materials",
+        "Heats the joint so solder melts and bonds the conductors"
+      ],
+      "hi": [
+        "सबस्टेशन और लाइव इंस्टॉलेशन पर उच्च वोल्टेज खतरे की चेतावनी देता है",
+        "छेद ड्रिल करने से पहले केंद्र बिंदु अंकित करता है",
+        "धातु, लकड़ी और अन्य सामग्रियों में गोल छेद बनाता है",
+        "जोड़ को गर्म करता है ताकि सोल्डर पिघलकर चालकों को जोड़ दे"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Centre punch: Marks the centre point before drilling a hole. The other options describe different trade items/concepts, so they do not match centre punch.",
+      "hi": "सेंटर पंच: छेद ड्रिल करने से पहले केंद्र बिंदु अंकित करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे सेंटर पंच से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 66,
+    "shiftQuestionNo": 66,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "universal motor is best defined as:",
+      "hi": "यूनिवर्सल मोटर की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Series motor that runs on both AC and DC at high speed",
+        "Distance between centres of adjacent poles measured in slots",
+        "Holds starter ON and releases it when supply fails, preventing auto-restart",
+        "Temperature rating of winding insulation such as Class B 130°C"
+      ],
+      "hi": [
+        "AC और DC दोनों पर उच्च गति से चलने वाली श्रेणी मोटर",
+        "स्लॉट में मापी गई आसन्न ध्रुवों के केंद्रों के बीच दूरी",
+        "स्टार्टर को ON रखती है और आपूर्ति विफल होने पर छोड़कर ऑटो-रीस्टार्ट रोकती है",
+        "वाइंडिंग इन्सुलेशन की तापमान रेटिंग जैसे वर्ग B 130°C"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "Universal motor: Series motor that runs on both AC and DC at high speed. The other options describe different trade items/concepts, so they do not match universal motor.",
+      "hi": "यूनिवर्सल मोटर: AC और DC दोनों पर उच्च गति से चलने वाली श्रेणी मोटर। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे यूनिवर्सल मोटर से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 67,
+    "shiftQuestionNo": 67,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding tap.",
+      "hi": "टैप के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Cuts internal threads inside a drilled hole",
+        "Restores breathing of an electric-shock victim who has stopped breathing",
+        "Measures and marks angles in degrees on a drawing",
+        "Draws horizontal parallel lines on a drawing sheet"
+      ],
+      "hi": [
+        "ड्रिल किए छेद के अंदर आंतरिक चूड़ी काटता है",
+        "साँस बंद हो चुके बिजली-झटका पीड़ित की साँस बहाल करता है",
+        "ड्रॉइंग पर कोणों को डिग्री में मापता और अंकित करता है",
+        "ड्रॉइंग शीट पर क्षैतिज समानांतर रेखाएँ खींचता है"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Safety, Hand Tools, Workshop Practice & Engineering Drawing. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Safety, Hand Tools, Workshop Practice & Engineering Drawing",
+      "en": "Tap: Cuts internal threads inside a drilled hole. The other options describe different trade items/concepts, so they do not match tap.",
+      "hi": "टैप: ड्रिल किए छेद के अंदर आंतरिक चूड़ी काटता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे टैप से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 68,
+    "shiftQuestionNo": 68,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify differential relay. Which description is correct?",
+      "hi": "एक प्रशिक्षु को डिफरेंशियल रिले की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Trips when difference between entering and leaving currents exceeds limit",
+        "Burns coal to produce steam that drives turbine and alternator",
+        "Protects transmission line based on impedance up to fault point",
+        "Cable connecting distributor to consumer's meter board"
+      ],
+      "hi": [
+        "प्रवेश और निकलने वाली धाराओं का अंतर सीमा से अधिक होने पर ट्रिप करता है",
+        "कोयला जलाकर भाप उत्पन्न करता है जो टरबाइन और अल्टरनेटर चलाती है",
+        "दोष बिंदु तक प्रतिबाधा के आधार पर ट्रांसमिशन लाइन की रक्षा करता है",
+        "डिस्ट्रीब्यूटर को उपभोक्ता के मीटर बोर्ड से जोड़ने वाली केबल"
+      ]
+    },
+    "correctIndex": 0,
+    "correctIndexHi": 0,
+    "solution": {
+      "approach": "Identify the key concept: Power Generation, Transmission, Distribution & Protection. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Power Generation, Transmission, Distribution & Protection",
+      "en": "Differential relay: Trips when difference between entering and leaving currents exceeds limit. The other options describe different trade items/concepts, so they do not match differential relay.",
+      "hi": "डिफरेंशियल रिले: प्रवेश और निकलने वाली धाराओं का अंतर सीमा से अधिक होने पर ट्रिप करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे डिफरेंशियल रिले से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 69,
+    "shiftQuestionNo": 69,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Which statement correctly describes CRO (oscilloscope)?",
+      "hi": "CRO (ऑसिलोस्कोप) का सही वर्णन कौन-सा कथन करता है?"
+    },
+    "options": {
+      "en": [
+        "Smooths pulsating DC by charging at peak and discharging between peaks",
+        "Coloured bands indicating resistance value and tolerance",
+        "Displays waveform shape, amplitude and time period on screen",
+        "Operates in reverse breakdown for voltage regulation"
+      ],
+      "hi": [
+        "शिखर पर आवेशित और शिखरों के बीच डिस्चार्ज होकर स्पंदित DC चिकना करता है",
+        "प्रतिरोध मान और सहनशीलता दर्शाने वाली रंगीन पट्टियाँ",
+        "स्क्रीन पर तरंगरूप आकार, आयाम और आवर्तकाल दिखाता है",
+        "वोल्टेज नियमन के लिए विपरीत ब्रेकडाउन में कार्य करता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "CRO (oscilloscope): Displays waveform shape, amplitude and time period on screen. The other options describe different trade items/concepts, so they do not match CRO (oscilloscope).",
+      "hi": "CRO (ऑसिलोस्कोप): स्क्रीन पर तरंगरूप आकार, आयाम और आवर्तकाल दिखाता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे CRO (ऑसिलोस्कोप) से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 70,
+    "shiftQuestionNo": 70,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "In trade practice, RCCB refers to:",
+      "hi": "ट्रेड अभ्यास में, RCCB से तात्पर्य है:"
+    },
+    "options": {
+      "en": [
+        "Allows a lamp to be controlled from three or more locations",
+        "Trips when earth leakage current exceeds its rated sensitivity like 30 mA",
+        "Wires laid in wooden or PVC casing covered by a cap",
+        "Diverts lightning surge safely to earth protecting equipment"
+      ],
+      "hi": [
+        "लैंप को तीन या अधिक स्थानों से नियंत्रित करने देता है",
+        "अर्थ लीकेज धारा 30 mA जैसी रेटेड संवेदनशीलता से अधिक होने पर ट्रिप होता है",
+        "कैप से ढके लकड़ी या PVC केसिंग में बिछाए गए तार",
+        "तड़ित सर्ज को सुरक्षित अर्थ में भेजकर उपकरण बचाता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Wiring, Earthing & Illumination. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Wiring, Earthing & Illumination",
+      "en": "RCCB: Trips when earth leakage current exceeds its rated sensitivity like 30 mA. The other options describe different trade items/concepts, so they do not match RCCB.",
+      "hi": "RCCB: अर्थ लीकेज धारा 30 mA जैसी रेटेड संवेदनशीलता से अधिक होने पर ट्रिप होता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे RCCB से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 71,
+    "shiftQuestionNo": 71,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A 30 Ω resistor is connected across a 240 V DC supply. What current flows through it?",
+      "hi": "एक 30 Ω प्रतिरोधक 240 V DC आपूर्ति से जुड़ा है। इसमें कितनी धारा बहती है?"
+    },
+    "options": {
+      "en": [
+        "4 A",
+        "16 A",
+        "12 A",
+        "8 A"
+      ],
+      "hi": [
+        "4 A",
+        "16 A",
+        "12 A",
+        "8 A"
+      ]
+    },
+    "correctIndex": 3,
+    "correctIndexHi": 3,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electricity, DC Circuits, Magnetism & Capacitors. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electricity, DC Circuits, Magnetism & Capacitors",
+      "en": "By Ohm's law I = V/R = 240/30 = 8 A.",
+      "hi": "ओम के नियम से I = V/R = 240/30 = 8 A।"
+    }
+  },
+  {
+    "id": 72,
+    "shiftQuestionNo": 72,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "eddy current loss is best defined as:",
+      "hi": "भँवर धारा हानि की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Ability of a capacitor to store electric charge, in farads",
+        "Loss due to circulating currents induced in the iron core",
+        "Property of a coil opposing change in its own current",
+        "Sum of currents entering a junction equals sum leaving it"
+      ],
+      "hi": [
+        "संधारित्र की विद्युत आवेश संचित करने की क्षमता, फैराड में",
+        "लोहे के कोर में प्रेरित परिसंचारी धाराओं से होने वाली हानि",
+        "कुंडली का अपने ही धारा परिवर्तन का विरोध करने का गुण",
+        "संधि में प्रवेश करने वाली धाराओं का योग उससे निकलने वाली धाराओं के योग के बराबर होता है"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electricity, DC Circuits, Magnetism & Capacitors. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electricity, DC Circuits, Magnetism & Capacitors",
+      "en": "Eddy current loss: Loss due to circulating currents induced in the iron core. The other options describe different trade items/concepts, so they do not match eddy current loss.",
+      "hi": "भँवर धारा हानि: लोहे के कोर में प्रेरित परिसंचारी धाराओं से होने वाली हानि। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे भँवर धारा हानि से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 73,
+    "shiftQuestionNo": 73,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "induction cooktop coil is best defined as:",
+      "hi": "इंडक्शन कुकटॉप कुंडली की सर्वोत्तम परिभाषा है:"
+    },
+    "options": {
+      "en": [
+        "Continuous low-current charging to keep a battery fully charged",
+        "Keeping battery on constant voltage charge ready for emergency use",
+        "Produces alternating magnetic field that heats the vessel base directly",
+        "Resistance inside the cell causing voltage drop on load"
+      ],
+      "hi": [
+        "बैटरी को पूर्ण आवेशित रखने के लिए सतत निम्न-धारा चार्जिंग",
+        "बैटरी को आपातकालीन उपयोग के लिए स्थिर वोल्टेज चार्ज पर रखना",
+        "प्रत्यावर्ती चुंबकीय क्षेत्र उत्पन्न करती है जो बर्तन के आधार को सीधे गर्म करता है",
+        "सेल के अंदर का प्रतिरोध जो लोड पर वोल्टेज ड्रॉप करता है"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: Cells, Batteries, UPS & Domestic Appliances. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Cells, Batteries, UPS & Domestic Appliances",
+      "en": "Induction cooktop coil: Produces alternating magnetic field that heats the vessel base directly. The other options describe different trade items/concepts, so they do not match induction cooktop coil.",
+      "hi": "इंडक्शन कुकटॉप कुंडली: प्रत्यावर्ती चुंबकीय क्षेत्र उत्पन्न करती है जो बर्तन के आधार को सीधे गर्म करता है। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे इंडक्शन कुकटॉप कुंडली से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 74,
+    "shiftQuestionNo": 74,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "Select the correct statement regarding double squirrel cage.",
+      "hi": "डबल स्क्विरेल केज के संबंध में सही कथन चुनिए।"
+    },
+    "options": {
+      "en": [
+        "Series motor that runs on both AC and DC at high speed",
+        "Standard metal rail on which MCBs, contactors and terminals mount in panels",
+        "Rotor design giving high starting torque with good running efficiency",
+        "Distance between centres of adjacent poles measured in slots"
+      ],
+      "hi": [
+        "AC और DC दोनों पर उच्च गति से चलने वाली श्रेणी मोटर",
+        "मानक धातु रेल जिस पर पैनलों में MCB, कॉन्टैक्टर और टर्मिनल लगते हैं",
+        "अच्छी रनिंग दक्षता सहित उच्च स्टार्टिंग टॉर्क देने वाला रोटर डिज़ाइन",
+        "स्लॉट में मापी गई आसन्न ध्रुवों के केंद्रों के बीच दूरी"
+      ]
+    },
+    "correctIndex": 2,
+    "correctIndexHi": 2,
+    "solution": {
+      "approach": "Identify the key concept: AC Motors, Starters, Control Panel & Drives. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "AC Motors, Starters, Control Panel & Drives",
+      "en": "Double squirrel cage: Rotor design giving high starting torque with good running efficiency. The other options describe different trade items/concepts, so they do not match double squirrel cage.",
+      "hi": "डबल स्क्विरेल केज: अच्छी रनिंग दक्षता सहित उच्च स्टार्टिंग टॉर्क देने वाला रोटर डिज़ाइन। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे डबल स्क्विरेल केज से मेल नहीं खाते।"
+    }
+  },
+  {
+    "id": 75,
+    "shiftQuestionNo": 75,
+    "section": "Part B: Electrician",
+    "subject": "Electrician",
+    "topic": "Electrician Trade • ALP CBT-2 Part B Mock Test 03",
+    "question": {
+      "en": "A trainee must identify P-type semiconductor. Which description is correct?",
+      "hi": "एक प्रशिक्षु को P-प्रकार अर्धचालक की पहचान करनी है। कौन-सा वर्णन सही है?"
+    },
+    "options": {
+      "en": [
+        "Emits light when forward biased, used as indicator and lamp",
+        "Doped with trivalent impurity; holes are majority carriers",
+        "Protects circuits from voltage surges by conducting above threshold",
+        "Region near PN junction depleted of free charge carriers"
+      ],
+      "hi": [
+        "अग्र अभिनत होने पर प्रकाश उत्सर्जित करता है, संकेतक और लैंप के रूप में उपयोग",
+        "त्रिसंयोजक अशुद्धि से डोपित; होल बहुसंख्यक वाहक हैं",
+        "थ्रेशोल्ड से ऊपर चालक होकर परिपथों को वोल्टेज सर्ज से बचाता है",
+        "PN संधि के पास मुक्त आवेश वाहकों से रहित क्षेत्र"
+      ]
+    },
+    "correctIndex": 1,
+    "correctIndexHi": 1,
+    "solution": {
+      "approach": "Identify the key concept: Basic Electronics. Recall its defining feature/formula, then match it with the options and eliminate the rest.",
+      "keyConcept": "Basic Electronics",
+      "en": "P-type semiconductor: Doped with trivalent impurity; holes are majority carriers. The other options describe different trade items/concepts, so they do not match P-type semiconductor.",
+      "hi": "P-प्रकार अर्धचालक: त्रिसंयोजक अशुद्धि से डोपित; होल बहुसंख्यक वाहक हैं। अन्य विकल्प भिन्न ट्रेड वस्तुओं/अवधारणाओं का वर्णन करते हैं, इसलिए वे P-प्रकार अर्धचालक से मेल नहीं खाते।"
+    }
+  }
+]

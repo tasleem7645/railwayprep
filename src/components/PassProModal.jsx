@@ -1052,7 +1052,7 @@ export default function PassProModal({
               {isPaidPro && (
                 <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Your Pass Pro is active. Refer friends to earn ₹40 Study Wallet bonus per invite.</span>
+                  <span>Your Pass Pro is active. Refer friends — when a friend buys Pass Pro for ₹49+, you earn a ₹40 credit for a free 3-month Pass.</span>
                 </div>
               )}
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
@@ -1129,7 +1129,7 @@ export default function PassProModal({
                     </span>
                   </div>
                   <p className="text-[11.5px] text-[#334155] dark:text-[#CBD5E1] mt-1.5 leading-relaxed">
-                    Every student gets <b>₹40 Welcome Bonus</b> on free signup plus <b>₹40 Study Wallet credit</b> per verified friend referral (up to 5 friends = <b>₹240 total wallet</b>) + 90-day Pro bonus at 4 referrals!
+                    Every student gets <b>₹40 Welcome Bonus</b> on free signup plus a <b>₹40 referral credit</b> for every friend who buys Pass Pro for ₹49 or more — redeem one credit for a <b>free 3-month Pass</b>, no limit!
                   </p>
                 </div>
 
@@ -1178,14 +1178,14 @@ export default function PassProModal({
                                 {done ? 'Done' : `Friend ${step}`}
                               </span>
                               <span className="text-[9.5px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
-                                {step === 4 ? '+₹40+90d' : '+₹40'}
+                                '+₹40 credit'
                               </span>
                             </div>
                           );
                         })}
                       </div>
                       <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] text-center">
-                        Verified sign-ups credit ₹40 immediately. {refCount >= 5 ? 'Maximum 5-friend reward unlocked (₹240 total wallet)!' : `${5 - refCount} more verified ${5 - refCount === 1 ? 'friend' : 'friends'} to earn ₹${(5 - refCount) * 40} extra wallet credit.`}
+                        A credit is added when your friend buys Pass Pro for ₹49 or more. Redeem one ₹40 credit for a free 3-month Pass — no limit.
                       </p>
                     </div>
 

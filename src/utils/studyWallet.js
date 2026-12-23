@@ -2,7 +2,8 @@
  * Study Wallet & New Year Limited Offer Engine
  * Public offer: base ₹99, pay ₹49 with ₹40 Study Wallet + ₹10 auto gift
  * for 18 months / 547 days (1 Year + 6 Months Free),
- * ₹40 Signup Bonus + ₹40 Per Verified Friend Referral (up to 5 friends = ₹240 max wallet).
+ * ₹40 Signup Bonus (checkout discount only). Referral credit is separate:
+ * friend buys Pass Pro Rs49+ -> Rs40 credit -> free 3-month Pass, no limit.
  * Checkout resolves user's silent tier seamlessly on the payment page.
  */
 

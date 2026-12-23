@@ -97,7 +97,7 @@ export default function GlobalNewYearPromoBar({
 
           <span className="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#16A34A]/20 border border-[#16A34A]/45 text-[#4ADE80] text-[10.5px] font-bold shrink-0">
             <Gift className="w-3 h-3" aria-hidden="true" />
-            ₹40 Signup + ₹40/Refer (Upto 5 Friends)
+            ₹40 Signup Bonus + Free 3-Month Pass per Friend Who Buys
           </span>
 
           <span className="sm:hidden text-[11px] font-bold text-[#4ADE80] truncate">

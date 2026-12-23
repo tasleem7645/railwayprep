@@ -1746,40 +1746,6 @@
     }
   },
   {
-    "id": 46,
-    "shiftQuestionNo": 46,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Basic Ratio • RRB Group D Level-1 (17 Aug 2026 Shift 32)",
-    "question": {
-      "en": "Evaluate the following: $15^2 - 12^2 + \\sqrt{256}$",
-      "hi": "निम्नलिखित का मान ज्ञात कीजिए: $15^2 - 12^2 + \\sqrt{256}$"
-    },
-    "options": {
-      "en": [
-        "97",
-        "89",
-        "95",
-        "101"
-      ],
-      "hi": [
-        "97",
-        "89",
-        "95",
-        "101"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "officialHiIndex": 2,
-    "solution": {
-      "approach": "RRB Official Level-1 CEN 09/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Mathematics • Basic Ratio",
-      "en": "15² - 12² + 16 = 225 - 144 + 16 = 81 + 16 = 97. Correct: Option A (97).",
-      "hi": "225 - 144 + 16 = 97। सही उत्तर: विकल्प A (97)।"
-    }
-  },
-  {
     "id": 47,
     "shiftQuestionNo": 47,
     "section": "Mathematics",
@@ -1885,74 +1851,6 @@
       ],
       "en": "Method 1: Official RRB Key & VBODMAS Priority Order: 1) Apply strict **V-BODMAS**: Vinculum (bar) $\\to$ Brackets `( ) { } [ ]` $\\to$ Orders/of $\\to$ Division $\\to$ Multiplication $\\to$ Addition/Subtraction.\n2) Official Verified RRB Answer Key: **Option B (13)**.\n\nMethod 2: Exam-Hall Verification Checklist (C9 & Unit Digit): Always double-check sign flips on nested brackets `−(a − b)` and verify magnitude + unit digit against options. Verified Key: **13**.",
       "hi": "विधि 1: आधिकारिक उत्तर कुंजी व VBODMAS क्रम: 1) किसी भी सरलीकरण/समीकरण व्यंजक में सदैव **V-BODMAS** क्रम (रेखा कोष्ठक $\\to$ छोटे/मँझले/बड़े कोष्ठक $\\to$ का $\\to$ भाग $\\to$ गुणा $\\to$ जोड़/घटाव) अपनाएँ।\n2) आधिकारिक RRB प्रमाणित उत्तर: **विकल्प B (13)**।\n\nविधि 2: परीक्षा-हॉल डिजिटल सम व इकाई अंक जाँच: कोष्ठक खोलते समय ऋणात्मक चिह्नों और अंत में इकाई अंक / डिजिटल सम की जाँच अवश्य करें। प्रमाणित उत्तर: **13**।"
-    }
-  },
-  {
-    "id": 49,
-    "shiftQuestionNo": 49,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "Trapezium • RRB Group D Level-1 (17 Aug 2026 Shift 32)",
-    "question": {
-      "en": "Evaluate the following: $15^2 - 12^2 + \\sqrt{256}$",
-      "hi": "निम्नलिखित का मान ज्ञात कीजिए: $15^2 - 12^2 + \\sqrt{256}$"
-    },
-    "options": {
-      "en": [
-        "97",
-        "89",
-        "95",
-        "101"
-      ],
-      "hi": [
-        "97",
-        "89",
-        "95",
-        "101"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "officialHiIndex": 3,
-    "solution": {
-      "approach": "RRB Official Level-1 CEN 09/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Mathematics • Trapezium",
-      "en": "15² - 12² + 16 = 225 - 144 + 16 = 81 + 16 = 97. Correct: Option A (97).",
-      "hi": "225 - 144 + 16 = 97। सही उत्तर: विकल्प A (97)।"
-    }
-  },
-  {
-    "id": 50,
-    "shiftQuestionNo": 50,
-    "section": "Mathematics",
-    "subject": "Mathematics",
-    "topic": "cosec^2 - cot^2 = 1 • RRB Group D Level-1 (17 Aug 2026 Shift 32)",
-    "question": {
-      "en": "Evaluate the following: $15^2 - 12^2 + \\sqrt{256}$",
-      "hi": "निम्नलिखित का मान ज्ञात कीजिए: $15^2 - 12^2 + \\sqrt{256}$"
-    },
-    "options": {
-      "en": [
-        "97",
-        "89",
-        "95",
-        "101"
-      ],
-      "hi": [
-        "97",
-        "89",
-        "95",
-        "101"
-      ]
-    },
-    "correctIndex": 0,
-    "correctIndexHi": 0,
-    "officialHiIndex": 2,
-    "solution": {
-      "approach": "RRB Official Level-1 CEN 09/2025 Answer Key: Option A is verified.",
-      "keyConcept": "Mathematics • cosec^2 - cot^2 = 1",
-      "en": "15² - 12² + 16 = 225 - 144 + 16 = 81 + 16 = 97. Correct: Option A (97).",
-      "hi": "225 - 144 + 16 = 97। सही उत्तर: विकल्प A (97)।"
     }
   },
   {

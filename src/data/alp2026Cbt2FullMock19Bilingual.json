@@ -1,40 +1,5 @@
 [
  {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Basic Electricity",
-  "chapter": "Basic Electricity",
-  "question": {
-   "en": "Which of the following is true for resistors in parallel?",
-   "hi": "समानांतर क्रम में प्रतिरोधकों के लिए निम्नलिखित में से कौन-सा सही है?"
-  },
-  "options": {
-   "en": [
-    "The equivalent resistance is greater than the smallest resistance.",
-    "The equivalent resistance is the sum of all resistances.",
-    "They have the same current.",
-    "They have the same voltage."
-   ],
-   "hi": [
-    "तुल्य प्रतिरोध सबसे छोटे प्रतिरोध से बड़ा होता है।",
-    "तुल्य प्रतिरोध सभी प्रतिरोधों का योग होता है।",
-    "उनमें समान धारा होती है।",
-    "उनमें समान वोल्टता होती है।"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Resistors in parallel have the same voltage across them.",
-   "hi": "समानांतर प्रतिरोधकों पर वोल्टता समान होती है।"
-  },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/rrbTech1_2024_shift2.json",
-  "difficulty": "easy",
-  "id": 1,
-  "shiftQuestionNo": 1
- },
- {
   "section": "Mathematics",
   "subject": "Mathematics",
   "topic": "Time & Work / Pipes",
@@ -66,43 +31,8 @@
   "sourceExam": "Group D",
   "sourceFile": "groupd/rrbGroupD2024_shift96.json",
   "difficulty": "hard",
-  "id": 2,
-  "shiftQuestionNo": 2
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Units & Measurement",
-  "chapter": "Units & Measurement",
-  "question": {
-   "en": "Which of the following is NOT a correct unit of work done?",
-   "hi": "निम्नलिखित में से कौन - सा किए गए कार्य का सही मात्रक नहीं है ?"
-  },
-  "options": {
-   "en": [
-    "newton-meter",
-    "pascal",
-    "watt-second",
-    "joule"
-   ],
-   "hi": [
-    "न्यूटन - मीटर",
-    "पास्कल",
-    "वाट - सेकंड",
-    "जूल"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Work is measured in joule = newton-meter = watt-second. Pascal is the unit of pressure, not work.",
-   "hi": "कार्य जूल = न्यूटन-मीटर = वाट-सेकंड में मापा जाता है। पास्कल दाब का मात्रक है, कार्य का नहीं।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2025_shift44.json",
-  "difficulty": "hard",
-  "id": 3,
-  "shiftQuestionNo": 3
+  "id": 1,
+  "shiftQuestionNo": 1
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -136,43 +66,43 @@
   "sourceExam": "RRB JE CBT-1",
   "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
   "difficulty": "easy",
-  "id": 4,
-  "shiftQuestionNo": 4
+  "id": 2,
+  "shiftQuestionNo": 2
  },
  {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
-  "topic": "Mass, Weight & Density",
-  "chapter": "Mass, Weight & Density",
+  "topic": "Basic Electricity",
+  "chapter": "Basic Electricity",
   "question": {
-   "en": "A ship floats on water because:",
-   "hi": "एक जहाज जल पर तैरता है क्योंकि___________।"
+   "en": "Which of the following is true for resistors in parallel?",
+   "hi": "समानांतर क्रम में प्रतिरोधकों के लिए निम्नलिखित में से कौन-सा सही है?"
   },
   "options": {
    "en": [
-    "the surface tension holds it afloat",
-    "the density of water is greater than that of the ship material",
-    "the atmospheric pressure supports the ship",
-    "the weight of water displaced equals the weight of the ship"
+    "The equivalent resistance is greater than the smallest resistance.",
+    "The equivalent resistance is the sum of all resistances.",
+    "They have the same current.",
+    "They have the same voltage."
    ],
    "hi": [
-    "पृष्ठ तनाव इसे तैरता रखता है",
-    "जल का घनत्व जहाज सामग्री (पदार्थ) से अधिक है",
-    "वायुमंडलीय दाब जहाज को सहारा देता है",
-    "विस्थापित जल का भार जहाज के भार के बराबर होता है"
+    "तुल्य प्रतिरोध सबसे छोटे प्रतिरोध से बड़ा होता है।",
+    "तुल्य प्रतिरोध सभी प्रतिरोधों का योग होता है।",
+    "उनमें समान धारा होती है।",
+    "उनमें समान वोल्टता होती है।"
    ]
   },
   "correctIndex": 3,
   "correctIndexHi": 3,
   "solution": {
-   "en": "A floating ship displaces water whose weight equals the ship's weight, so buoyancy balances gravity.",
-   "hi": "तैरता जहाज अपने भार के बराबर भार का जल विस्थापित करता है, इसलिए उत्प्लावन बल गुरुत्व को संतुलित करता है।"
+   "en": "Resistors in parallel have the same voltage across them.",
+   "hi": "समानांतर प्रतिरोधकों पर वोल्टता समान होती है।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift56.json",
-  "difficulty": "medium",
-  "id": 5,
-  "shiftQuestionNo": 5
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/rrbTech1_2024_shift2.json",
+  "difficulty": "easy",
+  "id": 3,
+  "shiftQuestionNo": 3
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -206,6 +136,76 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
   "difficulty": "easy",
+  "id": 4,
+  "shiftQuestionNo": 4
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, 'XANJ' is coded as '98' and 'VLQG' is coded as '116'. What is the code for 'ZRHU' in that language?",
+   "hi": "एक निश्चित कूट भाषा में, 'XANJ' को '98' और 'VLQG' को '116' लिखा जाता है। उसी भाषा में 'ZRHU' का कूट क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "146",
+    "141",
+    "130",
+    "139"
+   ],
+   "hi": [
+    "146",
+    "141",
+    "130",
+    "139"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "XANJ positions sum to 24+1+14+10 = 49, doubled = 98; VLQG sums to 58, doubled = 116. ZRHU sums to 26+18+8+21 = 73, doubled = 146.",
+   "hi": "XANJ के स्थानों का योग 24+1+14+10 = 49 है, दोगुना = 98; VLQG का योग 58 है, दोगुना = 116 है। ZRHU का योग 26+18+8+21 = 73 है, दोगुना = 146 होगा।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift45.json",
+  "difficulty": "medium",
+  "id": 5,
+  "shiftQuestionNo": 5
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units & Measurement",
+  "chapter": "Units & Measurement",
+  "question": {
+   "en": "Which of the following is NOT a correct unit of work done?",
+   "hi": "निम्नलिखित में से कौन - सा किए गए कार्य का सही मात्रक नहीं है ?"
+  },
+  "options": {
+   "en": [
+    "newton-meter",
+    "pascal",
+    "watt-second",
+    "joule"
+   ],
+   "hi": [
+    "न्यूटन - मीटर",
+    "पास्कल",
+    "वाट - सेकंड",
+    "जूल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Work is measured in joule = newton-meter = watt-second. Pascal is the unit of pressure, not work.",
+   "hi": "कार्य जूल = न्यूटन-मीटर = वाट-सेकंड में मापा जाता है। पास्कल दाब का मात्रक है, कार्य का नहीं।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2025_shift44.json",
+  "difficulty": "hard",
   "id": 6,
   "shiftQuestionNo": 6
  },
@@ -245,39 +245,74 @@
   "shiftQuestionNo": 7
  },
  {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Coding-Decoding",
-  "chapter": "Coding-Decoding",
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Mass, Weight & Density",
+  "chapter": "Mass, Weight & Density",
   "question": {
-   "en": "In a certain code language, 'XANJ' is coded as '98' and 'VLQG' is coded as '116'. What is the code for 'ZRHU' in that language?",
-   "hi": "एक निश्चित कूट भाषा में, 'XANJ' को '98' और 'VLQG' को '116' लिखा जाता है। उसी भाषा में 'ZRHU' का कूट क्या होगा?"
+   "en": "A ship floats on water because:",
+   "hi": "एक जहाज जल पर तैरता है क्योंकि___________।"
   },
   "options": {
    "en": [
-    "146",
-    "141",
-    "130",
-    "139"
+    "the surface tension holds it afloat",
+    "the density of water is greater than that of the ship material",
+    "the atmospheric pressure supports the ship",
+    "the weight of water displaced equals the weight of the ship"
    ],
    "hi": [
-    "146",
-    "141",
-    "130",
-    "139"
+    "पृष्ठ तनाव इसे तैरता रखता है",
+    "जल का घनत्व जहाज सामग्री (पदार्थ) से अधिक है",
+    "वायुमंडलीय दाब जहाज को सहारा देता है",
+    "विस्थापित जल का भार जहाज के भार के बराबर होता है"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "en": "XANJ positions sum to 24+1+14+10 = 49, doubled = 98; VLQG sums to 58, doubled = 116. ZRHU sums to 26+18+8+21 = 73, doubled = 146.",
-   "hi": "XANJ के स्थानों का योग 24+1+14+10 = 49 है, दोगुना = 98; VLQG का योग 58 है, दोगुना = 116 है। ZRHU का योग 26+18+8+21 = 73 है, दोगुना = 146 होगा।"
+   "en": "A floating ship displaces water whose weight equals the ship's weight, so buoyancy balances gravity.",
+   "hi": "तैरता जहाज अपने भार के बराबर भार का जल विस्थापित करता है, इसलिए उत्प्लावन बल गुरुत्व को संतुलित करता है।"
   },
   "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift45.json",
+  "sourceFile": "groupd/rrbGroupD2024_shift56.json",
   "difficulty": "medium",
   "id": 8,
   "shiftQuestionNo": 8
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Simple & Compound Interest",
+  "chapter": "Simple & Compound Interest",
+  "question": {
+   "en": "A sum of money doubles itself on compound interest in 15 years. In what duration will it become 8 times of itself, considering annual compounding?",
+   "hi": "चक्रवृद्धि ब्याज पर एक धनराशि 15 वर्षों में स्वयं की दोगुनी हो जाती है। यही धनराशि कितनी अवधि में स्वयं की 8 गुना हो जाएगी, यदि धनराशि वार्षिक रूप से संयोजित होती है?"
+  },
+  "options": {
+   "en": [
+    "60 years",
+    "40 years",
+    "30 years",
+    "45 years"
+   ],
+   "hi": [
+    "60 वर्ष",
+    "40 वर्ष",
+    "30 वर्ष",
+    "45 वर्ष"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Doubling takes 15 years. 8 times = 2³, so it needs 3 doubling periods: 3 × 15 = 45 years.",
+   "hi": "दोगुना होने में 15 वर्ष लगते हैं। 8 गुना = 2³, अतः 3 दोगुना अवधियाँ चाहिए: 3 × 15 = 45 वर्ष।"
+  },
+  "sourceExam": "Technician Gr-III",
+  "sourceFile": "tech3/rrbTech3_2024_shift13.json",
+  "difficulty": "medium",
+  "id": 9,
+  "shiftQuestionNo": 9
  },
  {
   "section": "Basic Science & Engineering",
@@ -312,41 +347,6 @@
   "difficulty": "easy",
   "image": "/images/alp2026-cbt2-mock19/safety-hazard-stripes.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/safety-hazard-stripes.svg",
-  "id": 9,
-  "shiftQuestionNo": 9
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Series",
-  "chapter": "Series",
-  "question": {
-   "en": "What should come in place of? in the given series in order to make it logically complete? YY49 WV36 TR25 PM16?",
-   "hi": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या रखे जाने से शृंखला तार्किक रूप से पूर्ण हो जाएगी? YY49 WV36 TR25 PM16?"
-  },
-  "options": {
-   "en": [
-    "KG9",
-    "LH9",
-    "JK4",
-    "KH9"
-   ],
-   "hi": [
-    "KG9",
-    "LH9",
-    "JK4",
-    "KH9"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "en": "P−5=K, M−6=G, number 3²=9, giving KG9.",
-   "hi": "P−5=K, M−6=G, संख्या 3²=9, अतः KG9।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift99.json",
-  "difficulty": "medium",
   "id": 10,
   "shiftQuestionNo": 10
  },
@@ -388,6 +388,41 @@
  {
   "section": "General Intelligence & Reasoning",
   "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of? in the given series in order to make it logically complete? YY49 WV36 TR25 PM16?",
+   "hi": "दी गई शृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या रखे जाने से शृंखला तार्किक रूप से पूर्ण हो जाएगी? YY49 WV36 TR25 PM16?"
+  },
+  "options": {
+   "en": [
+    "KG9",
+    "LH9",
+    "JK4",
+    "KH9"
+   ],
+   "hi": [
+    "KG9",
+    "LH9",
+    "JK4",
+    "KH9"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "P−5=K, M−6=G, number 3²=9, giving KG9.",
+   "hi": "P−5=K, M−6=G, संख्या 3²=9, अतः KG9।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift99.json",
+  "difficulty": "medium",
+  "id": 12,
+  "shiftQuestionNo": 12
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
   "topic": "Analytical Reasoning & Decision",
   "chapter": "Analytical Reasoning & Decision",
   "question": {
@@ -417,8 +452,8 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift10.json",
   "difficulty": "medium",
-  "id": 12,
-  "shiftQuestionNo": 12
+  "id": 13,
+  "shiftQuestionNo": 13
  },
  {
   "section": "Basic Science & Engineering",
@@ -452,148 +487,8 @@
   "sourceExam": "Group D",
   "sourceFile": "groupd/rrbGroupD2024_shift7.json",
   "difficulty": "medium",
-  "id": 13,
-  "shiftQuestionNo": 13
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Series",
-  "chapter": "Series",
-  "question": {
-   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? FIS38, RUE70, DGQ102, PSC134, ?",
-   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न चिह्न (?) को प्रतिस्थापित करेगा? FIS38, RUE70, DGQ102, PSC134, ?"
-  },
-  "options": {
-   "en": [
-    "BOE166",
-    "BOW165",
-    "BEO166",
-    "BOQ166"
-   ],
-   "hi": [
-    "BOE166",
-    "BOW165",
-    "BEO166",
-    "BOQ166"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "Letters move +12, −14, +12, −14 in each position (F→R→D→P→B, I→U→G→S→E, S→E→Q→C→O) and number increases by 32 (38, 70, 102, 134). Next is BEO166.",
-   "hi": "प्रत्येक स्थान पर अक्षर +12, −14, +12, −14 चलते हैं (F→R→D→P→B, I→U→G→S→E, S→E→Q→C→O) और संख्या 32 बढ़ती है (38, 70, 102, 134)। अगला BEO166 है।"
-  },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
-  "difficulty": "medium",
   "id": 14,
   "shiftQuestionNo": 14
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Speed & Velocity",
-  "chapter": "Speed & Velocity",
-  "question": {
-   "en": "When an object is in free fall near the Earth's surface, which of the following physical quantities remains constant if air resistance is neglected?",
-   "hi": "जब कोई वस्तु पृथ्वी की सतह के पास मुक्त पतन में होती है और यदि वायु प्रतिरोध की उपेक्षा की जाए तो निम्नलिखित में से कौन-सी भौतिक राशि नियत रहती है?"
-  },
-  "options": {
-   "en": [
-    "Energy remains constant.",
-    "Velocity remains constant.",
-    "Momentum remains constant.",
-    "Acceleration due to gravity remains constant."
-   ],
-   "hi": [
-    "ऊर्जा नियत रहती है।",
-    "वेग नियत रहता है।",
-    "संवेग नियत रहता है।",
-    "गुरुत्वीय त्वरण नियत रहता है।"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "In free fall (no air resistance) acceleration due to gravity g stays constant, while velocity and momentum keep increasing.",
-   "hi": "मुक्त पतन में (वायु प्रतिरोध न हो तो) गुरुत्वीय त्वरण g नियत रहता है, जबकि वेग और संवेग बढ़ते रहते हैं।"
-  },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2025Cbt1-2026-02-19Shift3Bilingual.json",
-  "difficulty": "easy",
-  "id": 15,
-  "shiftQuestionNo": 15
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Simple & Compound Interest",
-  "chapter": "Simple & Compound Interest",
-  "question": {
-   "en": "A sum of money doubles itself on compound interest in 15 years. In what duration will it become 8 times of itself, considering annual compounding?",
-   "hi": "चक्रवृद्धि ब्याज पर एक धनराशि 15 वर्षों में स्वयं की दोगुनी हो जाती है। यही धनराशि कितनी अवधि में स्वयं की 8 गुना हो जाएगी, यदि धनराशि वार्षिक रूप से संयोजित होती है?"
-  },
-  "options": {
-   "en": [
-    "60 years",
-    "40 years",
-    "30 years",
-    "45 years"
-   ],
-   "hi": [
-    "60 वर्ष",
-    "40 वर्ष",
-    "30 वर्ष",
-    "45 वर्ष"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Doubling takes 15 years. 8 times = 2³, so it needs 3 doubling periods: 3 × 15 = 45 years.",
-   "hi": "दोगुना होने में 15 वर्ष लगते हैं। 8 गुना = 2³, अतः 3 दोगुना अवधियाँ चाहिए: 3 × 15 = 45 वर्ष।"
-  },
-  "sourceExam": "Technician Gr-III",
-  "sourceFile": "tech3/rrbTech3_2024_shift13.json",
-  "difficulty": "medium",
-  "id": 16,
-  "shiftQuestionNo": 16
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Basic Electricity",
-  "chapter": "Basic Electricity",
-  "question": {
-   "en": "What happens to the resistance of most conductors as their temperature increases?",
-   "hi": "अधिकांश चालकों का तापमान बढ़ने पर उनके प्रतिरोध पर क्या प्रभाव पड़ता है?"
-  },
-  "options": {
-   "en": [
-    "It remains the same.",
-    "It increases.",
-    "It becomes zero.",
-    "It decreases."
-   ],
-   "hi": [
-    "यह समान बना रहता है।",
-    "यह बढ़ता है।",
-    "यह शून्य हो जाता है।",
-    "यह घटता है।"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "In most metallic conductors, higher temperature makes the lattice ions vibrate more, so electrons collide more often and the resistance increases.",
-   "hi": "अधिकांश धात्विक चालकों में तापमान बढ़ने पर जालक आयन अधिक कंपन करते हैं, इलेक्ट्रॉनों की टक्करें बढ़ती हैं और प्रतिरोध बढ़ता है।"
-  },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
-  "difficulty": "medium",
-  "id": 17,
-  "shiftQuestionNo": 17
  },
  {
   "section": "Mathematics",
@@ -627,149 +522,8 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift8.json",
   "difficulty": "medium",
-  "id": 18,
-  "shiftQuestionNo": 18
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Blood Relation & Direction",
-  "chapter": "Blood Relation & Direction",
-  "question": {
-   "en": "F is the brother of G. G is the husband of H. H is the daughter of I. I is the husband of J. How is F related to J?",
-   "hi": "F, G का भाई है। G, H का पति है। H, I की पुत्री है। I, J का पति है। F का J से क्या संबंध है?"
-  },
-  "options": {
-   "en": [
-    "Daughter's husband's brother",
-    "Husband's father",
-    "Husband's brother",
-    "Daughter's husband's father"
-   ],
-   "hi": [
-    "पुत्री के पति का भाई",
-    "पति का पिता",
-    "पति का भाई",
-    "पुत्री के पति का पिता"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "en": "G is H's husband and H is I and J's daughter, so G is J's daughter's husband. F is G's brother, hence daughter's husband's brother.",
-   "hi": "G, H का पति है और H, I व J की पुत्री है, अतः G, J की पुत्री का पति है। F, G का भाई है, अतः पुत्री के पति का भाई।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift25.json",
-  "difficulty": "medium",
-  "id": 19,
-  "shiftQuestionNo": 19
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Speed & Velocity",
-  "chapter": "Speed & Velocity",
-  "question": {
-   "en": "A train starts from rest and reaches a velocity of 36 km/hr in 3 minutes with uniform acceleration. What is the distance covered by the train during this time?",
-   "hi": "एक रेलगाड़ी विरामावस्था से चलना शुरू करती है और एकसमान त्वरण के साथ 3 मिनट में 36 km/hr की गति प्राप्त कर लेती है। इस दौरान रेलगाड़ी द्वारा तय की गई दूरी कितनी है?"
-  },
-  "options": {
-   "en": [
-    "900 m",
-    "750 m",
-    "250 m",
-    "500 m"
-   ],
-   "hi": [
-    "900 m",
-    "750 m",
-    "250 m",
-    "500 m"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "en": "36 km/hr=10 m/s; average velocity 5 m/s for 180 s gives 900 m.",
-   "hi": "36 km/hr=10 m/s; औसत वेग 5 m/s, 180 s में दूरी 900 m।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift88.json",
-  "difficulty": "medium",
-  "id": 20,
-  "shiftQuestionNo": 20
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Blood Relation & Direction",
-  "chapter": "Blood Relation & Direction",
-  "question": {
-   "en": "Tufail walks 100 m towards the north. From there, he turns right and walks 220 m. Again, he turns right and walks 121 m. In which direction is he with reference to his starting point? (Note: All turns are 90° turns only unless specified.)",
-   "hi": "तुफैल उत्तर दिशा की ओर 100 m चलता है। वहाँ से वह दाएं मुड़कर 220 m चलता है। फिर से वह दाएं मुड़कर 121 m चलता है। अपने प्रारंभिक बिंदु के संदर्भ में वह किस दिशा में है? (नोट: सभी मोड़ केवल 90° के हैं, जब तक कि निर्दिष्ट न किया गया हो।)"
-  },
-  "options": {
-   "en": [
-    "Northwest",
-    "Southwest",
-    "Northeast",
-    "Southeast"
-   ],
-   "hi": [
-    "उत्तर-पश्चिम",
-    "दक्षिण-पश्चिम",
-    "उत्तर-पूर्व",
-    "दक्षिण-पूर्व"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "He ends 220 m east and 21 m south of start, i.e. south-east.",
-   "hi": "वह प्रारंभ से 220 m पूर्व और 21 m दक्षिण में है, अर्थात दक्षिण-पूर्व दिशा में।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift66.json",
-  "difficulty": "hard",
-  "id": 21,
-  "shiftQuestionNo": 21
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Levers & Simple Machines",
-  "chapter": "Levers & Simple Machines",
-  "question": {
-   "en": "A lever has a load of 600 N at 0.5 m from the fulcrum and effort applied at 1.5 m from the fulcrum, as shown. Neglecting friction, what effort is needed to balance the load?",
-   "hi": "एक उत्तोलक में आलंब से 0.5 m पर 600 N भार है और आलंब से 1.5 m पर प्रयास लगाया जाता है, जैसा दिखाया गया है। घर्षण नगण्य मानकर भार संतुलित करने के लिए कितना प्रयास चाहिए?"
-  },
-  "options": {
-   "en": [
-    "100 N",
-    "200 N",
-    "300 N",
-    "1800 N"
-   ],
-   "hi": [
-    "100 N",
-    "200 N",
-    "300 N",
-    "1800 N"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Moment balance: Effort × 1.5 = 600 × 0.5, so Effort = 300/1.5 = 200 N.",
-   "hi": "आघूर्ण संतुलन: प्रयास × 1.5 = 600 × 0.5, अतः प्रयास = 300/1.5 = 200 N।"
-  },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
-  "difficulty": "medium",
-  "image": "/images/alp2026-cbt2-mock19/lever-effort.svg",
-  "image_hi": "/images/alp2026-cbt2-mock19/lever-effort.svg",
-  "id": 22,
-  "shiftQuestionNo": 22
+  "id": 15,
+  "shiftQuestionNo": 15
  },
  {
   "section": "Mathematics",
@@ -803,6 +557,251 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift11.json",
   "difficulty": "medium",
+  "id": 16,
+  "shiftQuestionNo": 16
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? FIS38, RUE70, DGQ102, PSC134, ?",
+   "hi": "निम्नलिखित में से कौन-सा अक्षर-संख्या समूह, दी गई श्रृंखला को तार्किक रूप से पूर्ण बनाने के लिए प्रश्न चिह्न (?) को प्रतिस्थापित करेगा? FIS38, RUE70, DGQ102, PSC134, ?"
+  },
+  "options": {
+   "en": [
+    "BOE166",
+    "BOW165",
+    "BEO166",
+    "BOQ166"
+   ],
+   "hi": [
+    "BOE166",
+    "BOW165",
+    "BEO166",
+    "BOQ166"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Letters move +12, −14, +12, −14 in each position (F→R→D→P→B, I→U→G→S→E, S→E→Q→C→O) and number increases by 32 (38, 70, 102, 134). Next is BEO166.",
+   "hi": "प्रत्येक स्थान पर अक्षर +12, −14, +12, −14 चलते हैं (F→R→D→P→B, I→U→G→S→E, S→E→Q→C→O) और संख्या 32 बढ़ती है (38, 70, 102, 134)। अगला BEO166 है।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
+  "difficulty": "medium",
+  "id": 17,
+  "shiftQuestionNo": 17
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time, Speed & Distance",
+  "chapter": "Time, Speed & Distance",
+  "question": {
+   "en": "An athlete is moving with uniform speed in a circular track of radius R, and he completes one round in t s. The speed of the athlete is:",
+   "hi": "एक धावक R त्रिज्या के वृत्ताकार पथ पर एकसमान चाल से गति कर रहा है, और वह t s में एक चक्कर पूरा करता है। धावक की चाल कितनी है?"
+  },
+  "options": {
+   "en": [
+    "$\\frac{3\\pi R}{t}$",
+    "$\\frac{\\pi R}{t}$",
+    "$\\frac{\\pi R}{2t}$",
+    "$\\frac{2\\pi R}{t}$"
+   ],
+   "hi": [
+    "$\\frac{3\\pi R}{t}$",
+    "$\\frac{\\pi R}{t}$",
+    "$\\frac{\\pi R}{2t}$",
+    "$\\frac{2\\pi R}{t}$"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "One round distance = circumference 2πR, covered in time t, so speed = 2πR/t.",
+   "hi": "एक चक्कर की दूरी = परिधि 2πR, समय t में तय होती है, अतः चाल = 2πR/t।"
+  },
+  "sourceExam": "Technician Gr-III",
+  "sourceFile": "tech3/rrbTech3_2024_shift8.json",
+  "difficulty": "easy",
+  "id": 18,
+  "shiftQuestionNo": 18
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Speed & Velocity",
+  "chapter": "Speed & Velocity",
+  "question": {
+   "en": "When an object is in free fall near the Earth's surface, which of the following physical quantities remains constant if air resistance is neglected?",
+   "hi": "जब कोई वस्तु पृथ्वी की सतह के पास मुक्त पतन में होती है और यदि वायु प्रतिरोध की उपेक्षा की जाए तो निम्नलिखित में से कौन-सी भौतिक राशि नियत रहती है?"
+  },
+  "options": {
+   "en": [
+    "Energy remains constant.",
+    "Velocity remains constant.",
+    "Momentum remains constant.",
+    "Acceleration due to gravity remains constant."
+   ],
+   "hi": [
+    "ऊर्जा नियत रहती है।",
+    "वेग नियत रहता है।",
+    "संवेग नियत रहता है।",
+    "गुरुत्वीय त्वरण नियत रहता है।"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "In free fall (no air resistance) acceleration due to gravity g stays constant, while velocity and momentum keep increasing.",
+   "hi": "मुक्त पतन में (वायु प्रतिरोध न हो तो) गुरुत्वीय त्वरण g नियत रहता है, जबकि वेग और संवेग बढ़ते रहते हैं।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2025Cbt1-2026-02-19Shift3Bilingual.json",
+  "difficulty": "easy",
+  "id": 19,
+  "shiftQuestionNo": 19
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation & Direction",
+  "chapter": "Blood Relation & Direction",
+  "question": {
+   "en": "F is the brother of G. G is the husband of H. H is the daughter of I. I is the husband of J. How is F related to J?",
+   "hi": "F, G का भाई है। G, H का पति है। H, I की पुत्री है। I, J का पति है। F का J से क्या संबंध है?"
+  },
+  "options": {
+   "en": [
+    "Daughter's husband's brother",
+    "Husband's father",
+    "Husband's brother",
+    "Daughter's husband's father"
+   ],
+   "hi": [
+    "पुत्री के पति का भाई",
+    "पति का पिता",
+    "पति का भाई",
+    "पुत्री के पति का पिता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "G is H's husband and H is I and J's daughter, so G is J's daughter's husband. F is G's brother, hence daughter's husband's brother.",
+   "hi": "G, H का पति है और H, I व J की पुत्री है, अतः G, J की पुत्री का पति है। F, G का भाई है, अतः पुत्री के पति का भाई।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift25.json",
+  "difficulty": "medium",
+  "id": 20,
+  "shiftQuestionNo": 20
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Basic Electricity",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "What happens to the resistance of most conductors as their temperature increases?",
+   "hi": "अधिकांश चालकों का तापमान बढ़ने पर उनके प्रतिरोध पर क्या प्रभाव पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "It remains the same.",
+    "It increases.",
+    "It becomes zero.",
+    "It decreases."
+   ],
+   "hi": [
+    "यह समान बना रहता है।",
+    "यह बढ़ता है।",
+    "यह शून्य हो जाता है।",
+    "यह घटता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "In most metallic conductors, higher temperature makes the lattice ions vibrate more, so electrons collide more often and the resistance increases.",
+   "hi": "अधिकांश धात्विक चालकों में तापमान बढ़ने पर जालक आयन अधिक कंपन करते हैं, इलेक्ट्रॉनों की टक्करें बढ़ती हैं और प्रतिरोध बढ़ता है।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
+  "difficulty": "medium",
+  "id": 21,
+  "shiftQuestionNo": 21
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Speed & Velocity",
+  "chapter": "Speed & Velocity",
+  "question": {
+   "en": "A train starts from rest and reaches a velocity of 36 km/hr in 3 minutes with uniform acceleration. What is the distance covered by the train during this time?",
+   "hi": "एक रेलगाड़ी विरामावस्था से चलना शुरू करती है और एकसमान त्वरण के साथ 3 मिनट में 36 km/hr की गति प्राप्त कर लेती है। इस दौरान रेलगाड़ी द्वारा तय की गई दूरी कितनी है?"
+  },
+  "options": {
+   "en": [
+    "900 m",
+    "750 m",
+    "250 m",
+    "500 m"
+   ],
+   "hi": [
+    "900 m",
+    "750 m",
+    "250 m",
+    "500 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "36 km/hr=10 m/s; average velocity 5 m/s for 180 s gives 900 m.",
+   "hi": "36 km/hr=10 m/s; औसत वेग 5 m/s, 180 s में दूरी 900 m।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift88.json",
+  "difficulty": "medium",
+  "id": 22,
+  "shiftQuestionNo": 22
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation & Direction",
+  "chapter": "Blood Relation & Direction",
+  "question": {
+   "en": "Tufail walks 100 m towards the north. From there, he turns right and walks 220 m. Again, he turns right and walks 121 m. In which direction is he with reference to his starting point? (Note: All turns are 90° turns only unless specified.)",
+   "hi": "तुफैल उत्तर दिशा की ओर 100 m चलता है। वहाँ से वह दाएं मुड़कर 220 m चलता है। फिर से वह दाएं मुड़कर 121 m चलता है। अपने प्रारंभिक बिंदु के संदर्भ में वह किस दिशा में है? (नोट: सभी मोड़ केवल 90° के हैं, जब तक कि निर्दिष्ट न किया गया हो।)"
+  },
+  "options": {
+   "en": [
+    "Northwest",
+    "Southwest",
+    "Northeast",
+    "Southeast"
+   ],
+   "hi": [
+    "उत्तर-पश्चिम",
+    "दक्षिण-पश्चिम",
+    "उत्तर-पूर्व",
+    "दक्षिण-पूर्व"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "He ends 220 m east and 21 m south of start, i.e. south-east.",
+   "hi": "वह प्रारंभ से 220 m पूर्व और 21 m दक्षिण में है, अर्थात दक्षिण-पूर्व दिशा में।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift66.json",
+  "difficulty": "hard",
   "id": 23,
   "shiftQuestionNo": 23
  },
@@ -843,41 +842,6 @@
   "shiftQuestionNo": 24
  },
  {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Units & Measurement",
-  "chapter": "Units & Measurement",
-  "question": {
-   "en": "Momentum of an object is defined as the product of its mass and velocity, hence what are its SI units?",
-   "hi": "किसी वस्तु के संवेग को उसके द्रव्यमान और वेग के गुणनफल के रूप में परिभाषित किया जाता है, तो उसकी SI इकाइयां क्या हैं?"
-  },
-  "options": {
-   "en": [
-    "kg m s",
-    "kg m s–1",
-    "g m s–1",
-    "kg m s–2"
-   ],
-   "hi": [
-    "kg m s",
-    "kg m s–1",
-    "g m s–1",
-    "kg m s–2"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Momentum = mass × velocity, so its SI unit is kg × m/s = kg m s⁻¹.",
-   "hi": "संवेग = द्रव्यमान × वेग, अतः इसका SI मात्रक kg × m/s = kg m s⁻¹ है।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift13.json",
-  "difficulty": "easy",
-  "id": 25,
-  "shiftQuestionNo": 25
- },
- {
   "section": "General Intelligence & Reasoning",
   "subject": "General Intelligence & Reasoning",
   "topic": "Venn Diagram",
@@ -910,43 +874,43 @@
   "difficulty": "easy",
   "image": "/images/alp2026-cbt2-mock19/venn-languages-en.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/venn-languages-hi.svg",
-  "id": 26,
-  "shiftQuestionNo": 26
+  "id": 25,
+  "shiftQuestionNo": 25
  },
  {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Work, Power & Energy",
-  "chapter": "Work, Power & Energy",
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio, Percentage, Profit & Loss",
+  "chapter": "Ratio, Percentage, Profit & Loss",
   "question": {
-   "en": "Object A (3 kg) moves at 4 m/s, and object B (6 kg) moves at 2 m/s. Which object has greater kinetic energy? Mathematics",
-   "hi": "वस्तु A (3 kg), 4 m/s की चाल से गतिमान है , और वस्तु B (6 kg), 2 m/s की चाल से गतिमान है। किस वस्तु की गतिज ऊर्जा अधिक है ? Mathematics"
+   "en": "A shop offers three successive discounts of 10%, 15% and 20% on a product. Find the single equivalent discount percentage that would result in the same final price.",
+   "hi": "एक दुकान किसी उत्पाद पर 10%, 15% और 20% की तीन क्रमागत छूट देती है। वह एकल समतुल्य छूट प्रतिशत ज्ञात करें जिससे अंतिम मूल्य समान रहे।"
   },
   "options": {
    "en": [
-    "Object B",
-    "Both have equal kinetic energy",
-    "Cannot be determined",
-    "Object A"
+    "45%",
+    "38.8%",
+    "40.8%",
+    "42.8%"
    ],
    "hi": [
-    "वस्तु B",
-    "दोनों में समान गतिज ऊर्जा होती है।",
-    "निर्धारित नहीं किया जा सकता है",
-    "वस्तु A"
+    "45%",
+    "38.8%",
+    "40.8%",
+    "42.8%"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "en": "KE of A = ½ × 3 × 4² = 24 J; KE of B = ½ × 6 × 2² = 12 J. So object A has greater kinetic energy.",
-   "hi": "A की गतिज ऊर्जा = ½ × 3 × 4² = 24 J; B की = ½ × 6 × 2² = 12 J। अतः वस्तु A की गतिज ऊर्जा अधिक है।"
+   "en": "Final factor = 0.90×0.85×0.80=0.612, so equivalent discount = 38.8%.",
+   "hi": "अंतिम गुणक = 0.90×0.85×0.80=0.612, अतः समतुल्य छूट = 38.8%।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2025_shift42.json",
-  "difficulty": "hard",
-  "id": 27,
-  "shiftQuestionNo": 27
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift1.json",
+  "difficulty": "medium",
+  "id": 26,
+  "shiftQuestionNo": 26
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -981,8 +945,254 @@
   "difficulty": "medium",
   "image": "/images/alp2026-cbt2-mock19/di-wagons-en.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/di-wagons-hi.svg",
+  "id": 27,
+  "shiftQuestionNo": 27
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration",
+  "chapter": "Mensuration",
+  "question": {
+   "en": "A spherical tank has a diameter of 28 cm. What is the total surface area of the tank? (Use π = 22/7)",
+   "hi": "एक गोलाकार टंकी का व्यास 28 cm है। टंकी का कुल पृष्ठीय क्षेत्रफल कितना है? (π = 22/7 का प्रयोग करें)"
+  },
+  "options": {
+   "en": [
+    "2460 cm²",
+    "2458 cm²",
+    "2464 cm²",
+    "2456 cm²"
+   ],
+   "hi": [
+    "2460 cm²",
+    "2458 cm²",
+    "2464 cm²",
+    "2456 cm²"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "r=14 cm, so area = 4×(22/7)×14² = 2464 cm².",
+   "hi": "r=14 cm, अतः क्षेत्रफल = 4×(22/7)×14² = 2464 cm²।"
+  },
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift15.json",
+  "difficulty": "medium",
   "id": 28,
   "shiftQuestionNo": 28
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Levers & Simple Machines",
+  "chapter": "Levers & Simple Machines",
+  "question": {
+   "en": "A lever has a load of 600 N at 0.5 m from the fulcrum and effort applied at 1.5 m from the fulcrum, as shown. Neglecting friction, what effort is needed to balance the load?",
+   "hi": "एक उत्तोलक में आलंब से 0.5 m पर 600 N भार है और आलंब से 1.5 m पर प्रयास लगाया जाता है, जैसा दिखाया गया है। घर्षण नगण्य मानकर भार संतुलित करने के लिए कितना प्रयास चाहिए?"
+  },
+  "options": {
+   "en": [
+    "100 N",
+    "200 N",
+    "300 N",
+    "1800 N"
+   ],
+   "hi": [
+    "100 N",
+    "200 N",
+    "300 N",
+    "1800 N"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Moment balance: Effort × 1.5 = 600 × 0.5, so Effort = 300/1.5 = 200 N.",
+   "hi": "आघूर्ण संतुलन: प्रयास × 1.5 = 600 × 0.5, अतः प्रयास = 300/1.5 = 200 N।"
+  },
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "difficulty": "medium",
+  "image": "/images/alp2026-cbt2-mock19/lever-effort.svg",
+  "image_hi": "/images/alp2026-cbt2-mock19/lever-effort.svg",
+  "id": 29,
+  "shiftQuestionNo": 29
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet & Word Formation",
+  "chapter": "Alphabet & Word Formation",
+  "question": {
+   "en": "If each vowel in the word FLOWING is changed to the letter immediately following it in the English alphabetical order and each consonant is changed to the letter immediately preceding it in the English alphabetical order, then how many vowels are there in the group of letters thus formed?",
+   "hi": "यदि शब्द FLOWING में प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके ठीक बाद वाले अक्षर में बदल दिया जाए और प्रत्येक व्यंजन को अंग्रेजी वर्णमाला क्रम में उसके ठीक पहले वाले अक्षर में बदल दिया जाए, तो इस प्रकार बने अक्षरों के समूह में कितने स्वर होंगे?"
+  },
+  "options": {
+   "en": [
+    "2",
+    "0",
+    "3",
+    "1"
+   ],
+   "hi": [
+    "2",
+    "0",
+    "3",
+    "1"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "FLOWING becomes EKPVJMF (F→E, L→K, O→P, W→V, I→J, N→M, G→F). Only E is a vowel, so there is 1 vowel.",
+   "hi": "FLOWING बदलकर EKPVJMF बनता है (F→E, L→K, O→P, W→V, I→J, N→M, G→F)। केवल E स्वर है, अतः 1 स्वर है।"
+  },
+  "sourceExam": "Technician Gr-III",
+  "sourceFile": "tech3/rrbTech3_2024_shift11.json",
+  "difficulty": "easy",
+  "id": 30,
+  "shiftQuestionNo": 30
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy & Classification",
+  "chapter": "Analogy & Classification",
+  "question": {
+   "en": "MILK is related to TPSR in a certain way based on the English alphabetical order. In the same way, POT is related to WVA. To which of the given options is NATION related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर MILK का संबंध एक निश्चित प्रकार से TPSR से है। उसी प्रकार, POT का संबंध WVA से है। समान तर्क का अनुसरण करते हुए, NATION का संबंध दिए गए विकल्पों में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "UHAAUV",
+    "UHAPVU",
+    "UHAPUU",
+    "UHAPUV"
+   ],
+   "hi": [
+    "UHAAUV",
+    "UHAPVU",
+    "UHAPUU",
+    "UHAPUV"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Each letter moves +7: MILK→TPSR and POT→WVA. So NATION → UHAPVU (N+7=U, A+7=H, T+7=A, I+7=P, O+7=V, N+7=U).",
+   "hi": "प्रत्येक अक्षर +7 चलता है: MILK→TPSR और POT→WVA। अतः NATION → UHAPVU (N+7=U, A+7=H, T+7=A, I+7=P, O+7=V, N+7=U)।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift3.json",
+  "difficulty": "easy",
+  "id": 31,
+  "shiftQuestionNo": 31
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units & Measurement",
+  "chapter": "Units & Measurement",
+  "question": {
+   "en": "Momentum of an object is defined as the product of its mass and velocity, hence what are its SI units?",
+   "hi": "किसी वस्तु के संवेग को उसके द्रव्यमान और वेग के गुणनफल के रूप में परिभाषित किया जाता है, तो उसकी SI इकाइयां क्या हैं?"
+  },
+  "options": {
+   "en": [
+    "kg m s",
+    "kg m s–1",
+    "g m s–1",
+    "kg m s–2"
+   ],
+   "hi": [
+    "kg m s",
+    "kg m s–1",
+    "g m s–1",
+    "kg m s–2"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Momentum = mass × velocity, so its SI unit is kg × m/s = kg m s⁻¹.",
+   "hi": "संवेग = द्रव्यमान × वेग, अतः इसका SI मात्रक kg × m/s = kg m s⁻¹ है।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift13.json",
+  "difficulty": "easy",
+  "id": 32,
+  "shiftQuestionNo": 32
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work, Power & Energy",
+  "chapter": "Work, Power & Energy",
+  "question": {
+   "en": "Object A (3 kg) moves at 4 m/s, and object B (6 kg) moves at 2 m/s. Which object has greater kinetic energy? Mathematics",
+   "hi": "वस्तु A (3 kg), 4 m/s की चाल से गतिमान है , और वस्तु B (6 kg), 2 m/s की चाल से गतिमान है। किस वस्तु की गतिज ऊर्जा अधिक है ? Mathematics"
+  },
+  "options": {
+   "en": [
+    "Object B",
+    "Both have equal kinetic energy",
+    "Cannot be determined",
+    "Object A"
+   ],
+   "hi": [
+    "वस्तु B",
+    "दोनों में समान गतिज ऊर्जा होती है।",
+    "निर्धारित नहीं किया जा सकता है",
+    "वस्तु A"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "KE of A = ½ × 3 × 4² = 24 J; KE of B = ½ × 6 × 2² = 12 J. So object A has greater kinetic energy.",
+   "hi": "A की गतिज ऊर्जा = ½ × 3 × 4² = 24 J; B की = ½ × 6 × 2² = 12 J। अतः वस्तु A की गतिज ऊर्जा अधिक है।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2025_shift42.json",
+  "difficulty": "hard",
+  "id": 33,
+  "shiftQuestionNo": 33
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet & Word Formation",
+  "chapter": "Alphabet & Word Formation",
+  "question": {
+   "en": "Select the option that represents the correct order of the given words as they would appear in an English dictionary. 1. Roast 2. Router 3. Road 4. Robust 5. Rope",
+   "hi": "उस विकल्प का चयन कीजिए जो दिए गए शब्दों के उस सही क्रम को निरूपित करता है, जिस प्रकार वे अंग्रेजी शब्दकोश में दिखाई देंगे। 1. Roast 2. Router 3. Road 4. Robust 5. Rope"
+  },
+  "options": {
+   "en": [
+    "1, 4, 3, 2, 5",
+    "3, 1, 5, 4, 2",
+    "1, 4, 3, 5, 2",
+    "3, 1, 4, 5, 2"
+   ],
+   "hi": [
+    "1, 4, 3, 2, 5",
+    "3, 1, 5, 4, 2",
+    "1, 4, 3, 5, 2",
+    "3, 1, 4, 5, 2"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Dictionary order: Road (Roa-d), Roast (Roa-s), Robust (Rob), Rope (Rop), Router (Rou), i.e. 3, 1, 4, 5, 2.",
+   "hi": "शब्दकोश क्रम: Road (Roa-d), Roast (Roa-s), Robust (Rob), Rope (Rop), Router (Rou), अर्थात 3, 1, 4, 5, 2।"
+  },
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift21.json",
+  "difficulty": "medium",
+  "id": 34,
+  "shiftQuestionNo": 34
  },
  {
   "section": "Basic Science & Engineering",
@@ -1017,43 +1227,78 @@
   "difficulty": "medium",
   "image": "/images/alp2026-cbt2-mock19/lever-gears.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/lever-gears.svg",
-  "id": 29,
-  "shiftQuestionNo": 29
+  "id": 35,
+  "shiftQuestionNo": 35
  },
  {
   "section": "Mathematics",
   "subject": "Mathematics",
-  "topic": "Time, Speed & Distance",
-  "chapter": "Time, Speed & Distance",
+  "topic": "Mensuration",
+  "chapter": "Mensuration",
   "question": {
-   "en": "An athlete is moving with uniform speed in a circular track of radius R, and he completes one round in t s. The speed of the athlete is:",
-   "hi": "एक धावक R त्रिज्या के वृत्ताकार पथ पर एकसमान चाल से गति कर रहा है, और वह t s में एक चक्कर पूरा करता है। धावक की चाल कितनी है?"
+   "en": "The total surface area (in m²) of a cube, each of whose edges measures 285 m, is:",
+   "hi": "एक घन, जिसके प्रत्येक किनारे की माप 285 m है, का कुल पृष्ठीय क्षेत्रफल (m2 में), _______ होगा।"
   },
   "options": {
    "en": [
-    "$\\frac{3\\pi R}{t}$",
-    "$\\frac{\\pi R}{t}$",
-    "$\\frac{\\pi R}{2t}$",
-    "$\\frac{2\\pi R}{t}$"
+    "487344",
+    "487350",
+    "487362",
+    "487308"
    ],
    "hi": [
-    "$\\frac{3\\pi R}{t}$",
-    "$\\frac{\\pi R}{t}$",
-    "$\\frac{\\pi R}{2t}$",
-    "$\\frac{2\\pi R}{t}$"
+    "487344",
+    "487350",
+    "487362",
+    "487308"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "en": "One round distance = circumference 2πR, covered in time t, so speed = 2πR/t.",
-   "hi": "एक चक्कर की दूरी = परिधि 2πR, समय t में तय होती है, अतः चाल = 2πR/t।"
+   "en": "Total surface area of cube = 6 × edge² = 6 × 285² = 6 × 81225 = 487350 m².",
+   "hi": "घन का कुल पृष्ठीय क्षेत्रफल = 6 × भुजा² = 6 × 285² = 6 × 81225 = 487350 m²।"
   },
-  "sourceExam": "Technician Gr-III",
-  "sourceFile": "tech3/rrbTech3_2024_shift8.json",
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2025Cbt1-2026-02-20Shift3Bilingual.json",
+  "difficulty": "medium",
+  "id": 36,
+  "shiftQuestionNo": 36
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "LCM & HCF",
+  "chapter": "LCM & HCF",
+  "question": {
+   "en": "Two numbers have an HCF of 12 and an LCM of 840. If one of the numbers is 84, then\nfind the other number.",
+   "hi": "दो संख्याओं का म.स.प. 12 और ल.स.प. 840 है। यदि उनमें से एक संख्या 84 है, तो दूसरी संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "368",
+    "840",
+    "120",
+    "168"
+   ],
+   "hi": [
+    "368",
+    "840",
+    "120",
+    "168"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Product of numbers = HCF × LCM, so other number = 12 × 840 / 84 = 120.",
+   "hi": "संख्याओं का गुणनफल = HCF × LCM, अतः दूसरी संख्या = 12 × 840 / 84 = 120।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift21.json",
   "difficulty": "easy",
-  "id": 30,
-  "shiftQuestionNo": 30
+  "id": 37,
+  "shiftQuestionNo": 37
  },
  {
   "section": "Basic Science & Engineering",
@@ -1087,43 +1332,8 @@
   "sourceExam": "Group D",
   "sourceFile": "groupd/rrbGroupD2024_shift69.json",
   "difficulty": "medium",
-  "id": 31,
-  "shiftQuestionNo": 31
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Ratio, Percentage, Profit & Loss",
-  "chapter": "Ratio, Percentage, Profit & Loss",
-  "question": {
-   "en": "A shop offers three successive discounts of 10%, 15% and 20% on a product. Find the single equivalent discount percentage that would result in the same final price.",
-   "hi": "एक दुकान किसी उत्पाद पर 10%, 15% और 20% की तीन क्रमागत छूट देती है। वह एकल समतुल्य छूट प्रतिशत ज्ञात करें जिससे अंतिम मूल्य समान रहे।"
-  },
-  "options": {
-   "en": [
-    "45%",
-    "38.8%",
-    "40.8%",
-    "42.8%"
-   ],
-   "hi": [
-    "45%",
-    "38.8%",
-    "40.8%",
-    "42.8%"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Final factor = 0.90×0.85×0.80=0.612, so equivalent discount = 38.8%.",
-   "hi": "अंतिम गुणक = 0.90×0.85×0.80=0.612, अतः समतुल्य छूट = 38.8%।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift1.json",
-  "difficulty": "medium",
-  "id": 32,
-  "shiftQuestionNo": 32
+  "id": 38,
+  "shiftQuestionNo": 38
  },
  {
   "section": "Basic Science & Engineering",
@@ -1156,43 +1366,8 @@
   },
   "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
   "difficulty": "medium",
-  "id": 33,
-  "shiftQuestionNo": 33
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Mensuration",
-  "chapter": "Mensuration",
-  "question": {
-   "en": "A spherical tank has a diameter of 28 cm. What is the total surface area of the tank? (Use π = 22/7)",
-   "hi": "एक गोलाकार टंकी का व्यास 28 cm है। टंकी का कुल पृष्ठीय क्षेत्रफल कितना है? (π = 22/7 का प्रयोग करें)"
-  },
-  "options": {
-   "en": [
-    "2460 cm²",
-    "2458 cm²",
-    "2464 cm²",
-    "2456 cm²"
-   ],
-   "hi": [
-    "2460 cm²",
-    "2458 cm²",
-    "2464 cm²",
-    "2456 cm²"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "r=14 cm, so area = 4×(22/7)×14² = 2464 cm².",
-   "hi": "r=14 cm, अतः क्षेत्रफल = 4×(22/7)×14² = 2464 cm²।"
-  },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift15.json",
-  "difficulty": "medium",
-  "id": 34,
-  "shiftQuestionNo": 34
+  "id": 39,
+  "shiftQuestionNo": 39
  },
  {
   "section": "Basic Science & Engineering",
@@ -1227,428 +1402,8 @@
   "difficulty": "medium",
   "image": "/images/alp2026-cbt2-mock19/drawing-hex-prism-top.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/drawing-hex-prism-top.svg",
-  "id": 35,
-  "shiftQuestionNo": 35
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Alphabet & Word Formation",
-  "chapter": "Alphabet & Word Formation",
-  "question": {
-   "en": "If each vowel in the word FLOWING is changed to the letter immediately following it in the English alphabetical order and each consonant is changed to the letter immediately preceding it in the English alphabetical order, then how many vowels are there in the group of letters thus formed?",
-   "hi": "यदि शब्द FLOWING में प्रत्येक स्वर को अंग्रेजी वर्णमाला क्रम में उसके ठीक बाद वाले अक्षर में बदल दिया जाए और प्रत्येक व्यंजन को अंग्रेजी वर्णमाला क्रम में उसके ठीक पहले वाले अक्षर में बदल दिया जाए, तो इस प्रकार बने अक्षरों के समूह में कितने स्वर होंगे?"
-  },
-  "options": {
-   "en": [
-    "2",
-    "0",
-    "3",
-    "1"
-   ],
-   "hi": [
-    "2",
-    "0",
-    "3",
-    "1"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "FLOWING becomes EKPVJMF (F→E, L→K, O→P, W→V, I→J, N→M, G→F). Only E is a vowel, so there is 1 vowel.",
-   "hi": "FLOWING बदलकर EKPVJMF बनता है (F→E, L→K, O→P, W→V, I→J, N→M, G→F)। केवल E स्वर है, अतः 1 स्वर है।"
-  },
-  "sourceExam": "Technician Gr-III",
-  "sourceFile": "tech3/rrbTech3_2024_shift11.json",
-  "difficulty": "easy",
-  "id": 36,
-  "shiftQuestionNo": 36
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Basic Electricity",
-  "chapter": "Basic Electricity",
-  "question": {
-   "en": "Two resistors of $2\\,\\Omega$ each are connected in series to a battery of 4 V. The current in Ampere flowing through the resistors will be:",
-   "hi": "$2\\,\\Omega$ के दो प्रतिरोधक 4 V की बैटरी से श्रेणीक्रम में जुड़े हुए हैं। प्रतिरोधकों से प्रवाहित होने वाली धारा (एम्पियर में) होगी:"
-  },
-  "options": {
-   "en": [
-    "1/2",
-    "2",
-    "4",
-    "1"
-   ],
-   "hi": [
-    "1/2",
-    "2",
-    "4",
-    "1"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Series resistance = 2 + 2 = 4 Ω. Current I = V/R = 4/4 = 1 A.",
-   "hi": "श्रेणी प्रतिरोध = 2 + 2 = 4 Ω। धारा I = V/R = 4/4 = 1 A।"
-  },
-  "sourceExam": "Technician Gr-III",
-  "sourceFile": "tech3/rrbTech3_2024_shift22.json",
-  "difficulty": "hard",
-  "id": 37,
-  "shiftQuestionNo": 37
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Analogy & Classification",
-  "chapter": "Analogy & Classification",
-  "question": {
-   "en": "MILK is related to TPSR in a certain way based on the English alphabetical order. In the same way, POT is related to WVA. To which of the given options is NATION related, following the same logic?",
-   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर MILK का संबंध एक निश्चित प्रकार से TPSR से है। उसी प्रकार, POT का संबंध WVA से है। समान तर्क का अनुसरण करते हुए, NATION का संबंध दिए गए विकल्पों में से किससे है?"
-  },
-  "options": {
-   "en": [
-    "UHAAUV",
-    "UHAPVU",
-    "UHAPUU",
-    "UHAPUV"
-   ],
-   "hi": [
-    "UHAAUV",
-    "UHAPVU",
-    "UHAPUU",
-    "UHAPUV"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Each letter moves +7: MILK→TPSR and POT→WVA. So NATION → UHAPVU (N+7=U, A+7=H, T+7=A, I+7=P, O+7=V, N+7=U).",
-   "hi": "प्रत्येक अक्षर +7 चलता है: MILK→TPSR और POT→WVA। अतः NATION → UHAPVU (N+7=U, A+7=H, T+7=A, I+7=P, O+7=V, N+7=U)।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift3.json",
-  "difficulty": "easy",
-  "id": 38,
-  "shiftQuestionNo": 38
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Environment Education",
-  "chapter": "Environment Education",
-  "question": {
-   "en": "Which of the following pollutants is most closely associated with the formation of acid rain?",
-   "hi": "निम्नलिखित में से कौन-सा प्रदूषक, अम्ल वर्षा के निर्माण से सबसे निकटता से जुड़ा हुआ है?"
-  },
-  "options": {
-   "en": [
-    "Ammonia",
-    "Ozone",
-    "Methane",
-    "Sulphur dioxide"
-   ],
-   "hi": [
-    "अमोनिया",
-    "ओजोन",
-    "मीथेन",
-    "सल्फर डाइऑक्साइड"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Sulphur dioxide dissolves in rain water to form sulphurous/sulphuric acid, so it is most closely linked with acid rain.",
-   "hi": "सल्फर डाइऑक्साइड वर्षा जल में घुलकर अम्ल बनाती है, इसलिए यह अम्ल वर्षा से सबसे अधिक जुड़ी है।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift17.json",
-  "difficulty": "medium",
-  "id": 39,
-  "shiftQuestionNo": 39
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Alphabet & Word Formation",
-  "chapter": "Alphabet & Word Formation",
-  "question": {
-   "en": "Select the option that represents the correct order of the given words as they would appear in an English dictionary. 1. Roast 2. Router 3. Road 4. Robust 5. Rope",
-   "hi": "उस विकल्प का चयन कीजिए जो दिए गए शब्दों के उस सही क्रम को निरूपित करता है, जिस प्रकार वे अंग्रेजी शब्दकोश में दिखाई देंगे। 1. Roast 2. Router 3. Road 4. Robust 5. Rope"
-  },
-  "options": {
-   "en": [
-    "1, 4, 3, 2, 5",
-    "3, 1, 5, 4, 2",
-    "1, 4, 3, 5, 2",
-    "3, 1, 4, 5, 2"
-   ],
-   "hi": [
-    "1, 4, 3, 2, 5",
-    "3, 1, 5, 4, 2",
-    "1, 4, 3, 5, 2",
-    "3, 1, 4, 5, 2"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Dictionary order: Road (Roa-d), Roast (Roa-s), Robust (Rob), Rope (Rop), Router (Rou), i.e. 3, 1, 4, 5, 2.",
-   "hi": "शब्दकोश क्रम: Road (Roa-d), Roast (Roa-s), Robust (Rob), Rope (Rop), Router (Rou), अर्थात 3, 1, 4, 5, 2।"
-  },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift21.json",
-  "difficulty": "medium",
   "id": 40,
   "shiftQuestionNo": 40
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Basic Electricity",
-  "chapter": "Basic Electricity",
-  "question": {
-   "en": "An electric motor converts electrical energy into:",
-   "hi": "विद्युत मोटर, विद्युत ऊर्जा को __________ में रूपांतरित करती है।"
-  },
-  "options": {
-   "en": [
-    "electron energy",
-    "magnetic energy",
-    "mechanical energy",
-    "nuclear energy"
-   ],
-   "hi": [
-    "इलेक्ट्रॉन ऊर्जा",
-    "चुंबकीय ऊर्जा",
-    "यांत्रिक ऊर्जा",
-    "नाभिकीय ऊर्जा"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "An electric motor takes in electrical energy and delivers mechanical (kinetic) energy of rotation.",
-   "hi": "विद्युत मोटर विद्युत ऊर्जा लेकर घूर्णन की यांत्रिक (गतिज) ऊर्जा देती है।"
-  },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2024Cbt1-2024-12-16Shift2Bilingual.json",
-  "difficulty": "easy",
-  "id": 41,
-  "shiftQuestionNo": 41
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Mensuration",
-  "chapter": "Mensuration",
-  "question": {
-   "en": "The total surface area (in m²) of a cube, each of whose edges measures 285 m, is:",
-   "hi": "एक घन, जिसके प्रत्येक किनारे की माप 285 m है, का कुल पृष्ठीय क्षेत्रफल (m2 में), _______ होगा।"
-  },
-  "options": {
-   "en": [
-    "487344",
-    "487350",
-    "487362",
-    "487308"
-   ],
-   "hi": [
-    "487344",
-    "487350",
-    "487362",
-    "487308"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Total surface area of cube = 6 × edge² = 6 × 285² = 6 × 81225 = 487350 m².",
-   "hi": "घन का कुल पृष्ठीय क्षेत्रफल = 6 × भुजा² = 6 × 285² = 6 × 81225 = 487350 m²।"
-  },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2025Cbt1-2026-02-20Shift3Bilingual.json",
-  "difficulty": "medium",
-  "id": 42,
-  "shiftQuestionNo": 42
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Mass, Weight & Density",
-  "chapter": "Mass, Weight & Density",
-  "question": {
-   "en": "A body weighs 60 kg wt on the surface of the moon. What will be the mass and the weight, respectively, of the body on the surface of the Earth? (Take the value of g on Earth as 10 m/s2)",
-   "hi": "चंद्रमा के पृष्ठ पर किसी पिंड का भार 60 kg wt है। पृथ्वी के पृष्ठ पर पिंड का द्रव्यमान और भार क्रमशः कितना होगा? (पृथ्वी पर g का मान 10 m/s2 लीजिए)"
-  },
-  "options": {
-   "en": [
-    "600 kg and 360 kg wt",
-    "360 kg and 360 kg wt",
-    "36 kg and 360 kg wt",
-    "60 kg and 36 kg wt"
-   ],
-   "hi": [
-    "600 kg और 360 kg wt",
-    "360 kg और 360 kg wt",
-    "36 kg और 360 kg wt",
-    "60 kg और 36 kg wt"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Moon weight 60 kg wt ⇒ mass=360 kg; Earth weight=360 kg wt (g=10).",
-   "hi": "चंद्रमा पर भार 60 kg wt ⇒ द्रव्यमान=360 kg; पृथ्वी पर भार=360 kg wt (g=10)।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift87.json",
-  "difficulty": "hard",
-  "id": 43,
-  "shiftQuestionNo": 43
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "LCM & HCF",
-  "chapter": "LCM & HCF",
-  "question": {
-   "en": "Two numbers have an HCF of 12 and an LCM of 840. If one of the numbers is 84, then\nfind the other number.",
-   "hi": "दो संख्याओं का म.स.प. 12 और ल.स.प. 840 है। यदि उनमें से एक संख्या 84 है, तो दूसरी संख्या ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "368",
-    "840",
-    "120",
-    "168"
-   ],
-   "hi": [
-    "368",
-    "840",
-    "120",
-    "168"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "Product of numbers = HCF × LCM, so other number = 12 × 840 / 84 = 120.",
-   "hi": "संख्याओं का गुणनफल = HCF × LCM, अतः दूसरी संख्या = 12 × 840 / 84 = 120।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift21.json",
-  "difficulty": "easy",
-  "id": 44,
-  "shiftQuestionNo": 44
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Environment Education",
-  "chapter": "Environment Education",
-  "question": {
-   "en": "What would happen to dead plants and animals if decomposers were absent from an ecosystem?",
-   "hi": "यदि पारिस्थितिकी तंत्र में अपघटक न हों, तो मृत पौधों और जंतुओं का क्या होगा?"
-  },
-  "options": {
-   "en": [
-    "They would quickly turn into soil.",
-    "They would persist, and the natural replenishment of soil would be hindered.",
-    "They would be eaten by consumers.",
-    "They would become producers."
-   ],
-   "hi": [
-    "वे जल्दी ही मृदा में परिवर्तित हो जाएँगे।",
-    "वे बने रहेंगे, और मृदा की प्राकृतिक पुनःपूर्ति में बाधा आएगी।",
-    "उन्हें उपभोक्ता खा जाएँगे।",
-    "वे उत्पादक बन जाएँगे।"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Without decomposers, dead plants and animals would not break down, so nutrients would not return to the soil and replenishment would be hindered.",
-   "hi": "अपघटकों के बिना मृत पौधे और जंतु नहीं टूटेंगे, इसलिए पोषक तत्व मिट्टी में वापस नहीं आएँगे और मिट्टी की पूर्ति बाधित होगी।"
-  },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
-  "difficulty": "medium",
-  "id": 45,
-  "shiftQuestionNo": 45
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Number System & BODMAS",
-  "chapter": "Number System & BODMAS",
-  "question": {
-   "en": "Simplify: $\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{10000}}\\times\\frac{5}{24}\\times78$",
-   "hi": "$\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{10000}}\\times\\frac{5}{24}\\times78$ को सरल कीजिए।"
-  },
-  "options": {
-   "en": [
-    "17",
-    "21",
-    "8",
-    "13"
-   ],
-   "hi": [
-    "17",
-    "21",
-    "8",
-    "13"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Cube root of 5832 = 18 and fourth root of 10000 = 10. So (18/10) × (5/24) × 78 = 13.",
-   "hi": "5832 का घनमूल = 18 और 10000 का चतुर्थ मूल = 10। अतः (18/10) × (5/24) × 78 = 13।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
-  "difficulty": "medium",
-  "id": 46,
-  "shiftQuestionNo": 46
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Work, Power & Energy",
-  "chapter": "Work, Power & Energy",
-  "question": {
-   "en": "If the velocity of a body is doubled, its kinetic energy becomes:",
-   "hi": "यदि किसी पिंड का वेग दोगुना कर दिया जाए, तो उसकी गतिज ऊर्जा __________ हो जाती है।"
-  },
-  "options": {
-   "en": [
-    "half",
-    "four times",
-    "double",
-    "eight times"
-   ],
-   "hi": [
-    "आधी",
-    "चार गुनी",
-    "दोगुनी",
-    "आठ गुनी"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Kinetic energy is (1/2)mv², proportional to the square of velocity. Doubling the velocity makes the kinetic energy 2² = 4 times.",
-   "hi": "गतिज ऊर्जा (1/2)mv² होती है, अर्थात वेग के वर्ग के समानुपाती है। वेग दोगुना करने पर गतिज ऊर्जा 2² = 4 गुनी हो जाती है।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift47.json",
-  "difficulty": "medium",
-  "id": 47,
-  "shiftQuestionNo": 47
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -1683,43 +1438,43 @@
   "difficulty": "medium",
   "image": "/images/alp2026-cbt2-mock19/di-wagons-en.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/di-wagons-hi.svg",
-  "id": 48,
-  "shiftQuestionNo": 48
+  "id": 41,
+  "shiftQuestionNo": 41
  },
  {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "IT Literacy",
-  "chapter": "IT Literacy",
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System & BODMAS",
+  "chapter": "Number System & BODMAS",
   "question": {
-   "en": "How can a user define cell address in an MS Excel sheet?",
-   "hi": "एमएस एक्सेल (MS Excel) शीट में कोई यूजर, सेल एड्रेस को कैसे परिभाषित कर सकता है?"
+   "en": "Simplify: $\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{10000}}\\times\\frac{5}{24}\\times78$",
+   "hi": "$\\frac{\\sqrt[3]{5832}}{\\sqrt[4]{10000}}\\times\\frac{5}{24}\\times78$ को सरल कीजिए।"
   },
   "options": {
    "en": [
-    "Column letter plus row number",
-    "Column letter plus row letter",
-    "Column number plus row letter",
-    "Column number plus row number"
+    "17",
+    "21",
+    "8",
+    "13"
    ],
    "hi": [
-    "कॉलम (column) लेटर प्लस रो (row) नंबर",
-    "कॉलम (column) लेटर प्लस रो (row) लेटर",
-    "कॉलम (column) नंबर प्लस रो (row) लेटर",
-    "कॉलम (column) नंबर प्लस रो (row) नंबर"
+    "17",
+    "21",
+    "8",
+    "13"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "en": "Cell address = column letter + row number, e.g. B5.",
-   "hi": "सेल एड्रेस = कॉलम अक्षर + रो नंबर होता है।"
+   "en": "Cube root of 5832 = 18 and fourth root of 10000 = 10. So (18/10) × (5/24) × 78 = 13.",
+   "hi": "5832 का घनमूल = 18 और 10000 का चतुर्थ मूल = 10। अतः (18/10) × (5/24) × 78 = 13।"
   },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/rrbTech1_2024_shift1.json",
-  "difficulty": "easy",
-  "id": 49,
-  "shiftQuestionNo": 49
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
+  "difficulty": "medium",
+  "id": 42,
+  "shiftQuestionNo": 42
  },
  {
   "section": "Mathematics",
@@ -1753,8 +1508,8 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift1.json",
   "difficulty": "easy",
-  "id": 50,
-  "shiftQuestionNo": 50
+  "id": 43,
+  "shiftQuestionNo": 43
  },
  {
   "section": "Basic Science & Engineering",
@@ -1762,34 +1517,34 @@
   "topic": "Basic Electricity",
   "chapter": "Basic Electricity",
   "question": {
-   "en": "A circuit consists of three resistors of 4 ohms, 6 ohms, and 12 ohms connected in parallel. Which statement is correct about the total resistance?",
-   "hi": "एक परिपथ में 4 ओम , 6 ओम और 12 ओम के तीन प्रतिरोधक समांतर क्रम में जुड़े हैं। कु ल प्रतिरोध के बारे में कौन - सा कथन सही है ?"
+   "en": "Two resistors of $2\\,\\Omega$ each are connected in series to a battery of 4 V. The current in Ampere flowing through the resistors will be:",
+   "hi": "$2\\,\\Omega$ के दो प्रतिरोधक 4 V की बैटरी से श्रेणीक्रम में जुड़े हुए हैं। प्रतिरोधकों से प्रवाहित होने वाली धारा (एम्पियर में) होगी:"
   },
   "options": {
    "en": [
-    "The total resistance is equal to one of the individual resistances",
-    "The total resistance equals the sum of all resistances",
-    "The total resistance is less than the smallest individual resistance",
-    "The total resistance is equal to the largest individual resistance"
+    "1/2",
+    "2",
+    "4",
+    "1"
    ],
    "hi": [
-    "कु ल प्रतिरोध , व्यष्टिगत प्रतिरोधों में से एक के बराबर होता है",
-    "कु ल प्रतिरोध , सभी प्रतिरोधों के योग के बराबर होता है",
-    "कु ल प्रतिरोध , सबसे छोटे व्यष्टिगत प्रतिरोध से कम होता है",
-    "कु ल प्रतिरोध , सबसे बड़े व्यष्टिगत प्रतिरोध के बराबर होता है"
+    "1/2",
+    "2",
+    "4",
+    "1"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 3,
+  "correctIndexHi": 3,
   "solution": {
-   "en": "In parallel, 1/R = 1/4 + 1/6 + 1/12 = 6/12, so R = 2 Ω, which is less than the smallest resistor (4 Ω).",
-   "hi": "समांतर क्रम में 1/R = 1/4 + 1/6 + 1/12 = 6/12, अतः R = 2 Ω, जो सबसे छोटे प्रतिरोध (4 Ω) से कम है।"
+   "en": "Series resistance = 2 + 2 = 4 Ω. Current I = V/R = 4/4 = 1 A.",
+   "hi": "श्रेणी प्रतिरोध = 2 + 2 = 4 Ω। धारा I = V/R = 4/4 = 1 A।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2025_shift10.json",
+  "sourceExam": "Technician Gr-III",
+  "sourceFile": "tech3/rrbTech3_2024_shift22.json",
   "difficulty": "hard",
-  "id": 51,
-  "shiftQuestionNo": 51
+  "id": 44,
+  "shiftQuestionNo": 44
  },
  {
   "section": "Mathematics",
@@ -1823,44 +1578,8 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024Cbt2_shift1.json",
   "difficulty": "medium",
-  "id": 52,
-  "shiftQuestionNo": 52
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Engineering Drawing",
-  "chapter": "Engineering Drawing",
-  "question": {
-   "en": "The projection symbol shown in the figure, with the truncated cone view placed on the left of the circular view, represents which method of projection?",
-   "hi": "आकृति में दिखाया गया प्रक्षेप प्रतीक, जिसमें छिन्न शंकु का दृश्य वृत्ताकार दृश्य के बाईं ओर है, किस प्रक्षेप विधि को दर्शाता है?"
-  },
-  "options": {
-   "en": [
-    "First-angle projection",
-    "Third-angle projection",
-    "Isometric projection",
-    "Oblique projection"
-   ],
-   "hi": [
-    "प्रथम-कोण प्रक्षेप",
-    "तृतीय-कोण प्रक्षेप",
-    "सममितीय प्रक्षेप",
-    "तिर्यक प्रक्षेप"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "In third-angle projection the view is placed on the same side as the direction of viewing; the frustum symbol with side view left of the circle is the third-angle symbol.",
-   "hi": "तृतीय-कोण प्रक्षेप में दृश्य देखने की दिशा की ही ओर रखा जाता है; वृत्त के बाईं ओर पार्श्व दृश्य वाला छिन्न शंकु प्रतीक तृतीय-कोण प्रतीक है।"
-  },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
-  "difficulty": "easy",
-  "image": "/images/alp2026-cbt2-mock19/drawing-third-angle.svg",
-  "image_hi": "/images/alp2026-cbt2-mock19/drawing-third-angle.svg",
-  "id": 53,
-  "shiftQuestionNo": 53
+  "id": 45,
+  "shiftQuestionNo": 45
  },
  {
   "section": "Mathematics",
@@ -1894,182 +1613,8 @@
   "sourceExam": "Group D",
   "sourceFile": "groupd/rrbGroupD2024_shift101.json",
   "difficulty": "medium",
-  "id": 54,
-  "shiftQuestionNo": 54
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Occupational Safety & Health",
-  "chapter": "Occupational Safety & Health",
-  "question": {
-   "en": "Which personal protective equipment is most essential while grinding metal on a bench grinder?",
-   "hi": "बेंच ग्राइंडर पर धातु घिसते समय कौन-सा व्यक्तिगत सुरक्षा उपकरण सबसे आवश्यक है?"
-  },
-  "options": {
-   "en": [
-    "Ear plugs only",
-    "Safety goggles / eye protection",
-    "Cotton gloves",
-    "Safety shoes only"
-   ],
-   "hi": [
-    "केवल ईयर प्लग",
-    "सुरक्षा चश्मा / आँख सुरक्षा",
-    "सूती दस्ताने",
-    "केवल सुरक्षा जूते"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Grinding throws sparks and metal particles towards the eyes, so eye protection (safety goggles) is essential; loose gloves near a rotating wheel are unsafe.",
-   "hi": "घिसाई में चिंगारियाँ और धातु कण आँखों की ओर उड़ते हैं, इसलिए आँख सुरक्षा (सुरक्षा चश्मा) आवश्यक है; घूमते पहिए के पास ढीले दस्ताने असुरक्षित हैं।"
-  },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
-  "difficulty": "easy",
-  "id": 55,
-  "shiftQuestionNo": 55
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Syllogism & Statements",
-  "chapter": "Syllogism & Statements",
-  "question": {
-   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion(s) logically follow(s) from the given statements. Statements: All hats are trousers. All trousers are pants. No pant is a coat. Conclusions: (I): No hat is a coat. (II): No trouser is a coat.",
-   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: सभी टोपी, पतलून हैं। सभी पतलून, पैंट हैं। कोई पैंट, कोट नहीं है। निष्कर्ष: (I): कोई टोपी, कोट नहीं है। (II): कोई पतलून, कोट नहीं है।"
-  },
-  "options": {
-   "en": [
-    "Only conclusion (I) follows",
-    "Neither conclusion (I) nor (II) follows",
-    "Both conclusions (I) and (II) follow",
-    "Only conclusion (II) follows"
-   ],
-   "hi": [
-    "केवल निष्कर्ष (I) अनुसरण करता है",
-    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है",
-    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
-    "केवल निष्कर्ष (II) अनुसरण करता है"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "Hats and trousers are pants, and no pant is coat; both conclusions follow.",
-   "hi": "टोपी और पतलून पैंट हैं, और कोई पैंट कोट नहीं; दोनों निष्कर्ष निकलते हैं।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift85.json",
-  "difficulty": "medium",
-  "id": 56,
-  "shiftQuestionNo": 56
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "IT Literacy",
-  "chapter": "IT Literacy",
-  "question": {
-   "en": "What does the clock speed of a CPU measure?",
-   "hi": "सीपीयू (CPU) की क्लॉक स्पीड (clock speed) क्या मापती है?"
-  },
-  "options": {
-   "en": [
-    "The temperature of the CPU",
-    "The amount of cache memory",
-    "The number of instructions executed per second",
-    "The amount of data processed per second"
-   ],
-   "hi": [
-    "सीपीयू का तापमान (The temperature of the CPU)",
-    "कैश मेमोरी की मात्रा (The amount of cache memory)",
-    "प्रति सेकंड निष्पादित निर्देशों की संख्या (The number of instructions executed per second)",
-    "प्रति सेकंड संसाधित डेटा की मात्रा (The amount of data processed per second)"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "Clock speed measures instructions executed per second.",
-   "hi": "Clock speed प्रति सेकंड निष्पादित निर्देशों की संख्या मापती है।"
-  },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/rrbTech1_2024_shift1.json",
-  "difficulty": "easy",
-  "id": 57,
-  "shiftQuestionNo": 57
- },
- {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Analogy & Classification",
-  "chapter": "Analogy & Classification",
-  "question": {
-   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter cluster)",
-   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है?\n(नोट: असंगत अक्षर समूह युग्‍म , व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
-  },
-  "options": {
-   "en": [
-    "HL - JN",
-    "SW - UY",
-    "NR - PT",
-    "MU - KH"
-   ],
-   "hi": [
-    "HL - JN",
-    "SW - UY",
-    "NR - PT",
-    "MU - KH"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "HL→JN, SW→UY and NR→PT each move +2, +2. MU→KH moves −2, −1, so MU - KH does not belong.",
-   "hi": "HL→JN, SW→UY और NR→PT में प्रत्येक +2, +2 चलता है। MU→KH में −2, −1 चलता है, अतः MU - KH समूह में नहीं है।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
-  "difficulty": "easy",
-  "id": 58,
-  "shiftQuestionNo": 58
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Work, Power & Energy",
-  "chapter": "Work, Power & Energy",
-  "question": {
-   "en": "An object has a mass of 11 kg and is placed at a height above the ground. If its potential energy is 440 J and g = 10 m/s2, what is the height?",
-   "hi": "एक वस्तु का द्रव्यमान 11 kg है और इसे ज़मीन से ऊँ चाई पर रखा गया है। यदि इसकी स्थितिज ऊर्जा 440 J है और g = 10 m/s2 है, तो ऊँ चाई कितनी है?"
-  },
-  "options": {
-   "en": [
-    "2 m",
-    "4 m",
-    "8 m",
-    "48,400 m"
-   ],
-   "hi": [
-    "2 m",
-    "4 m",
-    "8 m",
-    "48,400 m"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "440=11×10×h ⇒ h=4 m.",
-   "hi": "440=11×10×h ⇒ h=4 m।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift84.json",
-  "difficulty": "medium",
-  "id": 59,
-  "shiftQuestionNo": 59
+  "id": 46,
+  "shiftQuestionNo": 46
  },
  {
   "section": "Mathematics",
@@ -2103,44 +1648,218 @@
   "sourceExam": "Group D",
   "sourceFile": "groupd/rrbGroupD2024_shift38.json",
   "difficulty": "medium",
-  "id": 60,
-  "shiftQuestionNo": 60
+  "id": 47,
+  "shiftQuestionNo": 47
  },
  {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
-  "topic": "Levers & Simple Machines",
-  "chapter": "Levers & Simple Machines",
+  "topic": "Environment Education",
+  "chapter": "Environment Education",
   "question": {
-   "en": "A wheel and axle has wheel radius 40 cm and axle radius 10 cm. It lifts a load of 800 N with 80% efficiency, as shown. What effort must be applied at the wheel rim?",
-   "hi": "एक पहिया और धुरी में पहिये की त्रिज्या 40 cm और धुरी की त्रिज्या 10 cm है। यह 80% दक्षता से 800 N भार उठाता है, जैसा दिखाया गया है। पहिये के किनारे पर कितना प्रयास लगाना होगा?"
+   "en": "Which of the following pollutants is most closely associated with the formation of acid rain?",
+   "hi": "निम्नलिखित में से कौन-सा प्रदूषक, अम्ल वर्षा के निर्माण से सबसे निकटता से जुड़ा हुआ है?"
   },
   "options": {
    "en": [
-    "160 N",
-    "200 N",
-    "250 N",
-    "320 N"
+    "Ammonia",
+    "Ozone",
+    "Methane",
+    "Sulphur dioxide"
    ],
    "hi": [
-    "160 N",
-    "200 N",
-    "250 N",
-    "320 N"
+    "अमोनिया",
+    "ओजोन",
+    "मीथेन",
+    "सल्फर डाइऑक्साइड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Sulphur dioxide dissolves in rain water to form sulphurous/sulphuric acid, so it is most closely linked with acid rain.",
+   "hi": "सल्फर डाइऑक्साइड वर्षा जल में घुलकर अम्ल बनाती है, इसलिए यह अम्ल वर्षा से सबसे अधिक जुड़ी है।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2025_shift17.json",
+  "difficulty": "medium",
+  "id": 48,
+  "shiftQuestionNo": 48
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism & Statements",
+  "chapter": "Syllogism & Statements",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion(s) logically follow(s) from the given statements. Statements: All hats are trousers. All trousers are pants. No pant is a coat. Conclusions: (I): No hat is a coat. (II): No trouser is a coat.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय कीजिए कि दिए गए निष्कर्षों में से कौन-से निष्कर्ष, कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: सभी टोपी, पतलून हैं। सभी पतलून, पैंट हैं। कोई पैंट, कोट नहीं है। निष्कर्ष: (I): कोई टोपी, कोट नहीं है। (II): कोई पतलून, कोट नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows",
+    "Neither conclusion (I) nor (II) follows",
+    "Both conclusions (I) and (II) follow",
+    "Only conclusion (II) follows"
+   ],
+   "hi": [
+    "केवल निष्कर्ष (I) अनुसरण करता है",
+    "न तो निष्कर्ष (I) और न ही निष्कर्ष (II) अनुसरण करता है",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+    "केवल निष्कर्ष (II) अनुसरण करता है"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "en": "Ideal effort = load × axle radius / wheel radius = 800 × 10/40 = 200 N. With 80% efficiency, actual effort = 200/0.80 = 250 N.",
-   "hi": "आदर्श प्रयास = भार × धुरी त्रिज्या / पहिया त्रिज्या = 800 × 10/40 = 200 N। 80% दक्षता पर वास्तविक प्रयास = 200/0.80 = 250 N।"
+   "en": "Hats and trousers are pants, and no pant is coat; both conclusions follow.",
+   "hi": "टोपी और पतलून पैंट हैं, और कोई पैंट कोट नहीं; दोनों निष्कर्ष निकलते हैं।"
   },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift85.json",
+  "difficulty": "medium",
+  "id": 49,
+  "shiftQuestionNo": 49
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Basic Electricity",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "An electric motor converts electrical energy into:",
+   "hi": "विद्युत मोटर, विद्युत ऊर्जा को __________ में रूपांतरित करती है।"
+  },
+  "options": {
+   "en": [
+    "electron energy",
+    "magnetic energy",
+    "mechanical energy",
+    "nuclear energy"
+   ],
+   "hi": [
+    "इलेक्ट्रॉन ऊर्जा",
+    "चुंबकीय ऊर्जा",
+    "यांत्रिक ऊर्जा",
+    "नाभिकीय ऊर्जा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "An electric motor takes in electrical energy and delivers mechanical (kinetic) energy of rotation.",
+   "hi": "विद्युत मोटर विद्युत ऊर्जा लेकर घूर्णन की यांत्रिक (गतिज) ऊर्जा देती है।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-16Shift2Bilingual.json",
+  "difficulty": "easy",
+  "id": 50,
+  "shiftQuestionNo": 50
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy & Classification",
+  "chapter": "Analogy & Classification",
+  "question": {
+   "en": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which letter-cluster pair DOES NOT belong to that group? (Note: The odd one out is not based on the number of consonants/vowels or their position in the letter cluster)",
+   "hi": "अंग्रेजी वर्णमाला क्रम पर आधारित, निम्नलिखित चार अक्षर-समूह युग्मों में से तीन एक निश्चित तरीके से समान हैं और इस प्रकार एक ग्रुप बनाते हैं। कौन-सा अक्षर-समूह युग्म उस ग्रुप से संबंधित नहीं है?\n(नोट: असंगत अक्षर समूह युग्‍म , व्यंजनों/स्वरों की संख्या या उनकी स्थिति पर आधारित नहीं है।)"
+  },
+  "options": {
+   "en": [
+    "HL - JN",
+    "SW - UY",
+    "NR - PT",
+    "MU - KH"
+   ],
+   "hi": [
+    "HL - JN",
+    "SW - UY",
+    "NR - PT",
+    "MU - KH"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "HL→JN, SW→UY and NR→PT each move +2, +2. MU→KH moves −2, −1, so MU - KH does not belong.",
+   "hi": "HL→JN, SW→UY और NR→PT में प्रत्येक +2, +2 चलता है। MU→KH में −2, −1 चलता है, अतः MU - KH समूह में नहीं है।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
+  "difficulty": "easy",
+  "id": 51,
+  "shiftQuestionNo": 51
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Mass, Weight & Density",
+  "chapter": "Mass, Weight & Density",
+  "question": {
+   "en": "A body weighs 60 kg wt on the surface of the moon. What will be the mass and the weight, respectively, of the body on the surface of the Earth? (Take the value of g on Earth as 10 m/s2)",
+   "hi": "चंद्रमा के पृष्ठ पर किसी पिंड का भार 60 kg wt है। पृथ्वी के पृष्ठ पर पिंड का द्रव्यमान और भार क्रमशः कितना होगा? (पृथ्वी पर g का मान 10 m/s2 लीजिए)"
+  },
+  "options": {
+   "en": [
+    "600 kg and 360 kg wt",
+    "360 kg and 360 kg wt",
+    "36 kg and 360 kg wt",
+    "60 kg and 36 kg wt"
+   ],
+   "hi": [
+    "600 kg और 360 kg wt",
+    "360 kg और 360 kg wt",
+    "36 kg और 360 kg wt",
+    "60 kg और 36 kg wt"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Moon weight 60 kg wt ⇒ mass=360 kg; Earth weight=360 kg wt (g=10).",
+   "hi": "चंद्रमा पर भार 60 kg wt ⇒ द्रव्यमान=360 kg; पृथ्वी पर भार=360 kg wt (g=10)।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift87.json",
   "difficulty": "hard",
-  "image": "/images/alp2026-cbt2-mock19/lever-wheel-axle.svg",
-  "image_hi": "/images/alp2026-cbt2-mock19/lever-wheel-axle.svg",
-  "id": 61,
-  "shiftQuestionNo": 61
+  "id": 52,
+  "shiftQuestionNo": 52
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Environment Education",
+  "chapter": "Environment Education",
+  "question": {
+   "en": "What would happen to dead plants and animals if decomposers were absent from an ecosystem?",
+   "hi": "यदि पारिस्थितिकी तंत्र में अपघटक न हों, तो मृत पौधों और जंतुओं का क्या होगा?"
+  },
+  "options": {
+   "en": [
+    "They would quickly turn into soil.",
+    "They would persist, and the natural replenishment of soil would be hindered.",
+    "They would be eaten by consumers.",
+    "They would become producers."
+   ],
+   "hi": [
+    "वे जल्दी ही मृदा में परिवर्तित हो जाएँगे।",
+    "वे बने रहेंगे, और मृदा की प्राकृतिक पुनःपूर्ति में बाधा आएगी।",
+    "उन्हें उपभोक्ता खा जाएँगे।",
+    "वे उत्पादक बन जाएँगे।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Without decomposers, dead plants and animals would not break down, so nutrients would not return to the soil and replenishment would be hindered.",
+   "hi": "अपघटकों के बिना मृत पौधे और जंतु नहीं टूटेंगे, इसलिए पोषक तत्व मिट्टी में वापस नहीं आएँगे और मिट्टी की पूर्ति बाधित होगी।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
+  "difficulty": "medium",
+  "id": 53,
+  "shiftQuestionNo": 53
  },
  {
   "section": "Mathematics",
@@ -2174,43 +1893,113 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift1.json",
   "difficulty": "easy",
-  "id": 62,
-  "shiftQuestionNo": 62
+  "id": 54,
+  "shiftQuestionNo": 54
  },
  {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
-  "topic": "Units & Measurement",
-  "chapter": "Units & Measurement",
+  "topic": "Work, Power & Energy",
+  "chapter": "Work, Power & Energy",
   "question": {
-   "en": "If a scientist is comparing the energy output of two light bulbs and records their values in joules, which dimensional formula should be used to represent energy in the SI system?",
-   "hi": "यदि एक वैज्ञानिक दो प्रकाश बल्बों के ऊर्जा निर्गत (आउटपुट) की तुलना करता है और उनके मानों को जूल में रिकॉर्ड करता है, तो SI पद्धति में ऊर्जा को निरूपित करने के लिए किस विमीय सूत्र का उपयोग किया जाना चाहिए?"
+   "en": "If the velocity of a body is doubled, its kinetic energy becomes:",
+   "hi": "यदि किसी पिंड का वेग दोगुना कर दिया जाए, तो उसकी गतिज ऊर्जा __________ हो जाती है।"
   },
   "options": {
    "en": [
-    "[M L T⁻²]",
-    "[M L² T⁻²]",
-    "[L² T⁻²]",
-    "[M T²]"
+    "half",
+    "four times",
+    "double",
+    "eight times"
    ],
    "hi": [
-    "[M L T⁻²]",
-    "[M L² T⁻²]",
-    "[L² T⁻²]",
-    "[M T²]"
+    "आधी",
+    "चार गुनी",
+    "दोगुनी",
+    "आठ गुनी"
    ]
   },
   "correctIndex": 1,
   "correctIndexHi": 1,
   "solution": {
-   "en": "Energy dimension is [M L² T⁻²].",
-   "hi": "ऊर्जा का विमीय सूत्र [M L² T⁻²] है।"
+   "en": "Kinetic energy is (1/2)mv², proportional to the square of velocity. Doubling the velocity makes the kinetic energy 2² = 4 times.",
+   "hi": "गतिज ऊर्जा (1/2)mv² होती है, अर्थात वेग के वर्ग के समानुपाती है। वेग दोगुना करने पर गतिज ऊर्जा 2² = 4 गुनी हो जाती है।"
   },
-  "sourceExam": "NTPC Undergraduate",
-  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift13.json",
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift47.json",
   "difficulty": "medium",
-  "id": 63,
-  "shiftQuestionNo": 63
+  "id": 55,
+  "shiftQuestionNo": 55
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "IT Literacy",
+  "chapter": "IT Literacy",
+  "question": {
+   "en": "How can a user define cell address in an MS Excel sheet?",
+   "hi": "एमएस एक्सेल (MS Excel) शीट में कोई यूजर, सेल एड्रेस को कैसे परिभाषित कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "Column letter plus row number",
+    "Column letter plus row letter",
+    "Column number plus row letter",
+    "Column number plus row number"
+   ],
+   "hi": [
+    "कॉलम (column) लेटर प्लस रो (row) नंबर",
+    "कॉलम (column) लेटर प्लस रो (row) लेटर",
+    "कॉलम (column) नंबर प्लस रो (row) लेटर",
+    "कॉलम (column) नंबर प्लस रो (row) नंबर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Cell address = column letter + row number, e.g. B5.",
+   "hi": "सेल एड्रेस = कॉलम अक्षर + रो नंबर होता है।"
+  },
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/rrbTech1_2024_shift1.json",
+  "difficulty": "easy",
+  "id": 56,
+  "shiftQuestionNo": 56
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Basic Electricity",
+  "chapter": "Basic Electricity",
+  "question": {
+   "en": "A circuit consists of three resistors of 4 ohms, 6 ohms, and 12 ohms connected in parallel. Which statement is correct about the total resistance?",
+   "hi": "एक परिपथ में 4 ओम , 6 ओम और 12 ओम के तीन प्रतिरोधक समांतर क्रम में जुड़े हैं। कु ल प्रतिरोध के बारे में कौन - सा कथन सही है ?"
+  },
+  "options": {
+   "en": [
+    "The total resistance is equal to one of the individual resistances",
+    "The total resistance equals the sum of all resistances",
+    "The total resistance is less than the smallest individual resistance",
+    "The total resistance is equal to the largest individual resistance"
+   ],
+   "hi": [
+    "कु ल प्रतिरोध , व्यष्टिगत प्रतिरोधों में से एक के बराबर होता है",
+    "कु ल प्रतिरोध , सभी प्रतिरोधों के योग के बराबर होता है",
+    "कु ल प्रतिरोध , सबसे छोटे व्यष्टिगत प्रतिरोध से कम होता है",
+    "कु ल प्रतिरोध , सबसे बड़े व्यष्टिगत प्रतिरोध के बराबर होता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "In parallel, 1/R = 1/4 + 1/6 + 1/12 = 6/12, so R = 2 Ω, which is less than the smallest resistor (4 Ω).",
+   "hi": "समांतर क्रम में 1/R = 1/4 + 1/6 + 1/12 = 6/12, अतः R = 2 Ω, जो सबसे छोटे प्रतिरोध (4 Ω) से कम है।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2025_shift10.json",
+  "difficulty": "hard",
+  "id": 57,
+  "shiftQuestionNo": 57
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -2245,41 +2034,252 @@
   "difficulty": "easy",
   "image": "/images/alp2026-cbt2-mock19/di-wagons-en.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/di-wagons-hi.svg",
+  "id": 58,
+  "shiftQuestionNo": 58
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Engineering Drawing",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "The projection symbol shown in the figure, with the truncated cone view placed on the left of the circular view, represents which method of projection?",
+   "hi": "आकृति में दिखाया गया प्रक्षेप प्रतीक, जिसमें छिन्न शंकु का दृश्य वृत्ताकार दृश्य के बाईं ओर है, किस प्रक्षेप विधि को दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "First-angle projection",
+    "Third-angle projection",
+    "Isometric projection",
+    "Oblique projection"
+   ],
+   "hi": [
+    "प्रथम-कोण प्रक्षेप",
+    "तृतीय-कोण प्रक्षेप",
+    "सममितीय प्रक्षेप",
+    "तिर्यक प्रक्षेप"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "In third-angle projection the view is placed on the same side as the direction of viewing; the frustum symbol with side view left of the circle is the third-angle symbol.",
+   "hi": "तृतीय-कोण प्रक्षेप में दृश्य देखने की दिशा की ही ओर रखा जाता है; वृत्त के बाईं ओर पार्श्व दृश्य वाला छिन्न शंकु प्रतीक तृतीय-कोण प्रतीक है।"
+  },
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "difficulty": "easy",
+  "image": "/images/alp2026-cbt2-mock19/drawing-third-angle.svg",
+  "image_hi": "/images/alp2026-cbt2-mock19/drawing-third-angle.svg",
+  "id": 59,
+  "shiftQuestionNo": 59
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Occupational Safety & Health",
+  "chapter": "Occupational Safety & Health",
+  "question": {
+   "en": "Which personal protective equipment is most essential while grinding metal on a bench grinder?",
+   "hi": "बेंच ग्राइंडर पर धातु घिसते समय कौन-सा व्यक्तिगत सुरक्षा उपकरण सबसे आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "Ear plugs only",
+    "Safety goggles / eye protection",
+    "Cotton gloves",
+    "Safety shoes only"
+   ],
+   "hi": [
+    "केवल ईयर प्लग",
+    "सुरक्षा चश्मा / आँख सुरक्षा",
+    "सूती दस्ताने",
+    "केवल सुरक्षा जूते"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Grinding throws sparks and metal particles towards the eyes, so eye protection (safety goggles) is essential; loose gloves near a rotating wheel are unsafe.",
+   "hi": "घिसाई में चिंगारियाँ और धातु कण आँखों की ओर उड़ते हैं, इसलिए आँख सुरक्षा (सुरक्षा चश्मा) आवश्यक है; घूमते पहिए के पास ढीले दस्ताने असुरक्षित हैं।"
+  },
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "difficulty": "easy",
+  "id": 60,
+  "shiftQuestionNo": 60
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "question": {
+   "en": "If α and β are the roots of the equation x2 - 11x + 24 = 0, then what is the value of (α2 + β2 )?",
+   "hi": "यदि α और β समीकरण x2 - 11x + 24 = 0 के मूल हैं, तो (α2 + β2 ) का मान क्या है?"
+  },
+  "options": {
+   "en": [
+    "64",
+    "75",
+    "80",
+    "73"
+   ],
+   "hi": [
+    "64",
+    "75",
+    "80",
+    "73"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "α+β=11, αβ=24; α²+β²=121−48=73.",
+   "hi": "α²+β²=73 है।"
+  },
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/rrbTech1_2024_shift4.json",
+  "difficulty": "medium",
+  "id": 61,
+  "shiftQuestionNo": 61
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "IT Literacy",
+  "chapter": "IT Literacy",
+  "question": {
+   "en": "What does the clock speed of a CPU measure?",
+   "hi": "सीपीयू (CPU) की क्लॉक स्पीड (clock speed) क्या मापती है?"
+  },
+  "options": {
+   "en": [
+    "The temperature of the CPU",
+    "The amount of cache memory",
+    "The number of instructions executed per second",
+    "The amount of data processed per second"
+   ],
+   "hi": [
+    "सीपीयू का तापमान (The temperature of the CPU)",
+    "कैश मेमोरी की मात्रा (The amount of cache memory)",
+    "प्रति सेकंड निष्पादित निर्देशों की संख्या (The number of instructions executed per second)",
+    "प्रति सेकंड संसाधित डेटा की मात्रा (The amount of data processed per second)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Clock speed measures instructions executed per second.",
+   "hi": "Clock speed प्रति सेकंड निष्पादित निर्देशों की संख्या मापती है।"
+  },
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/rrbTech1_2024_shift1.json",
+  "difficulty": "easy",
+  "id": 62,
+  "shiftQuestionNo": 62
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work, Power & Energy",
+  "chapter": "Work, Power & Energy",
+  "question": {
+   "en": "An object has a mass of 11 kg and is placed at a height above the ground. If its potential energy is 440 J and g = 10 m/s2, what is the height?",
+   "hi": "एक वस्तु का द्रव्यमान 11 kg है और इसे ज़मीन से ऊँ चाई पर रखा गया है। यदि इसकी स्थितिज ऊर्जा 440 J है और g = 10 m/s2 है, तो ऊँ चाई कितनी है?"
+  },
+  "options": {
+   "en": [
+    "2 m",
+    "4 m",
+    "8 m",
+    "48,400 m"
+   ],
+   "hi": [
+    "2 m",
+    "4 m",
+    "8 m",
+    "48,400 m"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "440=11×10×h ⇒ h=4 m.",
+   "hi": "440=11×10×h ⇒ h=4 m।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift84.json",
+  "difficulty": "medium",
+  "id": 63,
+  "shiftQuestionNo": 63
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time, Speed & Distance",
+  "chapter": "Time, Speed & Distance",
+  "question": {
+   "en": "For a trip of 600 km, a truck travels the first 300 km at a speed of 40 km/hr. At what speed (in km/hr) should it cover the remaining distance, so that the average speed is 70 km/hr?",
+   "hi": "600 km की यात्रा में, एक ट्रक पहले 300 km को 40 km/hr की चाल से तय करता है। शेष दूरी उसे किस चाल (km/hr में) से तय करनी चाहिए, ताकि औसत चाल 70 km/hr हो जाए?"
+  },
+  "options": {
+   "en": [
+    "260",
+    "295",
+    "255",
+    "280"
+   ],
+   "hi": [
+    "260",
+    "295",
+    "255",
+    "280"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Total time allowed = 600/70 = 60/7 h; first half takes 7.5 h, leaving 15/14 h for 300 km, so speed = 280 km/hr.",
+   "hi": "कुल समय = 600/70 = 60/7 घंटे; पहले भाग में 7.5 घंटे, शेष 15/14 घंटे में 300 किमी, गति = 280 किमी/घंटा।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift6.json",
+  "difficulty": "hard",
   "id": 64,
   "shiftQuestionNo": 64
  },
  {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
-  "topic": "Mass, Weight & Density",
-  "chapter": "Mass, Weight & Density",
+  "topic": "Levers & Simple Machines",
+  "chapter": "Levers & Simple Machines",
   "question": {
-   "en": "In a fluid, the buoyant force acting on a submerged or floating object always acts _________.",
-   "hi": "किसी तरल पदार्थ में, डूबी हुई या तैरती हुई वस्तु पर लगने वाला उत्प्लावन बल सदैव _________ कार्य करता है।"
+   "en": "A wheel and axle has wheel radius 40 cm and axle radius 10 cm. It lifts a load of 800 N with 80% efficiency, as shown. What effort must be applied at the wheel rim?",
+   "hi": "एक पहिया और धुरी में पहिये की त्रिज्या 40 cm और धुरी की त्रिज्या 10 cm है। यह 80% दक्षता से 800 N भार उठाता है, जैसा दिखाया गया है। पहिये के किनारे पर कितना प्रयास लगाना होगा?"
   },
   "options": {
    "en": [
-    "vertically downward",
-    "vertically upward",
-    "along the direction of motion of the object",
-    "in a direction depending on the shape of the object"
+    "160 N",
+    "200 N",
+    "250 N",
+    "320 N"
    ],
    "hi": [
-    "ऊर्ध्वाधर नीचे की ओर",
-    "ऊर्ध्वाधर ऊपर की ओर",
-    "वस्तु की गति की दिशा में",
-    "वस्तु के आकार के आधार पर एक दिशा में"
+    "160 N",
+    "200 N",
+    "250 N",
+    "320 N"
    ]
   },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "en": "Buoyant force always acts vertically upward.",
-   "hi": "उत्प्लावन बल सदैव ऊर्ध्वाधर ऊपर की ओर कार्य करता है।"
+   "en": "Ideal effort = load × axle radius / wheel radius = 800 × 10/40 = 200 N. With 80% efficiency, actual effort = 200/0.80 = 250 N.",
+   "hi": "आदर्श प्रयास = भार × धुरी त्रिज्या / पहिया त्रिज्या = 800 × 10/40 = 200 N। 80% दक्षता पर वास्तविक प्रयास = 200/0.80 = 250 N।"
   },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift93.json",
-  "difficulty": "medium",
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "difficulty": "hard",
+  "image": "/images/alp2026-cbt2-mock19/lever-wheel-axle.svg",
+  "image_hi": "/images/alp2026-cbt2-mock19/lever-wheel-axle.svg",
   "id": 65,
   "shiftQuestionNo": 65
  },
@@ -2321,145 +2321,6 @@
  {
   "section": "Mathematics",
   "subject": "Mathematics",
-  "topic": "Algebra",
-  "chapter": "Algebra",
-  "question": {
-   "en": "If α and β are the roots of the equation x2 - 11x + 24 = 0, then what is the value of (α2 + β2 )?",
-   "hi": "यदि α और β समीकरण x2 - 11x + 24 = 0 के मूल हैं, तो (α2 + β2 ) का मान क्या है?"
-  },
-  "options": {
-   "en": [
-    "64",
-    "75",
-    "80",
-    "73"
-   ],
-   "hi": [
-    "64",
-    "75",
-    "80",
-    "73"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "α+β=11, αβ=24; α²+β²=121−48=73.",
-   "hi": "α²+β²=73 है।"
-  },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/rrbTech1_2024_shift4.json",
-  "difficulty": "medium",
-  "id": 67,
-  "shiftQuestionNo": 67
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Work, Power & Energy",
-  "chapter": "Work, Power & Energy",
-  "question": {
-   "en": "A student holds a heavy school bag while waiting for the bus without moving. Which of the following statements are correct? (1) Force is applied by the student. (2) The bag is displaced. (3) Work is done on the bag. (4) No work is done in the scientific sense.",
-   "hi": "एक विद्यार्थी बिना गति किए बस का इंतज़ार करते हुए भारी स्कू ल बैग पकड़े हुए है। निम्नलिखित में से कौन - से कथन सही हैं ? (1) विद्यार्थी द्वारा बल अनुप्रयुक्त होता है। (2) बैग विस्थापित हो जाता है। (3) बैग पर कार्य किया जाता है। (4) वैज्ञानिक दृष्टि से कोई कार्य नहीं किया जाता है।"
-  },
-  "options": {
-   "en": [
-    "(1) and (3) only",
-    "(1) and (4) only",
-    "(1), (2), (3)",
-    "(2) and (3) only"
-   ],
-   "hi": [
-    "केवल (1) और (3)",
-    "केवल (1) और (4)",
-    "(1), (2), (3)",
-    "केवल (2) और (3)"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "The student applies force to hold the bag, but there is no displacement, so work done = force × displacement = 0 in the scientific sense. Statements (1) and (4) are correct.",
-   "hi": "विद्यार्थी बैग पकड़ने के लिए बल लगाता है, लेकिन विस्थापन नहीं है, अतः वैज्ञानिक अर्थ में किया गया कार्य = बल × विस्थापन = 0। कथन (1) और (4) सही हैं।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2025_shift12.json",
-  "difficulty": "hard",
-  "id": 68,
-  "shiftQuestionNo": 68
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Time, Speed & Distance",
-  "chapter": "Time, Speed & Distance",
-  "question": {
-   "en": "For a trip of 600 km, a truck travels the first 300 km at a speed of 40 km/hr. At what speed (in km/hr) should it cover the remaining distance, so that the average speed is 70 km/hr?",
-   "hi": "600 km की यात्रा में, एक ट्रक पहले 300 km को 40 km/hr की चाल से तय करता है। शेष दूरी उसे किस चाल (km/hr में) से तय करनी चाहिए, ताकि औसत चाल 70 km/hr हो जाए?"
-  },
-  "options": {
-   "en": [
-    "260",
-    "295",
-    "255",
-    "280"
-   ],
-   "hi": [
-    "260",
-    "295",
-    "255",
-    "280"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Total time allowed = 600/70 = 60/7 h; first half takes 7.5 h, leaving 15/14 h for 300 km, so speed = 280 km/hr.",
-   "hi": "कुल समय = 600/70 = 60/7 घंटे; पहले भाग में 7.5 घंटे, शेष 15/14 घंटे में 300 किमी, गति = 280 किमी/घंटा।"
-  },
-  "sourceExam": "Group D",
-  "sourceFile": "groupd/rrbGroupD2024_shift6.json",
-  "difficulty": "hard",
-  "id": 69,
-  "shiftQuestionNo": 69
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Occupational Safety & Health",
-  "chapter": "Occupational Safety & Health",
-  "question": {
-   "en": "A worker receives an electric shock and is still in contact with a live conductor. What should be done first?",
-   "hi": "एक कर्मचारी को बिजली का झटका लगता है और वह अभी भी जीवित चालक के संपर्क में है। सबसे पहले क्या करना चाहिए?"
-  },
-  "options": {
-   "en": [
-    "Pull the worker away with bare hands",
-    "Switch off / isolate the power supply first",
-    "Pour water on the worker",
-    "Start chest compressions immediately while he is in contact"
-   ],
-   "hi": [
-    "कर्मचारी को नंगे हाथों से खींचकर अलग करें",
-    "पहले बिजली आपूर्ति बंद / अलग करें",
-    "कर्मचारी पर पानी डालें",
-    "संपर्क में रहते हुए तुरंत छाती दबाना शुरू करें"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "First isolate the supply so the rescuer does not also get a shock. Only after disconnecting should the victim be moved and first aid given.",
-   "hi": "पहले आपूर्ति अलग करें ताकि बचाने वाले को भी झटका न लगे। आपूर्ति काटने के बाद ही पीड़ित को हटाकर प्राथमिक उपचार दें।"
-  },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
-  "difficulty": "medium",
-  "id": 70,
-  "shiftQuestionNo": 70
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
   "topic": "Statistics, Age, Calendar & Clock",
   "chapter": "Statistics, Age, Calendar & Clock",
   "question": {
@@ -2489,8 +2350,78 @@
   "sourceExam": "RRB JE CBT-1",
   "sourceFile": "je2024Cbt1-2024-12-17Shift2Bilingual.json",
   "difficulty": "easy",
-  "id": 71,
-  "shiftQuestionNo": 71
+  "id": 67,
+  "shiftQuestionNo": 67
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units & Measurement",
+  "chapter": "Units & Measurement",
+  "question": {
+   "en": "If a scientist is comparing the energy output of two light bulbs and records their values in joules, which dimensional formula should be used to represent energy in the SI system?",
+   "hi": "यदि एक वैज्ञानिक दो प्रकाश बल्बों के ऊर्जा निर्गत (आउटपुट) की तुलना करता है और उनके मानों को जूल में रिकॉर्ड करता है, तो SI पद्धति में ऊर्जा को निरूपित करने के लिए किस विमीय सूत्र का उपयोग किया जाना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "[M L T⁻²]",
+    "[M L² T⁻²]",
+    "[L² T⁻²]",
+    "[M T²]"
+   ],
+   "hi": [
+    "[M L T⁻²]",
+    "[M L² T⁻²]",
+    "[L² T⁻²]",
+    "[M T²]"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Energy dimension is [M L² T⁻²].",
+   "hi": "ऊर्जा का विमीय सूत्र [M L² T⁻²] है।"
+  },
+  "sourceExam": "NTPC Undergraduate",
+  "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift13.json",
+  "difficulty": "medium",
+  "id": 68,
+  "shiftQuestionNo": 68
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System & BODMAS",
+  "chapter": "Number System & BODMAS",
+  "question": {
+   "en": "If the eight-digit number 32043p88 is divisible by 4, then the maximum value of p is:",
+   "hi": "यदि आठ अंकीय संख्या 32043p88, 4 से विभाज्य है, तो p का अधिकतम मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "5",
+    "4",
+    "9",
+    "7"
+   ],
+   "hi": [
+    "5",
+    "4",
+    "9",
+    "7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Divisibility by 4 depends on the last two digits, 88, which is divisible by 4 whatever p is. So maximum p = 9.",
+   "hi": "4 से विभाज्यता अंतिम दो अंकों 88 पर निर्भर करती है, जो p कुछ भी हो 4 से विभाज्य है। अतः अधिकतम p = 9।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift16.json",
+  "difficulty": "easy",
+  "id": 69,
+  "shiftQuestionNo": 69
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -2524,8 +2455,147 @@
   "sourceExam": "RRB JE CBT-1",
   "sourceFile": "je2024Cbt1-2024-12-18Shift1Bilingual.json",
   "difficulty": "easy",
+  "id": 70,
+  "shiftQuestionNo": 70
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Mass, Weight & Density",
+  "chapter": "Mass, Weight & Density",
+  "question": {
+   "en": "In a fluid, the buoyant force acting on a submerged or floating object always acts _________.",
+   "hi": "किसी तरल पदार्थ में, डूबी हुई या तैरती हुई वस्तु पर लगने वाला उत्प्लावन बल सदैव _________ कार्य करता है।"
+  },
+  "options": {
+   "en": [
+    "vertically downward",
+    "vertically upward",
+    "along the direction of motion of the object",
+    "in a direction depending on the shape of the object"
+   ],
+   "hi": [
+    "ऊर्ध्वाधर नीचे की ओर",
+    "ऊर्ध्वाधर ऊपर की ओर",
+    "वस्तु की गति की दिशा में",
+    "वस्तु के आकार के आधार पर एक दिशा में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Buoyant force always acts vertically upward.",
+   "hi": "उत्प्लावन बल सदैव ऊर्ध्वाधर ऊपर की ओर कार्य करता है।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2024_shift93.json",
+  "difficulty": "medium",
+  "id": 71,
+  "shiftQuestionNo": 71
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio, Percentage, Profit & Loss",
+  "chapter": "Ratio, Percentage, Profit & Loss",
+  "question": {
+   "en": "The ratio of numbers of girls and boys participating in sports of a school is 1 : 5. If the number of girls is 201, determine the number of boys participating in the sports.",
+   "hi": "एक स्कू ल में, खेलों में भाग लेने वाली लड़कियों और लड़कों की संख्या का अनुपात 1 : 5 है। यदि खेलों में भाग लेने वाली लड़कियों की संख्या 201 है, तो खेलों में भाग लेने वाले लड़कों की संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "1035",
+    "1025",
+    "1005",
+    "980"
+   ],
+   "hi": [
+    "1035",
+    "1025",
+    "1005",
+    "980"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Girls : boys = 1 : 5, so boys = 5 × 201 = 1005.",
+   "hi": "लड़कियाँ : लड़के = 1 : 5, अतः लड़के = 5 × 201 = 1005।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift16.json",
+  "difficulty": "easy",
   "id": 72,
   "shiftQuestionNo": 72
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Work, Power & Energy",
+  "chapter": "Work, Power & Energy",
+  "question": {
+   "en": "A student holds a heavy school bag while waiting for the bus without moving. Which of the following statements are correct? (1) Force is applied by the student. (2) The bag is displaced. (3) Work is done on the bag. (4) No work is done in the scientific sense.",
+   "hi": "एक विद्यार्थी बिना गति किए बस का इंतज़ार करते हुए भारी स्कू ल बैग पकड़े हुए है। निम्नलिखित में से कौन - से कथन सही हैं ? (1) विद्यार्थी द्वारा बल अनुप्रयुक्त होता है। (2) बैग विस्थापित हो जाता है। (3) बैग पर कार्य किया जाता है। (4) वैज्ञानिक दृष्टि से कोई कार्य नहीं किया जाता है।"
+  },
+  "options": {
+   "en": [
+    "(1) and (3) only",
+    "(1) and (4) only",
+    "(1), (2), (3)",
+    "(2) and (3) only"
+   ],
+   "hi": [
+    "केवल (1) और (3)",
+    "केवल (1) और (4)",
+    "(1), (2), (3)",
+    "केवल (2) और (3)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "The student applies force to hold the bag, but there is no displacement, so work done = force × displacement = 0 in the scientific sense. Statements (1) and (4) are correct.",
+   "hi": "विद्यार्थी बैग पकड़ने के लिए बल लगाता है, लेकिन विस्थापन नहीं है, अतः वैज्ञानिक अर्थ में किया गया कार्य = बल × विस्थापन = 0। कथन (1) और (4) सही हैं।"
+  },
+  "sourceExam": "Group D",
+  "sourceFile": "groupd/rrbGroupD2025_shift12.json",
+  "difficulty": "hard",
+  "id": 73,
+  "shiftQuestionNo": 73
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Occupational Safety & Health",
+  "chapter": "Occupational Safety & Health",
+  "question": {
+   "en": "A worker receives an electric shock and is still in contact with a live conductor. What should be done first?",
+   "hi": "एक कर्मचारी को बिजली का झटका लगता है और वह अभी भी जीवित चालक के संपर्क में है। सबसे पहले क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Pull the worker away with bare hands",
+    "Switch off / isolate the power supply first",
+    "Pour water on the worker",
+    "Start chest compressions immediately while he is in contact"
+   ],
+   "hi": [
+    "कर्मचारी को नंगे हाथों से खींचकर अलग करें",
+    "पहले बिजली आपूर्ति बंद / अलग करें",
+    "कर्मचारी पर पानी डालें",
+    "संपर्क में रहते हुए तुरंत छाती दबाना शुरू करें"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "First isolate the supply so the rescuer does not also get a shock. Only after disconnecting should the victim be moved and first aid given.",
+   "hi": "पहले आपूर्ति अलग करें ताकि बचाने वाले को भी झटका न लगे। आपूर्ति काटने के बाद ही पीड़ित को हटाकर प्राथमिक उपचार दें।"
+  },
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "difficulty": "medium",
+  "id": 74,
+  "shiftQuestionNo": 74
  },
  {
   "section": "Basic Science & Engineering",
@@ -2559,8 +2629,43 @@
   "sourceExam": "RRB JE CBT-1",
   "sourceFile": "je2024Cbt1-2024-12-17Shift1Bilingual.json",
   "difficulty": "easy",
-  "id": 73,
-  "shiftQuestionNo": 73
+  "id": 75,
+  "shiftQuestionNo": 75
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time & Work / Pipes",
+  "chapter": "Time & Work / Pipes",
+  "question": {
+   "en": "Robin and Varun together can paint a hall in 6 days. Robin alone can paint it in 42 days. In how many days can Varun alone paint it?",
+   "hi": "रॉबिन और वरुण मिलकर एक हॉल को 6 दिनों में पेंट कर सकते हैं। रॉबिन अके ले इसे 42 दिनों में पेंट कर सकता है। वरुण अके ले इसे कितने दिनों में पेंट कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "7",
+    "9",
+    "8"
+   ],
+   "hi": [
+    "10",
+    "7",
+    "9",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Varun's rate = 1/6 − 1/42 = 6/42 = 1/7 per day, so Varun alone takes 7 days.",
+   "hi": "वरुण की दर = 1/6 − 1/42 = 6/42 = 1/7 प्रति दिन, अतः वरुण अकेले 7 दिन लेगा।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift3.json",
+  "difficulty": "easy",
+  "id": 76,
+  "shiftQuestionNo": 76
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -2594,8 +2699,8 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift5.json",
   "difficulty": "easy",
-  "id": 74,
-  "shiftQuestionNo": 74
+  "id": 77,
+  "shiftQuestionNo": 77
  },
  {
   "section": "Basic Science & Engineering",
@@ -2629,8 +2734,43 @@
   "sourceExam": "Technician Gr-III",
   "sourceFile": "tech3/rrbTech3_2024_shift14.json",
   "difficulty": "medium",
-  "id": 75,
-  "shiftQuestionNo": 75
+  "id": 78,
+  "shiftQuestionNo": 78
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra",
+  "chapter": "Algebra",
+  "question": {
+   "en": "What is the discriminant of the equation x 2 − 2x + 13 = 0? Also, determine how many real solutions this equation has.",
+   "hi": "समीकरण x 2 − 2x + 13 = 0 का विविक्तकर कितना है? साथ ही, यह भी निर्धारित करें कि इस समीकरण के कितने वास्तविक हल हैं।"
+  },
+  "options": {
+   "en": [
+    "40, Two equal roots",
+    "44, Two real roots",
+    "46, One real root",
+    "−48, No real roots"
+   ],
+   "hi": [
+    "40, दो बराबर मूल",
+    "44, दो वास्तविक मूल",
+    "46, एक वास्तविक मूल",
+    "−48, कोई वास्तविक मूल नहीं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Discriminant = b² − 4ac = (−2)² − 4 × 1 × 13 = 4 − 52 = −48. Negative discriminant means no real roots.",
+   "hi": "विविक्तकर = b² − 4ac = (−2)² − 4 × 1 × 13 = 4 − 52 = −48। ऋणात्मक विविक्तकर का अर्थ है कोई वास्तविक मूल नहीं।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift2.json",
+  "difficulty": "easy",
+  "id": 79,
+  "shiftQuestionNo": 79
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -2664,8 +2804,43 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift16.json",
   "difficulty": "easy",
-  "id": 76,
-  "shiftQuestionNo": 76
+  "id": 80,
+  "shiftQuestionNo": 80
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio, Percentage, Profit & Loss",
+  "chapter": "Ratio, Percentage, Profit & Loss",
+  "question": {
+   "en": "X, Y and Z invest a sum in the ratio 45 : 37 : 71 respectively. If they earned total profit of ₹2,790 at the end of year, then what is the difference between the share of Y and Z?",
+   "hi": "X, Y और Z ने क्रमशः 45 : 37 : 71 के अनुपात में एक धनराशि का निवेश किया। यदि वर्ष के अंत में उन्होंने कु ल ₹2,790 का लाभ अर्जित किया, तो Y के हिस्से और Z के हिस्से का अंतर ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹728",
+    "₹620",
+    "₹599",
+    "₹644"
+   ],
+   "hi": [
+    "₹728",
+    "₹620",
+    "₹599",
+    "₹644"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Total ratio parts = 45 + 37 + 71 = 153. One part = 2790/153 = ₹18.24 approx; difference Y–Z = 34 parts = ₹620.",
+   "hi": "कुल अनुपात भाग = 45 + 37 + 71 = 153। एक भाग = 2790/153 ≈ ₹18.24; Y–Z का अंतर = 34 भाग = ₹620।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift10.json",
+  "difficulty": "easy",
+  "id": 81,
+  "shiftQuestionNo": 81
  },
  {
   "section": "Basic Science & Engineering",
@@ -2700,253 +2875,8 @@
   "difficulty": "easy",
   "image": "/images/alp2026-cbt2-mock19/lever-seesaw.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/lever-seesaw.svg",
-  "id": 77,
-  "shiftQuestionNo": 77
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Number System & BODMAS",
-  "chapter": "Number System & BODMAS",
-  "question": {
-   "en": "If the eight-digit number 32043p88 is divisible by 4, then the maximum value of p is:",
-   "hi": "यदि आठ अंकीय संख्या 32043p88, 4 से विभाज्य है, तो p का अधिकतम मान ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "5",
-    "4",
-    "9",
-    "7"
-   ],
-   "hi": [
-    "5",
-    "4",
-    "9",
-    "7"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "Divisibility by 4 depends on the last two digits, 88, which is divisible by 4 whatever p is. So maximum p = 9.",
-   "hi": "4 से विभाज्यता अंतिम दो अंकों 88 पर निर्भर करती है, जो p कुछ भी हो 4 से विभाज्य है। अतः अधिकतम p = 9।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift16.json",
-  "difficulty": "easy",
-  "id": 78,
-  "shiftQuestionNo": 78
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Basic Electricity",
-  "chapter": "Basic Electricity",
-  "question": {
-   "en": "A 60-W lightbulb operates on a 120-V source. What is the current flowing through the bulb?",
-   "hi": "एक 60-W का प्रकाशबल्ब 120-V स्रोत पर प्रज्वलित होता है। बल्ब में प्रवाहित होने वाली धारा कितनी है?"
-  },
-  "options": {
-   "en": [
-    "0.5 A",
-    "1 A",
-    "2 A",
-    "1.5 A"
-   ],
-   "hi": [
-    "0.5 A",
-    "1 A",
-    "2 A",
-    "1.5 A"
-   ]
-  },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
-  "solution": {
-   "en": "I=P/V=60/120=0.5 A.",
-   "hi": "धारा = 60/120 = 0.5 A है।"
-  },
-  "sourceExam": "Technician Gr-I",
-  "sourceFile": "tech1/rrbTech1_2024_shift3.json",
-  "difficulty": "medium",
-  "id": 79,
-  "shiftQuestionNo": 79
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Ratio, Percentage, Profit & Loss",
-  "chapter": "Ratio, Percentage, Profit & Loss",
-  "question": {
-   "en": "The ratio of numbers of girls and boys participating in sports of a school is 1 : 5. If the number of girls is 201, determine the number of boys participating in the sports.",
-   "hi": "एक स्कू ल में, खेलों में भाग लेने वाली लड़कियों और लड़कों की संख्या का अनुपात 1 : 5 है। यदि खेलों में भाग लेने वाली लड़कियों की संख्या 201 है, तो खेलों में भाग लेने वाले लड़कों की संख्या ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "1035",
-    "1025",
-    "1005",
-    "980"
-   ],
-   "hi": [
-    "1035",
-    "1025",
-    "1005",
-    "980"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "Girls : boys = 1 : 5, so boys = 5 × 201 = 1005.",
-   "hi": "लड़कियाँ : लड़के = 1 : 5, अतः लड़के = 5 × 201 = 1005।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift16.json",
-  "difficulty": "easy",
-  "id": 80,
-  "shiftQuestionNo": 80
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Engineering Drawing",
-  "chapter": "Engineering Drawing",
-  "question": {
-   "en": "In the figure, which labelled line is the centre line of a circular feature?",
-   "hi": "आकृति में, कौन-सी चिह्नित रेखा वृत्ताकार आकृति की केंद्र रेखा है?"
-  },
-  "options": {
-   "en": [
-    "Line A",
-    "Line B",
-    "Line C",
-    "None of these"
-   ],
-   "hi": [
-    "रेखा A",
-    "रेखा B",
-    "रेखा C",
-    "इनमें से कोई नहीं"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "A centre line is a thin chain line of long and short dashes (line B). Line A is a thick visible outline and line C is a hidden (dashed) line.",
-   "hi": "केंद्र रेखा लंबी और छोटी डैश वाली पतली शृंखला रेखा होती है (रेखा B)। रेखा A मोटी दृश्य रूपरेखा और रेखा C छिपी (डैश) रेखा है।"
-  },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
-  "difficulty": "easy",
-  "image": "/images/alp2026-cbt2-mock19/drawing-lines.svg",
-  "image_hi": "/images/alp2026-cbt2-mock19/drawing-lines.svg",
-  "id": 81,
-  "shiftQuestionNo": 81
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Time & Work / Pipes",
-  "chapter": "Time & Work / Pipes",
-  "question": {
-   "en": "Robin and Varun together can paint a hall in 6 days. Robin alone can paint it in 42 days. In how many days can Varun alone paint it?",
-   "hi": "रॉबिन और वरुण मिलकर एक हॉल को 6 दिनों में पेंट कर सकते हैं। रॉबिन अके ले इसे 42 दिनों में पेंट कर सकता है। वरुण अके ले इसे कितने दिनों में पेंट कर सकता है?"
-  },
-  "options": {
-   "en": [
-    "10",
-    "7",
-    "9",
-    "8"
-   ],
-   "hi": [
-    "10",
-    "7",
-    "9",
-    "8"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Varun's rate = 1/6 − 1/42 = 6/42 = 1/7 per day, so Varun alone takes 7 days.",
-   "hi": "वरुण की दर = 1/6 − 1/42 = 6/42 = 1/7 प्रति दिन, अतः वरुण अकेले 7 दिन लेगा।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift3.json",
-  "difficulty": "easy",
   "id": 82,
   "shiftQuestionNo": 82
- },
- {
-  "section": "Basic Science & Engineering",
-  "subject": "Basic Science & Engineering",
-  "topic": "Engineering Drawing",
-  "chapter": "Engineering Drawing",
-  "question": {
-   "en": "In engineering drawing dimensioning, extension lines should:",
-   "hi": "इंजीनियरिंग ड्रॉइंग विमांकन में, विस्तार रेखाओं को चाहिए कि वे:"
-  },
-  "options": {
-   "en": [
-    "Touch the object outline exactly",
-    "Leave a small gap from the object outline",
-    "Be drawn thicker than visible outlines",
-    "Cross the dimension line at right angles only"
-   ],
-   "hi": [
-    "वस्तु की रूपरेखा को ठीक छुएँ",
-    "वस्तु की रूपरेखा से छोटा अंतर छोड़ें",
-    "दृश्य रूपरेखाओं से मोटी बनाई जाएँ",
-    "केवल समकोण पर विमा रेखा को काटें"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Extension lines are thin lines drawn with a small gap from the outline so the dimension is clear and does not merge with the object lines.",
-   "hi": "विस्तार रेखाएँ पतली रेखाएँ होती हैं जो रूपरेखा से छोटा अंतर छोड़कर बनाई जाती हैं ताकि विमा स्पष्ट रहे और वस्तु रेखाओं में न मिले।"
-  },
-  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
-  "difficulty": "easy",
-  "id": 83,
-  "shiftQuestionNo": 83
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Algebra",
-  "chapter": "Algebra",
-  "question": {
-   "en": "What is the discriminant of the equation x 2 − 2x + 13 = 0? Also, determine how many real solutions this equation has.",
-   "hi": "समीकरण x 2 − 2x + 13 = 0 का विविक्तकर कितना है? साथ ही, यह भी निर्धारित करें कि इस समीकरण के कितने वास्तविक हल हैं।"
-  },
-  "options": {
-   "en": [
-    "40, Two equal roots",
-    "44, Two real roots",
-    "46, One real root",
-    "−48, No real roots"
-   ],
-   "hi": [
-    "40, दो बराबर मूल",
-    "44, दो वास्तविक मूल",
-    "46, एक वास्तविक मूल",
-    "−48, कोई वास्तविक मूल नहीं"
-   ]
-  },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
-  "solution": {
-   "en": "Discriminant = b² − 4ac = (−2)² − 4 × 1 × 13 = 4 − 52 = −48. Negative discriminant means no real roots.",
-   "hi": "विविक्तकर = b² − 4ac = (−2)² − 4 × 1 × 13 = 4 − 52 = −48। ऋणात्मक विविक्तकर का अर्थ है कोई वास्तविक मूल नहीं।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift2.json",
-  "difficulty": "easy",
-  "id": 84,
-  "shiftQuestionNo": 84
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -2981,78 +2911,43 @@
   "difficulty": "medium",
   "image": "/images/alp2026-cbt2-mock19/venn-sports-en.svg",
   "image_hi": "/images/alp2026-cbt2-mock19/venn-sports-hi.svg",
-  "id": 85,
-  "shiftQuestionNo": 85
+  "id": 83,
+  "shiftQuestionNo": 83
  },
  {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
-  "topic": "Heat & Temperature",
-  "chapter": "Heat & Temperature",
+  "topic": "Basic Electricity",
+  "chapter": "Basic Electricity",
   "question": {
-   "en": "What is the temperature of the triple point of water on the Celsius scale?",
-   "hi": "सेल्सियस पैमाने पर जल के त्रिक बिन्दु का तापमान कितना होता है?"
+   "en": "A 60-W lightbulb operates on a 120-V source. What is the current flowing through the bulb?",
+   "hi": "एक 60-W का प्रकाशबल्ब 120-V स्रोत पर प्रज्वलित होता है। बल्ब में प्रवाहित होने वाली धारा कितनी है?"
   },
   "options": {
    "en": [
-    "-273.15°C",
-    "100°C",
-    "0.01°C",
-    "0°C"
+    "0.5 A",
+    "1 A",
+    "2 A",
+    "1.5 A"
    ],
    "hi": [
-    "-273.15°C",
-    "100°C",
-    "0.01°C",
-    "0°C"
+    "0.5 A",
+    "1 A",
+    "2 A",
+    "1.5 A"
    ]
   },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "en": "The triple point of water, where ice, liquid water and vapour coexist, is 0.01°C on the Celsius scale.",
-   "hi": "पानी का त्रिक बिंदु, जहाँ बर्फ, द्रव जल और वाष्प एक साथ रहते हैं, सेल्सियस पैमाने पर 0.01°C है।"
+   "en": "I=P/V=60/120=0.5 A.",
+   "hi": "धारा = 60/120 = 0.5 A है।"
   },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift17.json",
-  "difficulty": "easy",
-  "id": 86,
-  "shiftQuestionNo": 86
- },
- {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Ratio, Percentage, Profit & Loss",
-  "chapter": "Ratio, Percentage, Profit & Loss",
-  "question": {
-   "en": "X, Y and Z invest a sum in the ratio 45 : 37 : 71 respectively. If they earned total profit of ₹2,790 at the end of year, then what is the difference between the share of Y and Z?",
-   "hi": "X, Y और Z ने क्रमशः 45 : 37 : 71 के अनुपात में एक धनराशि का निवेश किया। यदि वर्ष के अंत में उन्होंने कु ल ₹2,790 का लाभ अर्जित किया, तो Y के हिस्से और Z के हिस्से का अंतर ज्ञात कीजिए।"
-  },
-  "options": {
-   "en": [
-    "₹728",
-    "₹620",
-    "₹599",
-    "₹644"
-   ],
-   "hi": [
-    "₹728",
-    "₹620",
-    "₹599",
-    "₹644"
-   ]
-  },
-  "correctIndex": 1,
-  "correctIndexHi": 1,
-  "solution": {
-   "en": "Total ratio parts = 45 + 37 + 71 = 153. One part = 2790/153 = ₹18.24 approx; difference Y–Z = 34 parts = ₹620.",
-   "hi": "कुल अनुपात भाग = 45 + 37 + 71 = 153। एक भाग = 2790/153 ≈ ₹18.24; Y–Z का अंतर = 34 भाग = ₹620।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift10.json",
-  "difficulty": "easy",
-  "id": 87,
-  "shiftQuestionNo": 87
+  "sourceExam": "Technician Gr-I",
+  "sourceFile": "tech1/rrbTech1_2024_shift3.json",
+  "difficulty": "medium",
+  "id": 84,
+  "shiftQuestionNo": 84
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -3086,43 +2981,79 @@
   "sourceExam": "NTPC Graduate",
   "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift11.json",
   "difficulty": "medium",
-  "id": 88,
-  "shiftQuestionNo": 88
+  "id": 85,
+  "shiftQuestionNo": 85
+ },
+ {
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number System & BODMAS",
+  "chapter": "Number System & BODMAS",
+  "question": {
+   "en": "Find the average of all prime numbers between 20 and 40.",
+   "hi": "20 और 40 के बीच सभी अभाज्य संख्याओं का औसत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "25",
+    "28",
+    "30",
+    "20"
+   ],
+   "hi": [
+    "25",
+    "28",
+    "30",
+    "20"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Prime numbers between 20 and 40 are 23, 29, 31 and 37. Average = (23 + 29 + 31 + 37)/4 = 120/4 = 30.",
+   "hi": "20 और 40 के बीच अभाज्य संख्याएँ 23, 29, 31 और 37 हैं। औसत = (23 + 29 + 31 + 37)/4 = 120/4 = 30।"
+  },
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift23.json",
+  "difficulty": "easy",
+  "id": 86,
+  "shiftQuestionNo": 86
  },
  {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
-  "topic": "Units & Measurement",
-  "chapter": "Units & Measurement",
+  "topic": "Engineering Drawing",
+  "chapter": "Engineering Drawing",
   "question": {
-   "en": "The SI unit of electric charge is:",
-   "hi": "विद्युत आवेश की एस. आई. (SI) इकाई क्या है?"
+   "en": "In the figure, which labelled line is the centre line of a circular feature?",
+   "hi": "आकृति में, कौन-सी चिह्नित रेखा वृत्ताकार आकृति की केंद्र रेखा है?"
   },
   "options": {
    "en": [
-    "coulomb",
-    "ampere",
-    "hertz",
-    "ohm"
+    "Line A",
+    "Line B",
+    "Line C",
+    "None of these"
    ],
    "hi": [
-    "कूलॉम",
-    "एम्पियर",
-    "हर्ट्ज़",
-    "ओम"
+    "रेखा A",
+    "रेखा B",
+    "रेखा C",
+    "इनमें से कोई नहीं"
    ]
   },
-  "correctIndex": 0,
-  "correctIndexHi": 0,
+  "correctIndex": 1,
+  "correctIndexHi": 1,
   "solution": {
-   "en": "Electric charge is measured in coulombs (C). Ampere is the unit of current, hertz of frequency and ohm of resistance.",
-   "hi": "विद्युत आवेश कूलॉम (C) में मापा जाता है। एम्पियर धारा का, हर्ट्ज़ आवृत्ति का और ओम प्रतिरोध का मात्रक है।"
+   "en": "A centre line is a thin chain line of long and short dashes (line B). Line A is a thick visible outline and line C is a hidden (dashed) line.",
+   "hi": "केंद्र रेखा लंबी और छोटी डैश वाली पतली शृंखला रेखा होती है (रेखा B)। रेखा A मोटी दृश्य रूपरेखा और रेखा C छिपी (डैश) रेखा है।"
   },
-  "sourceExam": "RPF SI",
-  "sourceFile": "rpf2024SISet15Bilingual-part2.json",
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
   "difficulty": "easy",
-  "id": 89,
-  "shiftQuestionNo": 89
+  "image": "/images/alp2026-cbt2-mock19/drawing-lines.svg",
+  "image_hi": "/images/alp2026-cbt2-mock19/drawing-lines.svg",
+  "id": 87,
+  "shiftQuestionNo": 87
  },
  {
   "section": "General Intelligence & Reasoning",
@@ -3156,40 +3087,109 @@
   "sourceExam": "NTPC Undergraduate",
   "sourceFile": "ntpcug/rrbNtpcUg2025Cbt1_shift31.json",
   "difficulty": "medium",
-  "id": 90,
-  "shiftQuestionNo": 90
+  "id": 88,
+  "shiftQuestionNo": 88
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Engineering Drawing",
+  "chapter": "Engineering Drawing",
+  "question": {
+   "en": "In engineering drawing dimensioning, extension lines should:",
+   "hi": "इंजीनियरिंग ड्रॉइंग विमांकन में, विस्तार रेखाओं को चाहिए कि वे:"
+  },
+  "options": {
+   "en": [
+    "Touch the object outline exactly",
+    "Leave a small gap from the object outline",
+    "Be drawn thicker than visible outlines",
+    "Cross the dimension line at right angles only"
+   ],
+   "hi": [
+    "वस्तु की रूपरेखा को ठीक छुएँ",
+    "वस्तु की रूपरेखा से छोटा अंतर छोड़ें",
+    "दृश्य रूपरेखाओं से मोटी बनाई जाएँ",
+    "केवल समकोण पर विमा रेखा को काटें"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Extension lines are thin lines drawn with a small gap from the outline so the dimension is clear and does not merge with the object lines.",
+   "hi": "विस्तार रेखाएँ पतली रेखाएँ होती हैं जो रूपरेखा से छोटा अंतर छोड़कर बनाई जाती हैं ताकि विमा स्पष्ट रहे और वस्तु रेखाओं में न मिले।"
+  },
+  "sourceExam": "Fresh variant (thin-pool topic) authored for Mock 19",
+  "difficulty": "easy",
+  "id": 89,
+  "shiftQuestionNo": 89
  },
  {
   "section": "Mathematics",
   "subject": "Mathematics",
-  "topic": "Number System & BODMAS",
-  "chapter": "Number System & BODMAS",
+  "topic": "Mensuration",
+  "chapter": "Mensuration",
   "question": {
-   "en": "Find the average of all prime numbers between 20 and 40.",
-   "hi": "20 और 40 के बीच सभी अभाज्य संख्याओं का औसत ज्ञात कीजिए।"
+   "en": "The area of a square plot is 289 m². The length of each side of the plot (in m) is:",
+   "hi": "एक वर्गाकार भूखंड का क्षेत्रफल 289 m² है। भूखंड की प्रत्येक भुजा की लंबाई (m में) कितनी है?"
   },
   "options": {
    "en": [
-    "25",
-    "28",
-    "30",
-    "20"
+    "27",
+    "7",
+    "11",
+    "17"
    ],
    "hi": [
-    "25",
-    "28",
-    "30",
-    "20"
+    "27",
+    "7",
+    "11",
+    "17"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Area of a square = side², so side = √289 = 17 m.",
+   "hi": "वर्ग का क्षेत्रफल = भुजा², अतः भुजा = √289 = 17 m।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2024Cbt1-2024-12-16Shift1Bilingual.json",
+  "difficulty": "easy",
+  "id": 90,
+  "shiftQuestionNo": 90
+ },
+ {
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Heat & Temperature",
+  "chapter": "Heat & Temperature",
+  "question": {
+   "en": "What is the temperature of the triple point of water on the Celsius scale?",
+   "hi": "सेल्सियस पैमाने पर जल के त्रिक बिन्दु का तापमान कितना होता है?"
+  },
+  "options": {
+   "en": [
+    "-273.15°C",
+    "100°C",
+    "0.01°C",
+    "0°C"
+   ],
+   "hi": [
+    "-273.15°C",
+    "100°C",
+    "0.01°C",
+    "0°C"
    ]
   },
   "correctIndex": 2,
   "correctIndexHi": 2,
   "solution": {
-   "en": "Prime numbers between 20 and 40 are 23, 29, 31 and 37. Average = (23 + 29 + 31 + 37)/4 = 120/4 = 30.",
-   "hi": "20 और 40 के बीच अभाज्य संख्याएँ 23, 29, 31 और 37 हैं। औसत = (23 + 29 + 31 + 37)/4 = 120/4 = 30।"
+   "en": "The triple point of water, where ice, liquid water and vapour coexist, is 0.01°C on the Celsius scale.",
+   "hi": "पानी का त्रिक बिंदु, जहाँ बर्फ, द्रव जल और वाष्प एक साथ रहते हैं, सेल्सियस पैमाने पर 0.01°C है।"
   },
   "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift23.json",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift17.json",
   "difficulty": "easy",
   "id": 91,
   "shiftQuestionNo": 91
@@ -3230,36 +3230,36 @@
   "shiftQuestionNo": 92
  },
  {
-  "section": "Mathematics",
-  "subject": "Mathematics",
-  "topic": "Mensuration",
-  "chapter": "Mensuration",
+  "section": "Basic Science & Engineering",
+  "subject": "Basic Science & Engineering",
+  "topic": "Units & Measurement",
+  "chapter": "Units & Measurement",
   "question": {
-   "en": "The area of a square plot is 289 m². The length of each side of the plot (in m) is:",
-   "hi": "एक वर्गाकार भूखंड का क्षेत्रफल 289 m² है। भूखंड की प्रत्येक भुजा की लंबाई (m में) कितनी है?"
+   "en": "The SI unit of electric charge is:",
+   "hi": "विद्युत आवेश की एस. आई. (SI) इकाई क्या है?"
   },
   "options": {
    "en": [
-    "27",
-    "7",
-    "11",
-    "17"
+    "coulomb",
+    "ampere",
+    "hertz",
+    "ohm"
    ],
    "hi": [
-    "27",
-    "7",
-    "11",
-    "17"
+    "कूलॉम",
+    "एम्पियर",
+    "हर्ट्ज़",
+    "ओम"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 0,
+  "correctIndexHi": 0,
   "solution": {
-   "en": "Area of a square = side², so side = √289 = 17 m.",
-   "hi": "वर्ग का क्षेत्रफल = भुजा², अतः भुजा = √289 = 17 m।"
+   "en": "Electric charge is measured in coulombs (C). Ampere is the unit of current, hertz of frequency and ohm of resistance.",
+   "hi": "विद्युत आवेश कूलॉम (C) में मापा जाता है। एम्पियर धारा का, हर्ट्ज़ आवृत्ति का और ओम प्रतिरोध का मात्रक है।"
   },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2024Cbt1-2024-12-16Shift1Bilingual.json",
+  "sourceExam": "RPF SI",
+  "sourceFile": "rpf2024SISet15Bilingual-part2.json",
   "difficulty": "easy",
   "id": 93,
   "shiftQuestionNo": 93
@@ -3335,41 +3335,6 @@
   "shiftQuestionNo": 95
  },
  {
-  "section": "General Intelligence & Reasoning",
-  "subject": "General Intelligence & Reasoning",
-  "topic": "Analogy & Classification",
-  "chapter": "Analogy & Classification",
-  "question": {
-   "en": "UB 15 is related to SF 11 in a certain way. In the same way, IO 8 is related to GS 4. To which of the given options is EL 3 related, following the same logic?",
-   "hi": "UB 15 एक निश्चित तरीके से SF 11 से संबंधित है। IO 8 उसी तरह से GS 4 से संबंधित है। समान तर्क का पालन करते हुए, EL 3 दिए गए विकल्पों में से किससे संबंधित है?"
-  },
-  "options": {
-   "en": [
-    "ED −5",
-    "RD −7",
-    "CP −1",
-    "BD −9"
-   ],
-   "hi": [
-    "ED −5",
-    "RD −7",
-    "CP −1",
-    "BD −9"
-   ]
-  },
-  "correctIndex": 2,
-  "correctIndexHi": 2,
-  "solution": {
-   "en": "First letter −2, second letter +4, number −4: UB 15→SF 11 and IO 8→GS 4. So EL 3 → CP −1.",
-   "hi": "पहला अक्षर −2, दूसरा अक्षर +4, संख्या −4: UB 15→SF 11 और IO 8→GS 4। अतः EL 3 → CP −1।"
-  },
-  "sourceExam": "NTPC Graduate",
-  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift10.json",
-  "difficulty": "medium",
-  "id": 96,
-  "shiftQuestionNo": 96
- },
- {
   "section": "Basic Science & Engineering",
   "subject": "Basic Science & Engineering",
   "topic": "Heat & Temperature",
@@ -3401,43 +3366,43 @@
   "sourceExam": "Technician Gr-III",
   "sourceFile": "tech3/rrbTech3_2024_shift20.json",
   "difficulty": "easy",
-  "id": 97,
-  "shiftQuestionNo": 97
+  "id": 96,
+  "shiftQuestionNo": 96
  },
  {
   "section": "General Intelligence & Reasoning",
   "subject": "General Intelligence & Reasoning",
-  "topic": "Coding-Decoding",
-  "chapter": "Coding-Decoding",
+  "topic": "Analogy & Classification",
+  "chapter": "Analogy & Classification",
   "question": {
-   "en": "In a certain code, ‘boy likes games’ is coded as 'tu vw xy' ‘girl likes music’ is coded as 'za vw rs' ‘music games hobby’ is coded as 'rs xy pq' Q. What is the code for hobby ?",
-   "hi": "एक निश्चित कूट में, ‘boy likes games’ को 'tu vw xy' के रूप में कूटबद्ध किया गया है। ‘girl likes music’ को 'za vw rs' के रूप में कूटबद्ध किया गया है। ‘music games hobby’ को 'rs xy pq' के रूप में कूटबद्ध किया गया है। प्र. hobby के लिए क्या कूट है?"
+   "en": "UB 15 is related to SF 11 in a certain way. In the same way, IO 8 is related to GS 4. To which of the given options is EL 3 related, following the same logic?",
+   "hi": "UB 15 एक निश्चित तरीके से SF 11 से संबंधित है। IO 8 उसी तरह से GS 4 से संबंधित है। समान तर्क का पालन करते हुए, EL 3 दिए गए विकल्पों में से किससे संबंधित है?"
   },
   "options": {
    "en": [
-    "xy",
-    "rs",
-    "vw",
-    "pq"
+    "ED −5",
+    "RD −7",
+    "CP −1",
+    "BD −9"
    ],
    "hi": [
-    "xy",
-    "rs",
-    "vw",
-    "pq"
+    "ED −5",
+    "RD −7",
+    "CP −1",
+    "BD −9"
    ]
   },
-  "correctIndex": 3,
-  "correctIndexHi": 3,
+  "correctIndex": 2,
+  "correctIndexHi": 2,
   "solution": {
-   "en": "'likes' is common in first two sentences with code vw; 'games' common in first and third with xy; 'music' common in second and third with rs. Remaining code in third sentence, pq, is for hobby.",
-   "hi": "'likes' पहले दो वाक्यों में समान है, कोड vw; 'games' पहले और तीसरे में समान है, xy; 'music' दूसरे और तीसरे में समान है, rs। तीसरे वाक्य का शेष कोड pq hobby के लिए है।"
+   "en": "First letter −2, second letter +4, number −4: UB 15→SF 11 and IO 8→GS 4. So EL 3 → CP −1.",
+   "hi": "पहला अक्षर −2, दूसरा अक्षर +4, संख्या −4: UB 15→SF 11 और IO 8→GS 4। अतः EL 3 → CP −1।"
   },
-  "sourceExam": "RRB JE CBT-1",
-  "sourceFile": "je2025Cbt1-2026-02-20Shift3Bilingual.json",
-  "difficulty": "easy",
-  "id": 98,
-  "shiftQuestionNo": 98
+  "sourceExam": "NTPC Graduate",
+  "sourceFile": "ntpcgrad/rrbNtpcGrad2024_shift10.json",
+  "difficulty": "medium",
+  "id": 97,
+  "shiftQuestionNo": 97
  },
  {
   "section": "Basic Science & Engineering",
@@ -3471,6 +3436,41 @@
   "sourceExam": "Group D",
   "sourceFile": "groupd/rrbGroupD2024_shift12.json",
   "difficulty": "hard",
+  "id": 98,
+  "shiftQuestionNo": 98
+ },
+ {
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code, ‘boy likes games’ is coded as 'tu vw xy' ‘girl likes music’ is coded as 'za vw rs' ‘music games hobby’ is coded as 'rs xy pq' Q. What is the code for hobby ?",
+   "hi": "एक निश्चित कूट में, ‘boy likes games’ को 'tu vw xy' के रूप में कूटबद्ध किया गया है। ‘girl likes music’ को 'za vw rs' के रूप में कूटबद्ध किया गया है। ‘music games hobby’ को 'rs xy pq' के रूप में कूटबद्ध किया गया है। प्र. hobby के लिए क्या कूट है?"
+  },
+  "options": {
+   "en": [
+    "xy",
+    "rs",
+    "vw",
+    "pq"
+   ],
+   "hi": [
+    "xy",
+    "rs",
+    "vw",
+    "pq"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "'likes' is common in first two sentences with code vw; 'games' common in first and third with xy; 'music' common in second and third with rs. Remaining code in third sentence, pq, is for hobby.",
+   "hi": "'likes' पहले दो वाक्यों में समान है, कोड vw; 'games' पहले और तीसरे में समान है, xy; 'music' दूसरे और तीसरे में समान है, rs। तीसरे वाक्य का शेष कोड pq hobby के लिए है।"
+  },
+  "sourceExam": "RRB JE CBT-1",
+  "sourceFile": "je2025Cbt1-2026-02-20Shift3Bilingual.json",
+  "difficulty": "easy",
   "id": 99,
   "shiftQuestionNo": 99
  },
