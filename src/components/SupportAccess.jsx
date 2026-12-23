@@ -174,8 +174,23 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
   const faqs = useMemo(() => {
     const base = [...(CONTEXT_FAQS[ctx.key] || []), ...cmsFaqs,
       ...HELP_TOPICS.map((t) => [t.label, t.answer])];
+    // Same question under two names (context FAQ vs Help topics) showed
+    // twice — "How much is Pass Pro?" + "Pass Pro price". Dedupe by topic,
+    // keeping the page-context wording first.
+    const topicKey = (q) => {
+      const s = q.toLowerCase();
+      if (/pass pro/.test(s) && /(price|much|cost|₹|rs)/.test(s)) return 'pass-price';
+      if (/free/.test(s)) return 'free';
+      if (/referral|points/.test(s)) return 'referral';
+      if (/refund/.test(s)) return 'refund';
+      if (/auto-debit/.test(s)) return 'auto-debit';
+      return s.replace(/[^a-z0-9]+/g, ' ').trim();
+    };
     const seen = new Set();
-    const unique = base.filter(([q]) => (seen.has(q) ? false : seen.add(q)));
+    const unique = base.filter(([q]) => {
+      const k = topicKey(q);
+      return seen.has(k) ? false : seen.add(k);
+    });
     const q = query.trim().toLowerCase();
     return q ? unique.filter(([a, b]) => `${a} ${b}`.toLowerCase().includes(q)) : unique.slice(0, 6);
   }, [ctx.key, cmsFaqs, query]);
@@ -225,7 +240,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Help and support"
-        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center gap-1.5 rounded-full text-white text-sm font-extrabold pl-3 pr-4 py-2.5 shadow-[0_10px_28px_rgba(14,124,134,0.45)] cursor-pointer bottom-[calc(var(--rp-ai-bottom)+64px)] md:bottom-[84px]"
+        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center gap-1.5 rounded-full text-white rp-keep-white text-sm font-extrabold pl-3 pr-4 py-2.5 shadow-[0_10px_28px_rgba(14,124,134,0.45)] cursor-pointer bottom-[calc(var(--rp-ai-bottom)+64px)] md:bottom-[84px]"
         style={{ background: TEAL }}
       >
         <CircleHelp className="w-5 h-5" /> Help
@@ -233,8 +248,8 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
 
       {open && (
         <div className="fixed inset-0 z-[80] print:hidden" role="dialog" aria-modal="true" aria-label="Help and support">
-          <button type="button" aria-label="Close help" onClick={close} className="absolute inset-0 bg-[#0B2A4A]/50 cursor-pointer" />
-          <div className="absolute inset-x-0 bottom-0 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[430px] max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl">
+          <button type="button" aria-label="Close help" onClick={close} className="absolute inset-0 bg-[#0B2A4A]/35 cursor-pointer" />
+          <div className="absolute inset-x-0 bottom-0 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-[min(560px,94vw)] max-h-[88dvh] sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl">
             <div className="sticky top-0 bg-white px-5 pt-4 pb-3 border-b border-[#E4EDF5] z-10">
               <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#D7E3EE] sm:hidden" />
               <div className="flex items-center justify-between gap-3">
@@ -262,7 +277,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                   <div className="mt-5 flex justify-center gap-2.5">
                     {user && created && (
                       <button type="button" onClick={() => { close(); onNavigateRoute?.('support'); }}
-                        className="rounded-xl text-white text-sm font-extrabold px-4 py-2.5 cursor-pointer" style={{ background: NAVY }}>View my tickets</button>
+                        className="rounded-xl text-white rp-keep-white text-sm font-extrabold px-4 py-2.5 cursor-pointer" style={{ background: NAVY }}>View my tickets</button>
                     )}
                     <button type="button" onClick={close} className="rounded-xl border border-[#D7E3EE] text-sm font-extrabold px-4 py-2.5 cursor-pointer" style={{ color: NAVY }}>Done</button>
                   </div>
@@ -308,7 +323,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                     ))}
                   </div>
                   <button type="button" onClick={() => setView('ticket')}
-                    className="mt-4 w-full rounded-xl text-white text-sm font-extrabold py-3 cursor-pointer" style={{ background: NAVY }}>
+                    className="mt-4 w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 cursor-pointer" style={{ background: NAVY }}>
                     Still need help? Talk to Support
                   </button>
                   <div className="mt-3 grid grid-cols-2 gap-2.5">
@@ -348,7 +363,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                   <p className="text-[11.5px] text-[#8AA0B4]">Never attach a card photo, UPI PIN or OTP.</p>
                   {state === 'error' && <p className="text-sm font-semibold text-[#B3261E]">Ticket could not be sent. Please try again, or email support@railwayprep.com.</p>}
                   <button type="submit" disabled={state === 'sending'}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl text-white text-sm font-extrabold py-3 disabled:opacity-60 cursor-pointer" style={{ background: NAVY }}>
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-60 cursor-pointer" style={{ background: NAVY }}>
                     <Send className="w-4 h-4" /> {state === 'sending' ? 'Sending…' : 'Send to Support'}
                   </button>
                 </form>
@@ -368,7 +383,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                     placeholder="Your suggestion (optional) — what should we improve?" className={inputCls} />
                   {state === 'error' && <p className="text-sm font-semibold text-[#B3261E]">Feedback could not be sent. Please log in and try again.</p>}
                   <button type="submit" disabled={!fbRating || state === 'sending'}
-                    className="w-full rounded-xl text-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer" style={{ background: NAVY }}>
+                    className="w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer" style={{ background: NAVY }}>
                     {state === 'sending' ? 'Sending…' : 'Send feedback'}
                   </button>
                 </form>
@@ -409,7 +424,7 @@ export function CheckoutHelpCard({ onNavigateRoute, onClose, isPage = false }) {
         </p>
       )}
       <button type="button" onClick={go}
-        className="mt-3 w-full rounded-xl text-white text-sm font-extrabold py-2.5 cursor-pointer" style={{ background: NAVY }}>
+        className="mt-3 w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-2.5 cursor-pointer" style={{ background: NAVY }}>
         Talk to Support
       </button>
       <p className="mt-2 text-center text-[11.5px] font-semibold text-[#5B7288] dark:text-[#9FB8CF]">
@@ -475,7 +490,7 @@ export function ResultFeedbackCard({ user = null, testTitle = '' }) {
       <div className="mt-3">{shot.field}</div>
       {state === 'error' && <p className="mt-2 text-sm font-semibold text-[#B3261E]">Feedback could not be sent. Please log in and try again, or use Help.</p>}
       <button type="submit" disabled={!rating || state === 'sending'}
-        className="mt-3.5 w-full rounded-xl text-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer" style={{ background: NAVY }}>
+        className="mt-3.5 w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer" style={{ background: NAVY }}>
         {state === 'sending' ? 'Sending…' : 'Submit Feedback'}
       </button>
     </form>
