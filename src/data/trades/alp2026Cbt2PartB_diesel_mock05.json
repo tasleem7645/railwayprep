@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Manifold absolute pressure (MAP) sensor measures:",
+   "hi": "मैनिफोल्ड एब्सोल्यूट प्रेशर (MAP) सेंसर क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "Oil gallery pressure",
+    "Intake manifold pressure including boost",
+    "Tyre pressure",
+    "Fuel rail pressure"
+   ],
+   "hi": [
+    "ऑयल गैलरी दाब",
+    "बूस्ट सहित इंटेक मैनिफोल्ड दाब",
+    "टायर दाब",
+    "फ्यूल रेल दाब"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "MAP reads absolute intake pressure for air charge/boost diagnosis. Rail, oil and tyre pressures have dedicated sensors/gauges.",
+   "hi": "MAP वायु चार्ज/बूस्ट निदान हेतु परम इंटेक दाब पढ़ता है। रेल, तेल व टायर दाब के समर्पित सेंसर/गेज हैं।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "If engine speed doubles and torque stays same, power:",
+   "hi": "इंजन गति दोगुनी व टॉर्क समान रहे तो शक्ति:"
+  },
+  "options": {
+   "en": [
+    "Doubles",
+    "Halves",
+    "Stays same",
+    "Quadruples"
+   ],
+   "hi": [
+    "दोगुनी होती है",
+    "आधी होती है",
+    "समान रहती है",
+    "चार गुनी होती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "P=2πNT/60, proportional to speed at constant torque, so doubling N doubles P.",
+   "hi": "P=2πNT/60, स्थिर टॉर्क पर गति समानुपाती, इसलिए N दोगुना तो P दोगुना।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Ratio 3:4 expressed as percentage of first to second:",
+   "hi": "अनुपात 3:4 को पहले का दूसरे के प्रतिशत रूप में:"
+  },
+  "options": {
+   "en": [
+    "43%",
+    "34%",
+    "133%",
+    "75%"
+   ],
+   "hi": [
+    "43%",
+    "34%",
+    "133%",
+    "75%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Write the formula with units, substitute the given values, and check decimal/unit conversion before selecting.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "3/4×100=75%. 4/3×100≈133% is inverse comparison.",
+   "hi": "3/4×100=75%। 4/3×100≈133% उल्टी तुलना है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Piston material commonly aluminium alloy because it is:",
+   "hi": "पिस्टन सामग्री सामान्यतः एल्युमिनियम मिश्र धातु क्यों होती है?"
+  },
+  "options": {
+   "en": [
+    "Light and conducts heat well",
+    "Magnetic",
+    "Non-conductor of heat",
+    "Heaviest metal"
+   ],
+   "hi": [
+    "हल्की व ऊष्मा अच्छी चालित करती है",
+    "चुंबकीय",
+    "ऊष्मा कुचालक",
+    "सबसे भारी धातु"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Aluminium alloy reduces reciprocating mass and transfers heat to rings/wall. Steel pistons are used in some heavy-duty designs.",
+   "hi": "एल्युमिनियम मिश्र धातु प्रत्यागामी द्रव्यमान घटाकर ऊष्मा रिंग/दीवार तक भेजती है। कुछ भारी डिज़ाइन में इस्पात पिस्टन उपयोग होते हैं।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Compression test should be done with engine:",
+   "hi": "संपीडन परीक्षण इंजन किस अवस्था में करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Warm, fuel disabled, throttle/air unrestricted as applicable, good cranking speed",
+    "Cold with fuel injecting",
+    "Battery disconnected",
+    "Running at full load"
+   ],
+   "hi": [
+    "गर्म, ईंधन अक्षम, लागू अनुसार थ्रॉटल/हवा अनियंत्रित, अच्छी क्रैंकिंग गति",
+    "ईंधन इंजेक्ट होते ठंडा",
+    "बैटरी अलग",
+    "पूर्ण भार चलता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Warm engine and consistent cranking give comparable readings; disabling fuel prevents starting/washing cylinders.",
+   "hi": "गर्म इंजन व समान क्रैंकिंग तुलनीय रीडिंग देते हैं; ईंधन अक्षम करना स्टार्ट/सिलेंडर धुलना रोकता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Oil filter micron rating smaller number means:",
+   "hi": "ऑयल फिल्टर माइक्रोन रेटिंग छोटी संख्या अर्थात:"
+  },
+  "options": {
+   "en": [
+    "Finer filtration (smaller particles captured)",
+    "Larger filter can only",
+    "Higher oil viscosity",
+    "Coarser filtration"
+   ],
+   "hi": [
+    "बारीक फिल्टरेशन (छोटे कण पकड़े जाते हैं)",
+    "केवल बड़ा फिल्टर कैन",
+    "अधिक तेल श्यानता",
+    "मोटा फिल्टरेशन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Micron rating indicates particle size captured; lower micron is finer, balanced against flow restriction/bypass.",
+   "hi": "माइक्रोन रेटिंग पकड़े कण आकार दर्शाती है; कम माइक्रोन बारीक है, प्रवाह रुकावट/बायपास संतुलन सहित।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Soldering is suitable for:",
+   "hi": "सोल्डरिंग किसलिए उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Heavy structural steel joints",
+    "Cylinder liner fitting",
+    "Crankshaft repair",
+    "Electrical joints and light sheet sealing"
+   ],
+   "hi": [
+    "भारी संरचनात्मक इस्पात जोड़",
+    "सिलेंडर लाइनर लगाना",
+    "क्रैंकशाफ्ट मरम्मत",
+    "विद्युत जोड़ व हल्की शीट सील"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Low-melting solder gives conductive/leak-tight light joints, not structural strength for crank/liner/heavy steel.",
+   "hi": "कम पिघलने वाला सोल्डर चालक/रिसाव-रहित हल्के जोड़ देता है, क्रैंक/लाइनर/भारी इस्पात हेतु संरचनात्मक मजबूती नहीं।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "OBD-II diagnostic trouble code (DTC) helps technician to:",
+   "hi": "OBD-II डायग्नोस्टिक ट्रबल कोड (DTC) तकनीशियन को किसमें मदद करता है?"
+  },
+  "options": {
+   "en": [
+    "Replace all parts blindly",
+    "Set valve clearance",
+    "Measure bore diameter",
+    "Identify system/circuit where fault detected for further testing"
+   ],
+   "hi": [
+    "अंधाधुंध सभी भाग बदलना",
+    "वाल्व क्लीयरेंस सेट करना",
+    "बोर व्यास मापना",
+    "आगे परीक्षण हेतु दोष पता प्रणाली/परिपथ पहचानना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "DTC points to monitored fault area; freeze-frame/live data and tests confirm cause before replacing parts.",
+   "hi": "DTC निगरानी दोष क्षेत्र बताता है; फ्रीज़-फ्रेम/लाइव डेटा व परीक्षण भाग बदलने से पहले कारण पुष्ट करते हैं।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Lathe chuck with independent jaws is suitable for:",
+   "hi": "स्वतंत्र जबड़ों वाला लेथ चक किसलिए उपयुक्त है?"
+  },
+  "options": {
+   "en": [
+    "Grinding valves",
+    "Holding irregular / eccentric workpiece and centring accurately",
+    "Drilling fuel holes",
+    "Only perfectly round bar quickly"
+   ],
+   "hi": [
+    "वाल्व ग्राइंड करना",
+    "अनियमित / उत्केंद्र वर्कपीस पकड़ना व सटीक केंद्रित करना",
+    "ईंधन छेद ड्रिल करना",
+    "केवल पूर्ण गोल छड़ शीघ्र"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Four-jaw independent chuck adjusts each jaw for irregular shapes/precise centring. Three-jaw self-centring suits round stock quickly.",
+   "hi": "चार-जबड़ा स्वतंत्र चक अनियमित आकार/सटीक केंद्रण हेतु प्रत्येक जबड़ा समायोजित करता है। तीन-जबड़ा स्व-केंद्रण गोल स्टॉक शीघ्र हेतु उपयुक्त है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Simple machine velocity ratio 5 and mechanical advantage 4 gives efficiency:",
+   "hi": "सरल मशीन वेग अनुपात 5 व यांत्रिक लाभ 4 हो तो दक्षता:"
+  },
+  "options": {
+   "en": [
+    "80%",
+    "45%",
+    "20%",
+    "125%"
+   ],
+   "hi": [
+    "80%",
+    "45%",
+    "20%",
+    "125%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Write the formula with units, substitute the given values, and check decimal/unit conversion before selecting.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "Efficiency = MA/VR×100 =4/5×100=80%. Inverse exceeds 100% for passive machine.",
+   "hi": "दक्षता = MA/VR×100 =4/5×100=80%। उल्टा निष्क्रिय मशीन हेतु 100% से अधिक है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Valve rotator helps to:",
+   "hi": "वाल्व रोटेटर किसमें मदद करता है?"
+  },
+  "options": {
+   "en": [
+    "Open valve fully",
+    "Pump oil",
+    "Drive camshaft",
+    "Rotate valve slightly for even seat wear/temperature"
+   ],
+   "hi": [
+    "वाल्व पूरी तरह खोलना",
+    "तेल पंप करना",
+    "कैमशाफ्ट चलाना",
+    "समान सीट घिसाव/तापमान हेतु वाल्व हल्का घुमाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Slight rotation distributes heat/wear and cleans seat deposits. Cam opens valve; oil pump is separate drive.",
+   "hi": "हल्का घूर्णन ऊष्मा/घिसाव फैलाकर सीट जमाव साफ करता है। कैम वाल्व खोलता है; ऑयल पंप अलग ड्राइव है।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Brake drum out-of-round may cause:",
+   "hi": "ब्रेक ड्रम अंडाकार होने से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Clutch slip",
+    "Higher engine power",
+    "Pedal pulsation and uneven braking",
+    "Better braking"
+   ],
+   "hi": [
+    "क्लच स्लिप",
+    "अधिक इंजन शक्ति",
+    "पेडल स्पंदन व असमान ब्रेकिंग",
+    "बेहतर ब्रेकिंग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Out-of-round drum varies shoe contact each revolution, pulsing pedal. It cannot improve braking/power or slip clutch.",
+   "hi": "अंडाकार ड्रम प्रति चक्कर शू संपर्क बदलकर पेडल स्पंदित करता है। यह ब्रेकिंग/शक्ति नहीं सुधार सकता न क्लच स्लिप करता है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Centre drill is used before turning between centres to make:",
+   "hi": "केंद्रों के बीच टर्निंग से पहले सेंटर ड्रिल किसलिए उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Centre hole for lathe centre support",
+    "Thread in hole",
+    "Square recess",
+    "Oil groove"
+   ],
+   "hi": [
+    "लेथ सेंटर सहारा हेतु केंद्र छेद",
+    "छेद में थ्रेड",
+    "वर्ग रिसेस",
+    "तेल खाँचा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Centre drill creates conical seat locating workpiece on lathe centres. Tap, broach and groove tools do other work.",
+   "hi": "सेंटर ड्रिल वर्कपीस को लेथ सेंटर पर स्थित करने हेतु शंक्वाकार सीट बनाता है। टैप, ब्रोच व खाँचा उपकरण अन्य कार्य करते हैं।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Fuel temperature sensor in CRDI helps ECU correct:",
+   "hi": "CRDI में ईंधन तापमान सेंसर ECU को क्या ठीक करने में मदद करता है?"
+  },
+  "options": {
+   "en": [
+    "Valve clearance",
+    "Brake pressure",
+    "Fuel density/quantity calculation",
+    "Tyre pressure"
+   ],
+   "hi": [
+    "वाल्व क्लीयरेंस",
+    "ब्रेक दाब",
+    "ईंधन घनत्व/मात्रा गणना",
+    "टायर दाब"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "Fuel density/viscosity vary with temperature; ECU compensates injected mass. Valve/brake/tyre are separate.",
+   "hi": "ईंधन घनत्व/श्यानता तापमान से बदलते हैं; ECU इंजेक्ट द्रव्यमान क्षतिपूर्ति करता है। वाल्व/ब्रेक/टायर अलग हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Gas welding flame neutral is recognised by:",
+   "hi": "गैस वेल्डिंग न्यूट्रल फ्लेम कैसे पहचानी जाती है?"
+  },
+  "options": {
+   "en": [
+    "Short pointed hissing cone",
+    "Well-defined inner cone, neither excess acetylene feather nor sharp oxidising cone",
+    "Long feathery intermediate cone",
+    "No inner cone"
+   ],
+   "hi": [
+    "छोटा नुकीला हिसिंग शंकु",
+    "सुपरिभाषित आंतरिक शंकु, न अधिक एसिटिलीन पंख न तेज ऑक्सीकरण शंकु",
+    "लंबा पंखदार मध्यवर्ती शंकु",
+    "कोई आंतरिक शंकु नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Neutral flame balances oxygen/acetylene with clear inner cone. Feather indicates carburising, sharp/hissing oxidising flame.",
+   "hi": "न्यूट्रल फ्लेम स्पष्ट आंतरिक शंकु सहित ऑक्सीजन/एसिटिलीन संतुलित करती है। पंख कार्बुराइज़िंग, तेज/हिसिंग ऑक्सीकरण फ्लेम दर्शाता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Brake power from torque 300 Nm at 2000 rpm approx.:",
+   "hi": "2000 rpm पर टॉर्क 300 Nm से ब्रेक पावर लगभग:"
+  },
+  "options": {
+   "en": [
+    "62.8 kW",
+    "6.28 kW",
+    "31.4 kW",
+    "125.6 kW"
+   ],
+   "hi": [
+    "62.8 kW",
+    "6.28 kW",
+    "31.4 kW",
+    "125.6 kW"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Write the formula with units, substitute the given values, and check decimal/unit conversion before selecting.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "P=2πNT/60=2π×2000×300/60≈62,832 W=62.8 kW.",
+   "hi": "P=2πNT/60=2π×2000×300/60≈62,832 W=62.8 kW।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Bearing material Babbitt (white metal) is valued for:",
+   "hi": "बेयरिंग सामग्री बैबिट (व्हाइट मेटल) किसलिए मूल्यवान है?"
+  },
+  "options": {
+   "en": [
+    "Electrical conductivity",
+    "Embeddability and conformability with steel journal",
+    "Magnetic property",
+    "Highest hardness like tool steel"
+   ],
+   "hi": [
+    "विद्युत चालकता",
+    "इस्पात जर्नल सहित एम्बेडेबिलिटी व अनुरूपता",
+    "चुंबकीय गुण",
+    "टूल स्टील जैसी उच्चतम कठोरता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Soft Babbitt embeds small debris and conforms to journal, protecting shaft. It is not hard tool steel or chosen for conductivity/magnetism.",
+   "hi": "नरम बैबिट छोटे मलबे धँसाकर जर्नल अनुरूप होकर शाफ्ट बचाता है। यह कठोर टूल स्टील नहीं न चालकता/चुंबकत्व हेतु चुना जाता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Engine torque is maximum usually at:",
+   "hi": "इंजन टॉर्क सामान्यतः अधिकतम कब होता है?"
+  },
+  "options": {
+   "en": [
+    "Maximum rpm always",
+    "Cranking speed only",
+    "Mid-range speed where volumetric efficiency is best",
+    "Zero rpm"
+   ],
+   "hi": [
+    "हमेशा अधिकतम rpm",
+    "केवल क्रैंकिंग गति",
+    "मध्य-श्रेणी गति जहाँ वॉल्यूमेट्रिक दक्षता सर्वोत्तम हो",
+    "शून्य rpm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Breathing/friction balance gives peak torque in mid-range; power may keep rising with rpm after torque falls.",
+   "hi": "श्वसन/घर्षण संतुलन मध्य-श्रेणी में शीर्ष टॉर्क देता है; टॉर्क घटने बाद शक्ति rpm साथ बढ़ सकती है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Friction power equals:",
+   "hi": "घर्षण शक्ति बराबर है:"
+  },
+  "options": {
+   "en": [
+    "Fuel heat minus exhaust heat only",
+    "Torque times radius",
+    "Indicated power minus brake power",
+    "Brake power minus indicated power"
+   ],
+   "hi": [
+    "केवल ईंधन ऊष्मा ऋण एग्जॉस्ट ऊष्मा",
+    "टॉर्क गुणा त्रिज्या",
+    "इंडिकेटेड पावर ऋण ब्रेक पावर",
+    "ब्रेक पावर ऋण इंडिकेटेड पावर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "IP is developed in cylinders, BP delivered at shaft; difference is friction/auxiliary losses.",
+   "hi": "IP सिलेंडरों में विकसित, BP शाफ्ट पर मिलती है; अंतर घर्षण/सहायक हानि है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Crankshaft torsional vibration damper is fitted to:",
+   "hi": "क्रैंकशाफ्ट टॉर्शनल वाइब्रेशन डैम्पर किसलिए लगाया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Drive alternator only",
+    "Increase fuel pressure",
+    "Reduce twisting vibration that can fatigue crankshaft",
+    "Seal front oil"
+   ],
+   "hi": [
+    "केवल ऑल्टरनेटर चलाना",
+    "ईंधन दाब बढ़ाना",
+    "क्रैंकशाफ्ट थका सकने वाला मरोड़ कंपन घटाना",
+    "अगला तेल सील करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Damper absorbs torsional oscillations from firing pulses. Fuel pressure, alternator drive and oil seal are separate, though pulley may be integrated.",
+   "hi": "डैम्पर फायरिंग स्पंदों से मरोड़ दोलन सोखता है। ईंधन दाब, ऑल्टरनेटर ड्राइव व तेल सील अलग हैं, यद्यपि पुली एकीकृत हो सकती है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Continuously variable transmission (CVT) uses:",
+   "hi": "कंटीन्यूअसली वैरिएबल ट्रांसमिशन (CVT) क्या उपयोग करता है?"
+  },
+  "options": {
+   "en": [
+    "Belt/chain between variable-diameter pulleys",
+    "Clutch plate only",
+    "Torque converter only",
+    "Fixed gears only"
+   ],
+   "hi": [
+    "परिवर्ती-व्यास पुलियों के बीच बेल्ट/चेन",
+    "केवल क्लच प्लेट",
+    "केवल टॉर्क कन्वर्टर",
+    "केवल स्थिर गियर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Pulley effective diameters change continuously, varying ratio without fixed steps. Some CVTs add torque converter/clutch for launch.",
+   "hi": "पुली प्रभावी व्यास निरंतर बदलकर बिना स्थिर चरण अनुपात बदलते हैं। कुछ CVT लॉन्च हेतु टॉर्क कन्वर्टर/क्लच जोड़ते हैं।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Main bearing clearance excessive may cause:",
+   "hi": "मेन बेयरिंग क्लीयरेंस अधिक होने से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Brake grabbing",
+    "Better fuel atomisation",
+    "Low oil pressure and knocking/rumble",
+    "Higher compression"
+   ],
+   "hi": [
+    "ब्रेक पकड़ना",
+    "बेहतर ईंधन परमाणुकरण",
+    "कम तेल दाब व नॉकिंग/गड़गड़ाहट",
+    "अधिक संपीडन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Excess clearance leaks oil pressure and allows journal hammering. Compression, spray and brakes are separate systems.",
+   "hi": "अधिक क्लीयरेंस तेल दाब रिसाकर जर्नल हथौड़ा मारने देता है। संपीडन, स्प्रे व ब्रेक अलग प्रणालियाँ हैं।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "AdBlue/DEF quality poor or empty in SCR vehicle may cause:",
+   "hi": "SCR वाहन में AdBlue/DEF गुणवत्ता खराब या खाली होने से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Better NOx reduction",
+    "Brake failure",
+    "Warning, torque derate / no-start inducement as per system",
+    "Higher compression"
+   ],
+   "hi": [
+    "बेहतर NOx कमी",
+    "ब्रेक विफलता",
+    "चेतावनी, टॉर्क डीरेट / प्रणाली अनुसार नो-स्टार्ट प्रेरण",
+    "अधिक संपीडन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "Emission inducement strategy limits operation until DEF refilled/quality restored. It does not improve NOx, compression or brakes.",
+   "hi": "उत्सर्जन प्रेरण रणनीति DEF भरने/गुणवत्ता बहाल होने तक संचालन सीमित करती है। यह NOx, संपीडन या ब्रेक नहीं सुधारती।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "LED lamp compared with incandescent bulb generally:",
+   "hi": "LED लैंप तापदीप्त बल्ब की तुलना में सामान्यतः:"
+  },
+  "options": {
+   "en": [
+    "Uses less power and lasts longer, polarity sensitive",
+    "Uses more power always",
+    "Produces fuel",
+    "Works equally both polarity always"
+   ],
+   "hi": [
+    "कम शक्ति उपयोग व लंबा जीवन, ध्रुवता संवेदी",
+    "हमेशा अधिक शक्ति उपयोग",
+    "ईंधन उत्पन्न करता है",
+    "हमेशा दोनों ध्रुवता समान कार्य"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "LEDs are efficient/long-lived but need correct polarity/driver. Incandescent bulbs are polarity-insensitive and less efficient.",
+   "hi": "LED दक्ष/दीर्घजीवी हैं परंतु सही ध्रुवता/ड्राइवर चाहिए। तापदीप्त बल्ब ध्रुवता-असंवेदी व कम दक्ष हैं।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Dual-mass flywheel purpose is to:",
+   "hi": "ड्यूल-मास फ्लाईव्हील का उद्देश्य है:"
+  },
+  "options": {
+   "en": [
+    "Drive water pump",
+    "Store fuel",
+    "Damp torsional vibration between engine and gearbox",
+    "Increase brake force"
+   ],
+   "hi": [
+    "वाटर पंप चलाना",
+    "ईंधन संचित करना",
+    "इंजन व गियरबॉक्स के बीच मरोड़ कंपन घटाना",
+    "ब्रेक बल बढ़ाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Two masses with springs absorb firing-pulse torsional vibration, improving refinement and gearbox protection.",
+   "hi": "स्प्रिंग सहित दो द्रव्यमान फायरिंग-स्पंद मरोड़ कंपन सोखकर परिष्करण व गियरबॉक्स सुरक्षा सुधारते हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Bevel protractor measures:",
+   "hi": "बेवेल प्रोट्रैक्टर क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "Thread pitch",
+    "Angles between surfaces",
+    "Hardness",
+    "Linear diameter"
+   ],
+   "hi": [
+    "थ्रेड पिच",
+    "सतहों के बीच कोण",
+    "कठोरता",
+    "रैखिक व्यास"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Adjustable blade/stock with graduated dial reads angular settings. Diameter, pitch and hardness use other gauges.",
+   "hi": "समायोज्य ब्लेड/स्टॉक अंशांकित डायल सहित कोणीय सेटिंग पढ़ता है। व्यास, पिच व कठोरता अन्य गेज उपयोग करते हैं।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Radiator fan shroud purpose is to:",
+   "hi": "रेडिएटर फैन श्राउड का उद्देश्य है:"
+  },
+  "options": {
+   "en": [
+    "Direct airflow through radiator core efficiently",
+    "Reduce exhaust noise",
+    "Filter engine oil",
+    "Store coolant"
+   ],
+   "hi": [
+    "वायु प्रवाह रेडिएटर कोर से दक्षतापूर्वक भेजना",
+    "एग्जॉस्ट शोर घटाना",
+    "इंजन तेल फिल्टर करना",
+    "कूलेंट संचित करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Shroud prevents air bypassing core and recirculating at fan tips, improving cooling at low speed.",
+   "hi": "श्राउड हवा को कोर बायपास व फैन सिरों पर पुनःपरिसंचरण से रोककर कम गति ठंडक सुधारता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Convert 100°C to kelvin:",
+   "hi": "100°C को केल्विन में बदलें:"
+  },
+  "options": {
+   "en": [
+    "100 K",
+    "373.15 K",
+    "273.15 K",
+    "212 K"
+   ],
+   "hi": [
+    "100 K",
+    "373.15 K",
+    "273.15 K",
+    "212 K"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Write the formula with units, substitute the given values, and check decimal/unit conversion before selecting.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "K = °C + 273.15, so 100°C = 373.15 K. 212 is Fahrenheit equivalent.",
+   "hi": "K = °C + 273.15, इसलिए 100°C = 373.15 K। 212 फारेनहाइट समतुल्य है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Hydraulic pressure intensifier / booster is used to:",
+   "hi": "हाइड्रॉलिक प्रेशर इंटेंसिफायर / बूस्टर किसलिए उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Increase pressure in part of circuit from lower supply pressure",
+    "Reduce oil level",
+    "Store diesel",
+    "Filter air"
+   ],
+   "hi": [
+    "कम आपूर्ति दाब से परिपथ भाग में दाब बढ़ाना",
+    "तेल स्तर घटाना",
+    "डीजल संचित करना",
+    "हवा फिल्टर करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Choose the safe/standard workshop practice or the hydraulic/pneumatic principle (flow path, pressure, medium) stated in the stem.",
+   "keyConcept": "Safety, Hydraulics & Pneumatics",
+   "en": "Different piston areas multiply pressure for clamp/high-force branch, with reduced flow. It does not filter/store/reduce level as purpose.",
+   "hi": "विभिन्न पिस्टन क्षेत्र क्लैंप/उच्च-बल शाखा हेतु दाब गुणा करते हैं, प्रवाह घटता है। उद्देश्य फिल्टर/भंडारण/स्तर घटाना नहीं है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Leak-down test helps locate compression loss by:",
+   "hi": "लीक-डाउन परीक्षण संपीडन हानि स्थान कैसे बताता है?"
+  },
+  "options": {
+   "en": [
+    "Timing ignition spark",
+    "Measuring tyre pressure",
+    "Checking fuel colour",
+    "Pressurising cylinder at TDC and listening/checking escape path"
+   ],
+   "hi": [
+    "इग्निशन स्पार्क टाइम करना",
+    "टायर दाब मापना",
+    "ईंधन रंग जाँचना",
+    "TDC पर सिलेंडर दाबयुक्त कर निकास मार्ग सुनना/जाँचना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Air escaping via intake, exhaust, crankcase or coolant reveals valve, ring or gasket leakage respectively.",
+   "hi": "इंटेक, एग्जॉस्ट, क्रैंककेस या कूलेंट से निकलती हवा क्रमशः वाल्व, रिंग या गैस्केट रिसाव बताती है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Warning sign colour generally is:",
+   "hi": "चेतावनी चिह्न रंग सामान्यतः क्या है?"
+  },
+  "options": {
+   "en": [
+    "Blue circle",
+    "Yellow/amber triangle with black symbol",
+    "Green rectangle",
+    "Red circle only"
+   ],
+   "hi": [
+    "नीला वृत्त",
+    "काले प्रतीक सहित पीला/एम्बर त्रिभुज",
+    "हरा आयत",
+    "केवल लाल वृत्त"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Choose the safe/standard workshop practice or the hydraulic/pneumatic principle (flow path, pressure, medium) stated in the stem.",
+   "keyConcept": "Safety, Hydraulics & Pneumatics",
+   "en": "Yellow triangle warns of hazard. Blue mandatory, green safe/emergency, red prohibition/fire equipment depending shape/context.",
+   "hi": "पीला त्रिभुज खतरे की चेतावनी देता है। नीला अनिवार्य, हरा सुरक्षित/आपात, लाल निषेध/अग्नि उपकरण आकार/संदर्भ अनुसार।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Hall effect sensor produces signal when:",
+   "hi": "हॉल इफेक्ट सेंसर संकेत कब उत्पन्न करता है?"
+  },
+  "options": {
+   "en": [
+    "Tyre rotates without magnet",
+    "Oil pressure falls only",
+    "Fuel level rises",
+    "Magnetic field changes near sensor (e.g. rotating target)"
+   ],
+   "hi": [
+    "बिना चुंबक टायर घूमे",
+    "केवल तेल दाब घटे",
+    "ईंधन स्तर बढ़े",
+    "सेंसर निकट चुंबकीय क्षेत्र बदले (जैसे घूमता लक्ष्य)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "Hall sensor detects magnetic target teeth/gaps for speed/position. Fuel/oil/tyre alone without magnetic target do not create Hall signal.",
+   "hi": "हॉल सेंसर गति/स्थिति हेतु चुंबकीय लक्ष्य दाँत/अंतर पता करता है। चुंबकीय लक्ष्य बिना ईंधन/तेल/टायर हॉल संकेत नहीं बनाते।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Air suspension uses:",
+   "hi": "एयर सस्पेंशन क्या उपयोग करता है?"
+  },
+  "options": {
+   "en": [
+    "Hydraulic brake fluid",
+    "Inflatable air bellows/springs with compressor and height control",
+    "Leaf springs only",
+    "Exhaust gas"
+   ],
+   "hi": [
+    "हाइड्रॉलिक ब्रेक द्रव",
+    "कंप्रेसर व ऊँचाई नियंत्रण सहित फुलाने योग्य एयर बेलो/स्प्रिंग",
+    "केवल लीफ स्प्रिंग",
+    "एग्जॉस्ट गैस"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Air springs support load and adjust ride height/level. Brake fluid/exhaust are not suspension springs.",
+   "hi": "एयर स्प्रिंग भार उठाकर राइड ऊँचाई/स्तर समायोजित करते हैं। ब्रेक द्रव/एग्जॉस्ट सस्पेंशन स्प्रिंग नहीं हैं।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Non-destructive test dye penetrant detects:",
+   "hi": "अविनाशकारी डाई पेनेट्रेंट परीक्षण क्या पता करता है?"
+  },
+  "options": {
+   "en": [
+    "Hardness value",
+    "Internal voids deep inside",
+    "Surface-breaking cracks",
+    "Chemical composition"
+   ],
+   "hi": [
+    "कठोरता मान",
+    "गहराई में आंतरिक रिक्तियाँ",
+    "सतह-भेदी दरारें",
+    "रासायनिक संरचना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Dye enters surface openings and developer draws it out. Internal flaws need ultrasonic/radiography; composition/hardness other tests.",
+   "hi": "डाई सतह खुलाव में जाकर डेवलपर द्वारा बाहर आती है। आंतरिक दोष हेतु अल्ट्रासोनिक/रेडियोग्राफी; संरचना/कठोरता अन्य परीक्षण हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Oil pressure switch for warning lamp closes/opens based on:",
+   "hi": "चेतावनी लैंप हेतु ऑयल प्रेशर स्विच किस आधार पर बंद/खुलता है?"
+  },
+  "options": {
+   "en": [
+    "Battery voltage only",
+    "Coolant level",
+    "Fuel pressure",
+    "Oil gallery pressure threshold"
+   ],
+   "hi": [
+    "केवल बैटरी वोल्टेज",
+    "कूलेंट स्तर",
+    "ईंधन दाब",
+    "ऑयल गैलरी दाब सीमा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Switch contacts change state below set oil pressure to light warning lamp. Level/fuel/voltage sensors are separate.",
+   "hi": "स्विच संपर्क निर्धारित तेल दाब से नीचे अवस्था बदलकर चेतावनी लैंप जलाते हैं। स्तर/ईंधन/वोल्टेज सेंसर अलग हैं।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Electronic stability control (ESC) can:",
+   "hi": "इलेक्ट्रॉनिक स्टेबिलिटी कंट्रोल (ESC) क्या कर सकता है?"
+  },
+  "options": {
+   "en": [
+    "Brake individual wheels and reduce engine torque to correct skid",
+    "Change gear oil",
+    "Align wheels mechanically",
+    "Increase tyre pressure automatically"
+   ],
+   "hi": [
+    "फिसलन ठीक करने हेतु व्यक्तिगत पहिये ब्रेक व इंजन टॉर्क घटाना",
+    "गियर तेल बदलना",
+    "पहिये यांत्रिक संरेखित करना",
+    "स्वतः टायर दाब बढ़ाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Yaw/steering/wheel sensors detect skid; ESC brakes selected wheels and may cut torque. It cannot inflate tyres, change oil or align suspension.",
+   "hi": "यॉ/स्टीयरिंग/व्हील सेंसर फिसलन पता करते हैं; ESC चयनित पहिये ब्रेक व टॉर्क घटा सकता है। यह टायर हवा, तेल बदलाव या सस्पेंशन संरेखण नहीं कर सकता।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Hot work permit is required for:",
+   "hi": "हॉट वर्क परमिट किसलिए आवश्यक है?"
+  },
+  "options": {
+   "en": [
+    "Checking tyre pressure",
+    "Welding/grinding near flammable materials",
+    "Changing air filter",
+    "Washing vehicle"
+   ],
+   "hi": [
+    "टायर दाब जाँचना",
+    "ज्वलनशील सामग्री निकट वेल्डिंग/ग्राइंडिंग",
+    "एयर फिल्टर बदलना",
+    "वाहन धोना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Choose the safe/standard workshop practice or the hydraulic/pneumatic principle (flow path, pressure, medium) stated in the stem.",
+   "keyConcept": "Safety, Hydraulics & Pneumatics",
+   "en": "Permit ensures fire watch, removal/isolation of combustibles and extinguisher readiness for spark-producing work.",
+   "hi": "परमिट चिंगारी कार्य हेतु फायर वॉच, ज्वलनशील हटाना/अलग करना व अग्निशामक तैयारी सुनिश्चित करता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Inside micrometer / bore gauge measures:",
+   "hi": "इनसाइड माइक्रोमीटर / बोर गेज क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "External thickness",
+    "Angle",
+    "Surface roughness",
+    "Internal diameter"
+   ],
+   "hi": [
+    "बाहरी मोटाई",
+    "कोण",
+    "सतह खुरदरापन",
+    "आंतरिक व्यास"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Inside instruments expand/contact bore walls to determine internal size. Angle/roughness need protractor/profilometer or comparators.",
+   "hi": "आंतरिक यंत्र बोर दीवारों से संपर्क कर आंतरिक आकार बताते हैं। कोण/खुरदरापन हेतु प्रोट्रैक्टर/प्रोफिलोमीटर या तुलनित्र चाहिए।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Diesel particulate filter regeneration burns soot at approx.:",
+   "hi": "डीजल पार्टिकुलेट फिल्टर रीजेनरेशन कालिख लगभग किस तापमान पर जलाता है?"
+  },
+  "options": {
+   "en": [
+    "550–650°C exhaust temperature",
+    "100°C",
+    "1000–1200°C always",
+    "Room temperature"
+   ],
+   "hi": [
+    "550–650°C एग्जॉस्ट तापमान",
+    "100°C",
+    "हमेशा 1000–1200°C",
+    "कमरे का तापमान"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "Active regeneration raises exhaust to about 550–650°C to oxidise soot safely. 100°C too low; excessive temperature damages filter.",
+   "hi": "सक्रिय रीजेनरेशन एग्जॉस्ट लगभग 550–650°C बढ़ाकर कालिख सुरक्षित ऑक्सीकृत करता है। 100°C बहुत कम; अत्यधिक तापमान फिल्टर खराब करता है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Lambda/oxygen sensor in exhaust helps control:",
+   "hi": "एग्जॉस्ट में लैम्ब्डा/ऑक्सीजन सेंसर क्या नियंत्रित करने में मदद करता है?"
+  },
+  "options": {
+   "en": [
+    "Valve timing mechanically",
+    "Steering angle",
+    "Oil pressure",
+    "Air-fuel ratio / aftertreatment operation"
+   ],
+   "hi": [
+    "यांत्रिक वाल्व टाइमिंग",
+    "स्टीयरिंग कोण",
+    "तेल दाब",
+    "वायु-ईंधन अनुपात / आफ्टरट्रीटमेंट संचालन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "Exhaust oxygen indicates mixture/aftertreatment state for ECU correction. Oil, valve mechanism and steering are separate.",
+   "hi": "एग्जॉस्ट ऑक्सीजन ECU सुधार हेतु मिश्रण/आफ्टरट्रीटमेंट अवस्था बताती है। तेल, वाल्व तंत्र व स्टीयरिंग अलग हैं।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Two-stroke diesel large marine engine scavenging commonly uses:",
+   "hi": "बड़े समुद्री दो-स्ट्रोक डीजल इंजन स्कैवेंजिंग सामान्यतः क्या उपयोग करती है?"
+  },
+  "options": {
+   "en": [
+    "Spark plug",
+    "Carburettor venturi",
+    "No air supply",
+    "Uniflow scavenging with exhaust valve(s) in head"
+   ],
+   "hi": [
+    "स्पार्क प्लग",
+    "कार्बुरेटर वेंचुरी",
+    "कोई वायु आपूर्ति नहीं",
+    "हेड में एग्जॉस्ट वाल्व सहित यूनिफ्लो स्कैवेंजिंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Uniflow design admits air through liner ports and exhausts through head valve, giving efficient scavenging. Petrol devices are absent.",
+   "hi": "यूनिफ्लो डिज़ाइन लाइनर पोर्ट से हवा लेकर हेड वाल्व से एग्जॉस्ट करता है, दक्ष स्कैवेंजिंग देता है। पेट्रोल उपकरण नहीं होते।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Fuse rating selection should be:",
+   "hi": "फ्यूज रेटिंग चयन कैसा होना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "As specified for circuit wire/load, not higher arbitrarily",
+    "Highest available always",
+    "Without rating",
+    "Lower than normal load always"
+   ],
+   "hi": [
+    "परिपथ तार/भार हेतु निर्दिष्ट, मनमाने अधिक नहीं",
+    "हमेशा उपलब्ध उच्चतम",
+    "बिना रेटिंग",
+    "हमेशा सामान्य भार से कम"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "Oversize fuse fails to protect wiring; undersize blows in normal use. Specified rating protects wire while carrying load.",
+   "hi": "बड़ा फ्यूज वायरिंग नहीं बचाता; छोटा सामान्य उपयोग में उड़ता है। निर्दिष्ट रेटिंग भार उठाते तार बचाती है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Pilot injection in CRDI is small injection before main to:",
+   "hi": "CRDI में पायलट इंजेक्शन मुख्य से पहले छोटा इंजेक्शन किसलिए है?"
+  },
+  "options": {
+   "en": [
+    "Cool exhaust only",
+    "Reduce combustion noise and pressure rise rate",
+    "Increase smoke",
+    "Lubricate turbo"
+   ],
+   "hi": [
+    "केवल एग्जॉस्ट ठंडा करना",
+    "दहन शोर व दाब वृद्धि दर घटाना",
+    "धुआँ बढ़ाना",
+    "टर्बो स्नेहन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "Pilot burn raises temperature/pressure gradually, shortening main delay and softening combustion. It does not aim to smoke/cool/lubricate.",
+   "hi": "पायलट दहन तापमान/दाब धीरे बढ़ाकर मुख्य विलंब घटाता व दहन नरम करता है। उद्देश्य धुआँ/ठंडक/स्नेहन नहीं है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Geometric tolerance symbol ⏤ (straightness) controls:",
+   "hi": "ज्यामितीय टॉलरेंस प्रतीक ⏤ (सीधापन) क्या नियंत्रित करता है?"
+  },
+  "options": {
+   "en": [
+    "Position",
+    "Parallelism",
+    "Deviation of line/surface from straight",
+    "Roundness"
+   ],
+   "hi": [
+    "स्थिति",
+    "समांतरता",
+    "रेखा/सतह का सीधे से विचलन",
+    "गोलाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply projection, line, scale and dimensioning conventions of engineering drawing to the view/symbol described.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Straightness tolerance limits how straight a line element/axis must be. Circle is roundness, // parallelism, ⌖ position.",
+   "hi": "सीधापन टॉलरेंस रेखा तत्व/अक्ष कितना सीधा होना चाहिए सीमित करता है। वृत्त गोलाई, // समांतरता, ⌖ स्थिति है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Four-wheel drive transfer case provides:",
+   "hi": "फोर-व्हील ड्राइव ट्रांसफर केस क्या देता है?"
+  },
+  "options": {
+   "en": [
+    "Fuel injection timing",
+    "Drive distribution to front and rear axles, often low range",
+    "Brake pressure",
+    "Steering angle"
+   ],
+   "hi": [
+    "ईंधन इंजेक्शन टाइमिंग",
+    "अगले व पिछले एक्सल तक ड्राइव वितरण, अक्सर लो रेंज",
+    "ब्रेक दाब",
+    "स्टीयरिंग कोण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Transfer case splits drive front/rear and may add reduction gearing. Injection, brake and steering are separate systems.",
+   "hi": "ट्रांसफर केस ड्राइव आगे/पीछे बाँटकर रिडक्शन गियरिंग जोड़ सकता है। इंजेक्शन, ब्रेक व स्टीयरिंग अलग प्रणालियाँ हैं।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Confined space entry in workshop/tank requires:",
+   "hi": "वर्कशॉप/टैंक में सीमित स्थान प्रवेश हेतु क्या चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Closing all vents",
+    "Only torch light",
+    "Permit, ventilation, gas testing and attendant/rescue plan",
+    "Working alone secretly"
+   ],
+   "hi": [
+    "सभी वेंट बंद करना",
+    "केवल टॉर्च लाइट",
+    "परमिट, वेंटिलेशन, गैस परीक्षण व परिचारक/बचाव योजना",
+    "गुप्त अकेले काम करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Choose the safe/standard workshop practice or the hydraulic/pneumatic principle (flow path, pressure, medium) stated in the stem.",
+   "keyConcept": "Safety, Hydraulics & Pneumatics",
+   "en": "Oxygen deficiency/toxic gas risk requires controlled entry procedure. Torch alone, sealed vents or lone secret work are dangerous.",
+   "hi": "ऑक्सीजन कमी/विषैली गैस जोखिम नियंत्रित प्रवेश प्रक्रिया माँगता है। केवल टॉर्च, बंद वेंट या अकेला गुप्त काम खतरनाक हैं।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Pneumatic pressure regulator maintains:",
+   "hi": "न्यूमैटिक प्रेशर रेगुलेटर क्या बनाए रखता है?"
+  },
+  "options": {
+   "en": [
+    "Oil viscosity",
+    "Fuel injection timing",
+    "Set downstream air pressure despite supply variation",
+    "Water temperature"
+   ],
+   "hi": [
+    "तेल श्यानता",
+    "ईंधन इंजेक्शन टाइमिंग",
+    "आपूर्ति परिवर्तन बावजूद निर्धारित डाउनस्ट्रीम वायु दाब",
+    "जल तापमान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Choose the safe/standard workshop practice or the hydraulic/pneumatic principle (flow path, pressure, medium) stated in the stem.",
+   "keyConcept": "Safety, Hydraulics & Pneumatics",
+   "en": "Regulator throttles/relieves to hold outlet pressure for tools/actuators. Viscosity, injection and temperature are other controls.",
+   "hi": "रेगुलेटर उपकरण/एक्ट्यूएटर हेतु आउटलेट दाब रखने को थ्रॉटल/रिलीफ करता है। श्यानता, इंजेक्शन व तापमान अन्य नियंत्रण हैं।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Mass air flow (MAF) sensor measures:",
+   "hi": "मास एयर फ्लो (MAF) सेंसर क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "Exhaust soot mass directly",
+    "Oil mass in sump",
+    "Mass of intake air entering engine",
+    "Fuel mass in tank"
+   ],
+   "hi": [
+    "सीधे एग्जॉस्ट कालिख द्रव्यमान",
+    "संप में तेल द्रव्यमान",
+    "इंजन में जाती इंटेक हवा का द्रव्यमान",
+    "टैंक में ईंधन द्रव्यमान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "MAF informs ECU air charge for fuel/EGR/boost control. Tank, soot and oil quantities use other sensors/models.",
+   "hi": "MAF ECU को ईंधन/EGR/बूस्ट नियंत्रण हेतु वायु चार्ज बताता है। टैंक, कालिख व तेल मात्रा अन्य सेंसर/मॉडल उपयोग करते हैं।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Post injection in diesel aftertreatment may be used to:",
+   "hi": "डीजल आफ्टरट्रीटमेंट में पोस्ट इंजेक्शन किसलिए उपयोग हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Increase engine torque mainly",
+    "Charge battery",
+    "Cool cylinder",
+    "Raise exhaust temperature for DPF regeneration"
+   ],
+   "hi": [
+    "मुख्यतः इंजन टॉर्क बढ़ाना",
+    "बैटरी चार्ज करना",
+    "सिलेंडर ठंडा करना",
+    "DPF रीजेनरेशन हेतु एग्जॉस्ट तापमान बढ़ाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "Late fuel oxidises in DOC/exhaust, heating DPF to burn soot. It contributes little useful torque.",
+   "hi": "देर ईंधन DOC/एग्जॉस्ट में ऑक्सीकृत होकर DPF गर्म कर कालिख जलाता है। यह उपयोगी टॉर्क बहुत कम देता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "BOM (bill of materials) on assembly drawing lists:",
+   "hi": "असेंबली ड्राइंग पर BOM (सामग्री सूची) क्या सूचीबद्ध करता है?"
+  },
+  "options": {
+   "en": [
+    "Only safety rules",
+    "Part numbers, names, quantities and materials",
+    "Workshop attendance",
+    "Only drawing scale"
+   ],
+   "hi": [
+    "केवल सुरक्षा नियम",
+    "भाग संख्या, नाम, मात्रा व सामग्री",
+    "वर्कशॉप उपस्थिति",
+    "केवल ड्राइंग स्केल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply projection, line, scale and dimensioning conventions of engineering drawing to the view/symbol described.",
+   "keyConcept": "Engineering Drawing",
+   "en": "BOM identifies components needed to manufacture/assemble product. Safety, scale and attendance belong elsewhere.",
+   "hi": "BOM उत्पाद निर्माण/असेंबली हेतु आवश्यक घटक पहचानता है। सुरक्षा, स्केल व उपस्थिति अन्यत्र हैं।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Engine misfire in one cylinder with white smoke and knock may indicate:",
+   "hi": "एक सिलेंडर में सफेद धुआँ व नॉक सहित मिसफायर क्या दर्शा सकता है?"
+  },
+  "options": {
+   "en": [
+    "All tyres under-inflated",
+    "Faulty injector spray / low compression in that cylinder",
+    "Steering misalignment",
+    "Brake booster leak"
+   ],
+   "hi": [
+    "सभी टायर कम हवा",
+    "उस सिलेंडर में दोषपूर्ण इंजेक्टर स्प्रे / कम संपीडन",
+    "स्टीयरिंग असंरेखण",
+    "ब्रेक बूस्टर रिसाव"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Single-cylinder combustion fault points to injector/compression/valve of that cylinder. Tyre/brake/steering do not cause misfire.",
+   "hi": "एक सिलेंडर दहन दोष उस सिलेंडर के इंजेक्टर/संपीडन/वाल्व की ओर संकेत करता है। टायर/ब्रेक/स्टीयरिंग मिसफायर नहीं करते।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Machine guard removed for maintenance must be:",
+   "hi": "रखरखाव हेतु हटाया मशीन गार्ड क्या करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Painted red only",
+    "Refitted before restarting machine",
+    "Left off for speed",
+    "Used as tool tray"
+   ],
+   "hi": [
+    "केवल लाल रंग करना",
+    "मशीन पुनः चालू करने से पहले पुनः लगाना",
+    "गति हेतु हटाया छोड़ना",
+    "औजार ट्रे रूप में उपयोग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Choose the safe/standard workshop practice or the hydraulic/pneumatic principle (flow path, pressure, medium) stated in the stem.",
+   "keyConcept": "Safety, Hydraulics & Pneumatics",
+   "en": "Guards protect from rotating/cutting parts; restart only after refitting and checking. Speed/tray/paint do not replace guarding.",
+   "hi": "गार्ड घूर्णी/काट भागों से बचाते हैं; पुनः लगाकर जाँच बाद ही चालू करें। गति/ट्रे/रंग गार्डिंग नहीं बदलते।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "CAN bus in vehicle is used for:",
+   "hi": "वाहन में CAN बस किसलिए उपयोग होती है?"
+  },
+  "options": {
+   "en": [
+    "Hydraulic braking",
+    "Fuel delivery",
+    "Mechanical steering linkage",
+    "Communication between electronic control units"
+   ],
+   "hi": [
+    "हाइड्रॉलिक ब्रेकिंग",
+    "ईंधन आपूर्ति",
+    "यांत्रिक स्टीयरिंग लिंकेज",
+    "इलेक्ट्रॉनिक नियंत्रण इकाइयों के बीच संचार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "CAN is serial data network sharing sensor/control messages among ECUs. Fuel, brake hydraulics and steering linkage are physical systems.",
+   "hi": "CAN ECU के बीच सेंसर/नियंत्रण संदेश साझा करने वाला सीरियल डेटा नेटवर्क है। ईंधन, ब्रेक हाइड्रॉलिक्स व स्टीयरिंग लिंकेज भौतिक प्रणालियाँ हैं।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Electric cooling fan controlled by ECU/temperature switch runs when:",
+   "hi": "ECU/तापमान स्विच नियंत्रित विद्युत कूलिंग फैन कब चलता है?"
+  },
+  "options": {
+   "en": [
+    "Fuel tank empty",
+    "Coolant temperature or AC pressure demands airflow",
+    "Battery disconnected",
+    "Engine always cold"
+   ],
+   "hi": [
+    "फ्यूल टैंक खाली",
+    "कूलेंट तापमान या AC दाब वायु प्रवाह माँगे",
+    "बैटरी अलग",
+    "इंजन हमेशा ठंडा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Fan adds airflow at high coolant temperature/low road speed or AC load. Cold/disconnected/empty conditions do not demand fan.",
+   "hi": "फैन अधिक कूलेंट तापमान/कम सड़क गति या AC भार पर वायु प्रवाह जोड़ता है। ठंडी/अलग/खाली अवस्था फैन नहीं माँगती।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Engine mount broken may cause:",
+   "hi": "इंजन माउंट टूटने से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Higher compression ratio",
+    "Cleaner exhaust",
+    "Better steering",
+    "Excess vibration and movement under torque"
+   ],
+   "hi": [
+    "अधिक संपीडन अनुपात",
+    "स्वच्छ एग्जॉस्ट",
+    "बेहतर स्टीयरिंग",
+    "टॉर्क अंतर्गत अधिक कंपन व गति"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Mounts locate engine and isolate vibration; broken mount allows rocking/clunks and hose/linkage strain.",
+   "hi": "माउंट इंजन स्थित कर कंपन अलग करते हैं; टूटा माउंट हिलना/ध्वनि व होज/लिंकेज तनाव देता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Inductive crank sensor signal amplitude generally:",
+   "hi": "इंडक्टिव क्रैंक सेंसर संकेत आयाम सामान्यतः:"
+  },
+  "options": {
+   "en": [
+    "Decreases to zero at high speed always",
+    "Increases with engine speed",
+    "Independent of air gap",
+    "Is DC battery voltage"
+   ],
+   "hi": [
+    "अधिक गति पर हमेशा शून्य घटता है",
+    "इंजन गति साथ बढ़ता है",
+    "एयर गैप से स्वतंत्र",
+    "DC बैटरी वोल्टेज है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "Faster reluctor teeth change magnetic flux quicker, raising AC signal amplitude; excessive air gap weakens it.",
+   "hi": "तेज रिलक्टर दाँत चुंबकीय फ्लक्स शीघ्र बदलकर AC संकेत आयाम बढ़ाते हैं; अधिक एयर गैप कमजोर करता है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Revision triangle/cloud on drawing indicates:",
+   "hi": "ड्राइंग पर रिवीज़न त्रिभुज/क्लाउड क्या दर्शाता है?"
+  },
+  "options": {
+   "en": [
+    "Surface roughness",
+    "Area changed in latest revision",
+    "Datum feature",
+    "Welding required"
+   ],
+   "hi": [
+    "सतह खुरदरापन",
+    "नवीनतम संशोधन में बदला क्षेत्र",
+    "डेटम फीचर",
+    "वेल्डिंग आवश्यक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply projection, line, scale and dimensioning conventions of engineering drawing to the view/symbol described.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Revision cloud/triangle flags changed geometry/notes linked to revision table. Weld, finish and datum have distinct symbols.",
+   "hi": "रिवीज़न क्लाउड/त्रिभुज संशोधन तालिका से जुड़े बदले ज्योमेट्री/नोट चिह्नित करता है। वेल्ड, फिनिश व डेटम के अलग प्रतीक हैं।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Brazing differs from welding because brazing:",
+   "hi": "ब्रेज़िंग वेल्डिंग से भिन्न है क्योंकि ब्रेज़िंग:"
+  },
+  "options": {
+   "en": [
+    "Is done only underwater",
+    "Melts base metals to fuse",
+    "Melts filler metal but not base metals",
+    "Uses no filler ever"
+   ],
+   "hi": [
+    "केवल पानी के नीचे होती है",
+    "आधार धातु पिघलाकर जोड़ती है",
+    "फिलर धातु पिघलाती है परंतु आधार धातु नहीं",
+    "कभी फिलर उपयोग नहीं करती"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Brazing filler flows by capillary action above 450°C without melting parent metal. Fusion welding melts base metal edges.",
+   "hi": "ब्रेज़िंग फिलर 450°C से ऊपर केशिका क्रिया से बहता है, मूल धातु नहीं पिघलती। फ्यूज़न वेल्डिंग आधार धातु किनारे पिघलाती है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Voltage drop test on starter cable checks:",
+   "hi": "स्टार्टर केबल पर वोल्टेज ड्रॉप परीक्षण क्या जाँचता है?"
+  },
+  "options": {
+   "en": [
+    "Alternator belt tension",
+    "Fuel pressure",
+    "Battery capacity only at rest",
+    "Resistance loss in cable/connections under load"
+   ],
+   "hi": [
+    "ऑल्टरनेटर बेल्ट तनाव",
+    "ईंधन दाब",
+    "केवल विश्राम पर बैटरी क्षमता",
+    "भार अंतर्गत केबल/संयोजन में प्रतिरोध हानि"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "Measuring voltage across cable while cranking reveals excessive resistance. Rest voltage, fuel and belt checks do not isolate cable loss.",
+   "hi": "क्रैंकिंग दौरान केबल आर-पार वोल्टेज मापना अधिक प्रतिरोध बताता है। विश्राम वोल्टेज, ईंधन व बेल्ट जाँच केबल हानि अलग नहीं करते।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "ABS prevents wheel lock by:",
+   "hi": "ABS पहिया लॉक कैसे रोकता है?"
+  },
+  "options": {
+   "en": [
+    "Locking differential",
+    "Applying parking brake",
+    "Reducing engine compression",
+    "Modulating brake pressure using wheel speed sensors"
+   ],
+   "hi": [
+    "डिफरेंशियल लॉक करना",
+    "पार्किंग ब्रेक लगाना",
+    "इंजन संपीडन घटाना",
+    "व्हील स्पीड सेंसर उपयोग कर ब्रेक दाब मॉड्यूलेट करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "ABS rapidly releases/reapplies pressure to wheel about to lock, preserving steering/grip. Parking brake/diff lock do not modulate service brakes.",
+   "hi": "ABS लॉक होने वाले पहिये पर दाब शीघ्र छोड़कर/पुनः लगाकर स्टीयरिंग/पकड़ बनाए रखता है। पार्किंग ब्रेक/डिफ लॉक सर्विस ब्रेक मॉड्यूलेट नहीं करते।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Dry sump lubrication system uses:",
+   "hi": "ड्राई संप स्नेहन प्रणाली क्या उपयोग करती है?"
+  },
+  "options": {
+   "en": [
+    "External oil tank with scavenge and pressure pumps",
+    "Fuel as lubricant",
+    "Coolant as lubricant",
+    "No oil pump"
+   ],
+   "hi": [
+    "स्कैवेंज व प्रेशर पंप सहित बाहरी तेल टैंक",
+    "स्नेहक रूप में ईंधन",
+    "स्नेहक रूप में कूलेंट",
+    "कोई ऑयल पंप नहीं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Scavenge pumps return oil to external tank; pressure pump feeds engine, ensuring supply under cornering/tilt and allowing lower sump.",
+   "hi": "स्कैवेंज पंप तेल बाहरी टैंक लौटाते हैं; प्रेशर पंप इंजन देता है, मोड़/झुकाव में आपूर्ति व नीचा संप संभव होता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Exploded view in assembly drawing shows:",
+   "hi": "असेंबली ड्राइंग में एक्सप्लोडेड व्यू क्या दिखाता है?"
+  },
+  "options": {
+   "en": [
+    "Electrical circuit",
+    "Parts melted together",
+    "Parts separated along assembly axes to show fitting order",
+    "Only title block"
+   ],
+   "hi": [
+    "विद्युत परिपथ",
+    "भाग एक साथ पिघले",
+    "फिटिंग क्रम दिखाने हेतु असेंबली अक्षों साथ अलग भाग",
+    "केवल टाइटल ब्लॉक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply projection, line, scale and dimensioning conventions of engineering drawing to the view/symbol described.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Exploded isometric separates components in assembly sequence for service/manufacture clarity.",
+   "hi": "एक्सप्लोडेड आइसोमेट्रिक सेवा/निर्माण स्पष्टता हेतु घटकों को असेंबली क्रम में अलग करता है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Latent heat is heat required to:",
+   "hi": "गुप्त ऊष्मा वह ऊष्मा है जो किसलिए चाहिए?"
+  },
+  "options": {
+   "en": [
+    "Do mechanical work only",
+    "Increase pressure only",
+    "Raise temperature only",
+    "Change state without temperature change"
+   ],
+   "hi": [
+    "केवल यांत्रिक कार्य करना",
+    "केवल दाब बढ़ाना",
+    "केवल तापमान बढ़ाना",
+    "तापमान बदलाव बिना अवस्था बदलना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Write the formula with units, substitute the given values, and check decimal/unit conversion before selecting.",
+   "keyConcept": "Workshop Calculation & Science",
+   "en": "Melting/vaporisation absorbs latent heat at constant temperature. Sensible heat changes temperature.",
+   "hi": "पिघलना/वाष्पीकरण स्थिर तापमान पर गुप्त ऊष्मा सोखता है। संवेद्य ऊष्मा तापमान बदलती है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Wheel stud/nut tightening should be done:",
+   "hi": "व्हील स्टड/नट कसना कैसे करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "One nut fully then next around circle",
+    "Loosely for cooling",
+    "With impact wrench only unchecked",
+    "In star/cross sequence to specified torque"
+   ],
+   "hi": [
+    "एक नट पूरा फिर वृत्त में अगला",
+    "ठंडक हेतु ढीला",
+    "बिना जाँच केवल इम्पैक्ट रिंच से",
+    "निर्दिष्ट टॉर्क तक स्टार/क्रॉस क्रम में"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Cross sequence seats wheel evenly; final torque with calibrated wrench prevents warp/loosening/stud failure.",
+   "hi": "क्रॉस क्रम पहिया समान बैठाता है; कैलिब्रेटेड रिंच से अंतिम टॉर्क विकृति/ढीला/स्टड विफलता रोकता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Run-flat tyre allows:",
+   "hi": "रन-फ्लैट टायर क्या अनुमति देता है?"
+  },
+  "options": {
+   "en": [
+    "Higher load always",
+    "No need for wheel",
+    "Unlimited driving without air",
+    "Limited driving after puncture at reduced speed/distance"
+   ],
+   "hi": [
+    "हमेशा अधिक भार",
+    "पहिये की आवश्यकता नहीं",
+    "बिना हवा असीमित चलन",
+    "पंचर बाद कम गति/दूरी पर सीमित चलन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Trace power/force flow through clutch, gearbox, axle, brake or steering and identify the part performing that step.",
+   "keyConcept": "Clutch, Transmission, Brakes, Steering & Wheels",
+   "en": "Reinforced sidewall/self-supporting design carries load temporarily after pressure loss within maker limits.",
+   "hi": "मजबूत साइडवॉल/स्व-सहायक डिज़ाइन दाब हानि बाद निर्माता सीमा भीतर अस्थायी भार उठाता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Parasitic battery drain test measures:",
+   "hi": "पैरासिटिक बैटरी ड्रेन परीक्षण क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "Fuel consumption",
+    "Current draw with vehicle off after modules sleep",
+    "Charging voltage at high rpm",
+    "Starter current only"
+   ],
+   "hi": [
+    "ईंधन खपत",
+    "मॉड्यूल सोने बाद वाहन बंद अवस्था में धारा खपत",
+    "अधिक rpm पर चार्जिंग वोल्टेज",
+    "केवल स्टार्टर धारा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use the electrical relation or circuit path (source, switch, load, earth) and calculate with V=IR / P=VI where numbers are given.",
+   "keyConcept": "Electrical, Battery, Charging & Starting",
+   "en": "Excess off-state current discharges battery overnight; test after sleep timeout. Charging/starter/fuel tests measure other states.",
+   "hi": "अधिक बंद-अवस्था धारा रात में बैटरी डिस्चार्ज करती है; स्लीप समय बाद परीक्षण करें। चार्जिंग/स्टार्टर/ईंधन परीक्षण अन्य अवस्थाएँ मापते हैं।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Thread representation M10 × 1.5 – 6H indicates:",
+   "hi": "थ्रेड निरूपण M10 × 1.5 – 6H दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Pipe thread 10 inch",
+    "External thread 6 mm",
+    "Metric internal thread, 10 mm major dia, 1.5 pitch, tolerance class 6H",
+    "Left-hand thread always"
+   ],
+   "hi": [
+    "पाइप थ्रेड 10 इंच",
+    "बाहरी थ्रेड 6 mm",
+    "मेट्रिक आंतरिक थ्रेड, 10 mm मेजर व्यास, 1.5 पिच, टॉलरेंस वर्ग 6H",
+    "हमेशा बाएँ हाथ थ्रेड"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply projection, line, scale and dimensioning conventions of engineering drawing to the view/symbol described.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Capital H tolerance denotes internal thread; lowercase g/e etc. external. LH would be marked for left-hand.",
+   "hi": "बड़ा H टॉलरेंस आंतरिक थ्रेड दर्शाता है; छोटा g/e आदि बाहरी। बाएँ हाथ हेतु LH चिह्नित होगा।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Coolant concentration too much antifreeze (over 60-70%) may:",
+   "hi": "कूलेंट में एंटीफ्रीज़ बहुत अधिक (60-70% से ऊपर) होने से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Reduce heat transfer and raise freezing point after optimum",
+    "Increase fuel cetane",
+    "Improve cooling unlimited",
+    "Lubricate bearings"
+   ],
+   "hi": [
+    "ऊष्मा स्थानांतरण घटाना व अनुकूल बाद हिमांक बढ़ाना",
+    "ईंधन सीटेन बढ़ाना",
+    "असीमित ठंडक सुधारना",
+    "बेयरिंग स्नेहन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Glycol mixture has optimum range; excess is viscous, transfers heat poorly and freeze protection worsens beyond peak.",
+   "hi": "ग्लाइकॉल मिश्रण की अनुकूल सीमा है; अधिक गाढ़ा, ऊष्मा खराब स्थानांतरित और शिखर बाद हिम सुरक्षा बिगड़ती है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Depth micrometer measures:",
+   "hi": "डेप्थ माइक्रोमीटर क्या मापता है?"
+  },
+  "options": {
+   "en": [
+    "Hardness",
+    "Depth of holes/recesses from reference face",
+    "Thread pitch",
+    "External diameter"
+   ],
+   "hi": [
+    "कठोरता",
+    "संदर्भ फेस से छेद/रिसेस गहराई",
+    "थ्रेड पिच",
+    "बाहरी व्यास"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Base sits on reference surface and rod extends into recess to read depth. Outside micrometer, pitch gauge and hardness tester differ.",
+   "hi": "बेस संदर्भ सतह पर बैठता और छड़ रिसेस में जाकर गहराई पढ़ती है। आउटसाइड माइक्रोमीटर, पिच गेज व कठोरता परीक्षक भिन्न हैं।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Cylinder head warpage check is done after:",
+   "hi": "सिलेंडर हेड विकृति जाँच कब की जाती है?"
+  },
+  "options": {
+   "en": [
+    "With fuel tank full",
+    "Without removing spark plug only",
+    "Removing head and cleaning face, using straight edge/feeler",
+    "During cranking only"
+   ],
+   "hi": [
+    "फ्यूल टैंक भरा होने पर",
+    "केवल स्पार्क प्लग हटाए बिना",
+    "हेड हटाकर फेस साफ कर, स्ट्रेट एज/फीलर उपयोग कर",
+    "केवल क्रैंकिंग दौरान"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Clean head face on bench allows accurate flatness measurement in multiple directions. Tank/cranking conditions do not measure warpage.",
+   "hi": "बेंच पर स्वच्छ हेड फेस कई दिशाओं में सटीक समतलता माप देता है। टैंक/क्रैंकिंग अवस्था विकृति नहीं मापती।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Marine/stationary diesel engines often run at lower speed mainly to:",
+   "hi": "समुद्री/स्थिर डीजल इंजन अक्सर कम गति पर मुख्यतः क्यों चलते हैं?"
+  },
+  "options": {
+   "en": [
+    "Use spark ignition",
+    "Avoid compression",
+    "Improve durability, efficiency and match propeller/generator load",
+    "Reduce cylinder size to zero"
+   ],
+   "hi": [
+    "स्पार्क प्रज्वलन उपयोग करना",
+    "संपीडन टालना",
+    "टिकाऊपन, दक्षता सुधारना व प्रोपेलर/जनरेटर भार मिलाना",
+    "सिलेंडर आकार शून्य करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Large engines favour low rpm for wear, efficiency and direct drive matching. They still use compression ignition and large cylinders.",
+   "hi": "बड़े इंजन घिसाव, दक्षता व सीधे ड्राइव मिलान हेतु कम rpm पसंद करते हैं। वे फिर भी संपीडन प्रज्वलन व बड़े सिलेंडर उपयोग करते हैं।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Cam lobe wear reduces:",
+   "hi": "कैम लोब घिसाव क्या घटाता है?"
+  },
+  "options": {
+   "en": [
+    "Valve lift and duration",
+    "Tyre grip",
+    "Fuel tank capacity",
+    "Oil viscosity"
+   ],
+   "hi": [
+    "वाल्व लिफ्ट व अवधि",
+    "टायर पकड़",
+    "फ्यूल टैंक क्षमता",
+    "तेल श्यानता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the engine cycle/component function asked in the stem; check stroke, timing or formula before choosing.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Worn lobe lifts follower less/for shorter time, harming breathing/power. Tank, viscosity and grip are unrelated.",
+   "hi": "घिसा लोब फॉलोअर कम/कम समय उठाकर श्वसन/शक्ति बिगाड़ता है। टैंक, श्यानता व पकड़ असंबंधित हैं।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Welding arc eye injury (arc eye) is prevented by:",
+   "hi": "वेल्डिंग आर्क नेत्र चोट (आर्क आई) किससे रोकी जाती है?"
+  },
+  "options": {
+   "en": [
+    "Looking away occasionally",
+    "Sunglasses",
+    "Correct shade welding helmet/screen",
+    "Clear safety glasses only for arc viewing"
+   ],
+   "hi": [
+    "कभी-कभी नजर हटाना",
+    "धूप का चश्मा",
+    "सही शेड वेल्डिंग हेलमेट/स्क्रीन",
+    "आर्क देखने हेतु केवल पारदर्शी सुरक्षा चश्मा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall the tool/instrument's measuring or cutting function and its least count or standard angle/size where given.",
+   "keyConcept": "Workshop Tools, Measurement & Fitting",
+   "en": "Welding filter shade blocks intense UV/IR/visible radiation. Clear glasses/sunglasses do not provide required protection.",
+   "hi": "वेल्डिंग फिल्टर शेड तीव्र UV/IR/दृश्य विकिरण रोकता है। पारदर्शी चश्मा/धूप चश्मा आवश्यक सुरक्षा नहीं देते।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Coolant pH / inhibitor depletion over time can cause:",
+   "hi": "समय साथ कूलेंट pH / इनहिबिटर कमी से क्या हो सकता है?"
+  },
+  "options": {
+   "en": [
+    "Corrosion of radiator, pump and head passages",
+    "Better protection forever",
+    "Brake improvement",
+    "Higher cetane"
+   ],
+   "hi": [
+    "रेडिएटर, पंप व हेड मार्ग संक्षारण",
+    "हमेशा बेहतर सुरक्षा",
+    "ब्रेक सुधार",
+    "अधिक सीटेन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow coolant/oil circulation path and the effect of temperature, pressure or viscosity on that system.",
+   "keyConcept": "Cooling & Lubrication System",
+   "en": "Corrosion inhibitors deplete, coolant becomes acidic/contaminated and attacks metals/seals. Replacement at interval restores protection.",
+   "hi": "संक्षारण इनहिबिटर घटते हैं, कूलेंट अम्लीय/दूषित होकर धातु/सील आक्रमण करता है। अंतराल पर बदलना सुरक्षा बहाल करता है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Mechanic Diesel",
+  "subject": "Mechanic Diesel",
+  "topic": "Mechanic Diesel Trade • ALP CBT-2 Part B Mock Test 05",
+  "question": {
+   "en": "Electronic unit injector (EUI) combines:",
+   "hi": "इलेक्ट्रॉनिक यूनिट इंजेक्टर (EUI) क्या संयोजित करता है?"
+  },
+  "options": {
+   "en": [
+    "Pump and injector in one unit actuated by cam/ECU solenoid",
+    "Turbo and intercooler",
+    "Fuel tank and filter",
+    "Alternator and starter"
+   ],
+   "hi": [
+    "कैम/ECU सोलेनॉइड चालित एक इकाई में पंप व इंजेक्टर",
+    "टर्बो व इंटरकूलर",
+    "फ्यूल टैंक व फिल्टर",
+    "ऑल्टरनेटर व स्टार्टर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Follow fuel/air/exhaust flow and the injection/emission principle involved; separate pump, injector, turbo and aftertreatment roles.",
+   "keyConcept": "Fuel, Intake, Exhaust & Emission System",
+   "en": "EUI pressurises and injects at cylinder head, ECU solenoid controls timing/quantity. Other pairs are separate assemblies.",
+   "hi": "EUI सिलेंडर हेड पर दाब बनाकर इंजेक्ट करता है, ECU सोलेनॉइड टाइमिंग/मात्रा नियंत्रित करता है। अन्य जोड़े अलग असेंबली हैं।"
+  }
+ }
+]

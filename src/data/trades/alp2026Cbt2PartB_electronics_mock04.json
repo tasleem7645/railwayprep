@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Octal number 124 equals which decimal number?",
+   "hi": "ऑक्टल संख्या 124 किस दशमलव संख्या के बराबर है?"
+  },
+  "options": {
+   "en": [
+    "79",
+    "92",
+    "84",
+    "87"
+   ],
+   "hi": [
+    "79",
+    "92",
+    "84",
+    "87"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Start from the Digital Electronics principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Digital Electronics",
+   "en": "Octal place values are powers of 8; evaluating 124₈ gives 84. Hence the correct option is: 84.",
+   "hi": "ऑक्टल स्थान मान 8 की घातें हैं; 124₈ का मान 84 है। अतः सही विकल्प है: 84।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An 8-to-1 multiplexer has data inputs D0–D7. With select lines 101, which input reaches output?",
+   "hi": "8-से-1 मल्टीप्लेक्सर में डेटा इनपुट D0–D7 हैं। सिलेक्ट लाइन 101 होने पर कौन-सा इनपुट आउटपुट पर पहुँचता है?"
+  },
+  "options": {
+   "en": [
+    "D3",
+    "D6",
+    "D2",
+    "D5"
+   ],
+   "hi": [
+    "D3",
+    "D6",
+    "D2",
+    "D5"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall how Digital Electronics behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Digital Electronics",
+   "en": "Select code 101 binary = 5, so input D5 is routed to output. Hence the correct option is: D5.",
+   "hi": "सिलेक्ट कोड 101 बाइनरी = 5, अतः इनपुट D5 आउटपुट पर जाता है। अतः सही विकल्प है: D5।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Kinetic energy of 2 kg mass moving at 10 m/s is:",
+   "hi": "10 m/s से गतिमान 2 kg द्रव्यमान की गतिज ऊर्जा है:"
+  },
+  "options": {
+   "en": [
+    "100 J",
+    "50 J",
+    "120 J",
+    "200 J"
+   ],
+   "hi": [
+    "100 J",
+    "50 J",
+    "120 J",
+    "200 J"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the Workshop Calculation, Science & Engineering Drawing relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "KE=½mv²=½×2×10²=100 J. Hence the correct option is: 100 J.",
+   "hi": "KE=½mv²=½×2×10²=100 J। अतः सही विकल्प है: 100 J।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In AM, which parameter of carrier is varied by modulating signal?",
+   "hi": "AM में वाहक का कौन-सा पैरामीटर मॉडुलेटिंग सिग्नल से बदलता है?"
+  },
+  "options": {
+   "en": [
+    "Amplitude",
+    "Frequency",
+    "Wavelength only",
+    "Phase only"
+   ],
+   "hi": [
+    "आयाम",
+    "आवृत्ति",
+    "केवल तरंगदैर्घ्य",
+    "केवल फेज"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Start from the Microcontroller, Computer Hardware & Communication principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "Amplitude Modulation: carrier amplitude follows message, frequency constant. Hence the correct option is: Amplitude.",
+   "hi": "आयाम मॉडुलेशन: वाहक आयाम संदेश का अनुसरण करता है, आवृत्ति स्थिर। अतः सही विकल्प है: आयाम।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which instrument is best to check waveform distortion/harmonics shape in time?",
+   "hi": "समय में तरंग विकृति/हार्मोनिक आकार जाँचने के लिए सर्वोत्तम उपकरण कौन-सा है?"
+  },
+  "options": {
+   "en": [
+    "Earth tester",
+    "Megger",
+    "Oscilloscope (CRO/DSO)",
+    "Hydrometer"
+   ],
+   "hi": [
+    "अर्थ टेस्टर",
+    "मेगर",
+    "ऑसिलोस्कोप (CRO/DSO)",
+    "हाइड्रोमीटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Measuring Instruments & CRO/DSO behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "Scope displays actual waveform shape vs time. Hence the correct option is: Oscilloscope (CRO/DSO).",
+   "hi": "स्कोप समय के सापेक्ष वास्तविक तरंग आकार प्रदर्शित करता है। अतः सही विकल्प है: ऑसिलोस्कोप (CRO/DSO)।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Ultrasonic sensor measures distance by:",
+   "hi": "अल्ट्रासोनिक सेंसर दूरी मापता है:"
+  },
+  "options": {
+   "en": [
+    "Time of echo return of sound pulse",
+    "Resistance change",
+    "Light reflection colour",
+    "Magnetic field"
+   ],
+   "hi": [
+    "ध्वनि पल्स की प्रतिध्वनि वापसी समय से",
+    "प्रतिरोध परिवर्तन से",
+    "प्रकाश परावर्तन रंग से",
+    "चुंबकीय क्षेत्र से"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the Sensors, Transducers, Relay & Control relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Sensors, Transducers, Relay & Control",
+   "en": "Distance = (speed of sound × echo time)/2. Hence the correct option is: Time of echo return of sound pulse.",
+   "hi": "दूरी = (ध्वनि गति × प्रतिध्वनि समय)/2। अतः सही विकल्प है: ध्वनि पल्स की प्रतिध्वनि वापसी समय से।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In 8051, program counter (PC) is:",
+   "hi": "8051 में प्रोग्राम काउंटर (PC) है:"
+  },
+  "options": {
+   "en": [
+    "Flag register",
+    "Stack pointer only",
+    "16-bit register holding address of next instruction",
+    "8-bit accumulator"
+   ],
+   "hi": [
+    "फ्लैग रजिस्टर",
+    "केवल स्टैक पॉइंटर",
+    "अगले निर्देश का पता रखने वाला 16-बिट रजिस्टर",
+    "8-बिट एक्यूमुलेटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Start from the Microcontroller, Computer Hardware & Communication principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "PC points to next instruction byte in program memory (64KB space → 16-bit). Hence the correct option is: 16-bit register holding address of next instruction.",
+   "hi": "PC प्रोग्राम मेमोरी में अगले निर्देश बाइट की ओर संकेत करता है (64KB स्थान → 16-बिट)। अतः सही विकल्प है: अगले निर्देश का पता रखने वाला 16-बिट रजिस्टर।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An op-amp integrator converts a square-wave input into approximately:",
+   "hi": "ऑप-एम्प इंटीग्रेटर वर्ग-तरंग इनपुट को लगभग किसमें बदलता है?"
+  },
+  "options": {
+   "en": [
+    "Triangular wave",
+    "DC only",
+    "Sine wave of same amplitude always",
+    "Square wave of double frequency"
+   ],
+   "hi": [
+    "त्रिभुजाकार तरंग",
+    "केवल DC",
+    "सदैव समान आयाम की साइन तरंग",
+    "दोगुनी आवृत्ति की वर्ग तरंग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Integration of constant segments gives linear ramps up/down, i.e. triangular output. Hence the correct option is: Triangular wave.",
+   "hi": "स्थिर खंडों का समाकलन रैखिक रैंप ऊपर/नीचे देता है, अर्थात त्रिभुजाकार आउटपुट। अतः सही विकल्प है: त्रिभुजाकार तरंग।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "SI unit of capacitance is:",
+   "hi": "धारिता का SI मात्रक है:"
+  },
+  "options": {
+   "en": [
+    "Weber",
+    "Ohm",
+    "Farad",
+    "Henry"
+   ],
+   "hi": [
+    "वेबर",
+    "ओम",
+    "फैराड",
+    "हेनरी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the Basic Electricity, Passive Components, AC & Batteries relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Capacitance in farad (practically µF/nF/pF); henry is inductance. Hence the correct option is: Farad.",
+   "hi": "धारिता फैराड में (व्यवहार में µF/nF/pF); हेनरी प्रेरकत्व है। अतः सही विकल्प है: फैराड।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Load cell is used to measure:",
+   "hi": "लोड सेल उपयोग होता है मापने के लिए:"
+  },
+  "options": {
+   "en": [
+    "Light",
+    "Speed",
+    "Temperature",
+    "Weight/force"
+   ],
+   "hi": [
+    "प्रकाश",
+    "गति",
+    "तापमान",
+    "वजन/बल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Sensors, Transducers, Relay & Control principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Sensors, Transducers, Relay & Control",
+   "en": "Strain gauges in load cell convert force to mV signal. Hence the correct option is: Weight/force.",
+   "hi": "लोड सेल में स्ट्रेन गेज बल को mV सिग्नल में बदलते हैं। अतः सही विकल्प है: वजन/बल।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Function generator typically produces:",
+   "hi": "फंक्शन जनरेटर सामान्यतः उत्पन्न करता है:"
+  },
+  "options": {
+   "en": [
+    "Radio broadcast",
+    "Only DC",
+    "Sine, square and triangular waves",
+    "Only mains AC"
+   ],
+   "hi": [
+    "रेडियो प्रसारण",
+    "केवल DC",
+    "साइन, वर्ग और त्रिभुजाकार तरंगें",
+    "केवल मेन्स AC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Measuring Instruments & CRO/DSO behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "Adjustable frequency/amplitude waveforms for testing circuits. Hence the correct option is: Sine, square and triangular waves.",
+   "hi": "परिपथ परीक्षण के लिए समायोज्य आवृत्ति/आयाम तरंगें। अतः सही विकल्प है: साइन, वर्ग और त्रिभुजाकार तरंगें।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Transformer primary turns 500, secondary turns 50, primary voltage 220 V. Secondary voltage (ideal) is:",
+   "hi": "ट्रांसफॉर्मर प्राइमरी टर्न 500, सेकेंडरी टर्न 50, प्राइमरी वोल्टेज 220 V है। सेकेंडरी वोल्टेज (आदर्श) है:"
+  },
+  "options": {
+   "en": [
+    "44 V",
+    "22 V",
+    "11 V",
+    "220 V"
+   ],
+   "hi": [
+    "44 V",
+    "22 V",
+    "11 V",
+    "220 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Basic Electricity, Passive Components, AC & Batteries relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Vs/Vp=Ns/Np, so Vs=220×50/500=22 V (step-down). Hence the correct option is: 22 V.",
+   "hi": "Vs/Vp=Ns/Np, अतः Vs=220×50/500=22 V (स्टेप-डाउन)। अतः सही विकल्प है: 22 V।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Barrier potential of silicon PN junction at room temperature is about:",
+   "hi": "कमरे के तापमान पर सिलिकॉन PN संधि का बैरियर विभव लगभग है:"
+  },
+  "options": {
+   "en": [
+    "5 V",
+    "1.5 V",
+    "0.3 V",
+    "0.7 V"
+   ],
+   "hi": [
+    "5 V",
+    "1.5 V",
+    "0.3 V",
+    "0.7 V"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Semiconductors, Diodes, Transistors & Power Devices principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Si junction knee/barrier ≈0.7 V; germanium is ≈0.3 V. Hence the correct option is: 0.7 V.",
+   "hi": "Si संधि नी/बैरियर ≈0.7 V; जर्मेनियम ≈0.3 V है। अतः सही विकल्प है: 0.7 V।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "20% of 250 is:",
+   "hi": "250 का 20% है:"
+  },
+  "options": {
+   "en": [
+    "25",
+    "230",
+    "100",
+    "50"
+   ],
+   "hi": [
+    "25",
+    "230",
+    "100",
+    "50"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall how Workshop Calculation, Science & Engineering Drawing behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "20/100×250=50. Hence the correct option is: 50.",
+   "hi": "20/100×250=50। अतः सही विकल्प है: 50।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 24 V supply is connected across a 8 Ω resistor. Current through it is:",
+   "hi": "24 V आपूर्ति 8 Ω प्रतिरोध के पार जुड़ी है। उसमें धारा है:"
+  },
+  "options": {
+   "en": [
+    "3 A",
+    "6 A",
+    "4 A",
+    "1.5 A"
+   ],
+   "hi": [
+    "3 A",
+    "6 A",
+    "4 A",
+    "1.5 A"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the Basic Electricity, Passive Components, AC & Batteries relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Ohm's law I=V/R=24/8=3 A. Hence the correct option is: 3 A.",
+   "hi": "ओम नियम I=V/R=24/8=3 A। अतः सही विकल्प है: 3 A।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 3-bit binary counter counts through how many states before repeating?",
+   "hi": "3-बिट बाइनरी काउंटर दोहराने से पहले कितनी अवस्थाओं से गुजरता है?"
+  },
+  "options": {
+   "en": [
+    "16",
+    "8",
+    "4",
+    "7"
+   ],
+   "hi": [
+    "16",
+    "8",
+    "4",
+    "7"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Start from the Digital Electronics principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Digital Electronics",
+   "en": "States = 2^3 = 8. Hence the correct option is: 8.",
+   "hi": "अवस्थाएँ = 2^3 = 8। अतः सही विकल्प है: 8।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "What is the binary equivalent of decimal number 13?",
+   "hi": "दशमलव संख्या 13 का बाइनरी तुल्यांक क्या है?"
+  },
+  "options": {
+   "en": [
+    "1111",
+    "1101",
+    "1010",
+    "10010"
+   ],
+   "hi": [
+    "1111",
+    "1101",
+    "1010",
+    "10010"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall how Digital Electronics behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Digital Electronics",
+   "en": "Divide 13 repeatedly by 2 and read remainders upward; the result is 1101 (check: place values sum to 13). Hence the correct option is: 1101.",
+   "hi": "13 को बार-बार 2 से भाग देकर शेषफल नीचे से ऊपर पढ़ें; परिणाम 1101 है (स्थान मानों का योग 13 होता है)। अतः सही विकल्प है: 1101।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 100 W bulb runs for 10 hours. Energy consumed is:",
+   "hi": "100 W बल्ब 10 घंटे चलता है। खपत ऊर्जा है:"
+  },
+  "options": {
+   "en": [
+    "10 kWh",
+    "1 kWh (1 unit)",
+    "0.1 kWh",
+    "1000 kWh"
+   ],
+   "hi": [
+    "10 kWh",
+    "1 kWh (1 यूनिट)",
+    "0.1 kWh",
+    "1000 kWh"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Basic Electricity, Passive Components, AC & Batteries relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Energy=0.1 kW×10 h=1 kWh, one unit. Hence the correct option is: 1 kWh (1 unit).",
+   "hi": "ऊर्जा=0.1 kW×10 h=1 kWh, एक यूनिट। अतः सही विकल्प है: 1 kWh (1 यूनिट)।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An inverting op-amp amplifier has Rf=100 kΩ and R1=10 kΩ. Its voltage gain is:",
+   "hi": "इन्वर्टिंग ऑप-एम्प एम्प्लीफायर में Rf=100 kΩ और R1=10 kΩ है। इसका वोल्टेज गेन है:"
+  },
+  "options": {
+   "en": [
+    "-5",
+    "-10",
+    "-20",
+    "10"
+   ],
+   "hi": [
+    "-5",
+    "-10",
+    "-20",
+    "10"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Start from the Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Inverting gain = −Rf/R1 = −100/10 = -10; minus sign shows 180° phase shift. Hence the correct option is: -10.",
+   "hi": "इन्वर्टिंग गेन = −Rf/R1 = −100/10 = -10; ऋण चिह्न 180° फेज शिफ्ट दर्शाता है। अतः सही विकल्प है: -10।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An RC low-pass filter has R=10 kΩ, C=0.1 µF. Its cut-off frequency is approximately:",
+   "hi": "RC लो-पास फिल्टर में R=10 kΩ, C=0.1 µF है। इसकी कट-ऑफ आवृत्ति लगभग है:"
+  },
+  "options": {
+   "en": [
+    "1592 Hz",
+    "80 Hz",
+    "318 Hz",
+    "159 Hz"
+   ],
+   "hi": [
+    "1592 Hz",
+    "80 Hz",
+    "318 Hz",
+    "159 Hz"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall how Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "fc=1/(2πRC)=1/(2π×10×10³×0.1×10⁻⁶)≈159 Hz, where output falls to 70.7%. Hence the correct option is: 159 Hz.",
+   "hi": "fc=1/(2πRC)=1/(2π×10×10³×0.1×10⁻⁶)≈159 Hz, जहाँ आउटपुट 70.7% रह जाता है। अतः सही विकल्प है: 159 Hz।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In a full adder, A=1, B=0, carry-in=1. Sum and carry-out are:",
+   "hi": "फुल एडर में A=1, B=0, कैरी-इन=1 है। सम और कैरी-आउट हैं:"
+  },
+  "options": {
+   "en": [
+    "Sum=1, Carry=0",
+    "Sum=0, Carry=1",
+    "Sum=0, Carry=0",
+    "Sum=1, Carry=1"
+   ],
+   "hi": [
+    "सम=1, कैरी=0",
+    "सम=0, कैरी=1",
+    "सम=0, कैरी=0",
+    "सम=1, कैरी=1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Digital Electronics relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Digital Electronics",
+   "en": "Adding 1+0+1 in binary gives sum bit 0 and carry 1. Hence the correct option is: Sum=0, Carry=1.",
+   "hi": "बाइनरी में 1+0+1 जोड़ने पर सम बिट 0 और कैरी 1 मिलता है। अतः सही विकल्प है: सम=0, कैरी=1।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A device operates at 24 V and draws 0.5 A. Power consumed is:",
+   "hi": "उपकरण 24 V पर चलता है और 0.5 A लेता है। खपत शक्ति है:"
+  },
+  "options": {
+   "en": [
+    "24 W",
+    "12 W",
+    "6 W",
+    "22 W"
+   ],
+   "hi": [
+    "24 W",
+    "12 W",
+    "6 W",
+    "22 W"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Start from the Basic Electricity, Passive Components, AC & Batteries principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "P=V×I=24×0.5=12 W. Hence the correct option is: 12 W.",
+   "hi": "P=V×I=24×0.5=12 W। अतः सही विकल्प है: 12 W।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 2-input OR gate has inputs A=0, B=1. Its output Y is:",
+   "hi": "2-इनपुट OR गेट के इनपुट A=0, B=1 हैं। इसका आउटपुट Y है:"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "High impedance",
+    "Cannot be determined"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "उच्च प्रतिबाधा",
+    "निर्धारित नहीं किया जा सकता"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall how Digital Electronics behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Digital Electronics",
+   "en": "OR gives 1 if any input is 1, so Y=1. Hence the correct option is: 1.",
+   "hi": "यदि कोई भी इनपुट 1 हो तो OR 1 देता है, अतः Y=1। अतः सही विकल्प है: 1।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "What is the binary equivalent of decimal number 121?",
+   "hi": "दशमलव संख्या 121 का बाइनरी तुल्यांक क्या है?"
+  },
+  "options": {
+   "en": [
+    "1110110",
+    "1111001",
+    "1111110",
+    "1111011"
+   ],
+   "hi": [
+    "1110110",
+    "1111001",
+    "1111110",
+    "1111011"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Digital Electronics relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Digital Electronics",
+   "en": "Divide 121 repeatedly by 2 and read remainders upward; the result is 1111001 (check: place values sum to 121). Hence the correct option is: 1111001.",
+   "hi": "121 को बार-बार 2 से भाग देकर शेषफल नीचे से ऊपर पढ़ें; परिणाम 1111001 है (स्थान मानों का योग 121 होता है)। अतः सही विकल्प है: 1111001।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Nichrome wire is used in heating elements because it has:",
+   "hi": "नाइक्रोम तार ताप तत्वों में उपयोग होता है क्योंकि इसमें है:"
+  },
+  "options": {
+   "en": [
+    "Very low resistivity",
+    "Superconductivity",
+    "High resistivity and withstands high temperature",
+    "Magnetic shielding"
+   ],
+   "hi": [
+    "बहुत कम प्रतिरोधकता",
+    "अतिचालकता",
+    "अधिक प्रतिरोधकता और उच्च तापमान सहन करता है",
+    "चुंबकीय परिरक्षण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Start from the Basic Electricity, Passive Components, AC & Batteries principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "High resistivity gives heat I²R in short length; oxide layer protects at red heat. Hence the correct option is: High resistivity and withstands high temperature.",
+   "hi": "अधिक प्रतिरोधकता छोटी लंबाई में I²R ताप देती है; ऑक्साइड परत लाल ताप पर रक्षा करती है। अतः सही विकल्प है: अधिक प्रतिरोधकता और उच्च तापमान सहन करता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 555 monostable uses R=22 kΩ and C=47 µF. Output pulse width is approximately:",
+   "hi": "555 मोनोस्टेबल में R=22 kΩ और C=47 µF है। आउटपुट पल्स चौड़ाई लगभग है:"
+  },
+  "options": {
+   "en": [
+    "0.11 s",
+    "2.27 s",
+    "0.57 s",
+    "1.14 s"
+   ],
+   "hi": [
+    "0.11 s",
+    "2.27 s",
+    "0.57 s",
+    "1.14 s"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall how Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Monostable width T=1.1RC = 1.1×22×10³×47×10⁻⁶ ≈ 1.14 s. Hence the correct option is: 1.14 s.",
+   "hi": "मोनोस्टेबल चौड़ाई T=1.1RC = 1.1×22×10³×47×10⁻⁶ ≈ 1.14 s। अतः सही विकल्प है: 1.14 s।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "What is the binary equivalent of decimal number 154?",
+   "hi": "दशमलव संख्या 154 का बाइनरी तुल्यांक क्या है?"
+  },
+  "options": {
+   "en": [
+    "10011100",
+    "10011010",
+    "10011111",
+    "10010111"
+   ],
+   "hi": [
+    "10011100",
+    "10011010",
+    "10011111",
+    "10010111"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Digital Electronics relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Digital Electronics",
+   "en": "Divide 154 repeatedly by 2 and read remainders upward; the result is 10011010 (check: place values sum to 154). Hence the correct option is: 10011010.",
+   "hi": "154 को बार-बार 2 से भाग देकर शेषफल नीचे से ऊपर पढ़ें; परिणाम 10011010 है (स्थान मानों का योग 154 होता है)। अतः सही विकल्प है: 10011010।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Resolution of digital meter is:",
+   "hi": "डिजिटल मीटर का विभेदन है:"
+  },
+  "options": {
+   "en": [
+    "Error due to temperature",
+    "Input resistance",
+    "Smallest change in input that changes display by 1 digit",
+    "Maximum voltage"
+   ],
+   "hi": [
+    "तापमान से त्रुटि",
+    "इनपुट प्रतिरोध",
+    "इनपुट में सबसे छोटा परिवर्तन जो डिस्प्ले 1 अंक बदले",
+    "अधिकतम वोल्टेज"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Start from the Measuring Instruments & CRO/DSO principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "E.g. 0.1 mV resolution on 200 mV range of 3½-digit meter. Hence the correct option is: Smallest change in input that changes display by 1 digit.",
+   "hi": "जैसे 3½-अंक मीटर की 200 mV रेंज पर 0.1 mV विभेदन। अतः सही विकल्प है: इनपुट में सबसे छोटा परिवर्तन जो डिस्प्ले 1 अंक बदले।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Schottky diode advantage over ordinary PN diode is:",
+   "hi": "साधारण PN डायोड की तुलना में शॉटकी डायोड का लाभ है:"
+  },
+  "options": {
+   "en": [
+    "Slow switching",
+    "Higher forward drop",
+    "Lower forward drop and very fast switching",
+    "Works only on AC mains"
+   ],
+   "hi": [
+    "धीमी स्विचिंग",
+    "अधिक फॉरवर्ड ड्रॉप",
+    "कम फॉरवर्ड ड्रॉप और बहुत तेज स्विचिंग",
+    "केवल AC मेन्स पर काम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Semiconductors, Diodes, Transistors & Power Devices behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Metal-semiconductor junction, majority-carrier device: ≈0.2–0.3V drop, fast recovery. Hence the correct option is: Lower forward drop and very fast switching.",
+   "hi": "धातु-अर्धचालक संधि, बहुसंख्यक-वाहक डिवाइस: ≈0.2–0.3V ड्रॉप, तेज रिकवरी। अतः सही विकल्प है: कम फॉरवर्ड ड्रॉप और बहुत तेज स्विचिंग।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A4 drawing sheet trimmed size is:",
+   "hi": "A4 ड्राइंग शीट का ट्रिम आकार है:"
+  },
+  "options": {
+   "en": [
+    "420 × 594 mm",
+    "297 × 420 mm",
+    "210 × 297 mm",
+    "148 × 210 mm"
+   ],
+   "hi": [
+    "420 × 594 mm",
+    "297 × 420 mm",
+    "210 × 297 mm",
+    "148 × 210 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the Workshop Calculation, Science & Engineering Drawing relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "A series halves each step: A3 297×420, A4 210×297, A5 148×210 mm. Hence the correct option is: 210 × 297 mm.",
+   "hi": "A श्रृंखला प्रत्येक चरण आधी: A3 297×420, A4 210×297, A5 148×210 mm। अतः सही विकल्प है: 210 × 297 mm।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Title block in engineering drawing is normally placed at:",
+   "hi": "इंजीनियरिंग ड्राइंग में टाइटल ब्लॉक सामान्यतः रखा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Bottom right corner of sheet",
+    "Centre of sheet",
+    "Bottom left only",
+    "Top left corner"
+   ],
+   "hi": [
+    "शीट के निचले दाएँ कोने में",
+    "शीट के केंद्र में",
+    "केवल निचले बाएँ",
+    "ऊपरी बाएँ कोने में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Start from the Workshop Calculation, Science & Engineering Drawing principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "BIS practice: title block bottom-right, contains title, scale, drawing number etc. Hence the correct option is: Bottom right corner of sheet.",
+   "hi": "BIS प्रथा: टाइटल ब्लॉक निचला-दायाँ, शीर्षक, स्केल, ड्राइंग संख्या आदि रखता है। अतः सही विकल्प है: शीट के निचले दाएँ कोने में।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Capacitive proximity sensor can detect:",
+   "hi": "धारितीय प्रॉक्सिमिटी सेंसर पता लगा सकता है:"
+  },
+  "options": {
+   "en": [
+    "Metal and non-metal (plastic, liquid, wood)",
+    "Only magnetic material",
+    "Only light",
+    "Metal only"
+   ],
+   "hi": [
+    "धातु और अधातु (प्लास्टिक, तरल, लकड़ी)",
+    "केवल चुंबकीय सामग्री",
+    "केवल प्रकाश",
+    "केवल धातु"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Sensors, Transducers, Relay & Control behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Sensors, Transducers, Relay & Control",
+   "en": "Target changes capacitance of sensing electrode, material need not be metal. Hence the correct option is: Metal and non-metal (plastic, liquid, wood).",
+   "hi": "लक्ष्य संवेदन इलेक्ट्रोड धारिता बदलता है, सामग्री धातु होना आवश्यक नहीं। अतः सही विकल्प है: धातु और अधातु (प्लास्टिक, तरल, लकड़ी)।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Fuse protects circuit mainly against:",
+   "hi": "फ्यूज़ परिपथ की मुख्यतः रक्षा करता है:"
+  },
+  "options": {
+   "en": [
+    "Low voltage",
+    "Overcurrent / short circuit",
+    "Overvoltage only",
+    "Frequency change"
+   ],
+   "hi": [
+    "निम्न वोल्टेज से",
+    "अतिधारा / शॉर्ट सर्किट से",
+    "केवल अतिवोल्टेज से",
+    "आवृत्ति परिवर्तन से"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Safety, Hand Tools, Soldering, PCB & SMD relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "Fuse element melts on excess current, disconnecting supply; rating in amperes. Hence the correct option is: Overcurrent / short circuit.",
+   "hi": "फ्यूज़ तत्व अधिक धारा पर पिघलकर आपूर्ति काटता है; रेटिंग एम्पीयर में। अतः सही विकल्प है: अतिधारा / शॉर्ट सर्किट से।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "On CRO one cycle occupies 10 divisions, TIME/DIV=1 ms/div. Signal frequency is:",
+   "hi": "CRO पर एक चक्र 10 डिवीज़न लेता है, TIME/DIV=1 ms/div है। सिग्नल आवृत्ति है:"
+  },
+  "options": {
+   "en": [
+    "200 Hz",
+    "10 Hz",
+    "50 Hz",
+    "100 Hz"
+   ],
+   "hi": [
+    "200 Hz",
+    "10 Hz",
+    "50 Hz",
+    "100 Hz"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Measuring Instruments & CRO/DSO principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "Period T=10×1=10 ms, f=1/T=1/10ms=100 Hz. Hence the correct option is: 100 Hz.",
+   "hi": "अवधि T=10×1=10 ms, f=1/T=1/10ms=100 Hz। अतः सही विकल्प है: 100 Hz।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Copper is preferred for electrical wires mainly because it has:",
+   "hi": "विद्युत तारों के लिए ताँबा पसंद किया जाता है मुख्यतः क्योंकि इसमें है:"
+  },
+  "options": {
+   "en": [
+    "Low resistivity and good ductility",
+    "High resistivity",
+    "Magnetic property",
+    "Very high melting point only"
+   ],
+   "hi": [
+    "कम प्रतिरोधकता और अच्छी तन्यता",
+    "अधिक प्रतिरोधकता",
+    "चुंबकीय गुण",
+    "केवल बहुत उच्च गलनांक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Basic Electricity, Passive Components, AC & Batteries behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Low resistivity reduces loss/heating; ductile for drawing thin wires. Hence the correct option is: Low resistivity and good ductility.",
+   "hi": "कम प्रतिरोधकता हानि/ताप घटाती है; पतले तार खींचने के लिए तन्य है। अतः सही विकल्प है: कम प्रतिरोधकता और अच्छी तन्यता।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In forward bias, PN junction diode:",
+   "hi": "फॉरवर्ड बायस में PN संधि डायोड:"
+  },
+  "options": {
+   "en": [
+    "Conducts easily after knee voltage",
+    "Blocks current completely",
+    "Works only as capacitor",
+    "Emits light always"
+   ],
+   "hi": [
+    "नी वोल्टेज के बाद आसानी से चालन करता है",
+    "धारा पूरी तरह रोकता है",
+    "केवल कैपेसिटर जैसा काम करता है",
+    "सदैव प्रकाश उत्सर्जित करता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the Semiconductors, Diodes, Transistors & Power Devices relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Forward bias narrows depletion region; beyond knee (≈0.7V Si) current rises sharply. Hence the correct option is: Conducts easily after knee voltage.",
+   "hi": "फॉरवर्ड बायस डिप्लीशन क्षेत्र संकरा करता है; नी (≈0.7V Si) के बाद धारा तेजी से बढ़ती है। अतः सही विकल्प है: नी वोल्टेज के बाद आसानी से चालन करता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 4-to-1 multiplexer needs how many select lines?",
+   "hi": "4-से-1 मल्टीप्लेक्सर को कितनी सिलेक्ट लाइनें चाहिए?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "hi": [
+    "3",
+    "2",
+    "4",
+    "1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Start from the Digital Electronics principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Digital Electronics",
+   "en": "Select lines = log₂(number of inputs) = log₂4 = 2. Hence the correct option is: 2.",
+   "hi": "सिलेक्ट लाइनें = log₂(इनपुटों की संख्या) = log₂4 = 2। अतः सही विकल्प है: 2।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Flux in soldering is used to:",
+   "hi": "सोल्डरिंग में फ्लक्स उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Cool joint instantly",
+    "Increase melting point",
+    "Remove oxide and help solder flow/wet surface",
+    "Act as insulator"
+   ],
+   "hi": [
+    "जोड़ तुरंत ठंडा करने",
+    "गलनांक बढ़ाने",
+    "ऑक्साइड हटाने और सोल्डर प्रवाह/सतह वेट करने",
+    "कुचालक जैसा काम करने"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Safety, Hand Tools, Soldering, PCB & SMD behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "Flux cleans oxide film so molten solder wets copper properly. Hence the correct option is: Remove oxide and help solder flow/wet surface.",
+   "hi": "फ्लक्स ऑक्साइड परत साफ करता है ताकि पिघला सोल्डर ताँबे को ठीक वेट करे। अतः सही विकल्प है: ऑक्साइड हटाने और सोल्डर प्रवाह/सतह वेट करने।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Energy meter (kWh meter) measures:",
+   "hi": "ऊर्जा मीटर (kWh मीटर) मापता है:"
+  },
+  "options": {
+   "en": [
+    "Voltage only",
+    "Resistance",
+    "Instantaneous power only",
+    "Electrical energy consumed over time"
+   ],
+   "hi": [
+    "केवल वोल्टेज",
+    "प्रतिरोध",
+    "केवल तात्कालिक शक्ति",
+    "समय में खपत विद्युत ऊर्जा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the Measuring Instruments & CRO/DSO relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "It integrates power over time, reading in kilowatt-hours (units). Hence the correct option is: Electrical energy consumed over time.",
+   "hi": "यह समय पर शक्ति का समाकलन करता है, किलोवाट-घंटे (यूनिट) में पाठ्यांक। अतः सही विकल्प है: समय में खपत विद्युत ऊर्जा।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which BJT configuration gives both voltage and current gain greater than 1?",
+   "hi": "कौन-सा BJT विन्यास वोल्टेज और धारा दोनों गेन 1 से अधिक देता है?"
+  },
+  "options": {
+   "en": [
+    "Common-collector",
+    "Common-emitter",
+    "Common-base",
+    "None"
+   ],
+   "hi": [
+    "कॉमन-कलेक्टर",
+    "कॉमन-एमिटर",
+    "कॉमन-बेस",
+    "कोई नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Start from the Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "CE gives voltage gain and current gain (β); CB current gain <1, CC voltage gain <1. Hence the correct option is: Common-emitter.",
+   "hi": "CE वोल्टेज गेन और धारा गेन (β) देता है; CB धारा गेन <1, CC वोल्टेज गेन <1। अतः सही विकल्प है: कॉमन-एमिटर।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Transistor in cut-off mode acts like:",
+   "hi": "कट-ऑफ मोड में ट्रांजिस्टर कार्य करता है:"
+  },
+  "options": {
+   "en": [
+    "Closed switch",
+    "Open switch (OFF)",
+    "Voltage source",
+    "Short circuit"
+   ],
+   "hi": [
+    "बंद स्विच जैसा",
+    "खुला स्विच (OFF) जैसा",
+    "वोल्टेज स्रोत",
+    "शॉर्ट सर्किट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall how Semiconductors, Diodes, Transistors & Power Devices behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Cut-off: base current ≈0, collector current ≈0, switch OFF. Hence the correct option is: Open switch (OFF).",
+   "hi": "कट-ऑफ: बेस धारा ≈0, कलेक्टर धारा ≈0, स्विच OFF। अतः सही विकल्प है: खुला स्विच (OFF) जैसा।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "sin 30° value is:",
+   "hi": "sin 30° का मान है:"
+  },
+  "options": {
+   "en": [
+    "0",
+    "1",
+    "1/2",
+    "√3/2"
+   ],
+   "hi": [
+    "0",
+    "1",
+    "1/2",
+    "√3/2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the Workshop Calculation, Science & Engineering Drawing relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "Standard angle: sin30°=0.5, cos30°=√3/2, tan30°=1/√3. Hence the correct option is: 1/2.",
+   "hi": "मानक कोण: sin30°=0.5, cos30°=√3/2, tan30°=1/√3। अतः सही विकल्प है: 1/2।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "If β of a transistor is 49, its α is approximately:",
+   "hi": "यदि ट्रांजिस्टर का β 49 है, तो उसका α लगभग है:"
+  },
+  "options": {
+   "en": [
+    "0.500",
+    "49.0",
+    "1.500",
+    "0.980"
+   ],
+   "hi": [
+    "0.500",
+    "49.0",
+    "1.500",
+    "0.980"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Semiconductors, Diodes, Transistors & Power Devices principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "α=β/(β+1)=49/50≈0.980, always less than 1. Hence the correct option is: 0.980.",
+   "hi": "α=β/(β+1)=49/50≈0.980, सदैव 1 से कम। अतः सही विकल्प है: 0.980।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Inductive proximity sensor detects:",
+   "hi": "प्रेरणिक प्रॉक्सिमिटी सेंसर पता लगाता है:"
+  },
+  "options": {
+   "en": [
+    "Metal objects only",
+    "Water level only",
+    "Light intensity",
+    "Plastic only"
+   ],
+   "hi": [
+    "केवल धातु वस्तुएँ",
+    "केवल जल स्तर",
+    "प्रकाश तीव्रता",
+    "केवल प्लास्टिक"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Sensors, Transducers, Relay & Control behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Sensors, Transducers, Relay & Control",
+   "en": "Metal target disturbs oscillator field via eddy currents. Hence the correct option is: Metal objects only.",
+   "hi": "धातु लक्ष्य भंवर धाराओं से ऑसिलेटर क्षेत्र बिगाड़ता है। अतः सही विकल्प है: केवल धातु वस्तुएँ।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "FM broadcast band in India is approximately:",
+   "hi": "भारत में FM प्रसारण बैंड लगभग है:"
+  },
+  "options": {
+   "en": [
+    "3–30 MHz",
+    "300–3000 MHz",
+    "535–1605 kHz",
+    "88–108 MHz"
+   ],
+   "hi": [
+    "3–30 MHz",
+    "300–3000 MHz",
+    "535–1605 kHz",
+    "88–108 MHz"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the Microcontroller, Computer Hardware & Communication relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "FM radio VHF band 88–108 MHz; 535–1605 kHz is MW AM. Hence the correct option is: 88–108 MHz.",
+   "hi": "FM रेडियो VHF बैंड 88–108 MHz; 535–1605 kHz MW AM है। अतः सही विकल्प है: 88–108 MHz।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Holding current of SCR is:",
+   "hi": "SCR की होल्डिंग धारा है:"
+  },
+  "options": {
+   "en": [
+    "Gate current to turn off",
+    "Maximum surge current",
+    "Minimum anode current to keep it ON",
+    "Reverse leakage"
+   ],
+   "hi": [
+    "बंद करने के लिए गेट धारा",
+    "अधिकतम सर्ज धारा",
+    "उसे ON रखने के लिए न्यूनतम एनोड धारा",
+    "रिवर्स लीकेज"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Start from the Semiconductors, Diodes, Transistors & Power Devices principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "If anode current falls below holding current, SCR turns OFF. Hence the correct option is: Minimum anode current to keep it ON.",
+   "hi": "यदि एनोड धारा होल्डिंग धारा से नीचे गिरे तो SCR OFF हो जाता है। अतः सही विकल्प है: उसे ON रखने के लिए न्यूनतम एनोड धारा।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "AM modulation index if modulating amplitude 6 V and carrier amplitude 12 V is:",
+   "hi": "मॉडुलेटिंग आयाम 6 V और वाहक आयाम 12 V होने पर AM मॉडुलेशन सूचकांक है:"
+  },
+  "options": {
+   "en": [
+    "100% always",
+    "25%",
+    "100%",
+    "50%"
+   ],
+   "hi": [
+    "सदैव 100%",
+    "25%",
+    "100%",
+    "50%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall how Microcontroller, Computer Hardware & Communication behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "m=Vm/Vc=6/12=0.5 i.e. 50%; above 100% causes distortion. Hence the correct option is: 50%.",
+   "hi": "m=Vm/Vc=6/12=0.5 अर्थात 50%; 100% से ऊपर विकृति होती है। अतः सही विकल्प है: 50%।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An encoder that converts 8 input lines into a 3-bit code is called:",
+   "hi": "8 इनपुट लाइनों को 3-बिट कोड में बदलने वाला एनकोडर कहलाता है:"
+  },
+  "options": {
+   "en": [
+    "Octal-to-binary encoder",
+    "Parity generator",
+    "Binary-to-octal decoder",
+    "BCD adder"
+   ],
+   "hi": [
+    "ऑक्टल-से-बाइनरी एनकोडर",
+    "पैरिटी जनरेटर",
+    "बाइनरी-से-ऑक्टल डिकोडर",
+    "BCD एडर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the Digital Electronics relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Digital Electronics",
+   "en": "8 inputs = octal digits, output is 3-bit binary, hence octal-to-binary encoder. Hence the correct option is: Octal-to-binary encoder.",
+   "hi": "8 इनपुट = ऑक्टल अंक, आउटपुट 3-बिट बाइनरी है, अतः ऑक्टल-से-बाइनरी एनकोडर। अतः सही विकल्प है: ऑक्टल-से-बाइनरी एनकोडर।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A non-inverting op-amp amplifier has Rf=40 kΩ, R1=20 kΩ (to ground). Voltage gain is:",
+   "hi": "नॉन-इन्वर्टिंग ऑप-एम्प एम्प्लीफायर में Rf=40 kΩ, R1=20 kΩ (ग्राउंड तक) है। वोल्टेज गेन है:"
+  },
+  "options": {
+   "en": [
+    "-3",
+    "4",
+    "2",
+    "3"
+   ],
+   "hi": [
+    "-3",
+    "4",
+    "2",
+    "3"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Non-inverting gain = 1+Rf/R1 = 1+40/20 = 3, output in phase with input. Hence the correct option is: 3.",
+   "hi": "नॉन-इन्वर्टिंग गेन = 1+Rf/R1 = 1+40/20 = 3, आउटपुट इनपुट के फेज में होता है। अतः सही विकल्प है: 3।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Lead-acid battery cell nominal voltage is about:",
+   "hi": "लेड-एसिड बैटरी सेल का नाममात्र वोल्टेज लगभग है:"
+  },
+  "options": {
+   "en": [
+    "2 V per cell",
+    "12 V per cell",
+    "1.2 V per cell",
+    "3.7 V per cell"
+   ],
+   "hi": [
+    "प्रति सेल 2 V",
+    "प्रति सेल 12 V",
+    "प्रति सेल 1.2 V",
+    "प्रति सेल 3.7 V"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Basic Electricity, Passive Components, AC & Batteries behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Lead-acid ≈2V/cell, so 12V battery has 6 cells; 3.7V is Li-ion, 1.2V Ni-Cd/Ni-MH. Hence the correct option is: 2 V per cell.",
+   "hi": "लेड-एसिड ≈2V/सेल, अतः 12V बैटरी में 6 सेल; 3.7V Li-ion, 1.2V Ni-Cd/Ni-MH है। अतः सही विकल्प है: प्रति सेल 2 V।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "MCB trips on:",
+   "hi": "MCB ट्रिप होता है:"
+  },
+  "options": {
+   "en": [
+    "High frequency",
+    "Overload and short circuit",
+    "Low voltage",
+    "Only earth leakage"
+   ],
+   "hi": [
+    "उच्च आवृत्ति पर",
+    "अतिभार और शॉर्ट सर्किट पर",
+    "निम्न वोल्टेज पर",
+    "केवल अर्थ लीकेज पर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Safety, Hand Tools, Soldering, PCB & SMD relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "Thermal element for overload, magnetic for short circuit; can be reset unlike fuse. Hence the correct option is: Overload and short circuit.",
+   "hi": "अतिभार के लिए तापीय तत्व, शॉर्ट सर्किट के लिए चुंबकीय; फ्यूज़ विपरीत रीसेट हो सकता है। अतः सही विकल्प है: अतिभार और शॉर्ट सर्किट पर।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Voltage-divider bias is popular because it gives:",
+   "hi": "वोल्टेज-डिवाइडर बायस लोकप्रिय है क्योंकि यह देता है:"
+  },
+  "options": {
+   "en": [
+    "Oscillation",
+    "No stability",
+    "Highest power loss always",
+    "Good Q-point stability against β and temperature change"
+   ],
+   "hi": [
+    "दोलन",
+    "कोई स्थिरता नहीं",
+    "सदैव सर्वाधिक शक्ति हानि",
+    "β और तापमान परिवर्तन के विरुद्ध अच्छी Q-बिंदु स्थिरता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Semiconductors, Diodes, Transistors & Power Devices principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Stiff divider fixes base voltage largely independent of β. Hence the correct option is: Good Q-point stability against β and temperature change.",
+   "hi": "कठोर डिवाइडर बेस वोल्टेज को β से काफी स्वतंत्र स्थिर करता है। अतः सही विकल्प है: β और तापमान परिवर्तन के विरुद्ध अच्छी Q-बिंदु स्थिरता।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "1 inch equals:",
+   "hi": "1 इंच बराबर है:"
+  },
+  "options": {
+   "en": [
+    "100 mm",
+    "2.54 mm",
+    "25.4 mm",
+    "10 mm"
+   ],
+   "hi": [
+    "100 mm",
+    "2.54 mm",
+    "25.4 mm",
+    "10 mm"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Workshop Calculation, Science & Engineering Drawing behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "1 inch = 2.54 cm = 25.4 mm exactly. Hence the correct option is: 25.4 mm.",
+   "hi": "1 इंच = 2.54 cm = ठीक 25.4 mm। अतः सही विकल्प है: 25.4 mm।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Inverter converts:",
+   "hi": "इन्वर्टर बदलता है:"
+  },
+  "options": {
+   "en": [
+    "AC to higher AC only",
+    "Light to DC",
+    "DC to AC",
+    "AC to DC"
+   ],
+   "hi": [
+    "केवल AC को उच्च AC में",
+    "प्रकाश को DC में",
+    "DC को AC में",
+    "AC को DC में"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the Microcontroller, Computer Hardware & Communication relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "Battery DC is switched/transformed to AC for loads; rectifier does opposite. Hence the correct option is: DC to AC.",
+   "hi": "बैटरी DC स्विच/ट्रांसफॉर्म होकर लोड के लिए AC बनती है; रेक्टिफायर विपरीत करता है। अतः सही विकल्प है: DC को AC में।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "IC 7400 in 74-series TTL is a:",
+   "hi": "74-श्रृंखला TTL में IC 7400 है:"
+  },
+  "options": {
+   "en": [
+    "Quad 2-input NAND gate",
+    "Hex inverter (NOT gates)",
+    "Quad 2-input AND gate",
+    "Quad 2-input OR gate"
+   ],
+   "hi": [
+    "क्वाड 2-इनपुट NAND गेट",
+    "हेक्स इन्वर्टर (NOT गेट)",
+    "क्वाड 2-इनपुट AND गेट",
+    "क्वाड 2-इनपुट OR गेट"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Start from the Digital Electronics principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Digital Electronics",
+   "en": "Standard 74-series numbering: 7400 is quad 2-input nand gate. Hence the correct option is: Quad 2-input NAND gate.",
+   "hi": "मानक 74-श्रृंखला क्रमांकन: 7400 क्वाड 2-इनपुट NAND गेट है। अतः सही विकल्प है: क्वाड 2-इनपुट NAND गेट।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "8051 microcontroller has on-chip RAM of:",
+   "hi": "8051 माइक्रोकंट्रोलर में ऑन-चिप RAM होती है:"
+  },
+  "options": {
+   "en": [
+    "128 bytes",
+    "64 KB",
+    "4 KB",
+    "2 KB"
+   ],
+   "hi": [
+    "128 बाइट",
+    "64 KB",
+    "4 KB",
+    "2 KB"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Microcontroller, Computer Hardware & Communication behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "Classic 8051: 128 B RAM, 4 KB ROM, 4 ports, 2 timers. Hence the correct option is: 128 bytes.",
+   "hi": "क्लासिक 8051: 128 B RAM, 4 KB ROM, 4 पोर्ट, 2 टाइमर। अतः सही विकल्प है: 128 बाइट।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Area of rectangle 12 m × 8 m is:",
+   "hi": "12 m × 8 m आयत का क्षेत्रफल है:"
+  },
+  "options": {
+   "en": [
+    "96 m²",
+    "192 m²",
+    "40 m²",
+    "48 m²"
+   ],
+   "hi": [
+    "96 m²",
+    "192 m²",
+    "40 m²",
+    "48 m²"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the Workshop Calculation, Science & Engineering Drawing relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Workshop Calculation, Science & Engineering Drawing",
+   "en": "Area=length×breadth=12×8=96 m². Hence the correct option is: 96 m².",
+   "hi": "क्षेत्रफल=लंबाई×चौड़ाई=12×8=96 m²। अतः सही विकल्प है: 96 m²।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Before opening SMPS/TV chassis, important precaution is:",
+   "hi": "SMPS/TV चेसिस खोलने से पहले महत्वपूर्ण सावधानी है:"
+  },
+  "options": {
+   "en": [
+    "Discharge large filter capacitor and unplug mains",
+    "Touch capacitor terminals to check",
+    "Pour water to cool",
+    "Keep mains ON"
+   ],
+   "hi": [
+    "बड़े फिल्टर कैपेसिटर डिस्चार्ज करें और मेन्स प्लग निकालें",
+    "जाँचने के लिए कैपेसिटर टर्मिनल छुएँ",
+    "ठंडा करने पानी डालें",
+    "मेन्स चालू रखें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Start from the Safety, Hand Tools, Soldering, PCB & SMD principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "Bulk capacitor can retain lethal charge after unplugging; discharge through resistor. Hence the correct option is: Discharge large filter capacitor and unplug mains.",
+   "hi": "बल्क कैपेसिटर प्लग निकालने के बाद घातक आवेश रख सकता है; प्रतिरोध से डिस्चार्ज करें। अतः सही विकल्प है: बड़े फिल्टर कैपेसिटर डिस्चार्ज करें और मेन्स प्लग निकालें।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Moving-iron meter can measure:",
+   "hi": "मूविंग-आयरन मीटर माप सकता है:"
+  },
+  "options": {
+   "en": [
+    "Only frequency",
+    "Only DC",
+    "Only resistance",
+    "Both AC and DC (RMS for AC)"
+   ],
+   "hi": [
+    "केवल आवृत्ति",
+    "केवल DC",
+    "केवल प्रतिरोध",
+    "AC और DC दोनों (AC के लिए RMS)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall how Measuring Instruments & CRO/DSO behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "Iron vane attraction depends on current magnitude squared, works on AC/DC, non-uniform scale. Hence the correct option is: Both AC and DC (RMS for AC).",
+   "hi": "लोहे के वेन का आकर्षण धारा परिमाण वर्ग पर निर्भर, AC/DC पर काम, असमान स्केल। अतः सही विकल्प है: AC और DC दोनों (AC के लिए RMS)।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Allen key (hex key) is used for screws with:",
+   "hi": "एलन की (हेक्स की) किस पेंच के लिए उपयोग होती है?"
+  },
+  "options": {
+   "en": [
+    "Square head only",
+    "Slotted head",
+    "Phillips cross head",
+    "Hexagonal socket head"
+   ],
+   "hi": [
+    "केवल वर्ग हेड",
+    "खांचेदार हेड",
+    "फिलिप्स क्रॉस हेड",
+    "षट्कोणीय सॉकेट हेड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the Safety, Hand Tools, Soldering, PCB & SMD relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "L-shaped hex bar fits internal hexagon socket. Hence the correct option is: Hexagonal socket head.",
+   "hi": "L-आकार हेक्स छड़ आंतरिक षट्कोण सॉकेट में फिट होती है। अतः सही विकल्प है: षट्कोणीय सॉकेट हेड।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An inverting op-amp amplifier has Rf=47 kΩ and R1=4.7 kΩ. Its voltage gain is:",
+   "hi": "इन्वर्टिंग ऑप-एम्प एम्प्लीफायर में Rf=47 kΩ और R1=4.7 kΩ है। इसका वोल्टेज गेन है:"
+  },
+  "options": {
+   "en": [
+    "-5",
+    "-10",
+    "10",
+    "-20"
+   ],
+   "hi": [
+    "-5",
+    "-10",
+    "10",
+    "-20"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Start from the Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Inverting gain = −Rf/R1 = −47/4.7 = -10; minus sign shows 180° phase shift. Hence the correct option is: -10.",
+   "hi": "इन्वर्टिंग गेन = −Rf/R1 = −47/4.7 = -10; ऋण चिह्न 180° फेज शिफ्ट दर्शाता है। अतः सही विकल्प है: -10।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Darlington pair is used to obtain:",
+   "hi": "डार्लिंगटन युग्म प्राप्त करने के लिए उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Very high current gain",
+    "Negative resistance",
+    "Oscillation only",
+    "Very low gain"
+   ],
+   "hi": [
+    "बहुत अधिक धारा गेन",
+    "ऋणात्मक प्रतिरोध",
+    "केवल दोलन",
+    "बहुत कम गेन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall how Semiconductors, Diodes, Transistors & Power Devices behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Overall β ≈ β1×β2, useful for relay/motor driving with small base current. Hence the correct option is: Very high current gain.",
+   "hi": "कुल β ≈ β1×β2, छोटी बेस धारा से रिले/मोटर चलाने में उपयोगी। अतः सही विकल्प है: बहुत अधिक धारा गेन।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "8051 accumulator is register:",
+   "hi": "8051 एक्यूमुलेटर रजिस्टर है:"
+  },
+  "options": {
+   "en": [
+    "DPTR",
+    "B only",
+    "A (8-bit)",
+    "PSW"
+   ],
+   "hi": [
+    "DPTR",
+    "केवल B",
+    "A (8-बिट)",
+    "PSW"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the Microcontroller, Computer Hardware & Communication relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "Accumulator A holds operands/results of arithmetic/logic operations. Hence the correct option is: A (8-bit).",
+   "hi": "एक्यूमुलेटर A अंकगणित/लॉजिक संक्रियाओं के ऑपरेंड/परिणाम रखता है। अतः सही विकल्प है: A (8-बिट)।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A non-inverting op-amp amplifier has Rf=30 kΩ, R1=10 kΩ (to ground). Voltage gain is:",
+   "hi": "नॉन-इन्वर्टिंग ऑप-एम्प एम्प्लीफायर में Rf=30 kΩ, R1=10 kΩ (ग्राउंड तक) है। वोल्टेज गेन है:"
+  },
+  "options": {
+   "en": [
+    "4",
+    "-4",
+    "3",
+    "5"
+   ],
+   "hi": [
+    "4",
+    "-4",
+    "3",
+    "5"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Start from the Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Non-inverting gain = 1+Rf/R1 = 1+30/10 = 4, output in phase with input. Hence the correct option is: 4.",
+   "hi": "नॉन-इन्वर्टिंग गेन = 1+Rf/R1 = 1+30/10 = 4, आउटपुट इनपुट के फेज में होता है। अतः सही विकल्प है: 4।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "An ideal op-amp has which pair of properties?",
+   "hi": "आदर्श ऑप-एम्प में कौन-सा युग्म होता है?"
+  },
+  "options": {
+   "en": [
+    "Finite gain of exactly 10",
+    "Zero input impedance and infinite output impedance",
+    "Infinite input impedance and zero output impedance",
+    "Infinite output impedance"
+   ],
+   "hi": [
+    "ठीक 10 का सीमित गेन",
+    "शून्य इनपुट प्रतिबाधा और अनंत आउटपुट प्रतिबाधा",
+    "अनंत इनपुट प्रतिबाधा और शून्य आउटपुट प्रतिबाधा",
+    "अनंत आउटपुट प्रतिबाधा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Ideal op-amp: infinite gain, infinite input impedance, zero output impedance, infinite bandwidth. Hence the correct option is: Infinite input impedance and zero output impedance.",
+   "hi": "आदर्श ऑप-एम्प: अनंत गेन, अनंत इनपुट प्रतिबाधा, शून्य आउटपुट प्रतिबाधा, अनंत बैंडविड्थ। अतः सही विकल्प है: अनंत इनपुट प्रतिबाधा और शून्य आउटपुट प्रतिबाधा।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A 9 V supply is connected across a 3 Ω resistor. Current through it is:",
+   "hi": "9 V आपूर्ति 3 Ω प्रतिरोध के पार जुड़ी है। उसमें धारा है:"
+  },
+  "options": {
+   "en": [
+    "6 A",
+    "1.5 A",
+    "4 A",
+    "3 A"
+   ],
+   "hi": [
+    "6 A",
+    "1.5 A",
+    "4 A",
+    "3 A"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the Basic Electricity, Passive Components, AC & Batteries relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Basic Electricity, Passive Components, AC & Batteries",
+   "en": "Ohm's law I=V/R=9/3=3 A. Hence the correct option is: 3 A.",
+   "hi": "ओम नियम I=V/R=9/3=3 A। अतः सही विकल्प है: 3 A।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Green (or green-yellow) wire in wiring indicates:",
+   "hi": "वायरिंग में हरा (या हरा-पीला) तार दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Neutral conductor",
+    "Live conductor",
+    "Phase return only",
+    "Earth conductor"
+   ],
+   "hi": [
+    "न्यूट्रल चालक",
+    "लाइव चालक",
+    "केवल फेज रिटर्न",
+    "अर्थ चालक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Start from the Safety, Hand Tools, Soldering, PCB & SMD principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "Colour code: red/brown live, black/blue neutral, green/yellow earth. Hence the correct option is: Earth conductor.",
+   "hi": "रंग कोड: लाल/भूरा लाइव, काला/नीला न्यूट्रल, हरा/पीला अर्थ। अतः सही विकल्प है: अर्थ चालक।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "ESD wrist strap is worn while handling electronic boards to:",
+   "hi": "इलेक्ट्रॉनिक बोर्ड संभालते समय ESD कलाई पट्टा पहना जाता है ताकि:"
+  },
+  "options": {
+   "en": [
+    "Hold tools",
+    "Safely discharge static charge to ground",
+    "Increase static charge",
+    "Protect from mains shock as insulation"
+   ],
+   "hi": [
+    "औज़ार पकड़े",
+    "स्थैतिक आवेश सुरक्षित रूप से ग्राउंड में डिस्चार्ज हो",
+    "स्थैतिक आवेश बढ़े",
+    "कुचालक के रूप में मेन्स झटके से बचाए"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall how Safety, Hand Tools, Soldering, PCB & SMD behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Safety, Hand Tools, Soldering, PCB & SMD",
+   "en": "1MΩ resistor in strap bleeds static slowly, protecting CMOS/ICs from ESD damage. Hence the correct option is: Safely discharge static charge to ground.",
+   "hi": "पट्टे में 1MΩ प्रतिरोध स्थैतिक धीरे बहाता है, CMOS/IC को ESD क्षति से बचाता है। अतः सही विकल्प है: स्थैतिक आवेश सुरक्षित रूप से ग्राउंड में डिस्चार्ज हो।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Microcontroller differs from microprocessor mainly because microcontroller has:",
+   "hi": "माइक्रोकंट्रोलर माइक्रोप्रोसेसर से मुख्यतः भिन्न है क्योंकि माइक्रोकंट्रोलर में होता है:"
+  },
+  "options": {
+   "en": [
+    "Only CPU, no memory",
+    "No I/O ports",
+    "Only RAM",
+    "CPU, memory and I/O on single chip"
+   ],
+   "hi": [
+    "केवल CPU, मेमोरी नहीं",
+    "कोई I/O पोर्ट नहीं",
+    "केवल RAM",
+    "एकल चिप पर CPU, मेमोरी और I/O"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the Microcontroller, Computer Hardware & Communication relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Microcontroller, Computer Hardware & Communication",
+   "en": "Microcontroller = computer on chip for embedded control; microprocessor needs external memory/IO. Hence the correct option is: CPU, memory and I/O on single chip.",
+   "hi": "माइक्रोकंट्रोलर = एम्बेडेड नियंत्रण के लिए चिप पर कंप्यूटर; माइक्रोप्रोसेसर को बाहरी मेमोरी/IO चाहिए। अतः सही विकल्प है: एकल चिप पर CPU, मेमोरी और I/O।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "What is the binary equivalent of decimal number 73?",
+   "hi": "दशमलव संख्या 73 का बाइनरी तुल्यांक क्या है?"
+  },
+  "options": {
+   "en": [
+    "1001001",
+    "1001011",
+    "1000110",
+    "1001110"
+   ],
+   "hi": [
+    "1001001",
+    "1001011",
+    "1000110",
+    "1001110"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Start from the Digital Electronics principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Digital Electronics",
+   "en": "Divide 73 repeatedly by 2 and read remainders upward; the result is 1001001 (check: place values sum to 73). Hence the correct option is: 1001001.",
+   "hi": "73 को बार-बार 2 से भाग देकर शेषफल नीचे से ऊपर पढ़ें; परिणाम 1001001 है (स्थान मानों का योग 73 होता है)। अतः सही विकल्प है: 1001001।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Base of BJT is made thin and lightly doped so that:",
+   "hi": "BJT का बेस पतला और हल्का डोप्ड बनाया जाता है ताकि:"
+  },
+  "options": {
+   "en": [
+    "All carriers recombine in base",
+    "Most injected carriers reach collector",
+    "Emitter stops injection",
+    "Collector current becomes zero"
+   ],
+   "hi": [
+    "सभी वाहक बेस में पुनर्संयोजित हों",
+    "अधिकांश इंजेक्ट वाहक कलेक्टर पहुँचें",
+    "एमिटर इंजेक्शन रोके",
+    "कलेक्टर धारा शून्य हो"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall how Semiconductors, Diodes, Transistors & Power Devices behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Thin base minimises recombination, most carriers diffuse to collector. Hence the correct option is: Most injected carriers reach collector.",
+   "hi": "पतला बेस पुनर्संयोजन न्यूनतम करता है, अधिकांश वाहक कलेक्टर तक विसरित होते हैं। अतः सही विकल्प है: अधिकांश इंजेक्ट वाहक कलेक्टर पहुँचें।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "RC phase-shift oscillator needs total phase shift from RC network of:",
+   "hi": "RC फेज-शिफ्ट ऑसिलेटर को RC नेटवर्क से कुल फेज शिफ्ट चाहिए:"
+  },
+  "options": {
+   "en": [
+    "90°",
+    "0°",
+    "180°",
+    "45°"
+   ],
+   "hi": [
+    "90°",
+    "0°",
+    "180°",
+    "45°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555 relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Analog Electronics: Amplifiers, Op-Amp, Oscillators & 555",
+   "en": "Amplifier (CE/inverting) gives 180°, RC network gives another 180°, total 360°. Hence the correct option is: 180°.",
+   "hi": "एम्प्लीफायर (CE/इन्वर्टिंग) 180° देता है, RC नेटवर्क और 180°, कुल 360°। अतः सही विकल्प है: 180°।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A zener regulator: input 12 V, zener voltage 6 V, zener current (no load) 20 mA. Series resistor value is:",
+   "hi": "जेनर रेगुलेटर: इनपुट 12 V, जेनर वोल्टेज 6 V, जेनर धारा (बिना लोड) 20 mA है। श्रृंखला प्रतिरोध मान है:"
+  },
+  "options": {
+   "en": [
+    "600 Ω",
+    "150 Ω",
+    "300 Ω",
+    "400 Ω"
+   ],
+   "hi": [
+    "600 Ω",
+    "150 Ω",
+    "300 Ω",
+    "400 Ω"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Start from the Semiconductors, Diodes, Transistors & Power Devices principle/formula, work out the required quantity or behaviour step by step, then match with options.",
+   "keyConcept": "Semiconductors, Diodes, Transistors & Power Devices",
+   "en": "Rs=(Vin−Vz)/Iz=(12−6)/0.02=300 Ω. Hence the correct option is: 300 Ω.",
+   "hi": "Rs=(Vin−Vz)/Iz=(12−6)/0.02=300 Ω। अतः सही विकल्प है: 300 Ω।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Multimeter in resistance mode must be used on circuit that is:",
+   "hi": "प्रतिरोध मोड में मल्टीमीटर ऐसे परिपथ पर उपयोग होना चाहिए जो:"
+  },
+  "options": {
+   "en": [
+    "Connected to mains",
+    "Under load current",
+    "Switched OFF and discharged",
+    "Live at 230 V"
+   ],
+   "hi": [
+    "मेन्स से जुड़ा हो",
+    "लोड धारा के अधीन हो",
+    "बंद और डिस्चार्ज हो",
+    "230 V पर लाइव हो"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall how Measuring Instruments & CRO/DSO behaves under the stated condition; apply that rule (with units/sign where numeric) to select the option.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "Ohmmeter uses own battery; external voltage gives wrong reading and can damage meter. Hence the correct option is: Switched OFF and discharged.",
+   "hi": "ओममीटर अपनी बैटरी उपयोग करता है; बाहरी वोल्टेज गलत पाठ्यांक देता और मीटर क्षतिग्रस्त कर सकता है। अतः सही विकल्प है: बंद और डिस्चार्ज हो।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Electronics Mechanic",
+  "subject": "Electronics Mechanic",
+  "topic": "Electronics Mechanic Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Moving-coil (PMMC) meter measures directly:",
+   "hi": "मूविंग-कॉइल (PMMC) मीटर सीधे मापता है:"
+  },
+  "options": {
+   "en": [
+    "Frequency",
+    "DC quantities",
+    "AC only",
+    "Power factor"
+   ],
+   "hi": [
+    "आवृत्ति",
+    "DC राशियाँ",
+    "केवल AC",
+    "शक्ति गुणांक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the Measuring Instruments & CRO/DSO relation/definition that the question tests, substitute the given condition or values, and reject options violating it.",
+   "keyConcept": "Measuring Instruments & CRO/DSO",
+   "en": "PMMC torque proportional to DC current, uniform scale; AC needs rectifier. Hence the correct option is: DC quantities.",
+   "hi": "PMMC बलाघूर्ण DC धारा के समानुपाती, समान स्केल; AC को रेक्टिफायर चाहिए। अतः सही विकल्प है: DC राशियाँ।"
+  }
+ }
+]

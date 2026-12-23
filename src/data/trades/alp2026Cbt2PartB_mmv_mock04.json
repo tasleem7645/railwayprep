@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Area of circle radius 7 cm (π=22/7):",
+   "hi": "7 सेमी त्रिज्या वृत्त का क्षेत्रफल (π=22/7):"
+  },
+  "options": {
+   "en": [
+    "44 cm²",
+    "49 cm²",
+    "154 cm²",
+    "308 cm²"
+   ],
+   "hi": [
+    "44 सेमी²",
+    "49 सेमी²",
+    "154 सेमी²",
+    "308 सेमी²"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Workshop Calculation formula/concept step by step with the given values, keeping units consistent.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Area = πr² = 22/7 × 49 = 154 cm².",
+   "hi": "क्षेत्रफल = πr² = 22/7 × 49 = 154 सेमी²।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does central locking actuator mean / do?",
+   "hi": "मोटर वाहन ट्रेड में सेंट्रल लॉकिंग एक्चुएटर का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Small switch current energises relay feeding horn heavy current",
+    "Senses crank speed/position for ECU injection and ignition timing",
+    "Small motor/solenoid locking-unlocking door latch",
+    "Cabin coil where refrigerant evaporates absorbing heat"
+   ],
+   "hi": [
+    "छोटी स्विच धारा रिले सक्रिय कर हॉर्न को भारी धारा देती है",
+    "ECU इंजेक्शन व इग्निशन टाइमिंग हेतु क्रैंक गति/स्थिति संवेदित करता है",
+    "दरवाज़ा कुंडी लॉक-अनलॉक करने वाली छोटी मोटर/सोलनॉइड",
+    "केबिन कॉइल जहाँ रेफ्रिजरेंट वाष्पित हो ऊष्मा सोखता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what central locking actuator is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Central locking actuator: Small motor/solenoid locking-unlocking door latch. Operated by remote or driver door switch.",
+   "hi": "सेंट्रल लॉकिंग एक्चुएटर: दरवाज़ा कुंडी लॉक-अनलॉक करने वाली छोटी मोटर/सोलनॉइड। रिमोट या चालक दरवाज़ा स्विच से संचालित होता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains white smoke diesel?",
+   "hi": "निम्नलिखित में से कौन डीजल सफेद धुआँ को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "One or more cylinders failing to burn charge properly",
+    "Drive supplied to all four wheels for traction",
+    "Unburnt fuel vapour / water in exhaust indicating cold/misfire",
+    "Complete dismantling, inspection, repair/replacement and reassembly"
+   ],
+   "hi": [
+    "एक या अधिक सिलेंडरों का चार्ज ठीक न जलाना",
+    "कर्षण हेतु चारों पहियों को ड्राइव मिलती है",
+    "एग्जॉस्ट में अप्रज्वलित ईंधन वाष्प / जल, ठंडा/मिसफायर दर्शाता है",
+    "पूर्ण खोलना, निरीक्षण, मरम्मत/बदलाव व पुनः जोड़ना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what white smoke diesel is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "White smoke diesel: Unburnt fuel vapour / water in exhaust indicating cold/misfire. Persistent white smoke may indicate coolant entering cylinder.",
+   "hi": "डीजल सफेद धुआँ: एग्जॉस्ट में अप्रज्वलित ईंधन वाष्प / जल, ठंडा/मिसफायर दर्शाता है। लगातार सफेद धुआँ सिलेंडर में कूलेंट प्रवेश दर्शा सकता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about cutting plane line. The correct explanation is:",
+   "hi": "मैकेनिक से काट तल रेखा के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Permissible variation in a dimension",
+    "Thick chain line showing where section is cut",
+    "Sheet with grid lines for plotting curves/data",
+    "Arrow line pointing to feature for note/size"
+   ],
+   "hi": [
+    "आयाम में अनुमेय भिन्नता",
+    "सेक्शन कहाँ कटा है दिखाने वाली मोटी चेन रेखा",
+    "वक्र/डेटा आलेखन हेतु ग्रिड रेखाओं वाली शीट",
+    "नोट/आकार हेतु विशेषता की ओर इशारा करने वाली तीर रेखा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what cutting plane line is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Cutting plane line: Thick chain line showing where section is cut. Arrows show viewing direction of section.",
+   "hi": "काट तल रेखा: सेक्शन कहाँ कटा है दिखाने वाली मोटी चेन रेखा। तीर सेक्शन देखने की दिशा दिखाते हैं।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes cylinder honing?",
+   "hi": "सिलेंडर होनिंग का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Extra fuel supplied during cold starting for easy ignition",
+    "Lower end of connecting rod fitted on the crank pin with bearing shells",
+    "Replaceable sleeve forming inner wall of cylinder",
+    "Finishing bore with cross-hatch pattern retaining oil film"
+   ],
+   "hi": [
+    "आसान प्रज्वलन हेतु ठंडी स्टार्ट में अतिरिक्त ईंधन",
+    "कनेक्टिंग रॉड का निचला सिरा जो बेयरिंग शेल के साथ क्रैंक पिन पर लगा होता है",
+    "सिलेंडर की आंतरिक दीवार बनाने वाली बदली जा सकने वाली स्लीव",
+    "तेल फिल्म रखने वाले क्रॉस-हैच पैटर्न से बोर परिष्करण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what cylinder honing is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Cylinder honing: Finishing bore with cross-hatch pattern retaining oil film. Done after reboring before fitting new rings/piston.",
+   "hi": "सिलेंडर होनिंग: तेल फिल्म रखने वाले क्रॉस-हैच पैटर्न से बोर परिष्करण। नई रिंग/पिस्टन लगाने से पहले रीबोरिंग बाद किया जाता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does drawing sheet A3 size mean / do?",
+   "hi": "मोटर वाहन ट्रेड में ड्रॉइंग शीट A3 आकार का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "297 mm × 420 mm standard sheet",
+    "Box on drawing giving title, scale, material and drawing number",
+    "Projection seen looking from above object",
+    "Bureau of Indian Standards setting drawing standards like SP 46"
+   ],
+   "hi": [
+    "297 मिमी × 420 मिमी मानक शीट",
+    "ड्रॉइंग पर शीर्षक, स्केल, सामग्री और ड्रॉइंग संख्या देने वाला बॉक्स",
+    "वस्तु के ऊपर से देखने पर प्रक्षेपण",
+    "SP 46 जैसे ड्रॉइंग मानक तय करने वाला भारतीय मानक ब्यूरो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what drawing sheet A3 size is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Drawing sheet a3 size: 297 mm × 420 mm standard sheet. A series each size is half/double of next.",
+   "hi": "ड्रॉइंग शीट A3 आकार: 297 मिमी × 420 मिमी मानक शीट। A श्रृंखला में प्रत्येक आकार अगले का आधा/दोगुना है।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains air impact wrench?",
+   "hi": "निम्नलिखित में से कौन एयर इम्पैक्ट रिंच को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Stroboscopic light checking ignition timing marks on running engine",
+    "Cross/L wrench loosening wheel nuts",
+    "Marks centre point for drilling with conical point",
+    "Pneumatic wrench delivering hammering torque for wheel nuts"
+   ],
+   "hi": [
+    "चलते इंजन पर इग्निशन टाइमिंग चिह्न जाँचने वाली स्ट्रोबोस्कोपिक लाइट",
+    "पहिया नट ढीले करने वाला क्रॉस/L रिंच",
+    "शंक्वाकार नोक से ड्रिलिंग हेतु केंद्र बिंदु अंकित करता है",
+    "पहिया नटों हेतु हथौड़ा टॉर्क देने वाला वायवीय रिंच"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what air impact wrench is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Air impact wrench: Pneumatic wrench delivering hammering torque for wheel nuts. Final tightening should be checked with torque wrench.",
+   "hi": "एयर इम्पैक्ट रिंच: पहिया नटों हेतु हथौड़ा टॉर्क देने वाला वायवीय रिंच। अंतिम कसाव टॉर्क रिंच से जाँचना चाहिए।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about two-stroke engine. The correct explanation is:",
+   "hi": "मैकेनिक से दो-स्ट्रोक इंजन के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Power stroke every crankshaft revolution, ports instead of valves often",
+    "Pin joining piston to small end of connecting rod",
+    "Machined surface in head on which valve face seals",
+    "Drives camshaft at half crankshaft speed"
+   ],
+   "hi": [
+    "हर क्रैंकशाफ्ट चक्कर में पावर स्ट्रोक, प्रायः वाल्व के बजाय पोर्ट",
+    "पिस्टन को कनेक्टिंग रॉड के स्मॉल एंड से जोड़ने वाली पिन",
+    "हेड में मशीनी सतह जिस पर वाल्व फलक सील करता है",
+    "कैमशाफ्ट को क्रैंकशाफ्ट की आधी गति से चलाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what two-stroke engine is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Two-stroke engine: Power stroke every crankshaft revolution, ports instead of valves often. Simpler but higher emission and fuel loss.",
+   "hi": "दो-स्ट्रोक इंजन: हर क्रैंकशाफ्ट चक्कर में पावर स्ट्रोक, प्रायः वाल्व के बजाय पोर्ट। सरल पर अधिक उत्सर्जन व ईंधन हानि होती है।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes automatic transmission ATF?",
+   "hi": "ऑटोमैटिक ट्रांसमिशन ATF का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Continuously variable transmission using belt/pulleys, no fixed gears",
+    "Bearing pressing diaphragm fingers to disengage clutch",
+    "Gear lubricant grade for manual gearbox/transaxle",
+    "Special oil for lubrication, cooling and hydraulic control in AT"
+   ],
+   "hi": [
+    "बेल्ट/पुली उपयोग करने वाला निरंतर परिवर्ती ट्रांसमिशन, निश्चित गियर नहीं",
+    "क्लच अलग करने हेतु डायाफ्राम उँगलियाँ दबाने वाला बेयरिंग",
+    "मैनुअल गियरबॉक्स/ट्रांसएक्सल हेतु गियर स्नेहक ग्रेड",
+    "AT में स्नेहन, शीतलन व हाइड्रोलिक नियंत्रण हेतु विशेष तेल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what automatic transmission ATF is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Transmission & Clutch",
+   "en": "Automatic transmission atf: Special oil for lubrication, cooling and hydraulic control in AT. Burnt ATF smells and darkens, indicating overheating.",
+   "hi": "ऑटोमैटिक ट्रांसमिशन ATF: AT में स्नेहन, शीतलन व हाइड्रोलिक नियंत्रण हेतु विशेष तेल। जला ATF गंध व गहरा रंग ओवरहीटिंग दर्शाता है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does oil sludge mean / do?",
+   "hi": "मोटर वाहन ट्रेड में ऑयल स्लज का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Oil-filled tappet automatically maintaining zero valve clearance",
+    "Retaining ring locking piston pin in piston bosses",
+    "Thick deposits from oxidised oil, moisture and dirt",
+    "Power developed inside cylinders by gas pressure"
+   ],
+   "hi": [
+    "तेल भरा टैपेट जो स्वतः शून्य वाल्व क्लीयरेंस रखता है",
+    "पिस्टन बॉस में पिस्टन पिन लॉक करने वाली रिटेनिंग रिंग",
+    "ऑक्सीकृत तेल, नमी व गंदगी से गाढ़ा जमाव",
+    "गैस दबाव द्वारा सिलेंडरों के अंदर विकसित शक्ति"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what oil sludge is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Oil sludge: Thick deposits from oxidised oil, moisture and dirt. Blocked oil passages from sludge cause bearing failure.",
+   "hi": "ऑयल स्लज: ऑक्सीकृत तेल, नमी व गंदगी से गाढ़ा जमाव। स्लज से बंद तेल मार्ग बेयरिंग विफलता करते हैं।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains overhead camshaft OHC?",
+   "hi": "निम्नलिखित में से कौन ओवरहेड कैमशाफ्ट OHC को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Camshaft mounted in cylinder head above valves",
+    "Vent allowing crankcase gases to escape / PCV route",
+    "Charge igniting before spark due to hot spot",
+    "Good wear resistance, damping and low cost"
+   ],
+   "hi": [
+    "वाल्वों के ऊपर सिलेंडर हेड में लगा कैमशाफ्ट",
+    "क्रैंककेस गैसों को निकलने देने वाला वेंट / PCV मार्ग",
+    "गर्म स्थान से स्पार्क से पहले चार्ज प्रज्वलित होना",
+    "अच्छा घिसाव प्रतिरोध, अवमंदन और कम लागत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what overhead camshaft OHC is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Overhead camshaft ohc: Camshaft mounted in cylinder head above valves. Fewer moving parts allow higher engine speed.",
+   "hi": "ओवरहेड कैमशाफ्ट OHC: वाल्वों के ऊपर सिलेंडर हेड में लगा कैमशाफ्ट। कम चल भाग अधिक इंजन गति देते हैं।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about air cooling fins. The correct explanation is:",
+   "hi": "मैकेनिक से वायु शीतलन फिन के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Drilled passages in block carrying pressurised oil to bearings",
+    "Manufacturer specified km/time after which oil+filter replaced",
+    "Extended surfaces increasing heat dissipation to air",
+    "Removes metal particles and dirt from circulating oil"
+   ],
+   "hi": [
+    "बेयरिंगों तक दबावयुक्त तेल ले जाने वाले ब्लॉक में ड्रिल मार्ग",
+    "निर्माता निर्दिष्ट किमी/समय बाद तेल+फिल्टर बदला जाता है",
+    "हवा में ऊष्मा अपव्यय बढ़ाने वाली विस्तारित सतहें",
+    "परिसंचारी तेल से धातु कण और गंदगी हटाता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what air cooling fins is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Cooling & Lubrication",
+   "en": "Air cooling fins: Extended surfaces increasing heat dissipation to air. Dirt on fins reduces cooling efficiency.",
+   "hi": "वायु शीतलन फिन: हवा में ऊष्मा अपव्यय बढ़ाने वाली विस्तारित सतहें। फिन पर गंदगी शीतलन दक्षता घटाती है।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes kingpin inclination?",
+   "hi": "किंगपिन झुकाव का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Forward/backward tilt of steering axis viewed from side",
+    "Stack of curved steel leaves supporting load in commercial vehicles",
+    "Bar linking left-right suspension reducing body roll in turns",
+    "Inward tilt of kingpin/steering axis viewed from front"
+   ],
+   "hi": [
+    "पार्श्व से देखने पर स्टीयरिंग अक्ष का आगे/पीछे झुकाव",
+    "वाणिज्यिक वाहनों में लोड सहने वाली मुड़ी स्टील पत्तियों का ढेर",
+    "मोड़ में बॉडी रोल घटाने वाली बाएँ-दाएँ सस्पेंशन जोड़ने वाली छड़",
+    "सामने से देखने पर किंगपिन/स्टीयरिंग अक्ष का अंदर झुकाव"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what kingpin inclination is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Brakes, Steering & Suspension",
+   "en": "Kingpin inclination: Inward tilt of kingpin/steering axis viewed from front. Reduces steering effort and tyre scrub.",
+   "hi": "किंगपिन झुकाव: सामने से देखने पर किंगपिन/स्टीयरिंग अक्ष का अंदर झुकाव। स्टीयरिंग प्रयास व टायर घिसाव घटाता है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does power window motor mean / do?",
+   "hi": "मोटर वाहन ट्रेड में पावर विंडो मोटर का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Components across same voltage, current divides",
+    "Pinion drive engaging flywheel and overrunning after start",
+    "Motor with regulator raising/lowering door glass",
+    "Electronic anti-theft system preventing starting without coded key"
+   ],
+   "hi": [
+    "घटक समान वोल्टेज पर, धारा बँटती है",
+    "फ्लाईव्हील से जुड़कर स्टार्ट बाद ओवररन करने वाला पिनियन ड्राइव",
+    "दरवाज़ा काँच उठाने/गिराने वाली रेगुलेटर सहित मोटर",
+    "कोडित चाबी बिना स्टार्ट रोकने वाली इलेक्ट्रॉनिक चोरी-रोधी प्रणाली"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what power window motor is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Power window motor: Motor with regulator raising/lowering door glass. Reversing polarity reverses motor direction.",
+   "hi": "पावर विंडो मोटर: दरवाज़ा काँच उठाने/गिराने वाली रेगुलेटर सहित मोटर। ध्रुवता उलटने से मोटर दिशा उलटती है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains tyre tread wear indicator?",
+   "hi": "निम्नलिखित में से कौन टायर ट्रेड घिसाव सूचक को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Hygroscopic hydraulic fluid transmitting pedal pressure to brakes",
+    "Inward tilt of kingpin/steering axis viewed from front",
+    "Raised bars in grooves showing minimum tread depth",
+    "Pinion gear moves toothed rack sideways to turn wheels"
+   ],
+   "hi": [
+    "पैडल दबाव ब्रेक तक पहुँचाने वाला आर्द्रताग्राही हाइड्रोलिक द्रव",
+    "सामने से देखने पर किंगपिन/स्टीयरिंग अक्ष का अंदर झुकाव",
+    "न्यूनतम ट्रेड गहराई दिखाने वाली खाँचों में उठी पट्टियाँ",
+    "पिनियन गियर दाँतेदार रैक को पार्श्व चलाकर पहिए मोड़ता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what tyre tread wear indicator is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Brakes, Steering & Suspension",
+   "en": "Tyre tread wear indicator: Raised bars in grooves showing minimum tread depth. Flush with tread means tyre replacement due.",
+   "hi": "टायर ट्रेड घिसाव सूचक: न्यूनतम ट्रेड गहराई दिखाने वाली खाँचों में उठी पट्टियाँ। ट्रेड के बराबर होना टायर बदलाव आवश्यक दर्शाता है।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about camshaft position sensor. The correct explanation is:",
+   "hi": "मैकेनिक से कैमशाफ्ट पोज़िशन सेंसर के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Motor driving wiper linkage through worm gear reduction",
+    "Identifies cylinder phase for sequential injection/ignition",
+    "Gas used in car air-conditioning system",
+    "Step-up transformer raising battery voltage to spark voltage"
+   ],
+   "hi": [
+    "वर्म गियर कमी द्वारा वाइपर लिंकेज चलाने वाली मोटर",
+    "क्रमिक इंजेक्शन/इग्निशन हेतु सिलेंडर चरण पहचानता है",
+    "कार वातानुकूलन प्रणाली में उपयोग गैस",
+    "बैटरी वोल्टेज को स्पार्क वोल्टेज तक बढ़ाने वाला स्टेप-अप ट्रांसफॉर्मर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what camshaft position sensor is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Camshaft position sensor: Identifies cylinder phase for sequential injection/ignition. Works with crank sensor to identify No.1 TDC compression.",
+   "hi": "कैमशाफ्ट पोज़िशन सेंसर: क्रमिक इंजेक्शन/इग्निशन हेतु सिलेंडर चरण पहचानता है। क्रैंक सेंसर के साथ नं.1 TDC संपीड़न पहचानता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes oil drain tray?",
+   "hi": "ऑयल ड्रेन ट्रे का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Thin blades of known thickness for measuring small gaps",
+    "Cross-point tip fitting cross-recess screws",
+    "Tray collecting used oil during oil change",
+    "Pliers with tips fitting circlip holes to expand/compress it"
+   ],
+   "hi": [
+    "छोटे अंतर मापने हेतु ज्ञात मोटाई की पतली ब्लेडें",
+    "क्रॉस-गड्ढे वाले पेंचों हेतु क्रॉस-नोक सिरा",
+    "तेल बदलते समय प्रयुक्त तेल इकट्ठा करने वाली ट्रे",
+    "सर्क्लिप छिद्रों में फिट नोकों से उसे फैलाने/दबाने वाले प्लायर्स"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what oil drain tray is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Oil drain tray: Tray collecting used oil during oil change. Used oil must not be poured into drain/soil.",
+   "hi": "ऑयल ड्रेन ट्रे: तेल बदलते समय प्रयुक्त तेल इकट्ठा करने वाली ट्रे। प्रयुक्त तेल नाली/मिट्टी में नहीं डालना चाहिए।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does chain thin line mean / do?",
+   "hi": "मोटर वाहन ट्रेड में चेन थिन लाइन का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Sheet with grid lines for plotting curves/data",
+    "Long-short line used for centre lines and cutting planes",
+    "Arrow line pointing to feature for note/size",
+    "Conventional lines showing major/minor diameter of thread"
+   ],
+   "hi": [
+    "वक्र/डेटा आलेखन हेतु ग्रिड रेखाओं वाली शीट",
+    "सेंटर लाइन व काट तल हेतु लंबी-छोटी रेखा",
+    "नोट/आकार हेतु विशेषता की ओर इशारा करने वाली तीर रेखा",
+    "थ्रेड के मेजर/माइनर व्यास दिखाने वाली पारंपरिक रेखाएँ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what chain thin line is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Chain thin line: Long-short line used for centre lines and cutting planes. Also called long-dashed dotted line.",
+   "hi": "चेन थिन लाइन: सेंटर लाइन व काट तल हेतु लंबी-छोटी रेखा। लंबी-डैश बिंदु रेखा भी कहते हैं।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains CVT?",
+   "hi": "निम्नलिखित में से कौन CVT को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Last gear reduction before differential/wheels",
+    "Unit splitting drive between front and rear axles",
+    "Constant velocity joint transmitting drive through steering angles",
+    "Continuously variable transmission using belt/pulleys, no fixed gears"
+   ],
+   "hi": [
+    "डिफरेंशियल/पहियों से पहले अंतिम गियर कमी",
+    "आगे व पीछे एक्सल के बीच ड्राइव बाँटने वाली इकाई",
+    "स्टीयरिंग कोणों पर ड्राइव संचारित करने वाला स्थिर वेग जोड़",
+    "बेल्ट/पुली उपयोग करने वाला निरंतर परिवर्ती ट्रांसमिशन, निश्चित गियर नहीं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what CVT is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Transmission & Clutch",
+   "en": "Cvt: Continuously variable transmission using belt/pulleys, no fixed gears. Keeps engine in efficient speed range smoothly.",
+   "hi": "CVT: बेल्ट/पुली उपयोग करने वाला निरंतर परिवर्ती ट्रांसमिशन, निश्चित गियर नहीं। इंजन को सुचारू रूप से दक्ष गति परास में रखता है।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about grease. The correct explanation is:",
+   "hi": "मैकेनिक से ग्रीस के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Semi-solid lubricant for bearings and chassis points",
+    "Cleaning cooling system deposits by circulating flushing solution",
+    "Limits maximum oil pressure by returning excess oil to sump",
+    "Coolant circulation by density difference without pump"
+   ],
+   "hi": [
+    "बेयरिंग व चेसिस बिंदुओं हेतु अर्ध-ठोस स्नेहक",
+    "फ्लशिंग घोल घुमाकर शीतलन प्रणाली जमाव साफ करना",
+    "अतिरिक्त तेल सम्प को लौटाकर अधिकतम तेल दबाव सीमित करता है",
+    "पंप बिना घनत्व अंतर से कूलेंट परिसंचरण"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what grease is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Cooling & Lubrication",
+   "en": "Grease: Semi-solid lubricant for bearings and chassis points. Stays in place where oil would leak away.",
+   "hi": "ग्रीस: बेयरिंग व चेसिस बिंदुओं हेतु अर्ध-ठोस स्नेहक। जहाँ तेल बह जाता वहाँ टिका रहता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes ECU?",
+   "hi": "ECU (इंजन नियंत्रण इकाई) का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Return path to battery negative through body/engine metal",
+    "Diagnostic tool reading fault codes and live data from ECU",
+    "Front heat exchanger releasing refrigerant heat to outside air",
+    "Computer controlling fuel injection and ignition from sensor inputs"
+   ],
+   "hi": [
+    "बॉडी/इंजन धातु द्वारा बैटरी नेगेटिव तक वापसी मार्ग",
+    "ECU से दोष कोड व लाइव डेटा पढ़ने वाला निदान उपकरण",
+    "रेफ्रिजरेंट ऊष्मा बाहरी हवा में छोड़ने वाला सामने का ऊष्मा विनिमयक",
+    "सेंसर इनपुट से ईंधन इंजेक्शन व इग्निशन नियंत्रित करने वाला कंप्यूटर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what ECU is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Ecu: Computer controlling fuel injection and ignition from sensor inputs. Stores fault codes readable by scanner.",
+   "hi": "ECU (इंजन नियंत्रण इकाई): सेंसर इनपुट से ईंधन इंजेक्शन व इग्निशन नियंत्रित करने वाला कंप्यूटर। स्कैनर द्वारा पढ़े जाने वाले दोष कोड संग्रहित करता है।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does thread representation mean / do?",
+   "hi": "मोटर वाहन ट्रेड में थ्रेड निरूपण का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Drawing made without instruments, proportionate by eye",
+    "Conventional lines showing major/minor diameter of thread",
+    "Line extending feature edge to dimension line",
+    "Long-short line used for centre lines and cutting planes"
+   ],
+   "hi": [
+    "बिना उपकरण, आँख से अनुपातिक बनाई ड्रॉइंग",
+    "थ्रेड के मेजर/माइनर व्यास दिखाने वाली पारंपरिक रेखाएँ",
+    "विशेषता किनारे को डाइमेंशन लाइन तक बढ़ाने वाली रेखा",
+    "सेंटर लाइन व काट तल हेतु लंबी-छोटी रेखा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what thread representation is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Thread representation: Conventional lines showing major/minor diameter of thread. Avoids drawing actual helical thread profile.",
+   "hi": "थ्रेड निरूपण: थ्रेड के मेजर/माइनर व्यास दिखाने वाली पारंपरिक रेखाएँ। वास्तविक कुंडलित थ्रेड प्रोफ़ाइल बनाने से बचाता है।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Current through 12 Ω resistor connected to 24 V:",
+   "hi": "24 V से जुड़े 12 Ω प्रतिरोधक में धारा:"
+  },
+  "options": {
+   "en": [
+    "0.5 A",
+    "288 A",
+    "2 A",
+    "36 A"
+   ],
+   "hi": [
+    "0.5 A",
+    "288 A",
+    "2 A",
+    "36 A"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Apply the Workshop Calculation formula/concept step by step with the given values, keeping units consistent.",
+   "keyConcept": "Workshop Calculation",
+   "en": "I = V/R = 24/12 = 2 A.",
+   "hi": "I = V/R = 24/12 = 2 A।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about variable valve timing VVT. The correct explanation is:",
+   "hi": "मैकेनिक से परिवर्ती वाल्व टाइमिंग VVT के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Shaft with eccentric weights cancelling engine vibration",
+    "Valve bypassing exhaust around turbine to limit boost",
+    "Two camshafts in head, separate for intake and exhaust valves",
+    "System changing valve timing with speed/load for efficiency"
+   ],
+   "hi": [
+    "इंजन कंपन निरस्त करने वाले उत्केंद्र भार वाला शाफ्ट",
+    "बूस्ट सीमित करने हेतु एग्जॉस्ट को टर्बाइन से बायपास करने वाला वाल्व",
+    "हेड में दो कैमशाफ्ट, इनटेक व एग्जॉस्ट वाल्वों हेतु अलग",
+    "दक्षता हेतु गति/लोड से वाल्व टाइमिंग बदलने वाली प्रणाली"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what variable valve timing VVT is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Variable valve timing vvt: System changing valve timing with speed/load for efficiency. Improves low-speed torque and high-speed power both.",
+   "hi": "परिवर्ती वाल्व टाइमिंग VVT: दक्षता हेतु गति/लोड से वाल्व टाइमिंग बदलने वाली प्रणाली। कम-गति टॉर्क और उच्च-गति शक्ति दोनों सुधारती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes camber angle?",
+   "hi": "कैम्बर कोण का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Pinion gear moves toothed rack sideways to turn wheels",
+    "Forward/backward tilt of steering axis viewed from side",
+    "Inward/outward tilt of wheel top viewed from front",
+    "Damping device controlling spring oscillation"
+   ],
+   "hi": [
+    "पिनियन गियर दाँतेदार रैक को पार्श्व चलाकर पहिए मोड़ता है",
+    "पार्श्व से देखने पर स्टीयरिंग अक्ष का आगे/पीछे झुकाव",
+    "सामने से देखने पर पहिया शीर्ष का अंदर/बाहर झुकाव",
+    "स्प्रिंग दोलन नियंत्रित करने वाला अवमंदन उपकरण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what camber angle is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Brakes, Steering & Suspension",
+   "en": "Camber angle: Inward/outward tilt of wheel top viewed from front. Excess camber causes one-sided tyre wear.",
+   "hi": "कैम्बर कोण: सामने से देखने पर पहिया शीर्ष का अंदर/बाहर झुकाव। अधिक कैम्बर एकतरफा टायर घिसाव करता है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does limited slip differential LSD mean / do?",
+   "hi": "मोटर वाहन ट्रेड में सीमित स्लिप डिफरेंशियल LSD का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Unit splitting drive between front and rear axles",
+    "Constant velocity joint transmitting drive through steering angles",
+    "Differential limiting speed difference between wheels for traction",
+    "Joint allowing drive transmission at varying angle"
+   ],
+   "hi": [
+    "आगे व पीछे एक्सल के बीच ड्राइव बाँटने वाली इकाई",
+    "स्टीयरिंग कोणों पर ड्राइव संचारित करने वाला स्थिर वेग जोड़",
+    "कर्षण हेतु पहियों के बीच गति अंतर सीमित करने वाला डिफरेंशियल",
+    "परिवर्ती कोण पर ड्राइव संचारण देने वाला जोड़"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what limited slip differential LSD is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Transmission & Clutch",
+   "en": "Limited slip differential lsd: Differential limiting speed difference between wheels for traction. Helps when one wheel is on slippery surface.",
+   "hi": "सीमित स्लिप डिफरेंशियल LSD: कर्षण हेतु पहियों के बीच गति अंतर सीमित करने वाला डिफरेंशियल। एक पहिया फिसलन सतह पर होने पर मदद करता है।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains caster angle?",
+   "hi": "निम्नलिखित में से कौन कैस्टर कोण को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Adding weights to correct uneven mass distribution of wheel",
+    "Hydraulic cylinder pushing brake shoes against drum",
+    "Forward/backward tilt of steering axis viewed from side",
+    "Inward tilt of kingpin/steering axis viewed from front"
+   ],
+   "hi": [
+    "पहिए के असमान द्रव्यमान वितरण सुधारने हेतु भार जोड़ना",
+    "ब्रेक शू को ड्रम के विरुद्ध धकेलने वाला हाइड्रोलिक सिलेंडर",
+    "पार्श्व से देखने पर स्टीयरिंग अक्ष का आगे/पीछे झुकाव",
+    "सामने से देखने पर किंगपिन/स्टीयरिंग अक्ष का अंदर झुकाव"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what caster angle is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Brakes, Steering & Suspension",
+   "en": "Caster angle: Forward/backward tilt of steering axis viewed from side. Positive caster gives steering self-centring.",
+   "hi": "कैस्टर कोण: पार्श्व से देखने पर स्टीयरिंग अक्ष का आगे/पीछे झुकाव। धनात्मक कैस्टर स्टीयरिंग स्वयं-केंद्रण देता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about backfire. The correct explanation is:",
+   "hi": "मैकेनिक से बैकफायर के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Excess air raises combustion temperature causing overheating",
+    "Combustion occurring in intake/exhaust manifold with loud pop",
+    "Distance between lowest vehicle point and ground",
+    "Chamber reducing exhaust noise by expansion/absorption"
+   ],
+   "hi": [
+    "अतिरिक्त हवा दहन तापमान बढ़ाकर ओवरहीटिंग करती है",
+    "इनटेक/एग्जॉस्ट मैनिफोल्ड में तेज़ आवाज़ सहित दहन",
+    "वाहन के सबसे निचले बिंदु व जमीन के बीच दूरी",
+    "प्रसार/अवशोषण से एग्जॉस्ट शोर घटाने वाला कक्ष"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what backfire is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Backfire: Combustion occurring in intake/exhaust manifold with loud pop. Wrong ignition timing or lean mixture can cause it.",
+   "hi": "बैकफायर: इनटेक/एग्जॉस्ट मैनिफोल्ड में तेज़ आवाज़ सहित दहन। गलत इग्निशन टाइमिंग या दुबला मिश्रण कर सकता है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes blue smoke?",
+   "hi": "नीला धुआँ का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Finishing bore with cross-hatch pattern retaining oil film",
+    "ECU stops injection during closed-throttle deceleration",
+    "Egg-shaped projection that lifts the valve through tappet or rocker",
+    "Burning lubricating oil in combustion chamber"
+   ],
+   "hi": [
+    "तेल फिल्म रखने वाले क्रॉस-हैच पैटर्न से बोर परिष्करण",
+    "बंद-थ्रॉटल मंदन में ECU इंजेक्शन रोकता है",
+    "अंडाकार उभार जो टैपेट या रॉकर द्वारा वाल्व उठाता है",
+    "दहन कक्ष में स्नेहक तेल जलना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what blue smoke is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Blue smoke: Burning lubricating oil in combustion chamber. Worn rings/valve seals let oil enter chamber.",
+   "hi": "नीला धुआँ: दहन कक्ष में स्नेहक तेल जलना। घिसी रिंग/वाल्व सील तेल कक्ष में जाने देती हैं।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does grease gun mean / do?",
+   "hi": "मोटर वाहन ट्रेड में ग्रीस गन का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Measures intake manifold vacuum for engine diagnosis",
+    "Flat lever removing tyre bead from rim",
+    "Hammer with flat face and hemispherical peen for riveting/shaping",
+    "Hand pump forcing grease into nipples/bearings"
+   ],
+   "hi": [
+    "इंजन निदान हेतु इनटेक मैनिफोल्ड वैक्यूम मापता है",
+    "रिम से टायर बीड निकालने वाला समतल लीवर",
+    "रिवेटिंग/आकार देने हेतु समतल फलक और अर्धगोल पीन वाला हथौड़ा",
+    "निपल/बेयरिंगों में ग्रीस भरने वाला हैंड पंप"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what grease gun is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Grease gun: Hand pump forcing grease into nipples/bearings. Clean nipple before greasing to avoid dirt entry.",
+   "hi": "ग्रीस गन: निपल/बेयरिंगों में ग्रीस भरने वाला हैंड पंप। गंदगी प्रवेश रोकने हेतु ग्रीस से पहले निपल साफ करें।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains vacuum gauge?",
+   "hi": "निम्नलिखित में से कौन वैक्यूम गेज को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Portable lamp lighting dark areas during repair",
+    "Measures intake manifold vacuum for engine diagnosis",
+    "Tightens nuts/bolts to a specified torque value",
+    "Wrench with movable jaw fitting various nut sizes"
+   ],
+   "hi": [
+    "मरम्मत दौरान अंधेरे क्षेत्र प्रकाशित करने वाला पोर्टेबल लैम्प",
+    "इंजन निदान हेतु इनटेक मैनिफोल्ड वैक्यूम मापता है",
+    "नट/बोल्ट को निर्दिष्ट टॉर्क मान तक कसता है",
+    "विभिन्न नट आकारों हेतु चल जबड़े वाला रिंच"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what vacuum gauge is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Vacuum gauge: Measures intake manifold vacuum for engine diagnosis. Fluctuating needle can indicate valve leakage.",
+   "hi": "वैक्यूम गेज: इंजन निदान हेतु इनटेक मैनिफोल्ड वैक्यूम मापता है। डगमगाती सुई वाल्व रिसाव दर्शा सकती है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about knock sensor. The correct explanation is:",
+   "hi": "मैकेनिक से नॉक सेंसर के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Safety link melting to break circuit on excess current",
+    "Return path to battery negative through body/engine metal",
+    "Detects engine knocking vibration, ECU retards ignition timing",
+    "Computer controlling fuel injection and ignition from sensor inputs"
+   ],
+   "hi": [
+    "अधिक धारा पर पिघलकर परिपथ तोड़ने वाली सुरक्षा कड़ी",
+    "बॉडी/इंजन धातु द्वारा बैटरी नेगेटिव तक वापसी मार्ग",
+    "इंजन नॉकिंग कंपन पहचानता है, ECU इग्निशन टाइमिंग पीछे करता है",
+    "सेंसर इनपुट से ईंधन इंजेक्शन व इग्निशन नियंत्रित करने वाला कंप्यूटर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what knock sensor is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Knock sensor: Detects engine knocking vibration, ECU retards ignition timing. Protects engine from detonation damage.",
+   "hi": "नॉक सेंसर: इंजन नॉकिंग कंपन पहचानता है, ECU इग्निशन टाइमिंग पीछे करता है। डेटोनेशन क्षति से इंजन बचाता है।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A tyre makes 500 revolutions per km. Circumference approx:",
+   "hi": "टायर प्रति किमी 500 चक्कर करता है। लगभग परिधि:"
+  },
+  "options": {
+   "en": [
+    "0.5 m",
+    "2 m",
+    "5 m",
+    "1 m"
+   ],
+   "hi": [
+    "0.5 मी",
+    "2 मी",
+    "5 मी",
+    "1 मी"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply the Workshop Calculation formula/concept step by step with the given values, keeping units consistent.",
+   "keyConcept": "Workshop Calculation",
+   "en": "1000 m / 500 = 2 m per revolution.",
+   "hi": "1000 मी / 500 = 2 मी प्रति चक्कर।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does throttle position sensor TPS mean / do?",
+   "hi": "मोटर वाहन ट्रेड में थ्रॉटल पोज़िशन सेंसर TPS का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Mechanical switch interrupting ignition primary circuit",
+    "Senses throttle opening angle for ECU fuelling",
+    "Detects engine knocking vibration, ECU retards ignition timing",
+    "Ultrasonic sensor warning distance to obstacle behind vehicle"
+   ],
+   "hi": [
+    "इग्निशन प्राथमिक परिपथ तोड़ने वाला यांत्रिक स्विच",
+    "ECU ईंधन हेतु थ्रॉटल खुलने का कोण संवेदित करता है",
+    "इंजन नॉकिंग कंपन पहचानता है, ECU इग्निशन टाइमिंग पीछे करता है",
+    "वाहन पीछे बाधा दूरी चेतावनी देने वाला अल्ट्रासोनिक सेंसर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what throttle position sensor TPS is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Throttle position sensor tps: Senses throttle opening angle for ECU fuelling. Fault causes hesitation and erratic acceleration.",
+   "hi": "थ्रॉटल पोज़िशन सेंसर TPS: ECU ईंधन हेतु थ्रॉटल खुलने का कोण संवेदित करता है। दोष से झिझक व अनियमित त्वरण होता है।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains black smoke diesel?",
+   "hi": "निम्नलिखित में से कौन डीजल काला धुआँ को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Machined surface in head on which valve face seals",
+    "Excess fuel / lack of air causing soot in exhaust",
+    "Drives camshaft at half crankshaft speed",
+    "Engine-driven compressor boosting intake air pressure"
+   ],
+   "hi": [
+    "हेड में मशीनी सतह जिस पर वाल्व फलक सील करता है",
+    "अतिरिक्त ईंधन / हवा कमी से एग्जॉस्ट में कालिख",
+    "कैमशाफ्ट को क्रैंकशाफ्ट की आधी गति से चलाता है",
+    "इनटेक हवा दबाव बढ़ाने वाला इंजन-चालित कंप्रेसर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what black smoke diesel is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Black smoke diesel: Excess fuel / lack of air causing soot in exhaust. Choked air filter is a common cause.",
+   "hi": "डीजल काला धुआँ: अतिरिक्त ईंधन / हवा कमी से एग्जॉस्ट में कालिख। बंद एयर फिल्टर सामान्य कारण है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about stoichiometric air-fuel ratio petrol. The correct explanation is:",
+   "hi": "मैकेनिक से पेट्रोल स्टॉइकियोमेट्रिक हवा-ईंधन अनुपात के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "High-pressure pipe supplying all diesel injectors equally",
+    "About 14.7:1 air to petrol by mass for complete combustion",
+    "Liquefied petroleum gas vapourised before entering engine",
+    "Measures intake manifold absolute pressure for ECU fuelling"
+   ],
+   "hi": [
+    "सभी डीजल इंजेक्टरों को समान उच्च-दबाव देने वाला पाइप",
+    "पूर्ण दहन हेतु द्रव्यमान से लगभग 14.7:1 हवा-पेट्रोल",
+    "इंजन प्रवेश से पहले वाष्पित द्रवीकृत पेट्रोलियम गैस",
+    "ECU ईंधन हेतु इनटेक मैनिफोल्ड निरपेक्ष दबाव मापता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what stoichiometric air-fuel ratio petrol is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Fuel & Intake System",
+   "en": "Stoichiometric air-fuel ratio petrol: About 14.7:1 air to petrol by mass for complete combustion. Catalytic converter works best near this ratio.",
+   "hi": "पेट्रोल स्टॉइकियोमेट्रिक हवा-ईंधन अनुपात: पूर्ण दहन हेतु द्रव्यमान से लगभग 14.7:1 हवा-पेट्रोल। कैटेलिटिक कन्वर्टर इस अनुपात के पास सर्वोत्तम कार्य करता है।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes jump start cable?",
+   "hi": "जंप स्टार्ट केबल का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Tool removing bearing/gear from shaft by pulling force",
+    "Heavy cables connecting donor battery to discharged battery",
+    "Magnet on flexible stem retrieving dropped steel parts",
+    "Thin blades of known thickness for measuring small gaps"
+   ],
+   "hi": [
+    "खींचने वाले बल से शाफ्ट से बेयरिंग/गियर निकालने वाला उपकरण",
+    "दाता बैटरी को डिस्चार्ज बैटरी से जोड़ने वाले भारी केबल",
+    "गिरे स्टील भाग उठाने वाला लचीले तने पर चुंबक",
+    "छोटे अंतर मापने हेतु ज्ञात मोटाई की पतली ब्लेडें"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what jump start cable is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Jump start cable: Heavy cables connecting donor battery to discharged battery. Connect positive to positive, negative to engine earth last.",
+   "hi": "जंप स्टार्ट केबल: दाता बैटरी को डिस्चार्ज बैटरी से जोड़ने वाले भारी केबल। पॉजिटिव से पॉजिटिव, नेगेटिव अंत में इंजन अर्थ से जोड़ें।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does particulate matter PM mean / do?",
+   "hi": "मोटर वाहन ट्रेड में कण पदार्थ PM का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Indian emission standard limiting pollutants from vehicles",
+    "Converts CO, HC and NOx into less harmful gases",
+    "Fine soot particles mainly from diesel combustion",
+    "Gas from fuel burning contributing to climate warming"
+   ],
+   "hi": [
+    "वाहनों से प्रदूषक सीमित करने वाला भारतीय उत्सर्जन मानक",
+    "CO, HC और NOx को कम हानिकारक गैसों में बदलता है",
+    "मुख्यतः डीजल दहन से बारीक कालिख कण",
+    "ईंधन जलने से जलवायु तापन में योगदान देने वाली गैस"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what particulate matter PM is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Emission & Environment",
+   "en": "Particulate matter pm: Fine soot particles mainly from diesel combustion. DPF traps PM; BS-VI limits it strictly.",
+   "hi": "कण पदार्थ PM: मुख्यतः डीजल दहन से बारीक कालिख कण। DPF PM रोकता है; BS-VI इसे कड़ाई से सीमित करता है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Brake power 40 kW, indicated power 50 kW. Mechanical efficiency:",
+   "hi": "ब्रेक पावर 40 kW, इंडिकेटेड पावर 50 kW। यांत्रिक दक्षता:"
+  },
+  "options": {
+   "en": [
+    "125%",
+    "90%",
+    "20%",
+    "80%"
+   ],
+   "hi": [
+    "125%",
+    "90%",
+    "20%",
+    "80%"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Apply the Workshop Calculation formula/concept step by step with the given values, keeping units consistent.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Efficiency = 40/50 × 100 = 80%.",
+   "hi": "दक्षता = 40/50 × 100 = 80%।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about knurling representation. The correct explanation is:",
+   "hi": "मैकेनिक से नर्लिंग निरूपण के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Line with arrowheads showing measured distance",
+    "Cross pattern indicating knurled grip surface",
+    "Check-mark-like symbol indicating surface roughness requirement",
+    "Reproduced copy of engineering drawing for workshop use"
+   ],
+   "hi": [
+    "मापी दूरी दिखाने वाली तीर-सिरों वाली रेखा",
+    "नर्ल्ड पकड़ सतह दर्शाने वाला क्रॉस पैटर्न",
+    "सतह खुरदरापन आवश्यकता दर्शाने वाला टिक-जैसा प्रतीक",
+    "वर्कशॉप उपयोग हेतु इंजीनियरिंग ड्रॉइंग की पुनरुत्पादित प्रति"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what knurling representation is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Knurling representation: Cross pattern indicating knurled grip surface. Diamond/straight knurl improves hand grip.",
+   "hi": "नर्लिंग निरूपण: नर्ल्ड पकड़ सतह दर्शाने वाला क्रॉस पैटर्न। हीरा/सीधी नर्ल हाथ पकड़ सुधारती है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes dieseling/run-on?",
+   "hi": "डीज़लिंग/रन-ऑन का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Engine continues running after ignition switched off",
+    "Excess fuel / lack of air causing soot in exhaust",
+    "Engine drives front wheels, common in hatchbacks",
+    "Compressed air into cylinder at TDC to locate leakage path"
+   ],
+   "hi": [
+    "इग्निशन बंद करने बाद इंजन चलता रहना",
+    "अतिरिक्त ईंधन / हवा कमी से एग्जॉस्ट में कालिख",
+    "इंजन आगे के पहिए चलाता है, हैचबैक में सामान्य",
+    "रिसाव मार्ग खोजने हेतु TDC पर सिलेंडर में संपीड़ित हवा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what dieseling/run-on is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Dieseling/run-on: Engine continues running after ignition switched off. Hot carbon deposits ignite mixture without spark.",
+   "hi": "डीज़लिंग/रन-ऑन: इग्निशन बंद करने बाद इंजन चलता रहना। गर्म कार्बन जमाव बिना स्पार्क मिश्रण जलाते हैं।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does thermosiphon cooling mean / do?",
+   "hi": "मोटर वाहन ट्रेड में थर्मोसाइफन शीतलन का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Coolant circulation by density difference without pump",
+    "Multigrade oil behaving as 15 grade cold and 40 grade hot",
+    "Mesh screen at pump pickup preventing large dirt entry",
+    "Opens at set temperature to send coolant to radiator"
+   ],
+   "hi": [
+    "पंप बिना घनत्व अंतर से कूलेंट परिसंचरण",
+    "मल्टीग्रेड तेल जो ठंडा 15 और गर्म 40 ग्रेड जैसा व्यवहार करता है",
+    "बड़ी गंदगी रोकने वाली पंप पिकअप पर जाली स्क्रीन",
+    "निर्धारित तापमान पर खुलकर कूलेंट रेडिएटर भेजता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what thermosiphon cooling is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Cooling & Lubrication",
+   "en": "Thermosiphon cooling: Coolant circulation by density difference without pump. Used in old/small engines, less efficient.",
+   "hi": "थर्मोसाइफन शीतलन: पंप बिना घनत्व अंतर से कूलेंट परिसंचरण। पुराने/छोटे इंजनों में उपयोग, कम दक्ष है।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains immobiliser?",
+   "hi": "निम्नलिखित में से कौन इम्मोबिलाइज़र को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Front heat exchanger releasing refrigerant heat to outside air",
+    "Safety link melting to break circuit on excess current",
+    "Electronic anti-theft system preventing starting without coded key",
+    "Return path to battery negative through body/engine metal"
+   ],
+   "hi": [
+    "रेफ्रिजरेंट ऊष्मा बाहरी हवा में छोड़ने वाला सामने का ऊष्मा विनिमयक",
+    "अधिक धारा पर पिघलकर परिपथ तोड़ने वाली सुरक्षा कड़ी",
+    "कोडित चाबी बिना स्टार्ट रोकने वाली इलेक्ट्रॉनिक चोरी-रोधी प्रणाली",
+    "बॉडी/इंजन धातु द्वारा बैटरी नेगेटिव तक वापसी मार्ग"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what immobiliser is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Immobiliser: Electronic anti-theft system preventing starting without coded key. Key transponder code must match ECU memory.",
+   "hi": "इम्मोबिलाइज़र: कोडित चाबी बिना स्टार्ट रोकने वाली इलेक्ट्रॉनिक चोरी-रोधी प्रणाली। चाबी ट्रांसपोंडर कोड ECU स्मृति से मेल खाना चाहिए।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about valve spring compressor. The correct explanation is:",
+   "hi": "मैकेनिक से वाल्व स्प्रिंग कंप्रेसर के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Tool compressing valve spring to remove collets",
+    "Tool checking/marking 90-degree angle",
+    "Stroboscopic light checking ignition timing marks on running engine",
+    "Cross/L wrench loosening wheel nuts"
+   ],
+   "hi": [
+    "कॉलेट निकालने हेतु वाल्व स्प्रिंग दबाने वाला उपकरण",
+    "90-डिग्री कोण जाँचने/अंकित करने वाला उपकरण",
+    "चलते इंजन पर इग्निशन टाइमिंग चिह्न जाँचने वाली स्ट्रोबोस्कोपिक लाइट",
+    "पहिया नट ढीले करने वाला क्रॉस/L रिंच"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what valve spring compressor is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Valve spring compressor: Tool compressing valve spring to remove collets. Collets lock spring retainer to valve stem.",
+   "hi": "वाल्व स्प्रिंग कंप्रेसर: कॉलेट निकालने हेतु वाल्व स्प्रिंग दबाने वाला उपकरण। कॉलेट स्प्रिंग रिटेनर को वाल्व स्टेम से लॉक करते हैं।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes DOHC?",
+   "hi": "DOHC का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Small gap between rocker arm and valve stem tip when valve is closed",
+    "Rubber-metal mount supporting engine and absorbing vibration",
+    "Oil-filled tappet automatically maintaining zero valve clearance",
+    "Two camshafts in head, separate for intake and exhaust valves"
+   ],
+   "hi": [
+    "वाल्व बंद होने पर रॉकर आर्म और वाल्व स्टेम सिरे के बीच छोटा अंतर",
+    "इंजन को सहारा देकर कंपन सोखने वाली रबर-धातु माउंटिंग",
+    "तेल भरा टैपेट जो स्वतः शून्य वाल्व क्लीयरेंस रखता है",
+    "हेड में दो कैमशाफ्ट, इनटेक व एग्जॉस्ट वाल्वों हेतु अलग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what DOHC is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Dohc: Two camshafts in head, separate for intake and exhaust valves. Allows 4 valves per cylinder and better breathing.",
+   "hi": "DOHC: हेड में दो कैमशाफ्ट, इनटेक व एग्जॉस्ट वाल्वों हेतु अलग। प्रति सिलेंडर 4 वाल्व और बेहतर ब्रीदिंग देता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does hazard sign triangle mean / do?",
+   "hi": "मोटर वाहन ट्रेड में खतरा चिह्न त्रिकोण का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Red reflective triangle warning traffic of broken-down vehicle",
+    "Apply direct pressure with clean cloth and raise injured part",
+    "Collect used oil for authorised recycling, never drain to soil",
+    "Wedge placed against tyre preventing vehicle rolling"
+   ],
+   "hi": [
+    "खराब वाहन की यातायात चेतावनी देने वाला लाल परावर्तक त्रिकोण",
+    "साफ कपड़े से सीधा दबाव दें और घायल भाग उठाएँ",
+    "अधिकृत पुनर्चक्रण हेतु प्रयुक्त तेल इकट्ठा करें, मिट्टी में कभी न बहाएँ",
+    "वाहन लुढ़कना रोकने हेतु टायर के विरुद्ध रखा कील"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what hazard sign triangle is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Safety",
+   "en": "Hazard sign triangle: Red reflective triangle warning traffic of broken-down vehicle. Place well behind vehicle on highway.",
+   "hi": "खतरा चिह्न त्रिकोण: खराब वाहन की यातायात चेतावनी देने वाला लाल परावर्तक त्रिकोण। राजमार्ग पर वाहन के काफी पीछे रखें।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains cetane number?",
+   "hi": "निम्नलिखित में से कौन सीटेन संख्या को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Controls maximum/idle speed by regulating fuel quantity",
+    "Narrow throat increasing air speed and lowering pressure to draw fuel",
+    "Measure of diesel ignition quality / short delay",
+    "Sprays atomised diesel into combustion chamber at high pressure"
+   ],
+   "hi": [
+    "ईंधन मात्रा नियंत्रित कर अधिकतम/आइडल गति नियंत्रित करता है",
+    "संकरा गला जो हवा गति बढ़ाकर दबाव घटाता है और ईंधन खींचता है",
+    "डीजल प्रज्वलन गुणवत्ता / कम विलंब का माप",
+    "उच्च दबाव पर परमाणुकृत डीजल दहन कक्ष में छिड़कता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what cetane number is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Fuel & Intake System",
+   "en": "Cetane number: Measure of diesel ignition quality / short delay. Higher cetane gives easier starting, less knock.",
+   "hi": "सीटेन संख्या: डीजल प्रज्वलन गुणवत्ता / कम विलंब का माप। अधिक सीटेन आसान स्टार्टिंग, कम नॉक देता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about coolant flushing. The correct explanation is:",
+   "hi": "मैकेनिक से कूलेंट फ्लशिंग के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Chemically engineered oil with better stability at temperature extremes",
+    "Oil splashed by moving parts onto bearings/cylinder",
+    "Refractometer/hydrometer checking antifreeze percentage",
+    "Cleaning cooling system deposits by circulating flushing solution"
+   ],
+   "hi": [
+    "तापमान चरम पर बेहतर स्थिरता वाला रासायनिक रूप से निर्मित तेल",
+    "चल भागों द्वारा बेयरिंग/सिलेंडर पर तेल छिड़कना",
+    "एंटीफ्रीज़ प्रतिशत जाँचने वाला रिफ्रैक्टोमीटर/हाइड्रोमीटर",
+    "फ्लशिंग घोल घुमाकर शीतलन प्रणाली जमाव साफ करना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what coolant flushing is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Cooling & Lubrication",
+   "en": "Coolant flushing: Cleaning cooling system deposits by circulating flushing solution. Done before refilling fresh coolant mixture.",
+   "hi": "कूलेंट फ्लशिंग: फ्लशिंग घोल घुमाकर शीतलन प्रणाली जमाव साफ करना। ताज़ा कूलेंट मिश्रण भरने से पहले किया जाता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes hydrocarbon HC emission?",
+   "hi": "हाइड्रोकार्बन HC उत्सर्जन का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Pollution Under Control certificate after exhaust emission test",
+    "Unburnt fuel vapour in exhaust from incomplete combustion",
+    "Urea solution injected to convert NOx into nitrogen and water",
+    "Measures exhaust oxygen to correct air-fuel mixture"
+   ],
+   "hi": [
+    "एग्जॉस्ट उत्सर्जन परीक्षण बाद प्रदूषण नियंत्रण प्रमाणपत्र",
+    "अपूर्ण दहन से एग्जॉस्ट में अप्रज्वलित ईंधन वाष्प",
+    "NOx को नाइट्रोजन व जल में बदलने हेतु इंजेक्ट यूरिया घोल",
+    "हवा-ईंधन मिश्रण सुधारने हेतु एग्जॉस्ट ऑक्सीजन मापता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what hydrocarbon HC emission is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Emission & Environment",
+   "en": "Hydrocarbon hc emission: Unburnt fuel vapour in exhaust from incomplete combustion. Misfire sharply increases HC emission.",
+   "hi": "हाइड्रोकार्बन HC उत्सर्जन: अपूर्ण दहन से एग्जॉस्ट में अप्रज्वलित ईंधन वाष्प। मिसफायर HC उत्सर्जन तेज़ी से बढ़ाता है।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does wheel balancing mean / do?",
+   "hi": "मोटर वाहन ट्रेड में व्हील बैलेंसिंग का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Limits rear brake pressure to prevent rear wheel locking",
+    "Adding weights to correct uneven mass distribution of wheel",
+    "Rubber bush isolating vibration at suspension joints",
+    "Angle of wheels pointing in/out viewed from above"
+   ],
+   "hi": [
+    "पिछले पहिए लॉक रोकने हेतु पिछला ब्रेक दबाव सीमित करता है",
+    "पहिए के असमान द्रव्यमान वितरण सुधारने हेतु भार जोड़ना",
+    "सस्पेंशन जोड़ों पर कंपन अलग करने वाली रबर बुश",
+    "ऊपर से देखने पर पहियों के अंदर/बाहर मुड़ने का कोण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what wheel balancing is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Brakes, Steering & Suspension",
+   "en": "Wheel balancing: Adding weights to correct uneven mass distribution of wheel. Imbalance causes vibration at speed.",
+   "hi": "व्हील बैलेंसिंग: पहिए के असमान द्रव्यमान वितरण सुधारने हेतु भार जोड़ना। असंतुलन गति पर कंपन करता है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains workshop housekeeping?",
+   "hi": "निम्नलिखित में से कौन वर्कशॉप सफाई व्यवस्था को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Use gloves/goggles and neutralise spills, keep away from skin/eyes",
+    "Inflatable cushion deploying in crash to protect occupant",
+    "Apply direct pressure with clean cloth and raise injured part",
+    "Keeping floor/tools clean and organised to prevent accidents"
+   ],
+   "hi": [
+    "दस्ताने/चश्मा उपयोग करें, गिरा अम्ल उदासीन करें, त्वचा/आँख से दूर रखें",
+    "दुर्घटना में यात्री बचाने हेतु खुलने वाला फुलाने योग्य कुशन",
+    "साफ कपड़े से सीधा दबाव दें और घायल भाग उठाएँ",
+    "दुर्घटना रोकने हेतु फर्श/उपकरण साफ व व्यवस्थित रखना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what workshop housekeeping is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Safety",
+   "en": "Workshop housekeeping: Keeping floor/tools clean and organised to prevent accidents. Oil spill on floor is slipping hazard.",
+   "hi": "वर्कशॉप सफाई व्यवस्था: दुर्घटना रोकने हेतु फर्श/उपकरण साफ व व्यवस्थित रखना। फर्श पर तेल गिरना फिसलने का खतरा है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about battery charger. The correct explanation is:",
+   "hi": "मैकेनिक से बैटरी चार्जर के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Device supplying controlled DC to recharge battery",
+    "Two pointed legs for transferring/marking distances and arcs",
+    "Heavy cables connecting donor battery to discharged battery",
+    "Machine supplying compressed air for tools/inflation"
+   ],
+   "hi": [
+    "बैटरी पुनः चार्ज हेतु नियंत्रित DC देने वाला उपकरण",
+    "दूरी स्थानांतरित/अंकित करने और चाप हेतु दो नोकदार टाँगें",
+    "दाता बैटरी को डिस्चार्ज बैटरी से जोड़ने वाले भारी केबल",
+    "उपकरण/फुलाने हेतु संपीड़ित हवा देने वाली मशीन"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what battery charger is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Battery charger: Device supplying controlled DC to recharge battery. Slow charging is gentler than fast boost charging.",
+   "hi": "बैटरी चार्जर: बैटरी पुनः चार्ज हेतु नियंत्रित DC देने वाला उपकरण। धीमी चार्जिंग तेज़ बूस्ट चार्जिंग से सौम्य है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes hydraulic press?",
+   "hi": "हाइड्रोलिक प्रेस का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Gauge measuring cylinder compression pressure while cranking",
+    "Press using hydraulic pressure for fitting/removing bushes and bearings",
+    "Jack supporting gearbox during removal/fitting",
+    "One end open jaw and other end ring for same nut size"
+   ],
+   "hi": [
+    "क्रैंकिंग समय सिलेंडर संपीड़न दबाव मापने वाला गेज",
+    "बुश व बेयरिंग लगाने/निकालने हेतु हाइड्रोलिक दबाव वाला प्रेस",
+    "निकालने/लगाने दौरान गियरबॉक्स सहने वाला जैक",
+    "एक सिरा खुला जबड़ा और दूसरा रिंग, एक ही नट आकार हेतु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what hydraulic press is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Hydraulic press: Press using hydraulic pressure for fitting/removing bushes and bearings. Supports must align to avoid cracking housing.",
+   "hi": "हाइड्रोलिक प्रेस: बुश व बेयरिंग लगाने/निकालने हेतु हाइड्रोलिक दबाव वाला प्रेस। हाउसिंग दरकने से बचने हेतु सहारे संरेखित हों।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does coolant temperature sensor ECT mean / do?",
+   "hi": "मोटर वाहन ट्रेड में कूलेंट तापमान सेंसर ECT का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Senses coolant temperature for cold enrichment and fan control",
+    "Computer controlling fuel injection and ignition from sensor inputs",
+    "Front heat exchanger releasing refrigerant heat to outside air",
+    "Safety link melting to break circuit on excess current"
+   ],
+   "hi": [
+    "ठंडी समृद्धि व पंखा नियंत्रण हेतु कूलेंट तापमान संवेदित करता है",
+    "सेंसर इनपुट से ईंधन इंजेक्शन व इग्निशन नियंत्रित करने वाला कंप्यूटर",
+    "रेफ्रिजरेंट ऊष्मा बाहरी हवा में छोड़ने वाला सामने का ऊष्मा विनिमयक",
+    "अधिक धारा पर पिघलकर परिपथ तोड़ने वाली सुरक्षा कड़ी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what coolant temperature sensor ECT is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Coolant temperature sensor ect: Senses coolant temperature for cold enrichment and fan control. Fault can cause hard cold start or excess fuel use.",
+   "hi": "कूलेंट तापमान सेंसर ECT: ठंडी समृद्धि व पंखा नियंत्रण हेतु कूलेंट तापमान संवेदित करता है। दोष कठिन ठंडी स्टार्ट या अधिक ईंधन उपयोग कर सकता है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Simple interest on ₹10,000 at 10% per year for 2 years:",
+   "hi": "₹10,000 पर 10% वार्षिक दर से 2 वर्ष साधारण ब्याज:"
+  },
+  "options": {
+   "en": [
+    "₹2,000",
+    "₹1,000",
+    "₹2,100",
+    "₹20,000"
+   ],
+   "hi": [
+    "₹2,000",
+    "₹1,000",
+    "₹2,100",
+    "₹20,000"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Apply the Workshop Calculation formula/concept step by step with the given values, keeping units consistent.",
+   "keyConcept": "Workshop Calculation",
+   "en": "SI = PRT/100 = 10000×10×2/100 = ₹2,000.",
+   "hi": "SI = PRT/100 = 10000×10×2/100 = ₹2,000।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about direct injection petrol GDI. The correct explanation is:",
+   "hi": "मैकेनिक से प्रत्यक्ष इंजेक्शन पेट्रोल GDI के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "ECU stops injection during closed-throttle deceleration",
+    "Egg-shaped projection that lifts the valve through tappet or rocker",
+    "Returns valve to its seat and keeps it closed",
+    "Petrol injected directly into combustion chamber"
+   ],
+   "hi": [
+    "बंद-थ्रॉटल मंदन में ECU इंजेक्शन रोकता है",
+    "अंडाकार उभार जो टैपेट या रॉकर द्वारा वाल्व उठाता है",
+    "वाल्व को सीट पर वापस लाकर बंद रखती है",
+    "पेट्रोल सीधे दहन कक्ष में इंजेक्ट होता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what direct injection petrol GDI is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Direct injection petrol gdi: Petrol injected directly into combustion chamber. Higher compression possible due to charge cooling.",
+   "hi": "प्रत्यक्ष इंजेक्शन पेट्रोल GDI: पेट्रोल सीधे दहन कक्ष में इंजेक्ट होता है। चार्ज शीतलन से अधिक संपीड़न संभव है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes planetary gear set?",
+   "hi": "प्लैनेटरी गियर सेट का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Last gear reduction before differential/wheels",
+    "Sun, planet and ring gears giving multiple ratios in AT",
+    "Unit splitting drive between front and rear axles",
+    "Constant velocity joint transmitting drive through steering angles"
+   ],
+   "hi": [
+    "डिफरेंशियल/पहियों से पहले अंतिम गियर कमी",
+    "AT में कई अनुपात देने वाले सन, प्लैनेट व रिंग गियर",
+    "आगे व पीछे एक्सल के बीच ड्राइव बाँटने वाली इकाई",
+    "स्टीयरिंग कोणों पर ड्राइव संचारित करने वाला स्थिर वेग जोड़"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what planetary gear set is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Transmission & Clutch",
+   "en": "Planetary gear set: Sun, planet and ring gears giving multiple ratios in AT. Holding different members gives different gear ratios.",
+   "hi": "प्लैनेटरी गियर सेट: AT में कई अनुपात देने वाले सन, प्लैनेट व रिंग गियर। विभिन्न सदस्य रोकने से भिन्न गियर अनुपात मिलते हैं।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does seat belt mean / do?",
+   "hi": "मोटर वाहन ट्रेड में सीट बेल्ट का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Keeping floor/tools clean and organised to prevent accidents",
+    "Restraint reducing injury in crash by holding occupant",
+    "Apply direct pressure with clean cloth and raise injured part",
+    "Collect used oil for authorised recycling, never drain to soil"
+   ],
+   "hi": [
+    "दुर्घटना रोकने हेतु फर्श/उपकरण साफ व व्यवस्थित रखना",
+    "यात्री को पकड़कर दुर्घटना में चोट घटाने वाला संयम",
+    "साफ कपड़े से सीधा दबाव दें और घायल भाग उठाएँ",
+    "अधिकृत पुनर्चक्रण हेतु प्रयुक्त तेल इकट्ठा करें, मिट्टी में कभी न बहाएँ"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what seat belt is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Safety",
+   "en": "Seat belt: Restraint reducing injury in crash by holding occupant. Pretensioner tightens belt instantly in crash.",
+   "hi": "सीट बेल्ट: यात्री को पकड़कर दुर्घटना में चोट घटाने वाला संयम। प्रीटेंशनर दुर्घटना में बेल्ट तुरंत कसता है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains cast iron cylinder block advantage?",
+   "hi": "निम्नलिखित में से कौन कास्ट आयरन सिलेंडर ब्लॉक लाभ को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Replaceable sleeve forming inner wall of cylinder",
+    "Lever transferring cam motion to valve stem",
+    "Good wear resistance, damping and low cost",
+    "Shaft with eccentric weights cancelling engine vibration"
+   ],
+   "hi": [
+    "सिलेंडर की आंतरिक दीवार बनाने वाली बदली जा सकने वाली स्लीव",
+    "कैम गति वाल्व स्टेम तक पहुँचाने वाला लीवर",
+    "अच्छा घिसाव प्रतिरोध, अवमंदन और कम लागत",
+    "इंजन कंपन निरस्त करने वाले उत्केंद्र भार वाला शाफ्ट"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what cast iron cylinder block advantage is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Cast iron cylinder block advantage: Good wear resistance, damping and low cost. Heavier than aluminium but durable for commercial engines.",
+   "hi": "कास्ट आयरन सिलेंडर ब्लॉक लाभ: अच्छा घिसाव प्रतिरोध, अवमंदन और कम लागत। एल्युमिनियम से भारी पर वाणिज्यिक इंजनों हेतु टिकाऊ है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about rich mixture. The correct explanation is:",
+   "hi": "मैकेनिक से समृद्ध मिश्रण के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "High-pressure pipe supplying all diesel injectors equally",
+    "Liquefied petroleum gas vapourised before entering engine",
+    "Measures intake manifold absolute pressure for ECU fuelling",
+    "More fuel than stoichiometric, excess fuel present"
+   ],
+   "hi": [
+    "सभी डीजल इंजेक्टरों को समान उच्च-दबाव देने वाला पाइप",
+    "इंजन प्रवेश से पहले वाष्पित द्रवीकृत पेट्रोलियम गैस",
+    "ECU ईंधन हेतु इनटेक मैनिफोल्ड निरपेक्ष दबाव मापता है",
+    "स्टॉइकियोमेट्रिक से अधिक ईंधन, अतिरिक्त ईंधन उपस्थित"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what rich mixture is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Fuel & Intake System",
+   "en": "Rich mixture: More fuel than stoichiometric, excess fuel present. Gives power but high CO/HC and fuel consumption.",
+   "hi": "समृद्ध मिश्रण: स्टॉइकियोमेट्रिक से अधिक ईंधन, अतिरिक्त ईंधन उपस्थित। शक्ति देता है पर अधिक CO/HC व ईंधन खपत होती है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes engine overheating cause lean mixture?",
+   "hi": "दुबला मिश्रण से इंजन ओवरहीटिंग का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Cylinder diameter and piston travel distance between TDC and BDC",
+    "Controls axial end movement of crankshaft",
+    "Ratio of brake power to indicated power",
+    "Excess air raises combustion temperature causing overheating"
+   ],
+   "hi": [
+    "सिलेंडर व्यास और TDC-BDC के बीच पिस्टन यात्रा दूरी",
+    "क्रैंकशाफ्ट की अक्षीय सिरा गति नियंत्रित करता है",
+    "ब्रेक पावर का इंडिकेटेड पावर से अनुपात",
+    "अतिरिक्त हवा दहन तापमान बढ़ाकर ओवरहीटिंग करती है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what engine overheating cause lean mixture is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Engine overheating cause lean mixture: Excess air raises combustion temperature causing overheating. Also causes power loss and possible piston damage.",
+   "hi": "दुबला मिश्रण से इंजन ओवरहीटिंग: अतिरिक्त हवा दहन तापमान बढ़ाकर ओवरहीटिंग करती है। शक्ति हानि और संभावित पिस्टन क्षति भी करता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does aluminium alloy piston mean / do?",
+   "hi": "मोटर वाहन ट्रेड में एल्युमिनियम मिश्रधातु पिस्टन का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Light piston material with good heat conductivity",
+    "Drives camshaft at half crankshaft speed",
+    "Engine-driven compressor boosting intake air pressure",
+    "Two camshafts in head, separate for intake and exhaust valves"
+   ],
+   "hi": [
+    "अच्छी ऊष्मा चालकता वाली हल्की पिस्टन सामग्री",
+    "कैमशाफ्ट को क्रैंकशाफ्ट की आधी गति से चलाता है",
+    "इनटेक हवा दबाव बढ़ाने वाला इंजन-चालित कंप्रेसर",
+    "हेड में दो कैमशाफ्ट, इनटेक व एग्जॉस्ट वाल्वों हेतु अलग"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what aluminium alloy piston is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Aluminium alloy piston: Light piston material with good heat conductivity. Light weight reduces inertia forces at high speed.",
+   "hi": "एल्युमिनियम मिश्रधातु पिस्टन: अच्छी ऊष्मा चालकता वाली हल्की पिस्टन सामग्री। हल्का भार उच्च गति पर जड़त्व बल घटाता है।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains lean mixture?",
+   "hi": "निम्नलिखित में से कौन दुबला मिश्रण को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "More air than stoichiometric, excess air present",
+    "Housing butterfly valve controlling intake air quantity",
+    "Measure of petrol resistance to knocking",
+    "Filters dust from intake air before it enters engine"
+   ],
+   "hi": [
+    "स्टॉइकियोमेट्रिक से अधिक हवा, अतिरिक्त हवा उपस्थित",
+    "इनटेक हवा मात्रा नियंत्रित करने वाले बटरफ्लाई वाल्व का हाउसिंग",
+    "नॉकिंग के प्रति पेट्रोल प्रतिरोध का माप",
+    "इंजन में जाने से पहले इनटेक हवा से धूल छानता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what lean mixture is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Fuel & Intake System",
+   "en": "Lean mixture: More air than stoichiometric, excess air present. Economical but may cause misfire/overheating if too lean.",
+   "hi": "दुबला मिश्रण: स्टॉइकियोमेट्रिक से अधिक हवा, अतिरिक्त हवा उपस्थित। किफायती पर अत्यधिक दुबला मिसफायर/ओवरहीटिंग कर सकता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about OBD scanner. The correct explanation is:",
+   "hi": "मैकेनिक से OBD स्कैनर के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Ampere-hour rating showing charge battery can deliver",
+    "Diagnostic tool reading fault codes and live data from ECU",
+    "Angle during which contact points remain closed",
+    "Identifies cylinder phase for sequential injection/ignition"
+   ],
+   "hi": [
+    "एम्पीयर-घंटा रेटिंग जो बैटरी द्वारा दिया जा सकने वाला चार्ज दर्शाती है",
+    "ECU से दोष कोड व लाइव डेटा पढ़ने वाला निदान उपकरण",
+    "कोण जिसके दौरान संपर्क बिंदु बंद रहते हैं",
+    "क्रमिक इंजेक्शन/इग्निशन हेतु सिलेंडर चरण पहचानता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what OBD scanner is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Electrical & Electronics",
+   "en": "Obd scanner: Diagnostic tool reading fault codes and live data from ECU. DTC helps locate faulty sensor/circuit.",
+   "hi": "OBD स्कैनर: ECU से दोष कोड व लाइव डेटा पढ़ने वाला निदान उपकरण। DTC दोषपूर्ण सेंसर/परिपथ खोजने में मदद करता है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes reed valve?",
+   "hi": "रीड वाल्व का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Good wear resistance, damping and low cost",
+    "One or more cylinders failing to burn charge properly",
+    "One-way flexible valve controlling intake in two-stroke engine",
+    "Drive supplied to all four wheels for traction"
+   ],
+   "hi": [
+    "अच्छा घिसाव प्रतिरोध, अवमंदन और कम लागत",
+    "एक या अधिक सिलेंडरों का चार्ज ठीक न जलाना",
+    "दो-स्ट्रोक इंजन में इनटेक नियंत्रित करने वाला एक-दिशीय लचीला वाल्व",
+    "कर्षण हेतु चारों पहियों को ड्राइव मिलती है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what reed valve is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Reed valve: One-way flexible valve controlling intake in two-stroke engine. Opens by crankcase vacuum, closes by pressure.",
+   "hi": "रीड वाल्व: दो-स्ट्रोक इंजन में इनटेक नियंत्रित करने वाला एक-दिशीय लचीला वाल्व। क्रैंककेस वैक्यूम से खुलता, दबाव से बंद होता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does octane number mean / do?",
+   "hi": "मोटर वाहन ट्रेड में ऑक्टेन संख्या का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Delivers high-pressure metered diesel to injectors in firing order",
+    "Controls maximum/idle speed by regulating fuel quantity",
+    "Measure of petrol resistance to knocking",
+    "Narrow throat increasing air speed and lowering pressure to draw fuel"
+   ],
+   "hi": [
+    "फायरिंग क्रम में इंजेक्टरों को उच्च-दबाव मापा डीजल देता है",
+    "ईंधन मात्रा नियंत्रित कर अधिकतम/आइडल गति नियंत्रित करता है",
+    "नॉकिंग के प्रति पेट्रोल प्रतिरोध का माप",
+    "संकरा गला जो हवा गति बढ़ाकर दबाव घटाता है और ईंधन खींचता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Recall what octane number is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Fuel & Intake System",
+   "en": "Octane number: Measure of petrol resistance to knocking. Higher octane suits high compression engines.",
+   "hi": "ऑक्टेन संख्या: नॉकिंग के प्रति पेट्रोल प्रतिरोध का माप। अधिक ऑक्टेन उच्च संपीड़न इंजनों हेतु उपयुक्त है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains bearing puller?",
+   "hi": "निम्नलिखित में से कौन बेयरिंग पुलर को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Tool removing bearing/gear from shaft by pulling force",
+    "Flat reference plate for marking/checking flatness",
+    "Measures intake manifold vacuum for engine diagnosis",
+    "Flat lever removing tyre bead from rim"
+   ],
+   "hi": [
+    "खींचने वाले बल से शाफ्ट से बेयरिंग/गियर निकालने वाला उपकरण",
+    "अंकन/समतलता जाँच हेतु समतल संदर्भ प्लेट",
+    "इंजन निदान हेतु इनटेक मैनिफोल्ड वैक्यूम मापता है",
+    "रिम से टायर बीड निकालने वाला समतल लीवर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what bearing puller is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Bearing puller: Tool removing bearing/gear from shaft by pulling force. Pull on inner race when removing from shaft.",
+   "hi": "बेयरिंग पुलर: खींचने वाले बल से शाफ्ट से बेयरिंग/गियर निकालने वाला उपकरण। शाफ्ट से निकालते समय आंतरिक रेस पर खींचें।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about scavenging. The correct explanation is:",
+   "hi": "मैकेनिक से स्कैवेंजिंग के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Engine drives front wheels, common in hatchbacks",
+    "Fresh charge pushing out exhaust gases in two-stroke engine",
+    "Compressed air into cylinder at TDC to locate leakage path",
+    "Piston moves up with both valves closed, compressing the charge"
+   ],
+   "hi": [
+    "इंजन आगे के पहिए चलाता है, हैचबैक में सामान्य",
+    "दो-स्ट्रोक इंजन में ताज़ा चार्ज द्वारा एग्जॉस्ट गैस बाहर धकेलना",
+    "रिसाव मार्ग खोजने हेतु TDC पर सिलेंडर में संपीड़ित हवा",
+    "दोनों वाल्व बंद रहते हुए पिस्टन ऊपर जाता है और चार्ज संपीड़ित करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Recall what scavenging is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Scavenging: Fresh charge pushing out exhaust gases in two-stroke engine. Poor scavenging leaves exhaust diluting fresh charge.",
+   "hi": "स्कैवेंजिंग: दो-स्ट्रोक इंजन में ताज़ा चार्ज द्वारा एग्जॉस्ट गैस बाहर धकेलना। खराब स्कैवेंजिंग एग्जॉस्ट छोड़कर ताज़ा चार्ज तनु करती है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes BIS?",
+   "hi": "BIS (भारतीय मानक ब्यूरो) का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Line with arrowheads showing measured distance",
+    "Check-mark-like symbol indicating surface roughness requirement",
+    "Reproduced copy of engineering drawing for workshop use",
+    "Bureau of Indian Standards setting drawing standards like SP 46"
+   ],
+   "hi": [
+    "मापी दूरी दिखाने वाली तीर-सिरों वाली रेखा",
+    "सतह खुरदरापन आवश्यकता दर्शाने वाला टिक-जैसा प्रतीक",
+    "वर्कशॉप उपयोग हेतु इंजीनियरिंग ड्रॉइंग की पुनरुत्पादित प्रति",
+    "SP 46 जैसे ड्रॉइंग मानक तय करने वाला भारतीय मानक ब्यूरो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what BIS is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Bis: Bureau of Indian Standards setting drawing standards like SP 46. Standardisation ensures drawings understood everywhere.",
+   "hi": "BIS (भारतीय मानक ब्यूरो): SP 46 जैसे ड्रॉइंग मानक तय करने वाला भारतीय मानक ब्यूरो। मानकीकरण ड्रॉइंग हर जगह समझना सुनिश्चित करता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does timing light mean / do?",
+   "hi": "मोटर वाहन ट्रेड में टाइमिंग लाइट का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "Stroboscopic light checking ignition timing marks on running engine",
+    "Jack supporting gearbox during removal/fitting",
+    "One end open jaw and other end ring for same nut size",
+    "Drill with helical flutes removing chips while cutting"
+   ],
+   "hi": [
+    "चलते इंजन पर इग्निशन टाइमिंग चिह्न जाँचने वाली स्ट्रोबोस्कोपिक लाइट",
+    "निकालने/लगाने दौरान गियरबॉक्स सहने वाला जैक",
+    "एक सिरा खुला जबड़ा और दूसरा रिंग, एक ही नट आकार हेतु",
+    "काटते समय चिप हटाने वाली कुंडलित बाँसुरी वाली ड्रिल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what timing light is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Timing light: Stroboscopic light checking ignition timing marks on running engine. Flashes in sync with No.1 cylinder spark.",
+   "hi": "टाइमिंग लाइट: चलते इंजन पर इग्निशन टाइमिंग चिह्न जाँचने वाली स्ट्रोबोस्कोपिक लाइट। नं.1 सिलेंडर स्पार्क के साथ चमकती है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains compression tester?",
+   "hi": "निम्नलिखित में से कौन कंप्रेशन टेस्टर को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Gauge measuring cylinder compression pressure while cranking",
+    "Thin blades of known thickness for measuring small gaps",
+    "Cross-point tip fitting cross-recess screws",
+    "Pliers with tips fitting circlip holes to expand/compress it"
+   ],
+   "hi": [
+    "क्रैंकिंग समय सिलेंडर संपीड़न दबाव मापने वाला गेज",
+    "छोटे अंतर मापने हेतु ज्ञात मोटाई की पतली ब्लेडें",
+    "क्रॉस-गड्ढे वाले पेंचों हेतु क्रॉस-नोक सिरा",
+    "सर्क्लिप छिद्रों में फिट नोकों से उसे फैलाने/दबाने वाले प्लायर्स"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what compression tester is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Workshop Tools & Practice",
+   "en": "Compression tester: Gauge measuring cylinder compression pressure while cranking. Low reading in one cylinder indicates local leakage.",
+   "hi": "कंप्रेशन टेस्टर: क्रैंकिंग समय सिलेंडर संपीड़न दबाव मापने वाला गेज। एक सिलेंडर में कम रीडिंग स्थानीय रिसाव दर्शाती है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "A mechanic is asked about airbag. The correct explanation is:",
+   "hi": "मैकेनिक से एयरबैग के बारे में पूछा गया। सही व्याख्या है:"
+  },
+  "options": {
+   "en": [
+    "Inflatable cushion deploying in crash to protect occupant",
+    "Collect used oil for authorised recycling, never drain to soil",
+    "Wedge placed against tyre preventing vehicle rolling",
+    "Gloves, goggles, shoes etc. protecting worker from hazards"
+   ],
+   "hi": [
+    "दुर्घटना में यात्री बचाने हेतु खुलने वाला फुलाने योग्य कुशन",
+    "अधिकृत पुनर्चक्रण हेतु प्रयुक्त तेल इकट्ठा करें, मिट्टी में कभी न बहाएँ",
+    "वाहन लुढ़कना रोकने हेतु टायर के विरुद्ध रखा कील",
+    "दस्ताने, चश्मा, जूते आदि जो कर्मचारी को खतरों से बचाते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what airbag is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Safety",
+   "en": "Airbag: Inflatable cushion deploying in crash to protect occupant. Works with seat belt, not as replacement.",
+   "hi": "एयरबैग: दुर्घटना में यात्री बचाने हेतु खुलने वाला फुलाने योग्य कुशन। सीट बेल्ट के साथ कार्य करता है, विकल्प नहीं।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which statement correctly describes PUC certificate?",
+   "hi": "PUC प्रमाणपत्र का सही वर्णन कौन-सा कथन करता है?"
+  },
+  "options": {
+   "en": [
+    "Pollution Under Control certificate after exhaust emission test",
+    "Fine soot particles mainly from diesel combustion",
+    "Urea solution injected to convert NOx into nitrogen and water",
+    "Measures exhaust oxygen to correct air-fuel mixture"
+   ],
+   "hi": [
+    "एग्जॉस्ट उत्सर्जन परीक्षण बाद प्रदूषण नियंत्रण प्रमाणपत्र",
+    "मुख्यतः डीजल दहन से बारीक कालिख कण",
+    "NOx को नाइट्रोजन व जल में बदलने हेतु इंजेक्ट यूरिया घोल",
+    "हवा-ईंधन मिश्रण सुधारने हेतु एग्जॉस्ट ऑक्सीजन मापता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what PUC certificate is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Emission & Environment",
+   "en": "Puc certificate: Pollution Under Control certificate after exhaust emission test. Mandatory document to carry while driving in India.",
+   "hi": "PUC प्रमाणपत्र: एग्जॉस्ट उत्सर्जन परीक्षण बाद प्रदूषण नियंत्रण प्रमाणपत्र। भारत में ड्राइविंग समय रखना अनिवार्य दस्तावेज़ है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "In motor vehicle trade, what does engine misfire mean / do?",
+   "hi": "मोटर वाहन ट्रेड में इंजन मिसफायर का अर्थ / कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "One or more cylinders failing to burn charge properly",
+    "Sequence in which cylinders produce power strokes",
+    "Seal preventing oil flowing down valve stem into port",
+    "Oil stored in separate tank, scavenged from shallow sump"
+   ],
+   "hi": [
+    "एक या अधिक सिलेंडरों का चार्ज ठीक न जलाना",
+    "क्रम जिसमें सिलेंडर पावर स्ट्रोक देते हैं",
+    "वाल्व स्टेम से तेल पोर्ट में बहने से रोकने वाली सील",
+    "तेल अलग टैंक में संग्रहित, उथले सम्प से खींचा जाता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall what engine misfire is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Engine Fundamentals & Components",
+   "en": "Engine misfire: One or more cylinders failing to burn charge properly. Causes jerking, power loss and catalyst damage.",
+   "hi": "इंजन मिसफायर: एक या अधिक सिलेंडरों का चार्ज ठीक न जलाना। झटके, शक्ति हानि और कैटेलिस्ट क्षति करता है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Mechanic Motor Vehicle",
+  "subject": "Mechanic Motor Vehicle",
+  "topic": "Mechanic Motor Vehicle Trade • ALP CBT-2 Part B Mock Test 04",
+  "question": {
+   "en": "Which of the following best explains oil additive detergent?",
+   "hi": "निम्नलिखित में से कौन तेल योजक डिटर्जेंट को सबसे अच्छी तरह समझाता है?"
+  },
+  "options": {
+   "en": [
+    "Semi-solid lubricant for bearings and chassis points",
+    "Ethylene glycol mixture preventing freezing and raising boiling point",
+    "Extended surfaces increasing heat dissipation to air",
+    "Additive keeping engine interior clean, suspending dirt"
+   ],
+   "hi": [
+    "बेयरिंग व चेसिस बिंदुओं हेतु अर्ध-ठोस स्नेहक",
+    "जमना रोककर क्वथनांक बढ़ाने वाला एथिलीन ग्लाइकॉल मिश्रण",
+    "हवा में ऊष्मा अपव्यय बढ़ाने वाली विस्तारित सतहें",
+    "इंजन अंदर साफ रख गंदगी निलंबित करने वाला योजक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recall what oil additive detergent is/does in the vehicle or workshop, then match that function/meaning with the options.",
+   "keyConcept": "Cooling & Lubrication",
+   "en": "Oil additive detergent: Additive keeping engine interior clean, suspending dirt. Dirt is removed when oil/filter changed.",
+   "hi": "तेल योजक डिटर्जेंट: इंजन अंदर साफ रख गंदगी निलंबित करने वाला योजक। तेल/फिल्टर बदलने पर गंदगी निकलती है।"
+  }
+ }
+]
