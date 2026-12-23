@@ -522,7 +522,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Shifts 2 & 3 और बाकी 8,300+ (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF) CBT मॉक टेस्ट कैसे अनलॉक होते हैं?',
-    a: 'मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 8,300+ टेस्ट (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF), 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs आप सीमित ऑफर में Pay ₹49 / 18 Months (base ₹99) में ले सकते हैं और प्रति मित्र रेफ़रल +₹40 (अधिकतम 5 मित्र) कमा सकते हैं।',
+    a: 'मुफ़्त Student Account (Google या Email/Mobile Login) बनाते ही आपको ₹40 Welcome Wallet व सभी परीक्षाओं की Shifts 2 व 3 तुरंत अनलॉक मिलती हैं। सभी 8,300+ टेस्ट (RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF), 15 ITI ट्रेड टेस्ट व ऑफ़लाइन सॉल्व्ड PDFs आप सीमित ऑफर में Pay ₹49 / 18 Months (base ₹99) में ले सकते हैं और मित्र आपके लिंक से ₹49 या अधिक का Pass Pro खरीदे तो आपको ₹40 रेफ़रल क्रेडिट मिलेगा, जिसे 3 महीने के मुफ़्त Pass में बदला जा सकता है — कोई सीमा नहीं।',
   },
   {
     q: 'क्या सभी प्रश्न हिंदी और English (Bilingual) दोनों भाषाओं में उपलब्ध हैं?',
@@ -550,7 +550,7 @@ export function pricingFaqs(passProPrice = 99, passProValidityDays = 547, referr
     },
     {
       q: 'Can I unlock Pass Pro without paying?',
-      a: `Yes! Railway Shift 1 papers, complete NCERT Science chapter text notes, 121 SSC GD free tests and 72 SSC MTS free tests (4 Feb Shift 3, 5 Feb Shift 1 & 2, plus every chapter Part 1) are permanently free. Inviting ${referralRequiredCount} verified friends unlocks a 90-day referral pass (first ${referralMaxSeats} aspirants), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
+      a: `Yes! Railway Shift 1 papers, complete NCERT Science chapter text notes, 121 SSC GD free tests and 72 SSC MTS free tests (4 Feb Shift 3, 5 Feb Shift 1 & 2, plus every chapter Part 1) are permanently free. When a friend buys Pass Pro for ₹49 or more through your referral link, you earn a ₹40 referral credit that redeems for a free 3-month Pass (no limit; ads shown on Referral Pass), and 100 contribution points redeem 7 days of PRO once a month. Referral and points PRO unlock all tests but keep ads; only paid Pass Pro is ad-free.`,
     },
     {
       q: 'What happens if money is deducted and Pass Pro is not activated?',

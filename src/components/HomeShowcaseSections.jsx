@@ -670,7 +670,7 @@ export default function HomeShowcaseSections({
                 Unlock 8,300+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
               </h3>
               <p className="text-[13.5px] text-[#3D4A57] leading-6">
-                Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or invite 4 friends for a free 90-day unlock.
+                Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or refer a friend who buys Pass Pro for a free 3-month Pass.
               </p>
             </div>
 

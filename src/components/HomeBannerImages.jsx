@@ -8,7 +8,7 @@ import { Pause, Play } from 'lucide-react';
 const SLIDES = [
   { id: 'journey', key: 'BANNER_SELECTION_JOURNEY', label: 'Your Selection Journey Starts Here — RRB and SSC Mock Tests', alt: 'Your Selection Journey Starts Here — RRB + SSC Mock Tests, 8,300+ Tests, 21,483+ PYQs', tab: 'mock-tests' },
   { id: 'checker', key: 'BANNER_ANSWER_KEY', label: 'Check Your Answer Key, Know Your Rank — Free Answer Key Checker', alt: 'Check Your Answer Key, Know Your Rank — RRB, SSC, UP Police, Banking, UPSC', tab: 'tools/rrb-answer-key-calculator' },
-  { id: 'passpro', key: 'BANNER_PASS_PRO', label: 'Pass Pro New Year offer — 1 Year + 6 Months FREE, Pay ₹49 only (was ₹350)', alt: 'Pass Pro — 1 Year + 6 Months Free, Pay ₹49 (Cut from ₹350). ₹40 Signup + ₹40/Refer', passPro: true },
+  { id: 'passpro', key: 'BANNER_PASS_PRO', label: 'Pass Pro New Year offer — 1 Year + 6 Months FREE, Pay ₹49 only (was ₹350)', alt: 'Pass Pro — 1 Year + 6 Months Free, Pay ₹49 (Cut from ₹350). ₹40 Signup + free 3-month Pass per friend who buys', passPro: true },
   { id: 'live', key: 'BANNER_LIVE_TEST', label: 'All India Live Mock — Daily 9 AM to 9 PM', alt: 'All India Live Mock — Daily 9 AM – 9 PM, Real Rank', tab: 'live-tests' },
   { id: 'ai-mock', key: 'BANNER_AI_MOCK', label: 'AI Personal Mock — Made From Your Weak Topics', alt: 'AI Personal Mock — Made From Your Weak Topics', tab: 'ai-personal-mock' },
   { id: 'daily-quiz', key: 'BANNER_DAILY_QUIZ', label: 'Daily Quiz, Daily Streak — New Questions Every Day', alt: 'Daily Quiz, Daily Streak — New Questions Every Day', tab: 'daily-quiz' },

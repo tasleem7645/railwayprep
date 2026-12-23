@@ -99,6 +99,7 @@ export function getLegalPolicySections() {
             '• Study & Performance Telemetry: Test scores, answer logs, per-question time profiles, study streaks, and Mistake Notebook items are stored in browser localStorage and synced to your cloud account so you can resume tests and review solutions across devices.',
             '• Account Activity & Device Information: When you are signed in, we record login and session events, the pages you visit on the platform, and basic device information (device type, operating system, browser, app version, language and screen size) to keep accounts secure, prevent misuse of referrals and rewards, and provide support. For security checks we store only a one-way hashed form of your IP address, never the raw IP address. This activity information is visible only to authorised administrators, is never sold or used for advertising, and is automatically deleted after 90 days.',
             '• Support Communications: Emails sent to our support desk along with transaction reference numbers needed to resolve activation or refund queries.',
+            '• Email Delivery Records: For emails we send you (such as account, payment and support messages), we record delivery status and whether the email was opened or a link in it was clicked. This helps us confirm important messages reached you and fix delivery problems. These records are visible only to authorised administrators and are never sold.',
           ],
         },
         {
