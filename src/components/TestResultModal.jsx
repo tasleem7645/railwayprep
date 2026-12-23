@@ -33,6 +33,7 @@ import ShiftLeaderboardTab from './ShiftLeaderboardTab';
 import ShareScoreCardModal from './ShareScoreCardModal';
 import TelegramCta from './TelegramCta';
 import ReportQuestionModal from './ReportQuestionModal';
+import { ResultFeedbackCard } from './SupportAccess';
 import { getCutoffBenchmark, evaluateCutoffStatus } from '../utils/cutoffCalculator';
 import { renderPrintableShiftWindow } from '../utils/shiftPdfGenerator';
 import { getQuestionImage } from '../utils/pyqHelper';
@@ -2076,6 +2077,7 @@ export default function TestResultModal({
                 />
                 <AdBanner slot="result" onOpenPassPro={onOpenPassPro} hideAds={hideAds} />
               </div>
+              <ResultFeedbackCard user={user} testTitle={test.title || ''} />
             </>
           )}
 

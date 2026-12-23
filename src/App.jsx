@@ -296,6 +296,7 @@ function applySpecialRouteSeo(routeKey) {
 const StudyPlanView = lazyWithRetry(() => import('./components/StudyPlanView'), lazy);
 const FocusPomodoroWidget = lazyWithRetry(() => import('./components/FocusPomodoroWidget'), lazy);
 const AiSaarthiWidget = lazyWithRetry(() => import('./components/AiSaarthiWidget'), lazy);
+const SupportAccess = lazyWithRetry(() => import('./components/SupportAccess'), lazy);
 // Ad slot suspends in its own boundary so its chunk never blocks route paint.
 function AdBannerSlot(props) {
   return (
@@ -3682,6 +3683,18 @@ export default function App() {
         {/* AI Saarthi renders immediately on load (not idle-gated like the
             cookie banner) so help is visible from the first paint. It
             minimises to an icon while a test, Pass Pro or auth is open. */}
+        {/* Help pill: every page, hidden on test/payment/auth/overlay screens */}
+        {!activeTest && !isPassProOpen && !isAuthModalOpen && !testResult &&
+          !signupOfferOpen && !isDashboardOpen && !isExploreOpen && !legalModalTab &&
+          !isMistakeModalOpen &&
+          !['pricing', 'pass-pro', 'login', 'signup', 'admin', 'support'].includes(_activeTab) && (
+          <SupportAccess
+            user={session?.user || null}
+            activeTab={_activeTab}
+            onOpenAuth={(msg) => openAuthPrompt(msg)}
+            onNavigateRoute={(r, q) => setActiveTab(r, q || '')}
+          />
+        )}
         {/* AI pill never covers a test, payment or auth screen (Bug 23) */}
         {!activeTest && !isPassProOpen && !isAuthModalOpen &&
           !['pricing', 'pass-pro', 'login', 'signup', 'admin'].includes(_activeTab) && (
