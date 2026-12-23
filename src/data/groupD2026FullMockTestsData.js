@@ -34,6 +34,11 @@ const SECTIONALS = [
 // never in the title/card or before/during the test.
 const MOCKS = [
   { no: '01', accessTier: 'free', shiftLevel: 'moderate', toughPortion: 'Mathematics' },
+  { no: '02', accessTier: 'free', shiftLevel: 'easy', toughPortion: 'General Intelligence & Reasoning' },
+  { no: '03', accessTier: 'free', shiftLevel: 'tough', toughPortion: 'General Science' },
+  { no: '04', accessTier: 'login', shiftLevel: 'moderate', toughPortion: 'General Intelligence & Reasoning' },
+  { no: '05', accessTier: 'login', shiftLevel: 'easy', toughPortion: 'Mathematics' },
+  { no: '06', accessTier: 'pass', shiftLevel: 'tough', toughPortion: 'Mathematics + Reasoning' },
 ];
 
 function mockTests({ no, accessTier, shiftLevel, toughPortion }) {

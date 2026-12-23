@@ -1,0 +1,3602 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "In an electric bulb, the electrical energy is converted into ________ energy.",
+   "hi": "एक विद्युत बल्ब में, विद्युत ऊर्जा ____ ऊर्जा में परिवर्तित होती है।"
+  },
+  "options": {
+   "en": [
+    "Sound",
+    "Wind",
+    "Potential",
+    "Light"
+   ],
+   "hi": [
+    "ध्वनि",
+    "पवन",
+    "स्थितिज",
+    "प्रकाश"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift5.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Select the INCORRECT statement from the following options.",
+   "hi": "निम्नलिखित विकल्पों में से गलत कथन का चयन कीजिए।"
+  },
+  "options": {
+   "en": [
+    "The kinetic energy is the energy possessed by an object due to its position.",
+    "The kinetic energy of an object increases with the increase of its mass.",
+    "The kinetic energy is the energy possessed by an object due to its motion.",
+    "The kinetic energy of an object increases with the increase of its velocity."
+   ],
+   "hi": [
+    "गतिज ऊर्जा वह ऊर्जा है जो किसी वस्तु में उसकी स्थिति के कारण मौजूद होती है।",
+    "किसी वस्तु की गतिज ऊर्जा, वस्तु के द्रव्यमान में वृद्धि के साथ बढ़ती है।",
+    "गतिज ऊर्जा वह ऊर्जा है जो किसी वस्तु में उसकी गति के कारण मौजूद होती है।",
+    "किसी वस्तु की गतिज ऊर्जा वस्तु के वेग में वृद्धि के साथ बढ़ती है।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option A is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प A सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift4.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Zinc metal reacts with sodium hydroxide to produce ________.",
+   "hi": "जिंक धातु सोडियम हाइड्रॉक्साइड के साथ अभिक्रिया करके ________ बनाती है।"
+  },
+  "options": {
+   "en": [
+    "sodium zincate",
+    "zinc hydroxide",
+    "sodium hydride",
+    "zinc oxide"
+   ],
+   "hi": [
+    "सोडियम जिंकेट",
+    "जिंक हाइड्रॉक्साइड",
+    "सोडियम हाइड्राइड",
+    "ज़िंक ऑक्साइड"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option A is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प A सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift21.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Organisms having only one cell are called _______.",
+   "hi": "वे जीव जिनमें केवल एक कोशिका होती है, _______ कहलाते हैं।"
+  },
+  "options": {
+   "en": [
+    "singular",
+    "unicellular",
+    "multicellular",
+    "unisexual"
+   ],
+   "hi": [
+    "एकल (singular)",
+    "एककोशिकी (unicellular)",
+    "बहुकोशिकी (multicellular)",
+    "एकलिंगी (unisexual)"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option B is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प B सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Identify the INCORRECT statement about complex permanent tissue.",
+   "hi": "निम्नलिखित कथनों में से जटिल स्थायी ऊतक से संबंधित गलत कथन की पहचान कीजिए।"
+  },
+  "options": {
+   "en": [
+    "Cells in a complex tissue work together to perform a common function.",
+    "Complex tissue includes parenchyma and collenchyma.",
+    "There is more than one type of cell in a complex tissue.",
+    "Vascular bundles are a characteristic feature of complex tissues."
+   ],
+   "hi": [
+    "एक जटिल ऊतक में कोशिकाएं एक सामान्य कार्य करने के लिए एक साथ काम करती हैं।",
+    "जटिल ऊतक में पैरेंकाइमा और कॉलेंकाइमा शामिल हैं।",
+    "एक जटिल ऊतक में एक से अधिक प्रकार की कोशिकाएं होती हैं।",
+    "संवहन बंडल जटिल ऊतकों की एक विशिष्ट विशेषता है।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option B is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प B सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift8.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "According to one of the laws of refraction, the ______ ray, the refracted ray and the normal to the interface of two transparent media at the point of incidence, all lie in the same plane.",
+   "hi": "अपवर्तन के नियमों में से एक के अनुसार, ______ किरण, अपवर्तित किरण तथा दोनों माध्यमों को पृथक् करने वाले पृष्ठ के आपतन बिंदु पर अभिलंब सभी एक ही तल में होते हैं।"
+  },
+  "options": {
+   "en": [
+    "Reflected",
+    "Parallel",
+    "Emergent",
+    "Incident"
+   ],
+   "hi": [
+    "परावर्तित",
+    "समानांतर",
+    "निर्गत",
+    "आपतित"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift16.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "Which of the following statement is NOT true for the magnetic field lines inside a current-carrying solenoid?",
+   "hi": "निम्नलिखित में से कौन-सा कथन धारावाही परिनालिका के अंदर चुंबकीय क्षेत्र रेखाओं के लिए सही नहीं है?"
+  },
+  "options": {
+   "en": [
+    "The same at all points inside the solenoid",
+    "Uniform inside the solenoid",
+    "Along the axis and parallel to each other",
+    "Ellipsoidal and intersects with each other"
+   ],
+   "hi": [
+    "परिनालिका के अंदर सभी बिंदुओं पर समान",
+    "परिनालिका के अंदर एकसमान",
+    "अक्ष के अनुदिश और एक-दूसरे के समांतर",
+    "दीर्घवृत्तजीय और एक-दूसरे को प्रतिच्छेद करती हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift12.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "The centre of curvature of a concave mirror lies ________ the mirror, whereas it lies ________ the mirror for a convex mirror.",
+   "hi": "अवतल दर्पण का वक्रता केंद्र दर्पण के ________ स्थित होता है, जबकि उत्तल दर्पण के लिए यह दर्पण के ________ स्थित होता है।"
+  },
+  "options": {
+   "en": [
+    "behind; behind",
+    "in front of; behind",
+    "in front of; in front of",
+    "behind; in front of"
+   ],
+   "hi": [
+    "पीछे; पीछे",
+    "सामने; पीछे",
+    "सामने; सामने",
+    "पीछे; सामने"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option B is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प B सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift22.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "A cart is moving with a uniform velocity and a retarding force F is applied in the opposite direction to stop the cart. The work done by the force is:",
+   "hi": "एक गाड़ी एकसमान वेग से गतिमान है और गाड़ी को रोकने के लिए विपरीत दिशा में एक अवमंदन बल F लगाया गया है। बल द्वारा किया गया कार्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "positive",
+    "undetermined",
+    "zero",
+    "negative"
+   ],
+   "hi": [
+    "धनात्मक",
+    "अज्ञात",
+    "शून्य",
+    "ऋणात्मक"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift8.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "The shortest distance measured from the initial to the final position of an object is known as ________.",
+   "hi": "किसी वस्तु की प्रारंभिक स्थिति से अंतिम स्थिति तक मापी गई न्यूनतम दूरी क्या कहलाती है?"
+  },
+  "options": {
+   "en": [
+    "acceleration",
+    "displacement",
+    "velocity",
+    "speed"
+   ],
+   "hi": [
+    "त्वरण",
+    "विस्थापन",
+    "वेग",
+    "चाल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option B is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प B सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "In uniform circular motion, the acceleration is:",
+   "hi": "एकसमान वृत्तीय गति में, त्वरण _____ होता है।"
+  },
+  "options": {
+   "en": [
+    "Zero",
+    "Tangential to the path",
+    "Along the radius outward",
+    "Along the radius inward"
+   ],
+   "hi": [
+    "शून्य",
+    "पथ के स्पर्शरेखीय",
+    "त्रिज्या के अनुदिश बाहर की ओर",
+    "त्रिज्या के अनुदिश अंदर की ओर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Correct Answer: Option D (Along the radius inward). Verified by official Railway Recruitment Board answer key.",
+   "hi": "सही उत्तर: विकल्प D (त्रिज्या के अनुदिश अंदर की ओर)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift1Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Which single-celled organism divides into many daughter cells simultaneously by multiple fission?",
+   "hi": "कौन-सा एककोशिक जीव बहुखंडन द्वारा एक साथ अनेक संतति कोशिकाओं में विभाजित हो जाता है?"
+  },
+  "options": {
+   "en": [
+    "Plasmodium",
+    "Yeast",
+    "Leishmania",
+    "Amoeba"
+   ],
+   "hi": [
+    "प्लैज्मोडियम",
+    "यीस्ट",
+    "लेस्मानिया",
+    "अमीबा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option A is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प A सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift9.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "When plant cells lose water by osmosis, the contents shrink away from the cell wall; this process is known as _______.",
+   "hi": "जब पादप कोशिका में परासरण द्वारा पानी की हानि होती है, तो आंतरिक पदार्थ संकुचित होकर कोशिका भित्ति से दूर हो जाते हैं; इस प्रक्रिया को _____ के रूप में जाना जाता है।"
+  },
+  "options": {
+   "en": [
+    "Diffusion",
+    "Active Transport",
+    "Plasmolysis",
+    "Passive Transport"
+   ],
+   "hi": [
+    "विसरण",
+    "सक्रिय परिवहन",
+    "जीवद्रव्य कुंचन",
+    "निष्क्रिय परिवहन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift1.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "A ramp is used to load boxes onto a truck. If the ramp is made longer but the height remains the same, what will happen to the mechanical advantage and why?",
+   "hi": "ट्रक में बक्सों को चढ़ाने के लिए रैंप (ramp) का उपयोग किया जाता है। यदि रैंप की लंबाई बढ़ा दी जाए परंतु ऊंचाई अपरिवर्ती रखी जाए, तो यांत्रिक लाभ पर क्या प्रभाव पड़ेगा और क्यों?"
+  },
+  "options": {
+   "en": [
+    "The mechanical advantage increases because the input force is spread over a greater distance",
+    "The mechanical advantage decreases because the ramp is shorter",
+    "The mechanical advantage decreases because the ramp becomes steeper",
+    "The mechanical advantage increases because the ramp is higher"
+   ],
+   "hi": [
+    "यांत्रिक लाभ में वृद्धि होगी, क्योंकि इनपुट बल अधिक दूरी में विस्तारित हो जाएगा",
+    "यांत्रिक लाभ में कमी होगी, क्योंकि रैंप छोटा हो जाएगा",
+    "यांत्रिक लाभ में कमी होगी, क्योंकि रैंप की ढलान और खड़ी हो जाएगी",
+    "यांत्रिक लाभ में वृद्धि होगी, क्योंकि रैंप अधिक ऊंचा हो जाएगा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Correct Answer: Option A (The mechanical advantage increases because the input force is spread over a greater distance). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प A (यांत्रिक लाभ में वृद्धि होगी, क्योंकि इनपुट बल अधिक दूरी में विस्तारित हो जाएगा)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift7Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Physics",
+  "subtopic": "Physics",
+  "chapter": "Physics",
+  "question": {
+   "en": "When a drop of ink is placed in water, it spreads evenly without stirring. What does this demonstrate?",
+   "hi": "जब स्याही की एक बूंद को जल में डाला जाता है, तो वह बिना हिलाए समान रूप से फै ल जाती है। इससे क्या सिद्ध होता है?"
+  },
+  "options": {
+   "en": [
+    "Water reacts with ink",
+    "Particles are at rest",
+    "Particles of matter are constantly moving",
+    "Particles are heavy and settle down"
+   ],
+   "hi": [
+    "जल स्याही के साथ अभिक्रिया करता है।",
+    "कण विश्राम अवस्था में हैं।",
+    "पदार्थ के कण निरंतर गति कर रहे हैं।",
+    "कण भारी होते हैं और नीचे बैठ जाते हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (Particles of matter are constantly moving). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (पदार्थ के कण निरंतर गति कर रहे हैं।)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift3Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "$\\text{C}_2\\text{H}_2$, $\\text{C}_2\\text{H}_4$, and $\\text{C}_2\\text{H}_6$ belong to which group of hydrocarbons?",
+   "hi": "$\\text{C}_2\\text{H}_2$, $\\text{C}_2\\text{H}_4$, और $\\text{C}_2\\text{H}_6$ हाइड्रोकार्बन के किस समूह से संबंधित हैं?"
+  },
+  "options": {
+   "en": [
+    "Alkyne, alkene, and alkane hydrocarbons, respectively",
+    "Alkane, alkene, and alkyne hydrocarbons, respectively",
+    "Alkene, alkyne, and alkane hydrocarbons, respectively",
+    "Alkane, alkyne, and alkene hydrocarbons, respectively"
+   ],
+   "hi": [
+    "क्रमशः एल्काइन, एल्कीन और एल्केन हाइड्रोकार्बन (Alkyne, alkene, and alkane hydrocarbons, respectively)",
+    "क्रमशः एल्केन, एल्कीन और एल्काइन हाइड्रोकार्बन (Alkane, alkene, and alkyne hydrocarbons, respectively)",
+    "क्रमशः एल्कीन, एल्काइन और एल्केन हाइड्रोकार्बन (Alkene, alkyne, and alkane hydrocarbons, respectively)",
+    "क्रमशः एल्केन, एल्काइन और एल्कीन हाइड्रोकार्बन (Alkane, alkyne, and alkene hydrocarbons, respectively)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option A is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प A सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift4.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Consider the following chemical reactions: I: BaCl2 (aq) + Na2SO4 (aq) → BaSO4 (s) + 2NaCl (aq) II: Pb(NO3)2 (aq) + KI (aq) → PbI2 (s) + 2KNO3(aq) Which of the following correctly classifies these reactions?",
+   "hi": "निम्नलिखित रासायनिक अभिक्रियाओं पर विचार कीजिए: I: BaCl2 (aq) + Na2SO4 (aq) → BaSO4 (s) + 2NaCl (aq) II: Pb(NO3)2 (aq) + KI (aq) → PbI2 (s) + 2KNO3(aq) निम्नलिखित में से कौन-सा विकल्‍प उपरोक्‍त अभिक्रियाओं को सही ढंग से वर्गीकृ त करता है?"
+  },
+  "options": {
+   "en": [
+    "I: Double displacement reaction; II: Neutralisation reaction",
+    "I: Double displacement reaction; II: Displacement reaction",
+    "Both are double displacement reactions",
+    "I: Displacement reaction; II: Double displacement reaction"
+   ],
+   "hi": [
+    "I: द्विविस्थापन अभिक्रिया; II: उदासीनीकरण अभिक्रिया",
+    "I: द्विविस्थापन अभिक्रिया; II: विस्थापन अभिक्रिया",
+    "दोनों द्विविस्थापन अभिक्रियाएँ हैं",
+    "I: विस्थापन अभिक्रिया; II: द्विविस्थापन अभिक्रिया"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (Both are double displacement reactions). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (दोनों द्विविस्थापन अभिक्रियाएँ हैं)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift7Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "In which of the following phenomena is solid state directly transformed into gaseous state without changing into liquid state?",
+   "hi": "निम्नलिखित में से किस परिघटना में ठोस अवस्था, द्रव अवस्था में परिवर्तित हुए बिना सीधे गैसीय अवस्था में परिवर्तित हो जाती है?"
+  },
+  "options": {
+   "en": [
+    "Sublimation",
+    "Fusion",
+    "Deposition",
+    "Solidification"
+   ],
+   "hi": [
+    "ऊर्ध्वपातन (Sublimation)",
+    "संलगन (Fusion)",
+    "निक्षेपण (Deposition)",
+    "ठोसीकरण (Solidification)"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option A is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प A सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift7.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "Which of the following is treated with dry slaked lime [$\\text{Ca(OH)}_2$] to make bleaching powder?",
+   "hi": "विरंजन-चूर्ण बनाने के लिए निम्नलिखित में से किसे शुष्क बुझे हुए चूने [$\\text{Ca(OH)}_2$] के साथ उपचारित किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Carbon dioxide gas",
+    "Hydrogen gas",
+    "Chlorine gas",
+    "Water"
+   ],
+   "hi": [
+    "कार्बन डाइऑक्साइड गैस",
+    "हाइड्रोजन गैस",
+    "क्लोरीन गैस",
+    "जल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift14.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "What is the product when ethanol reacts with sodium?",
+   "hi": "जब एथेनॉल सोडियम के साथ अभिक्रिया करता है तो क्या उत्पाद बनता है?"
+  },
+  "options": {
+   "en": [
+    "Sodium oxide and water evolve during the reaction with ethanol only.",
+    "Sodium carbonate and hydrogen gas evolve during the reaction with ethanol.",
+    "Sodium ethoxide and hydrogen gas evolve during the reaction with ethanol.",
+    "Sodium hydroxide and oxygen gas evolve during the reaction with ethanol."
+   ],
+   "hi": [
+    "एथेनॉल के साथ अभिक्रिया के दौरान केवल सोडियम ऑक्साइड और जल निर्मित होता है।",
+    "एथेनॉल के साथ अभिक्रिया के दौरान सोडियम कार्बोनेट और हाइड्रोजन गैस निकलती हैं।",
+    "एथेनॉल के साथ अभिक्रिया के दौरान सोडियम एथॉक्साइड और हाइड्रोजन गैस निकलती हैं।",
+    "एथेनॉल के साथ अभिक्रिया के दौरान सोडियम हाइड्रॉक्साइड और ऑक्सीजन गैस निकलती हैं।"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (Sodium ethoxide and hydrogen gas evolve during the reaction with ethanol.). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (एथेनॉल के साथ अभिक्रिया के दौरान सोडियम एथॉक्साइड और हाइड्रोजन गैस निकलती हैं।)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift3Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Chemistry",
+  "subtopic": "Chemistry",
+  "chapter": "Chemistry",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series based on the English alphabetical order? CLW WFQ QZK KTE ?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? CLW WFQ QZK KTE ?"
+  },
+  "options": {
+   "en": [
+    "ENY",
+    "RDF",
+    "ECD",
+    "ENT"
+   ],
+   "hi": [
+    "ENY",
+    "RDF",
+    "ECD",
+    "ENT"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Correct Answer: Option A (ENY). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प A (ENY)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift5Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Match the following.\n(i) Ovary | (a) fertilisation\n(ii) Oviduct | (b) implantation\n(iii) Uterus | (c) nourishes the growing embryo\n(iv) Placenta | (d) makes the female gametes",
+   "hi": "निम्नलिखित का मिलान कीजिए।\n(i) अंडाशय | (a) निषेचन\n(ii) अंडवाहिनी | (b) अंतर्रोपण\n(iii) गर्भाशय | (c) बढ़ते भ्रूण को पोषण देता है\n(iv) गर्भनाल | (d) मादा युग्मकों का निर्माण करता है"
+  },
+  "options": {
+   "en": [
+    "(i)-(b), (ii)-(a), (iii)-(d), (iv)-(c)",
+    "(i)-(d), (ii)-(c), (iii)-(b), (iv)-(a)",
+    "(i)-(d), (ii)-(a), (iii)-(b), (iv)-(c)",
+    "(i)-(d), (ii)-(b), (iii)-(a), (iv)-(c)"
+   ],
+   "hi": [
+    "(i)-(b), (ii)-(a), (iii)-(d), (iv)-(c)",
+    "(i)-(d), (ii)-(c), (iii)-(b), (iv)-(a)",
+    "(i)-(d), (ii)-(a), (iii)-(b), (iv)-(c)",
+    "(i)-(d), (ii)-(b), (iii)-(a), (iv)-(c)"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Sporangia blobs contain cells or spores that can eventually develop into new Rhizopus individuals. Such asexual reproduction is known as:",
+   "hi": "स्पोरेंगिया ब्लॉब में कोशिकाएं या बीजाणु होते हैं जो अंततः नए राइजोपस जीवों में विकसित हो सकते हैं। ऐसे अलैंगिक प्रजनन को क्या कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "vegetative propagation",
+    "regeneration",
+    "budding",
+    "spore formation"
+   ],
+   "hi": [
+    "कायिक प्रवर्धन",
+    "पुनर्जनन",
+    "मुकुलन",
+    "बीजाणु निर्माण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift10.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "Which of the given statements is/are correct?\na) There are two types of waste: biodegradable and non-biodegradable.\nb) We should collect dry waste and wet waste separately.",
+   "hi": "दिए गए कथनों में से कौन-सा/कौन-से सही है/हैं?\na) अपशिष्ट दो प्रकार के होते हैं: जैव निम्नीकरणीय और अजैव निम्नीकरणीय।\nb) हमें सूखा कचरा और गीला कचरा अलग-अलग इकट्ठा करना चाहिए।"
+  },
+  "options": {
+   "en": [
+    "Neither a) nor b)",
+    "Only a)",
+    "Only b)",
+    "Both a) and b)"
+   ],
+   "hi": [
+    "न तो a) और न ही b)",
+    "केवल a)",
+    "केवल b)",
+    "a) और b) दोनों"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift17.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "General Science",
+  "subject": "General Science",
+  "topic": "Biology",
+  "subtopic": "Biology",
+  "chapter": "Biology",
+  "question": {
+   "en": "What does the ovary of a flower transform into after fertilisation is complete?",
+   "hi": "निषेचन पूर्ण होने के बाद, पुष्‍प का अंडाशय किसमें रूपांतरित हो जाता है?"
+  },
+  "options": {
+   "en": [
+    "Zygote",
+    "Fruit",
+    "Seedcoat",
+    "Seed"
+   ],
+   "hi": [
+    "युग्मनज",
+    "फल",
+    "बीजावरण",
+    "बीज"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Correct Answer: Option A (Zygote). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प A (युग्मनज)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift8Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Distance-Train-Boat",
+  "subtopic": "Time-Distance-Train-Boat",
+  "chapter": "Time-Distance-Train-Boat",
+  "question": {
+   "en": "A bus travelling at 10 km/hr completes a journey in 16 hours. At what speed will it have to cover the same distance in 8 hours?",
+   "hi": "10 km/hr की चाल से चलने वाली एक बस एक यात्रा 16 घंटे में पूरी करती है। 8 घंटे में समान दूरी तय करने के लिए उसे किस चाल से यात्रा करनी होगी?"
+  },
+  "options": {
+   "en": [
+    "14 km/hr",
+    "25 km/hr",
+    "10 km/hr",
+    "20 km/hr"
+   ],
+   "hi": [
+    "14 km/hr",
+    "25 km/hr",
+    "10 km/hr",
+    "20 km/hr"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option D (20 km/hr) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प D (20 km/hr) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift38.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Distance-Train-Boat",
+  "subtopic": "Time-Distance-Train-Boat",
+  "chapter": "Time-Distance-Train-Boat",
+  "question": {
+   "en": "From the top of a cliff 80 meters high, the angles of depression of two ships in the same direction are 30° and 60°. Find the distance between the ships (rounded off to two decimal places).",
+   "hi": "80 m ऊँची चट्टान की चोटी से, एक ही दिशा में चल रहे दो जहाजों के अवनमन कोण क्रमशः 30° और 60° हैं। जहाजों के बीच की दूरी (दशमलव के दो स्थानों तक पूर्णांकित) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "92.38 meters",
+    "92.58 meters",
+    "92.78 meters",
+    "92.18 meters"
+   ],
+   "hi": [
+    "92.38 m",
+    "92.58 m",
+    "92.78 m",
+    "92.18 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Distances 80/tan30° and 80/tan60° differ by 92.38 meters.",
+   "hi": "दूरियों का अंतर 92.38 मीटर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift12.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Work-Pipes",
+  "subtopic": "Time-Work-Pipes",
+  "chapter": "Time-Work-Pipes",
+  "question": {
+   "en": "Two pipes C and D can fill a tank in 6 hours and 9 hours, respectively. They are opened alternately for 1 hour each, starting with C first. In what duration, will the tank be filled?",
+   "hi": "दो पाइप C और D एक टंकी को क्रमशः 6 घंटे और 9 घंटे में भर सकते हैं। दोनों पाइपों को प्रत्येक 1 घंटे के लिए बारी-बारी से खोला जाता है और C को पहले खोला जाता है। कितनी अवधि में, टंकी भर जाएगी?"
+  },
+  "options": {
+   "en": [
+    "6 hours",
+    "8 hours",
+    "5 hours",
+    "7 hours"
+   ],
+   "hi": [
+    "6 घंटे",
+    "8 घंटे",
+    "5 घंटे",
+    "7 घंटे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift23.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "LCM-HCF",
+  "subtopic": "LCM-HCF",
+  "chapter": "LCM-HCF",
+  "question": {
+   "en": "The LCM of the numbers 5.3 and 0.4 is:",
+   "hi": "संख्याओं 5.3 और 0.4 का लघुत्तम समापवर्त्य (LCM) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.212",
+    "21.2",
+    "2.12",
+    "212"
+   ],
+   "hi": [
+    "0.212",
+    "21.2",
+    "2.12",
+    "212"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (21.2) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (21.2) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift37.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "SI-CI",
+  "subtopic": "SI-CI",
+  "chapter": "SI-CI",
+  "question": {
+   "en": "In what duration will a sum of money double itself at 5% per annum simple interest?",
+   "hi": "5% वार्षिक साधारण ब्याज पर कोई धनराशि कितनी अवधि में स्वयं की दोगुनी हो जाएगी?"
+  },
+  "options": {
+   "en": [
+    "10 years",
+    "18 years",
+    "20 years",
+    "12 years"
+   ],
+   "hi": [
+    "10 वर्ष",
+    "18 वर्ष",
+    "20 वर्ष",
+    "12 वर्ष"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Method 1: Let Principal P = 100 ⇒ SI = 100: 1) $P = 100$ doubles to $A = 200 \\Rightarrow SI = 100$.\n2) Time $T = \\frac{100}{5} = \\mathbf{20\\text{ years}}$.\n\nMethod 2: Direct (n−1)×100 Formula (2 sec): For $n = 2$ times, $(2 - 1) \\times 100 = 100 \\Rightarrow \\frac{100}{5} = \\mathbf{20 years}$!",
+   "hi": "विधि 1: P = 100 मानकर (SI = 100): 1) $P = 100$ दोगुना होकर 200 होता है, अतः $SI = 100$।\n2) समय $T = \\frac{100}{5} = \\mathbf{20}$ वर्ष।\n\nविधि 2: सीधा (n−1)×100 ट्रिक: दोगुना ($n=2$) हेतु $\\frac{(2-1) \\times 100}{5} = \\frac{100}{5} = \\mathbf{20 वर्ष}$!"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average-Age-Clock-Calendar",
+  "subtopic": "Average-Age-Clock-Calendar",
+  "chapter": "Average-Age-Clock-Calendar",
+  "question": {
+   "en": "A company offers a scheme discount of 'buy 5 get 3 free' offer on shirts. Find the discount percentage.",
+   "hi": "एक कंपनी शर्ट पर '5 खरीदें 3 मुफ़्त पाएं' की छू ट स्कीम ऑफर करती है। छू ट प्रतिशत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "36.3%",
+    "37.5%",
+    "39.3%",
+    "30%"
+   ],
+   "hi": [
+    "36.3%",
+    "37.5%",
+    "39.3%",
+    "30%"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (37.5%) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (37.5%) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift44.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration",
+  "subtopic": "Mensuration",
+  "chapter": "Mensuration",
+  "question": {
+   "en": "The diagonals of a rectangle PQRS meet at O. If ∠QOR = 36o, then find∠OPS.",
+   "hi": "एक आयत PQRS के विकर्ण O पर मिलते हैं। यदि ∠QOR = 36o है, तो ∠OPS ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "54o",
+    "108o",
+    "144o",
+    "72o"
+   ],
+   "hi": [
+    "54o",
+    "108o",
+    "144o",
+    "72o"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option D (72o) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प D (72o) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift21.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "A laptop is marked at ₹50,000. A shopkeeper offers a festival discount of 10%, followed by an additional discount of 8% on the reduced price. What is the final selling price of the laptop?",
+   "hi": "एक लैपटॉप का अंकित मूल्‍य ₹50,000 है। एक दुकानदार त्यौहार के मौके पर 10% की छू ट देता है, उसके बाद घटी हुई कीमत पर 8% की अतिरिक्त छू ट देता है। लैपटॉप का अंतिम विक्रय मूल्य क्या है?"
+  },
+  "options": {
+   "en": [
+    "₹42,000",
+    "₹42,200",
+    "₹41,400",
+    "₹41,800"
+   ],
+   "hi": [
+    "₹42,000",
+    "₹42,200",
+    "₹41,400",
+    "₹41,800"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option C (₹41,400) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प C (₹41,400) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift20.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "A wholesaler offers a trade discount of 15% on a product with a marked price of ₹12,000. After the trade discount, a scheme discount of 10% is applied on the reduced price. What is the final price the customer has to pay?",
+   "hi": "एक थोक व्यापारी ₹12,000 अंकित मूल्य वाले उत्पाद पर 15% की व्यापार छू ट प्रदान करता है। व्यापार छू ट के बाद, घटी हुई कीमत पर 10% की योजना छू ट लागू की जाती है। ग्राहक को अंतिम मूल्‍य के रूप में कितना भुगतान करना होगा?"
+  },
+  "options": {
+   "en": [
+    "₹8,400",
+    "₹9,180",
+    "₹9,520",
+    "₹8,750"
+   ],
+   "hi": [
+    "₹8,400",
+    "₹9,180",
+    "₹9,520",
+    "₹8,750"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (₹9,180) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (₹9,180) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift19.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "An article is marked at ₹4,000. Two successive discounts of 25% and 20% are given. What is the final price?",
+   "hi": "एक वस्तु का अंकित मूल्य ₹4,000 है। इसपर 25% और 20% की दो क्रमिक छू टें दी जाती हैं। अंतिम मूल्य ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹2,500",
+    "₹2,400",
+    "₹2,600",
+    "₹2,560"
+   ],
+   "hi": [
+    "₹2,500",
+    "₹2,400",
+    "₹2,600",
+    "₹2,560"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (₹2,400) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (₹2,400) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift9.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Ratio-%-Profit/Loss",
+  "subtopic": "Ratio-%-Profit/Loss",
+  "chapter": "Ratio-%-Profit/Loss",
+  "question": {
+   "en": "A wholesaler offers a trade discount of 15% on a product priced at ₹8,000. The customer is also eligible for a scheme discount of 5% on the already discounted price. What is the final price the customer has to pay?",
+   "hi": "एक थोक विक्रे ता ₹8,000 के मूल्य वाले एक उत्पाद पर 15% की व्यापार छू ट प्रदान करता है। पहली छू ट देने के बाद वाले मूल्य पर ग्राहक 5% की स्कीम छू ट के लिए भी पात्र होता है। ग्राहक को कितने अंतिम मूल्य का भुगतान करना पड़ता है?"
+  },
+  "options": {
+   "en": [
+    "₹6,440",
+    "₹6,460",
+    "₹6,600",
+    "₹6,800"
+   ],
+   "hi": [
+    "₹6,440",
+    "₹6,460",
+    "₹6,600",
+    "₹6,800"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (₹6,460) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (₹6,460) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift26.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Distance-Train-Boat",
+  "subtopic": "Time-Distance-Train-Boat",
+  "chapter": "Time-Distance-Train-Boat",
+  "question": {
+   "en": "A car falls off a ledge and drops to the ground in 0.6 s. Take g = 10 m/s². What is the car’s speed on striking the ground?",
+   "hi": "एक कार पहाड़ से निकली चट्टान से गिरती है और 0.6 s में जमीन पर पहुंचती है। मान लीजिए g = 10 m/s² है। जमीन पर टकराने पर कार की चाल कितनी होगी?"
+  },
+  "options": {
+   "en": [
+    "3 m/s",
+    "10 m/s",
+    "6 m/s",
+    "12 m/s"
+   ],
+   "hi": [
+    "3 m/s",
+    "10 m/s",
+    "6 m/s",
+    "12 m/s"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (6 m/s). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (6 m/s)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift9Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Work-Pipes",
+  "subtopic": "Time-Work-Pipes",
+  "chapter": "Time-Work-Pipes",
+  "question": {
+   "en": "How much time will a train of length 200 m, moving at a speed of 72 km/h take to cross another train of length 300 m completely, moving at 36 km/h in the same direction?",
+   "hi": "72 km/h की चाल से चल रही 200 m लंबी एक रेलगाड़ी, उसी दिशा में 36 km/h की चाल से चल रही 300 m लंबी एक दूसरी रेलगाड़ी को पूरी तरह से पार करने में कितना समय लेगी?"
+  },
+  "options": {
+   "en": [
+    "100 sec",
+    "55 sec",
+    "50 sec",
+    "25 sec"
+   ],
+   "hi": [
+    "100 sec",
+    "55 sec",
+    "50 sec",
+    "25 sec"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift10.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "LCM-HCF",
+  "subtopic": "LCM-HCF",
+  "chapter": "LCM-HCF",
+  "question": {
+   "en": "The LCM of the numbers 4.8 and 0.024 is:",
+   "hi": "संख्याओं 4.8 और 0.024 का लघुत्तम समापवर्त्य (LCM) ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "0.048",
+    "48",
+    "4.8",
+    "0.48"
+   ],
+   "hi": [
+    "0.048",
+    "48",
+    "4.8",
+    "0.48"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option C (4.8) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प C (4.8) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift47.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Average-Age-Clock-Calendar",
+  "subtopic": "Average-Age-Clock-Calendar",
+  "chapter": "Average-Age-Clock-Calendar",
+  "question": {
+   "en": "The present ages of A and B are in the ratio 5: 7. After 6 years, the sum of their ages will be 60 years. What is A’s present age?",
+   "hi": "A और B की वर्तमान आयु का अनुपात 5: 7 है। 6 वर्ष बाद, उनकी आयु का योगफल 60 वर्ष होगा। A की वर्तमान आयु कितनी है?"
+  },
+  "options": {
+   "en": [
+    "20 years",
+    "30 years",
+    "40 years",
+    "25 years"
+   ],
+   "hi": [
+    "20 वर्ष",
+    "30 वर्ष",
+    "40 वर्ष",
+    "25 वर्ष"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Using ratio parts / average = total ÷ count, the correct answer is 20 years.",
+   "hi": "अनुपात / औसत संबंध का उपयोग करने पर सही उत्तर 20 वर्ष है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift27.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Mensuration",
+  "subtopic": "Mensuration",
+  "chapter": "Mensuration",
+  "question": {
+   "en": "Three positive numbers are in the ratio 3:5:7. If the sum of their squares is 2075, then the middle number is:",
+   "hi": "तीन धनात्मक संख्याओं का अनुपात 3:5:7 हैं। यदि उनके वर्गों का योग 2075 है, तो मध्य संख्या ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "20",
+    "30",
+    "25",
+    "15"
+   ],
+   "hi": [
+    "20",
+    "30",
+    "25",
+    "15"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Using ratio parts / average = total ÷ count, the correct answer is 25.",
+   "hi": "अनुपात / औसत संबंध का उपयोग करने पर सही उत्तर 25 है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift31.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra",
+  "subtopic": "Algebra",
+  "chapter": "Algebra",
+  "question": {
+   "en": "Simplify x(7x −4) + 2(x2 −2) + 11.",
+   "hi": "निम्नलिखित को सरल कीजिए। x(7x − 4) + 2(x2 − 2) + 11"
+  },
+  "options": {
+   "en": [
+    "9x2 −4x−7",
+    "−9x2−4x−7",
+    "9x2 −4x + 7",
+    "−9x2−4x + 7"
+   ],
+   "hi": [
+    "9x2 − 4x − 7",
+    "−9x2 − 4x − 7",
+    "9x2 − 4x + 7",
+    "−9x2 − 4x + 7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option C (9x2 −4x + 7) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प C (9x2 − 4x + 7) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift9.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number-BODMAS-Fraction",
+  "subtopic": "Number-BODMAS-Fraction",
+  "chapter": "Number-BODMAS-Fraction",
+  "question": {
+   "en": "Amita's income in 2019 was ₹21,000. She gets an increment of 10% every year. What was her income in 2021?",
+   "hi": "2019 में अमिता की आय ₹21,000 थी। उसे हर वर्ष 10% की वृद्धि मिलती है। 2021 में उसकी आय क्या थी?"
+  },
+  "options": {
+   "en": [
+    "₹25,410",
+    "₹26,530",
+    "₹23,100",
+    "₹29,100"
+   ],
+   "hi": [
+    "₹25,410",
+    "₹26,530",
+    "₹23,100",
+    "₹29,100"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Method 1: Successive Year-by-Year Growth: 1) After 2020 ($+10\\%$): $21,000 + 2,100 = Rs.23,100$.\n2) After 2021 ($+10\\%$): $23,100 + 2,310 = \\mathbf{Rs.25,410}$.\n\nMethod 2: Net +21% / 121 Ratio Trick (5 sec): Successive $10\\% + 10\\% = 21\\%$. Also $21 \\times 121 = 21 \\times (100 + 21) = 2100 + 441 = 2541 \\Rightarrow \\mathbf{Rs.25,410}$.",
+   "hi": "विधि 1: वर्ष-दर-वर्ष वृद्धि: 1) 2020 में ($+10\\%$): $21,000 + 2,100 = Rs.23,100$।\n2) 2021 में ($+10\\%$): $23,100 + 2,310 = \\mathbf{Rs.25,410}$।\n\nविधि 2: निवल +21% / 11² ट्रिक: दो बार $10\\%$ वृद्धि $= 21\\%$ कुल वृद्धि; $21,000 + 21^2\\times 10\\;(4{,}410) = \\mathbf{Rs.25,410}$।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift7.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number-BODMAS-Fraction",
+  "subtopic": "Number-BODMAS-Fraction",
+  "chapter": "Number-BODMAS-Fraction",
+  "question": {
+   "en": "Find the value of: [480 ÷ {12 + 2 × ( 4−9 )}].",
+   "hi": "[480 ÷ {12 + 2 × ( 4 − 9 )}] का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "243",
+    "242",
+    "240",
+    "241"
+   ],
+   "hi": [
+    "243",
+    "242",
+    "240",
+    "241"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Method 1: Step-by-Step VBODMAS / Bracket Evaluation: 1) Evaluate square/cube roots and innermost brackets ( ) first, keeping negative signs (−) intact.\n2) Execute division ÷ and multiplication × left-to-right before final addition/subtraction.\n3) Exact simplified result = **240**.\n\nMethod 2: Parallel Chunking & C9 / Sign-Check Trick (`8 sec`): Split expression at top-level `+` / `−` signs into independent blocks, verify positive/negative magnitude and decimal places against choices -> **240**!",
+   "hi": "विधि 1: चरणबद्ध VBODMAS / मान रखकर हल: 1) सबसे पहले वर्गमूल/कोष्ठक ( ) हल करें और ऋणात्मक चिह्नों (− × − = +) का ध्यान रखें।\n2) अंत में भाग ÷ व गुणा × के बाद जोड़-घटाव करें।\n3) सटीक मान = **240**।\n\nविधि 2: समानांतर खंड + अंतिम-अंक / C9 जाँच (`8 सेकंड`): बाहरी `+` / `−` चिह्नों से छोटे स्वतंत्र ब्लॉक बनाकर दशमलव/अंतिम अंक मिलाने पर तुरंत **240** पक्का होता है!"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift43.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Number-BODMAS-Fraction",
+  "subtopic": "Number-BODMAS-Fraction",
+  "chapter": "Number-BODMAS-Fraction",
+  "question": {
+   "en": "The value of $\\sqrt{256} + \\sqrt{0.0256} - \\sqrt{4.41}$ is ____.",
+   "hi": "$\\sqrt{256} + \\sqrt{0.0256} - \\sqrt{4.41}$ का मान ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "7.4",
+    "13.18",
+    "14.06",
+    "13.37"
+   ],
+   "hi": [
+    "7.4",
+    "13.18",
+    "14.06",
+    "13.37"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Method 1: Step-by-Step VBODMAS / Bracket Evaluation: 1) Evaluate square/cube roots and innermost brackets ( ) first, keeping negative signs (−) intact.\n2) Execute division ÷ and multiplication × left-to-right before final addition/subtraction.\n3) Exact simplified result = **14.06**.\n\nMethod 2: Parallel Chunking & C9 / Sign-Check Trick (`8 sec`): Split expression at top-level `+` / `−` signs into independent blocks, verify positive/negative magnitude and decimal places against choices -> **14.06**!",
+   "hi": "विधि 1: चरणबद्ध VBODMAS / मान रखकर हल: 1) सबसे पहले वर्गमूल/कोष्ठक ( ) हल करें और ऋणात्मक चिह्नों (− × − = +) का ध्यान रखें।\n2) अंत में भाग ÷ व गुणा × के बाद जोड़-घटाव करें।\n3) सटीक मान = **14.06**।\n\nविधि 2: समानांतर खंड + अंतिम-अंक / C9 जाँच (`8 सेकंड`): बाहरी `+` / `−` चिह्नों से छोटे स्वतंत्र ब्लॉक बनाकर दशमलव/अंतिम अंक मिलाने पर तुरंत **14.06** पक्का होता है!"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift4.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Time-Work-Pipes",
+  "subtopic": "Time-Work-Pipes",
+  "chapter": "Time-Work-Pipes",
+  "question": {
+   "en": "20 people can do a piece of work in 15 days. After 5 days, 5 people left. How many more days will it take to complete the work? (Rounded off to two decimal places)7155",
+   "hi": "20 व्यक्ति एक काम को 15 दिनों में पूरा कर सकते हैं। 5 दिनों के बाद, 5 व्यक्ति काम छोड़कर चले गए। काम पूरा करने में कितने और दिन लगेंगे? (दो दशमलव स्थानों तक पूर्णांकित)"
+  },
+  "options": {
+   "en": [
+    "14.15 days",
+    "10.5 days",
+    "12.25 days",
+    "13.33 days"
+   ],
+   "hi": [
+    "14.15 दिन",
+    "10.5 दिन",
+    "12.25 दिन",
+    "13.33 दिन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Correct Answer: Option D (13.33 days). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प D (13.33 दिन)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift7Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "SI-CI",
+  "subtopic": "SI-CI",
+  "chapter": "SI-CI",
+  "question": {
+   "en": "₹ A sum of 10,000 is invested at 10% per annum, for 2 years. What is the difference between the compound interest, compounded annually, and the simple interest earned at the end of 2 years?",
+   "hi": "₹10,000 की राशि 10% वार्षिक दर से 2 वर्षों के लिए निवेश की जाती है। 2 वर्षों के अंत में अर्जित चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजित) और साधारण ब्याज के बीच कितना अंतर है?"
+  },
+  "options": {
+   "en": [
+    "₹150",
+    "₹50",
+    "₹200",
+    "₹100"
+   ],
+   "hi": [
+    "₹150",
+    "₹50",
+    "₹200",
+    "₹100"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Method 1: 2-Year Difference Formula: 1) $P = 10,000$, $R = 10\\%$.\n2) $D_2 = 10000 \\times \\frac{10}{100} \\times \\frac{10}{100} = \\mathbf{100}$.\n\nMethod 2: Interest-on-Interest Tree (Zero Formula): Diff is simply $R\\%$ of 1st year's SI: Year-1 SI $= 10\\%$ of $10,000 = 1000$, and $10\\%$ of $1000 = \\mathbf{100}$!",
+   "hi": "विधि 1: 2-वर्ष CI−SI अंतर सूत्र: 1) $P = 10,000$, $R = 10\\%$।\n2) $D_2 = 10000 \\times \\frac{10^2}{10000} = \\mathbf{100}$ रुपये।\n\nविधि 2: केवल ब्याज-पर-ब्याज ट्री विधि: प्रथम वर्ष ब्याज $= 1000$; इसी का $10\\% = \\mathbf{100}$ ही अंतर है!"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift2Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry-Trig",
+  "subtopic": "Geometry-Trig",
+  "chapter": "Geometry-Trig",
+  "question": {
+   "en": "If $x = a \\operatorname{cosec} A \\sin B$, $y = b \\operatorname{cosec} A \\cos B$, and $z = c \\cot A$, then what is the value of $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2}$?",
+   "hi": "यदि $x = a \\operatorname{cosec} A \\sin B$, $y = b \\operatorname{cosec} A \\cos B$ और $z = c \\cot A$ है, तो $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2}$ का मान कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "-2",
+    "1",
+    "0",
+    "-1"
+   ],
+   "hi": [
+    "-2",
+    "1",
+    "0",
+    "-1"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (1) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (1) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift32.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Geometry-Trig",
+  "subtopic": "Geometry-Trig",
+  "chapter": "Geometry-Trig",
+  "question": {
+   "en": "P, Q and R start a business with investments in the ratio 2 : 3 : 5. If P’s share of the annual profit is ₹ 4,000, what is the total profit?",
+   "hi": "P, Q और R, 2 : 3 : 5 के अनुपात में निवेश के साथ एक व्यवसाय आरंभ करते हैं। यदि वार्षिक लाभ में P का हिस्सा है तो कु ल लाभ ज्ञात कीजिए। 4,000 ,"
+  },
+  "options": {
+   "en": [
+    "₹ 18,000",
+    "₹ 25,000",
+    "₹ 20,000",
+    "₹ 15,000"
+   ],
+   "hi": [
+    "₹18,000",
+    "₹25,000",
+    "₹20,000",
+    "₹15,000"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (₹ 20,000). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (₹20,000)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift4Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Mathematics",
+  "subject": "Mathematics",
+  "topic": "Algebra",
+  "subtopic": "Algebra",
+  "chapter": "Algebra",
+  "question": {
+   "en": "Simplify: $3\\left(\\left(\\frac{7}{3}\\right)x^2 - 27x + 14\\right) - 7(x^2 + 8x - 11)$.",
+   "hi": "निम्नलिखित को सरल कीजिए: $3\\left(\\left(\\frac{7}{3}\\right)x^2 - 27x + 14\\right) - 7(x^2 + 8x - 11)$"
+  },
+  "options": {
+   "en": [
+    "137x + 119",
+    "−137x−119",
+    "137x−119",
+    "−137x + 119"
+   ],
+   "hi": [
+    "137x + 119",
+    "−137x − 119",
+    "137x − 119",
+    "−137x + 119"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Method 1: Full Bracket Expansion: 1) Expand first bracket: $7x^2 - 81x + 42$.\n2) Expand second bracket: $-7x^2 - 56x + 77$.\n3) Combine like terms: $(7 - 7)x^2 + (-81 - 56)x + (42 + 77) = \\mathbf{-137x + 119}$.\n\nMethod 2: Put x = 0 & Sign Check (5 sec): Put $x = 0$: $3(14) - 7(-11) = 42 + 77 = +119$. Since both $x$ terms are negative ($-81x - 56x$), only `−137x + 119` has `(−x, +119)`!",
+   "hi": "विधि 1: पूर्ण कोष्ठक विस्तार विधि: 1) पहला कोष्ठक: $7x^2 - 81x + 42$।\n2) दूसरा कोष्ठक: $-7x^2 - 56x + 77$।\n3) सजातीय पद मिलाने पर $= \\mathbf{-137x + 119}$।\n\nविधि 2: x = 0 व चिह्न नियम ट्रिक: $x = 0$ रखने पर अचर $= +42 + 77 = +119$ व दोनों $x$-पद ऋणात्मक ($-81x - 56x = -137x$) $\\Rightarrow$ तुरंत **−137x + 119**!"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift1.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of the ‘?’ in the given series? 8 6 9 23 87?",
+   "hi": "दी गई श्रृंखला में ‘?’ के स्थान पर क्या आएगा? 8 6 9 23 87?"
+  },
+  "options": {
+   "en": [
+    "421",
+    "437",
+    "429",
+    "433"
+   ],
+   "hi": [
+    "421",
+    "437",
+    "429",
+    "433"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "8×1−2=6, 6×2−3=9, 9×3−4=23, 23×4−5=87, so 87×5−6=429.",
+   "hi": "8×1−2=6, 6×2−3=9, 9×3−4=23, 23×4−5=87, अतः 87×5−6=429।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift16.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of the question mark (?) in the given series? 25 44 39 58 53 ?",
+   "hi": "दी गई श्रृंखला में प्रश्न-चिह्न (?) के स्थान पर क्या आना चाहिए? 25 44 39 58 53 ?"
+  },
+  "options": {
+   "en": [
+    "72",
+    "82",
+    "58",
+    "77"
+   ],
+   "hi": [
+    "72",
+    "82",
+    "58",
+    "77"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Pattern +19, −5 repeats: 53+19 = 72.",
+   "hi": "पैटर्न +19, −5 दोहराता है: 53+19 = 72।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt2_shift1.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Math Operations",
+  "subtopic": "Math Operations",
+  "chapter": "Math Operations",
+  "question": {
+   "en": "If A means +, B means –, C means ×, D means ÷, then what will come in place of the question mark (?) in the following equation?\n21 D 3 B 4 C 5 A 22 = ?",
+   "hi": "यदि A का अर्थ +, B का अर्थ –, C का अर्थ ×, और D का अर्थ ÷ है, तो निम्नलिखित समीकरण में प्रश्न चिह्न (?) के स्थान पर क्या आएगा?\n21 D 3 B 4 C 5 A 22 = ?"
+  },
+  "options": {
+   "en": [
+    "10",
+    "9",
+    "7",
+    "8"
+   ],
+   "hi": [
+    "10",
+    "9",
+    "7",
+    "8"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option B is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प B सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift23.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating/Ranking",
+  "subtopic": "Seating/Ranking",
+  "chapter": "Seating/Ranking",
+  "question": {
+   "en": "Raj ranked 44 thfrom the top and 15thfrom the bottom in his class. How many students are there in his class?",
+   "hi": "राज अपनी कक्षा में ऊपर से 44वें स्थान पर और नीचे से 15वें स्थान पर है। उसकी कक्षा में कु ल कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "58",
+    "56",
+    "59",
+    "57"
+   ],
+   "hi": [
+    "58",
+    "56",
+    "59",
+    "57"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option A (58) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प A (58) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift42.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating/Ranking",
+  "subtopic": "Seating/Ranking",
+  "chapter": "Seating/Ranking",
+  "question": {
+   "en": "Anshul ranked 38thfrom the top and 34thfrom the bottom in his class. How many students are there in his class?",
+   "hi": "अंशुल अपनी कक्षा में शीर्ष से 38वें स्थान पर तथा नीचे से 34वें स्थान पर है। उसकी कक्षा में कु ल कितने विद्यार्थी हैं?"
+  },
+  "options": {
+   "en": [
+    "70",
+    "71",
+    "73",
+    "72"
+   ],
+   "hi": [
+    "70",
+    "71",
+    "73",
+    "72"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (71) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (71) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift55.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism/Statement",
+  "subtopic": "Syllogism/Statement",
+  "chapter": "Syllogism/Statement",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts and decide which conclusion(s) logically follow(s) from the given statements.\nStatements:\nAll roses are lilies.\nNo lily is a marigold.\nConclusions:\n(I) All lilies are roses.\n(II) No rose is a marigold.",
+   "hi": "नीचे दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। आपको मानना है कि दिए गए कथन सत्य हैं चाहे वे सामान्यतः ज्ञात तथ्यों से अलग प्रतीत होते हों और निश्चय करना है कि कौन-सा/कौन-से निष्कर्ष तार्किक रूप से दिए गए कथनों के अनुसार है/हैं।\nकथन:\nसभी गुलाब, लिली हैं।\nकोई लिली, गेंदा नहीं है।\nनिष्कर्ष:\n(I) सभी लिली, गुलाब हैं।\n(II) कोई गुलाब, गेंदा नहीं है।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion I follows",
+    "Only conclusion II follows",
+    "Neither conclusion I nor II follows",
+    "Both conclusions I and II follow"
+   ],
+   "hi": [
+    "केवल निष्कर्ष I कथनों के अनुसार है",
+    "केवल निष्कर्ष II कथनों के अनुसार है",
+    "न तो निष्कर्ष I और न ही II कथनों के अनुसार है",
+    "निष्कर्ष I और II दोनों कथनों के अनुसार हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option B is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प B सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift17.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "subtopic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "JGOK is related to HEMI in a certain way based on the English alphabetical order. In the same way, TQYU is related to ROWS. To which of the following options is NKSO related, following the same logic?",
+   "hi": "अंग्रेजी वर्णमाला क्रम के आधार पर JGOK, HEMI से एक निश्चित प्रकार से संबंधित है। उसी प्रकार, TQYU, ROWS से संबंधित है। समान तर्क का अनुसरण करते हुए, NKSO निम्नलिखित में से किस विकल्प से संबंधित है?"
+  },
+  "options": {
+   "en": [
+    "ILQM",
+    "ILMQ",
+    "LIQM",
+    "LIMQ"
+   ],
+   "hi": [
+    "ILQM",
+    "ILMQ",
+    "LIQM",
+    "LIMQ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift14.json",
+  "difficulty": "easy"
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "Each of N, Q, K, L, T, P and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. Only two people have exams after N. Only three people have exams between L and N. T has the exam immediately after P but before N. Q does not have the exam on Sunday. V does not have the exam after P. Who has the exam immediately after Q?",
+   "hi": "N, Q, K, L, T, P और में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के V अलग अलग दिन है। के बाद के वल दो व्यक्तियों की परीक्षा है। L और N के बीच के वल तीन व्यक्तियों की परीक्षा है। T - N की परीक्षा के ठीक बाद वाले दिन है लेकिन N से पहले किसी दिन है। Q की परीक्षा रविवार को नहीं है। V की परीक्षा P ,P के बाद नहीं है। के ठीक बाद वाले दिन किसकी परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "N",
+    "P",
+    "K",
+    "V"
+   ],
+   "hi": [
+    "N Q",
+    "P",
+    "Kp",
+    "V"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (K). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (Kp)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift8Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "Each of A, B, C, D, E, F and G play a game on a different day of a week starting from Monday and ending on Sunday of the same week. C plays the game on Friday. Only one person plays between C and B but B does not play on the last day. A plays immediately before D but D does not play on the last day. F plays immediately after G. On which day does E play the game?",
+   "hi": "A, B, C, D, E, F और G में से प्रत्येक, सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग-अलग दिन, एक खेल खेलते हैं। C शुक्रवार को खेलता है। C और B के बीच केवल एक ही व्यक्ति खेलता है, लेकिन B अंतिम दिन नहीं खेलता है। A, D से ठीक पहले खेलता है, लेकिन D अंतिम दिन नहीं खेलता है। F, G के ठीक बाद खेलता है। E किस दिन खेलता है?"
+  },
+  "options": {
+   "en": [
+    "Saturday",
+    "Tuesday",
+    "Sunday",
+    "Thursday"
+   ],
+   "hi": [
+    "शनिवार",
+    "मंगलवार",
+    "रविवार",
+    "बृहस्पतिवार"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Correct Answer: Option D (Thursday). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प D (बृहस्पतिवार)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift9Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of ? in the given series? 57 65 81 113 177 ?",
+   "hi": "दी गई श्रृंखला में ? के स्थान पर क्या आना चाहिए? 57 65 81 113 177 ?"
+  },
+  "options": {
+   "en": [
+    "306",
+    "307",
+    "304",
+    "305"
+   ],
+   "hi": [
+    "306",
+    "307",
+    "304",
+    "305"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Correct Answer: Option D (305). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प D (305)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift7Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Series",
+  "subtopic": "Series",
+  "chapter": "Series",
+  "question": {
+   "en": "What should come in place of the ‘?’ in the given series? 15 22 40 67 105 152?",
+   "hi": "दी गई श्रृंखला में ‘?’ के स्थान पर क्या आएगा? 15 22 40 67 105 152?"
+  },
+  "options": {
+   "en": [
+    "156",
+    "167",
+    "210",
+    "165"
+   ],
+   "hi": [
+    "156",
+    "167",
+    "210",
+    "165"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Using difference pattern in number series, the correct answer is 210.",
+   "hi": "संख्या श्रृंखला का पैटर्न का उपयोग करने पर सही उत्तर 210 है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2025Cbt1_shift29.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Math Operations",
+  "subtopic": "Math Operations",
+  "chapter": "Math Operations",
+  "question": {
+   "en": "If ‘A’ stands for ‘÷’, ‘B’ stands for ‘×’, ‘C’ stands for ‘+’ and ‘D’ stands for ‘−’, then what will come in place of the question mark (?) in the following equation? (117 A 3) C (119 A 7) C 24 D 6 C (117 A 13) B 2 = ?",
+   "hi": "यदि ‘A’ का अर्थ ‘÷’ है, ‘B’ का अर्थ ‘×’ है, ‘C’ का अर्थ ‘+’ है और ‘D’ का अर्थ ‘−’ है, तो निम्नलिखित समीकरण में प्रश्न-चिह्न (?) के स्थान पर क्या आएगा? (117 A 3) C (119 A 7) C 24 D 6 C (117 A 13) B 2 = ?"
+  },
+  "options": {
+   "en": [
+    "98",
+    "100",
+    "92",
+    "108"
+   ],
+   "hi": [
+    "98",
+    "100",
+    "92",
+    "108"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option C (92) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प C (92) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift3.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Math Operations",
+  "subtopic": "Math Operations",
+  "chapter": "Math Operations",
+  "question": {
+   "en": "Refer to the given number and symbol series and answer the question that follows. Counting to be done from left to right only.\n\n(Left) # 1 * £ 5 3 2 9 + % 8 4 6 @ $ 7 & Ω (Right)\n\nHow many such symbols are there, each of which is immediately preceded by a number and also immediately followed by another symbol?",
+   "hi": "निम्नलिखित संख्याओं और प्रतीकों की श्रृंखला को देखिए और नीचे दिए गए प्रश्न का उत्तर दीजिए। संख्याओं और प्रतीकों की गिनती केवल बाएं से दाएं ही की जानी चाहिए।\n\n(बाएं) # 1 * £ 5 3 2 9 + % 8 4 6 @ $ 7 & Ω (दाएं)\n\nउपरोक्त श्रृंखला में ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक संख्या है, और ठीक बाद में एक प्रतीक है?"
+  },
+  "options": {
+   "en": [
+    "4",
+    "5",
+    "3",
+    "2"
+   ],
+   "hi": [
+    "4",
+    "5",
+    "3",
+    "2"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option A is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प A सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift5.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Seating/Ranking",
+  "subtopic": "Seating/Ranking",
+  "chapter": "Seating/Ranking",
+  "question": {
+   "en": "Seven boxes G, H, I, K, L, M and S are kept one over the other but not necessarily in the same order. Only four boxes are kept between I and K. Only S is kept above I. Only two boxes are kept between M and G. H is kept immediately above L. G is not kept immediately above H. Which box is kept fourth from the top?",
+   "hi": "सात डिब्बे G, H, I, K, L, M और S एक के ऊपर एक रखे गए हैं, लेकिन जरूरी नहीं कि वे इसी क्रम में रखे गए हों। I और K के बीच के वल चार डिब्बे रखे गए हैं। I के ऊपर के वल S को रखा गया है। M और G के बीच के वल दो डिब्बे रखे गए हैं। H को L के ठीक ऊपर रखा गया है। G को H के ठीक ऊपर नहीं रखा गया है। ऊपर से चौथे स्थान पर कौन-सा डिब्बा रखा है?"
+  },
+  "options": {
+   "en": [
+    "H",
+    "L",
+    "G",
+    "M"
+   ],
+   "hi": [
+    "H",
+    "L",
+    "G",
+    "M"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option A (H) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प A (H) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift13.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation/Direction",
+  "subtopic": "Blood Relation/Direction",
+  "chapter": "Blood Relation/Direction",
+  "question": {
+   "en": "In a row of people all facing north, Puja is 13thfrom the left end. Barun is 15thfrom the left end. Barun is exactly between Puja and Risabh. If Risabh is 12thfrom the right end of the row, how many people are there in the row?",
+   "hi": "उत्तर दिशा की ओर अभिमुख व्यक्तियों की एक पंक्ति में, पूजा बाएं छोर से 13वें स्थान पर है। बरुण बाएं छोर से 15वें स्थान पर है। बरुण पूजा और ऋषभ के ठीक बीच में है। यदि ऋषभ पंक्ति के दाएं छोर से 12वें स्थान पर है, तो पंक्ति में कितने व्यक्ति हैं?"
+  },
+  "options": {
+   "en": [
+    "30",
+    "25",
+    "27",
+    "28"
+   ],
+   "hi": [
+    "30",
+    "25",
+    "27",
+    "28"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option D (28) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प D (28) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift24.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation/Direction",
+  "subtopic": "Blood Relation/Direction",
+  "chapter": "Blood Relation/Direction",
+  "question": {
+   "en": "Vignesh starts from Point Y and drives 17 km towards south. He then takes a left turn, drives 25 km. He then turns right and drives 9 km. He takes a final right turn, drives 25 km and stops at Point Z. How far (shortest distance) and towards which direction should he drive in order to reach Point Y again? (All turns are 90° turns only unless specified.)",
+   "hi": "विग्नेश, बिंदु Y से ड्राइव करना शुरू करता है और दक्षिण की ओर 17 km ड्राइव करता है। फिर वह बाएं मुड़ता है और 25 km ड्राइव करता है। फिर वह दाएं मुड़ता है और 9 km ड्राइव करता है। वह अंत में दाएं मुड़ता है और 25 km ड्राइव करके बिंदु Z पर रुक जाता है। बिंदु Y पर वापस पहुंचने के लिए उसे कितनी दूरी (न्यूनतम दूरी) और किस दिशा में ड्राइव करना चाहिए? (जब तक निर्दिष्ट न किया जाए, सभी मोड़ के वल 90° के मोड़ हैं।)"
+  },
+  "options": {
+   "en": [
+    "26 km towards north",
+    "13 km towards west",
+    "26 km towards east",
+    "19 km towards south"
+   ],
+   "hi": [
+    "26 km, उत्तर की ओर",
+    "13 km, पश्चिम की ओर",
+    "26 km, पूर्व की ओर",
+    "19 km, दक्षिण की ओर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option A (26 km towards north) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प A (26 km, उत्तर की ओर) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift37.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism/Statement",
+  "subtopic": "Syllogism/Statement",
+  "chapter": "Syllogism/Statement",
+  "question": {
+   "en": "Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements. Statements: Some pepper are spicy. All spicy are chilly. Conclusions: (I): Some pepper are chilly. (II): All chilly are spicy.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यानपूर्वक पढ़िए। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्यतः ज्ञात तथ्यों से भिन्न प्रतीत होती हो, निर्णय कीजिए कि दिए गए निष्कर्षों में से कौन-सा/से निष्कर्ष कथनों का तार्किक रूप से अनुसरण करता है/करते हैं। कथन: कु छ पेपर, मसालेदार हैं। सभी मसालेदार, मिर्च हैं। निष्कर्ष: (I): कु छ पेपर, मिर्च हैं। (II): सभी मिर्च, मसालेदार हैं।"
+  },
+  "options": {
+   "en": [
+    "Only conclusion (I) follows.",
+    "Only conclusion (II) follows.",
+    "Neither conclusion (I) nor (II) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "के वल निष्कर्ष (I) अनुसरण करता है।",
+    "के वल निष्कर्ष (II) अनुसरण करता है।",
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option A (Only conclusion (I) follows.) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प A (के वल निष्कर्ष (I) अनुसरण करता है।) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift15.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "subtopic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code system, 'sparkling stars twinkle' is coded as 'lajv epvz apxv', and 'stars twinkle brightly' is coded as 'epvz rkpx apxv'. What is the code for 'brightly' in the given code language?",
+   "hi": "एक निश्चित कूट भाषा में, 'sparkling stars twinkle' को 'lajv epvz apxv' लिखा जाता है, और 'stars twinkle brightly' को 'epvz rkpx apxv' लिखा जाता है। उसी कूट भाषा में 'brightly' को कैसे लिखा जाएगा?"
+  },
+  "options": {
+   "en": [
+    "apxv",
+    "lajv",
+    "rkpx",
+    "epvz"
+   ],
+   "hi": [
+    "apxv",
+    "lajv",
+    "rkpx",
+    "epvz"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift5.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Venn",
+  "subtopic": "Venn",
+  "chapter": "Venn",
+  "question": {
+   "en": "Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern.\nSALT - ALST - TLAS\nHOLE - OLHE - ELOH",
+   "hi": "दिए गए विकल्पों में से उस त्रय का चयन कीजिए जो उसी पैटर्न का अनुसरण करता है, जिस पैटर्न का अनुसरण नीचे दिए गए दो त्रयों द्वारा किया जाता है। दोनों त्रय समान पैटर्न का अनुसरण करते हैं।\nSALT - ALST - TLAS\nHOLE - OLHE - ELOH"
+  },
+  "options": {
+   "en": [
+    "ROAM - ORAM - MOAR",
+    "GREW - GERW - WERG",
+    "VIBE - IBVE - EBIV",
+    "FING - INFG - INGF"
+   ],
+   "hi": [
+    "ROAM - ORAM - MOAR",
+    "GREW - GERW - WERG",
+    "VIBE - IBVE - EBIV",
+    "FING - INFG - INGF"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option C is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प C सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift14.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Venn",
+  "subtopic": "Venn",
+  "chapter": "Venn",
+  "question": {
+   "en": "Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern.\nWILD - IWLD - WLDI\nTALK - ATLK - TLKA",
+   "hi": "दिए गए विकल्पों में से उस त्रय का चयन कीजिए जो उसी पैटर्न का अनुसरण करता है, जिस पैटर्न का अनुसरण नीचे दिए गए दो त्रयों द्वारा किया जाता है। दोनों त्रय समान पैटर्न का अनुसरण करते हैं।\nWILD - IWLD - WLDI\nTALK - ATLK - TLKA"
+  },
+  "options": {
+   "en": [
+    "FAIL - AFIL - LAIF",
+    "BOSE - OBSE - OSEB",
+    "RICE - RCIE - ECIR",
+    "VICE - IVCE - VCEI"
+   ],
+   "hi": [
+    "FAIL - AFIL - LAIF",
+    "BOSE - OBSE - OSEB",
+    "RICE - RCIE - ECIR",
+    "VICE - IVCE - VCEI"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Official RRB Technician Grade III (CEN 02/2024) Answer Key: Option D is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) Technician Grade III (CEN 02/2024) आधिकारिक उत्तर कुंजी: विकल्प D सही उत्तर है।"
+  },
+  "sourceExam": "RRB Technician Grade III",
+  "sourceFile": "rrbTech3_2024_shift20.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analytical/Decision",
+  "subtopic": "Analytical/Decision",
+  "chapter": "Analytical/Decision",
+  "question": {
+   "en": "4% of a number is what percentage of 20% of the same number?",
+   "hi": "किसी संख्या का 4% उसी संख्या के 20% का कितना प्रतिशत है?"
+  },
+  "options": {
+   "en": [
+    "16.67%",
+    "500%",
+    "8.33%",
+    "20%"
+   ],
+   "hi": [
+    "16.67%",
+    "500%",
+    "8.33%",
+    "20%"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Correct Answer: Option A (16.67%). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प A (16.67%)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift6Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet/Word",
+  "subtopic": "Alphabet/Word",
+  "chapter": "Alphabet/Word",
+  "question": {
+   "en": "Refer to the following letter series and answer the question (Left) B E H M Z U X J C A P D F W J I V N U R O Y (Right) How many such consonants are there each of which is immediately preceded by a vowel and also immediately followed by a vowel?",
+   "hi": "निम्नलिखित अक्षर श्रृंखला का संदर्भ लीजिए और दिए गए प्रश्न का उत्तर दीजिए। (बाएं) B E H M Z U X J C A P D F W J I V N U R O Y (दाएं) ऐसे कितने व्यंजन हैं, जिनमें से प्रत्येक के ठीक पहले एक स्वर है और ठीक बाद में भी एक स्वर है?"
+  },
+  "options": {
+   "en": [
+    "Two",
+    "One",
+    "None",
+    "Three"
+   ],
+   "hi": [
+    "दो",
+    "एक",
+    "एक भी नहीं",
+    "तीन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Correct Answer: Option B (One). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प B (एक)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift2Bilingual.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "DI/Table",
+  "subtopic": "DI/Table",
+  "chapter": "DI/Table",
+  "question": {
+   "en": "Seven people, T, U, V, W, X, Y and D, are sitting around a circular table facing the centre of the table. Only two people sit between X and U when counted from the right of X. Only three people sit between Y and W when counted from the right of W. U sits to the immediate right of W. D sits to the immediate right of T. Who sits fourth to the right of V?",
+   "hi": "सात व्यक्ति, T, U, V, W, X, Y और D, एक गोल मेज के परितः मेज के केंद्र की ओर अभिमुख होकर बैठे हैं। X के दाएं से गिनती करने पर X और U के बीच के वल दो व्यक्ति बैठे हैं। W के दाएं से गिनती करने पर Y और W के बीच के वल तीन व्यक्ति बैठे हैं। U, W के ठीक दाएं पड़ोस में बैठा है। D, T के ठीक दाएं पड़ोस में बैठा है। V के दाएं से चौथे स्थान पर कौन बैठा है?"
+  },
+  "options": {
+   "en": [
+    "D",
+    "T",
+    "X",
+    "U"
+   ],
+   "hi": [
+    "D",
+    "T",
+    "X",
+    "U"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option A (D) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प A (D) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift20.json",
+  "difficulty": "moderate"
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "Each of P, Q, R, S, T, U and V has an exam on a different day of a week starting from Monday and ending on Sunday of the same week. P has an exam on Friday. Only one person has an exam between P and T. R has an exam on the day immediately before Q but not on a Monday. U has an exam on the day immediately after S but not on a Sunday. V has an exam on the day immediately after T. How many people have exams before T?",
+   "hi": "P, Q, R, S, T, U Vऔर में से प्रत्येक की परीक्षा सोमवार से शुरू होकर रविवार को समाप्त होने वाले एक ही सप्ताह के अलग अलग दिन है। की परीक्षा शुक्रवार को है। P और T के बीच के वल एक व्यक्ति की परीक्षा है। R की परीक्षा, Q की - P परीक्षा से ठीक पहले वाले दिन है, लेकिन सोमवार को नहीं है। U की परीक्षा, S की परीक्षा के ठीक बाद वाले दिन है, लेकिन रविवार को नहीं है। V की परीक्षा, T की परीक्षा के ठीक बाद वाले दिन है। T की परीक्षा से पहले कितने व्यक्तियों की परीक्षा है?"
+  },
+  "options": {
+   "en": [
+    "One",
+    "Three",
+    "Two",
+    "None"
+   ],
+   "hi": [
+    "एक",
+    "तीन",
+    "दो",
+    "किसी की नहीं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Correct Answer: Option A (One). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प A (एक)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift8Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analogy/Odd-one",
+  "subtopic": "Analogy/Odd-one",
+  "chapter": "Analogy/Odd-one",
+  "question": {
+   "en": "CH 43 is related to GL 23 in a certain way. In the same way, FK 85 is related to JO 65. To which of the given options is NS 76 related, following the same logic?",
+   "hi": "एक निश्चित तरीके CH 43 का संबंध GL 23 से है। उसी तरीके से FK 85 का संबंध JO 65 से है। समान तर्क का अनुसरण करते हुए, NS 76 का संबंध दिए गए विकल्पों में से किससे है?"
+  },
+  "options": {
+   "en": [
+    "RV 65",
+    "RW 56",
+    "TU 65",
+    "TW 56"
+   ],
+   "hi": [
+    "RV 65",
+    "RW 56",
+    "TU 65",
+    "TW 56"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Correct Answer: Option B (RW 56). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प B (RW 56)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift10Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 76,
+  "shiftQuestionNo": 76,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Blood Relation/Direction",
+  "subtopic": "Blood Relation/Direction",
+  "chapter": "Blood Relation/Direction",
+  "question": {
+   "en": "Radhe starts from Point A and drives 32 km towards west. He then takes a left turn, drives 30 km, turns left and drives 49 km. He then takes a left turn and drives 46 km. He takes a final left turn, drives 17 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again? (All turns are 90 degrees turns unless specified)",
+   "hi": "राधे बिंदु A से पश्चिम की ओर 32 km ड्राइव करता है। फिर वह बाएँ मुड़कर 30 km ड्राइव करता है, फिर बाएँ मुड़कर 49 km ड्राइव करता है। इसके बाद वह फिर बाएँ मुड़कर 46 km ड्राइव करता है। अंत में वह बाएँ मुड़कर 17 km ड्राइव करता है और बिंदु P पर रुक जाता है। बिंदु A पर वापस पहुँचने के लिए उसे कितनी दूर (न्‍यूनतम दूरी) और किस दिशा में ड्राइव करनी चाहिए? (जब तक निर्दिष्ट न हो, सभी मोड़ 90 डिग्री के मोड़ होंगे)"
+  },
+  "options": {
+   "en": [
+    "16 km to the south",
+    "15 km to the west",
+    "13 km to the south",
+    "12 km to the north"
+   ],
+   "hi": [
+    "16 km, दक्षिण में",
+    "15 km, पश्चिम में",
+    "13 km, दक्षिण में",
+    "12 km, उत्तर में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Net displacement is 16 km north of A, so drive 16 km south to return.",
+   "hi": "कुल विस्थापन A से 16 km उत्तर है, अतः 16 km दक्षिण जाना होगा।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024Cbt2_shift1.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 77,
+  "shiftQuestionNo": 77,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Syllogism/Statement",
+  "subtopic": "Syllogism/Statement",
+  "chapter": "Syllogism/Statement",
+  "question": {
+   "en": "Read the given statement(s) and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statement(s). Statements: Some Blueberries are Melons. All Melons are Grapefruits. Conclusions: I. No Blueberries are Grapefruits. II. Some Grapefruits are Blueberries.",
+   "hi": "दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें। यह मानते हुए कि कथनों में दी गई जानकारी सत्य है, भले ही वह सामान्य रूप से ज्ञात तथ्यों से भिन्न प्रतीत होती हो, तय करें कि दिए गए निष्कर्षों में से कौन-से निष्‍कर्ष कथनों का तार्किक रूप से अनुसरण करते हैं। कथन: कु छ ब्लूबेरी, खरबूजे हैं। सभी खरबूजे, अंगूर हैं। निष्कर्ष: I. कोई ब्लूबेरी, अंगूर नहीं हैं। II. कु छ अंगूर, ब्लूबेरी हैं।"
+  },
+  "options": {
+   "en": [
+    "Neither conclusion (I) nor (II) follows.",
+    "Only conclusion (II) follows.",
+    "Only conclusion (I) follows.",
+    "Both conclusions (I) and (II) follow."
+   ],
+   "hi": [
+    "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।",
+    "के वल निष्कर्ष (II) अनुसरण करता है।",
+    "के वल निष्कर्ष (I) अनुसरण करता है।",
+    "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Official RRB NTPC UG CEN 06/2024 Answer Key: Option B (Only conclusion (II) follows.) is the verified correct answer.",
+   "hi": "रेलवे भर्ती बोर्ड (RRB) NTPC UG CEN 06/2024 आधिकारिक उत्तर कुंजी: विकल्प B (के वल निष्कर्ष (II) अनुसरण करता है।) सही उत्तर है।"
+  },
+  "sourceExam": "RRB NTPC UG",
+  "sourceFile": "rrbNtpcUg2024_shift48.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 78,
+  "shiftQuestionNo": 78,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Coding-Decoding",
+  "subtopic": "Coding-Decoding",
+  "chapter": "Coding-Decoding",
+  "question": {
+   "en": "In a certain code language, ‘HATS’ is coded as ‘2743’ and ‘AHUS’ is coded as ‘7483’. What is the code for ‘U’ in the given code language?",
+   "hi": "एक निश्चित कू ट भाषा में, 'HATS' को '2743' के रूप में कू टबद्ध किया जाता है और 'AHUS' को '7483' के रूप में कू टबद्ध किया जाता है। दी गई कू ट भाषा में 'U' के लिए कू ट क्या है?"
+  },
+  "options": {
+   "en": [
+    "3",
+    "4",
+    "8",
+    "7"
+   ],
+   "hi": [
+    "3",
+    "4",
+    "8",
+    "7"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Correct Answer: Option C (8). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प C (8)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift4Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 79,
+  "shiftQuestionNo": 79,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Analytical/Decision",
+  "subtopic": "Analytical/Decision",
+  "chapter": "Analytical/Decision",
+  "question": {
+   "en": "Aman earns ₹36,000 per month. He spends 30% on rent, 25% on food and 20% on education. He saves the rest. Find his total savings in one year.",
+   "hi": "अमन प्रति माह ₹36,000 अर्जित करता है। वह 30% किराए पर, 25% भोजन पर और 20% शिक्षा पर खर्च करता है। वह शेष राशि की बचत करता है। एक वर्ष में उसकी कु ल बचत ज्ञात कीजिए।"
+  },
+  "options": {
+   "en": [
+    "₹1,11,000",
+    "₹1,08,000",
+    "₹1,15,800",
+    "₹1,04,400"
+   ],
+   "hi": [
+    "₹1,11,000",
+    "₹1,08,000",
+    "₹1,15,800",
+    "₹1,04,400"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "Correct Answer: Option B (₹1,08,000). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प B (₹1,08,000)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2025Shift2Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 80,
+  "shiftQuestionNo": 80,
+  "section": "General Intelligence & Reasoning",
+  "subject": "General Intelligence & Reasoning",
+  "topic": "Alphabet/Word",
+  "subtopic": "Alphabet/Word",
+  "chapter": "Alphabet/Word",
+  "question": {
+   "en": "Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? GUL 2 JSJ -4 MQH 8 ? SMD 32",
+   "hi": "दी गई श्रृंखला को तार्कि क रूप से पूर्ण बनाने के लिए, निम्नलिखित में से कौन-सा अक्षर-संख्या समूह प्रश्न-चिह्न (?) के स्थान पर आएगा? GUL 2 JSJ -4 MQH 8 ? SMD 32"
+  },
+  "options": {
+   "en": [
+    "POF -16",
+    "HJI -43",
+    "KOI -21",
+    "KYT -11"
+   ],
+   "hi": [
+    "POF -16",
+    "HJI -43",
+    "KOI -21",
+    "KYT -11"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Correct Answer: Option A (POF -16). Verified by official RRB ALP answer key.",
+   "hi": "सही उत्तर: विकल्प A (POF -16)। रेलवे भर्ती बोर्ड (RRB) की आधिकारिक उत्तर कुंजी द्वारा प्रमाणित।"
+  },
+  "sourceExam": "RRB ALP CBT-1",
+  "sourceFile": "alp2026Shift9Bilingual.json",
+  "difficulty": "hard"
+ },
+ {
+  "id": 81,
+  "shiftQuestionNo": 81,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Private space launch",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Which company launched Vikram-I, India's first private orbital rocket, from Sriharikota in July 2026?",
+   "hi": "जुलाई 2026 में श्रीहरिकोटा से भारत का पहला निजी ऑर्बिटल रॉकेट विक्रम-I किस कंपनी ने लॉन्च किया?"
+  },
+  "options": {
+   "en": [
+    "Skyroot Aerospace",
+    "Agnikul Cosmos",
+    "Pixxel",
+    "Bellatrix Aerospace"
+   ],
+   "hi": [
+    "स्कायरूट एयरोस्पेस",
+    "अग्निकुल कॉसमॉस",
+    "पिक्सेल",
+    "बेलाट्रिक्स एयरोस्पेस"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Skyroot Aerospace launched Vikram-I from Satish Dhawan Space Centre, Sriharikota, on 18 July 2026; it was the first orbital launch by a private Indian company from Indian soil.",
+   "hi": "स्कायरूट एयरोस्पेस ने 18 जुलाई 2026 को श्रीहरिकोटा के सतीश धवन अंतरिक्ष केंद्र से विक्रम-I लॉन्च किया; यह भारतीय भूमि से किसी निजी भारतीय कंपनी का पहला ऑर्बिटल लॉन्च था."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 82,
+  "shiftQuestionNo": 82,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "DRDO missile test",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "DRDO flight-tested the Pralay missile in November 2026. Pralay is best described as which type of missile?",
+   "hi": "DRDO ने नवंबर 2026 में प्रलय मिसाइल का उड़ान परीक्षण किया. प्रलय किस प्रकार की मिसाइल है?"
+  },
+  "options": {
+   "en": [
+    "Cruise missile",
+    "Air-to-air missile",
+    "Anti-tank missile",
+    "Quasi-ballistic missile"
+   ],
+   "hi": [
+    "क्रूज़ मिसाइल",
+    "हवा-से-हवा मिसाइल",
+    "एंटी-टैंक मिसाइल",
+    "अर्ध-बैलिस्टिक (क्वासी-बैलिस्टिक) मिसाइल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Pralay is an indigenously developed, solid-propellant quasi-ballistic missile; DRDO flight-tested it from Dr APJ Abdul Kalam Island on 5 November 2026.",
+   "hi": "प्रलय स्वदेशी रूप से विकसित ठोस-प्रणोदक अर्ध-बैलिस्टिक मिसाइल है; DRDO ने 5 नवंबर 2026 को डॉ. एपीजे अब्दुल कलाम द्वीप से इसका उड़ान परीक्षण किया."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 83,
+  "shiftQuestionNo": 83,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Astronomy facility",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "COSMOS-Mysuru, inaugurated in November 2026, is India's first planetarium of which type?",
+   "hi": "नवंबर 2026 में उद्घाटित COSMOS-मैसूरु भारत का किस प्रकार का पहला तारामंडल (प्लैनेटेरियम) है?"
+  },
+  "options": {
+   "en": [
+    "LED dome planetarium",
+    "Underwater planetarium",
+    "Mobile planetarium",
+    "Inflatable planetarium"
+   ],
+   "hi": [
+    "LED डोम तारामंडल",
+    "पानी के नीचे का तारामंडल",
+    "चल (मोबाइल) तारामंडल",
+    "फुलाया जाने वाला तारामंडल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "COSMOS-Mysuru, India's first LED dome planetarium, was inaugurated in Mysuru, Karnataka, on 13 November 2026.",
+   "hi": "भारत का पहला LED डोम तारामंडल COSMOS-मैसूरु 13 नवंबर 2026 को मैसूरु, कर्नाटक में उद्घाटित हुआ."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 84,
+  "shiftQuestionNo": 84,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Vande Bharat services",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The third Vande Bharat Express flagged off in December 2026 connects Jammu Tawi with which city?",
+   "hi": "दिसंबर 2026 में हरी झंडी दिखाकर शुरू की गई तीसरी वंदे भारत एक्सप्रेस जम्मू तवी को किस शहर से जोड़ती है?"
+  },
+  "options": {
+   "en": [
+    "Leh",
+    "Dehradun",
+    "Shimla",
+    "Srinagar"
+   ],
+   "hi": [
+    "लेह",
+    "देहरादून",
+    "शिमला",
+    "श्रीनगर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "The third Jammu Tawi–Srinagar Vande Bharat Express was flagged off on 17 December 2026, with stoppages at Udhampur and Shri Mata Vaishno Devi Katra.",
+   "hi": "तीसरी जम्मू तवी–श्रीनगर वंदे भारत एक्सप्रेस 17 दिसंबर 2026 को शुरू हुई, जिसके ठहराव उधमपुर और श्री माता वैष्णो देवी कटरा हैं."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 85,
+  "shiftQuestionNo": 85,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Clean energy in railways",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "At the Indian Railways PNG Transition Conclave in December 2026, nearly how many domestic PNG connections were identified in railway colonies?",
+   "hi": "दिसंबर 2026 के भारतीय रेल PNG ट्रांज़िशन कॉन्क्लेव में रेलवे कॉलोनियों में लगभग कितने घरेलू PNG कनेक्शन चिन्हित किए गए?"
+  },
+  "options": {
+   "en": [
+    "1 lakh",
+    "2 lakh",
+    "3 lakh",
+    "5 lakh"
+   ],
+   "hi": [
+    "1 लाख",
+    "2 लाख",
+    "3 लाख",
+    "5 लाख"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Nearly 3 lakh domestic PNG (Piped Natural Gas) connections were identified across railway residential colonies, with about ₹200 crore approved towards security deposits (PIB, 11 December 2026).",
+   "hi": "रेलवे आवासीय कॉलोनियों में लगभग 3 लाख घरेलू PNG (पाइप्ड प्राकृतिक गैस) कनेक्शन चिन्हित किए गए, जिनके लिए सुरक्षा जमा हेतु लगभग ₹200 करोड़ स्वीकृत किए गए (PIB, 11 दिसंबर 2026)."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 86,
+  "shiftQuestionNo": 86,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "New line survey",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The proposed Kakdwip–Gangasagar railway line, whose Final Location Survey was approved in November 2026, is in which state?",
+   "hi": "प्रस्तावित काकद्वीप–गंगासागर रेलवे लाइन, जिसके अंतिम स्थान सर्वेक्षण को नवंबर 2026 में मंज़ूरी मिली, किस राज्य में है?"
+  },
+  "options": {
+   "en": [
+    "Odisha",
+    "Bihar",
+    "Assam",
+    "West Bengal"
+   ],
+   "hi": [
+    "ओडिशा",
+    "बिहार",
+    "असम",
+    "पश्चिम बंगाल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "Indian Railways approved the Final Location Survey for the about 34 km Kakdwip–Gangasagar line in West Bengal, including a roughly 4.5 km bridge across the Hooghly (announced 29 November 2026).",
+   "hi": "भारतीय रेलवे ने पश्चिम बंगाल में लगभग 34 किमी काकद्वीप–गंगासागर लाइन के अंतिम स्थान सर्वेक्षण को मंज़ूरी दी, जिसमें हुगली पर लगभग 4.5 किमी का पुल शामिल है (घोषणा 29 नवंबर 2026)."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "easy"
+ },
+ {
+  "id": 87,
+  "shiftQuestionNo": 87,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "NavIC navigation satellite",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The NVS-03 satellite, operationalised in December 2026, restored which Indian navigation service with four satellites?",
+   "hi": "दिसंबर 2026 में परिचालित NVS-03 उपग्रह ने चार उपग्रहों के साथ किस भारतीय नेविगेशन सेवा को बहाल किया?"
+  },
+  "options": {
+   "en": [
+    "GPS",
+    "BeiDou",
+    "GLONASS",
+    "NavIC"
+   ],
+   "hi": [
+    "GPS",
+    "BeiDou",
+    "GLONASS",
+    "NavIC"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "en": "NVS-03 became operational on 3 December 2026, restoring NavIC's Position, Navigation and Timing (PNT) service with four satellites.",
+   "hi": "NVS-03 3 दिसंबर 2026 को परिचालित हुआ, जिससे चार उपग्रहों के साथ NavIC की स्थिति, नेविगेशन और समय (PNT) सेवा बहाल हुई."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 88,
+  "shiftQuestionNo": 88,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "SpaDeX mission completion",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "ISRO's SpaDeX satellites, which completed their mission in October 2026, had demonstrated which technology?",
+   "hi": "अक्टूबर 2026 में अपना मिशन पूरा करने वाले ISRO के SpaDeX उपग्रहों ने कौन-सी तकनीक प्रदर्शित की थी?"
+  },
+  "options": {
+   "en": [
+    "Lunar landing",
+    "Space docking",
+    "Solar sailing",
+    "Asteroid mining"
+   ],
+   "hi": [
+    "चंद्र लैंडिंग",
+    "अंतरिक्ष डॉकिंग",
+    "सौर नौकायन",
+    "क्षुद्रग्रह खनन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "SpaDeX (Space Docking Experiment) demonstrated autonomous rendezvous and docking; both satellites re-entered the atmosphere on 12 October 2026.",
+   "hi": "SpaDeX (स्पेस डॉकिंग एक्सपेरिमेंट) ने स्वचालित मिलन और डॉकिंग प्रदर्शित की; दोनों उपग्रह 12 अक्टूबर 2026 को वायुमंडल में पुनः प्रवेश कर गए."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 89,
+  "shiftQuestionNo": 89,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Gaganyaan programme",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In October 2026, ISRO completed Crew Module–Service Module separation tests for which programme?",
+   "hi": "अक्टूबर 2026 में ISRO ने किस कार्यक्रम के लिए क्रू मॉड्यूल–सर्विस मॉड्यूल पृथक्करण परीक्षण पूरे किए?"
+  },
+  "options": {
+   "en": [
+    "Chandrayaan-4",
+    "Aditya-L1",
+    "Gaganyaan",
+    "NISAR"
+   ],
+   "hi": [
+    "चंद्रयान-4",
+    "आदित्य-L1",
+    "गगनयान",
+    "NISAR"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "ISRO completed Crew Module–Service Module separation tests at Vikram Sarabhai Space Centre, Thiruvananthapuram, for the Gaganyaan programme (announced 16 October 2026).",
+   "hi": "ISRO ने गगनयान कार्यक्रम के लिए तिरुवनंतपुरम के विक्रम साराभाई अंतरिक्ष केंद्र में क्रू मॉड्यूल–सर्विस मॉड्यूल पृथक्करण परीक्षण पूरे किए (घोषणा 16 अक्टूबर 2026)."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 90,
+  "shiftQuestionNo": 90,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Nuclear power",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "RAPP-8, which attained first criticality on 30 November 2026, is located at which place?",
+   "hi": "30 नवंबर 2026 को पहली क्रिटिकलिटी प्राप्त करने वाला RAPP-8 किस स्थान पर स्थित है?"
+  },
+  "options": {
+   "en": [
+    "Kakrapar, Gujarat",
+    "Rawatbhata, Rajasthan",
+    "Narora, Uttar Pradesh",
+    "Kaiga, Karnataka"
+   ],
+   "hi": [
+    "काकरापार, गुजरात",
+    "रावतभाटा, राजस्थान",
+    "नरोरा, उत्तर प्रदेश",
+    "कैगा, कर्नाटक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "RAPP-8, a 700 MW indigenous Pressurised Heavy Water Reactor at Rawatbhata, Rajasthan, attained first criticality on 30 November 2026.",
+   "hi": "रावतभाटा, राजस्थान स्थित 700 MW का स्वदेशी दाबित भारी जल रिएक्टर RAPP-8 30 नवंबर 2026 को पहली क्रिटिकलिटी पर पहुँचा."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 91,
+  "shiftQuestionNo": 91,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Animal vaccine",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "India's first indigenous H5N1 bird flu vaccine for chickens, dedicated to the nation in November 2026, was developed at which institute in Bhopal?",
+   "hi": "नवंबर 2026 में राष्ट्र को समर्पित मुर्गियों के लिए भारत का पहला स्वदेशी H5N1 बर्ड फ्लू टीका भोपाल के किस संस्थान में विकसित किया गया?"
+  },
+  "options": {
+   "en": [
+    "ICAR-NIHSAD",
+    "AIIMS Bhopal",
+    "IISER Bhopal",
+    "MANIT Bhopal"
+   ],
+   "hi": [
+    "ICAR-NIHSAD",
+    "एम्स भोपाल",
+    "IISER भोपाल",
+    "MANIT भोपाल"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "The inactivated H5N1 vaccine for chickens was developed by ICAR-National Institute of High Security Animal Diseases (NIHSAD), Bhopal, and dedicated to the nation on 20 November 2026.",
+   "hi": "मुर्गियों के लिए निष्क्रिय H5N1 टीका ICAR-राष्ट्रीय उच्च सुरक्षा पशु रोग संस्थान (NIHSAD), भोपाल द्वारा विकसित किया गया और 20 नवंबर 2026 को राष्ट्र को समर्पित किया गया."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 92,
+  "shiftQuestionNo": 92,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Vande Bharat services",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The regular Vande Bharat Express service that commenced on 15 November 2026 runs between Yesvantpur (Bengaluru) and which station?",
+   "hi": "15 नवंबर 2026 को शुरू हुई नियमित वंदे भारत एक्सप्रेस सेवा यशवंतपुर (बेंगलुरु) और किस स्टेशन के बीच चलती है?"
+  },
+  "options": {
+   "en": [
+    "Madgaon (Goa)",
+    "Chennai Central",
+    "Hyderabad Deccan",
+    "Kochi"
+   ],
+   "hi": [
+    "मडगाँव (गोवा)",
+    "चेन्नई सेंट्रल",
+    "हैदराबाद डेक्कन",
+    "कोच्चि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "The Yesvantpur–Madgaon Vande Bharat Express (Train Nos. 26655/26656) commenced regular service on 15 November 2026.",
+   "hi": "यशवंतपुर–मडगाँव वंदे भारत एक्सप्रेस (ट्रेन संख्या 26655/26656) की नियमित सेवा 15 नवंबर 2026 को शुरू हुई."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 93,
+  "shiftQuestionNo": 93,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Sikkim rail link",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Completion of excavation of all 14 tunnels in November 2026 was a milestone of which rail line that will give Sikkim its first rail link?",
+   "hi": "नवंबर 2026 में सभी 14 सुरंगों की खुदाई पूरी होना किस रेल लाइन की उपलब्धि थी, जो सिक्किम को उसका पहला रेल संपर्क देगी?"
+  },
+  "options": {
+   "en": [
+    "Sivok–Rangpo",
+    "Bairabi–Sairang",
+    "Jiribam–Imphal",
+    "Dimapur–Kohima"
+   ],
+   "hi": [
+    "सिवोक–रंगपो",
+    "बैराबी–सैरांग",
+    "जिरीबाम–इंफाल",
+    "दीमापुर–कोहिमा"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "Breakthrough of the 5.3 km Tunnel No. 10 on 27 November 2026 completed excavation of all 14 tunnels on the 45 km Sivok–Rangpo line to Sikkim.",
+   "hi": "27 नवंबर 2026 को 5.3 किमी लंबी सुरंग संख्या 10 के ब्रेकथ्रू से सिक्किम जाने वाली 45 किमी सिवोक–रंगपो लाइन की सभी 14 सुरंगों की खुदाई पूरी हुई."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 94,
+  "shiftQuestionNo": 94,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Uttarakhand rail project",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "Tunnel-14, whose main breakthrough was achieved in November 2026, belongs to which rail project in Uttarakhand?",
+   "hi": "नवंबर 2026 में मुख्य ब्रेकथ्रू प्राप्त करने वाली सुरंग-14 उत्तराखंड की किस रेल परियोजना का हिस्सा है?"
+  },
+  "options": {
+   "en": [
+    "Rishikesh–Karnaprayag",
+    "Dehradun–Mussoorie",
+    "Kathgodam–Almora",
+    "Tanakpur–Bageshwar"
+   ],
+   "hi": [
+    "ऋषिकेश–कर्णप्रयाग",
+    "देहरादून–मसूरी",
+    "काठगोदाम–अल्मोड़ा",
+    "टनकपुर–बागेश्वर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "en": "The 6.59 km Tunnel-14 of the Rishikesh–Karnaprayag rail project in Rudraprayag district achieved its main breakthrough on 27 November 2026.",
+   "hi": "रुद्रप्रयाग जिले में ऋषिकेश–कर्णप्रयाग रेल परियोजना की 6.59 किमी लंबी सुरंग-14 का मुख्य ब्रेकथ्रू 27 नवंबर 2026 को हुआ."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 95,
+  "shiftQuestionNo": 95,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Terminal development",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The ₹468 crore development approved in December 2026 for Lokmanya Tilak Terminus (LTT) will enable it to handle how many additional pairs of long-distance trains daily?",
+   "hi": "दिसंबर 2026 में लोकमान्य तिलक टर्मिनस (LTT) के लिए स्वीकृत ₹468 करोड़ के विकास से यह प्रतिदिन कितनी अतिरिक्त लंबी दूरी की ट्रेन जोड़ियाँ संभाल सकेगा?"
+  },
+  "options": {
+   "en": [
+    "27 pairs",
+    "37 pairs",
+    "47 pairs",
+    "57 pairs"
+   ],
+   "hi": [
+    "27 जोड़ियाँ",
+    "37 जोड़ियाँ",
+    "47 जोड़ियाँ",
+    "57 जोड़ियाँ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Indian Railways approved development of Lokmanya Tilak Terminus, Kurla, Mumbai, at ₹468 crore on 10 December 2026, to accommodate 47 additional pairs of non-suburban trains daily.",
+   "hi": "भारतीय रेलवे ने 10 दिसंबर 2026 को कुर्ला, मुंबई स्थित लोकमान्य तिलक टर्मिनस के ₹468 करोड़ के विकास को मंज़ूरी दी, जिससे प्रतिदिन 47 अतिरिक्त गैर-उपनगरीय ट्रेन जोड़ियाँ संभाली जा सकेंगी."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 96,
+  "shiftQuestionNo": 96,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "North-East rail connectivity",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "By December 2026, over 1.75 lakh tonnes of goods had been transported to Mizoram through which railway line?",
+   "hi": "दिसंबर 2026 तक मिज़ोरम तक 1.75 लाख टन से अधिक सामान किस रेलवे लाइन से पहुँचाया गया था?"
+  },
+  "options": {
+   "en": [
+    "Sivok–Rangpo",
+    "Bairabi–Sairang",
+    "Lumding–Silchar",
+    "Agartala–Sabroom"
+   ],
+   "hi": [
+    "सिवोक–रंगपो",
+    "बैराबी–सैरांग",
+    "लमडिंग–सिलचर",
+    "अगरतला–सबरूम"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "110 freight trains transported 1,75,439 tonnes of goods to Sairang terminal through the Bairabi–Sairang line in Mizoram, as reported on 11 December 2026.",
+   "hi": "11 दिसंबर 2026 की रिपोर्ट के अनुसार, मिज़ोरम की बैराबी–सैरांग लाइन से 110 मालगाड़ियों ने सैरांग टर्मिनल तक 1,75,439 टन सामान पहुँचाया."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 97,
+  "shiftQuestionNo": 97,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Multitracking project",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "The Gumani–Malda Town multitracking project approved by the Cabinet in December 2026 includes a new four-line bridge across which river?",
+   "hi": "दिसंबर 2026 में मंत्रिमंडल द्वारा स्वीकृत गुमानी–मालदा टाउन मल्टीट्रैकिंग परियोजना में किस नदी पर नया चार-लाइन पुल शामिल है?"
+  },
+  "options": {
+   "en": [
+    "Brahmaputra",
+    "Ganga",
+    "Hooghly",
+    "Mahananda"
+   ],
+   "hi": [
+    "ब्रह्मपुत्र",
+    "गंगा",
+    "हुगली",
+    "महानंदा"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "On 9 December 2026 the Cabinet approved the ₹5,451 crore Gumani–Malda Town 3rd and 4th line project, including a new four-line bridge across the River Ganga.",
+   "hi": "9 दिसंबर 2026 को मंत्रिमंडल ने ₹5,451 करोड़ की गुमानी–मालदा टाउन तीसरी और चौथी लाइन परियोजना को मंज़ूरी दी, जिसमें गंगा नदी पर नया चार-लाइन पुल शामिल है."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "moderate"
+ },
+ {
+  "id": 98,
+  "shiftQuestionNo": 98,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Next Generation Launch Vehicle propulsion",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "In November 2026, ISRO's 200-second hot test at Mahendragiri was of the gas generator of which engine type for the Next Generation Launch Vehicle?",
+   "hi": "नवंबर 2026 में महेंद्रगिरि में ISRO का 200-सेकंड का हॉट टेस्ट नेक्स्ट जनरेशन लॉन्च व्हीकल के किस प्रकार के इंजन के गैस जेनरेटर का था?"
+  },
+  "options": {
+   "en": [
+    "Solid-fuel engine",
+    "LOX-methane engine",
+    "Nuclear thermal engine",
+    "Ion engine"
+   ],
+   "hi": [
+    "ठोस-ईंधन इंजन",
+    "LOX-मीथेन इंजन",
+    "परमाणु तापीय इंजन",
+    "आयन इंजन"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "en": "On 14 November 2026 ISRO hot-tested the gas generator of its high-thrust LOX-methane engine for 200 seconds at IPRC, Mahendragiri, for the Next Generation Launch Vehicle.",
+   "hi": "14 नवंबर 2026 को ISRO ने नेक्स्ट जनरेशन लॉन्च व्हीकल के लिए IPRC, महेंद्रगिरि में अपने उच्च-थ्रस्ट LOX-मीथेन इंजन के गैस जेनरेटर का 200 सेकंड का हॉट टेस्ट किया."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "hard"
+ },
+ {
+  "id": 99,
+  "shiftQuestionNo": 99,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Science & Tech",
+  "subtopic": "Indigenous AI models",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "EKA-1, launched under the IndiaAI Mission in November 2026, is a foundation model with approximately how many parameters?",
+   "hi": "नवंबर 2026 में IndiaAI मिशन के तहत लॉन्च किया गया EKA-1 लगभग कितने पैरामीटर वाला फाउंडेशन मॉडल है?"
+  },
+  "options": {
+   "en": [
+    "2 billion",
+    "5 billion",
+    "26.3 billion",
+    "100 billion"
+   ],
+   "hi": [
+    "2 अरब",
+    "5 अरब",
+    "26.3 अरब",
+    "100 अरब"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "EKA-1, developed by Soket Labs under the IndiaAI Mission and launched on 3 November 2026, has 26.3 billion parameters and supports all 22 scheduled Indian languages plus English.",
+   "hi": "IndiaAI मिशन के तहत Soket Labs द्वारा विकसित और 3 नवंबर 2026 को लॉन्च किया गया EKA-1 26.3 अरब पैरामीटर वाला है और अंग्रेज़ी सहित सभी 22 अनुसूचित भारतीय भाषाओं का समर्थन करता है."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "hard"
+ },
+ {
+  "id": 100,
+  "shiftQuestionNo": 100,
+  "section": "General Awareness & Current Affairs",
+  "subject": "General Awareness & Current Affairs",
+  "topic": "Current Affairs — Railways",
+  "subtopic": "Freight loading",
+  "chapter": "Current Affairs",
+  "question": {
+   "en": "How much freight did Indian Railways load in November 2026?",
+   "hi": "नवंबर 2026 में भारतीय रेलवे ने कितना माल (फ्रेट) लोड किया?"
+  },
+  "options": {
+   "en": [
+    "125.40 million tonnes",
+    "135.70 million tonnes",
+    "140.63 million tonnes",
+    "150.25 million tonnes"
+   ],
+   "hi": [
+    "125.40 मिलियन टन",
+    "135.70 मिलियन टन",
+    "140.63 मिलियन टन",
+    "150.25 मिलियन टन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "en": "Indian Railways loaded 140.63 million tonnes of freight in November 2026, up 3.63% from 135.70 million tonnes in November 2025 (PIB, 5 December 2026).",
+   "hi": "भारतीय रेलवे ने नवंबर 2026 में 140.63 मिलियन टन माल लोड किया, जो नवंबर 2025 के 135.70 मिलियन टन से 3.63% अधिक है (PIB, 5 दिसंबर 2026)."
+  },
+  "sourceExam": "Current Affairs (latest months)",
+  "sourceFile": null,
+  "difficulty": "hard"
+ }
+]
