@@ -136,7 +136,7 @@ export default function PricingPageView({
               <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-300 max-w-2xl">
                 Limited-Time New Year Offer: unlock Railway: 3,110+ mocks, 15 ITI trades, CBAT and SSC: 5,207 mocks (GD 965 + MTS 409 + CGL Tier-I 498 + CGL Tier-II 160 + CHSL Tier-I 1,183 + CHSL Tier-II 78 + Delhi Police Constable 383 + Selection Post 201 + Stenographer 187 + JE Civil 174 + JE Electrical 129 + JE Mechanical 108 + SI Delhi Police & CAPF 294 + JHT 106 + DP Head Constable 303 + DP Driver 29), plus {PYQ_COUNT_LABEL} PYQs, 26 NCERT labs &amp; A4 PDFs for{' '}
                 <strong className="text-white tabular-nums">18 Months ({annualValidity} Days)</strong> — plus{' '}
-                <strong className="text-[#4ADE80]">₹40 Study Wallet + ₹10 auto gift = pay ₹49</strong> (plus ₹40 per refer, up to 5 friends).
+                <strong className="text-[#4ADE80]">₹40 Study Wallet + ₹10 auto gift = pay ₹49</strong> (plus a free 3-month Pass for every friend who buys Pass Pro).
               </p>
 
               <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
@@ -500,7 +500,7 @@ export default function PricingPageView({
                     ₹40 Signup Bonus + ₹40 Per Refer (Up to 5 Friends)
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                    Claim ₹40 in your Study Wallet on signup and earn +₹40 per verified friend (up to 5 friends = ₹240 total wallet!). Invite {referral.requiredCount} friends to also unlock a 90-day PRO bonus (paid Pass Pro removes ads).
+                    Claim ₹40 Study Wallet discount on signup. When a friend buys Pass Pro for ₹49 or more, you earn a ₹40 referral credit — redeem it for a free 3-month Pass, no limit. Referral Pass shows ads; paid Pass Pro removes ads.
                   </p>
                 </div>
                 <a

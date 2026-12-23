@@ -33,7 +33,7 @@ export function buildReferralShareMessage({
     return [
       `RRB ALP / NTPC / Group D / JE + SSC GD, MTS, CGL, CHSL, Delhi Police Constable & Selection Post — 8,300+ TCS-Pattern Mock Tests & 21,483+ Solved PYQs (Bilingual Hindi + English)`,
       `New Year Limited Offer: 1 Year + 6 Months FREE (18 Months) Pass Pro — Pay ₹49 only (Regular ₹350)`,
-      `₹40 Welcome Bonus on Signup + ₹40 per Refer (up to 5 Friends)`,
+      `₹40 Welcome Bonus on Signup + Free 3-Month Pass per Friend Who Buys Pass Pro`,
       cleanCode ? `Use Invite Code: ${cleanCode} -> ${targetUrl}` : `Join Free -> ${targetUrl}`,
     ].join('\n');
   }

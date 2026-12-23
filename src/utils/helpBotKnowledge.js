@@ -9,9 +9,9 @@ export const HELP_TOPICS = [
     label: 'Pass Pro price',
     keywords: ['pass pro', 'price', 'kitne ka', 'kitna', 'cost', '99', 'plan', 'premium', 'pro lena', 'pro chahiye', 'subscription'],
     answer:
-      'Limited-Time Offer: Pass Pro pay ₹49 (base ₹99, cut from ₹350) for 1 Year + 6 Months FREE (18 months full access). You also earn ₹40 Welcome Bonus on signup + ₹40 per friend referral (up to 5 friends). No auto-debit.',
+      'Limited-Time Offer: Pass Pro pay ₹49 (base ₹99, cut from ₹350) for 1 Year + 6 Months FREE (18 months full access). You also earn ₹40 Welcome Bonus discount on signup. When a friend buys Pass Pro for ₹49 or more through your link, you earn a ₹40 referral credit for a free 3-month Pass, no limit. No auto-debit.',
     answerHi:
-      'Limited-Time Offer: Pass Pro sirf ₹49 mein (base ₹99, ₹350 ki jagah) poore 1 saal + 6 mahine FREE (18 months) ke liye mil raha hai. Signup par ₹40 bonus aur har friend refer par ₹40 (up to 5 friends) bhi milte hain. Koi auto-debit nahi hai.',
+      'Limited-Time Offer: Pass Pro sirf ₹49 mein (base ₹99, ₹350 ki jagah) poore 1 saal + 6 mahine FREE (18 months) ke liye mil raha hai. Signup par ₹40 bonus discount milta hai. Dost aapke link se ₹49 ya zyada ka Pass Pro buy kare to aapko ₹40 referral credit milta hai, jisse 3-month Pass free milta hai, koi limit nahi. Koi auto-debit nahi hai.',
     actions: [{ label: 'View Pass Pro', type: 'pass' }, { label: 'Pricing page', route: 'pricing' }],
   },
   {
