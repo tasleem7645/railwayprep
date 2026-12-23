@@ -14,6 +14,8 @@ import { jsonRes } from '../_shared/cors.ts';
 import { buildAbandonedCheckoutEmail } from '../_shared/abandonedCheckoutEmail.ts';
 import { buildOwnerAlert } from '../_shared/ownerAlert.ts';
 
+import { logSentEmail, providerIdFrom } from '../_shared/emailLog.ts';
+
 const FROM = 'RailwayPrep Support <support@railwayprep.com>';
 
 // Owner reporting (21 Dec 2026 preview): instant Telegram alerts to the
@@ -71,6 +73,7 @@ async function sendEmail(apiKey: string, to: string, mail: { subject: string; ht
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  await logSentEmail({ to, subject: mail.subject, type: 'abandoned', providerId: await providerIdFrom(res) });
 }
 
 Deno.serve(async (req) => {

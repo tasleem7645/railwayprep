@@ -5,7 +5,7 @@ import {
   Copy, Check, Share2, Send, Gift, Users, Flame, Flag, Trash2,
   BarChart3, Target, Cloud, TrendingUp, Eye, Zap, Download, Printer,
   Bell, WifiOff, AlertTriangle, Wallet, Bookmark, ChevronRight, Settings,
-  NotebookPen, ClipboardList, ArrowLeftRight, Moon, Sun, KeyRound
+  NotebookPen, ClipboardList, ArrowLeftRight, Moon, Sun, KeyRound, Mail
 } from 'lucide-react';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
@@ -37,6 +37,7 @@ import { ServiceHub, ServiceBackBar } from './ServiceHub';
 import StreakCard from './StreakCard';
 import { ScoreGraph, FriendsPanel, PointsPassExtras, SettingsExtras } from './UserPanelExtras';
 import PassDaysRemaining from './PassDaysRemaining';
+import EmailLogPanel from './EmailLogPanel';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
 import { resolvePassType } from '../utils/passType';
@@ -2440,6 +2441,7 @@ export default function UserDashboardModal({
                     { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'Payments & Approvals', desc: 'Razorpay · activation pending', badge: String(countActionablePending(payments)) },
                     { value: 'users', icon: Users, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: 'Users CRM', desc: 'Registered aspirants', badge: String(allProfiles.length) },
                     { value: 'reports', icon: Flag, tint: 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]', title: 'Question Error Queue', desc: 'Reported question errors', badge: `${questionReports.filter((r) => r.status === 'open').length} open` },
+                    { value: 'emails', icon: Mail, tint: 'bg-[#FFF7ED] dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]', title: 'Email Log', desc: 'Sent · opened · clicked · bounced', badge: 'New' },
                   ]}
                 />
               </div>
@@ -2524,7 +2526,17 @@ export default function UserDashboardModal({
                 </div>
               )}
 
-              {adminSubTab === 'users' ? (
+              {adminSubTab === 'emails' ? (
+                <div className="space-y-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Email Log</h3>
+                    <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">
+                      Every email sent to students, with opened / clicked / bounced tracking once the Resend webhook is on.
+                    </p>
+                  </div>
+                  <EmailLogPanel />
+                </div>
+              ) : adminSubTab === 'users' ? (
                 <div className="space-y-2.5">
                   <div>
                     <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Registered Aspirants CRM ({allProfiles.length})</h3>

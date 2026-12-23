@@ -102,7 +102,7 @@ export const EXAM_CATALOG_DEFS = [
         label: 'CBT-2 Part B (15 ITI Trades)',
         shortLabel: 'CBT-2 Part B',
         patternInfo: '75 Technical Qs • 60 Mins • Qualifying Trade Test',
-        years: ['2025', '2024'],
+        years: ['2026', '2025', '2024'],
         isTradeStage: true,
         modes: ['full', 'chapter', 'subject'],
       },
@@ -1010,6 +1010,12 @@ export function classifyCatalogTest(test) {
   // Part A, separate from the 2024/2025 previous-paper shifts.
   if (ey === 'alp-2026-cbt2-full-mock' || String(test.id || '').startsWith('rrb-alp-cbt2-full-mock-')) {
     return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt2-a', modeKey, sectionKey };
+  }
+
+  // ALP CBT-2 Part B Trade Mocks (2026 Pattern) — qualifying trade mocks
+  // for the CEN 01/2026 cycle, under CBT-2 Part B with the trade filter.
+  if (ey === 'alp-2026-cbt2-partb-mock' || String(test.id || '').startsWith('rrb-alp-cbt2-partb-')) {
+    return { examKey: 'alp', yearKey: '2026', cbtKey: 'cbt2-b', modeKey, sectionKey };
   }
 
   // CEN 01/2024 CBT-1 (held 25-29 Nov 2024) stays in the 2024 cycle.
