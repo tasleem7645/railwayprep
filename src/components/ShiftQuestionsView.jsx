@@ -172,7 +172,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
     setBusy(true);
     const secs = Math.round((Date.now() - startedAt) / 1000);
     if (isDemo) {
-      setResult({ score: answers.d1 === 1 ? 1 : -0.33, total: 1, correct: answers.d1 === 1 ? 1 : 0, wrong: answers.d1 === 1 ? 0 : 1, skipped: 0 });
+      setResult({ score: answers.d1 === 1 ? 1 : -1 / 3, total: 1, correct: answers.d1 === 1 ? 1 : 0, wrong: answers.d1 === 1 ? 0 : 1, skipped: 0 });
       setBusy(false);
       return;
     }

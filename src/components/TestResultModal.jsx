@@ -41,7 +41,7 @@ import { supabase } from '../lib/supabaseClient';
 import { notifyStudyStateChanged } from '../utils/studySyncEvents';
 import { computeWeakTopics } from '../utils/weakTopicInsight';
 import { computeAdvancedResultAnalysis } from '../utils/advancedResultAnalysis';
-import { computeTestScore, mtsQualifyingPct } from '../utils/testScoring';
+import { computeTestScore, exactNegativeMarks, mtsQualifyingPct } from '../utils/testScoring';
 import {
   computeTestSpeedReport,
   classifyQuestionSpeed,
@@ -277,7 +277,7 @@ export default function TestResultModal({
   });
 
   const posMarks = test.positiveMarks ?? 1;
-  const negMarks = test.negativeMarks ?? 0.33;
+  const negMarks = exactNegativeMarks(test.negativeMarks);
   const scored = computeTestScore(test, answers);
   const isChslTier2 = String(test?.id || '').startsWith('ssc-chsl-tier2');
   const finalScore = scored.score;

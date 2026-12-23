@@ -258,7 +258,7 @@ export default function AspirantToolsHub({
   const incorrect = Math.max(0, attempted - correct);
   const unattempted = Math.max(0, totalQuestions - attempted);
   const positiveMarks = correct * 1.0;
-  const negativePenalty = incorrect * 0.3333;
+  const negativePenalty = incorrect / 3;
   const rawScore = Math.max(0, positiveMarks - negativePenalty).toFixed(2);
   const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : 0;
   const percentage = totalQuestions > 0 ? ((rawScore / totalQuestions) * 100).toFixed(1) : 0;

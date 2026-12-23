@@ -170,5 +170,33 @@ export function formatEntryDate(entry, lang = 'en') {
   });
 }
 
+// Freshness helpers: the page must always show how old the latest dated
+// capsule actually is (never imply it is today's when it is not).
+export function istTodayIso(now = new Date()) {
+  return now.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+}
+
+export function latestDatedEntry(entries = CURRENT_AFFAIRS_ENTRIES) {
+  return entries
+    .filter((e) => e?.date)
+    .slice()
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
+}
+
+// Whole IST calendar days between an entry date and today (0 = today).
+export function entryAgeDays(entry, todayIso = istTodayIso()) {
+  if (!entry?.date) return null;
+  const ms = Date.parse(`${todayIso}T00:00:00Z`) - Date.parse(`${entry.date}T00:00:00Z`);
+  return Number.isNaN(ms) ? null : Math.round(ms / 86400000);
+}
+
+export function entryAgeLabel(entry, lang = 'en', todayIso = istTodayIso()) {
+  const days = entryAgeDays(entry, todayIso);
+  if (days === null) return '';
+  if (days <= 0) return lang === 'hi' ? 'आज' : 'today';
+  if (days === 1) return lang === 'hi' ? '1 दिन पहले' : '1 day ago';
+  return lang === 'hi' ? `${days} दिन पहले` : `${days} days ago`;
+}
+
 // Back-compat alias (older imports used this name).
 export const CURRENT_AFFAIRS_CAPSULES = CURRENT_AFFAIRS_ENTRIES;
