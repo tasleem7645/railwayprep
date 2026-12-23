@@ -66,10 +66,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift1.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -104,10 +101,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift1.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -214,10 +208,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift1.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -288,10 +279,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift2.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -326,10 +314,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift2.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -436,10 +421,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift2.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -510,10 +492,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift3.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -548,10 +527,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift3.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -658,10 +634,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift3.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -732,10 +705,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift4.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -770,10 +740,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift4.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -880,10 +847,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift4.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -954,10 +918,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift5.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -992,10 +953,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift5.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -1102,10 +1060,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift5.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -1176,10 +1131,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift6.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -1214,10 +1166,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift6.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -1324,10 +1273,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (32) + Current Affairs (8)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift6.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -1398,10 +1344,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift7.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -1436,10 +1379,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift7.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -1546,10 +1486,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift7.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -1620,10 +1557,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift8.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -1658,10 +1592,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift8.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -1768,10 +1699,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift8.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -1842,10 +1770,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift9.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -1880,10 +1805,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift9.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -1990,10 +1912,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift9.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -2064,10 +1983,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift10.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -2102,10 +2018,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift10.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -2212,10 +2125,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift10.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -2286,10 +2196,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift11.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -2324,10 +2231,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift11.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -2434,10 +2338,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift11.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -2508,10 +2409,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift12.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -2546,10 +2444,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift12.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -2656,10 +2551,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift12.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -2730,10 +2622,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift13.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -2768,10 +2657,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift13.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -2878,10 +2764,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift13.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -2952,10 +2835,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift14.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -2990,10 +2870,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift14.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -3100,10 +2977,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (31) + Current Affairs (9)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift14.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -3174,10 +3048,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift15.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -3212,10 +3083,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift15.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -3322,10 +3190,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (31) + Current Affairs (9)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift15.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -3396,10 +3261,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift16.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -3434,10 +3296,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift16.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -3544,10 +3403,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift16.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -3618,10 +3474,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift17.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -3656,10 +3509,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift17.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -3766,10 +3616,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift17.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -3840,10 +3687,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift18.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -3878,10 +3722,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift18.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -3988,10 +3829,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift18.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -4062,10 +3900,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift19.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -4100,10 +3935,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift19.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -4210,10 +4042,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift19.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -4284,10 +4113,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift20.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -4322,10 +4148,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift20.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -4432,10 +4255,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (31) + Current Affairs (9)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift20.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -4506,10 +4326,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift21.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -4544,10 +4361,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift21.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -4654,10 +4468,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift21.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -4728,10 +4539,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift22.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -4766,10 +4574,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift22.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -4876,10 +4681,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift22.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -4950,10 +4752,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift23.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -4988,10 +4787,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift23.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -5098,10 +4894,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift23.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -5172,10 +4965,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift24.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -5210,10 +5000,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift24.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -5320,10 +5107,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift24.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -5394,10 +5178,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift25.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -5432,10 +5213,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift25.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -5542,10 +5320,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift25.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -5616,10 +5391,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift26.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -5654,10 +5426,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift26.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -5764,10 +5533,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift26.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -5838,10 +5604,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift27.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -5876,10 +5639,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift27.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -5986,10 +5746,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift27.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -6060,10 +5817,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift28.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -6098,10 +5852,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift28.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -6208,10 +5959,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (31) + Current Affairs (9)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift28.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -6282,10 +6030,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift29.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -6320,10 +6065,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift29.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -6430,10 +6172,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift29.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -6504,10 +6243,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift30.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -6542,10 +6278,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift30.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -6652,10 +6385,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift30.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -6726,10 +6456,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift31.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -6764,10 +6491,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift31.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -6874,10 +6598,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift31.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -6948,10 +6669,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift32.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -6986,10 +6704,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift32.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -7096,10 +6811,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift32.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -7170,10 +6882,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift33.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -7208,10 +6917,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift33.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -7318,10 +7024,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift33.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -7392,10 +7095,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift34.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -7430,10 +7130,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift34.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -7540,10 +7237,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift34.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -7614,10 +7308,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift35.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -7652,10 +7343,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift35.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -7762,10 +7450,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift35.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -7836,10 +7521,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift36.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -7874,10 +7556,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift36.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -7984,10 +7663,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift36.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -8058,10 +7734,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift37.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -8096,10 +7769,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift37.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -8206,10 +7876,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift37.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -8280,10 +7947,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift38.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -8318,10 +7982,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift38.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -8428,10 +8089,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift38.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -8502,10 +8160,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift39.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -8540,10 +8195,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift39.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -8650,10 +8302,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift39.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -8724,10 +8373,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift40.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -8762,10 +8408,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift40.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -8872,10 +8515,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift40.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -8946,10 +8586,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift41.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -8984,10 +8621,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift41.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -9094,10 +8728,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (29) + Current Affairs (11)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift41.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -9168,10 +8799,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift42.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -9206,10 +8834,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift42.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -9316,10 +8941,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (31) + Current Affairs (9)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift42.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -9390,10 +9012,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift43.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -9428,10 +9047,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift43.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -9538,10 +9154,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift43.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -9612,10 +9225,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift44.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -9650,10 +9260,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift44.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -9760,10 +9367,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (28) + Current Affairs (12)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift44.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -9834,10 +9438,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift45.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -9872,10 +9473,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift45.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -9982,10 +9580,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (27) + Current Affairs (13)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift45.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -10056,10 +9651,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift46.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -10094,10 +9686,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift46.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -10204,10 +9793,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift46.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   },
@@ -10278,10 +9864,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Mathematics (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift47.json",
-      "slice": [
-        40,
-        70
-      ],
+      "sectionFilter": "Mathematics",
       "reindex": true
     }
   },
@@ -10316,10 +9899,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Pure Reasoning (30 Official Questions)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift47.json",
-      "slice": [
-        70,
-        100
-      ],
+      "sectionFilter": "General Intelligence & Reasoning",
       "reindex": true
     }
   },
@@ -10426,10 +10006,7 @@ export const NTPC_GRAD_2024_TESTS = [
     "sectionSummary": "Complete GA: GK & Science (30) + Current Affairs (10)",
     "questionSource": {
       "file": "./ntpcgrad/rrbNtpcGrad2024_shift47.json",
-      "slice": [
-        0,
-        40
-      ],
+      "sectionFilter": "General Awareness",
       "reindex": true
     }
   }
