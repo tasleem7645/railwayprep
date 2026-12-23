@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bot, CalendarClock, CalendarDays,
   CheckCircle2, ClipboardList, Crown, Download, Eye, Flag, Gift, History, LayoutDashboard,
-  Megaphone, Plus, Printer, RefreshCw, Repeat, RotateCcw, Search, Send, Settings,
+  Flame, HeartPulse, LifeBuoy, Mail, Megaphone, Plus, Printer, RefreshCw, Repeat, RotateCcw, Search, Send, Settings, TicketPercent, Trophy,
   ShieldCheck, SlidersHorizontal, Sparkles, TrendingUp, Users, Wallet, Wrench, XCircle,
 } from 'lucide-react';
 import { supabase, isUserAdmin } from '../lib/supabaseClient';
@@ -21,6 +21,8 @@ import { exportIncomeProofCsv, exportUsersCrmCsv, printIncomeProofStatementPdf, 
 import { isAdFreeUser } from '../utils/passType';
 import AdminVerifiedBadge from './AdminVerifiedBadge';
 import AbandonedLeadsPanel from './AbandonedLeadsPanel';
+import EmailLogPanel from './EmailLogPanel';
+import { TodayScreen, LeadsScreen, LiveControlScreen, BackupHealthScreen, EntitlementsScreen, CouponControlScreen } from './AdminOpt1';
 import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference, findDuplicateSuspectIds } from '../utils/paymentState';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
@@ -50,6 +52,8 @@ const ADMIN_DOMAINS = [
       { key: 'live', icon: BarChart3, title: 'Live Students & Revenue', desc: '15-min live pulse & today earnings', keywords: 'live pulse active today revenue visits' },
       { key: 'ledger', icon: Download, title: 'Income & CRM Exports', desc: 'Google Sheet sync, CSV, ITR PDF & Bot setup', keywords: 'ledger csv itr pdf sheets backup' },
       { key: 'coupons', icon: Gift, title: 'Coupons & Checkout Offers', desc: 'Free pass days, points & discount % codes', keywords: 'coupon promo discount code' },
+      { key: 'couponcontrol', icon: TicketPercent, title: 'Coupon Control', desc: 'Expiry, one-time use, on/off & usage', keywords: 'coupon control expiry one time max uses plan' },
+      { key: 'emaillog', icon: Mail, title: 'Email Log', desc: 'Sent, opened, clicked & bounced student emails', keywords: 'email log mail opened clicked bounced resend' },
     ],
   },
   {
@@ -89,6 +93,9 @@ const ADMIN_DOMAINS = [
       { key: 'leaderboard', icon: Crown, title: 'Leaderboard & Wallet Prizes', desc: 'Daily/1-Yr cycles, ₹50/₹100 wallet payouts & exclusions', keywords: 'leaderboard prizes wallet rewards daily yearly' },
       { key: 'retention', icon: CalendarClock, title: 'Expiry, Checkouts & Follow-ups', desc: 'Pass expiry, inactive PRO, abandoned checkout, online now, top inviters', keywords: 'expiry inactive pro abandoned checkout followup online inviters retention' },
       { key: 'auditlog', icon: History, title: 'Admin Audit Log', desc: 'Every admin action: when, which student, what changed', keywords: 'audit log admin actions history who changed' },
+      { key: 'leads', icon: Flame, title: 'Leads (Hot / Warm / Cold)', desc: 'Free students ranked by buying signal', keywords: 'lead hot warm cold garam convert' },
+      { key: 'entitlements', icon: ShieldCheck, title: 'Entitlements', desc: 'Extra-duration promises pending / applied', keywords: 'entitlement promise extra duration pending' },
+      { key: 'livetest', icon: Trophy, title: 'Live Test Control', desc: 'Today live mock, sealed result & prize credit', keywords: 'live test control prize result sealed' },
     ],
   },
   {
@@ -101,12 +108,24 @@ const ADMIN_DOMAINS = [
       { key: 'telegram', icon: Send, title: 'Telegram Direct Publisher', desc: '1-click live channel post via Bot API + drafts', keywords: 'telegram channel bot broadcast' },
       { key: 'ai', icon: Bot, title: 'AI Tutor & Evolution', desc: 'Cache hits, feedback & verify predicted Qs', keywords: 'ai saarthi tutor predicted cache' },
       { key: 'report', icon: ClipboardList, title: 'Daily Report & Backup', desc: 'Audit log, JSON backup & stats snapshot', keywords: 'daily report backup audit log' },
+      { key: 'backuphealth', icon: HeartPulse, title: 'Backup & Health', desc: 'Nightly backup schedule & status proof', keywords: 'backup health nightly sheet sync status' },
     ],
   },
 ];
 
 const ALL_VIEW_ITEMS = ADMIN_DOMAINS.flatMap((d) => d.items.map((item) => ({ ...item, domainId: d.id, domainLabel: d.label })));
 const VIEW_META = Object.fromEntries(ALL_VIEW_ITEMS.map((item) => [item.key, item]));
+
+// Option 1 pinned daily work: fixed order in the desktop rail and as the
+// first mobile chip row. Today is the overview (view === null).
+const PINNED_ITEMS = [
+  { key: null, icon: LayoutDashboard, title: 'Today' },
+  { key: 'users', icon: Users, title: 'Users' },
+  { key: 'emaillog', icon: Mail, title: 'Email Log' },
+  { key: 'payments', icon: Wallet, title: 'Payments' },
+  { key: 'support', icon: LifeBuoy, title: 'Support' },
+  { key: 'livetest', icon: Trophy, title: 'Live Test' },
+];
 
 function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, hint = '' }) {
   const Tag = onClick ? 'button' : 'div';
@@ -367,6 +386,28 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     ).slice(0, 6);
   }, [globalQuery]);
 
+  // Global student search (extends the existing module search): name,
+  // email, mobile last-4 or Payment ID -> Student 360 / Payments directly.
+  const studentMatches = useMemo(() => {
+    const q = globalQuery.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const digits = q.replace(/\D/g, '');
+    const byProfile = profiles.filter((pr) => {
+      const phoneDigits = String(pr.phone || '').replace(/\D/g, '');
+      return String(pr.full_name || '').toLowerCase().includes(q)
+        || String(pr.email || '').toLowerCase().includes(q)
+        || (digits.length >= 4 && phoneDigits.endsWith(digits.slice(-4)));
+    }).slice(0, 5).map((pr) => ({ kind: 'student', id: pr.id, name: pr.full_name || pr.email, detail: pr.email }));
+    const byPayment = payments.filter((pay) =>
+      String(pay.utr_or_payment_id || '').toLowerCase().includes(q)
+      || String(pay.razorpay_order_id || '').toLowerCase().includes(q)
+    ).slice(0, 3).map((pay) => ({
+      kind: 'payment', id: pay.id, userId: pay.user_id,
+      name: pay.user_email || 'Payment', detail: `${pay.utr_or_payment_id || pay.razorpay_order_id || ''} · ₹${pay.amount}`,
+    }));
+    return [...byProfile, ...byPayment];
+  }, [globalQuery, profiles, payments]);
+
   if (!checked) {
     return (
       <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-12">
@@ -553,31 +594,31 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
 
         {/* Option 1 + 2 Flagship Charcoal Masthead with Global Quick Command Search */}
-        <header className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-5 sm:p-6 text-white shadow-sm space-y-4">
+        <header className="rounded-3xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white rp-keep-white">
-                  RailwayPrep Control Centre v2.0
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0B2A4A] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white rp-keep-white">
+                  RailwayPrep Admin Panel
                 </p>
                 {pendingTotal > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 border border-rose-400/40 px-2.5 py-0.5 text-[11px] font-bold text-[#FCA5A5]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-[#3A1616] border border-rose-200 dark:border-[#7F1D1D] px-2.5 py-0.5 text-[11px] font-bold text-[#BE123C] dark:text-[#FDA4AF]">
                     {pendingTotal} Pending Action{pendingTotal > 1 ? 's' : ''}
                   </span>
                 )}
               </div>
-              <h1 className="mt-2 font-display text-2xl sm:text-3xl font-black text-white">
+              <h1 className="mt-2 font-display text-2xl sm:text-3xl font-black text-[#0B2A4A] dark:text-[#F8FAFC]">
                 Admin Panel &amp; CMS 2.0
               </h1>
-              <p className="text-sm text-slate-300 mt-0.5">
-                Unified command over payments, CRM, Pass Pro, CMS 2.0, live static overrides, rewards &amp; AI tutor.
+              <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-0.5">
+                Today first: signups, hot leads, earnings, Live Test, email and support — then every control below.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
-                className="min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 text-[13px] font-bold text-white rp-keep-white cursor-pointer transition-colors"
+                className="min-h-[40px] rounded-xl bg-white dark:bg-[#1C2230] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2A3347] px-3.5 py-2 text-[13px] font-bold text-[#111827] dark:text-[#E2E8F0] cursor-pointer transition-colors"
                 onClick={() => { load(); setRefreshTick((t) => t + 1); if (view === 'users') loadCrmPage(); }}
               >
                 <RefreshCw className="inline w-4 h-4 mr-1.5" />Refresh All
@@ -588,7 +629,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 className="min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 text-[13px] font-bold text-white rp-keep-white cursor-pointer transition-colors disabled:opacity-50"
                 onClick={syncSheets}
               >
-                <Download className="inline w-4 h-4 mr-1.5 text-[#4ADE80]" />{syncingSheets ? 'Syncing…' : 'Sync Sheets'}
+                <Download className="inline w-4 h-4 mr-1.5 text-[#16A34A]" />{syncingSheets ? 'Syncing…' : 'Sync Sheets'}
               </button>
               {onNavigateTab ? (
                 <button
@@ -605,21 +646,22 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           {/* Global Command Search: Find Student in CRM, Check Payment ID in Payments, or Jump to a module */}
           <div className="flex flex-col md:flex-row md:items-center gap-2.5 pt-1">
             <label className="relative flex-1 block">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
                 type="text"
                 value={globalQuery}
                 onChange={(e) => setGlobalQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && globalQuery.trim()) {
-                    if (/^\d{6,}$/.test(globalQuery.trim())) jumpToPaymentQuery(globalQuery.trim());
+                    if (studentMatches.length && studentMatches[0].kind === 'student') { open360(studentMatches[0].id, 'Back to Today', studentMatches[0].name); setGlobalQuery(''); }
+                    else if (/^pay_|^order_/i.test(globalQuery.trim())) jumpToPaymentQuery(globalQuery.trim());
                     else if (quickModuleMatches.length === 1) { open(quickModuleMatches[0].key); setGlobalQuery(''); }
                     else jumpToCrmUser(globalQuery.trim());
                   }
                 }}
-                placeholder="Search student email/name, Payment ID, or jump to module (payments, crm, cms, override, funnel, leaderboard)..."
+                placeholder="Search student by name, email, mobile last 4 or Payment ID…"
                 aria-label="Global admin quick search"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white rp-keep-white placeholder:text-slate-400 focus:outline-none focus:border-[#EA580C]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2A3347] text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#EA580C]"
               />
             </label>
             {globalQuery.trim() && (
@@ -634,7 +676,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <button
                   type="button"
                   onClick={() => jumpToPaymentQuery(globalQuery.trim())}
-                  className="min-h-[40px] px-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white rp-keep-white text-xs font-bold cursor-pointer"
+                  className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#1C2230] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2A3347] text-[#111827] dark:text-[#E2E8F0] text-xs font-bold cursor-pointer"
                 >
                   Check Payment ID →
                 </button>
@@ -642,15 +684,42 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             )}
           </div>
 
+          {studentMatches.length > 0 && (
+            <div className="space-y-1.5 pt-1" aria-label="Student search results">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">Students — tap to open Student 360</span>
+              <div className="grid sm:grid-cols-2 gap-1.5">
+                {studentMatches.map((m) => (
+                  <button
+                    key={`${m.kind}-${m.id}`}
+                    type="button"
+                    onClick={() => {
+                      if (m.kind === 'student') open360(m.id, 'Back to Today', m.name);
+                      else if (m.userId) open360(m.userId, 'Back to Today', m.name);
+                      else jumpToPaymentQuery(globalQuery.trim());
+                      setGlobalQuery('');
+                    }}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#F8FAFC] dark:bg-[#1A202C] px-3 py-2 text-left cursor-pointer hover:border-[#EA580C] transition-colors"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{m.name}</span>
+                      <span className="block truncate text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">{m.detail}</span>
+                    </span>
+                    <span className="shrink-0 text-[11px] font-extrabold text-[#EA580C]">{m.kind === 'payment' ? 'Payment · 360 →' : 'Student 360 →'}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {quickModuleMatches.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-bold text-slate-400 mr-1">Jump to tool:</span>
+              <span className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8] mr-1">Jump to tool:</span>
               {quickModuleMatches.map((m) => (
                 <button
                   key={m.key}
                   type="button"
                   onClick={() => { open(m.key); setGlobalQuery(''); }}
-                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-[#EA580C] border border-white/15 text-xs font-bold text-white rp-keep-white cursor-pointer transition-colors"
+                  className="px-2.5 py-1 rounded-full bg-[#F8FAFC] dark:bg-[#1A202C] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2A3347] text-xs font-bold text-[#111827] dark:text-[#E2E8F0] cursor-pointer transition-colors"
                 >
                   {m.title} →
                 </button>
@@ -668,6 +737,31 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
         {/* Mobile Domain + Module Switcher (Zero Click-Wall on Phones) */}
         <div className="xl:hidden space-y-2.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar" aria-label="Pinned daily work">
+            {PINNED_ITEMS.map((item) => {
+              const active = view === item.key && !subViewOpen;
+              const badge = item.key ? badgeForKey(item.key) : null;
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.title}
+                  type="button"
+                  onClick={() => open(item.key)}
+                  className={`px-3 py-2 rounded-xl text-xs font-extrabold border shrink-0 inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    active
+                      ? 'bg-[#0B2A4A] border-[#0B2A4A] text-white rp-keep-white'
+                      : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#0B2A4A] dark:text-[#F8FAFC]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  <span>{item.title}</span>
+                  {badge && Number(badge.text) > 0 && badge.urgent && (
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             <button
               type="button"
@@ -694,7 +788,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border shrink-0 cursor-pointer transition-colors ${
                     isActive && view !== null
-                      ? 'bg-[#181B22] border-[#181B22] text-white rp-keep-white'
+                      ? 'bg-[#0B2A4A] border-[#0B2A4A] text-white rp-keep-white'
                       : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#F8FAFC]'
                   }`}
                 >
@@ -737,25 +831,39 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
           {/* Sticky Charcoal Left Sidebar (Desktop) */}
           <aside className="hidden xl:block w-[268px] shrink-0 sticky top-20" aria-label="Admin domains navigation">
-            <nav className="rp-keep-dark rounded-2xl bg-[#181B22] border border-[#2A303E] p-3 text-white shadow-sm space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
-              <button
-                type="button"
-                onClick={() => open(null)}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-extrabold cursor-pointer transition-colors ${
-                  view === null && !subViewOpen
-                    ? 'bg-[#EA580C] text-white rp-keep-white shadow-xs'
-                    : 'text-slate-200 hover:bg-white/10'
-                }`}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <LayoutDashboard className="w-4 h-4" aria-hidden="true" />
-                  Executive Overview
-                </span>
-              </button>
+            <nav className="rp-keep-dark rounded-2xl bg-[#0B2A4A] border border-[#12365E] p-3 text-white shadow-sm space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
+              <div className="space-y-1">
+                <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">Pinned — Daily Work</p>
+                <div className="space-y-0.5">
+                  {PINNED_ITEMS.map((item) => {
+                    const active = view === item.key && !subViewOpen;
+                    const badge = item.key ? badgeForKey(item.key) : null;
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => open(item.key)}
+                        className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[12.5px] font-bold cursor-pointer transition-colors ${
+                          active ? 'bg-[#08203A] text-white rp-keep-white shadow-[inset_3px_0_0_#EA580C]' : 'text-[#C7D8EA] hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-2 min-w-0">
+                          <Icon className="w-3.5 h-3.5 shrink-0 text-[#FB923C]" aria-hidden="true" />
+                          <span className="truncate">{item.title}</span>
+                        </span>
+                        {badge && Number(badge.text) > 0 && badge.urgent && (
+                          <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               {ADMIN_DOMAINS.map((domain) => (
                 <div key={domain.id} className="space-y-1">
-                  <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-slate-400">
+                  <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">
                     {domain.label}
                   </p>
                   <div className="space-y-0.5">
@@ -770,8 +878,8 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           onClick={() => open(item.key)}
                           className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[12.5px] font-bold cursor-pointer transition-colors ${
                             active
-                              ? 'bg-[#EA580C] text-white rp-keep-white shadow-xs'
-                              : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                              ? 'bg-[#08203A] text-white rp-keep-white shadow-[inset_3px_0_0_#EA580C]'
+                              : 'text-[#C7D8EA] hover:bg-white/10 hover:text-white'
                           }`}
                         >
                           <span className="inline-flex items-center gap-2 min-w-0">
@@ -787,7 +895,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                                   ? 'bg-[#DC2626] text-white rp-keep-white'
                                   : badge.urgent
                                   ? 'bg-[#EA580C] text-white rp-keep-white'
-                                  : 'bg-white/10 text-slate-300'
+                                  : 'bg-white/10 text-[#C7D8EA]'
                               }`}
                             >
                               {badge.text}
@@ -858,6 +966,20 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             {/* Option 1 Executive Overview Landing */}
             {!view && !subViewOpen && (
               <>
+                <TodayScreen
+                  stats={stats}
+                  pendingCounts={pc}
+                  profiles={profiles}
+                  payments={payments}
+                  batch1Counts={batch1Counts}
+                  refreshTick={refreshTick}
+                  onOpen={open}
+                  onOpen360={(uid, backLbl, name) => open360(uid, backLbl || 'Back to Today', name)}
+                  onDrilldown={openDrilldown}
+                  onSyncSheets={syncSheets}
+                  syncingSheets={syncingSheets}
+                />
+
                 {pending && (
                   pendingTotal > 0 ? (
                     <section
@@ -1034,6 +1156,31 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   </div>
                 </section>
               </>
+            )}
+
+            {!subViewOpen && view === 'emaillog' && (
+              <section className="space-y-4">
+                <div>
+                  <h2 className="font-display text-[26px] leading-tight font-black text-[#0B2A4A] dark:text-[#F8FAFC]">Email Log</h2>
+                  <p className="text-[12.5px] text-[#475569] dark:text-[#94A3B8]">Every email sent to students · Opens and clicks tracked after the Resend webhook is switched on</p>
+                </div>
+                <EmailLogPanel onOpen360={(uid, backLbl, name) => open360(uid, backLbl, name)} />
+              </section>
+            )}
+            {!subViewOpen && view === 'leads' && (
+              <LeadsScreen profiles={profiles} payments={payments} onOpen={open} onOpen360={(uid, backLbl, name) => open360(uid, backLbl, name)} />
+            )}
+            {!subViewOpen && view === 'livetest' && (
+              <LiveControlScreen refreshTick={refreshTick} onOpen={open} />
+            )}
+            {!subViewOpen && view === 'backuphealth' && (
+              <BackupHealthScreen onOpen={open} onSyncSheets={syncSheets} syncingSheets={syncingSheets} />
+            )}
+            {!subViewOpen && view === 'entitlements' && (
+              <EntitlementsScreen profiles={profiles} refreshTick={refreshTick} onOpen360={(uid, backLbl, name) => open360(uid, backLbl, name)} />
+            )}
+            {!subViewOpen && view === 'couponcontrol' && (
+              <CouponControlScreen setMsg={setMsg} onOpen={open} />
             )}
 
             {/* CMS 2.0 Visual Builder */}
