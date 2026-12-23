@@ -288,6 +288,7 @@ function buildStaticNavAndFooterHtml(meta, route = {}) {
           { href: '/hi/ssc-mts-result', label: 'SSC MTS परिणाम' },
           { href: '/hi/ssc-delhi-police-constable-result', label: 'Delhi Police परिणाम' },
           { href: '/hi/ssc-jht-result', label: 'SSC JHT परिणाम' },
+          { href: '/hi/ssc-stenographer-result', label: 'SSC Stenographer परिणाम' },
         ],
       },
     ];
