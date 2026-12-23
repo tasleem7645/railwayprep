@@ -7,6 +7,8 @@
  * clearly flagged as estimates.
  */
 
+import { exactNegativeMarks } from './testScoring.js';
+
 const round2 = (n) => Math.round(n * 100) / 100;
 
 function idealSeconds(question = {}) {
@@ -33,11 +35,11 @@ export function computeAdvancedResultAnalysis({
   confidence = {},
   questionTimes = {},
   positiveMarks = 1,
-  negativeMarks = 0.33,
+  negativeMarks = 1 / 3,
 } = {}) {
   const qs = Array.isArray(questions) ? questions : [];
   const pos = Number(positiveMarks) > 0 ? Number(positiveMarks) : 1;
-  const neg = Number(negativeMarks) >= 0 ? Number(negativeMarks) : 0.33;
+  const neg = Number(negativeMarks) >= 0 ? exactNegativeMarks(negativeMarks) : 1 / 3;
   const total = qs.length;
 
   const sure = emptyBucket();

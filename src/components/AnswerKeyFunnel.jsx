@@ -177,7 +177,7 @@ export default function AnswerKeyFunnel({
                 <Crown className="h-4 w-4 text-[#EA580C]" /> Pass Pro — 1 Yr + 6M Free · Pay ₹49 <span className="line-through opacity-70 text-xs">₹350</span>
               </div>
               <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                18 Months all mock tests &amp; PYQs unlocked + ₹40 Signup &amp; ₹40/Refer wallet bonus (no auto-debit).
+                18 Months all mock tests &amp; PYQs unlocked + ₹40 Signup Bonus &amp; free 3-month Pass when a friend buys Pass Pro (no auto-debit).
               </p>
             </div>
             <div className="flex flex-wrap gap-2">

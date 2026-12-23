@@ -298,12 +298,12 @@ export default function PremiumNoticeBoard({
               </span>
               <h2 className="mt-1.5 text-[18px] sm:text-[22px] font-black leading-tight tracking-tight">
                 {isPaidPro
-                  ? 'Refer Friends & Earn ₹40 Wallet Each'
+                  ? 'Refer Friends & Earn a Free 3-Month Pass'
                   : 'Pass Pro 1 Year + 6 Months FREE'}
               </h2>
               <p className="mt-1 text-[12.5px] sm:text-[13.5px] leading-relaxed text-white/90">
                 {isPaidPro
-                  ? '₹40 per friend, up to 5 friends. Share your referral link today.'
+                  ? 'Friend buys Pass Pro, you get a free 3-month Pass. Share your referral link today.'
                   : '8,300+ mocks · 21,483+ PYQs · Ad-free · ₹40 Signup Bonus'}
               </p>
             </div>

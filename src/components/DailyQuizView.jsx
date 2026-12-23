@@ -120,7 +120,7 @@ export default function DailyQuizView({
               user_id: user.id,
               test_id: `daily_quiz_${detail.quiz.id}`,
               test_title: detail.quiz.title || 'Daily Railway Quiz',
-              score: Math.round((newCorrect - wrong * 0.33) * 100) / 100,
+              score: Math.round((newCorrect - wrong / 3) * 100) / 100,
               total_marks: detail.quiz.maxMarks || total,
               correct_count: newCorrect,
               wrong_count: wrong,
@@ -989,7 +989,7 @@ function RapidQuizRunnerModal({
     else if (userAns === q.correctIndex) correctCount++;
     else wrongCount++;
   });
-  const score = Math.max(0, correctCount * 1.0 - wrongCount * 0.33).toFixed(2);
+  const score = Math.max(0, correctCount * 1.0 - wrongCount / 3).toFixed(2);
   const accuracy = correctCount + wrongCount > 0 ? ((correctCount / (correctCount + wrongCount)) * 100).toFixed(1) : 0;
 
   const handleShareResult = (channel) => {

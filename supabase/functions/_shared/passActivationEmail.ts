@@ -9,6 +9,8 @@
 // Verify and webhook can race for the same payment — only the claim winner
 // sends, so the student never receives two activation emails.
 
+import { logSentEmail, providerIdFrom } from './emailLog.ts';
+
 const FROM = 'RailwayPrep <no-reply@railwayprep.com>';
 const REPLY_TO = 'support@railwayprep.com';
 
@@ -187,6 +189,7 @@ export async function sendPassActivationEmailOnce(
         .eq('id', paymentRowId);
       return false;
     }
+    await logSentEmail({ to: claimed.user_email, subject, type: 'activation', providerId: await providerIdFrom(res), userId: claimed.user_id, recipientName: studentName || null });
     return true;
   } catch (err) {
     console.error('activation email failed', err);

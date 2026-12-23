@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A cable of 96 m is cut into equal pieces of 24 m each. How many pieces are obtained?",
+   "hi": "96 मी केबल 24 मी के समान टुकड़ों में काटी जाती है। कितने टुकड़े मिलते हैं?"
+  },
+  "options": {
+   "en": [
+    "5 pieces",
+    "3.2 pieces",
+    "4 pieces",
+    "6 pieces"
+   ],
+   "hi": [
+    "5 pieces",
+    "3.2 pieces",
+    "4 pieces",
+    "6 pieces"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Pieces = 96/24 = 4.",
+   "hi": "टुकड़े = 96/24 = 4।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines DC generator voltage build up?",
+   "hi": "निम्न में से डीसी जनरेटर वोल्टेज निर्माण की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Reversing either armature or field connections, but not both, to reverse rotation",
+    "Self excitation using residual magnetism to build up terminal voltage",
+    "DC motor having both shunt and series field windings",
+    "Resistance starter that limits high starting current of DC motor"
+   ],
+   "hi": [
+    "घूर्णन उलटने हेतु आर्मेचर या फील्ड में से एक कनेक्शन उलटना, दोनों नहीं",
+    "अवशिष्ट चुंबकत्व द्वारा स्व-उत्तेजना से टर्मिनल वोल्टेज बनना",
+    "डीसी मोटर, जिसमें शंट व श्रेणी दोनों फील्ड वाइंडिंग होती हैं",
+    "प्रतिरोध स्टार्टर, जो डीसी मोटर की उच्च प्रारंभ धारा सीमित करता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: DC Machines. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machines",
+   "en": "DC generator voltage build up: Self excitation using residual magnetism to build up terminal voltage. The other options describe Direction reversal DC motor, Compound motor, DC motor starter, which are different DC Machines concepts, so they do not match DC generator voltage build up.",
+   "hi": "डीसी जनरेटर वोल्टेज निर्माण: अवशिष्ट चुंबकत्व द्वारा स्व-उत्तेजना से टर्मिनल वोल्टेज बनना। अन्य विकल्प डीसी मोटर दिशा उलटना, कंपाउंड मोटर, डीसी मोटर स्टार्टर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे डीसी जनरेटर वोल्टेज निर्माण से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Current transformer is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान धारा ट्रांसफॉर्मर को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Transformer with single winding where part is common to primary and secondary",
+    "Instrument transformer that steps down high current for metering and protection",
+    "Gas operated relay protecting oil filled transformer against internal faults",
+    "Crystals that absorb moisture from air entering conservator tank"
+   ],
+   "hi": [
+    "एकल वाइंडिंग ट्रांसफॉर्मर, जिसका भाग प्राथमिक व द्वितीयक साझा होता है",
+    "यंत्र ट्रांसफॉर्मर, जो मीटरिंग व सुरक्षा हेतु उच्च धारा घटाता है",
+    "तेल भरे ट्रांसफॉर्मर को आंतरिक दोष से बचाने वाली गैस संचालित रिले",
+    "कंज़र्वेटर टैंक में आने वाली हवा से नमी सोखने वाले क्रिस्टल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Transformers. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformers",
+   "en": "Current transformer: Instrument transformer that steps down high current for metering and protection. The other options describe Auto transformer, Buchholz relay, Breather silica gel, which are different Transformers concepts, so they do not match Current transformer.",
+   "hi": "धारा ट्रांसफॉर्मर: यंत्र ट्रांसफॉर्मर, जो मीटरिंग व सुरक्षा हेतु उच्च धारा घटाता है। अन्य विकल्प ऑटो ट्रांसफॉर्मर, बुखोल्ज़ रिले, ब्रीदर सिलिका जेल का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे धारा ट्रांसफॉर्मर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which option gives the correct description of Cable jointing kit?",
+   "hi": "केबल जॉइंटिंग किट का सही विवरण कौन-सा विकल्प देता है?"
+  },
+  "options": {
+   "en": [
+    "Steel wire or strip layer over cable giving mechanical protection",
+    "Coaxial or network cable run with power supply for surveillance cameras",
+    "Kit of tapes, resin and connectors used to join underground cables safely",
+    "Armoured cable laid below ground for distribution, protected from mechanical damage"
+   ],
+   "hi": [
+    "केबल पर स्टील तार या पट्टी परत, जो यांत्रिक सुरक्षा देती है",
+    "निगरानी कैमरों हेतु बिजली आपूर्ति सहित कोएक्सियल या नेटवर्क केबल रन",
+    "टेप, रेज़िन व कनेक्टर किट, जो भूमिगत केबल सुरक्षित जोड़ने में आती है",
+    "वितरण हेतु भूमि नीचे बिछी आर्मर्ड केबल, यांत्रिक क्षति से सुरक्षित"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Cable jointing kit: Kit of tapes, resin and connectors used to join underground cables safely. The other options describe Armouring of cable, CCTV camera wiring, Underground cable, which are different Wiring & Installation concepts, so they do not match Cable jointing kit.",
+   "hi": "केबल जॉइंटिंग किट: टेप, रेज़िन व कनेक्टर किट, जो भूमिगत केबल सुरक्षित जोड़ने में आती है। अन्य विकल्प केबल की आर्मरिंग, सीसीटीवी कैमरा वायरिंग, भूमिगत केबल का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे केबल जॉइंटिंग किट से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the volume of a box 2 m × 3 m × 4 m?",
+   "hi": "2 मी × 3 मी × 4 मी बॉक्स का आयतन कितना है?"
+  },
+  "options": {
+   "en": [
+    "30 m³",
+    "19.2 m³",
+    "24 m³",
+    "36 m³"
+   ],
+   "hi": [
+    "30 m³",
+    "19.2 m³",
+    "24 m³",
+    "36 m³"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Volume = 2 × 3 × 4 = 24 m³.",
+   "hi": "आयतन = 2 × 3 × 4 = 24 मी³।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Two resistors of 30 Ω each are connected in parallel. What is the equivalent resistance?",
+   "hi": "30 Ω के दो प्रतिरोधक समानांतर जुड़े हैं। समतुल्य प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "18.75 Ω",
+    "12 Ω",
+    "22.5 Ω",
+    "15 Ω"
+   ],
+   "hi": [
+    "18.75 Ω",
+    "12 Ω",
+    "22.5 Ω",
+    "15 Ω"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "1/R = 1/30 + 1/30 = 2/30, so R = 15 Ω.",
+   "hi": "1/R = 1/30 + 1/30 = 2/30, अतः R = 15 Ω।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Cable drum handling. Which explanation is correct?",
+   "hi": "प्रशिक्षु से केबल ड्रम संभाल के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Insulated handles on pliers and screwdrivers protecting against shock",
+    "Rolling drum in direction of arrow so cable does not loosen on drum",
+    "Safe distance maintained between overhead conductors and ground or building",
+    "Rubber gloves rated for voltage worn while working on live parts"
+   ],
+   "hi": [
+    "प्लास व पेचकस पर इन्सुलेटेड हैंडल, जो झटके से बचाते हैं",
+    "तीर दिशा में ड्रम लुढ़काना, ताकि केबल ड्रम पर ढीली न हो",
+    "ओवरहेड चालकों व भूमि या भवन के बीच रखी सुरक्षित दूरी",
+    "सजीव भागों पर कार्य करते समय पहने वोल्टेज रेटेड रबर दस्ताने"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Cable drum handling: Rolling drum in direction of arrow so cable does not loosen on drum. The other options describe Tool insulation, Overhead line clearance, Insulated gloves, which are different Safety concepts, so they do not match Cable drum handling.",
+   "hi": "केबल ड्रम संभाल: तीर दिशा में ड्रम लुढ़काना, ताकि केबल ड्रम पर ढीली न हो। अन्य विकल्प औजार इन्सुलेशन, ओवरहेड लाइन दूरी, इन्सुलेटेड दस्ताने का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे केबल ड्रम संभाल से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Two resistors of 20 Ω each are connected in parallel. What is the equivalent resistance?",
+   "hi": "20 Ω के दो प्रतिरोधक समानांतर जुड़े हैं। समतुल्य प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "10 Ω",
+    "12.5 Ω",
+    "8 Ω",
+    "15 Ω"
+   ],
+   "hi": [
+    "10 Ω",
+    "12.5 Ω",
+    "8 Ω",
+    "15 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "1/R = 1/20 + 1/20 = 2/20, so R = 10 Ω.",
+   "hi": "1/R = 1/20 + 1/20 = 2/20, अतः R = 10 Ω।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In a bundle of 80 wires, 20 are red. What percentage of wires are red?",
+   "hi": "80 तारों के बंडल में 20 लाल हैं। लाल तारों का प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "31.25 %",
+    "20 %",
+    "37.5 %",
+    "25 %"
+   ],
+   "hi": [
+    "31.25 %",
+    "20 %",
+    "37.5 %",
+    "25 %"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Percentage = (20/80) × 100 = 25%.",
+   "hi": "प्रतिशत = (20/80) × 100 = 25%।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which option gives the correct description of No volt coil?",
+   "hi": "नो वोल्ट कुंडली का सही विवरण कौन-सा विकल्प देता है?"
+  },
+  "options": {
+   "en": [
+    "Coil that holds starter on and releases it when supply fails",
+    "Single instrument measuring voltage, current, resistance and continuity",
+    "Ammeter connected in series with load to measure current",
+    "Meter measuring current by clamping jaw around conductor without breaking circuit"
+   ],
+   "hi": [
+    "कुंडली, जो स्टार्टर पकड़े रखती व आपूर्ति जाने पर छोड़ देती है",
+    "वोल्टेज, धारा, प्रतिरोध व निरंतरता मापने का एकल यंत्र",
+    "धारा मापने हेतु भार के श्रेणी में जुड़ा एमीटर",
+    "परिपथ तोड़े बिना चालक चारों ओर जबड़ा कसकर धारा मापने का मीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Measuring Instruments & Motor Control. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measuring Instruments & Motor Control",
+   "en": "No volt coil: Coil that holds starter on and releases it when supply fails. The other options describe Multimeter use, Ammeter connection, Clamp meter, which are different Measuring Instruments & Motor Control concepts, so they do not match No volt coil.",
+   "hi": "नो वोल्ट कुंडली: कुंडली, जो स्टार्टर पकड़े रखती व आपूर्ति जाने पर छोड़ देती है। अन्य विकल्प मल्टीमीटर उपयोग, एमीटर कनेक्शन, क्लैंप मीटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे नो वोल्ट कुंडली से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Artificial respiration refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में कृत्रिम श्वसन निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Method to restore breathing of shock victim after separating from supply",
+    "CO2 or dry powder extinguisher used on electrical fire, never water",
+    "Switch off supply first, then separate victim using dry insulating material",
+    "Blue circle sign indicating action that must be followed, like wear helmet"
+   ],
+   "hi": [
+    "आपूर्ति से अलग करने बाद झटका पीड़ित की श्वास बहाल करने की विधि",
+    "विद्युत आग पर सीओ2 या शुष्क पाउडर अग्निशामक, कभी पानी नहीं",
+    "पहले आपूर्ति बंद करें, फिर शुष्क कुचालक पदार्थ से पीड़ित अलग करें",
+    "नीला वृत्त चिह्न, जो पालन किया जाने वाला कार्य दर्शाता है, जैसे हेलमेट पहनें"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Artificial respiration: Method to restore breathing of shock victim after separating from supply. The other options describe Fire extinguisher electrical, Electric shock first aid, Safety sign mandatory, which are different Safety concepts, so they do not match Artificial respiration.",
+   "hi": "कृत्रिम श्वसन: आपूर्ति से अलग करने बाद झटका पीड़ित की श्वास बहाल करने की विधि। अन्य विकल्प विद्युत अग्निशामक, विद्युत झटका प्राथमिक चिकित्सा, अनिवार्य सुरक्षा चिह्न का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे कृत्रिम श्वसन से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Electronic regulator?",
+   "hi": "इलेक्ट्रॉनिक रेगुलेटर का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Adding wattage of all points to decide cable, MCB and main switch size",
+    "Wiring where PVC conduit is buried in wall plaster for neat appearance and protection",
+    "Regulator using triac circuit to vary fan speed with less power loss",
+    "Perforated metal channel that supports and routes groups of cables"
+   ],
+   "hi": [
+    "केबल, एमसीबी व मुख्य स्विच आकार तय करने हेतु सभी बिंदुओं की वाटेज जोड़ना",
+    "वायरिंग, जिसमें सुंदरता व सुरक्षा हेतु पीवीसी कंड्यूट दीवार प्लास्टर में छिपाया जाता है",
+    "कम बिजली हानि से पंखा गति बदलने हेतु ट्रायक परिपथ वाला रेगुलेटर",
+    "छिद्रित धातु चैनल, जो केबल समूहों को सहारा व मार्ग देता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Electronic regulator: Regulator using triac circuit to vary fan speed with less power loss. The other options describe Load calculation, Concealed conduit wiring, Cable tray, which are different Wiring & Installation concepts, so they do not match Electronic regulator.",
+   "hi": "इलेक्ट्रॉनिक रेगुलेटर: कम बिजली हानि से पंखा गति बदलने हेतु ट्रायक परिपथ वाला रेगुलेटर। अन्य विकल्प भार गणना, छिपी कंड्यूट वायरिंग, केबल ट्रे का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे इलेक्ट्रॉनिक रेगुलेटर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Contactor. Which explanation is correct?",
+   "hi": "प्रशिक्षु से कॉन्टैक्टर के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Electromagnetically operated switch for frequent motor switching",
+    "Starter connecting motor in star for starting then delta for running to reduce current",
+    "Direct On Line starter applying full voltage to motor at starting",
+    "Meter recording electrical energy consumption in kilowatt hours"
+   ],
+   "hi": [
+    "बार-बार मोटर स्विचिंग हेतु विद्युतचुंबकीय संचालित स्विच",
+    "धारा घटाने हेतु मोटर प्रारंभ में स्टार फिर रनिंग में डेल्टा जोड़ने का स्टार्टर",
+    "डायरेक्ट ऑन लाइन स्टार्टर, जो प्रारंभ में मोटर को पूर्ण वोल्टेज देता है",
+    "किलोवाट घंटा में विद्युत ऊर्जा खपत दर्ज करने का मीटर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Measuring Instruments & Motor Control. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measuring Instruments & Motor Control",
+   "en": "Contactor: Electromagnetically operated switch for frequent motor switching. The other options describe Star delta starter, DOL starter, Energy meter, which are different Measuring Instruments & Motor Control concepts, so they do not match Contactor.",
+   "hi": "कॉन्टैक्टर: बार-बार मोटर स्विचिंग हेतु विद्युतचुंबकीय संचालित स्विच। अन्य विकल्प स्टार डेल्टा स्टार्टर, डीओएल स्टार्टर, ऊर्जा मीटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे कॉन्टैक्टर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "If 3 switches cost ₹120, what is the cost of 4 switches at the same rate?",
+   "hi": "यदि 3 स्विच की कीमत ₹120 है, तो उसी दर पर 4 स्विच की कीमत कितनी है?"
+  },
+  "options": {
+   "en": [
+    "200 ₹",
+    "128 ₹",
+    "240 ₹",
+    "160 ₹"
+   ],
+   "hi": [
+    "200 ₹",
+    "128 ₹",
+    "240 ₹",
+    "160 ₹"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "One switch costs ₹40, so 4 switches cost 4 × 40 = ₹160.",
+   "hi": "एक स्विच ₹40 का है, अतः 4 स्विच = 4 × 40 = ₹160।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Push button station is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान पुश बटन स्टेशन को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Starter connecting motor in star for starting then delta for running to reduce current",
+    "Start and stop push buttons used to control motor starter remotely",
+    "Test proving a conductor path is complete and unbroken",
+    "Direct On Line starter applying full voltage to motor at starting"
+   ],
+   "hi": [
+    "धारा घटाने हेतु मोटर प्रारंभ में स्टार फिर रनिंग में डेल्टा जोड़ने का स्टार्टर",
+    "मोटर स्टार्टर दूर से नियंत्रित करने के स्टार्ट व स्टॉप पुश बटन",
+    "परीक्षण, जो चालक मार्ग पूर्ण व अटूट सिद्ध करता है",
+    "डायरेक्ट ऑन लाइन स्टार्टर, जो प्रारंभ में मोटर को पूर्ण वोल्टेज देता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Measuring Instruments & Motor Control. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measuring Instruments & Motor Control",
+   "en": "Push button station: Start and stop push buttons used to control motor starter remotely. The other options describe Star delta starter, Continuity test, DOL starter, which are different Measuring Instruments & Motor Control concepts, so they do not match Push button station.",
+   "hi": "पुश बटन स्टेशन: मोटर स्टार्टर दूर से नियंत्रित करने के स्टार्ट व स्टॉप पुश बटन। अन्य विकल्प स्टार डेल्टा स्टार्टर, निरंतरता परीक्षण, डीओएल स्टार्टर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे पुश बटन स्टेशन से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which option gives the correct description of Armouring of cable?",
+   "hi": "केबल की आर्मरिंग का सही विवरण कौन-सा विकल्प देता है?"
+  },
+  "options": {
+   "en": [
+    "Circuit controlling a staircase lamp from ground floor and first floor switches",
+    "Steel wire or strip layer over cable giving mechanical protection",
+    "Circuit where lamps switch on one after another in sequence along a passage",
+    "Wiring method where connections are made inside joint boxes on main run"
+   ],
+   "hi": [
+    "भूतल व प्रथम तल स्विच से सीढ़ी लैंप नियंत्रित करने का परिपथ",
+    "केबल पर स्टील तार या पट्टी परत, जो यांत्रिक सुरक्षा देती है",
+    "परिपथ, जिसमें लैंप गलियारे में क्रम से एक के बाद एक जलते हैं",
+    "वायरिंग विधि, जिसमें कनेक्शन मुख्य रन पर जॉइंट बॉक्स में बनाए जाते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Armouring of cable: Steel wire or strip layer over cable giving mechanical protection. The other options describe Staircase wiring, Godown wiring, Joint box system, which are different Wiring & Installation concepts, so they do not match Armouring of cable.",
+   "hi": "केबल की आर्मरिंग: केबल पर स्टील तार या पट्टी परत, जो यांत्रिक सुरक्षा देती है। अन्य विकल्प सीढ़ी वायरिंग, गोदाम वायरिंग, जॉइंट बॉक्स सिस्टम का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे केबल की आर्मरिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Symbol for earth refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में अर्थ प्रतीक निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Three horizontal lines of decreasing length representing earth connection",
+    "Drawing showing actual connections of wires between accessories",
+    "Marking sizes on drawing with dimension lines, arrowheads and numerals",
+    "Ratio of drawing size to actual size of object"
+   ],
+   "hi": [
+    "घटती लंबाई की तीन क्षैतिज रेखाएँ, जो अर्थ कनेक्शन दर्शाती हैं",
+    "सहायक उपकरणों के बीच तारों के वास्तविक कनेक्शन दर्शाने की ड्रॉइंग",
+    "विमा रेखा, तीर व अंक से ड्रॉइंग पर आकार चिह्नित करना",
+    "ड्रॉइंग आकार व वस्तु वास्तविक आकार का अनुपात"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Symbol for earth: Three horizontal lines of decreasing length representing earth connection. The other options describe Wiring diagram, Dimensioning, Drawing scale, which are different Engineering Drawing concepts, so they do not match Symbol for earth.",
+   "hi": "अर्थ प्रतीक: घटती लंबाई की तीन क्षैतिज रेखाएँ, जो अर्थ कनेक्शन दर्शाती हैं। अन्य विकल्प वायरिंग आरेख, विमा देना, ड्रॉइंग स्केल का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे अर्थ प्रतीक से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In a bundle of 120 wires, 30 are red. What percentage of wires are red?",
+   "hi": "120 तारों के बंडल में 30 लाल हैं। लाल तारों का प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "25 %",
+    "31.25 %",
+    "20 %",
+    "37.5 %"
+   ],
+   "hi": [
+    "25 %",
+    "31.25 %",
+    "20 %",
+    "37.5 %"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Percentage = (30/120) × 100 = 25%.",
+   "hi": "प्रतिशत = (30/120) × 100 = 25%।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Two resistors of 12 Ω each are connected in parallel. What is the equivalent resistance?",
+   "hi": "12 Ω के दो प्रतिरोधक समानांतर जुड़े हैं। समतुल्य प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "7.5 Ω",
+    "4.8 Ω",
+    "6 Ω",
+    "9 Ω"
+   ],
+   "hi": [
+    "7.5 Ω",
+    "4.8 Ω",
+    "6 Ω",
+    "9 Ω"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "1/R = 1/12 + 1/12 = 2/12, so R = 6 Ω.",
+   "hi": "1/R = 1/12 + 1/12 = 2/12, अतः R = 6 Ω।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines Charcoal and salt in earthing?",
+   "hi": "निम्न में से अर्थिंग में चारकोल व नमक की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Instrument used to measure earth electrode resistance",
+    "Choosing fuse current slightly above normal load but below cable capacity",
+    "Two layers of insulation on appliance so earthing is not required",
+    "Layers around electrode that improve conductivity and retain moisture"
+   ],
+   "hi": [
+    "अर्थ इलेक्ट्रोड प्रतिरोध मापने का यंत्र",
+    "सामान्य भार से थोड़ी अधिक परंतु केबल क्षमता से कम फ्यूज धारा चुनना",
+    "उपकरण पर इन्सुलेशन की दो परतें, जिससे अर्थिंग आवश्यक नहीं होती",
+    "इलेक्ट्रोड चारों ओर परतें, जो चालकता सुधारती व नमी रखती हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Charcoal and salt in earthing: Layers around electrode that improve conductivity and retain moisture. The other options describe Earth tester, Fuse rating selection, Double insulation, which are different Earthing & Protection concepts, so they do not match Charcoal and salt in earthing.",
+   "hi": "अर्थिंग में चारकोल व नमक: इलेक्ट्रोड चारों ओर परतें, जो चालकता सुधारती व नमी रखती हैं। अन्य विकल्प अर्थ टेस्टर, फ्यूज रेटिंग चयन, दोहरा इन्सुलेशन का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे अर्थिंग में चारकोल व नमक से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "An appliance takes 10 A current at 24 V. What is its power consumption?",
+   "hi": "एक उपकरण 24 V पर 10 A धारा लेता है। उसकी शक्ति खपत कितनी है?"
+  },
+  "options": {
+   "en": [
+    "300 W",
+    "192 W",
+    "360 W",
+    "240 W"
+   ],
+   "hi": [
+    "300 W",
+    "192 W",
+    "360 W",
+    "240 W"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "P = V × I = 24 × 10 = 240 W.",
+   "hi": "P = V × I = 24 × 10 = 240 W।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the volume of a box 4 m × 4 m × 5 m?",
+   "hi": "4 मी × 4 मी × 5 मी बॉक्स का आयतन कितना है?"
+  },
+  "options": {
+   "en": [
+    "80 m³",
+    "100 m³",
+    "64 m³",
+    "120 m³"
+   ],
+   "hi": [
+    "80 m³",
+    "100 m³",
+    "64 m³",
+    "120 m³"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Volume = 4 × 4 × 5 = 80 m³.",
+   "hi": "आयतन = 4 × 4 × 5 = 80 मी³।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Housekeeping in panel room refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में पैनल कक्ष हाउसकीपिंग निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Keeping panel area clean, dry and free of stored material for safe access",
+    "Insulated handles on pliers and screwdrivers protecting against shock",
+    "CO2 or dry powder extinguisher used on electrical fire, never water",
+    "Locking main switch in off position while men work on installation"
+   ],
+   "hi": [
+    "सुरक्षित पहुँच हेतु पैनल क्षेत्र साफ, शुष्क व संग्रहीत पदार्थ मुक्त रखना",
+    "प्लास व पेचकस पर इन्सुलेटेड हैंडल, जो झटके से बचाते हैं",
+    "विद्युत आग पर सीओ2 या शुष्क पाउडर अग्निशामक, कभी पानी नहीं",
+    "स्थापना पर कार्य के दौरान मुख्य स्विच बंद स्थिति में ताला लगाना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Housekeeping in panel room: Keeping panel area clean, dry and free of stored material for safe access. The other options describe Tool insulation, Fire extinguisher electrical, Locking of main switch, which are different Safety concepts, so they do not match Housekeeping in panel room.",
+   "hi": "पैनल कक्ष हाउसकीपिंग: सुरक्षित पहुँच हेतु पैनल क्षेत्र साफ, शुष्क व संग्रहीत पदार्थ मुक्त रखना। अन्य विकल्प औजार इन्सुलेशन, विद्युत अग्निशामक, मुख्य स्विच ताला का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे पैनल कक्ष हाउसकीपिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Insulation resistance test?",
+   "hi": "इन्सुलेशन प्रतिरोध परीक्षण का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Device that clamps transient overvoltage spikes in supply line",
+    "Megger test between conductors and earth to prove wiring insulation is sound",
+    "Condition where load current exceeds rated capacity of circuit for long time",
+    "Choosing fuse current slightly above normal load but below cable capacity"
+   ],
+   "hi": [
+    "आपूर्ति लाइन में क्षणिक अतिवोल्टेज झटके सीमित करने का उपकरण",
+    "वायरिंग इन्सुलेशन सही सिद्ध करने हेतु चालकों व अर्थ के बीच मेगर परीक्षण",
+    "स्थिति, जिसमें भार धारा लंबे समय परिपथ रेटेड क्षमता से अधिक होती है",
+    "सामान्य भार से थोड़ी अधिक परंतु केबल क्षमता से कम फ्यूज धारा चुनना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Insulation resistance test: Megger test between conductors and earth to prove wiring insulation is sound. The other options describe Surge protection device, Overload, Fuse rating selection, which are different Earthing & Protection concepts, so they do not match Insulation resistance test.",
+   "hi": "इन्सुलेशन प्रतिरोध परीक्षण: वायरिंग इन्सुलेशन सही सिद्ध करने हेतु चालकों व अर्थ के बीच मेगर परीक्षण। अन्य विकल्प सर्ज सुरक्षा उपकरण, अतिभार, फ्यूज रेटिंग चयन का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे इन्सुलेशन प्रतिरोध परीक्षण से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A cable of 72 m is cut into equal pieces of 18 m each. How many pieces are obtained?",
+   "hi": "72 मी केबल 18 मी के समान टुकड़ों में काटी जाती है। कितने टुकड़े मिलते हैं?"
+  },
+  "options": {
+   "en": [
+    "5 pieces",
+    "3.2 pieces",
+    "4 pieces",
+    "6 pieces"
+   ],
+   "hi": [
+    "5 pieces",
+    "3.2 pieces",
+    "4 pieces",
+    "6 pieces"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Pieces = 72/18 = 4.",
+   "hi": "टुकड़े = 72/18 = 4।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines Magnetism?",
+   "hi": "निम्न में से चुंबकत्व की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Current through a conductor is directly proportional to voltage across it at constant temperature",
+    "Property by which a magnet attracts iron and sets up a magnetic field",
+    "Rate of doing electrical work, product of voltage and current in watts",
+    "Device that allows current to flow in one direction only"
+   ],
+   "hi": [
+    "स्थिर तापमान पर चालक में धारा उसके वोल्टेज के समानुपाती होती है",
+    "गुण, जिससे चुंबक लोहे को आकर्षित करता व चुंबकीय क्षेत्र बनाता है",
+    "विद्युत कार्य करने की दर, वाट में वोल्टेज व धारा का गुणनफल",
+    "उपकरण, जो धारा केवल एक दिशा में बहने देता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "Magnetism: Property by which a magnet attracts iron and sets up a magnetic field. The other options describe Ohm law, Electric power, Semiconductor diode, which are different Basic Electricity concepts, so they do not match Magnetism.",
+   "hi": "चुंबकत्व: गुण, जिससे चुंबक लोहे को आकर्षित करता व चुंबकीय क्षेत्र बनाता है। अन्य विकल्प ओम का नियम, विद्युत शक्ति, अर्धचालक डायोड का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे चुंबकत्व से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Starter of tube light is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान ट्यूब लाइट स्टार्टर को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Wiring where VIR or PVC wires are fixed on wooden battens with clips",
+    "Small glow switch that preheats filaments and gives starting surge to tube",
+    "Electronic unit that converts AC supply to regulated DC for LED lamp",
+    "Device that controls ceiling fan speed by reducing voltage to motor"
+   ],
+   "hi": [
+    "वायरिंग, जिसमें वीआईआर या पीवीसी तार लकड़ी बैटन पर क्लिप से लगाए जाते हैं",
+    "छोटा ग्लो स्विच, जो फिलामेंट गर्म करता व ट्यूब को प्रारंभ झटका देता है",
+    "एसी आपूर्ति को एलईडी लैंप हेतु नियंत्रित डीसी में बदलने की इलेक्ट्रॉनिक इकाई",
+    "मोटर वोल्टेज घटाकर छत पंखा गति नियंत्रित करने का उपकरण"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Starter of tube light: Small glow switch that preheats filaments and gives starting surge to tube. The other options describe Batten wiring, LED driver, Fan regulator, which are different Wiring & Installation concepts, so they do not match Starter of tube light.",
+   "hi": "ट्यूब लाइट स्टार्टर: छोटा ग्लो स्विच, जो फिलामेंट गर्म करता व ट्यूब को प्रारंभ झटका देता है। अन्य विकल्प बैटन वायरिंग, एलईडी ड्राइवर, पंखा रेगुलेटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे ट्यूब लाइट स्टार्टर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which option gives the correct description of Buchholz relay?",
+   "hi": "बुखोल्ज़ रिले का सही विवरण कौन-सा विकल्प देता है?"
+  },
+  "options": {
+   "en": [
+    "I squared R loss in windings, measured by short circuit test",
+    "Transformer whose secondary turns are more, raising output voltage",
+    "Test with secondary shorted at reduced voltage to measure copper loss",
+    "Gas operated relay protecting oil filled transformer against internal faults"
+   ],
+   "hi": [
+    "वाइंडिंग में I वर्ग R हानि, लघु परिपथ परीक्षण से मापी जाती है",
+    "ट्रांसफॉर्मर, जिसके द्वितीयक फेरे अधिक होकर आउटपुट वोल्टेज बढ़ाते हैं",
+    "द्वितीयक लघु करके घटे वोल्टेज पर तांबा हानि मापने का परीक्षण",
+    "तेल भरे ट्रांसफॉर्मर को आंतरिक दोष से बचाने वाली गैस संचालित रिले"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Transformers. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformers",
+   "en": "Buchholz relay: Gas operated relay protecting oil filled transformer against internal faults. The other options describe Copper loss, Step up transformer, Short circuit test, which are different Transformers concepts, so they do not match Buchholz relay.",
+   "hi": "बुखोल्ज़ रिले: तेल भरे ट्रांसफॉर्मर को आंतरिक दोष से बचाने वाली गैस संचालित रिले। अन्य विकल्प तांबा हानि, स्टेप अप ट्रांसफॉर्मर, लघु परिपथ परीक्षण का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे बुखोल्ज़ रिले से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Wiring estimation refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में वायरिंग अनुमान निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Board that splits incoming supply into separate circuits each with its own protection",
+    "Metal sleeve crimped on stranded wire end to give firm terminal connection",
+    "Calculating material quantity and cost required for an installation before work",
+    "Switch used with two way switches to control a lamp from three or more places"
+   ],
+   "hi": [
+    "बोर्ड, जो आने वाली आपूर्ति को अलग परिपथों में बांटता है, प्रत्येक अपनी सुरक्षा सहित",
+    "स्ट्रैंडेड तार सिरे पर क्रिम्प धातु आस्तीन, जो दृढ़ टर्मिनल कनेक्शन देती है",
+    "कार्य से पहले स्थापना हेतु आवश्यक पदार्थ मात्रा व लागत गणना",
+    "टू वे स्विच के साथ लैंप तीन या अधिक स्थानों से नियंत्रित करने का स्विच"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Wiring estimation: Calculating material quantity and cost required for an installation before work. The other options describe Distribution board, Ferrule, Intermediate switch, which are different Wiring & Installation concepts, so they do not match Wiring estimation.",
+   "hi": "वायरिंग अनुमान: कार्य से पहले स्थापना हेतु आवश्यक पदार्थ मात्रा व लागत गणना। अन्य विकल्प डिस्ट्रीब्यूशन बोर्ड, फेरूल, इंटरमीडिएट स्विच का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे वायरिंग अनुमान से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Load calculation?",
+   "hi": "भार गणना का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Regulator using triac circuit to vary fan speed with less power loss",
+    "Fitting that seals and clamps cable entry into a box or equipment",
+    "Adding wattage of all points to decide cable, MCB and main switch size",
+    "Electronic unit that converts AC supply to regulated DC for LED lamp"
+   ],
+   "hi": [
+    "कम बिजली हानि से पंखा गति बदलने हेतु ट्रायक परिपथ वाला रेगुलेटर",
+    "फिटिंग, जो बॉक्स या उपकरण में केबल प्रवेश सील व कसती है",
+    "केबल, एमसीबी व मुख्य स्विच आकार तय करने हेतु सभी बिंदुओं की वाटेज जोड़ना",
+    "एसी आपूर्ति को एलईडी लैंप हेतु नियंत्रित डीसी में बदलने की इलेक्ट्रॉनिक इकाई"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Load calculation: Adding wattage of all points to decide cable, MCB and main switch size. The other options describe Electronic regulator, Cable gland, LED driver, which are different Wiring & Installation concepts, so they do not match Load calculation.",
+   "hi": "भार गणना: केबल, एमसीबी व मुख्य स्विच आकार तय करने हेतु सभी बिंदुओं की वाटेज जोड़ना। अन्य विकल्प इलेक्ट्रॉनिक रेगुलेटर, केबल ग्लैंड, एलईडी ड्राइवर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे भार गणना से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Auto transformer. Which explanation is correct?",
+   "hi": "प्रशिक्षु से ऑटो ट्रांसफॉर्मर के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Instrument transformer that steps down high current for metering and protection",
+    "Transformer with single winding where part is common to primary and secondary",
+    "Transformer whose secondary turns are more, raising output voltage",
+    "Transformer whose secondary turns are fewer, lowering output voltage"
+   ],
+   "hi": [
+    "यंत्र ट्रांसफॉर्मर, जो मीटरिंग व सुरक्षा हेतु उच्च धारा घटाता है",
+    "एकल वाइंडिंग ट्रांसफॉर्मर, जिसका भाग प्राथमिक व द्वितीयक साझा होता है",
+    "ट्रांसफॉर्मर, जिसके द्वितीयक फेरे अधिक होकर आउटपुट वोल्टेज बढ़ाते हैं",
+    "ट्रांसफॉर्मर, जिसके द्वितीयक फेरे कम होकर आउटपुट वोल्टेज घटाते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Transformers. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformers",
+   "en": "Auto transformer: Transformer with single winding where part is common to primary and secondary. The other options describe Current transformer, Step up transformer, Step down transformer, which are different Transformers concepts, so they do not match Auto transformer.",
+   "hi": "ऑटो ट्रांसफॉर्मर: एकल वाइंडिंग ट्रांसफॉर्मर, जिसका भाग प्राथमिक व द्वितीयक साझा होता है। अन्य विकल्प धारा ट्रांसफॉर्मर, स्टेप अप ट्रांसफॉर्मर, स्टेप डाउन ट्रांसफॉर्मर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे ऑटो ट्रांसफॉर्मर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines Grounding vs earthing?",
+   "hi": "निम्न में से ग्राउंडिंग बनाम अर्थिंग की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Instrument that measures insulation resistance in megohms using generated DC voltage",
+    "Instrument used to measure earth electrode resistance",
+    "Grounding connects current carrying neutral to earth, earthing connects body for safety",
+    "Earth Leakage Circuit Breaker that disconnects supply on leakage to earth"
+   ],
+   "hi": [
+    "उत्पन्न डीसी वोल्टेज से मेगाओम में इन्सुलेशन प्रतिरोध मापने का यंत्र",
+    "अर्थ इलेक्ट्रोड प्रतिरोध मापने का यंत्र",
+    "ग्राउंडिंग धारा वाहक न्यूट्रल को भूमि से, अर्थिंग सुरक्षा हेतु भाग को जोड़ती है",
+    "अर्थ लीकेज सर्किट ब्रेकर, जो भूमि रिसाव पर आपूर्ति काट देता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Grounding vs earthing: Grounding connects current carrying neutral to earth, earthing connects body for safety. The other options describe Megger, Earth tester, ELCB, which are different Earthing & Protection concepts, so they do not match Grounding vs earthing.",
+   "hi": "ग्राउंडिंग बनाम अर्थिंग: ग्राउंडिंग धारा वाहक न्यूट्रल को भूमि से, अर्थिंग सुरक्षा हेतु भाग को जोड़ती है। अन्य विकल्प मेगर, अर्थ टेस्टर, ईएलसीबी का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे ग्राउंडिंग बनाम अर्थिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Fuse rating selection is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान फ्यूज रेटिंग चयन को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Relay that trips motor starter when motor draws excess current for long",
+    "Fault where phase touches neutral or earth giving very high current",
+    "Choosing fuse current slightly above normal load but below cable capacity",
+    "RCCB sensitivity commonly used for human shock protection in homes"
+   ],
+   "hi": [
+    "रिले, जो मोटर लंबे समय अधिक धारा ले तो मोटर स्टार्टर ट्रिप करती है",
+    "दोष, जिसमें फेज़ न्यूट्रल या अर्थ छूकर बहुत उच्च धारा देता है",
+    "सामान्य भार से थोड़ी अधिक परंतु केबल क्षमता से कम फ्यूज धारा चुनना",
+    "घरों में मानव झटका सुरक्षा हेतु सामान्य आरसीसीबी संवेदनशीलता"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Fuse rating selection: Choosing fuse current slightly above normal load but below cable capacity. The other options describe Overload relay, Short circuit, Residual current 30mA, which are different Earthing & Protection concepts, so they do not match Fuse rating selection.",
+   "hi": "फ्यूज रेटिंग चयन: सामान्य भार से थोड़ी अधिक परंतु केबल क्षमता से कम फ्यूज धारा चुनना। अन्य विकल्प ओवरलोड रिले, लघु परिपथ, अवशिष्ट धारा 30mA का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे फ्यूज रेटिंग चयन से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the volume of a box 5 m × 2 m × 3 m?",
+   "hi": "5 मी × 2 मी × 3 मी बॉक्स का आयतन कितना है?"
+  },
+  "options": {
+   "en": [
+    "37.5 m³",
+    "24 m³",
+    "45 m³",
+    "30 m³"
+   ],
+   "hi": [
+    "37.5 m³",
+    "24 m³",
+    "45 m³",
+    "30 m³"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Volume = 5 × 2 × 3 = 30 m³.",
+   "hi": "आयतन = 5 × 2 × 3 = 30 मी³।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Speed control by field refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में फील्ड द्वारा गति नियंत्रण निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "DC motor whose field winding is connected in parallel with armature, giving near constant speed",
+    "Faraday law of electromagnetic induction converting mechanical energy to DC electrical energy",
+    "Increasing DC shunt motor speed by reducing field current with rheostat",
+    "DC motor whose field is in series with armature, giving high starting torque"
+   ],
+   "hi": [
+    "डीसी मोटर, जिसकी फील्ड वाइंडिंग आर्मेचर समानांतर जुड़ी लगभग स्थिर गति देती है",
+    "फैराडे विद्युतचुंबकीय प्रेरण नियम, जो यांत्रिक ऊर्जा को डीसी विद्युत ऊर्जा में बदलता है",
+    "रिओस्टैट से फील्ड धारा घटाकर डीसी शंट मोटर गति बढ़ाना",
+    "डीसी मोटर, जिसका फील्ड आर्मेचर श्रेणी में उच्च प्रारंभ टॉर्क देता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: DC Machines. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machines",
+   "en": "Speed control by field: Increasing DC shunt motor speed by reducing field current with rheostat. The other options describe Shunt motor, DC generator principle, Series motor, which are different DC Machines concepts, so they do not match Speed control by field.",
+   "hi": "फील्ड द्वारा गति नियंत्रण: रिओस्टैट से फील्ड धारा घटाकर डीसी शंट मोटर गति बढ़ाना। अन्य विकल्प शंट मोटर, डीसी जनरेटर सिद्धांत, श्रेणी मोटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे फील्ड द्वारा गति नियंत्रण से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A transformer has 500 primary turns and 250 secondary turns. If primary voltage is 400 V, what is secondary voltage?",
+   "hi": "ट्रांसफॉर्मर में 500 प्राथमिक व 250 द्वितीयक फेरे हैं। प्राथमिक वोल्टेज 400 V हो तो द्वितीयक वोल्टेज कितना है?"
+  },
+  "options": {
+   "en": [
+    "250 V",
+    "160 V",
+    "200 V",
+    "300 V"
+   ],
+   "hi": [
+    "250 V",
+    "160 V",
+    "200 V",
+    "300 V"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Transformers. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformers",
+   "en": "V2/V1 = N2/N1, so V2 = 400 × 250/500 = 200 V.",
+   "hi": "V2/V1 = N2/N1, अतः V2 = 400 × 250/500 = 200 V।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A 1.5 kW heater runs for 8 hours. How many units of energy does it consume?",
+   "hi": "1.5 kW हीटर 8 घंटे चलता है। वह कितनी यूनिट ऊर्जा खपत करता है?"
+  },
+  "options": {
+   "en": [
+    "15 kWh",
+    "12 kWh",
+    "9.6 kWh",
+    "18 kWh"
+   ],
+   "hi": [
+    "15 kWh",
+    "12 kWh",
+    "9.6 kWh",
+    "18 kWh"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Measuring Instruments & Motor Control. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measuring Instruments & Motor Control",
+   "en": "Energy = power × time = 1.5 × 8 = 12 kWh.",
+   "hi": "ऊर्जा = शक्ति × समय = 1.5 × 8 = 12 kWh।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines Fan regulator?",
+   "hi": "निम्न में से पंखा रेगुलेटर की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Coaxial or network cable run with power supply for surveillance cameras",
+    "Wiring where VIR or PVC wires are fixed on wooden battens with clips",
+    "Red, yellow or blue colour used to identify phase conductors in three phase system",
+    "Device that controls ceiling fan speed by reducing voltage to motor"
+   ],
+   "hi": [
+    "निगरानी कैमरों हेतु बिजली आपूर्ति सहित कोएक्सियल या नेटवर्क केबल रन",
+    "वायरिंग, जिसमें वीआईआर या पीवीसी तार लकड़ी बैटन पर क्लिप से लगाए जाते हैं",
+    "तीन फेज़ प्रणाली में फेज़ चालक पहचानने हेतु लाल, पीला या नीला रंग",
+    "मोटर वोल्टेज घटाकर छत पंखा गति नियंत्रित करने का उपकरण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Fan regulator: Device that controls ceiling fan speed by reducing voltage to motor. The other options describe CCTV camera wiring, Batten wiring, Phase wire colour, which are different Wiring & Installation concepts, so they do not match Fan regulator.",
+   "hi": "पंखा रेगुलेटर: मोटर वोल्टेज घटाकर छत पंखा गति नियंत्रित करने का उपकरण। अन्य विकल्प सीसीटीवी कैमरा वायरिंग, बैटन वायरिंग, फेज़ तार रंग का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे पंखा रेगुलेटर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Hidden lines drawing is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान छिपी रेखाएँ ड्रॉइंग को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Front, top and side views obtained by projection at right angles",
+    "Drawing showing actual connections of wires between accessories",
+    "Dashed lines showing edges hidden behind visible surfaces",
+    "Box giving drawing title, number, scale and name of firm"
+   ],
+   "hi": [
+    "समकोण प्रक्षेपण से प्राप्त सामने, ऊपर व बगल दृश्य",
+    "सहायक उपकरणों के बीच तारों के वास्तविक कनेक्शन दर्शाने की ड्रॉइंग",
+    "दृश्य सतहों पीछे छिपे किनारे दर्शाने वाली डैश रेखाएँ",
+    "ड्रॉइंग शीर्षक, संख्या, स्केल व फर्म नाम देने वाला बॉक्स"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Hidden lines drawing: Dashed lines showing edges hidden behind visible surfaces. The other options describe Orthographic views, Wiring diagram, Title block drawing, which are different Engineering Drawing concepts, so they do not match Hidden lines drawing.",
+   "hi": "छिपी रेखाएँ ड्रॉइंग: दृश्य सतहों पीछे छिपे किनारे दर्शाने वाली डैश रेखाएँ। अन्य विकल्प ऑर्थोग्राफिक दृश्य, वायरिंग आरेख, ड्रॉइंग टाइटल ब्लॉक का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे छिपी रेखाएँ ड्रॉइंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In a bundle of 200 wires, 50 are red. What percentage of wires are red?",
+   "hi": "200 तारों के बंडल में 50 लाल हैं। लाल तारों का प्रतिशत कितना है?"
+  },
+  "options": {
+   "en": [
+    "31.25 %",
+    "20 %",
+    "37.5 %",
+    "25 %"
+   ],
+   "hi": [
+    "31.25 %",
+    "20 %",
+    "37.5 %",
+    "25 %"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Percentage = (50/200) × 100 = 25%.",
+   "hi": "प्रतिशत = (50/200) × 100 = 25%।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Working alone on live line refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में सजीव लाइन पर अकेले कार्य निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Unsafe practice avoided because no help is available during accident",
+    "Blue circle sign indicating action that must be followed, like wear helmet",
+    "Written authorisation confirming line is dead and safe before starting work",
+    "Proving conductor dead with tester before handling it"
+   ],
+   "hi": [
+    "असुरक्षित अभ्यास, जो टाला जाता है क्योंकि दुर्घटना में सहायता नहीं मिलती",
+    "नीला वृत्त चिह्न, जो पालन किया जाने वाला कार्य दर्शाता है, जैसे हेलमेट पहनें",
+    "लिखित प्राधिकरण, जो कार्य शुरू पहले लाइन मृत व सुरक्षित पुष्टि करता है",
+    "संभालने से पहले टेस्टर से चालक मृत सिद्ध करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Working alone on live line: Unsafe practice avoided because no help is available during accident. The other options describe Safety sign mandatory, Permit to work, Test before touch, which are different Safety concepts, so they do not match Working alone on live line.",
+   "hi": "सजीव लाइन पर अकेले कार्य: असुरक्षित अभ्यास, जो टाला जाता है क्योंकि दुर्घटना में सहायता नहीं मिलती। अन्य विकल्प अनिवार्य सुरक्षा चिह्न, कार्य अनुमति, छूने से पहले परीक्षण का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे सजीव लाइन पर अकेले कार्य से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Fluorescent tube choke?",
+   "hi": "फ्लोरोसेंट ट्यूब चोक का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Coaxial or network cable run with power supply for surveillance cameras",
+    "Circuit using push button, bell and transformer or battery for calling",
+    "Inductive ballast that limits current and helps strike the tube discharge",
+    "Circuit controlling a staircase lamp from ground floor and first floor switches"
+   ],
+   "hi": [
+    "निगरानी कैमरों हेतु बिजली आपूर्ति सहित कोएक्सियल या नेटवर्क केबल रन",
+    "पुश बटन, घंटी व ट्रांसफॉर्मर या बैटरी से बुलाने का परिपथ",
+    "प्रेरक बैलास्ट, जो धारा सीमित करता व ट्यूब डिस्चार्ज शुरू करने में मदद करता है",
+    "भूतल व प्रथम तल स्विच से सीढ़ी लैंप नियंत्रित करने का परिपथ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Fluorescent tube choke: Inductive ballast that limits current and helps strike the tube discharge. The other options describe CCTV camera wiring, Bell circuit, Staircase wiring, which are different Wiring & Installation concepts, so they do not match Fluorescent tube choke.",
+   "hi": "फ्लोरोसेंट ट्यूब चोक: प्रेरक बैलास्ट, जो धारा सीमित करता व ट्यूब डिस्चार्ज शुरू करने में मदद करता है। अन्य विकल्प सीसीटीवी कैमरा वायरिंग, घंटी परिपथ, सीढ़ी वायरिंग का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे फ्लोरोसेंट ट्यूब चोक से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Ferrule. Which explanation is correct?",
+   "hi": "प्रशिक्षु से फेरूल के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Small glow switch that preheats filaments and gives starting surge to tube",
+    "Indian Electricity Rules governing safety of electrical installations and wiring",
+    "Electronic unit that converts AC supply to regulated DC for LED lamp",
+    "Metal sleeve crimped on stranded wire end to give firm terminal connection"
+   ],
+   "hi": [
+    "छोटा ग्लो स्विच, जो फिलामेंट गर्म करता व ट्यूब को प्रारंभ झटका देता है",
+    "विद्युत स्थापना व वायरिंग सुरक्षा नियंत्रित करने वाले भारतीय विद्युत नियम",
+    "एसी आपूर्ति को एलईडी लैंप हेतु नियंत्रित डीसी में बदलने की इलेक्ट्रॉनिक इकाई",
+    "स्ट्रैंडेड तार सिरे पर क्रिम्प धातु आस्तीन, जो दृढ़ टर्मिनल कनेक्शन देती है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Ferrule: Metal sleeve crimped on stranded wire end to give firm terminal connection. The other options describe Starter of tube light, IE rules, LED driver, which are different Wiring & Installation concepts, so they do not match Ferrule.",
+   "hi": "फेरूल: स्ट्रैंडेड तार सिरे पर क्रिम्प धातु आस्तीन, जो दृढ़ टर्मिनल कनेक्शन देती है। अन्य विकल्प ट्यूब लाइट स्टार्टर, आईई नियम, एलईडी ड्राइवर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे फेरूल से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Resistors of 20 Ω each, 2 in number, are joined end to end. What is their total resistance?",
+   "hi": "20 Ω के 2 प्रतिरोधक सिरे से सिरा जुड़े हैं। उनका कुल प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "40 Ω",
+    "50 Ω",
+    "32 Ω",
+    "60 Ω"
+   ],
+   "hi": [
+    "40 Ω",
+    "50 Ω",
+    "32 Ω",
+    "60 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "In series R = 2 × 20 = 40 Ω.",
+   "hi": "श्रेणी में R = 2 × 20 = 40 Ω।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Switch board height is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान स्विच बोर्ड ऊँचाई को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Standard mounting height of switch board about 1.3 metre from floor level",
+    "Red, yellow or blue colour used to identify phase conductors in three phase system",
+    "Device that controls ceiling fan speed by reducing voltage to motor",
+    "Board that splits incoming supply into separate circuits each with its own protection"
+   ],
+   "hi": [
+    "फर्श स्तर से लगभग 1.3 मीटर की स्विच बोर्ड मानक ऊँचाई",
+    "तीन फेज़ प्रणाली में फेज़ चालक पहचानने हेतु लाल, पीला या नीला रंग",
+    "मोटर वोल्टेज घटाकर छत पंखा गति नियंत्रित करने का उपकरण",
+    "बोर्ड, जो आने वाली आपूर्ति को अलग परिपथों में बांटता है, प्रत्येक अपनी सुरक्षा सहित"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Switch board height: Standard mounting height of switch board about 1.3 metre from floor level. The other options describe Phase wire colour, Fan regulator, Distribution board, which are different Wiring & Installation concepts, so they do not match Switch board height.",
+   "hi": "स्विच बोर्ड ऊँचाई: फर्श स्तर से लगभग 1.3 मीटर की स्विच बोर्ड मानक ऊँचाई। अन्य विकल्प फेज़ तार रंग, पंखा रेगुलेटर, डिस्ट्रीब्यूशन बोर्ड का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे स्विच बोर्ड ऊँचाई से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which option gives the correct description of Primary cell?",
+   "hi": "प्राथमिक सेल का सही विवरण कौन-सा विकल्प देता है?"
+  },
+  "options": {
+   "en": [
+    "Coil component that stores energy in magnetic field and opposes change of current",
+    "Cell that cannot be recharged after discharge, like dry cell",
+    "Sum of currents entering a junction equals sum of currents leaving it",
+    "Ratio of true power in watts to apparent power in volt-amperes"
+   ],
+   "hi": [
+    "कुंडली घटक, जो चुंबकीय क्षेत्र में ऊर्जा रखता व धारा परिवर्तन का विरोध करता है",
+    "सेल, जो डिस्चार्ज बाद पुनः आवेशित नहीं होता, जैसे शुष्क सेल",
+    "जंक्शन में आने वाली धाराओं का योग उससे जाने वाली धाराओं के योग बराबर होता है",
+    "वाट में वास्तविक शक्ति व वोल्ट-एम्पीयर में आभासी शक्ति का अनुपात"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "Primary cell: Cell that cannot be recharged after discharge, like dry cell. The other options describe Inductor, Kirchhoff current law, Power factor, which are different Basic Electricity concepts, so they do not match Primary cell.",
+   "hi": "प्राथमिक सेल: सेल, जो डिस्चार्ज बाद पुनः आवेशित नहीं होता, जैसे शुष्क सेल। अन्य विकल्प प्रेरक, किरचॉफ धारा नियम, शक्ति गुणांक का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे प्राथमिक सेल से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Universal motor refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में यूनिवर्सल मोटर निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "DC motor having both shunt and series field windings",
+    "Carbon block pressing on commutator to collect or supply current",
+    "Segmented copper ring that converts induced AC in armature to DC at brushes",
+    "Series motor that runs on both AC and DC supply, used in mixer and drill"
+   ],
+   "hi": [
+    "डीसी मोटर, जिसमें शंट व श्रेणी दोनों फील्ड वाइंडिंग होती हैं",
+    "कम्यूटेटर पर दबता कार्बन ब्लॉक, जो धारा एकत्र या आपूर्ति करता है",
+    "खंडित तांबा रिंग, जो आर्मेचर में प्रेरित एसी को ब्रश पर डीसी में बदलती है",
+    "श्रेणी मोटर, जो एसी व डीसी दोनों पर चलती है, मिक्सर व ड्रिल में आती है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: DC Machines. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machines",
+   "en": "Universal motor: Series motor that runs on both AC and DC supply, used in mixer and drill. The other options describe Compound motor, Carbon brush, Commutator, which are different DC Machines concepts, so they do not match Universal motor.",
+   "hi": "यूनिवर्सल मोटर: श्रेणी मोटर, जो एसी व डीसी दोनों पर चलती है, मिक्सर व ड्रिल में आती है। अन्य विकल्प कंपाउंड मोटर, कार्बन ब्रश, कम्यूटेटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे यूनिवर्सल मोटर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Yoke of DC machine?",
+   "hi": "डीसी मशीन योक का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Outer frame that supports poles and provides path for magnetic flux",
+    "Faraday law of electromagnetic induction converting mechanical energy to DC electrical energy",
+    "Core made of thin insulated sheets to reduce eddy current loss",
+    "DC motor whose field winding is connected in parallel with armature, giving near constant speed"
+   ],
+   "hi": [
+    "बाहरी फ्रेम, जो ध्रुव सहारा देता व चुंबकीय फ्लक्स मार्ग देता है",
+    "फैराडे विद्युतचुंबकीय प्रेरण नियम, जो यांत्रिक ऊर्जा को डीसी विद्युत ऊर्जा में बदलता है",
+    "पतली इन्सुलेटेड शीट से बना कोर, जो भंवर धारा हानि घटाता है",
+    "डीसी मोटर, जिसकी फील्ड वाइंडिंग आर्मेचर समानांतर जुड़ी लगभग स्थिर गति देती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: DC Machines. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machines",
+   "en": "Yoke of DC machine: Outer frame that supports poles and provides path for magnetic flux. The other options describe DC generator principle, Laminated core, Shunt motor, which are different DC Machines concepts, so they do not match Yoke of DC machine.",
+   "hi": "डीसी मशीन योक: बाहरी फ्रेम, जो ध्रुव सहारा देता व चुंबकीय फ्लक्स मार्ग देता है। अन्य विकल्प डीसी जनरेटर सिद्धांत, लैमिनेटेड कोर, शंट मोटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे डीसी मशीन योक से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Symbol for fuse. Which explanation is correct?",
+   "hi": "प्रशिक्षु से फ्यूज प्रतीक के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Front, top and side views obtained by projection at right angles",
+    "View after imaginary cutting plane showing internal construction",
+    "Standard symbol in circuit diagram representing protective fuse",
+    "Diagram showing three phase system by one line with equipment symbols"
+   ],
+   "hi": [
+    "समकोण प्रक्षेपण से प्राप्त सामने, ऊपर व बगल दृश्य",
+    "काल्पनिक काट तल बाद का दृश्य, जो आंतरिक निर्माण दिखाता है",
+    "परिपथ आरेख में सुरक्षा फ्यूज दर्शाने का मानक प्रतीक",
+    "एक रेखा व उपकरण प्रतीकों से तीन फेज़ प्रणाली दर्शाने का आरेख"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Symbol for fuse: Standard symbol in circuit diagram representing protective fuse. The other options describe Orthographic views, Sectional view drawing, Single line diagram, which are different Engineering Drawing concepts, so they do not match Symbol for fuse.",
+   "hi": "फ्यूज प्रतीक: परिपथ आरेख में सुरक्षा फ्यूज दर्शाने का मानक प्रतीक। अन्य विकल्प ऑर्थोग्राफिक दृश्य, सेक्शनल दृश्य ड्रॉइंग, एकल रेखा आरेख का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे फ्यूज प्रतीक से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines Freehand sketching?",
+   "hi": "निम्न में से फ्रीहैंड स्केचिंग की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Marking sizes on drawing with dimension lines, arrowheads and numerals",
+    "Drawing without instruments for quick communication of idea",
+    "Drawing showing actual connections of wires between accessories",
+    "Standard symbol in circuit diagram representing protective fuse"
+   ],
+   "hi": [
+    "विमा रेखा, तीर व अंक से ड्रॉइंग पर आकार चिह्नित करना",
+    "विचार शीघ्र संचार हेतु बिना यंत्र ड्रॉइंग",
+    "सहायक उपकरणों के बीच तारों के वास्तविक कनेक्शन दर्शाने की ड्रॉइंग",
+    "परिपथ आरेख में सुरक्षा फ्यूज दर्शाने का मानक प्रतीक"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Freehand sketching: Drawing without instruments for quick communication of idea. The other options describe Dimensioning, Wiring diagram, Symbol for fuse, which are different Engineering Drawing concepts, so they do not match Freehand sketching.",
+   "hi": "फ्रीहैंड स्केचिंग: विचार शीघ्र संचार हेतु बिना यंत्र ड्रॉइंग। अन्य विकल्प विमा देना, वायरिंग आरेख, फ्यूज प्रतीक का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे फ्रीहैंड स्केचिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Earth electrode corrosion is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान अर्थ इलेक्ट्रोड संक्षारण को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Earthing using perforated GI pipe driven into moist soil",
+    "Relay that trips motor starter when motor draws excess current for long",
+    "Rusting of electrode that raises earth resistance over time",
+    "Instrument used to measure earth electrode resistance"
+   ],
+   "hi": [
+    "नम मिट्टी में धँसाए छिद्रित जीआई पाइप द्वारा अर्थिंग",
+    "रिले, जो मोटर लंबे समय अधिक धारा ले तो मोटर स्टार्टर ट्रिप करती है",
+    "इलेक्ट्रोड जंग, जो समय के साथ अर्थ प्रतिरोध बढ़ाती है",
+    "अर्थ इलेक्ट्रोड प्रतिरोध मापने का यंत्र"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Earth electrode corrosion: Rusting of electrode that raises earth resistance over time. The other options describe Pipe earthing, Overload relay, Earth tester, which are different Earthing & Protection concepts, so they do not match Earth electrode corrosion.",
+   "hi": "अर्थ इलेक्ट्रोड संक्षारण: इलेक्ट्रोड जंग, जो समय के साथ अर्थ प्रतिरोध बढ़ाती है। अन्य विकल्प पाइप अर्थिंग, ओवरलोड रिले, अर्थ टेस्टर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे अर्थ इलेक्ट्रोड संक्षारण से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the circumference of a circular coil of radius 21 cm? (π = 22/7)",
+   "hi": "21 सेमी त्रिज्या की वृत्तीय कुंडली की परिधि कितनी है? (π = 22/7)"
+  },
+  "options": {
+   "en": [
+    "165 cm",
+    "132 cm",
+    "105.6 cm",
+    "198 cm"
+   ],
+   "hi": [
+    "165 cm",
+    "132 cm",
+    "105.6 cm",
+    "198 cm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Circumference = 2πr = 2 × (22/7) × 21 = 132 cm.",
+   "hi": "परिधि = 2πr = 2 × (22/7) × 21 = 132 सेमी।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Earth pit watering refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में अर्थ गड्ढा सिंचाई निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Earthing using perforated GI pipe driven into moist soil",
+    "Pouring water in earth pit to keep soil moist and resistance low",
+    "Fault where phase touches neutral or earth giving very high current",
+    "Connecting metal parts together so they remain at same potential"
+   ],
+   "hi": [
+    "नम मिट्टी में धँसाए छिद्रित जीआई पाइप द्वारा अर्थिंग",
+    "मिट्टी नम व प्रतिरोध कम रखने हेतु अर्थ गड्ढे में पानी डालना",
+    "दोष, जिसमें फेज़ न्यूट्रल या अर्थ छूकर बहुत उच्च धारा देता है",
+    "धातु भागों को जोड़ना, ताकि वे समान विभव पर रहें"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Earth pit watering: Pouring water in earth pit to keep soil moist and resistance low. The other options describe Pipe earthing, Short circuit, Bonding, which are different Earthing & Protection concepts, so they do not match Earth pit watering.",
+   "hi": "अर्थ गड्ढा सिंचाई: मिट्टी नम व प्रतिरोध कम रखने हेतु अर्थ गड्ढे में पानी डालना। अन्य विकल्प पाइप अर्थिंग, लघु परिपथ, बॉन्डिंग का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे अर्थ गड्ढा सिंचाई से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Bonding?",
+   "hi": "बॉन्डिंग का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Moulded Case Circuit Breaker used for higher current protection in distribution",
+    "Pouring water in earth pit to keep soil moist and resistance low",
+    "Connecting metal parts together so they remain at same potential",
+    "Conductor connecting exposed metal parts to main earth terminal"
+   ],
+   "hi": [
+    "वितरण में उच्च धारा सुरक्षा हेतु मोल्डेड केस सर्किट ब्रेकर",
+    "मिट्टी नम व प्रतिरोध कम रखने हेतु अर्थ गड्ढे में पानी डालना",
+    "धातु भागों को जोड़ना, ताकि वे समान विभव पर रहें",
+    "खुले धातु भागों को मुख्य अर्थ टर्मिनल से जोड़ने वाला चालक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Bonding: Connecting metal parts together so they remain at same potential. The other options describe MCCB, Earth pit watering, Earth continuity conductor, which are different Earthing & Protection concepts, so they do not match Bonding.",
+   "hi": "बॉन्डिंग: धातु भागों को जोड़ना, ताकि वे समान विभव पर रहें। अन्य विकल्प एमसीसीबी, अर्थ गड्ढा सिंचाई, अर्थ निरंतरता चालक का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे बॉन्डिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Direction reversal DC motor. Which explanation is correct?",
+   "hi": "प्रशिक्षु से डीसी मोटर दिशा उलटना के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Self excitation using residual magnetism to build up terminal voltage",
+    "Distortion of main flux by magnetic field produced by armature current",
+    "Segmented copper ring that converts induced AC in armature to DC at brushes",
+    "Reversing either armature or field connections, but not both, to reverse rotation"
+   ],
+   "hi": [
+    "अवशिष्ट चुंबकत्व द्वारा स्व-उत्तेजना से टर्मिनल वोल्टेज बनना",
+    "आर्मेचर धारा द्वारा बने चुंबकीय क्षेत्र से मुख्य फ्लक्स का विरूपण",
+    "खंडित तांबा रिंग, जो आर्मेचर में प्रेरित एसी को ब्रश पर डीसी में बदलती है",
+    "घूर्णन उलटने हेतु आर्मेचर या फील्ड में से एक कनेक्शन उलटना, दोनों नहीं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: DC Machines. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machines",
+   "en": "Direction reversal DC motor: Reversing either armature or field connections, but not both, to reverse rotation. The other options describe DC generator voltage build up, Armature reaction, Commutator, which are different DC Machines concepts, so they do not match Direction reversal DC motor.",
+   "hi": "डीसी मोटर दिशा उलटना: घूर्णन उलटने हेतु आर्मेचर या फील्ड में से एक कनेक्शन उलटना, दोनों नहीं। अन्य विकल्प डीसी जनरेटर वोल्टेज निर्माण, आर्मेचर प्रतिक्रिया, कम्यूटेटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे डीसी मोटर दिशा उलटना से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "If 5 switches cost ₹200, what is the cost of 2 switches at the same rate?",
+   "hi": "यदि 5 स्विच की कीमत ₹200 है, तो उसी दर पर 2 स्विच की कीमत कितनी है?"
+  },
+  "options": {
+   "en": [
+    "80 ₹",
+    "100 ₹",
+    "64 ₹",
+    "120 ₹"
+   ],
+   "hi": [
+    "80 ₹",
+    "100 ₹",
+    "64 ₹",
+    "120 ₹"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "One switch costs ₹40, so 2 switches cost 2 × 40 = ₹80.",
+   "hi": "एक स्विच ₹40 का है, अतः 2 स्विच = 2 × 40 = ₹80।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Polarity test is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान ध्रुवीयता परीक्षण को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Connecting system neutral to earth to stabilise voltage and enable protection",
+    "Conductor connecting exposed metal parts to main earth terminal",
+    "Instrument used to measure earth electrode resistance",
+    "Test ensuring switches and fuses are connected in phase wire only"
+   ],
+   "hi": [
+    "वोल्टेज स्थिर व सुरक्षा सक्षम करने हेतु प्रणाली न्यूट्रल को भूमि से जोड़ना",
+    "खुले धातु भागों को मुख्य अर्थ टर्मिनल से जोड़ने वाला चालक",
+    "अर्थ इलेक्ट्रोड प्रतिरोध मापने का यंत्र",
+    "परीक्षण, जो सुनिश्चित करता है स्विच व फ्यूज केवल फेज़ तार में जुड़े हैं"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Polarity test: Test ensuring switches and fuses are connected in phase wire only. The other options describe Neutral earthing, Earth continuity conductor, Earth tester, which are different Earthing & Protection concepts, so they do not match Polarity test.",
+   "hi": "ध्रुवीयता परीक्षण: परीक्षण, जो सुनिश्चित करता है स्विच व फ्यूज केवल फेज़ तार में जुड़े हैं। अन्य विकल्प न्यूट्रल अर्थिंग, अर्थ निरंतरता चालक, अर्थ टेस्टर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे ध्रुवीयता परीक्षण से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which option gives the correct description of Locking of main switch?",
+   "hi": "मुख्य स्विच ताला का सही विवरण कौन-सा विकल्प देता है?"
+  },
+  "options": {
+   "en": [
+    "Board warning persons not to touch or switch on equipment under repair",
+    "Locking main switch in off position while men work on installation",
+    "Placing ladder at safe angle on firm ground and not overreaching sideways",
+    "Bending knees and keeping back straight while lifting heavy material"
+   ],
+   "hi": [
+    "बोर्ड, जो मरम्मताधीन उपकरण छूने या चालू न करने की चेतावनी देता है",
+    "स्थापना पर कार्य के दौरान मुख्य स्विच बंद स्थिति में ताला लगाना",
+    "सीढ़ी दृढ़ भूमि पर सुरक्षित कोण रखना व बगल अधिक न झुकना",
+    "भारी पदार्थ उठाते समय घुटने मोड़ना व पीठ सीधी रखना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Locking of main switch: Locking main switch in off position while men work on installation. The other options describe Danger board, Ladder safety, Manual handling of loads, which are different Safety concepts, so they do not match Locking of main switch.",
+   "hi": "मुख्य स्विच ताला: स्थापना पर कार्य के दौरान मुख्य स्विच बंद स्थिति में ताला लगाना। अन्य विकल्प खतरा बोर्ड, सीढ़ी सुरक्षा, भार हाथ संभाल का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे मुख्य स्विच ताला से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Residual current 30mA refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में अवशिष्ट धारा 30mA निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Moulded Case Circuit Breaker used for higher current protection in distribution",
+    "Connecting system neutral to earth to stabilise voltage and enable protection",
+    "Layers around electrode that improve conductivity and retain moisture",
+    "RCCB sensitivity commonly used for human shock protection in homes"
+   ],
+   "hi": [
+    "वितरण में उच्च धारा सुरक्षा हेतु मोल्डेड केस सर्किट ब्रेकर",
+    "वोल्टेज स्थिर व सुरक्षा सक्षम करने हेतु प्रणाली न्यूट्रल को भूमि से जोड़ना",
+    "इलेक्ट्रोड चारों ओर परतें, जो चालकता सुधारती व नमी रखती हैं",
+    "घरों में मानव झटका सुरक्षा हेतु सामान्य आरसीसीबी संवेदनशीलता"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Residual current 30mA: RCCB sensitivity commonly used for human shock protection in homes. The other options describe MCCB, Neutral earthing, Charcoal and salt in earthing, which are different Earthing & Protection concepts, so they do not match Residual current 30mA.",
+   "hi": "अवशिष्ट धारा 30mA: घरों में मानव झटका सुरक्षा हेतु सामान्य आरसीसीबी संवेदनशीलता। अन्य विकल्प एमसीसीबी, न्यूट्रल अर्थिंग, अर्थिंग में चारकोल व नमक का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे अवशिष्ट धारा 30mA से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of IE rules?",
+   "hi": "आईई नियम का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Indian Electricity Rules governing safety of electrical installations and wiring",
+    "Standard mounting height of switch board about 1.3 metre from floor level",
+    "Fitting that holds the lamp cap and connects it to supply terminals",
+    "Board that splits incoming supply into separate circuits each with its own protection"
+   ],
+   "hi": [
+    "विद्युत स्थापना व वायरिंग सुरक्षा नियंत्रित करने वाले भारतीय विद्युत नियम",
+    "फर्श स्तर से लगभग 1.3 मीटर की स्विच बोर्ड मानक ऊँचाई",
+    "फिटिंग, जो लैंप कैप पकड़ती व आपूर्ति टर्मिनल से जोड़ती है",
+    "बोर्ड, जो आने वाली आपूर्ति को अलग परिपथों में बांटता है, प्रत्येक अपनी सुरक्षा सहित"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "IE rules: Indian Electricity Rules governing safety of electrical installations and wiring. The other options describe Switch board height, Lamp holder, Distribution board, which are different Wiring & Installation concepts, so they do not match IE rules.",
+   "hi": "आईई नियम: विद्युत स्थापना व वायरिंग सुरक्षा नियंत्रित करने वाले भारतीय विद्युत नियम। अन्य विकल्प स्विच बोर्ड ऊँचाई, लैंप होल्डर, डिस्ट्रीब्यूशन बोर्ड का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे आईई नियम से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Discrimination of protection. Which explanation is correct?",
+   "hi": "प्रशिक्षु से सुरक्षा विवेक के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Lead-tin alloy wire of low melting point used as fuse element",
+    "Layers around electrode that improve conductivity and retain moisture",
+    "Rusting of electrode that raises earth resistance over time",
+    "Coordination so only nearest protective device trips during a fault"
+   ],
+   "hi": [
+    "कम गलनांक वाला सीसा-टिन मिश्रधातु तार, जो फ्यूज तत्व होता है",
+    "इलेक्ट्रोड चारों ओर परतें, जो चालकता सुधारती व नमी रखती हैं",
+    "इलेक्ट्रोड जंग, जो समय के साथ अर्थ प्रतिरोध बढ़ाती है",
+    "समन्वय, जिससे दोष में केवल निकटतम सुरक्षा उपकरण ट्रिप करे"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Earthing & Protection. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Earthing & Protection",
+   "en": "Discrimination of protection: Coordination so only nearest protective device trips during a fault. The other options describe Fuse wire material, Charcoal and salt in earthing, Earth electrode corrosion, which are different Earthing & Protection concepts, so they do not match Discrimination of protection.",
+   "hi": "सुरक्षा विवेक: समन्वय, जिससे दोष में केवल निकटतम सुरक्षा उपकरण ट्रिप करे। अन्य विकल्प फ्यूज तार पदार्थ, अर्थिंग में चारकोल व नमक, अर्थ इलेक्ट्रोड संक्षारण का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे सुरक्षा विवेक से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A cable of 45 m is cut into equal pieces of 15 m each. How many pieces are obtained?",
+   "hi": "45 मी केबल 15 मी के समान टुकड़ों में काटी जाती है। कितने टुकड़े मिलते हैं?"
+  },
+  "options": {
+   "en": [
+    "3.75 pieces",
+    "3 pieces",
+    "2.4 pieces",
+    "4.5 pieces"
+   ],
+   "hi": [
+    "3.75 pieces",
+    "3 pieces",
+    "2.4 pieces",
+    "4.5 pieces"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Pieces = 45/15 = 3.",
+   "hi": "टुकड़े = 45/15 = 3।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Laminated core is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान लैमिनेटेड कोर को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Winding on poles that produces main magnetic flux of DC machine",
+    "DC motor whose field winding is connected in parallel with armature, giving near constant speed",
+    "Series motor that runs on both AC and DC supply, used in mixer and drill",
+    "Core made of thin insulated sheets to reduce eddy current loss"
+   ],
+   "hi": [
+    "ध्रुवों पर वाइंडिंग, जो डीसी मशीन का मुख्य चुंबकीय फ्लक्स बनाती है",
+    "डीसी मोटर, जिसकी फील्ड वाइंडिंग आर्मेचर समानांतर जुड़ी लगभग स्थिर गति देती है",
+    "श्रेणी मोटर, जो एसी व डीसी दोनों पर चलती है, मिक्सर व ड्रिल में आती है",
+    "पतली इन्सुलेटेड शीट से बना कोर, जो भंवर धारा हानि घटाता है"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: DC Machines. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machines",
+   "en": "Laminated core: Core made of thin insulated sheets to reduce eddy current loss. The other options describe Field winding, Shunt motor, Universal motor, which are different DC Machines concepts, so they do not match Laminated core.",
+   "hi": "लैमिनेटेड कोर: पतली इन्सुलेटेड शीट से बना कोर, जो भंवर धारा हानि घटाता है। अन्य विकल्प फील्ड वाइंडिंग, शंट मोटर, यूनिवर्सल मोटर का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे लैमिनेटेड कोर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A transformer has 2000 primary turns and 500 secondary turns. If primary voltage is 440 V, what is secondary voltage?",
+   "hi": "ट्रांसफॉर्मर में 2000 प्राथमिक व 500 द्वितीयक फेरे हैं। प्राथमिक वोल्टेज 440 V हो तो द्वितीयक वोल्टेज कितना है?"
+  },
+  "options": {
+   "en": [
+    "137.5 V",
+    "110 V",
+    "88 V",
+    "165 V"
+   ],
+   "hi": [
+    "137.5 V",
+    "110 V",
+    "88 V",
+    "165 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Transformers. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformers",
+   "en": "V2/V1 = N2/N1, so V2 = 440 × 500/2000 = 110 V.",
+   "hi": "V2/V1 = N2/N1, अतः V2 = 440 × 500/2000 = 110 V।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Manual handling of loads refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में भार हाथ संभाल निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Bending knees and keeping back straight while lifting heavy material",
+    "Insulated handles on pliers and screwdrivers protecting against shock",
+    "CO2 or dry powder extinguisher used on electrical fire, never water",
+    "Method to restore breathing of shock victim after separating from supply"
+   ],
+   "hi": [
+    "भारी पदार्थ उठाते समय घुटने मोड़ना व पीठ सीधी रखना",
+    "प्लास व पेचकस पर इन्सुलेटेड हैंडल, जो झटके से बचाते हैं",
+    "विद्युत आग पर सीओ2 या शुष्क पाउडर अग्निशामक, कभी पानी नहीं",
+    "आपूर्ति से अलग करने बाद झटका पीड़ित की श्वास बहाल करने की विधि"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Manual handling of loads: Bending knees and keeping back straight while lifting heavy material. The other options describe Tool insulation, Fire extinguisher electrical, Artificial respiration, which are different Safety concepts, so they do not match Manual handling of loads.",
+   "hi": "भार हाथ संभाल: भारी पदार्थ उठाते समय घुटने मोड़ना व पीठ सीधी रखना। अन्य विकल्प औजार इन्सुलेशन, विद्युत अग्निशामक, कृत्रिम श्वसन का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे भार हाथ संभाल से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Soldering of joints?",
+   "hi": "जोड़ों की सोल्डरिंग का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Rectangular metal or PVC channel with removable cover for running cables",
+    "Socket rated 16 ampere used for heavy loads like geyser and air conditioner",
+    "Circuit using push button, bell and transformer or battery for calling",
+    "Making electrical joint permanent and low resistance by molten solder"
+   ],
+   "hi": [
+    "हटाने योग्य ढक्कन वाला आयताकार धातु या पीवीसी चैनल, जिसमें केबल चलते हैं",
+    "16 एम्पीयर रेटेड सॉकेट, जो गीज़र व एयर कंडीशनर जैसे भारी भार हेतु होता है",
+    "पुश बटन, घंटी व ट्रांसफॉर्मर या बैटरी से बुलाने का परिपथ",
+    "पिघले सोल्डर से विद्युत जोड़ स्थायी व कम प्रतिरोध बनाना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Soldering of joints: Making electrical joint permanent and low resistance by molten solder. The other options describe Trunking, Power socket 16A, Bell circuit, which are different Wiring & Installation concepts, so they do not match Soldering of joints.",
+   "hi": "जोड़ों की सोल्डरिंग: पिघले सोल्डर से विद्युत जोड़ स्थायी व कम प्रतिरोध बनाना। अन्य विकल्प ट्रंकिंग, पावर सॉकेट 16A, घंटी परिपथ का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे जोड़ों की सोल्डरिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A trainee is asked about Safety sign mandatory. Which explanation is correct?",
+   "hi": "प्रशिक्षु से अनिवार्य सुरक्षा चिह्न के बारे में पूछा गया। कौन-सी व्याख्या सही है?"
+  },
+  "options": {
+   "en": [
+    "Board warning persons not to touch or switch on equipment under repair",
+    "Wet skin lowers body resistance making electric shock more severe",
+    "Blue circle sign indicating action that must be followed, like wear helmet",
+    "Locking main switch in off position while men work on installation"
+   ],
+   "hi": [
+    "बोर्ड, जो मरम्मताधीन उपकरण छूने या चालू न करने की चेतावनी देता है",
+    "गीली त्वचा शरीर प्रतिरोध घटाती है, जिससे झटका अधिक गंभीर होता है",
+    "नीला वृत्त चिह्न, जो पालन किया जाने वाला कार्य दर्शाता है, जैसे हेलमेट पहनें",
+    "स्थापना पर कार्य के दौरान मुख्य स्विच बंद स्थिति में ताला लगाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Safety sign mandatory: Blue circle sign indicating action that must be followed, like wear helmet. The other options describe Danger board, Wet hand hazard, Locking of main switch, which are different Safety concepts, so they do not match Safety sign mandatory.",
+   "hi": "अनिवार्य सुरक्षा चिह्न: नीला वृत्त चिह्न, जो पालन किया जाने वाला कार्य दर्शाता है, जैसे हेलमेट पहनें। अन्य विकल्प खतरा बोर्ड, गीले हाथ का खतरा, मुख्य स्विच ताला का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे अनिवार्य सुरक्षा चिह्न से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Resistors of 15 Ω each, 4 in number, are joined end to end. What is their total resistance?",
+   "hi": "15 Ω के 4 प्रतिरोधक सिरे से सिरा जुड़े हैं। उनका कुल प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "60 Ω",
+    "75 Ω",
+    "48 Ω",
+    "90 Ω"
+   ],
+   "hi": [
+    "60 Ω",
+    "75 Ω",
+    "48 Ω",
+    "90 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "In series R = 4 × 15 = 60 Ω.",
+   "hi": "श्रेणी में R = 4 × 15 = 60 Ω।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "During trade work, Secondary cell is best understood as:",
+   "hi": "ट्रेड कार्य के दौरान द्वितीयक सेल को सर्वोत्तम कैसे समझा जाता है:"
+  },
+  "options": {
+   "en": [
+    "50 hertz, the standard supply frequency in India",
+    "Connection where phase windings join end to end forming a closed triangle",
+    "Property by which a magnet attracts iron and sets up a magnetic field",
+    "Cell that can be recharged repeatedly, like lead acid cell"
+   ],
+   "hi": [
+    "50 हर्ट्ज़, भारत में मानक आपूर्ति आवृत्ति",
+    "कनेक्शन, जिसमें फेज़ वाइंडिंग सिरे से सिरा जुड़कर बंद त्रिभुज बनाती हैं",
+    "गुण, जिससे चुंबक लोहे को आकर्षित करता व चुंबकीय क्षेत्र बनाता है",
+    "सेल, जो बार-बार पुनः आवेशित होता है, जैसे लीड एसिड सेल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "Secondary cell: Cell that can be recharged repeatedly, like lead acid cell. The other options describe AC frequency India, Three phase delta connection, Magnetism, which are different Basic Electricity concepts, so they do not match Secondary cell.",
+   "hi": "द्वितीयक सेल: सेल, जो बार-बार पुनः आवेशित होता है, जैसे लीड एसिड सेल। अन्य विकल्प भारत में एसी आवृत्ति, तीन फेज़ डेल्टा कनेक्शन, चुंबकत्व का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे द्वितीयक सेल से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "If 7 switches cost ₹280, what is the cost of 3 switches at the same rate?",
+   "hi": "यदि 7 स्विच की कीमत ₹280 है, तो उसी दर पर 3 स्विच की कीमत कितनी है?"
+  },
+  "options": {
+   "en": [
+    "150 ₹",
+    "120 ₹",
+    "96 ₹",
+    "180 ₹"
+   ],
+   "hi": [
+    "150 ₹",
+    "120 ₹",
+    "96 ₹",
+    "180 ₹"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "One switch costs ₹40, so 3 switches cost 3 × 40 = ₹120.",
+   "hi": "एक स्विच ₹40 का है, अतः 3 स्विच = 3 × 40 = ₹120।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "In workshop practice, Crimping refers to which of the following?",
+   "hi": "वर्कशॉप अभ्यास में क्रिम्पिंग निम्न में से किसे कहते हैं?"
+  },
+  "options": {
+   "en": [
+    "Joining a lug to cable by compressing it with a crimping tool",
+    "Wiring where PVC conduit is buried in wall plaster for neat appearance and protection",
+    "Switch pair arrangement that controls one lamp from two different places",
+    "Wiring where VIR or PVC wires are fixed on wooden battens with clips"
+   ],
+   "hi": [
+    "क्रिम्पिंग औजार से दबाकर लग को केबल से जोड़ना",
+    "वायरिंग, जिसमें सुंदरता व सुरक्षा हेतु पीवीसी कंड्यूट दीवार प्लास्टर में छिपाया जाता है",
+    "स्विच जोड़ी व्यवस्था, जो एक लैंप दो भिन्न स्थानों से नियंत्रित करती है",
+    "वायरिंग, जिसमें वीआईआर या पीवीसी तार लकड़ी बैटन पर क्लिप से लगाए जाते हैं"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "Crimping: Joining a lug to cable by compressing it with a crimping tool. The other options describe Concealed conduit wiring, Two way switch, Batten wiring, which are different Wiring & Installation concepts, so they do not match Crimping.",
+   "hi": "क्रिम्पिंग: क्रिम्पिंग औजार से दबाकर लग को केबल से जोड़ना। अन्य विकल्प छिपी कंड्यूट वायरिंग, टू वे स्विच, बैटन वायरिंग का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे क्रिम्पिंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "What is the correct meaning of Sectional view drawing?",
+   "hi": "सेक्शनल दृश्य ड्रॉइंग का सही अर्थ क्या है?"
+  },
+  "options": {
+   "en": [
+    "Box giving drawing title, number, scale and name of firm",
+    "Pictorial drawing with axes at 120 degrees showing three faces",
+    "View after imaginary cutting plane showing internal construction",
+    "Diagram showing working principle using symbols without actual wire routes"
+   ],
+   "hi": [
+    "ड्रॉइंग शीर्षक, संख्या, स्केल व फर्म नाम देने वाला बॉक्स",
+    "120 डिग्री अक्षों वाली चित्रात्मक ड्रॉइंग, जो तीन फलक दिखाती है",
+    "काल्पनिक काट तल बाद का दृश्य, जो आंतरिक निर्माण दिखाता है",
+    "वास्तविक तार मार्ग बिना प्रतीकों से कार्य सिद्धांत दर्शाने का आरेख"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Sectional view drawing: View after imaginary cutting plane showing internal construction. The other options describe Title block drawing, Isometric drawing, Schematic diagram, which are different Engineering Drawing concepts, so they do not match Sectional view drawing.",
+   "hi": "सेक्शनल दृश्य ड्रॉइंग: काल्पनिक काट तल बाद का दृश्य, जो आंतरिक निर्माण दिखाता है। अन्य विकल्प ड्रॉइंग टाइटल ब्लॉक, आइसोमेट्रिक ड्रॉइंग, स्कीमैटिक आरेख का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे सेक्शनल दृश्य ड्रॉइंग से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Resistors of 10 Ω each, 3 in number, are joined end to end. What is their total resistance?",
+   "hi": "10 Ω के 3 प्रतिरोधक सिरे से सिरा जुड़े हैं। उनका कुल प्रतिरोध कितना है?"
+  },
+  "options": {
+   "en": [
+    "37.5 Ω",
+    "30 Ω",
+    "24 Ω",
+    "45 Ω"
+   ],
+   "hi": [
+    "37.5 Ω",
+    "30 Ω",
+    "24 Ω",
+    "45 Ω"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electricity. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electricity",
+   "en": "In series R = 3 × 10 = 30 Ω.",
+   "hi": "श्रेणी में R = 3 × 10 = 30 Ω।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "Which of the following best defines LED driver?",
+   "hi": "निम्न में से एलईडी ड्राइवर की सर्वोत्तम परिभाषा कौन-सी है?"
+  },
+  "options": {
+   "en": [
+    "Electronic unit that converts AC supply to regulated DC for LED lamp",
+    "Standard mounting height of switch board about 1.3 metre from floor level",
+    "Device that controls ceiling fan speed by reducing voltage to motor",
+    "Metal sleeve crimped on stranded wire end to give firm terminal connection"
+   ],
+   "hi": [
+    "एसी आपूर्ति को एलईडी लैंप हेतु नियंत्रित डीसी में बदलने की इलेक्ट्रॉनिक इकाई",
+    "फर्श स्तर से लगभग 1.3 मीटर की स्विच बोर्ड मानक ऊँचाई",
+    "मोटर वोल्टेज घटाकर छत पंखा गति नियंत्रित करने का उपकरण",
+    "स्ट्रैंडेड तार सिरे पर क्रिम्प धातु आस्तीन, जो दृढ़ टर्मिनल कनेक्शन देती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Wiring & Installation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Wiring & Installation",
+   "en": "LED driver: Electronic unit that converts AC supply to regulated DC for LED lamp. The other options describe Switch board height, Fan regulator, Ferrule, which are different Wiring & Installation concepts, so they do not match LED driver.",
+   "hi": "एलईडी ड्राइवर: एसी आपूर्ति को एलईडी लैंप हेतु नियंत्रित डीसी में बदलने की इलेक्ट्रॉनिक इकाई। अन्य विकल्प स्विच बोर्ड ऊँचाई, पंखा रेगुलेटर, फेरूल का वर्णन करते हैं, जो भिन्न अवधारणाएँ हैं, इसलिए वे एलईडी ड्राइवर से मेल नहीं खाते।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Wireman",
+  "subject": "Wireman",
+  "topic": "Wireman Trade • ALP CBT-2 Part B Mock Test 03",
+  "question": {
+   "en": "A 3 kW heater runs for 4 hours. How many units of energy does it consume?",
+   "hi": "3 kW हीटर 4 घंटे चलता है। वह कितनी यूनिट ऊर्जा खपत करता है?"
+  },
+  "options": {
+   "en": [
+    "12 kWh",
+    "15 kWh",
+    "9.6 kWh",
+    "18 kWh"
+   ],
+   "hi": [
+    "12 kWh",
+    "15 kWh",
+    "9.6 kWh",
+    "18 kWh"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Measuring Instruments & Motor Control. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measuring Instruments & Motor Control",
+   "en": "Energy = power × time = 3 × 4 = 12 kWh.",
+   "hi": "ऊर्जा = शक्ति × समय = 3 × 4 = 12 kWh।"
+  }
+ }
+]

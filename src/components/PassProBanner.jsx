@@ -68,7 +68,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
         </span>
         <p className="flex-1 min-w-0 text-[14.5px] font-bold text-white leading-snug">
           1 Yr + 6M FREE · Pass Pro <span className="text-slate-400 line-through font-semibold">₹350</span> <span className="whitespace-nowrap text-[#FB923C]">Pay ₹49</span>
-          <span className="block text-[12px] font-medium text-slate-300">18 Months unlimited access + ₹40 Signup &amp; ₹40/Refer. No auto-debit.</span>
+          <span className="block text-[12px] font-medium text-slate-300">18 Months unlimited access + ₹40 Signup Bonus &amp; free 3-month Pass when a friend buys Pass Pro. No auto-debit.</span>
         </p>
         <button type="button" onClick={open} className="shrink-0 min-h-[42px] px-5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13.5px] font-bold cursor-pointer touch-manipulation">
           Unlock Pass Pro
@@ -113,7 +113,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
               </li>
             ))}
           </ul>
-          <p className="mt-3.5 text-[12.5px] text-white/70">Limited New Year Offer: 18 Months (547 Days) + ₹40 Signup &amp; ₹40/Refer (Max 5). No auto-debit.</p>
+          <p className="mt-3.5 text-[12.5px] text-white/70">Limited New Year Offer: 18 Months (547 Days) + ₹40 Signup Bonus &amp; free 3-month Pass per friend who buys. No auto-debit.</p>
         </div>
         <button type="button" onClick={open} className="mt-6 lg:mt-0 w-full lg:w-auto shrink-0 min-h-[52px] px-8 rounded-lg bg-white text-[#102A43] text-[15.5px] font-bold inline-flex items-center justify-center gap-2 cursor-pointer hover:bg-[#FFF3EC] transition-colors touch-manipulation">
           Unlock Pass Pro <ArrowRight className="w-4 h-4" aria-hidden="true" />

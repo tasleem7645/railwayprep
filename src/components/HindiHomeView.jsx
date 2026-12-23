@@ -158,7 +158,7 @@ export default function HindiHomeView({ onNavigateTab }) {
             </li>
             <li>
               <a href="/pricing" onClick={nav('pricing')} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#1D6FB8] hover:underline break-words">
-                Pass Pro (1 Yr + 6M Free) — Pay ₹49 (base ₹99, ₹350 की जगह), ₹40 Signup + ₹40/Refer <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                Pass Pro (1 Yr + 6M Free) — Pay ₹49 (base ₹99, ₹350 की जगह), ₹40 Signup + free 3-month Pass per friend who buys <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </li>
           </ul>

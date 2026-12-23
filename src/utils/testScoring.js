@@ -3,6 +3,17 @@
 // `session` (1 = qualifying, no negative; 2 = merit, -1). Headline/stored
 // score for a full MTS paper is the Session-II merit score out of 150,
 // because SSC merit/cutoff is decided on Session-II only.
+// RRB negative marking is exactly 1/3 mark per wrong answer. Catalog data
+// stores it rounded as 0.33 (3,197 tests); display may keep showing 0.33,
+// but every score calculation must use the exact fraction, otherwise
+// 3 wrong answers deduct 0.99 instead of 1.00 and scores drift by up to
+// ~0.1 mark on a full paper. Snap the stored rounded values back.
+export function exactNegativeMarks(value, fallback = 1 / 3) {
+  const n = Number(value ?? fallback);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.abs(n - 1 / 3) < 0.01 ? 1 / 3 : n;
+}
+
 export function computeTestScore(test, answers = {}) {
   const questions = test?.questions || [];
   const pos = test?.positiveMarks ?? 1;
@@ -15,7 +26,7 @@ export function computeTestScore(test, answers = {}) {
     let correct = 0; let wrong = 0; let unattempted = 0; let negativeDeducted = 0;
     questions.forEach((q) => {
       const bucket = byGroup[q.scoringGroup] || null;
-      const neg = bucket ? (bucket.negativeMarks ?? test?.negativeMarks ?? 1) : (test?.negativeMarks ?? 1);
+      const neg = exactNegativeMarks(bucket ? (bucket.negativeMarks ?? test?.negativeMarks ?? 1) : (test?.negativeMarks ?? 1), 1);
       const userAns = answers[q.id];
       if (userAns === undefined) { unattempted += 1; if (bucket) bucket.unattempted += 1; }
       else if (userAns === q.correctIndex) { correct += 1; if (bucket) { bucket.correct += 1; bucket.score += pos; } }
@@ -45,7 +56,7 @@ export function computeTestScore(test, answers = {}) {
     sessions.forEach((s) => {
       bySession[s.key] = {
         key: s.key, label: s.label, maxMarks: s.maxMarks,
-        negativeMarks: s.negativeMarks ?? 0,
+        negativeMarks: exactNegativeMarks(s.negativeMarks ?? 0, 0),
         correct: 0, wrong: 0, unattempted: 0, score: 0, negativeDeducted: 0,
       };
     });
@@ -54,7 +65,7 @@ export function computeTestScore(test, answers = {}) {
     const userAns = answers[q.id];
     const sessKey = q.session === 1 ? 'I' : q.session === 2 ? 'II' : null;
     const bucket = sessKey ? bySession[sessKey] : null;
-    const neg = bucket ? bucket.negativeMarks : (test?.negativeMarks ?? 0.33);
+    const neg = bucket ? bucket.negativeMarks : exactNegativeMarks(test?.negativeMarks);
     if (userAns === undefined) {
       unattempted += 1;
       if (bucket) bucket.unattempted += 1;

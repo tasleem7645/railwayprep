@@ -1089,14 +1089,14 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
         <p>Shift 1 full papers open without login; Shifts 2 &amp; 3 free with account login; full NCERT Class 9 &amp; 10 science text notes and daily quizzes.</p>
         <h2>Pass Pro — Base ₹${meta.passProPrice}, Pay ₹49 / 18 Months (${meta.passProValidityDays} Days)</h2>
         <p>Pass Pro: Pay ₹49 / 18 Months (base ₹${meta.passProPrice}) with your ₹40 Study Wallet + ₹10 auto gift applied. Instant digital access to ${TEST_COUNT_LABEL} bilingual RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT, Delhi Police Head Constable &amp; Driver CBT mock tests, 15 ITI trade tests, 21,483+ solved PYQs, 26 interactive NCERT Pro labs, unlimited A4 solved PDFs, CBAT practice included free, and 100% ad-free study mode. One-time payment, no auto-debit. <a href="/pass-pro">Get Pass Pro</a>.</p>
-        <h2>Free Referral Unlock — ₹0 (90 Days)</h2>
-        <p>Invite 4 verified friends during launch campaign (first 500 aspirants) for a 90-day Pass Pro pass.</p>
+        <h2>Referral Credit — Free 3-Month Pass</h2>
+        <p>When a friend buys Pass Pro for ₹49 or more through your referral link, you earn a ₹40 referral credit — redeem it for a free 3-month Pass. No limit. Referral Pass shows ads; only paid Pass Pro is ad-free.</p>
         <h2>Transparent Plan Comparison</h2>
         ${renderHtmlTable(
           ['Plan Tier', 'Price (INR)', 'Access Included', 'Ad Experience'],
           [
             ['Free Starter', '₹0', 'Shift 1 mocks (no login), Shifts 2–3 (login), NCERT text notes &amp; tools', 'Standard / Limited Ads'],
-            ['Referral Pass', '₹0 (4 Invites)', '90-day full test series &amp; Pro NCERT labs unlock', 'Standard / Limited Ads'],
+            ['Referral Pass', '₹0 (₹40 credit)', '3-month full test series &amp; Pro NCERT labs unlock per friend who buys Pass Pro', 'Standard / Limited Ads'],
             ['Pass Pro', `Pay ₹49 / 18 Months (base ₹${meta.passProPrice})`, `${TEST_COUNT_LABEL} RRB + SSC GD, MTS, CGL, CHSL, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical &amp; Mechanical, SI Delhi Police &amp; CAPF, JHT, Delhi Police Head Constable &amp; Driver mocks, 21,483+ PYQs, 15 ITI trades, CBAT practice &amp; A4 PDFs`, '100% Ad-Free'],
             ['Maha Pack VIP', '₹149 / 18 Months', 'Separate VIP pack (not included in Pass Pro): unlimited AI Trick Tutor + crash PDFs', '100% Ad-Free'],
           ]
@@ -2330,7 +2330,7 @@ function buildStaticBodyHtml(route, policies, meta, extra = {}) {
             <li><a href="/notes" style="color:#5eead4;">26 NCERT Class 9–10 Visual Science Chapter Notes</a> &amp; <a href="/super-coaching" style="color:#5eead4;">Maths Mastery Studio</a></li>
             <li><a href="/tools" style="color:#5eead4;">Free RRB &amp; SSC Answer Key Checkers, Calculators &amp; Tools (grouped board-wise)</a></li>
             <li><a href="/rrb" style="color:#5eead4;">All 21 Official RRB Zone Portals, Live Notices &amp; Safe Cutoffs</a></li>
-            <li><a href="/pass-pro" style="color:#5eead4;">Pass Pro Plan (Pay ₹49 / 18 Months, base ₹${meta.passProPrice})</a> or Free 4-Referral Unlock</li>
+            <li><a href="/pass-pro" style="color:#5eead4;">Pass Pro Plan (Pay ₹49 / 18 Months, base ₹${meta.passProPrice})</a> or earn a free 3-month Pass when a friend buys Pass Pro</li>
             <li><a href="https://t.me/RailwayPrep_Official" rel="noopener noreferrer" style="color:#5eead4;">Daily quiz, GK capsule &amp; exam alerts on Telegram (@RailwayPrep_Official)</a> · <a href="/daily-quiz" style="color:#5eead4;">Today's Daily Quiz</a></li>
           </ul>
         </section>

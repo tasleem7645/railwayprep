@@ -1687,7 +1687,7 @@ export default function AnswerKeyCheckerPanel({
                   </label>
                   <input
                     type="number"
-                    step="0.33"
+                    step="0.01"
                     min="0"
                     max={selectedStage?.maxMarks || activePresetObj.maxMarks}
                     value={manualScoreInput}
@@ -3964,7 +3964,7 @@ export default function AnswerKeyCheckerPanel({
               Boost Your CBT-2 Rank with 8,300+ Mock Tests &amp; 21,483+ Solved PYQs
             </h3>
             <p className="text-xs sm:text-sm text-slate-300">
-              Full-length TCS iON / Digialm interface mocks, shift-wise PYQ practice, and ₹40 Signup + ₹40/Refer bonus.
+              Full-length TCS iON / Digialm interface mocks, shift-wise PYQ practice, and ₹40 Signup Bonus + free 3-month Pass when a friend buys Pass Pro.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
