@@ -197,6 +197,7 @@ const AspirantToolsHub = lazyWithRetry(() => import('./components/AspirantToolsH
 const MistakeNotebookModal = lazyWithRetry(() => import('./components/MistakeNotebookModal'), lazy);
 const AuthModal = lazyWithRetry(() => import('./components/AuthModal'), lazy);
 const UserDashboardModal = lazyWithRetry(() => import('./components/UserDashboardModal'), lazy);
+const SignupOfferScreen = lazyWithRetry(() => import('./components/SignupOfferScreen'), lazy);
 const LegalModal = lazyWithRetry(() => import('./components/LegalModal'), lazy);
 const LegalCompliancePage = lazyWithRetry(() => import('./components/LegalCompliancePage'), lazy);
 const SupportHubView = lazyWithRetry(() => import('./components/SupportHubView'), lazy);
@@ -1059,6 +1060,7 @@ export default function App() {
     isPasswordRecoveryArrival() ? 'reset' : 'login'
   );
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [signupOfferOpen, setSignupOfferOpen] = useState(false);
   const [hasPassPro, setHasPassPro] = useState(false);
   const [authResolved, setAuthResolved] = useState(() => !hasStoredSupabaseAuth());
   const [campaignStatus, setCampaignStatus] = useState({ max_seats: 500, seats_claimed: 0, seats_left: 500, is_active: true });
@@ -1221,6 +1223,18 @@ export default function App() {
       setAuthModalMessage('');
       setAuthModalInitialMode('login');
       if (consumePassProIntent()) return;
+      // First-time signup: one-time congratulations offer screen. The
+      // per-user flag is set the moment it shows, so a later login (or a
+      // refresh) never shows it again. Old accounts never see it.
+      if (reason === 'signup' && newSession?.user?.id) {
+        const flagKey = `rp_signup_offer_shown_${newSession.user.id}`;
+        try {
+          if (!localStorage.getItem(flagKey)) {
+            localStorage.setItem(flagKey, '1');
+            setSignupOfferOpen(true);
+          }
+        } catch (e) { setSignupOfferOpen(true); }
+      }
       if (fromAuthPage) {
         setActiveTab('home', '', { replace: true });
         if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1238,6 +1252,33 @@ export default function App() {
     if (readPassProIntent()) consumePassProIntent();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.user?.id]);
+
+  // Google signup can return via full-page redirect (no AuthModal meta):
+  // a brand-new account (created minutes ago) that has not seen the
+  // congratulations offer yet gets it once. Old accounts never match.
+  useEffect(() => {
+    const u = session?.user;
+    if (!u?.id || signupOfferOpen || hasPassPro) return;
+    const created = Date.parse(u.created_at || '');
+    if (!created || Date.now() - created > 15 * 60 * 1000) return;
+    if (readPassProIntent()) return;
+    const flagKey = `rp_signup_offer_shown_${u.id}`;
+    try {
+      if (localStorage.getItem(flagKey)) return;
+      localStorage.setItem(flagKey, '1');
+    } catch (e) {}
+    setSignupOfferOpen(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id]);
+
+  // Owner preview of the signup offer screen: /?offer=preview
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get('offer') === 'preview') {
+        setSignupOfferOpen(true);
+      }
+    } catch (e) {}
+  }, []);
 
   // Password-recovery arrival lands on the /login page in reset mode.
   useEffect(() => {
@@ -2588,7 +2629,7 @@ export default function App() {
   // One-promo rule: the PremiumNoticeBoard has priority on landing pages;
   // the free TestSeriesPromo must not stack below it before the content.
   const promoSuppressed = Boolean(
-    activeTest || isPassProOpen || isAuthModalOpen || loadingTestId || testResult || activeTab === 'pricing'
+    activeTest || isPassProOpen || isAuthModalOpen || signupOfferOpen || loadingTestId || testResult || activeTab === 'pricing'
   );
   const noticeBoardVisible = isPremiumNoticeBoardVisible(activeTab, promoSuppressed);
   const noticeBoardBelow = shouldPlaceNoticeBoardBelowContent(activeTab);
@@ -3690,6 +3731,14 @@ export default function App() {
         </div>
       )}
     </div>
+      {signupOfferOpen && (
+        <Suspense fallback={null}>
+          <SignupOfferScreen
+            onClaim={() => { setSignupOfferOpen(false); openPassProModal('paid', 'pass_pro_annual'); }}
+            onLater={() => { setSignupOfferOpen(false); setActiveTab('home', ''); setIsDashboardOpen(true); }}
+          />
+        </Suspense>
+      )}
     </ErrorBoundary>
   );
 }
