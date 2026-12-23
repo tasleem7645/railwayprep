@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
+import { useHistoryLayer } from '../utils/historyLayers';
 import { SUPER_COACHING_DATA } from '../data/superCoachingData';
 import {
   NCERT_CLASSES,
@@ -56,9 +57,20 @@ export default function SuperCoachingView({
   onNcertChapterChange = null,
   onNavigateTab = null,
 }) {
-  const [hubMode, setHubMode] = useState(() =>
-    String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home'
-  ); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important' | 'pdfs'
+  const [hubMode, setHubMode] = useState(() => {
+    try {
+      const hub = new URLSearchParams(window.location.search).get('hub');
+      if (['home','all','maths','ncert','shortcuts','important','pdfs'].includes(hub)) return hub;
+    } catch {}
+    return String(initialHubMode || '').startsWith('shortcuts') ? 'shortcuts' : initialHubMode || 'home';
+  }); // 'home' | 'all' | 'maths' | 'ncert' | 'shortcuts' | 'important' | 'pdfs'
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (hubMode === 'home') url.searchParams.delete('hub'); else url.searchParams.set('hub', hubMode);
+      window.history.replaceState(window.history.state, '', url);
+    } catch {}
+  }, [hubMode]);
   const [selectedClass, setSelectedClass] = useState('all'); // 'all' | 'class9' | 'class10'
   const [subjectFilter, setSubjectFilter] = useState('all'); // 'all' | 'biology' | 'physics' | 'chemistry'
   const [mathsTrackFilter, setMathsTrackFilter] = useState('all');
@@ -100,6 +112,12 @@ export default function SuperCoachingView({
   // Shortcut notes: tiles first; clicking a tile opens that note's reader
   // with a back bar. Direct Reasoning / GK deep links open the reader.
   const [noteReaderOpen, setNoteReaderOpen] = useState(() => String(initialHubMode || '').startsWith('shortcuts'));
+  // Maths chapter + shortcut reader are history layers: back returns to
+  // the chapter list instead of leaving Notes entirely.
+  const lastMathsRef = useRef(null);
+  useEffect(() => { if (activeMathsData) lastMathsRef.current = activeMathsData; }, [activeMathsData]);
+  useHistoryLayer(Boolean(activeMathsData), () => setActiveMathsData(null), () => { if (lastMathsRef.current) setActiveMathsData(lastMathsRef.current); });
+  useHistoryLayer(noteReaderOpen, () => setNoteReaderOpen(false), () => setNoteReaderOpen(true));
   const [copiedAll, setCopiedAll] = useState(false);
 
   const isPdfUnlocked = hasPassPro;

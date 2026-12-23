@@ -138,9 +138,21 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 301);
   }
 
-  const response = await context.next();
+  let response = await context.next();
   if (response.status === 101) {
     return response;
+  }
+
+  // Admin/dashboard are SPA-only routes (no prerendered file): a refresh or
+  // deep link must serve the app shell instead of 404.
+  const reqPath = url.pathname.toLowerCase();
+  if (
+    response.status === 404 &&
+    (reqPath === '/admin' || reqPath.startsWith('/admin/') || reqPath === '/dashboard') &&
+    context.env && context.env.ASSETS
+  ) {
+    const shell = await context.env.ASSETS.fetch(new URL('/index.html', url.origin));
+    if (shell.status === 200) response = shell;
   }
 
   const headers = new Headers(response.headers);

@@ -1255,16 +1255,24 @@ export default function AnswerKeyCheckerPanel({
       setActiveService(service);
       setPendingScroll(target);
     }
-    try { window.history.replaceState(null, '', `#${service}`); } catch { /* ignore */ }
+    try { if (window.location.hash !== `#${service}`) window.history.pushState(window.history.state, '', `#${service}`); } catch { /* ignore */ }
     if (!target) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* ignore */ } }
   };
   const backToServices = () => {
-    setActiveService('check');
     setPendingScroll(null);
     setQGridSliderOpen(false);
-    try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch { /* ignore */ }
+    if (window.location.hash) { window.history.back(); return; }
+    setActiveService('check');
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* ignore */ }
   };
+  useEffect(() => {
+    const onPop = () => {
+      const svc = window.location.hash.replace('#', '');
+      setActiveService(['check','toppers','category','objection','friend'].includes(svc) ? svc : 'check');
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
   const jumpToAuditQuestion = (q) => {
     const rowKey = `${q.qNo}-${q.id}`;
     setResultTab('questions');

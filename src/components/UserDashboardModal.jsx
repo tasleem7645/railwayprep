@@ -134,7 +134,22 @@ export default function UserDashboardModal({
   const streakInfo = studyStreak || getStudyStreak();
   const contributorPanel = useMyContributorPanel(user?.id || profile?.id);
   const isAdmin = isUserAdmin(user);
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'analytics' | 'history' | 'wallet' | 'settings' | 'admin'
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      const t = new URLSearchParams(window.location.search).get('tab');
+      return ['overview', 'analytics', 'history', 'wallet', 'settings', 'admin'].includes(t) ? t : 'overview';
+    } catch { return 'overview'; }
+  }); // 'overview' | 'analytics' | 'history' | 'wallet' | 'settings' | 'admin'
+  // Tab in the URL (replace, never push) so refresh/deep-link reopen the
+  // same tab without filling back history with tab presses.
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (activeTab === 'overview') url.searchParams.delete('tab');
+      else url.searchParams.set('tab', activeTab);
+      window.history.replaceState(window.history.state, '', url);
+    } catch {}
+  }, [activeTab]);
   const [nestedProfileField, setNestedProfileField] = useState(null);
   const [dashDark, setDashDark] = useState(() => getStoredTheme() === 'dark');
   const bodyRef = React.useRef(null);

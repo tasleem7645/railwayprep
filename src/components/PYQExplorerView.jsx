@@ -485,14 +485,14 @@ export default function PYQExplorerView({
 
   // Re-apply deep link if navigation happens while already mounted
   // (e.g. site search selecting a topic page CTA).
+  const pyqPopRef = useRef(false);
   useEffect(() => {
     const onPop = () => {
+      pyqPopRef.current = true;
       const dl = readDeepLinkFilter();
-      if (dl) {
-        setSelectedSubject(dl.subject);
-        setSelectedChapter(dl.chapter);
-        setSelectedTopic('All');
-      }
+      setSelectedSubject(dl?.subject || 'All');
+      setSelectedChapter(dl?.chapter || 'All');
+      setSelectedTopic('All');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -515,7 +515,12 @@ export default function PYQExplorerView({
     const qs = sp.toString();
     const next = qs ? `/pyq-explorer?${qs}` : '/pyq-explorer';
     if (`${window.location.pathname}${window.location.search}` !== next) {
-      window.history.replaceState({ tab: 'pyq-explorer' }, '', next);
+      // Push like mock-tests drill-down: back = one step up. A popstate
+      // restore must not push again (that would kill forward).
+      if (pyqPopRef.current) pyqPopRef.current = false;
+      else window.history.pushState({ tab: 'pyq-explorer' }, '', next);
+    } else {
+      pyqPopRef.current = false;
     }
   }, [selectedSubject, selectedChapter]);
 

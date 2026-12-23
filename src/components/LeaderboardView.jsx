@@ -215,11 +215,11 @@ export default function LeaderboardView({
   embedded = false,
 }) {
   const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
-  const [board, setBoard] = useState('railway'); // 'railway' | 'ssc'
+  const [board, setBoard] = useState(() => { try { return new URLSearchParams(window.location.search).get('board') === 'ssc' ? 'ssc' : 'railway'; } catch { return 'railway'; } }); // 'railway' | 'ssc'
   const [sscExam, setSscExam] = useState('all'); // 'all' | 'ssc-gd' | 'ssc-mts' | 'ssc-cgl' | 'ssc-chsl' | 'ssc-dp-constable' | 'ssc-selection-post'
   const isSsc = board === 'ssc';
-  const [scope, setScope] = useState('all-india'); // 'all-india' | 'zone' | 'category' | 'per-test'
-  const [period, setPeriod] = useState('daily');
+  const [scope, setScope] = useState(() => { try { const v = new URLSearchParams(window.location.search).get('scope'); return ['all-india','zone','category','per-test'].includes(v) ? v : 'all-india'; } catch { return 'all-india'; } }); // 'all-india' | 'zone' | 'category' | 'per-test'
+  const [period, setPeriod] = useState(() => { try { const v = new URLSearchParams(window.location.search).get('period'); return ['daily','weekly','monthly','yearly'].includes(v) ? v : 'daily'; } catch { return 'daily'; } });
   const [periodTouched, setPeriodTouched] = useState(false);
   const [rows, setRows] = useState(null); // null = loading
   const [failed, setFailed] = useState(false);
@@ -236,6 +236,21 @@ export default function LeaderboardView({
   const [certModalOpen, setCertModalOpen] = useState(false);
   const [rankStuck, setRankStuck] = useState(false);
   const podiumRef = useRef(null);
+  // Filters in the URL (replace, never push): refresh/share reopen the
+  // same board/scope/period without filling back history.
+  useEffect(() => {
+    if (embedded || window.location.pathname !== '/leaderboard') return;
+    try {
+      const url = new URL(window.location.href);
+      const setOrDelete = (k, v, dflt) => { if (v && v !== dflt) url.searchParams.set(k, v); else url.searchParams.delete(k); };
+      setOrDelete('board', board, 'railway');
+      setOrDelete('scope', scope, 'all-india');
+      setOrDelete('period', period, 'daily');
+      setOrDelete('zone', zoneFilter, 'all');
+      setOrDelete('category', categoryFilter, 'all');
+      window.history.replaceState(window.history.state, '', url);
+    } catch {}
+  }, [embedded, board, scope, period, zoneFilter, categoryFilter]);
 
   // Sync admin-configured flexible reward cycle (Daily / Weekly / Monthly / 1 Year)
   useEffect(() => {
