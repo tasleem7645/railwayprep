@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Basic Electricity",
+  "question": {
+   "en": "A 12 V supply drives current through a 4 Ω resistor in series with an 8 Ω resistor. What is the voltage across the 8 Ω resistor?",
+   "hi": "12 V आपूर्ति 4 Ω और 8 Ω प्रतिरोधकों की श्रेणी से धारा भेजती है। 8 Ω प्रतिरोधक पर वोल्टेज कितना होगा?"
+  },
+  "options": {
+   "en": [
+    "4 V",
+    "8 V",
+    "6 V",
+    "12 V"
+   ],
+   "hi": [
+    "4 V",
+    "8 V",
+    "6 V",
+    "12 V"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Use series current then Ohm's law",
+   "keyConcept": "Basic Electricity",
+   "en": "Total resistance is 12 Ω, current is 1 A, so V=IR=1×8=8 V across the 8 Ω resistor.",
+   "hi": "कुल प्रतिरोध 12 Ω, धारा 1 A है, अतः 8 Ω पर V=IR=1×8=8 V होगा।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Passive Components",
+  "question": {
+   "en": "Three 30 µF capacitors are connected in series. Their equivalent capacitance is:",
+   "hi": "तीन 30 µF संधारित्र श्रेणी में जुड़े हैं। उनकी तुल्य धारिता है:"
+  },
+  "options": {
+   "en": [
+    "30 µF",
+    "15 µF",
+    "90 µF",
+    "10 µF"
+   ],
+   "hi": [
+    "30 µF",
+    "15 µF",
+    "90 µF",
+    "10 µF"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Series capacitance reciprocal rule",
+   "keyConcept": "Passive Components",
+   "en": "For equal series capacitors Ceq=C/3=30/3=10 µF.",
+   "hi": "बराबर श्रेणी संधारित्रों के लिए Ceq=C/3=30/3=10 µF।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Passive Components",
+  "question": {
+   "en": "A resistor marked brown-black-red-gold has nominal value and tolerance:",
+   "hi": "भूरा-काला-लाल-सुनहरा रंग कोड वाला प्रतिरोधक का नाममात्र मान और सहनशीलता है:"
+  },
+  "options": {
+   "en": [
+    "10 kΩ, ±5%",
+    "100 Ω, ±5%",
+    "1 kΩ, ±5%",
+    "1 kΩ, ±10%"
+   ],
+   "hi": [
+    "10 kΩ, ±5%",
+    "100 Ω, ±5%",
+    "1 kΩ, ±5%",
+    "1 kΩ, ±10%"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Decode colour bands in order",
+   "keyConcept": "Passive Components",
+   "en": "Brown=1, black=0, red multiplier ×100 gives 1000 Ω; gold means ±5%.",
+   "hi": "भूरा=1, काला=0, लाल गुणक ×100 से 1000 Ω; सुनहरा ±5% दर्शाता है।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "AC Circuits",
+  "question": {
+   "en": "In a pure inductor connected to AC, current relative to voltage:",
+   "hi": "AC से जुड़े शुद्ध प्रेरक में धारा, वोल्टेज की तुलना में:"
+  },
+  "options": {
+   "en": [
+    "Lags by 90°",
+    "Leads by 90°",
+    "Is in phase",
+    "Lags by 45°"
+   ],
+   "hi": [
+    "90° पीछे रहती है",
+    "90° आगे रहती है",
+    "समान फेज में रहती है",
+    "45° पीछे रहती है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Recall phase in pure L",
+   "keyConcept": "AC Circuits",
+   "en": "Inductive reactance makes current lag the applied voltage by a quarter cycle, 90°.",
+   "hi": "प्रेरणिक प्रतिघात के कारण धारा वोल्टेज से चौथाई चक्र अर्थात 90° पीछे रहती है।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Resonance",
+  "question": {
+   "en": "A series LC circuit has L=100 µH and C=100 pF. Its resonant frequency is approximately:",
+   "hi": "श्रेणी LC परिपथ में L=100 µH और C=100 pF है। अनुनाद आवृत्ति लगभग है:"
+  },
+  "options": {
+   "en": [
+    "15.9 MHz",
+    "1.59 MHz",
+    "503 kHz",
+    "159 kHz"
+   ],
+   "hi": [
+    "15.9 MHz",
+    "1.59 MHz",
+    "503 kHz",
+    "159 kHz"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Apply LC resonance formula",
+   "keyConcept": "Resonance",
+   "en": "f=1/(2π√LC)=1/(2π√(100×10⁻⁶×100×10⁻¹²))≈1.59 MHz.",
+   "hi": "f=1/(2π√LC) से मान लगभग 1.59 MHz आता है।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Transformers",
+  "question": {
+   "en": "A transformer has 1000 primary turns and 100 secondary turns. With 230 V primary, ideal secondary voltage is:",
+   "hi": "ट्रांसफॉर्मर में प्राथमिक 1000 और द्वितीयक 100 वर्त हैं। 230 V प्राथमिक पर आदर्श द्वितीयक वोल्टेज है:"
+  },
+  "options": {
+   "en": [
+    "46 V",
+    "2300 V",
+    "23 V",
+    "115 V"
+   ],
+   "hi": [
+    "46 V",
+    "2300 V",
+    "23 V",
+    "115 V"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Turns ratio relation",
+   "keyConcept": "Transformers",
+   "en": "Vs/Vp=Ns/Np=100/1000=0.1, so Vs=23 V.",
+   "hi": "Vs/Vp=Ns/Np=0.1, अतः Vs=23 V।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Basic Electricity",
+  "question": {
+   "en": "A heater draws 5 A from 230 V for 2 hours. Energy consumed is:",
+   "hi": "हीटर 230 V से 5 A धारा 2 घंटे लेता है। खपत ऊर्जा है:"
+  },
+  "options": {
+   "en": [
+    "1.15 kWh",
+    "4.6 kWh",
+    "0.23 kWh",
+    "2.3 kWh"
+   ],
+   "hi": [
+    "1.15 kWh",
+    "4.6 kWh",
+    "0.23 kWh",
+    "2.3 kWh"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Power then energy",
+   "keyConcept": "Basic Electricity",
+   "en": "Power=230×5=1150 W=1.15 kW; energy=1.15×2=2.3 kWh.",
+   "hi": "शक्ति=230×5=1.15 kW; ऊर्जा=1.15×2=2.3 kWh।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Passive Components",
+  "question": {
+   "en": "An electrolytic capacitor in a DC supply is normally connected with its negative terminal to:",
+   "hi": "DC आपूर्ति में इलेक्ट्रोलिटिक संधारित्र का ऋणात्मक टर्मिनल सामान्यतः जुड़ता है:"
+  },
+  "options": {
+   "en": [
+    "The lower-potential / ground side",
+    "Either side always",
+    "AC input only",
+    "The higher-potential side"
+   ],
+   "hi": [
+    "निम्न विभव / ग्राउंड पक्ष से",
+    "हमेशा किसी भी पक्ष से",
+    "केवल AC इनपुट से",
+    "उच्च विभव पक्ष से"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Observe capacitor polarity",
+   "keyConcept": "Passive Components",
+   "en": "Polarised electrolytic capacitors must keep the marked negative at lower potential to avoid damage.",
+   "hi": "ध्रुवीय इलेक्ट्रोलिटिक संधारित्र की क्षति रोकने हेतु ऋणात्मक चिह्न निम्न विभव पर रखना चाहिए।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Fault Finding",
+  "question": {
+   "en": "A resistor measured in-circuit reads much lower than its marked value mainly because:",
+   "hi": "परिपथ में मापा प्रतिरोधक अपने अंकित मान से बहुत कम पढ़ता है, मुख्यतः क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "Battery voltage is too high",
+    "Other parallel paths lower equivalent resistance",
+    "Multimeter always adds resistance",
+    "Resistor value rises in circuit"
+   ],
+   "hi": [
+    "बैटरी वोल्टेज बहुत अधिक है",
+    "अन्य समानांतर पथ तुल्य प्रतिरोध घटाते हैं",
+    "मल्टीमीटर हमेशा प्रतिरोध जोड़ता है",
+    "परिपथ में प्रतिरोध मान बढ़ता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Consider parallel paths in-circuit",
+   "keyConcept": "Fault Finding",
+   "en": "In-circuit parallel branches provide extra paths, so the meter sees their parallel combination.",
+   "hi": "परिपथ की समानांतर शाखाएँ अतिरिक्त पथ देती हैं, मीटर उनका समानांतर संयोजन देखता है।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "AC Circuits",
+  "question": {
+   "en": "RMS value of a sine wave with 311 V peak is approximately:",
+   "hi": "311 V शिखर वाली ज्यावक्रीय तरंग का RMS मान लगभग है:"
+  },
+  "options": {
+   "en": [
+    "220 V",
+    "311 V",
+    "155 V",
+    "440 V"
+   ],
+   "hi": [
+    "220 V",
+    "311 V",
+    "155 V",
+    "440 V"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Peak to RMS conversion",
+   "keyConcept": "AC Circuits",
+   "en": "Vrms=Vpeak/√2=311/1.414≈220 V.",
+   "hi": "Vrms=Vpeak/√2=311/1.414≈220 V।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Semiconductors",
+  "question": {
+   "en": "In an N-type semiconductor, majority charge carriers are:",
+   "hi": "N-प्रकार अर्धचालक में बहुसंख्यक आवेश वाहक हैं:"
+  },
+  "options": {
+   "en": [
+    "Protons",
+    "Neutrons",
+    "Holes",
+    "Electrons"
+   ],
+   "hi": [
+    "प्रोटॉन",
+    "न्यूट्रॉन",
+    "होल",
+    "इलेक्ट्रॉन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Donor doping effect",
+   "keyConcept": "Semiconductors",
+   "en": "Donor doping supplies extra free electrons, making electrons majority carriers in N-type material.",
+   "hi": "दाता डोपिंग अतिरिक्त मुक्त इलेक्ट्रॉन देती है, इसलिए N-प्रकार में इलेक्ट्रॉन बहुसंख्यक होते हैं।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Diodes",
+  "question": {
+   "en": "A silicon diode in forward conduction typically drops about:",
+   "hi": "अग्र चालन में सिलिकॉन डायोड पर सामान्यतः वोल्टेज पतन होता है:"
+  },
+  "options": {
+   "en": [
+    "5 V",
+    "0.1 V",
+    "0.7 V",
+    "1.5 V"
+   ],
+   "hi": [
+    "5 V",
+    "0.1 V",
+    "0.7 V",
+    "1.5 V"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Silicon barrier potential",
+   "keyConcept": "Diodes",
+   "en": "A forward-biased silicon PN junction needs roughly 0.6–0.7 V barrier potential.",
+   "hi": "अग्र अभिनत सिलिकॉन PN संधि को लगभग 0.6–0.7 V अवरोध विभव चाहिए।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Rectifiers",
+  "question": {
+   "en": "Ripple frequency at output of a full-wave rectifier fed from 50 Hz mains is:",
+   "hi": "50 Hz mains से चलने वाले पूर्ण-तरंग दिष्टकारी के आउटपुट पर रिपल आवृत्ति है:"
+  },
+  "options": {
+   "en": [
+    "50 Hz",
+    "25 Hz",
+    "150 Hz",
+    "100 Hz"
+   ],
+   "hi": [
+    "50 Hz",
+    "25 Hz",
+    "150 Hz",
+    "100 Hz"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Count output pulses per cycle",
+   "keyConcept": "Rectifiers",
+   "en": "Both half-cycles are used, giving two pulses per cycle, so ripple is 2×50=100 Hz.",
+   "hi": "दोनों अर्ध-चक्र उपयोग होते हैं, प्रति चक्र दो स्पंद मिलते हैं, रिपल 100 Hz होगी।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Zener Diode",
+  "question": {
+   "en": "A Zener diode is mainly used in reverse breakdown for:",
+   "hi": "जेनर डायोड मुख्यतः पश्च भंजन में उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Oscillation",
+    "Voltage regulation",
+    "Rectification only",
+    "Amplification"
+   ],
+   "hi": [
+    "दोलन हेतु",
+    "वोल्टेज नियमन हेतु",
+    "केवल दिष्टकरण हेतु",
+    "प्रवर्धन हेतु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Constant breakdown voltage",
+   "keyConcept": "Zener Diode",
+   "en": "In reverse breakdown Zener voltage stays nearly constant over a current range, regulating voltage.",
+   "hi": "पश्च भंजन में जेनर वोल्टेज धारा परास में लगभग स्थिर रहकर वोल्टेज नियमन करता है।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Transistors",
+  "question": {
+   "en": "For a transistor, if IC=4 mA and IB=40 µA, current gain β is:",
+   "hi": "ट्रांजिस्टर में IC=4 mA और IB=40 µA हो तो धारा लब्धि β है:"
+  },
+  "options": {
+   "en": [
+    "100",
+    "1000",
+    "10",
+    "40"
+   ],
+   "hi": [
+    "100",
+    "1000",
+    "10",
+    "40"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Beta ratio calculation",
+   "keyConcept": "Transistors",
+   "en": "Current gain β=IC/IB. Convert 40 µA to 0.04 mA, so β=4/0.04=100.",
+   "hi": "धारा लब्धि β=IC/IB है। 40 µA=0.04 mA, अतः β=4/0.04=100।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Transistors",
+  "question": {
+   "en": "In common-emitter configuration, output is taken from:",
+   "hi": "कॉमन-एमिटर विन्यास में आउटपुट लिया जाता है:"
+  },
+  "options": {
+   "en": [
+    "Base",
+    "Emitter only",
+    "Collector",
+    "Gate"
+   ],
+   "hi": [
+    "बेस से",
+    "केवल एमिटर से",
+    "कलेक्टर से",
+    "गेट से"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "CE terminal roles",
+   "keyConcept": "Transistors",
+   "en": "CE stage inputs at base and takes amplified output at collector with emitter common.",
+   "hi": "CE चरण में इनपुट बेस पर और प्रवर्धित आउटपुट कलेक्टर पर मिलता है, एमिटर कॉमन रहता है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "FET",
+  "question": {
+   "en": "A MOSFET gate terminal ideally draws:",
+   "hi": "MOSFET का गेट टर्मिनल आदर्शतः लेता है:"
+  },
+  "options": {
+   "en": [
+    "Collector current",
+    "Emitter current",
+    "Almost no DC current",
+    "Large base current"
+   ],
+   "hi": [
+    "कलेक्टर धारा",
+    "एमिटर धारा",
+    "लगभग कोई DC धारा नहीं",
+    "बड़ी बेस धारा"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Insulated gate property",
+   "keyConcept": "FET",
+   "en": "Gate is insulated from channel, so DC gate current is negligible and control is by voltage.",
+   "hi": "गेट चैनल से पृथक होता है, DC गेट धारा नगण्य रहती है और नियंत्रण वोल्टेज से होता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "SCR DIAC TRIAC",
+  "question": {
+   "en": "A TRIAC can conduct:",
+   "hi": "TRIAC चालन कर सकता है:"
+  },
+  "options": {
+   "en": [
+    "Only DC",
+    "In both directions when triggered",
+    "Only in forward direction",
+    "Only without gate signal"
+   ],
+   "hi": [
+    "केवल DC में",
+    "ट्रिगर होने पर दोनों दिशाओं में",
+    "केवल अग्र दिशा में",
+    "केवल बिना गेट सिग्नल"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Bidirectional thyristor",
+   "keyConcept": "SCR DIAC TRIAC",
+   "en": "TRIAC is a bidirectional thyristor used for AC power control in both half-cycles.",
+   "hi": "TRIAC द्विदिश थायरिस्टर है जो दोनों अर्ध-चक्रों में AC शक्ति नियंत्रण करता है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "LED Photodevices",
+  "question": {
+   "en": "An LED emits light when it is:",
+   "hi": "LED प्रकाश उत्सर्जित करता है जब वह:"
+  },
+  "options": {
+   "en": [
+    "Reverse biased heavily",
+    "Unbiased",
+    "Connected only to capacitor",
+    "Forward biased"
+   ],
+   "hi": [
+    "अत्यधिक पश्च अभिनत हो",
+    "अभिनत रहित हो",
+    "केवल संधारित्र से जुड़ा हो",
+    "अग्र अभिनत हो"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Recombination emits light",
+   "keyConcept": "LED Photodevices",
+   "en": "Forward current causes electron-hole recombination in LED junction, releasing photons.",
+   "hi": "अग्र धारा से LED संधि में इलेक्ट्रॉन-होल पुनर्संयोजन होकर फोटॉन निकलते हैं।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Fault Finding",
+  "question": {
+   "en": "A diode tested with multimeter shows near-zero resistance in both directions. It is most likely:",
+   "hi": "मल्टीमीटर से डायोड दोनों दिशाओं में लगभग शून्य प्रतिरोध दिखाता है। वह संभवतः है:"
+  },
+  "options": {
+   "en": [
+    "Short-circuited",
+    "Normal",
+    "Zener regulating",
+    "Open"
+   ],
+   "hi": [
+    "लघु-परिपथित",
+    "सामान्य",
+    "जेनर नियमन में",
+    "खुला"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Interpret diode test",
+   "keyConcept": "Fault Finding",
+   "en": "A good diode conducts mainly one way; near-zero both ways indicates internal short.",
+   "hi": "अच्छा डायोड मुख्यतः एक दिशा में चालन करता है; दोनों ओर शून्य प्रतिरोध आंतरिक शॉर्ट दर्शाता है।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Amplifiers",
+  "question": {
+   "en": "An amplifier input is 10 mV and output is 2 V. Voltage gain is:",
+   "hi": "प्रवर्धक इनपुट 10 mV और आउटपुट 2 V है। वोल्टेज लब्धि है:"
+  },
+  "options": {
+   "en": [
+    "0.2",
+    "20",
+    "2000",
+    "200"
+   ],
+   "hi": [
+    "0.2",
+    "20",
+    "2000",
+    "200"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Output by input",
+   "keyConcept": "Amplifiers",
+   "en": "Voltage gain Av=Vout/Vin. Input 10 mV is 0.01 V, so Av=2/0.01=200.",
+   "hi": "वोल्टेज लब्धि Av=Vout/Vin है। 10 mV=0.01 V, अतः Av=2/0.01=200।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Amplifiers",
+  "question": {
+   "en": "Gain expressed as 40 dB corresponds to voltage ratio:",
+   "hi": "40 dB लब्धि का वोल्टेज अनुपात है:"
+  },
+  "options": {
+   "en": [
+    "40",
+    "100",
+    "10",
+    "1000"
+   ],
+   "hi": [
+    "40",
+    "100",
+    "10",
+    "1000"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Decibel voltage formula",
+   "keyConcept": "Amplifiers",
+   "en": "dB=20log(Av); 40 dB gives log Av=2, Av=100.",
+   "hi": "dB=20log(Av); 40 dB पर Av=100।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Amplifiers",
+  "question": {
+   "en": "Class B push-pull amplifier mainly reduces:",
+   "hi": "क्लास B पुश-पुल प्रवर्धक मुख्यतः घटाता है:"
+  },
+  "options": {
+   "en": [
+    "Need for power supply",
+    "Speaker load",
+    "Power dissipation compared with class A",
+    "Input impedance to zero"
+   ],
+   "hi": [
+    "विद्युत आपूर्ति की आवश्यकता",
+    "स्पीकर भार",
+    "क्लास A की तुलना में शक्ति क्षय",
+    "इनपुट प्रतिबाधा शून्य तक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Conduction angle and efficiency",
+   "keyConcept": "Amplifiers",
+   "en": "Class B devices conduct about half cycle each, improving efficiency over class A.",
+   "hi": "क्लास B युक्तियाँ लगभग आधा चक्र चालन करती हैं, दक्षता क्लास A से बेहतर होती है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Oscillators",
+  "question": {
+   "en": "Barkhausen condition for sustained oscillation requires loop gain magnitude:",
+   "hi": "सतत दोलन हेतु बार्कहाउज़ेन शर्त में लूप लब्धि परिमाण चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Equal to 1 with total phase 0° or 360°",
+    "Infinite",
+    "Less than zero",
+    "Exactly 180° only"
+   ],
+   "hi": [
+    "1 के बराबर, कुल फेज 0° या 360°",
+    "अनंत",
+    "शून्य से कम",
+    "केवल ठीक 180°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Loop gain and phase condition",
+   "keyConcept": "Oscillators",
+   "en": "Feedback must replace losses with |Aβ|=1 and return in phase, 0°/360° total.",
+   "hi": "फीडबैक को हानि पूरी करनी चाहिए, |Aβ|=1 और कुल फेज 0°/360° होना चाहिए।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Oscillators",
+  "question": {
+   "en": "Crystal oscillator is preferred where requirement is:",
+   "hi": "क्रिस्टल दोलक वहाँ पसंद किया जाता है जहाँ आवश्यकता है:"
+  },
+  "options": {
+   "en": [
+    "Very low cost only",
+    "High frequency stability",
+    "Large power output",
+    "Variable tuning over wide range"
+   ],
+   "hi": [
+    "केवल बहुत कम लागत",
+    "उच्च आवृत्ति स्थिरता",
+    "बड़ा शक्ति आउटपुट",
+    "विस्तृत परास में परिवर्तनशील ट्यूनिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "High Q crystal",
+   "keyConcept": "Oscillators",
+   "en": "Quartz crystal has very high Q, keeping oscillation frequency highly stable.",
+   "hi": "क्वार्ट्ज क्रिस्टल का Q बहुत उच्च होता है, दोलन आवृत्ति अत्यंत स्थिर रहती है।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Op-Amp",
+  "question": {
+   "en": "Non-inverting op-amp has R1=1 kΩ to ground and Rf=9 kΩ. Gain is:",
+   "hi": "नॉन-इनवर्टिंग ऑप-एम्प में R1=1 kΩ ग्राउंड से और Rf=9 kΩ है। लब्धि है:"
+  },
+  "options": {
+   "en": [
+    "-9",
+    "1",
+    "9",
+    "10"
+   ],
+   "hi": [
+    "-9",
+    "1",
+    "9",
+    "10"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Non-inverting gain formula",
+   "keyConcept": "Op-Amp",
+   "en": "Gain=1+Rf/R1=1+9/1=10, without phase inversion.",
+   "hi": "लब्धि=1+Rf/R1=10, फेज उलटाव नहीं होता।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Op-Amp",
+  "question": {
+   "en": "An op-amp comparator output switches mainly according to:",
+   "hi": "ऑप-एम्प तुलनित्र का आउटपुट मुख्यतः बदलता है:"
+  },
+  "options": {
+   "en": [
+    "Which input voltage is higher",
+    "Output capacitor only",
+    "Feedback resistor colour",
+    "Supply wire length"
+   ],
+   "hi": [
+    "कौन-सा इनपुट वोल्टेज अधिक है",
+    "केवल आउटपुट संधारित्र",
+    "फीडबैक प्रतिरोधक रंग",
+    "आपूर्ति तार लंबाई"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Differential input sign",
+   "keyConcept": "Op-Amp",
+   "en": "Open-loop op-amp saturates positive or negative depending on differential input sign.",
+   "hi": "खुला-लूप ऑप-एम्प अंतर इनपुट के चिह्न अनुसार धनात्मक या ऋणात्मक संतृप्त होता है।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Amplifiers",
+  "question": {
+   "en": "Negative feedback in a radio receiver audio amplifier generally:",
+   "hi": "रेडियो रिसीवर ऑडियो प्रवर्धक में ऋणात्मक फीडबैक सामान्यतः:"
+  },
+  "options": {
+   "en": [
+    "Increases distortion always",
+    "Makes oscillation certain",
+    "Reduces gain but improves stability and bandwidth",
+    "Removes power supply need"
+   ],
+   "hi": [
+    "हमेशा विकृति बढ़ाता है",
+    "दोलन निश्चित करता है",
+    "लब्धि घटाता है परंतु स्थिरता और बैंडविड्थ सुधारता है",
+    "आपूर्ति आवश्यकता हटाता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Trade gain for stability",
+   "keyConcept": "Amplifiers",
+   "en": "Returning part of output in opposition lowers gain while improving linearity, stability and bandwidth.",
+   "hi": "आउटपुट का भाग विरोध में लौटाने से लब्धि घटती है, रैखिकता, स्थिरता व बैंडविड्थ सुधरती है।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Audio Amplifier",
+  "question": {
+   "en": "Hum in a radio audio output increasing with volume often points to:",
+   "hi": "रेडियो ऑडियो आउटपुट में वॉल्यूम के साथ बढ़ता हम अक्सर दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Poor power-supply filtering",
+    "Wrong antenna length",
+    "Open volume track only",
+    "Dead speaker only"
+   ],
+   "hi": [
+    "खराब विद्युत-आपूर्ति फ़िल्टरिंग",
+    "गलत एंटीना लंबाई",
+    "केवल खुला वॉल्यूम ट्रैक",
+    "केवल मृत स्पीकर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Ripple entering audio",
+   "keyConcept": "Audio Amplifier",
+   "en": "Weak filter capacitor leaves mains ripple that gets amplified as hum.",
+   "hi": "कमजोर फ़िल्टर संधारित्र mains रिपल छोड़ता है जो हम के रूप में प्रवर्धित होती है।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Oscillators",
+  "question": {
+   "en": "In an RC phase-shift oscillator using one transistor stage, RC network must provide phase shift of:",
+   "hi": "एक ट्रांजिस्टर चरण वाले RC फेज-शिफ्ट दोलक में RC नेटवर्क को फेज शिफ्ट देना चाहिए:"
+  },
+  "options": {
+   "en": [
+    "45°",
+    "180°",
+    "90°",
+    "0°"
+   ],
+   "hi": [
+    "45°",
+    "180°",
+    "90°",
+    "0°"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Total loop phase",
+   "keyConcept": "Oscillators",
+   "en": "Transistor CE gives 180°, RC network adds another 180° for total 360°.",
+   "hi": "CE चरण 180° देता है, RC नेटवर्क और 180° जोड़कर कुल 360° करता है।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Modulation",
+  "question": {
+   "en": "In AM, information is carried by varying:",
+   "hi": "AM में सूचना वहन होती है बदलकर:"
+  },
+  "options": {
+   "en": [
+    "Carrier frequency only",
+    "Carrier phase only",
+    "Antenna height",
+    "Carrier amplitude"
+   ],
+   "hi": [
+    "केवल वाहक आवृत्ति",
+    "केवल वाहक फेज",
+    "एंटीना ऊँचाई",
+    "वाहक आयाम"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "AM definition in operation",
+   "keyConcept": "Modulation",
+   "en": "Amplitude modulation varies carrier amplitude in step with modulating signal.",
+   "hi": "आयाम मॉडुलन में वाहक आयाम मॉडुलक सिग्नल के अनुसार बदलता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Modulation",
+  "question": {
+   "en": "An AM carrier of 1000 kHz modulated by 5 kHz audio produces sidebands at:",
+   "hi": "1000 kHz AM वाहक को 5 kHz ऑडियो से मॉडुलित करने पर पार्श्व-बैंड होंगे:"
+  },
+  "options": {
+   "en": [
+    "500 kHz and 1500 kHz",
+    "5 kHz and 10 kHz",
+    "995 kHz and 1005 kHz",
+    "1000 kHz only"
+   ],
+   "hi": [
+    "500 kHz और 1500 kHz",
+    "5 kHz और 10 kHz",
+    "995 kHz और 1005 kHz",
+    "केवल 1000 kHz"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Carrier plus minus audio",
+   "keyConcept": "Modulation",
+   "en": "Sidebands lie at fc±fm=1000±5 kHz.",
+   "hi": "पार्श्व-बैंड fc±fm=1000±5 kHz पर होते हैं।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "FM Radio",
+  "question": {
+   "en": "FM broadcast band commonly used in India is approximately:",
+   "hi": "भारत में सामान्यतः प्रयुक्त FM प्रसारण बैंड लगभग है:"
+  },
+  "options": {
+   "en": [
+    "3–30 MHz",
+    "88–108 MHz",
+    "530–1600 kHz",
+    "174–230 MHz"
+   ],
+   "hi": [
+    "3–30 MHz",
+    "88–108 MHz",
+    "530–1600 kHz",
+    "174–230 MHz"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "FM band range",
+   "keyConcept": "FM Radio",
+   "en": "FM radio broadcasting uses VHF band around 88–108 MHz.",
+   "hi": "FM रेडियो प्रसारण लगभग 88–108 MHz VHF बैंड उपयोग करता है।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Superheterodyne Receiver",
+  "question": {
+   "en": "In a superheterodyne AM receiver, intermediate frequency is commonly:",
+   "hi": "सुपरहेटेरोडाइन AM रिसीवर में मध्यवर्ती आवृत्ति सामान्यतः है:"
+  },
+  "options": {
+   "en": [
+    "455 kHz",
+    "10.7 MHz",
+    "88 MHz",
+    "50 Hz"
+   ],
+   "hi": [
+    "455 kHz",
+    "10.7 MHz",
+    "88 MHz",
+    "50 Hz"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Standard AM IF",
+   "keyConcept": "Superheterodyne Receiver",
+   "en": "AM receivers commonly convert station frequency to 455 kHz IF for selective amplification.",
+   "hi": "AM रिसीवर स्टेशन आवृत्ति को चयनात्मक प्रवर्धन हेतु 455 kHz IF में बदलते हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Superheterodyne Receiver",
+  "question": {
+   "en": "Local oscillator in an AM superhet tuned to 1000 kHz station with high-side injection runs at:",
+   "hi": "1000 kHz स्टेशन पर ट्यून AM सुपरहेट में उच्च-पक्ष इंजेक्शन पर स्थानीय दोलक चलेगा:"
+  },
+  "options": {
+   "en": [
+    "1000 kHz",
+    "1910 kHz",
+    "545 kHz",
+    "1455 kHz"
+   ],
+   "hi": [
+    "1000 kHz",
+    "1910 kHz",
+    "545 kHz",
+    "1455 kHz"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "LO equals RF plus IF",
+   "keyConcept": "Superheterodyne Receiver",
+   "en": "High-side LO=station+IF=1000+455=1455 kHz.",
+   "hi": "उच्च-पक्ष LO=स्टेशन+IF=1000+455=1455 kHz।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Radio Receiver",
+  "question": {
+   "en": "Selectivity of a receiver means its ability to:",
+   "hi": "रिसीवर की चयनात्मकता का अर्थ है उसकी क्षमता:"
+  },
+  "options": {
+   "en": [
+    "Tune without antenna",
+    "Increase battery life",
+    "Separate desired station from adjacent stations",
+    "Reduce speaker size"
+   ],
+   "hi": [
+    "बिना एंटीना ट्यून करना",
+    "बैटरी जीवन बढ़ाना",
+    "वांछित स्टेशन को पड़ोसी स्टेशनों से अलग करना",
+    "स्पीकर आकार घटाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Adjacent channel rejection",
+   "keyConcept": "Radio Receiver",
+   "en": "Sharp tuned/IF circuits reject neighbouring frequencies while passing desired channel.",
+   "hi": "तीक्ष्ण ट्यून/IF परिपथ पड़ोसी आवृत्तियाँ रोककर वांछित चैनल पास करते हैं।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Antenna",
+  "question": {
+   "en": "Quarter-wave antenna length for 100 MHz is approximately:",
+   "hi": "100 MHz हेतु चौथाई-तरंग एंटीना लंबाई लगभग है:"
+  },
+  "options": {
+   "en": [
+    "3 m",
+    "1.5 m",
+    "0.3 m",
+    "0.75 m"
+   ],
+   "hi": [
+    "3 m",
+    "1.5 m",
+    "0.3 m",
+    "0.75 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Wavelength then quarter",
+   "keyConcept": "Antenna",
+   "en": "λ=c/f=3 m, quarter wave is 0.75 m.",
+   "hi": "λ=c/f=3 m, चौथाई तरंग 0.75 m है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "FM Receiver",
+  "question": {
+   "en": "A ratio detector / discriminator in FM receiver is used for:",
+   "hi": "FM रिसीवर में अनुपात संसूचक / विविक्तिकर उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Rectifying mains",
+    "Recovering audio from FM IF signal",
+    "Tuning antenna only",
+    "Generating carrier"
+   ],
+   "hi": [
+    "mains दिष्टकरण हेतु",
+    "FM IF सिग्नल से ऑडियो प्राप्त करने हेतु",
+    "केवल एंटीना ट्यूनिंग हेतु",
+    "वाहक उत्पन्न करने हेतु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Frequency to audio conversion",
+   "keyConcept": "FM Receiver",
+   "en": "FM detector converts frequency variations of IF into audio voltage variations.",
+   "hi": "FM संसूचक IF की आवृत्ति भिन्नता को ऑडियो वोल्टेज भिन्नता में बदलता है।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Radio Fault Finding",
+  "question": {
+   "en": "AM radio receives stations but audio is very weak and distorted; detector diode checks normal. Next likely stage to check is:",
+   "hi": "AM रेडियो स्टेशन पकड़ता है परंतु ऑडियो बहुत कमजोर व विकृत है; संसूचक डायोड सामान्य है। अगला संभावित चरण जाँचें:"
+  },
+  "options": {
+   "en": [
+    "Dial lamp",
+    "Antenna tower",
+    "Audio amplifier stage",
+    "Mains transformer only"
+   ],
+   "hi": [
+    "डायल लैंप",
+    "एंटीना टावर",
+    "ऑडियो प्रवर्धक चरण",
+    "केवल mains ट्रांसफॉर्मर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Follow signal path",
+   "keyConcept": "Radio Fault Finding",
+   "en": "Signal reaches detector, so weak distorted sound points to audio amplifier bias/coupling fault.",
+   "hi": "सिग्नल संसूचक तक पहुँचता है, कमजोर विकृत ध्वनि ऑडियो प्रवर्धक अभिनति/युग्मन दोष दर्शाती है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Modulation",
+  "question": {
+   "en": "Modulation index greater than 1 in AM causes:",
+   "hi": "AM में मॉडुलन सूचकांक 1 से अधिक होने से होता है:"
+  },
+  "options": {
+   "en": [
+    "Overmodulation and distortion",
+    "Better fidelity always",
+    "No sidebands",
+    "Carrier disappears permanently"
+   ],
+   "hi": [
+    "अति-मॉडुलन और विकृति",
+    "हमेशा बेहतर विश्वसनीयता",
+    "कोई पार्श्व-बैंड नहीं",
+    "वाहक स्थायी रूप से गायब"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Envelope clipping",
+   "keyConcept": "Modulation",
+   "en": "Overmodulation clips envelope and creates distortion/splatter.",
+   "hi": "अति-मॉडुलन अन्वालोप काटकर विकृति और स्प्लैटर उत्पन्न करता है।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Television",
+  "question": {
+   "en": "In analogue colour TV, chrominance signal carries information about:",
+   "hi": "एनालॉग रंगीन TV में क्रोमिनेंस सिग्नल सूचना वहन करता है:"
+  },
+  "options": {
+   "en": [
+    "Sound only",
+    "Synchronisation only",
+    "Brightness only",
+    "Colour"
+   ],
+   "hi": [
+    "केवल ध्वनि",
+    "केवल तुल्यकालन",
+    "केवल चमक",
+    "रंग"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Luma versus chroma",
+   "keyConcept": "Television",
+   "en": "Luminance carries brightness; chrominance carries colour hue/saturation information.",
+   "hi": "ल्युमिनेंस चमक वहन करता है; क्रोमिनेंस रंग की आभा/संतृप्ति सूचना वहन करता है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Television",
+  "question": {
+   "en": "Horizontal scanning frequency in PAL system is approximately:",
+   "hi": "PAL प्रणाली में क्षैतिज स्कैनिंग आवृत्ति लगभग है:"
+  },
+  "options": {
+   "en": [
+    "625 Hz",
+    "15.625 kHz",
+    "50 Hz",
+    "4.43 MHz"
+   ],
+   "hi": [
+    "625 Hz",
+    "15.625 kHz",
+    "50 Hz",
+    "4.43 MHz"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Lines times frame rate",
+   "keyConcept": "Television",
+   "en": "PAL has 625 lines at 25 frames/s, line frequency=625×25=15625 Hz.",
+   "hi": "PAL में 625 लाइन, 25 फ्रेम/सेकंड, लाइन आवृत्ति=15625 Hz।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "DTH System",
+  "question": {
+   "en": "LNB in a DTH dish system mainly:",
+   "hi": "DTH डिश प्रणाली में LNB मुख्यतः:"
+  },
+  "options": {
+   "en": [
+    "Displays channels",
+    "Stores recordings",
+    "Receives satellite signal and down-converts it",
+    "Amplifies speaker audio"
+   ],
+   "hi": [
+    "चैनल प्रदर्शित करता है",
+    "रिकॉर्डिंग संग्रहीत करता है",
+    "उपग्रह सिग्नल प्राप्त कर डाउन-कन्वर्ट करता है",
+    "स्पीकर ऑडियो प्रवर्धित करता है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Low-noise down conversion",
+   "keyConcept": "DTH System",
+   "en": "LNB at dish focus amplifies weak Ku-band signal and converts it to lower IF for cable.",
+   "hi": "डिश फोकस पर LNB कमजोर Ku-बैंड सिग्नल प्रवर्धित कर केबल हेतु निम्न IF में बदलता है।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "DTH System",
+  "question": {
+   "en": "RG-6 coaxial cable impedance commonly used for DTH is:",
+   "hi": "DTH हेतु सामान्य RG-6 समाक्षीय केबल प्रतिबाधा है:"
+  },
+  "options": {
+   "en": [
+    "75 Ω",
+    "300 Ω",
+    "600 Ω",
+    "50 Ω"
+   ],
+   "hi": [
+    "75 Ω",
+    "300 Ω",
+    "600 Ω",
+    "50 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "TV coax standard",
+   "keyConcept": "DTH System",
+   "en": "TV/DTH distribution uses 75 Ω coaxial cable and F-connectors.",
+   "hi": "TV/DTH वितरण में 75 Ω समाक्षीय केबल और F-कनेक्टर उपयोग होते हैं।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "CCTV",
+  "question": {
+   "en": "For a CCTV camera far from DVR, voltage drop is reduced best by:",
+   "hi": "DVR से दूर CCTV कैमरे हेतु वोल्टेज पतन सबसे अच्छा घटेगा:"
+  },
+  "options": {
+   "en": [
+    "Increasing camera gain only",
+    "Thinner cable",
+    "Using thicker power cable or local regulated supply",
+    "Removing fuse"
+   ],
+   "hi": [
+    "केवल कैमरा लब्धि बढ़ाकर",
+    "पतली केबल",
+    "मोटी शक्ति केबल या स्थानीय नियंत्रित आपूर्ति उपयोग करके",
+    "फ्यूज हटाकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Resistance and drop",
+   "keyConcept": "CCTV",
+   "en": "Thicker conductor lowers resistance; local supply avoids long low-voltage run drop.",
+   "hi": "मोटा चालक प्रतिरोध घटाता है; स्थानीय आपूर्ति लंबी निम्न-वोल्टेज लाइन का पतन टालती है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Display",
+  "question": {
+   "en": "In an LCD TV, backlight failure most commonly shows as:",
+   "hi": "LCD TV में बैकलाइट विफलता सबसे सामान्यतः दिखती है:"
+  },
+  "options": {
+   "en": [
+    "Only one colour missing",
+    "Sound present but very dark/no picture",
+    "No sound but bright picture",
+    "Channels change automatically"
+   ],
+   "hi": [
+    "केवल एक रंग गायब",
+    "ध्वनि है परंतु चित्र बहुत अंधेरा/नहीं",
+    "ध्वनि नहीं परंतु चमकीला चित्र",
+    "चैनल स्वतः बदलते हैं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Separate audio and backlight",
+   "keyConcept": "Display",
+   "en": "LCD panel may form image but without backlight it appears dark while audio works.",
+   "hi": "LCD पैनल छवि बना सकता है परंतु बैकलाइट बिना अंधेरा दिखता है, ऑडियो चलता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Television Fault Finding",
+  "question": {
+   "en": "CRT TV has sound but a single horizontal bright line. Likely faulty section is:",
+   "hi": "CRT TV में ध्वनि है परंतु एक क्षैतिज चमकीली रेखा है। संभावित दोषपूर्ण खंड है:"
+  },
+  "options": {
+   "en": [
+    "Tuner",
+    "Audio output",
+    "Horizontal oscillator only",
+    "Vertical deflection"
+   ],
+   "hi": [
+    "ट्यूनर",
+    "ऑडियो आउटपुट",
+    "केवल क्षैतिज दोलक",
+    "ऊर्ध्वाधर विक्षेपण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Raster collapse direction",
+   "keyConcept": "Television Fault Finding",
+   "en": "Loss of vertical scan collapses raster into one horizontal line.",
+   "hi": "ऊर्ध्वाधर स्कैन बंद होने से रास्टर एक क्षैतिज रेखा में सिमट जाता है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "DTH Fault Finding",
+  "question": {
+   "en": "DTH shows 'No Signal' on all channels after dish was moved slightly. First check should be:",
+   "hi": "डिश थोड़ी हिलने के बाद DTH सभी चैनलों पर 'No Signal' दिखाता है। पहली जाँच होनी चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Dish alignment and LNB cable connection",
+    "Speaker wiring",
+    "TV brightness",
+    "Remote batteries only"
+   ],
+   "hi": [
+    "डिश संरेखण और LNB केबल कनेक्शन",
+    "स्पीकर वायरिंग",
+    "TV चमक",
+    "केवल रिमोट बैटरी"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Common path fault",
+   "keyConcept": "DTH Fault Finding",
+   "en": "All-channel loss after movement points to dish pointing or LNB/coax connection.",
+   "hi": "हिलने के बाद सभी चैनल बंद होना डिश दिशा या LNB/समाक्षीय कनेक्शन दर्शाता है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "CCTV",
+  "question": {
+   "en": "IP camera differs from analogue camera because it:",
+   "hi": "IP कैमरा एनालॉग कैमरे से भिन्न है क्योंकि वह:"
+  },
+  "options": {
+   "en": [
+    "Sends digital video over network",
+    "Needs no power ever",
+    "Uses only BNC always",
+    "Cannot record"
+   ],
+   "hi": [
+    "नेटवर्क पर डिजिटल वीडियो भेजता है",
+    "कभी शक्ति नहीं चाहिए",
+    "हमेशा केवल BNC उपयोग करता है",
+    "रिकॉर्ड नहीं कर सकता"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Network video",
+   "keyConcept": "CCTV",
+   "en": "IP cameras encode video and transmit packets over Ethernet/Wi-Fi to NVR.",
+   "hi": "IP कैमरे वीडियो एन्कोड कर ईथरनेट/Wi-Fi से NVR को पैकेट भेजते हैं।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Television",
+  "question": {
+   "en": "Aspect ratio 16:9 means picture width compared with height is:",
+   "hi": "16:9 आस्पेक्ट अनुपात का अर्थ चित्र चौड़ाई, ऊँचाई की तुलना में है:"
+  },
+  "options": {
+   "en": [
+    "16 cm always",
+    "Square",
+    "9 wide for 16 high",
+    "16 units wide for 9 units high"
+   ],
+   "hi": [
+    "हमेशा 16 cm",
+    "वर्गाकार",
+    "16 ऊँचाई पर 9 चौड़ी",
+    "9 इकाई ऊँचाई पर 16 इकाई चौड़ी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Width to height",
+   "keyConcept": "Television",
+   "en": "Aspect ratio states width:height, so 16:9 is widescreen.",
+   "hi": "आस्पेक्ट अनुपात चौड़ाई:ऊँचाई बताता है, 16:9 वाइडस्क्रीन है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Digital Logic",
+  "question": {
+   "en": "Output of a 2-input AND gate is 1 only when:",
+   "hi": "2-इनपुट AND गेट का आउटपुट 1 केवल तब होता है जब:"
+  },
+  "options": {
+   "en": [
+    "Inputs differ",
+    "Any one input is 1",
+    "Both inputs are 1",
+    "Both inputs are 0"
+   ],
+   "hi": [
+    "इनपुट भिन्न हों",
+    "कोई एक इनपुट 1 हो",
+    "दोनों इनपुट 1 हों",
+    "दोनों इनपुट 0 हों"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "AND truth table",
+   "keyConcept": "Digital Logic",
+   "en": "AND performs logical multiplication; output is high only for 1 AND 1.",
+   "hi": "AND तार्किक गुणन करता है; आउटपुट केवल 1 AND 1 पर उच्च होता है।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Digital Logic",
+  "question": {
+   "en": "Binary number 1010 equals decimal:",
+   "hi": "द्विआधारी संख्या 1010 का दशमलव मान है:"
+  },
+  "options": {
+   "en": [
+    "8",
+    "10",
+    "12",
+    "5"
+   ],
+   "hi": [
+    "8",
+    "10",
+    "12",
+    "5"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Place values",
+   "keyConcept": "Digital Logic",
+   "en": "Binary place values are 8,4,2,1, so 1010₂=8+0+2+0=10 in decimal.",
+   "hi": "द्विआधारी स्थान मान 8,4,2,1 हैं, अतः 1010₂=8+0+2+0=10।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Digital Logic",
+  "question": {
+   "en": "A NOT gate with input 0 gives output:",
+   "hi": "इनपुट 0 पर NOT गेट आउटपुट देता है:"
+  },
+  "options": {
+   "en": [
+    "1",
+    "Floating always",
+    "Same as clock",
+    "0"
+   ],
+   "hi": [
+    "1",
+    "हमेशा फ्लोटिंग",
+    "क्लॉक जैसा",
+    "0"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Inversion",
+   "keyConcept": "Digital Logic",
+   "en": "NOT inverts logic level, so 0 becomes 1.",
+   "hi": "NOT लॉजिक स्तर उलटता है, 0 से 1 बनता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Digital Logic",
+  "question": {
+   "en": "Which gate is called universal gate?",
+   "hi": "किस गेट को सार्वत्रिक गेट कहा जाता है?"
+  },
+  "options": {
+   "en": [
+    "XOR only",
+    "AND",
+    "NAND",
+    "OR"
+   ],
+   "hi": [
+    "केवल XOR",
+    "AND",
+    "NAND",
+    "OR"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Implement basic gates",
+   "keyConcept": "Digital Logic",
+   "en": "NAND (and NOR) can implement NOT, AND and OR, hence universal.",
+   "hi": "NAND (और NOR) से NOT, AND, OR बनाए जा सकते हैं, इसलिए सार्वत्रिक है।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Flip-Flop",
+  "question": {
+   "en": "In a JK flip-flop, J=1 and K=1 on clock edge causes:",
+   "hi": "JK फ्लिप-फ्लॉप में क्लॉक किनारे पर J=1, K=1 से होता है:"
+  },
+  "options": {
+   "en": [
+    "Set only",
+    "Toggle output",
+    "Reset only",
+    "No change always"
+   ],
+   "hi": [
+    "केवल सेट",
+    "आउटपुट टॉगल",
+    "केवल रीसेट",
+    "हमेशा कोई परिवर्तन नहीं"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "JK toggle mode",
+   "keyConcept": "Flip-Flop",
+   "en": "JK with both inputs high toggles Q to opposite state each active clock edge.",
+   "hi": "दोनों इनपुट उच्च होने पर JK प्रत्येक सक्रिय क्लॉक किनारे पर Q उलट देता है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Counters",
+  "question": {
+   "en": "A 3-bit binary counter has how many states?",
+   "hi": "3-बिट द्विआधारी काउंटर की कितनी अवस्थाएँ होती हैं?"
+  },
+  "options": {
+   "en": [
+    "6",
+    "9",
+    "3",
+    "8"
+   ],
+   "hi": [
+    "6",
+    "9",
+    "3",
+    "8"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Two power n",
+   "keyConcept": "Counters",
+   "en": "States=2ⁿ=2³=8, counting 0 to 7.",
+   "hi": "अवस्थाएँ=2³=8, गिनती 0 से 7 तक।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Microcontroller",
+  "question": {
+   "en": "In a microcontroller, program instructions are normally stored in:",
+   "hi": "माइक्रोकंट्रोलर में प्रोग्राम निर्देश सामान्यतः संग्रहीत होते हैं:"
+  },
+  "options": {
+   "en": [
+    "Power transformer",
+    "Flash/ROM memory",
+    "Speaker",
+    "Antenna"
+   ],
+   "hi": [
+    "शक्ति ट्रांसफॉर्मर",
+    "फ्लैश/ROM स्मृति में",
+    "स्पीकर",
+    "एंटीना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Non-volatile storage",
+   "keyConcept": "Microcontroller",
+   "en": "Non-volatile Flash/ROM retains firmware when power is removed.",
+   "hi": "अवाष्पशील फ्लैश/ROM शक्ति हटने पर भी फर्मवेयर रखती है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "ADC DAC",
+  "question": {
+   "en": "An 8-bit ADC can represent input in how many discrete levels?",
+   "hi": "8-बिट ADC इनपुट को कितने विविक्त स्तरों में दर्शा सकता है?"
+  },
+  "options": {
+   "en": [
+    "8",
+    "128",
+    "1024",
+    "256"
+   ],
+   "hi": [
+    "8",
+    "128",
+    "1024",
+    "256"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "ADC resolution",
+   "keyConcept": "ADC DAC",
+   "en": "An n-bit ADC has 2ⁿ levels; for n=8, levels=2⁸=256.",
+   "hi": "n-बिट ADC में 2ⁿ स्तर होते हैं; n=8 पर स्तर=2⁸=256।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Power Supply",
+  "question": {
+   "en": "In a regulated DC supply, filter capacitor is placed:",
+   "hi": "नियंत्रित DC आपूर्ति में फ़िल्टर संधारित्र रखा जाता है:"
+  },
+  "options": {
+   "en": [
+    "Across speaker",
+    "In series with antenna",
+    "After rectifier, before regulator",
+    "Before mains plug only"
+   ],
+   "hi": [
+    "स्पीकर के पार",
+    "एंटीना के श्रेणी में",
+    "दिष्टकारी के बाद, नियामक से पहले",
+    "केवल mains प्लग से पहले"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Supply block order",
+   "keyConcept": "Power Supply",
+   "en": "Rectifier output pulses are smoothed by capacitor, then regulator holds DC steady.",
+   "hi": "दिष्टकारी स्पंद संधारित्र से चिकने होते हैं, फिर नियामक DC स्थिर रखता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "SMPS",
+  "question": {
+   "en": "SMPS achieves high efficiency mainly by:",
+   "hi": "SMPS उच्च दक्षता मुख्यतः प्राप्त करता है:"
+  },
+  "options": {
+   "en": [
+    "Switching transistor rapidly on/off",
+    "Operating only on battery",
+    "Using large linear drop always",
+    "Removing transformer"
+   ],
+   "hi": [
+    "ट्रांजिस्टर को तेजी से ऑन/ऑफ स्विच करके",
+    "केवल बैटरी पर चलकर",
+    "हमेशा बड़ा रैखिक पतन उपयोग करके",
+    "ट्रांसफॉर्मर हटाकर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Switching loss reduction",
+   "keyConcept": "SMPS",
+   "en": "Switching device spends little time in linear region, reducing heat loss.",
+   "hi": "स्विचिंग युक्ति रैखिक क्षेत्र में कम समय रहती है, ऊष्मा हानि घटती है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Voltage Regulator",
+  "question": {
+   "en": "IC 7805 regulator output is nominally:",
+   "hi": "IC 7805 नियामक आउटपुट नाममात्र है:"
+  },
+  "options": {
+   "en": [
+    "+12 V",
+    "-5 V",
+    "+9 V",
+    "+5 V"
+   ],
+   "hi": [
+    "+12 V",
+    "-5 V",
+    "+9 V",
+    "+5 V"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Regulator numbering",
+   "keyConcept": "Voltage Regulator",
+   "en": "78xx series last two digits indicate voltage; 7805 gives +5 V.",
+   "hi": "78xx के अंतिम दो अंक वोल्टेज बताते हैं; 7805 +5 V देता है।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Battery",
+  "question": {
+   "en": "Cells connected in parallel mainly increase:",
+   "hi": "समानांतर जुड़े सेल मुख्यतः बढ़ाते हैं:"
+  },
+  "options": {
+   "en": [
+    "Internal resistance greatly",
+    "Current capacity (Ah)",
+    "Frequency",
+    "Voltage only"
+   ],
+   "hi": [
+    "आंतरिक प्रतिरोध बहुत",
+    "धारा क्षमता (Ah)",
+    "आवृत्ति",
+    "केवल वोल्टेज"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Parallel cell effect",
+   "keyConcept": "Battery",
+   "en": "Parallel same-voltage cells share load, increasing ampere-hour capacity.",
+   "hi": "समान वोल्टेज सेल समानांतर में भार बाँटकर Ah क्षमता बढ़ाते हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Power Supply Fault",
+  "question": {
+   "en": "DC supply output is 0 V and fuse blows immediately on switch-on. Likely cause is:",
+   "hi": "DC आपूर्ति आउटपुट 0 V है और चालू करते ही फ्यूज उड़ जाता है। संभावित कारण है:"
+  },
+  "options": {
+   "en": [
+    "Weak antenna",
+    "Open LED indicator",
+    "Shorted rectifier diode or filter capacitor",
+    "Low speaker volume"
+   ],
+   "hi": [
+    "कमजोर एंटीना",
+    "खुला LED सूचक",
+    "लघु-परिपथित दिष्टकारी डायोड या फ़िल्टर संधारित्र",
+    "कम स्पीकर वॉल्यूम"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Excess current clue",
+   "keyConcept": "Power Supply Fault",
+   "en": "Immediate fuse blow indicates heavy short drawing excessive current in supply.",
+   "hi": "तुरंत फ्यूज उड़ना आपूर्ति में भारी शॉर्ट से अत्यधिक धारा दर्शाता है।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "UPS Inverter",
+  "question": {
+   "en": "In a home UPS system, the inverter section converts:",
+   "hi": "होम UPS प्रणाली में इन्वर्टर भाग परिवर्तित करता है:"
+  },
+  "options": {
+   "en": [
+    "DC to AC",
+    "AC to DC only",
+    "Sound to light",
+    "RF to audio"
+   ],
+   "hi": [
+    "DC को AC में",
+    "केवल AC को DC में",
+    "ध्वनि को प्रकाश में",
+    "RF को ऑडियो में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Battery backup conversion",
+   "keyConcept": "UPS Inverter",
+   "en": "Battery DC is switched and transformed to AC for loads during mains failure.",
+   "hi": "बैटरी DC स्विच व रूपांतरित होकर mains विफलता में भार हेतु AC बनती है।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Power Supply",
+  "question": {
+   "en": "Bleeder resistor across filter capacitor is used to:",
+   "hi": "फ़िल्टर संधारित्र के पार ब्लीडर प्रतिरोधक उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Boost antenna signal",
+    "Discharge capacitor after switch-off",
+    "Replace fuse",
+    "Increase ripple"
+   ],
+   "hi": [
+    "एंटीना सिग्नल बढ़ाने हेतु",
+    "बंद करने के बाद संधारित्र निरावेशित करने हेतु",
+    "फ्यूज बदलने हेतु",
+    "रिपल बढ़ाने हेतु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Stored charge safety",
+   "keyConcept": "Power Supply",
+   "en": "Bleeder safely drains stored charge and improves regulation under light load.",
+   "hi": "ब्लीडर संग्रहीत आवेश सुरक्षित निकालता है और हल्के भार पर नियमन सुधारता है।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Measuring Instruments",
+  "question": {
+   "en": "To measure current with multimeter, meter must be connected:",
+   "hi": "मल्टीमीटर से धारा मापने हेतु मीटर जोड़ना चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Without breaking circuit always",
+    "In parallel with load",
+    "Across supply only",
+    "In series with load"
+   ],
+   "hi": [
+    "हमेशा परिपथ तोड़े बिना",
+    "भार के समानांतर",
+    "केवल आपूर्ति के पार",
+    "भार के श्रेणी में"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Ammeter connection",
+   "keyConcept": "Measuring Instruments",
+   "en": "Ammeter has low resistance and is inserted in series so load current flows through it.",
+   "hi": "ऐमीटर का प्रतिरोध कम होता है, श्रेणी में लगाने से भार धारा उससे बहती है।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "CRO",
+  "question": {
+   "en": "On CRO, time/div control mainly changes:",
+   "hi": "CRO पर time/div नियंत्रण मुख्यतः बदलता है:"
+  },
+  "options": {
+   "en": [
+    "Vertical amplitude scale",
+    "Beam colour",
+    "Horizontal scale of waveform",
+    "Input resistance to zero"
+   ],
+   "hi": [
+    "ऊर्ध्वाधर आयाम पैमाना",
+    "बीम रंग",
+    "तरंगरूप का क्षैतिज पैमाना",
+    "इनपुट प्रतिरोध शून्य तक"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Horizontal axis",
+   "keyConcept": "CRO",
+   "en": "Timebase setting decides time represented by each horizontal division.",
+   "hi": "टाइमबेस सेटिंग प्रत्येक क्षैतिज विभाजन का समय तय करती है।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Function Generator",
+  "question": {
+   "en": "A function generator is used to produce:",
+   "hi": "फंक्शन जनरेटर उपयोग होता है उत्पन्न करने हेतु:"
+  },
+  "options": {
+   "en": [
+    "Sine, square and triangular test signals",
+    "TV channels",
+    "DC battery charge",
+    "Mains power only"
+   ],
+   "hi": [
+    "ज्यावक्रीय, वर्ग और त्रिकोणीय परीक्षण सिग्नल",
+    "TV चैनल",
+    "DC बैटरी आवेश",
+    "केवल mains शक्ति"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Test signal source",
+   "keyConcept": "Function Generator",
+   "en": "It provides controlled waveforms for testing amplifiers and circuits.",
+   "hi": "यह प्रवर्धकों व परिपथों परीक्षण हेतु नियंत्रित तरंगरूप देता है।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Sensors",
+  "question": {
+   "en": "LDR resistance decreases when:",
+   "hi": "LDR प्रतिरोध घटता है जब:"
+  },
+  "options": {
+   "en": [
+    "Light falling on it increases",
+    "Voltage is removed only",
+    "Temperature falls to zero",
+    "It is kept in darkness"
+   ],
+   "hi": [
+    "उस पर पड़ता प्रकाश बढ़ता है",
+    "केवल वोल्टेज हटाया हो",
+    "तापमान शून्य हो",
+    "वह अंधेरे में रखा हो"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Photoconductivity",
+   "keyConcept": "Sensors",
+   "en": "Light generates more carriers in photoconductive material, lowering resistance.",
+   "hi": "प्रकाश फोटोचालक पदार्थ में अधिक वाहक बनाकर प्रतिरोध घटाता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Optical Fibre",
+  "question": {
+   "en": "Total internal reflection in optical fibre occurs when light travels from:",
+   "hi": "प्रकाशीय तंतु में पूर्ण आंतरिक परावर्तन तब होता है जब प्रकाश जाता है:"
+  },
+  "options": {
+   "en": [
+    "Lower to higher index always",
+    "Metal to air",
+    "Vacuum to water only",
+    "Higher refractive index core to lower index cladding at suitable angle"
+   ],
+   "hi": [
+    "हमेशा निम्न से उच्चांक",
+    "धातु से वायु",
+    "केवल निर्वात से जल",
+    "उच्च अपवर्तनांक कोर से निम्नांक क्लैडिंग की ओर उपयुक्त कोण पर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Core cladding indices",
+   "keyConcept": "Optical Fibre",
+   "en": "Core index exceeds cladding, confining light by total internal reflection beyond critical angle.",
+   "hi": "कोर का अंक क्लैडिंग से अधिक होता है, क्रांतिक कोण से आगे पूर्ण आंतरिक परावर्तन प्रकाश रोकता है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Safety",
+  "question": {
+   "en": "Before servicing a TV/SMPS chassis, safest first step is:",
+   "hi": "TV/SMPS चेसिस सर्विस से पहले सबसे सुरक्षित पहला कदम है:"
+  },
+  "options": {
+   "en": [
+    "Short mains input",
+    "Remove earth wire",
+    "Switch off, unplug and discharge large capacitors",
+    "Touch heatsink to test heat"
+   ],
+   "hi": [
+    "mains इनपुट शॉर्ट करें",
+    "अर्थ तार हटाएँ",
+    "बंद करें, प्लग निकालें और बड़े संधारित्र निरावेशित करें",
+    "ऊष्मा जाँचने हीटसिंक छुएँ"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Stored charge precaution",
+   "keyConcept": "Safety",
+   "en": "Stored charge in bulk capacitors can shock even after unplugging.",
+   "hi": "बल्क संधारित्रों का संग्रहीत आवेश प्लग निकालने के बाद भी झटका दे सकता है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Soldering",
+  "question": {
+   "en": "Good solder joint should appear:",
+   "hi": "अच्छा सोल्डर जोड़ दिखना चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Large blob covering tracks",
+    "Shiny, smooth and concave fillet",
+    "Dull grainy ball",
+    "Burnt black"
+   ],
+   "hi": [
+    "ट्रैक ढकता बड़ा गोला",
+    "चमकीला, चिकना और अवतल फिलेट",
+    "फीका दानेदार गोला",
+    "जला काला"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Joint appearance",
+   "keyConcept": "Soldering",
+   "en": "Proper wetting forms shiny smooth fillet; dull grainy joint suggests cold solder.",
+   "hi": "उचित वेटिंग चमकीला चिकना फिलेट बनाती है; फीका दानेदार जोड़ ठंडा सोल्डर दर्शाता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Tools",
+  "question": {
+   "en": "ESD wrist strap is used while handling:",
+   "hi": "ESD कलाई पट्टा उपयोग होता है संभालते समय:"
+  },
+  "options": {
+   "en": [
+    "CMOS / sensitive IC boards",
+    "Wooden cabinet",
+    "Antenna mast",
+    "Speaker cone only"
+   ],
+   "hi": [
+    "CMOS / संवेदनशील IC बोर्ड",
+    "लकड़ी कैबिनेट",
+    "एंटीना मास्ट",
+    "केवल स्पीकर शंकु"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Static discharge path",
+   "keyConcept": "Tools",
+   "en": "Strap drains static charge to ground, protecting static-sensitive devices.",
+   "hi": "पट्टा स्थैतिक आवेश ग्राउंड में निकालकर संवेदनशील युक्तियाँ बचाता है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "PCB",
+  "question": {
+   "en": "Flux in soldering mainly helps by:",
+   "hi": "सोल्डरिंग में फ्लक्स मुख्यतः सहायता करता है:"
+  },
+  "options": {
+   "en": [
+    "Cooling iron tip",
+    "Insulating joint permanently",
+    "Removing oxide and improving wetting",
+    "Increasing joint resistance"
+   ],
+   "hi": [
+    "लौह टिप ठंडी करके",
+    "जोड़ स्थायी पृथक करके",
+    "ऑक्साइड हटाकर वेटिंग सुधारकर",
+    "जोड़ प्रतिरोध बढ़ाकर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Oxide removal",
+   "keyConcept": "PCB",
+   "en": "Flux cleans metal surfaces so molten solder spreads and bonds properly.",
+   "hi": "फ्लक्स धातु सतह साफ करता है जिससे पिघला सोल्डर फैलकर सही जुड़ता है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Mechanic Radio & TV",
+  "subject": "Mechanic Radio & TV",
+  "topic": "Safety",
+  "question": {
+   "en": "Earth wire in equipment mainly protects user by:",
+   "hi": "उपकरण में अर्थ तार मुख्यतः उपयोगकर्ता की रक्षा करता है:"
+  },
+  "options": {
+   "en": [
+    "Charging battery",
+    "Providing low-resistance fault path to trip protection",
+    "Increasing supply voltage",
+    "Reducing audio noise only"
+   ],
+   "hi": [
+    "बैटरी आवेशित करके",
+    "सुरक्षा ट्रिप हेतु निम्न-प्रतिरोध दोष पथ देकर",
+    "आपूर्ति वोल्टेज बढ़ाकर",
+    "केवल ऑडियो शोर घटाकर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Fault current path",
+   "keyConcept": "Safety",
+   "en": "If live touches metal body, earth path draws fault current and blows fuse/MCB trips.",
+   "hi": "लाइव धातु बॉडी छुए तो अर्थ पथ दोष धारा लेकर फ्यूज/MCB ट्रिप कराता है।"
+  }
+ }
+]
