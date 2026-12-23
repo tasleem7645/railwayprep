@@ -33,7 +33,8 @@
     "alp2026Shift7Bilingual:55",
     "rrbNtpcUg2025_shift13:6",
     "rrbNtpcUg2024_shift14:53",
-    "rrbGroupD2025_shift9:36"
+    "rrbGroupD2025_shift9:36",
+    "rrbGroupD2025_shift39:41"
   ],
   "seen_notices": [
     "68f83c296c86c8bc",
@@ -321,7 +322,15 @@
     "ebe1cee3309bcaa7",
     "46a8349141e3a72e",
     "383ab9a4625f20e9",
-    "cdffb545331fba83"
+    "cdffb545331fba83",
+    "4258f832d7e4aa2f",
+    "dc07f6790be19282",
+    "5fb90ed44a82b1e2",
+    "0f56f9dbb14d57a5",
+    "d6c61308b87c507e",
+    "7cd6b95a92af12d4",
+    "6c1d28029cc2bd27",
+    "23e349bac80dc231"
   ],
   "capsule_index": 3,
   "card_index": 3,
@@ -597,10 +606,18 @@
     "je:result:2026-12-21",
     "ntpc:cen_06_2025_document_verificatio:2026-12-21",
     "alp:cen_01_2024_special_notice_on_ex:2026-12-21",
-    "je:cen_03_2024_special_notice_on_ex:2026-12-21"
+    "je:cen_03_2024_special_notice_on_ex:2026-12-21",
+    "je:exam_date:2026-12-22",
+    "alp:result:2026-12-22",
+    "railway:result:2026-12-22",
+    "alp:result:2026-12-22",
+    "railway:result:2026-12-22",
+    "alp:result:2026-12-22",
+    "railway:result:2026-12-22",
+    "railway:result:2026-12-22"
   ],
   "zone_trackers": {},
-  "checkin_index": 1,
+  "checkin_index": 2,
   "posted_pyqs": [
     "rrbTech3_2024_shift2:90",
     "rrbGroupD2025_shift44:19",
@@ -658,7 +675,10 @@
     "rrbGroupD2024_shift16:89",
     "rrbGroupD2024_shift94:32",
     "alp2024Cbt1-2024-11-29Shift3Bilingual:33",
-    "rrbGroupD2024_shift31:83"
+    "rrbGroupD2024_shift31:83",
+    "alp2026Cbt2FullMock03Bilingual:97",
+    "rrbGroupD2024_shift66:5",
+    "rrbNtpcUg2025_shift39:19"
   ],
   "pinned_answer_key_v1": {
     "sent_at": "2026-12-05T17:40:47.611432+00:00",
