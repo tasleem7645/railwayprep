@@ -15,7 +15,8 @@ export default function SignupOfferScreen({ onClaim, onLater }) {
 
   return (
     <div
-      className="fixed inset-0 z-[120] overflow-y-auto bg-[#F5F8FC] dark:bg-[#0B0E14]"
+      className="fixed inset-0 overflow-y-auto"
+      style={{ zIndex: 200, backgroundColor: '#F5F8FC' }}
       role="dialog"
       aria-modal="true"
       aria-label="Congratulations, your welcome offer is unlocked"
