@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle, ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bot, CalendarClock, CalendarDays,
   CheckCircle2, ClipboardList, Crown, Download, Eye, Flag, Gift, History, LayoutDashboard,
@@ -24,6 +24,7 @@ import AbandonedLeadsPanel from './AbandonedLeadsPanel';
 import EmailLogPanel from './EmailLogPanel';
 import { TodayScreen, LeadsScreen, LiveControlScreen, BackupHealthScreen, EntitlementsScreen, CouponControlScreen, ReferralCreditScreen } from './AdminOpt1';
 import { classifyPayment, countActionablePending, paymentFilterBucket, paymentReference, findDuplicateSuspectIds } from '../utils/paymentState';
+import { useHistoryLayer } from '../utils/historyLayers';
 
 const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#111827] dark:text-[#F8FAFC] placeholder:text-[#64748B] outline-none focus:border-[#EA580C]';
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white rp-keep-white cursor-pointer disabled:opacity-50 transition-colors';
@@ -117,6 +118,50 @@ const ADMIN_DOMAINS = [
 const ALL_VIEW_ITEMS = ADMIN_DOMAINS.flatMap((d) => d.items.map((item) => ({ ...item, domainId: d.id, domainLabel: d.label })));
 const VIEW_META = Object.fromEntries(ALL_VIEW_ITEMS.map((item) => [item.key, item]));
 
+// Back navigation (23 Dec audit): admin used to be pure React state, so
+// phone/gesture back left the whole panel. Every admin level now pushes
+// one history entry with a snapshot in history.state and a shareable URL
+// (/admin?view=users&user=<id>). Back = one step, forward = redo,
+// refresh/deep-link reopens the same section.
+export function parseAdminSnapshotFromUrl() {
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const view = sp.get('view');
+    const userId = sp.get('user');
+    const drillMetric = sp.get('drill');
+    return {
+      view: view && VIEW_META[view] ? view : null,
+      drill: drillMetric ? {
+        metric: drillMetric,
+        filter: sp.get('dfilter') || '',
+        title: DRILL_TITLES[drillMetric] || drillMetric,
+        backLabel: 'Admin Home',
+        days: Number(sp.get('days') || 0),
+        prev: null,
+      } : null,
+      user360: userId ? { stack: [{ id: userId, name: 'User' }], backLabel: 'Back' } : null,
+      memberId: sp.get('member') || null,
+    };
+  } catch {
+    return { view: null, drill: null, user360: null, memberId: null };
+  }
+}
+export function adminSnapshotUrl(snap) {
+  const sp = new URLSearchParams();
+  if (snap.view) sp.set('view', snap.view);
+  if (snap.drill?.metric) {
+    sp.set('drill', snap.drill.metric);
+    if (snap.drill.filter) sp.set('dfilter', snap.drill.filter);
+    if (snap.drill.days) sp.set('days', String(snap.drill.days));
+  }
+  const topUser = snap.user360?.stack?.[snap.user360.stack.length - 1];
+  if (topUser?.id) sp.set('user', topUser.id);
+  if (snap.memberId) sp.set('member', snap.memberId);
+  const q = sp.toString();
+  return q ? `/admin?${q}` : '/admin';
+}
+
+
 // Option 1 pinned daily work: fixed order in the desktop rail and as the
 // first mobile chip row. Today is the overview (view === null).
 const PINNED_ITEMS = [
@@ -177,7 +222,7 @@ function Bars({ data, empty, onBarClick = null, activeKey = '' }) {
 export default function AdminPanel({ user: userProp = null, onNavigateTab = null }) {
   const [user, setUser] = useState(userProp);
   const [checked, setChecked] = useState(Boolean(userProp));
-  const [view, setView] = useState(null);
+  const [view, setView] = useState(() => parseAdminSnapshotFromUrl().view);
   const [refreshTick, setRefreshTick] = useState(0);
   const [activeMobileDomain, setActiveMobileDomain] = useState('revenue');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -207,13 +252,13 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const [connectingBot, setConnectingBot] = useState(false);
 
   // Payments filter state
-  const [payFilter, setPayFilter] = useState('all');
-  const [payQuery, setPayQuery] = useState('');
+  const [payFilter, setPayFilter] = useState(() => { try { return new URLSearchParams(window.location.search).get('pf') || 'all'; } catch { return 'all'; } });
+  const [payQuery, setPayQuery] = useState(() => { try { return new URLSearchParams(window.location.search).get('pq') || ''; } catch { return ''; } });
 
   // Paginated server-side Users CRM state
-  const [crmQuery, setCrmQuery] = useState('');
-  const [crmFilter, setCrmFilter] = useState('all');
-  const [crmPage, setCrmPage] = useState(0);
+  const [crmQuery, setCrmQuery] = useState(() => { try { return new URLSearchParams(window.location.search).get('q') || ''; } catch { return ''; } });
+  const [crmFilter, setCrmFilter] = useState(() => { try { return new URLSearchParams(window.location.search).get('f') || 'all'; } catch { return 'all'; } });
+  const [crmPage, setCrmPage] = useState(() => { try { return Number(new URLSearchParams(window.location.search).get('page') || 0); } catch { return 0; } });
   const [crmRows, setCrmRows] = useState([]);
   const [crmTotal, setCrmTotal] = useState(0);
   const [crmLoading, setCrmLoading] = useState(false);
@@ -223,9 +268,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
   // Flexible Membership + 360 Student + Drilldown Sub-View + Bulk CRM state
   const [membershipModalUser, setMembershipModalUser] = useState(null);
+  const [pendingMemberId, setPendingMemberId] = useState(() => parseAdminSnapshotFromUrl().memberId);
   const [membershipDraft, setMembershipDraft] = useState({});
-  const [student360State, setStudent360State] = useState(null);
-  const [drilldownState, setDrilldownState] = useState(null);
+  const [student360State, setStudent360State] = useState(() => parseAdminSnapshotFromUrl().user360);
+  const [drilldownState, setDrilldownState] = useState(() => parseAdminSnapshotFromUrl().drill);
   const [selectedUserIds, setSelectedUserIds] = useState([]);
   const [bulkForm, setBulkForm] = useState({
     action: 'add_points',
@@ -418,6 +464,103 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
     return [...byProfile, ...byPayment];
   }, [globalQuery, profiles, payments]);
 
+
+  // --- Admin history navigation core ---
+  const adminDepthRef = useRef(0);
+  const profilesRef = useRef([]);
+  profilesRef.current = profiles;
+  const currentAdminSnapshot = () => ({
+    view,
+    drill: drilldownState,
+    user360: student360State,
+    memberId: membershipModalUser?.id || pendingMemberId || null,
+  });
+  const applyAdminSnapshot = useCallback((snap) => {
+    setView(snap.view || null);
+    setDrilldownState(snap.drill || null);
+    setStudent360State(snap.user360 || null);
+    if (snap.memberId) {
+      const found = profilesRef.current.find((x) => x.id === snap.memberId);
+      if (found) { setMembershipModalUser(found); setPendingMemberId(null); }
+      else { setMembershipModalUser(null); setPendingMemberId(snap.memberId); }
+    } else {
+      setMembershipModalUser(null);
+      setPendingMemberId(null);
+    }
+    if (snap.view && VIEW_META[snap.view]?.domainId) setActiveMobileDomain(VIEW_META[snap.view].domainId);
+    // Restore list filters carried in this entry's URL.
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (snap.view === 'users') {
+        setCrmQuery(sp.get('q') || '');
+        setCrmFilter(sp.get('f') || 'all');
+        setCrmPage(Number(sp.get('page') || 0));
+      }
+      if (snap.view === 'payments') {
+        setPayFilter(sp.get('pf') || 'all');
+        setPayQuery(sp.get('pq') || '');
+      }
+    } catch {}
+  }, []);
+  const pushAdminSnapshot = (snap) => {
+    adminDepthRef.current += 1;
+    try {
+      window.history.pushState(
+        { tab: 'admin', rpAdmin: snap, rpAdminDepth: adminDepthRef.current },
+        '',
+        adminSnapshotUrl(snap)
+      );
+    } catch {}
+    applyAdminSnapshot(snap);
+    window.scrollTo({ top: 0 });
+  };
+  const adminBack = () => {
+    if (adminDepthRef.current > 0) {
+      window.history.back();
+    } else {
+      // Landed here by deep link: in-app back goes to the overview.
+      const snap = { view: null, drill: null, user360: null, memberId: null };
+      try { window.history.replaceState({ tab: 'admin', rpAdmin: snap, rpAdminDepth: 0 }, '', '/admin'); } catch {}
+      applyAdminSnapshot(snap);
+      window.scrollTo({ top: 0 });
+    }
+  };
+  useEffect(() => {
+    const onPop = (event) => {
+      const path = window.location.pathname.replace(/\/+$/, '');
+      const isAdmin = path === '/admin' || window.location.hash.replace(/^#\/?/, '') === 'admin';
+      if (!isAdmin) return;
+      adminDepthRef.current = Number(event.state?.rpAdminDepth || 0);
+      applyAdminSnapshot(event.state?.rpAdmin || parseAdminSnapshotFromUrl());
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [applyAdminSnapshot]);
+  // Deep-linked membership: open once profiles arrive.
+  useEffect(() => {
+    if (!pendingMemberId || membershipModalUser) return;
+    const found = profiles.find((x) => x.id === pendingMemberId);
+    if (found) { setMembershipModalUser(found); setPendingMemberId(null); }
+  }, [pendingMemberId, membershipModalUser, profiles]);
+  // Mobile drawer is a history layer: back closes it first.
+  useHistoryLayer(mobileMenuOpen, () => setMobileMenuOpen(false), () => setMobileMenuOpen(true));
+  // List filters live in the current entry URL (replace, never push).
+  useEffect(() => {
+    if (view !== 'users' && view !== 'payments') return;
+    try {
+      const url = new URL(window.location.href);
+      if (view === 'users') {
+        if (crmQuery) url.searchParams.set('q', crmQuery); else url.searchParams.delete('q');
+        if (crmFilter !== 'all') url.searchParams.set('f', crmFilter); else url.searchParams.delete('f');
+        if (crmPage > 0) url.searchParams.set('page', String(crmPage)); else url.searchParams.delete('page');
+      } else {
+        if (payFilter !== 'all') url.searchParams.set('pf', payFilter); else url.searchParams.delete('pf');
+        if (payQuery) url.searchParams.set('pq', payQuery); else url.searchParams.delete('pq');
+      }
+      window.history.replaceState(window.history.state, '', url);
+    } catch {}
+  }, [view, crmQuery, crmFilter, crmPage, payFilter, payQuery]);
+
   if (!checked) {
     return (
       <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-12">
@@ -441,43 +584,50 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   }
 
   const open = (v) => {
-    setDrilldownState(null);
-    setMembershipModalUser(null);
-    setStudent360State(null);
-    setView(v);
-    if (v && VIEW_META[v]?.domainId) {
-      setActiveMobileDomain(VIEW_META[v].domainId);
-    }
-    window.scrollTo({ top: 0 });
+    if (v === view && !drilldownState && !student360State && !membershipModalUser) return;
+    pushAdminSnapshot({ view: v, drill: null, user360: null, memberId: null });
   };
   const openDrilldown = ({ metric, filter = '', title = '', backLabel = 'Admin Home', days = 0, prev = null }) => {
     const base = title || DRILL_TITLES[metric] || metric;
-    setDrilldownState({
-      metric,
-      filter,
-      title: title ? base : (filter ? `${base}: ${filter}` : base),
-      backLabel,
-      days,
-      prev,
+    pushAdminSnapshot({
+      ...currentAdminSnapshot(),
+      user360: null,
+      memberId: null,
+      drill: {
+        metric,
+        filter,
+        title: title ? base : (filter ? `${base}: ${filter}` : base),
+        backLabel,
+        days,
+        prev,
+      },
     });
-    window.scrollTo({ top: 0 });
   };
   const open360 = (userId, backLabel = 'Back', name = '') => {
     if (!userId) return;
-    setStudent360State({ stack: [{ id: userId, name: name || 'User' }], backLabel });
-    window.scrollTo({ top: 0 });
+    pushAdminSnapshot({
+      ...currentAdminSnapshot(),
+      memberId: null,
+      user360: { stack: [{ id: userId, name: name || 'User' }], backLabel },
+    });
   };
   // From inside a 360 profile: open another user's profile on top of the
   // stack (inviter / invited / chain), or jump back to an earlier trail item.
   const open360Nested = (userId, name = '', trailIndex = null) => {
     if (!userId) return;
-    setStudent360State((prev) => {
-      if (!prev) return { stack: [{ id: userId, name: name || 'User' }], backLabel: 'Users CRM' };
-      if (trailIndex != null) return { ...prev, stack: prev.stack.slice(0, trailIndex + 1) };
-      if (prev.stack[prev.stack.length - 1]?.id === userId) return prev;
-      return { ...prev, stack: [...prev.stack, { id: userId, name: name || 'User' }] };
+    const prev = student360State;
+    if (!prev) { open360(userId, 'Users CRM', name); return; }
+    if (trailIndex != null) {
+      const stepsBack = prev.stack.length - 1 - trailIndex;
+      if (stepsBack > 0 && adminDepthRef.current >= stepsBack) { window.history.go(-stepsBack); return; }
+      pushAdminSnapshot({ ...currentAdminSnapshot(), user360: { ...prev, stack: prev.stack.slice(0, trailIndex + 1) } });
+      return;
+    }
+    if (prev.stack[prev.stack.length - 1]?.id === userId) return;
+    pushAdminSnapshot({
+      ...currentAdminSnapshot(),
+      user360: { ...prev, stack: [...prev.stack, { id: userId, name: name || 'User' }] },
     });
-    window.scrollTo({ top: 0 });
   };
   const jumpToCrmUser = (queryStr = '') => {
     setCrmQuery(queryStr || '');
@@ -501,8 +651,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       adFree: isAdFreeUser(p),
       note: '',
     });
-    setMembershipModalUser(p);
-    window.scrollTo({ top: 0 });
+    pushAdminSnapshot({ ...currentAdminSnapshot(), memberId: p.id });
   };
   const toggleSelectUser = (id) => {
     setSelectedUserIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -985,15 +1134,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 </div>
                 <button
                   type="button"
-                  onClick={() => {
-                    if (student360State && student360State.stack.length > 1) {
-                      setStudent360State((prev) => ({ ...prev, stack: prev.stack.slice(0, -1) }));
-                    } else if (student360State) setStudent360State(null);
-                    else if (membershipModalUser) setMembershipModalUser(null);
-                    else if (drilldownState) setDrilldownState(drilldownState.prev || null);
-                    else setView(null);
-                    window.scrollTo({ top: 0 });
-                  }}
+                  onClick={adminBack}
                   className={ghostCls + ' !min-h-[36px] !py-1.5 !px-3.5 !text-xs inline-flex items-center gap-1.5 shrink-0'}
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1937,7 +2078,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     </label>
                   </div>
                   <div className="flex justify-end gap-2 pt-1">
-                    <button type="button" className={ghostCls} onClick={() => setMembershipModalUser(null)}>Cancel</button>
+                    <button type="button" className={ghostCls} onClick={adminBack}>Cancel</button>
                     <button
                       type="button"
                       className={btnCls}
@@ -1951,7 +2092,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           p_note: membershipDraft.note || 'custom_admin',
                         });
                         if (error) throw error;
-                        setMembershipModalUser(null);
+                        adminBack();
                       }, `Updated membership (${membershipDraft.plan}, ${membershipDraft.adFree ? 'Ad-Free' : 'With Ads'}).`)}
                     >
                       Apply Membership
@@ -1966,7 +2107,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 metric={drilldownState.metric}
                 filter={drilldownState.filter}
                 initialDays={drilldownState.days || 0}
-                onClose={() => setDrilldownState(drilldownState.prev || null)}
+                onClose={adminBack}
                 onOpenDrilldown={(cfg) => openDrilldown({ ...cfg, backLabel: drilldownState.backLabel, prev: drilldownState })}
                 onOpen360={(uid, name = '') => open360(uid, `Back to ${drilldownState.title}`, name)}
                 onInspectUser={(email) => {

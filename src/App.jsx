@@ -86,6 +86,7 @@ import {
 } from './data/seoExpansionData';
 import { lazyWithRetry, forceFreshReload, hasChunkReloaded, isChunkLoadError, triggerOneTimeChunkReload } from './utils/chunkRecovery';
 import { isAnswerKeyOrCheckerRoute } from './utils/googleIdentityAuth';
+import { useHistoryLayer } from './utils/historyLayers';
 
 let supabasePromise = null;
 function getSupabase() {
@@ -642,7 +643,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, []);
 
-  const setActiveTab = (tab, customSearch = undefined) => {
+  const setActiveTab = (tab, customSearch = undefined, navOpts = {}) => {
     const { tab: parsedTab, search: parsedSearch, hasExplicitSearch } = parseRouteTarget(tab, customSearch);
     const cleanTab = parsedTab || 'home';
     const nextSearch =
@@ -669,7 +670,8 @@ export default function App() {
       const targetUrl = `${targetPath}${nextSearch}`;
       const currentUrl = `${window.location.pathname}${window.location.search || ''}`;
       if (currentUrl !== targetUrl || window.location.hash) {
-        window.history.pushState({ tab: cleanTab }, '', targetUrl);
+        if (navOpts?.replace) window.history.replaceState({ tab: cleanTab }, '', targetUrl);
+        else window.history.pushState({ tab: cleanTab }, '', targetUrl);
       }
       trackPageView(targetUrl, document.title, MONETIZATION_CONFIG.analytics?.gaMeasurementId);
     }
@@ -1017,7 +1019,7 @@ export default function App() {
   // (promo bars, app popup, Saarthi, update banner, One-Tap) keeps working
   // unchanged now that these are pages instead of modals.
   const isPassProOpen = activeTab === 'pass-pro';
-  const openPassProModal = (tab = null, planKey = 'pass_pro_annual') => {
+  const openPassProModal = (tab = null, planKey = 'pass_pro_annual', navOpts = {}) => {
     const nextTab = tab === 'referral' ? 'referral' : 'paid';
     const nextPlan = planKey || 'pass_pro_annual';
     if (!['pass-pro', 'login', 'signup'].includes(activeTab)) passProReturnTabRef.current = activeTab;
@@ -1028,13 +1030,15 @@ export default function App() {
     const sp = new URLSearchParams();
     if (nextTab === 'referral') sp.set('tab', 'referral');
     if (nextPlan !== 'pass_pro_annual') sp.set('plan', nextPlan);
-    setActiveTab('pass-pro', sp.toString() ? `?${sp.toString()}` : '');
+    setActiveTab('pass-pro', sp.toString() ? `?${sp.toString()}` : '', navOpts);
     if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
   };
   const closePassProPage = () => {
     const backTab = passProReturnTabRef.current;
     passProReturnTabRef.current = null;
-    setActiveTab(backTab && backTab !== 'pass-pro' ? backTab : 'pricing', '');
+    // Replace, never push: pushing the return page leaves /pass-pro in
+    // history and the next back press reopens checkout.
+    setActiveTab(backTab && backTab !== 'pass-pro' ? backTab : 'pricing', '', { replace: true });
     if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
   };
   const [focusTimerOpen, setFocusTimerOpen] = useState(false);
@@ -1061,6 +1065,36 @@ export default function App() {
   const [activeTest, setActiveTest] = useState(null);
   const [loadingTestId, setLoadingTestId] = useState(null);
   const [testResult, setTestResult] = useState(null);
+
+  // Back-navigation layers (23 Dec audit): every state-driven modal/drawer
+  // gets one history entry, so phone/gesture back closes the top-most
+  // layer one step at a time instead of changing the page behind it.
+  // Forward re-enters the entry and reopens the layer.
+  const lastTestResultRef = useRef(null);
+  useEffect(() => { if (testResult) lastTestResultRef.current = testResult; }, [testResult]);
+  const lastLegalTabRef = useRef(null);
+  useEffect(() => { if (legalModalTab) lastLegalTabRef.current = legalModalTab; }, [legalModalTab]);
+  useHistoryLayer(isSidePanelOpen, () => setIsSidePanelOpen(false), () => setIsSidePanelOpen(true));
+  useHistoryLayer(isExploreOpen, () => setIsExploreOpen(false), () => setIsExploreOpen(true));
+  useHistoryLayer(isQuickSearchOpen, () => setIsQuickSearchOpen(false), () => setIsQuickSearchOpen(true));
+  useHistoryLayer(focusTimerOpen, () => setFocusTimerOpen(false), () => setFocusTimerOpen(true));
+  useHistoryLayer(isPdfModalOpen, () => setIsPdfModalOpen(false), () => setIsPdfModalOpen(true));
+  useHistoryLayer(isMistakeModalOpen, () => setIsMistakeModalOpen(false), () => setIsMistakeModalOpen(true));
+  useHistoryLayer(Boolean(legalModalTab), () => setLegalModalTab(null), () => setLegalModalTab(lastLegalTabRef.current));
+  useHistoryLayer(Boolean(testResult), () => setTestResult(null), () => { if (lastTestResultRef.current) setTestResult(lastTestResultRef.current); });
+  // Dashboard is also a real route (/dashboard?tab=wallet) so refresh and
+  // deep links open it; opening it from inside the app stays a layer.
+  useHistoryLayer(isDashboardOpen && activeTab !== 'dashboard', () => setIsDashboardOpen(false), () => setIsDashboardOpen(true));
+  useEffect(() => {
+    if (activeTab === 'dashboard') setIsDashboardOpen(true);
+  }, [activeTab]);
+  useEffect(() => {
+    if (activeTab === 'dashboard' && authResolved && !session?.user) {
+      setIsDashboardOpen(false);
+      setActiveTab('login', '', { replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, authResolved, session?.user?.id]);
   const [savedSessions, setSavedSessions] = useState(() => loadSavedSessions());
   const [activeSavedSession, setActiveSavedSession] = useState(null);
   const [resumeDailyQuizId, setResumeDailyQuizId] = useState(null);
@@ -1172,7 +1206,7 @@ export default function App() {
     pendingPassProIntentRef.current = null;
     clearPassProIntent();
     if (pendingAuthLaunchRef.current) return false; // a pending test wins
-    openPassProModal(intent.tab, intent.planKey);
+    openPassProModal(intent.tab, intent.planKey, { replace: true });
     return true;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
@@ -1188,7 +1222,7 @@ export default function App() {
       setAuthModalInitialMode('login');
       if (consumePassProIntent()) return;
       if (fromAuthPage) {
-        setActiveTab('home', '');
+        setActiveTab('home', '', { replace: true });
         if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
@@ -1207,7 +1241,7 @@ export default function App() {
 
   // Password-recovery arrival lands on the /login page in reset mode.
   useEffect(() => {
-    if (isPasswordRecoveryArrival()) setActiveTab('login', '');
+    if (isPasswordRecoveryArrival()) setActiveTab('login', '', { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1946,7 +1980,7 @@ export default function App() {
     if (_activeTab !== 'login' && _activeTab !== 'signup') return;
     const isRecovery = /type=recovery/i.test(`${window.location.search || ''}${window.location.hash || ''}`);
     if (!isRecovery) {
-      setActiveTab('home', '');
+      setActiveTab('home', '', { replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.user?.id, _activeTab]);
@@ -2832,12 +2866,12 @@ export default function App() {
                 pendingAuthLaunchRef.current = null;
                 setAuthModalMessage('');
                 setAuthModalInitialMode('login');
-                setActiveTab('home', '');
+                setActiveTab('home', '', { replace: true });
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               onSwitchRoute={(nextMode) => {
                 setAuthModalInitialMode(nextMode === 'signup' ? 'signup' : 'login');
-                setActiveTab(nextMode === 'signup' ? 'signup' : 'login', '');
+                setActiveTab(nextMode === 'signup' ? 'signup' : 'login', '', { replace: true });
               }}
               onAuthSuccess={(newSession, meta) =>
                 handleAuthSuccess(newSession, { fromAuthPage: true, reason: meta?.reason })
@@ -3528,7 +3562,10 @@ export default function App() {
             onNavigateTab={handleNavigateFromFooter}
             launchingWeakTopicKey={launchingWeakTopicKey}
             launchingAdaptive={launchingAdaptive}
-            onClose={() => setIsDashboardOpen(false)}
+            onClose={() => {
+              setIsDashboardOpen(false);
+              if (activeTab === 'dashboard') setActiveTab('home', '', { replace: true });
+            }}
             onLogout={handleLogout}
             onOpenPassPro={(tab = 'paid', planKey = 'pass_pro_annual') => openPassProModal(tab, planKey)}
             onRefreshProfile={() => fetchUserProfile(session.user.id)}

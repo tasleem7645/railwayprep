@@ -190,12 +190,37 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
   const pickCategory = (id) => {
     setCatId(id); setIssue(''); setState('idle'); setCreated(null); setOpenAnswer(null);
     try {
+      // Push (not replace): back returns to the category list one step.
       const url = new URL(window.location.href);
-      url.searchParams.set('cat', id);
-      window.history.replaceState({}, '', url);
+      if (id) url.searchParams.set('cat', id); else url.searchParams.delete('cat');
+      window.history.pushState({ tab: 'support' }, '', url);
     } catch {}
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  useEffect(() => {
+    const onPop = () => {
+      try {
+        const q = new URLSearchParams(window.location.search).get('cat');
+        setCatId(CATEGORIES.some((c) => c.id === q) ? q : null);
+      } catch {}
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  // Form draft survives an accidental back/refresh.
+  useEffect(() => {
+    try {
+      const d = JSON.parse(localStorage.getItem('rp_support_draft_v1') || 'null');
+      if (d) { if (d.issue) setIssue(d.issue); if (d.message) setMessage(d.message); if (d.detail) setDetail(d.detail); }
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    try {
+      if (issue || message || detail) localStorage.setItem('rp_support_draft_v1', JSON.stringify({ issue, message, detail }));
+      else localStorage.removeItem('rp_support_draft_v1');
+    } catch {}
+  }, [issue, message, detail]);
 
   const pickScreenshot = (file) => {
     if (!file) return;

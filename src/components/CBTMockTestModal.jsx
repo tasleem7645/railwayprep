@@ -294,20 +294,67 @@ export default function CBTMockTestModal({
     };
   }, []);
 
-  // Back button must not throw the student out of the test: trap it
-  // and open the pause/save dialog instead.
+  // Back navigation (23 Dec audit): ONE trap history entry for the whole
+  // test modal, pushed on mount so the instructions screen is covered too.
+  // Back order: instructions -> close to the list; running test -> close
+  // the top-most inner modal first, then pause dialog; pause dialog ->
+  // resume. Exit/submit consumes the trap entry (exitTestHistory) so no
+  // dead back-press is left behind for the result screen.
+  const backStateRef = useRef({});
+  backStateRef.current = {
+    hasStarted, showPauseModal, showConfirmSubmit, showSectionSubmit,
+    showQuestionPaper, showInstructions, isPaletteOpen, isDesktopViewport,
+  };
+  const exitingTestRef = useRef(false);
+  const exitTestHistory = (done) => {
+    if (exitingTestRef.current) { done?.(); return; }
+    exitingTestRef.current = true;
+    if (window.history.state?.rpTest === test.id) {
+      const onPop = () => {
+        window.removeEventListener('popstate', onPop);
+        done?.();
+      };
+      window.addEventListener('popstate', onPop);
+      window.history.back();
+      window.setTimeout(() => {
+        window.removeEventListener('popstate', onPop);
+        if (exitingTestRef.current) { exitingTestRef.current = false; done?.(); }
+      }, 350);
+    } else {
+      done?.();
+    }
+  };
   useEffect(() => {
-    if (!hasStarted) return undefined;
-    try { window.history.pushState({ rpTest: test.id }, ''); } catch {}
+    try { window.history.pushState({ ...(window.history.state || {}), rpTest: test.id }, ''); } catch {}
     const onPop = () => {
-      try { window.history.pushState({ rpTest: test.id }, ''); } catch {}
-      setIsPaused(true);
-      setShowPauseModal(true);
+      if (exitingTestRef.current) return;
+      const st = backStateRef.current;
+      if (!st.hasStarted) {
+        onClose();
+        return;
+      }
+      try { window.history.pushState({ ...(window.history.state || {}), rpTest: test.id }, ''); } catch {}
+      if (st.showConfirmSubmit) setShowConfirmSubmit(false);
+      else if (st.showSectionSubmit) setShowSectionSubmit(false);
+      else if (st.showQuestionPaper) setShowQuestionPaper(false);
+      else if (st.showInstructions) setShowInstructions(false);
+      else if (st.isPaletteOpen && !st.isDesktopViewport) setIsPaletteOpen(false);
+      else if (st.showPauseModal) { setShowPauseModal(false); setIsPaused(false); }
+      else { setIsPaused(true); setShowPauseModal(true); }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasStarted, test.id]);
+  }, [test.id]);
+
+  // Refresh / tab-close warning while a test is running (attempt is
+  // auto-saved, this only stops accidental loss of the live screen).
+  useEffect(() => {
+    if (!hasStarted) return undefined;
+    const onBeforeUnload = (e) => { e.preventDefault(); e.returnValue = ''; };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [hasStarted]);
 
   // Palette follows breakpoint crossings (mobile<->desktop resize)
   // without remounting or losing state.
@@ -366,11 +413,10 @@ export default function CBTMockTestModal({
   const handleConfirmSaveAndExit = () => {
     const session = getSessionPayload();
     saveSavedSession(session);
-    if (onPauseAndExit) {
-      onPauseAndExit(session);
-    } else {
-      onClose();
-    }
+    exitTestHistory(() => {
+      if (onPauseAndExit) onPauseAndExit(session);
+      else onClose();
+    });
   };
 
   const formatOverallTime = (seconds) => {
@@ -590,7 +636,7 @@ export default function CBTMockTestModal({
     }
     removeSavedSession(test.id);
     setIsPaletteOpen(false);
-    onSubmitTest({
+    exitTestHistory(() => onSubmitTest({
       test: { ...test, questions, totalQuestions: questions.length, partDVariant: hasPartDChoice ? partDVariant : test.partDVariant },
       answers,
       confidence,
@@ -598,7 +644,7 @@ export default function CBTMockTestModal({
       questionTimes,
       lang: globalLang,
       timeTakenSeconds: (test.durationMinutes * 60) - timeLeft
-    });
+    }));
   };
 
   // Every Submit entry point routes here: in a sectional-timer test
@@ -897,7 +943,7 @@ export default function CBTMockTestModal({
         {/* Header Bar (Distraction-Free Slate #181B22) */}
         <header className="bg-[#181B22] border-b border-[#2A303E] px-4 sm:px-8 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 flex items-center justify-between shrink-0 text-white">
           <button
-            onClick={onClose}
+            onClick={() => exitTestHistory(onClose)}
             className="flex items-center gap-2 text-white font-bold text-sm cursor-pointer min-h-[40px] hover:text-[#FB923C] transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />

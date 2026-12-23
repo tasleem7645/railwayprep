@@ -53,7 +53,15 @@ export default function LiveTestsView({
   attemptSummaries = {},
   onOpenAuth,
 }) {
-  const [section, setSection] = useState('today');
+  const [section, setSection] = useState(() => { try { const v = new URLSearchParams(window.location.search).get('section'); return ['today','leaderboard','upcoming'].includes(v) ? v : 'today'; } catch { return 'today'; } });
+  useEffect(() => {
+    if (window.location.pathname !== '/live-tests') return;
+    try {
+      const url = new URL(window.location.href);
+      if (section === 'today') url.searchParams.delete('section'); else url.searchParams.set('section', section);
+      window.history.replaceState(window.history.state, '', url);
+    } catch {}
+  }, [section]);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [rewardsCfg, setRewardsCfg] = useState(DEFAULT_LEADERBOARD_REWARDS_CONFIG);
 
