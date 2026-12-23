@@ -5,7 +5,7 @@ export const PYQ_WEIGHTAGE_STATS = {
     "totalShifts": 220,
     "examCount": 7,
     "repeatedBankCount": 120,
-    "otherBreakdownPct": 11.1
+    "otherBreakdownPct": 10.3
   },
   "examProfiles": [
     {
@@ -17,15 +17,15 @@ export const PYQ_WEIGHTAGE_STATS = {
       "subjects": [
         {
           "subject": "Reasoning & Intelligence",
-          "totalCount": 6679,
-          "avgPerShift": 30.4,
-          "pctOfExam": 31.0,
+          "totalCount": 6659,
+          "avgPerShift": 30.3,
+          "pctOfExam": 30.9,
           "chapters": [
             {
               "chapter": "Analogy & Classification (Odd One Out)",
-              "count": 1013,
-              "pctInSubject": 15.2,
-              "avgPerShift": 4.6,
+              "count": 1047,
+              "pctInSubject": 15.7,
+              "avgPerShift": 4.76,
               "tier": "MUST DO",
               "topTopics": [
                 "Blood Relations",
@@ -35,9 +35,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Series & Missing Numbers",
-              "count": 933,
-              "pctInSubject": 14.0,
-              "avgPerShift": 4.24,
+              "count": 948,
+              "pctInSubject": 14.2,
+              "avgPerShift": 4.31,
               "tier": "MUST DO",
               "topTopics": [
                 "Analytical & Verbal Reasoning",
@@ -47,9 +47,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Mathematical Operations & Sets",
-              "count": 857,
-              "pctInSubject": 12.8,
-              "avgPerShift": 3.9,
+              "count": 864,
+              "pctInSubject": 13.0,
+              "avgPerShift": 3.93,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Mathematical Operations & Number Analogy",
@@ -59,9 +59,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Blood Relations & Direction Sense",
-              "count": 839,
-              "pctInSubject": 12.6,
-              "avgPerShift": 3.81,
+              "count": 851,
+              "pctInSubject": 12.8,
+              "avgPerShift": 3.87,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Direction & Distance Sense",
@@ -70,18 +70,10 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Miscellaneous (Reasoning)",
-              "count": 810,
-              "pctInSubject": 12.1,
-              "avgPerShift": 3.68,
-              "tier": "HIGH YIELD",
-              "topTopics": []
-            },
-            {
               "chapter": "Coding-Decoding & Letter Patterns",
-              "count": 787,
-              "pctInSubject": 11.8,
-              "avgPerShift": 3.58,
+              "count": 795,
+              "pctInSubject": 11.9,
+              "avgPerShift": 3.61,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Coding-Decoding & Letter Series",
@@ -90,9 +82,17 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
+              "chapter": "Miscellaneous (Reasoning)",
+              "count": 712,
+              "pctInSubject": 10.7,
+              "avgPerShift": 3.24,
+              "tier": "HIGH YIELD",
+              "topTopics": []
+            },
+            {
               "chapter": "Syllogism & Logical Statements",
               "count": 703,
-              "pctInSubject": 10.5,
+              "pctInSubject": 10.6,
               "avgPerShift": 3.2,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -103,9 +103,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Seating Arrangement & Puzzles",
-              "count": 587,
-              "pctInSubject": 8.8,
-              "avgPerShift": 2.67,
+              "count": 590,
+              "pctInSubject": 8.9,
+              "avgPerShift": 2.68,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Floor/Building Arrangement",
@@ -115,7 +115,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Clock, Calendar, Venn & Visual",
-              "count": 150,
+              "count": 149,
               "pctInSubject": 2.2,
               "avgPerShift": 0.68,
               "tier": "CORE",
@@ -129,15 +129,15 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "General Awareness & GK",
-          "totalCount": 6348,
-          "avgPerShift": 28.9,
-          "pctOfExam": 29.5,
+          "totalCount": 6338,
+          "avgPerShift": 28.8,
+          "pctOfExam": 29.4,
           "chapters": [
             {
               "chapter": "Awards, Sports, Books & Summits",
-              "count": 1173,
-              "pctInSubject": 18.5,
-              "avgPerShift": 5.33,
+              "count": 1179,
+              "pctInSubject": 18.6,
+              "avgPerShift": 5.36,
               "tier": "MUST DO",
               "topTopics": [
                 "General Awareness & Current Affairs",
@@ -147,9 +147,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Science, Tech & Computers",
-              "count": 1025,
+              "count": 1023,
               "pctInSubject": 16.1,
-              "avgPerShift": 4.66,
+              "avgPerShift": 4.65,
               "tier": "MUST DO",
               "topTopics": [
                 "General Awareness & Current Affairs",
@@ -159,17 +159,17 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Miscellaneous (General)",
-              "count": 1011,
-              "pctInSubject": 15.9,
-              "avgPerShift": 4.6,
+              "count": 989,
+              "pctInSubject": 15.6,
+              "avgPerShift": 4.5,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
               "chapter": "Indian Polity & Constitution",
-              "count": 896,
-              "pctInSubject": 14.1,
-              "avgPerShift": 4.07,
+              "count": 906,
+              "pctInSubject": 14.3,
+              "avgPerShift": 4.12,
               "tier": "MUST DO",
               "topTopics": [
                 "Static GK - Indian Polity",
@@ -179,9 +179,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Economy, Banking & Schemes",
-              "count": 824,
+              "count": 823,
               "pctInSubject": 13.0,
-              "avgPerShift": 3.75,
+              "avgPerShift": 3.74,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "General Awareness & Current Affairs",
@@ -191,7 +191,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Geography, Rivers & Ecology",
-              "count": 753,
+              "count": 752,
               "pctInSubject": 11.9,
               "avgPerShift": 3.42,
               "tier": "HIGH YIELD",
@@ -217,15 +217,15 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "Mathematics",
-          "totalCount": 6079,
-          "avgPerShift": 27.6,
-          "pctOfExam": 28.2,
+          "totalCount": 6172,
+          "avgPerShift": 28.1,
+          "pctOfExam": 28.7,
           "chapters": [
             {
               "chapter": "Number System, HCF/LCM & Simplification",
-              "count": 1096,
-              "pctInSubject": 18.0,
-              "avgPerShift": 4.98,
+              "count": 1038,
+              "pctInSubject": 16.8,
+              "avgPerShift": 4.72,
               "tier": "MUST DO",
               "topTopics": [
                 "VBODMAS & Exact Simplification Order: Roots/Brackets -> Of -> ÷ -> × -> +/−",
@@ -235,9 +235,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Trigonometry & Heights",
-              "count": 849,
-              "pctInSubject": 14.0,
-              "avgPerShift": 3.86,
+              "count": 914,
+              "pctInSubject": 14.8,
+              "avgPerShift": 4.15,
               "tier": "MUST DO",
               "topTopics": [
                 "Quantitative Aptitude",
@@ -247,9 +247,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Ratio, Proportion & Mixture",
-              "count": 834,
+              "count": 848,
               "pctInSubject": 13.7,
-              "avgPerShift": 3.79,
+              "avgPerShift": 3.85,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Quantitative Aptitude",
@@ -259,9 +259,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Simple & Compound Interest",
-              "count": 475,
-              "pctInSubject": 7.8,
-              "avgPerShift": 2.16,
+              "count": 478,
+              "pctInSubject": 7.7,
+              "avgPerShift": 2.17,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Direct Simple Interest (SI = P × R × T / 100)",
@@ -271,9 +271,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Profit, Loss & Discount",
-              "count": 459,
-              "pctInSubject": 7.6,
-              "avgPerShift": 2.09,
+              "count": 462,
+              "pctInSubject": 7.5,
+              "avgPerShift": 2.1,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Successive Discount",
@@ -283,9 +283,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Geometry",
-              "count": 349,
+              "count": 353,
               "pctInSubject": 5.7,
-              "avgPerShift": 1.59,
+              "avgPerShift": 1.6,
               "tier": "CORE",
               "topTopics": [
                 "Quantitative Aptitude",
@@ -295,9 +295,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Time, Speed, Distance & Trains",
-              "count": 347,
+              "count": 350,
               "pctInSubject": 5.7,
-              "avgPerShift": 1.58,
+              "avgPerShift": 1.59,
               "tier": "CORE",
               "topTopics": [
                 "Basic TSD",
@@ -307,9 +307,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Statistics & Data Interpretation",
-              "count": 318,
-              "pctInSubject": 5.2,
-              "avgPerShift": 1.45,
+              "count": 333,
+              "pctInSubject": 5.4,
+              "avgPerShift": 1.51,
               "tier": "CORE",
               "topTopics": [
                 "Mean of Grouped Data",
@@ -319,21 +319,21 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Percentage",
-              "count": 280,
-              "pctInSubject": 4.6,
-              "avgPerShift": 1.27,
+              "count": 296,
+              "pctInSubject": 4.8,
+              "avgPerShift": 1.35,
               "tier": "CORE",
               "topTopics": [
                 "Direct Change Law: ΔSavings = ΔIncome − ΔExpenditure",
                 "Data Interpretation Percentage Comparison Formula",
-                "Unit-5 Square Shortcut: 65² = (6 × 7) | 25 = 4225"
+                "Mathematics (18 Feb 2026 Shift 3)"
               ]
             },
             {
               "chapter": "Mensuration 2D & 3D",
-              "count": 274,
+              "count": 280,
               "pctInSubject": 4.5,
-              "avgPerShift": 1.25,
+              "avgPerShift": 1.27,
               "tier": "CORE",
               "topTopics": [
                 "Geometry & Mensuration",
@@ -343,14 +343,26 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Average & Weighted Mean",
-              "count": 266,
+              "count": 274,
               "pctInSubject": 4.4,
-              "avgPerShift": 1.21,
+              "avgPerShift": 1.25,
               "tier": "CORE",
               "topTopics": [
                 "Averages & Statistics",
                 "Weighted Average",
                 "Simple Mean"
+              ]
+            },
+            {
+              "chapter": "Algebra & Equations",
+              "count": 234,
+              "pctInSubject": 3.8,
+              "avgPerShift": 1.06,
+              "tier": "CORE",
+              "topTopics": [
+                "Quantitative Aptitude",
+                "Mathematics (05 Nov 2026 Shift 8)",
+                "Two Successive Changes"
               ]
             },
             {
@@ -366,22 +378,10 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Algebra & Equations",
-              "count": 227,
-              "pctInSubject": 3.7,
-              "avgPerShift": 1.03,
-              "tier": "CORE",
-              "topTopics": [
-                "Quantitative Aptitude",
-                "Mathematics (05 Nov 2026 Shift 8)",
-                "Two Successive Changes"
-              ]
-            },
-            {
               "chapter": "Miscellaneous (Mathematics)",
-              "count": 71,
-              "pctInSubject": 1.2,
-              "avgPerShift": 0.32,
+              "count": 78,
+              "pctInSubject": 1.3,
+              "avgPerShift": 0.35,
               "tier": "CORE",
               "topTopics": []
             }
@@ -389,23 +389,15 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "General Science",
-          "totalCount": 2332,
-          "avgPerShift": 10.6,
-          "pctOfExam": 10.8,
+          "totalCount": 2267,
+          "avgPerShift": 10.3,
+          "pctOfExam": 10.5,
           "chapters": [
             {
-              "chapter": "Miscellaneous (General)",
-              "count": 457,
-              "pctInSubject": 19.6,
-              "avgPerShift": 2.08,
-              "tier": "MUST DO",
-              "topTopics": []
-            },
-            {
               "chapter": "Physics: Mechanics, Motion & Energy",
-              "count": 430,
-              "pctInSubject": 18.4,
-              "avgPerShift": 1.95,
+              "count": 433,
+              "pctInSubject": 19.1,
+              "avgPerShift": 1.97,
               "tier": "MUST DO",
               "topTopics": [
                 "Physics",
@@ -414,10 +406,18 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
+              "chapter": "Miscellaneous (General)",
+              "count": 400,
+              "pctInSubject": 17.6,
+              "avgPerShift": 1.82,
+              "tier": "MUST DO",
+              "topTopics": []
+            },
+            {
               "chapter": "Chemistry: Reactions, Acids, Bases & Salts",
-              "count": 281,
-              "pctInSubject": 12.0,
-              "avgPerShift": 1.28,
+              "count": 280,
+              "pctInSubject": 12.4,
+              "avgPerShift": 1.27,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Chemistry",
@@ -427,8 +427,8 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Biology: Plants, Cell & Ecosystem",
-              "count": 239,
-              "pctInSubject": 10.2,
+              "count": 240,
+              "pctInSubject": 10.6,
               "avgPerShift": 1.09,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -438,22 +438,10 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Physics: Electricity & Magnetism",
-              "count": 223,
-              "pctInSubject": 9.6,
-              "avgPerShift": 1.01,
-              "tier": "HIGH YIELD",
-              "topTopics": [
-                "Physics",
-                "Current Electricity (Ohm's Law, Circuits)",
-                "Magnetic Effects of Current"
-              ]
-            },
-            {
               "chapter": "Physics: Light, Optics & Spectrum",
-              "count": 218,
-              "pctInSubject": 9.3,
-              "avgPerShift": 0.99,
+              "count": 223,
+              "pctInSubject": 9.8,
+              "avgPerShift": 1.01,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Physics",
@@ -462,10 +450,22 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
+              "chapter": "Physics: Electricity & Magnetism",
+              "count": 207,
+              "pctInSubject": 9.1,
+              "avgPerShift": 0.94,
+              "tier": "HIGH YIELD",
+              "topTopics": [
+                "Physics",
+                "Current Electricity (Ohm's Law, Circuits)",
+                "Magnetic Effects of Current"
+              ]
+            },
+            {
               "chapter": "Biology: Human Body, Health & Nutrition",
-              "count": 166,
-              "pctInSubject": 7.1,
-              "avgPerShift": 0.75,
+              "count": 167,
+              "pctInSubject": 7.4,
+              "avgPerShift": 0.76,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Biology",
@@ -475,8 +475,8 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Chemistry: Atoms & Periodic Table",
-              "count": 138,
-              "pctInSubject": 5.9,
+              "count": 139,
+              "pctInSubject": 6.1,
               "avgPerShift": 0.63,
               "tier": "CORE",
               "topTopics": [
@@ -487,9 +487,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Chemistry: Metals, Non-Metals & Organic",
-              "count": 96,
+              "count": 94,
               "pctInSubject": 4.1,
-              "avgPerShift": 0.44,
+              "avgPerShift": 0.43,
               "tier": "CORE",
               "topTopics": [
                 "Chemistry",
@@ -500,7 +500,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Physics: Sound, Heat & Units",
               "count": 84,
-              "pctInSubject": 3.6,
+              "pctInSubject": 3.7,
               "avgPerShift": 0.38,
               "tier": "CORE",
               "topTopics": [
@@ -513,23 +513,23 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "Basic Science & Engineering",
-          "totalCount": 87,
+          "totalCount": 89,
           "avgPerShift": 0.4,
           "pctOfExam": 0.4,
           "chapters": [
             {
               "chapter": "Miscellaneous (Basic)",
-              "count": 31,
-              "pctInSubject": 35.6,
-              "avgPerShift": 0.14,
+              "count": 28,
+              "pctInSubject": 31.5,
+              "avgPerShift": 0.13,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
               "chapter": "Work, Power, Energy & Motion",
-              "count": 17,
-              "pctInSubject": 19.5,
-              "avgPerShift": 0.08,
+              "count": 19,
+              "pctInSubject": 21.3,
+              "avgPerShift": 0.09,
               "tier": "MUST DO",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
@@ -538,9 +538,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Engineering Drawing & Views",
-              "count": 16,
-              "pctInSubject": 18.4,
-              "avgPerShift": 0.07,
+              "count": 17,
+              "pctInSubject": 19.1,
+              "avgPerShift": 0.08,
               "tier": "MUST DO",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
@@ -549,9 +549,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Basic Electricity, IT & Safety",
-              "count": 16,
-              "pctInSubject": 18.4,
-              "avgPerShift": 0.07,
+              "count": 17,
+              "pctInSubject": 19.1,
+              "avgPerShift": 0.08,
               "tier": "MUST DO",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
@@ -560,13 +560,13 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Heat, Temperature & Units",
-              "count": 7,
-              "pctInSubject": 8.0,
-              "avgPerShift": 0.03,
+              "count": 8,
+              "pctInSubject": 9.0,
+              "avgPerShift": 0.04,
               "tier": "HIGH YIELD",
               "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
               ]
             }
           ]
@@ -676,26 +676,26 @@ export const PYQ_WEIGHTAGE_STATS = {
           "chapters": [
             {
               "chapter": "Number System, HCF/LCM & Simplification",
-              "count": 140,
-              "pctInSubject": 19.4,
-              "avgPerShift": 5.83,
+              "count": 111,
+              "pctInSubject": 15.4,
+              "avgPerShift": 4.62,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
               "chapter": "Ratio, Proportion & Mixture",
-              "count": 97,
-              "pctInSubject": 13.5,
-              "avgPerShift": 4.04,
+              "count": 99,
+              "pctInSubject": 13.8,
+              "avgPerShift": 4.12,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
               "chapter": "Trigonometry & Heights",
-              "count": 77,
-              "pctInSubject": 10.7,
-              "avgPerShift": 3.21,
-              "tier": "HIGH YIELD",
+              "count": 92,
+              "pctInSubject": 12.8,
+              "avgPerShift": 3.83,
+              "tier": "MUST DO",
               "topTopics": []
             },
             {
@@ -708,22 +708,14 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Time, Work & Pipes",
-              "count": 49,
-              "pctInSubject": 6.8,
-              "avgPerShift": 2.04,
+              "count": 48,
+              "pctInSubject": 6.7,
+              "avgPerShift": 2.0,
               "tier": "HIGH YIELD",
               "topTopics": []
             },
             {
               "chapter": "Average & Weighted Mean",
-              "count": 47,
-              "pctInSubject": 6.5,
-              "avgPerShift": 1.96,
-              "tier": "HIGH YIELD",
-              "topTopics": []
-            },
-            {
-              "chapter": "Geometry",
               "count": 47,
               "pctInSubject": 6.5,
               "avgPerShift": 1.96,
@@ -739,18 +731,26 @@ export const PYQ_WEIGHTAGE_STATS = {
               "topTopics": []
             },
             {
-              "chapter": "Algebra & Equations",
-              "count": 43,
-              "pctInSubject": 6.0,
-              "avgPerShift": 1.79,
+              "chapter": "Geometry",
+              "count": 46,
+              "pctInSubject": 6.4,
+              "avgPerShift": 1.92,
               "tier": "HIGH YIELD",
               "topTopics": []
             },
             {
               "chapter": "Statistics & Data Interpretation",
-              "count": 38,
-              "pctInSubject": 5.3,
-              "avgPerShift": 1.58,
+              "count": 46,
+              "pctInSubject": 6.4,
+              "avgPerShift": 1.92,
+              "tier": "HIGH YIELD",
+              "topTopics": []
+            },
+            {
+              "chapter": "Algebra & Equations",
+              "count": 45,
+              "pctInSubject": 6.2,
+              "avgPerShift": 1.88,
               "tier": "HIGH YIELD",
               "topTopics": []
             },
@@ -764,17 +764,17 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Mensuration 2D & 3D",
-              "count": 32,
-              "pctInSubject": 4.4,
-              "avgPerShift": 1.33,
+              "count": 31,
+              "pctInSubject": 4.3,
+              "avgPerShift": 1.29,
               "tier": "CORE",
               "topTopics": []
             },
             {
               "chapter": "Percentage",
-              "count": 18,
-              "pctInSubject": 2.5,
-              "avgPerShift": 0.75,
+              "count": 23,
+              "pctInSubject": 3.2,
+              "avgPerShift": 0.96,
               "tier": "CORE",
               "topTopics": []
             }
@@ -899,9 +899,9 @@ export const PYQ_WEIGHTAGE_STATS = {
           "chapters": [
             {
               "chapter": "Awards, Sports, Books & Summits",
-              "count": 377,
+              "count": 378,
               "pctInSubject": 20.1,
-              "avgPerShift": 8.02,
+              "avgPerShift": 8.04,
               "tier": "MUST DO",
               "topTopics": [
                 "Current Affairs - Awards & Sports",
@@ -923,9 +923,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Geography, Rivers & Ecology",
-              "count": 268,
-              "pctInSubject": 14.3,
-              "avgPerShift": 5.7,
+              "count": 267,
+              "pctInSubject": 14.2,
+              "avgPerShift": 5.68,
               "tier": "MUST DO",
               "topTopics": [
                 "Static GK - Geography & Ecology",
@@ -986,26 +986,26 @@ export const PYQ_WEIGHTAGE_STATS = {
           "pctOfExam": 30.0,
           "chapters": [
             {
+              "chapter": "Trigonometry & Heights",
+              "count": 231,
+              "pctInSubject": 16.4,
+              "avgPerShift": 4.91,
+              "tier": "MUST DO",
+              "topTopics": []
+            },
+            {
               "chapter": "Number System, HCF/LCM & Simplification",
-              "count": 265,
-              "pctInSubject": 18.8,
-              "avgPerShift": 5.64,
+              "count": 218,
+              "pctInSubject": 15.5,
+              "avgPerShift": 4.64,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
               "chapter": "Ratio, Proportion & Mixture",
-              "count": 214,
+              "count": 215,
               "pctInSubject": 15.2,
-              "avgPerShift": 4.55,
-              "tier": "MUST DO",
-              "topTopics": []
-            },
-            {
-              "chapter": "Trigonometry & Heights",
-              "count": 191,
-              "pctInSubject": 13.5,
-              "avgPerShift": 4.06,
+              "avgPerShift": 4.57,
               "tier": "MUST DO",
               "topTopics": []
             },
@@ -1018,6 +1018,14 @@ export const PYQ_WEIGHTAGE_STATS = {
               "topTopics": []
             },
             {
+              "chapter": "Statistics & Data Interpretation",
+              "count": 92,
+              "pctInSubject": 6.5,
+              "avgPerShift": 1.96,
+              "tier": "HIGH YIELD",
+              "topTopics": []
+            },
+            {
               "chapter": "Simple & Compound Interest",
               "count": 90,
               "pctInSubject": 6.4,
@@ -1026,31 +1034,31 @@ export const PYQ_WEIGHTAGE_STATS = {
               "topTopics": []
             },
             {
-              "chapter": "Statistics & Data Interpretation",
-              "count": 87,
-              "pctInSubject": 6.2,
-              "avgPerShift": 1.85,
-              "tier": "HIGH YIELD",
-              "topTopics": []
-            },
-            {
               "chapter": "Average & Weighted Mean",
-              "count": 79,
-              "pctInSubject": 5.6,
-              "avgPerShift": 1.68,
+              "count": 78,
+              "pctInSubject": 5.5,
+              "avgPerShift": 1.66,
               "tier": "HIGH YIELD",
               "topTopics": []
             },
             {
               "chapter": "Mensuration 2D & 3D",
-              "count": 75,
-              "pctInSubject": 5.3,
-              "avgPerShift": 1.6,
+              "count": 76,
+              "pctInSubject": 5.4,
+              "avgPerShift": 1.62,
               "tier": "HIGH YIELD",
               "topTopics": []
             },
             {
               "chapter": "Algebra & Equations",
+              "count": 67,
+              "pctInSubject": 4.8,
+              "avgPerShift": 1.43,
+              "tier": "CORE",
+              "topTopics": []
+            },
+            {
+              "chapter": "Percentage",
               "count": 66,
               "pctInSubject": 4.7,
               "avgPerShift": 1.4,
@@ -1066,18 +1074,10 @@ export const PYQ_WEIGHTAGE_STATS = {
               "topTopics": []
             },
             {
-              "chapter": "Percentage",
-              "count": 65,
-              "pctInSubject": 4.6,
-              "avgPerShift": 1.38,
-              "tier": "CORE",
-              "topTopics": []
-            },
-            {
               "chapter": "Time, Work & Pipes",
-              "count": 61,
+              "count": 60,
               "pctInSubject": 4.3,
-              "avgPerShift": 1.3,
+              "avgPerShift": 1.28,
               "tier": "CORE",
               "topTopics": []
             },
@@ -2493,9 +2493,9 @@ export const PYQ_WEIGHTAGE_STATS = {
           "chapters": [
             {
               "chapter": "Mathematical Operations & Sets",
-              "count": 77,
-              "pctInSubject": 20.6,
-              "avgPerShift": 8.56,
+              "count": 78,
+              "pctInSubject": 20.9,
+              "avgPerShift": 8.67,
               "tier": "MUST DO",
               "topTopics": [
                 "General Intelligence & Reasoning (05 Nov 2026 Shift 7)",
@@ -2505,9 +2505,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Coding-Decoding & Letter Patterns",
-              "count": 73,
-              "pctInSubject": 19.6,
-              "avgPerShift": 8.11,
+              "count": 74,
+              "pctInSubject": 19.8,
+              "avgPerShift": 8.22,
               "tier": "MUST DO",
               "topTopics": [
                 "General Intelligence & Reasoning (03 Nov 2026 Shift 2)",
@@ -2529,21 +2529,21 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Analogy & Classification (Odd One Out)",
-              "count": 44,
-              "pctInSubject": 11.8,
-              "avgPerShift": 4.89,
+              "count": 45,
+              "pctInSubject": 12.1,
+              "avgPerShift": 5.0,
               "tier": "MUST DO",
               "topTopics": [
                 "General Intelligence & Reasoning (03 Nov 2026 Shift 2)",
-                "General Intelligence & Reasoning (04 Nov 2026 Shift 4)",
-                "General Intelligence & Reasoning (04 Nov 2026 Shift 5)"
+                "General Intelligence & Reasoning (03 Nov 2026 Shift 3)",
+                "General Intelligence & Reasoning (04 Nov 2026 Shift 4)"
               ]
             },
             {
               "chapter": "Miscellaneous (Reasoning)",
-              "count": 35,
-              "pctInSubject": 9.4,
-              "avgPerShift": 3.89,
+              "count": 32,
+              "pctInSubject": 8.6,
+              "avgPerShift": 3.56,
               "tier": "MUST DO",
               "topTopics": []
             },
@@ -2599,14 +2599,14 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "Mathematics",
-          "totalCount": 221,
-          "avgPerShift": 24.6,
-          "pctOfExam": 32.7,
+          "totalCount": 224,
+          "avgPerShift": 24.9,
+          "pctOfExam": 33.2,
           "chapters": [
             {
               "chapter": "Trigonometry & Heights",
               "count": 41,
-              "pctInSubject": 18.6,
+              "pctInSubject": 18.3,
               "avgPerShift": 4.56,
               "tier": "MUST DO",
               "topTopics": [
@@ -2617,33 +2617,33 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Ratio, Proportion & Mixture",
-              "count": 28,
-              "pctInSubject": 12.7,
-              "avgPerShift": 3.11,
+              "count": 29,
+              "pctInSubject": 12.9,
+              "avgPerShift": 3.22,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Mathematics (04 Nov 2026 Shift 6)",
                 "Mathematics (03 Nov 2026 Shift 2)",
-                "Mathematics (04 Nov 2026 Shift 4)"
+                "Mathematics (03 Nov 2026 Shift 3)"
               ]
             },
             {
               "chapter": "Profit, Loss & Discount",
-              "count": 24,
-              "pctInSubject": 10.9,
-              "avgPerShift": 2.67,
+              "count": 25,
+              "pctInSubject": 11.2,
+              "avgPerShift": 2.78,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Mathematics (05 Nov 2026 Shift 9)",
-                "Mathematics (04 Nov 2026 Shift 4)",
-                "Mathematics (04 Nov 2026 Shift 6)"
+                "Mathematics (03 Nov 2026 Shift 3)",
+                "Mathematics (04 Nov 2026 Shift 4)"
               ]
             },
             {
               "chapter": "Number System, HCF/LCM & Simplification",
-              "count": 24,
-              "pctInSubject": 10.9,
-              "avgPerShift": 2.67,
+              "count": 25,
+              "pctInSubject": 11.2,
+              "avgPerShift": 2.78,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Last 2 digits (`2B`) ÷ 4✓ (min B=0) + Sum ÷ 3✓",
@@ -2653,9 +2653,9 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Simple & Compound Interest",
-              "count": 22,
-              "pctInSubject": 10.0,
-              "avgPerShift": 2.44,
+              "count": 23,
+              "pctInSubject": 10.3,
+              "avgPerShift": 2.56,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Final Amount Under Simple Interest: A = P × (1 + RT/100)",
@@ -2666,7 +2666,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Geometry",
               "count": 21,
-              "pctInSubject": 9.5,
+              "pctInSubject": 9.4,
               "avgPerShift": 2.33,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2678,7 +2678,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Time, Speed, Distance & Trains",
               "count": 18,
-              "pctInSubject": 8.1,
+              "pctInSubject": 8.0,
               "avgPerShift": 2.0,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2690,7 +2690,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Algebra & Equations",
               "count": 14,
-              "pctInSubject": 6.3,
+              "pctInSubject": 6.2,
               "avgPerShift": 1.56,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2702,7 +2702,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Mensuration 2D & 3D",
               "count": 9,
-              "pctInSubject": 4.1,
+              "pctInSubject": 4.0,
               "avgPerShift": 1.0,
               "tier": "CORE",
               "topTopics": [
@@ -2714,7 +2714,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Statistics & Data Interpretation",
               "count": 7,
-              "pctInSubject": 3.2,
+              "pctInSubject": 3.1,
               "avgPerShift": 0.78,
               "tier": "CORE",
               "topTopics": [
@@ -2738,7 +2738,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Percentage",
               "count": 5,
-              "pctInSubject": 2.3,
+              "pctInSubject": 2.2,
               "avgPerShift": 0.56,
               "tier": "CORE",
               "topTopics": [
@@ -2748,17 +2748,9 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Miscellaneous (Mathematics)",
-              "count": 1,
-              "pctInSubject": 0.5,
-              "avgPerShift": 0.11,
-              "tier": "CORE",
-              "topTopics": []
-            },
-            {
               "chapter": "Time, Work & Pipes",
               "count": 1,
-              "pctInSubject": 0.5,
+              "pctInSubject": 0.4,
               "avgPerShift": 0.11,
               "tier": "CORE",
               "topTopics": [
@@ -2769,23 +2761,23 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "General Science",
-          "totalCount": 81,
-          "avgPerShift": 9.0,
-          "pctOfExam": 12.0,
+          "totalCount": 72,
+          "avgPerShift": 8.0,
+          "pctOfExam": 10.7,
           "chapters": [
             {
               "chapter": "Miscellaneous (General)",
-              "count": 23,
-              "pctInSubject": 28.4,
-              "avgPerShift": 2.56,
+              "count": 17,
+              "pctInSubject": 23.6,
+              "avgPerShift": 1.89,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
               "chapter": "Physics: Mechanics, Motion & Energy",
-              "count": 13,
-              "pctInSubject": 16.0,
-              "avgPerShift": 1.44,
+              "count": 12,
+              "pctInSubject": 16.7,
+              "avgPerShift": 1.33,
               "tier": "MUST DO",
               "topTopics": [
                 "General Science (04 Nov 2026 Shift 5)",
@@ -2796,7 +2788,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Biology: Human Body, Health & Nutrition",
               "count": 8,
-              "pctInSubject": 9.9,
+              "pctInSubject": 11.1,
               "avgPerShift": 0.89,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2806,21 +2798,9 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Physics: Electricity & Magnetism",
-              "count": 8,
-              "pctInSubject": 9.9,
-              "avgPerShift": 0.89,
-              "tier": "HIGH YIELD",
-              "topTopics": [
-                "Key Concept: Indian Polity & Current Affairs (General Awareness)",
-                "General Science & GK (03 Nov 2026 Shift 3)",
-                "General Science (03 Nov 2026 Shift 2)"
-              ]
-            },
-            {
               "chapter": "Physics: Sound, Heat & Units",
               "count": 8,
-              "pctInSubject": 9.9,
+              "pctInSubject": 11.1,
               "avgPerShift": 0.89,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2832,7 +2812,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Chemistry: Reactions, Acids, Bases & Salts",
               "count": 7,
-              "pctInSubject": 8.6,
+              "pctInSubject": 9.7,
               "avgPerShift": 0.78,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2842,9 +2822,21 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
+              "chapter": "Physics: Electricity & Magnetism",
+              "count": 6,
+              "pctInSubject": 8.3,
+              "avgPerShift": 0.67,
+              "tier": "HIGH YIELD",
+              "topTopics": [
+                "General Science & GK (03 Nov 2026 Shift 3)",
+                "General Science (03 Nov 2026 Shift 2)",
+                "General Science (04 Nov 2026 Shift 5)"
+              ]
+            },
+            {
               "chapter": "Biology: Plants, Cell & Ecosystem",
               "count": 6,
-              "pctInSubject": 7.4,
+              "pctInSubject": 8.3,
               "avgPerShift": 0.67,
               "tier": "HIGH YIELD",
               "topTopics": [
@@ -2856,7 +2848,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Physics: Light, Optics & Spectrum",
               "count": 4,
-              "pctInSubject": 4.9,
+              "pctInSubject": 5.6,
               "avgPerShift": 0.44,
               "tier": "CORE",
               "topTopics": [
@@ -2868,7 +2860,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Chemistry: Atoms & Periodic Table",
               "count": 3,
-              "pctInSubject": 3.7,
+              "pctInSubject": 4.2,
               "avgPerShift": 0.33,
               "tier": "CORE",
               "topTopics": [
@@ -2880,11 +2872,59 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Chemistry: Metals, Non-Metals & Organic",
               "count": 1,
-              "pctInSubject": 1.2,
+              "pctInSubject": 1.4,
               "avgPerShift": 0.11,
               "tier": "CORE",
               "topTopics": [
                 "General Science (04 Nov 2026 Shift 5)"
+              ]
+            }
+          ]
+        },
+        {
+          "subject": "General Awareness & GK",
+          "totalCount": 6,
+          "avgPerShift": 0.7,
+          "pctOfExam": 0.9,
+          "chapters": [
+            {
+              "chapter": "Indian Polity & Constitution",
+              "count": 3,
+              "pctInSubject": 50.0,
+              "avgPerShift": 0.33,
+              "tier": "MUST DO",
+              "topTopics": [
+                "Key Concept: Indian Polity & Current Affairs (General Awareness)",
+                "General Awareness (03 Nov 2026 Shift 2)",
+                "General Awareness & GK (03 Nov 2026 Shift 3)"
+              ]
+            },
+            {
+              "chapter": "Miscellaneous (General)",
+              "count": 1,
+              "pctInSubject": 16.7,
+              "avgPerShift": 0.11,
+              "tier": "MUST DO",
+              "topTopics": []
+            },
+            {
+              "chapter": "Science, Tech & Computers",
+              "count": 1,
+              "pctInSubject": 16.7,
+              "avgPerShift": 0.11,
+              "tier": "MUST DO",
+              "topTopics": [
+                "General Awareness (03 Nov 2026 Shift 2)"
+              ]
+            },
+            {
+              "chapter": "Awards, Sports, Books & Summits",
+              "count": 1,
+              "pctInSubject": 16.7,
+              "avgPerShift": 0.11,
+              "tier": "MUST DO",
+              "topTopics": [
+                "General Awareness & GK (03 Nov 2026 Shift 3)"
               ]
             }
           ]
@@ -2900,46 +2940,50 @@ export const PYQ_WEIGHTAGE_STATS = {
       "subjects": [
         {
           "subject": "Reasoning & Intelligence",
-          "totalCount": 472,
-          "avgPerShift": 39.3,
-          "pctOfExam": 49.7,
+          "totalCount": 452,
+          "avgPerShift": 37.7,
+          "pctOfExam": 47.6,
           "chapters": [
             {
-              "chapter": "Miscellaneous (Reasoning)",
-              "count": 123,
-              "pctInSubject": 26.1,
-              "avgPerShift": 10.25,
-              "tier": "MUST DO",
-              "topTopics": []
-            },
-            {
-              "chapter": "Mathematical Operations & Sets",
-              "count": 60,
-              "pctInSubject": 12.7,
-              "avgPerShift": 5.0,
-              "tier": "MUST DO",
-              "topTopics": [
-                "General Intelligence & Reasoning (16 Feb 2026 Shift 2)",
-                "General Intelligence & Reasoning (16 Feb 2026 Shift 3)",
-                "General Intelligence & Reasoning (17 Feb 2026 Shift 1)"
-              ]
-            },
-            {
-              "chapter": "Coding-Decoding & Letter Patterns",
-              "count": 56,
-              "pctInSubject": 11.9,
-              "avgPerShift": 4.67,
+              "chapter": "Analogy & Classification (Odd One Out)",
+              "count": 68,
+              "pctInSubject": 15.0,
+              "avgPerShift": 5.67,
               "tier": "MUST DO",
               "topTopics": [
                 "General Intelligence & Reasoning (18 Feb 2026 Shift 3)",
+                "General Intelligence & Reasoning (13 Feb 2026 Shift 1)",
+                "General Intelligence & Reasoning (16 Feb 2026 Shift 1)"
+              ]
+            },
+            {
+              "chapter": "Mathematical Operations & Sets",
+              "count": 66,
+              "pctInSubject": 14.6,
+              "avgPerShift": 5.5,
+              "tier": "MUST DO",
+              "topTopics": [
+                "General Intelligence & Reasoning (16 Feb 2026 Shift 2)",
                 "General Intelligence & Reasoning (17 Feb 2026 Shift 1)",
                 "General Intelligence & Reasoning (17 Feb 2026 Shift 2)"
               ]
             },
             {
+              "chapter": "Coding-Decoding & Letter Patterns",
+              "count": 63,
+              "pctInSubject": 13.9,
+              "avgPerShift": 5.25,
+              "tier": "MUST DO",
+              "topTopics": [
+                "General Intelligence & Reasoning (18 Feb 2026 Shift 3)",
+                "General Intelligence & Reasoning (17 Feb 2026 Shift 3)",
+                "General Intelligence & Reasoning (17 Feb 2026 Shift 1)"
+              ]
+            },
+            {
               "chapter": "Syllogism & Logical Statements",
               "count": 56,
-              "pctInSubject": 11.9,
+              "pctInSubject": 12.4,
               "avgPerShift": 4.67,
               "tier": "MUST DO",
               "topTopics": [
@@ -2949,58 +2993,54 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Seating Arrangement & Puzzles",
-              "count": 42,
-              "pctInSubject": 8.9,
-              "avgPerShift": 3.5,
+              "chapter": "Blood Relations & Direction Sense",
+              "count": 53,
+              "pctInSubject": 11.7,
+              "avgPerShift": 4.42,
               "tier": "MUST DO",
               "topTopics": [
-                "General Intelligence & Reasoning (16 Feb 2026 Shift 2)",
                 "General Intelligence & Reasoning (17 Feb 2026 Shift 1)",
-                "General Intelligence & Reasoning (18 Feb 2026 Shift 3)"
-              ]
-            },
-            {
-              "chapter": "Blood Relations & Direction Sense",
-              "count": 41,
-              "pctInSubject": 8.7,
-              "avgPerShift": 3.42,
-              "tier": "HIGH YIELD",
-              "topTopics": [
-                "General Intelligence & Reasoning (17 Feb 2026 Shift 1)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
-                "General Intelligence & Reasoning (13 Feb 2026 Shift 1)"
-              ]
-            },
-            {
-              "chapter": "Analogy & Classification (Odd One Out)",
-              "count": 35,
-              "pctInSubject": 7.4,
-              "avgPerShift": 2.92,
-              "tier": "HIGH YIELD",
-              "topTopics": [
-                "General Intelligence & Reasoning (13 Feb 2026 Shift 1)",
-                "General Intelligence & Reasoning (16 Feb 2026 Shift 2)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
+                "General Intelligence & Reasoning (16 Feb 2026 Shift 1)",
+                "General Intelligence & Reasoning (17 Feb 2026 Shift 2)"
               ]
             },
             {
               "chapter": "Series & Missing Numbers",
-              "count": 33,
-              "pctInSubject": 7.0,
-              "avgPerShift": 2.75,
-              "tier": "HIGH YIELD",
+              "count": 48,
+              "pctInSubject": 10.6,
+              "avgPerShift": 4.0,
+              "tier": "MUST DO",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
-                "General Intelligence & Reasoning (13 Feb 2026 Shift 1)"
+                "General Intelligence & Reasoning (18 Feb 2026 Shift 3)"
               ]
             },
             {
+              "chapter": "Seating Arrangement & Puzzles",
+              "count": 45,
+              "pctInSubject": 10.0,
+              "avgPerShift": 3.75,
+              "tier": "MUST DO",
+              "topTopics": [
+                "General Intelligence & Reasoning (16 Feb 2026 Shift 2)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "General Intelligence & Reasoning (18 Feb 2026 Shift 3)"
+              ]
+            },
+            {
+              "chapter": "Miscellaneous (Reasoning)",
+              "count": 28,
+              "pctInSubject": 6.2,
+              "avgPerShift": 2.33,
+              "tier": "HIGH YIELD",
+              "topTopics": []
+            },
+            {
               "chapter": "Clock, Calendar, Venn & Visual",
-              "count": 26,
+              "count": 25,
               "pctInSubject": 5.5,
-              "avgPerShift": 2.17,
+              "avgPerShift": 2.08,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "General Intelligence & Reasoning (18 Feb 2026 Shift 3)",
@@ -3012,27 +3052,51 @@ export const PYQ_WEIGHTAGE_STATS = {
         },
         {
           "subject": "Mathematics",
-          "totalCount": 220,
-          "avgPerShift": 18.3,
-          "pctOfExam": 23.2,
+          "totalCount": 310,
+          "avgPerShift": 25.8,
+          "pctOfExam": 32.6,
           "chapters": [
             {
               "chapter": "Trigonometry & Heights",
-              "count": 57,
-              "pctInSubject": 25.9,
-              "avgPerShift": 4.75,
+              "count": 67,
+              "pctInSubject": 21.6,
+              "avgPerShift": 5.58,
               "tier": "MUST DO",
               "topTopics": [
+                "Mathematics (16 Feb 2026 Shift 3)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "Mathematics (13 Feb 2026 Shift 1)"
+              ]
+            },
+            {
+              "chapter": "Ratio, Proportion & Mixture",
+              "count": 31,
+              "pctInSubject": 10.0,
+              "avgPerShift": 2.58,
+              "tier": "HIGH YIELD",
+              "topTopics": [
                 "Mathematics (13 Feb 2026 Shift 1)",
-                "Mathematics (16 Feb 2026 Shift 1)",
-                "Mathematics (16 Feb 2026 Shift 3)"
+                "Mathematics (17 Feb 2026 Shift 2)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
+              ]
+            },
+            {
+              "chapter": "Number System, HCF/LCM & Simplification",
+              "count": 29,
+              "pctInSubject": 9.4,
+              "avgPerShift": 2.42,
+              "tier": "HIGH YIELD",
+              "topTopics": [
+                "Mathematics (17 Feb 2026 Shift 1)",
+                "Mathematics (17 Feb 2026 Shift 3)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
               ]
             },
             {
               "chapter": "Profit, Loss & Discount",
-              "count": 24,
-              "pctInSubject": 10.9,
-              "avgPerShift": 2.0,
+              "count": 26,
+              "pctInSubject": 8.4,
+              "avgPerShift": 2.17,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "Mathematics (18 Feb 2026 Shift 3)",
@@ -3042,21 +3106,21 @@ export const PYQ_WEIGHTAGE_STATS = {
             },
             {
               "chapter": "Simple & Compound Interest",
-              "count": 23,
-              "pctInSubject": 10.5,
-              "avgPerShift": 1.92,
+              "count": 25,
+              "pctInSubject": 8.1,
+              "avgPerShift": 2.08,
               "tier": "HIGH YIELD",
               "topTopics": [
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
                 "Constant Annual SI: Difference (₹4,500) divided over 3 yrs = ₹1,500/yr!",
-                "Compound Interest Power-Cycle Rule: If ×m in T yrs ⇒ ×mᵏ in k·T yrs",
-                "Principal from Simple Interest Formula P = (SI × 100)/(R × T) & Key Discrepancy"
+                "Compound Interest Power-Cycle Rule: If ×m in T yrs ⇒ ×mᵏ in k·T yrs"
               ]
             },
             {
               "chapter": "Statistics & Data Interpretation",
-              "count": 21,
-              "pctInSubject": 9.5,
-              "avgPerShift": 1.75,
+              "count": 23,
+              "pctInSubject": 7.4,
+              "avgPerShift": 1.92,
               "tier": "HIGH YIELD",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
@@ -3065,58 +3129,58 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Ratio, Proportion & Mixture",
-              "count": 21,
-              "pctInSubject": 9.5,
-              "avgPerShift": 1.75,
-              "tier": "HIGH YIELD",
-              "topTopics": [
-                "Mathematics (13 Feb 2026 Shift 1)",
-                "Mathematics (17 Feb 2026 Shift 2)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
-              ]
-            },
-            {
               "chapter": "Time, Speed, Distance & Trains",
-              "count": 16,
-              "pctInSubject": 7.3,
-              "avgPerShift": 1.33,
+              "count": 19,
+              "pctInSubject": 6.1,
+              "avgPerShift": 1.58,
               "tier": "HIGH YIELD",
               "topTopics": [
-                "Mathematics (18 Feb 2026 Shift 1)",
-                "Mathematics (18 Feb 2026 Shift 2)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
+                "Mathematics (17 Feb 2026 Shift 3)",
+                "Mathematics (18 Feb 2026 Shift 1)"
               ]
             },
             {
               "chapter": "Geometry",
-              "count": 13,
-              "pctInSubject": 5.9,
-              "avgPerShift": 1.08,
-              "tier": "CORE",
+              "count": 18,
+              "pctInSubject": 5.8,
+              "avgPerShift": 1.5,
+              "tier": "HIGH YIELD",
               "topTopics": [
-                "Mathematics (18 Feb 2026 Shift 1)",
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
+                "Mathematics (18 Feb 2026 Shift 1)",
                 "Mathematics (18 Feb 2026 Shift 3)"
               ]
             },
             {
-              "chapter": "Number System, HCF/LCM & Simplification",
-              "count": 12,
-              "pctInSubject": 5.5,
-              "avgPerShift": 1.0,
+              "chapter": "Mensuration 2D & 3D",
+              "count": 15,
+              "pctInSubject": 4.8,
+              "avgPerShift": 1.25,
               "tier": "CORE",
               "topTopics": [
-                "Negative × Negative = Positive + Division Precedes Subtraction!",
-                "Number Pattern Logic: n -> n² + √n",
-                "Rule of 9 (Digit Sum ÷ 9) + Rule of 11 (|Odd − Even Pos| = 0 or 11k)"
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "Mathematics (16 Feb 2026 Shift 1)",
+                "Mathematics (16 Feb 2026 Shift 2)"
+              ]
+            },
+            {
+              "chapter": "Percentage",
+              "count": 14,
+              "pctInSubject": 4.5,
+              "avgPerShift": 1.17,
+              "tier": "CORE",
+              "topTopics": [
+                "Mathematics (18 Feb 2026 Shift 3)",
+                "Mathematics (16 Feb 2026 Shift 1)",
+                "Mathematics (17 Feb 2026 Shift 1)"
               ]
             },
             {
               "chapter": "Time, Work & Pipes",
-              "count": 11,
-              "pctInSubject": 5.0,
-              "avgPerShift": 0.92,
+              "count": 13,
+              "pctInSubject": 4.2,
+              "avgPerShift": 1.08,
               "tier": "CORE",
               "topTopics": [
                 "Mathematics (13 Feb 2026 Shift 1)",
@@ -3125,107 +3189,155 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Mensuration 2D & 3D",
-              "count": 9,
-              "pctInSubject": 4.1,
-              "avgPerShift": 0.75,
-              "tier": "CORE",
-              "topTopics": [
-                "Mathematics (16 Feb 2026 Shift 1)",
-                "Mathematics (16 Feb 2026 Shift 2)",
-                "Mathematics (18 Feb 2026 Shift 2)"
-              ]
-            },
-            {
-              "chapter": "Algebra & Equations",
-              "count": 4,
-              "pctInSubject": 1.8,
-              "avgPerShift": 0.33,
+              "chapter": "Average & Weighted Mean",
+              "count": 12,
+              "pctInSubject": 3.9,
+              "avgPerShift": 1.0,
               "tier": "CORE",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
-                "Mathematics (13 Feb 2026 Shift 1)",
-                "Mathematics (17 Feb 2026 Shift 2)"
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
+                "Mathematics (18 Feb 2026 Shift 3)"
               ]
             },
             {
-              "chapter": "Percentage",
-              "count": 4,
-              "pctInSubject": 1.8,
-              "avgPerShift": 0.33,
+              "chapter": "Miscellaneous (Mathematics)",
+              "count": 10,
+              "pctInSubject": 3.2,
+              "avgPerShift": 0.83,
               "tier": "CORE",
-              "topTopics": [
-                "Direct Percentage Symmetry: a% of b = b% of a",
-                "Dummy Variable Cancels + Denominator Holds \"of 4%\"",
-                "Any non-zero quantity A is always 100% of itself (A)"
-              ]
+              "topTopics": []
             },
             {
-              "chapter": "Average & Weighted Mean",
-              "count": 3,
-              "pctInSubject": 1.4,
-              "avgPerShift": 0.25,
+              "chapter": "Algebra & Equations",
+              "count": 8,
+              "pctInSubject": 2.6,
+              "avgPerShift": 0.67,
               "tier": "CORE",
               "topTopics": [
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
                 "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
                 "Mathematics (13 Feb 2026 Shift 1)"
               ]
+            }
+          ]
+        },
+        {
+          "subject": "Basic Science & Engineering",
+          "totalCount": 89,
+          "avgPerShift": 7.4,
+          "pctOfExam": 9.4,
+          "chapters": [
+            {
+              "chapter": "Miscellaneous (Basic)",
+              "count": 28,
+              "pctInSubject": 31.5,
+              "avgPerShift": 2.33,
+              "tier": "MUST DO",
+              "topTopics": []
             },
             {
-              "chapter": "Miscellaneous (Mathematics)",
-              "count": 2,
-              "pctInSubject": 0.9,
-              "avgPerShift": 0.17,
-              "tier": "CORE",
-              "topTopics": []
+              "chapter": "Work, Power, Energy & Motion",
+              "count": 19,
+              "pctInSubject": 21.3,
+              "avgPerShift": 1.58,
+              "tier": "MUST DO",
+              "topTopics": [
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
+              ]
+            },
+            {
+              "chapter": "Engineering Drawing & Views",
+              "count": 17,
+              "pctInSubject": 19.1,
+              "avgPerShift": 1.42,
+              "tier": "MUST DO",
+              "topTopics": [
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
+              ]
+            },
+            {
+              "chapter": "Basic Electricity, IT & Safety",
+              "count": 17,
+              "pctInSubject": 19.1,
+              "avgPerShift": 1.42,
+              "tier": "MUST DO",
+              "topTopics": [
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
+              ]
+            },
+            {
+              "chapter": "Heat, Temperature & Units",
+              "count": 8,
+              "pctInSubject": 9.0,
+              "avgPerShift": 0.67,
+              "tier": "HIGH YIELD",
+              "topTopics": [
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
+                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
+              ]
             }
           ]
         },
         {
           "subject": "General Science",
-          "totalCount": 134,
-          "avgPerShift": 11.2,
-          "pctOfExam": 14.1,
+          "totalCount": 78,
+          "avgPerShift": 6.5,
+          "pctOfExam": 8.2,
           "chapters": [
             {
               "chapter": "Miscellaneous (General)",
-              "count": 73,
-              "pctInSubject": 54.5,
-              "avgPerShift": 6.08,
+              "count": 22,
+              "pctInSubject": 28.2,
+              "avgPerShift": 1.83,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
-              "chapter": "Physics: Electricity & Magnetism",
+              "chapter": "Physics: Light, Optics & Spectrum",
               "count": 15,
-              "pctInSubject": 11.2,
+              "pctInSubject": 19.2,
               "avgPerShift": 1.25,
-              "tier": "HIGH YIELD",
+              "tier": "MUST DO",
               "topTopics": [
-                "General Science (18 Feb 2026 Shift 3)",
-                "General Science (16 Feb 2026 Shift 1)",
+                "General Science (17 Feb 2026 Shift 2)",
+                "General Science (16 Feb 2026 Shift 2)",
                 "General Science (16 Feb 2026 Shift 3)"
               ]
             },
             {
-              "chapter": "Physics: Light, Optics & Spectrum",
+              "chapter": "Physics: Mechanics, Motion & Energy",
               "count": 10,
-              "pctInSubject": 7.5,
+              "pctInSubject": 12.8,
               "avgPerShift": 0.83,
               "tier": "HIGH YIELD",
               "topTopics": [
-                "General Science (16 Feb 2026 Shift 2)",
-                "General Science (17 Feb 2026 Shift 2)",
-                "General Science (18 Feb 2026 Shift 3)"
+                "General Science (18 Feb 2026 Shift 3)",
+                "General Science (16 Feb 2026 Shift 1)",
+                "General Science (17 Feb 2026 Shift 1)"
+              ]
+            },
+            {
+              "chapter": "Biology: Human Body, Health & Nutrition",
+              "count": 8,
+              "pctInSubject": 10.3,
+              "avgPerShift": 0.67,
+              "tier": "HIGH YIELD",
+              "topTopics": [
+                "General Science (18 Feb 2026 Shift 2)",
+                "General Science (16 Feb 2026 Shift 1)",
+                "General Science (17 Feb 2026 Shift 3)"
               ]
             },
             {
               "chapter": "Chemistry: Reactions, Acids, Bases & Salts",
-              "count": 8,
-              "pctInSubject": 6.0,
-              "avgPerShift": 0.67,
-              "tier": "CORE",
+              "count": 7,
+              "pctInSubject": 9.0,
+              "avgPerShift": 0.58,
+              "tier": "HIGH YIELD",
               "topTopics": [
                 "General Science (17 Feb 2026 Shift 1)",
                 "General Science (18 Feb 2026 Shift 3)",
@@ -3233,35 +3345,11 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Biology: Human Body, Health & Nutrition",
-              "count": 7,
-              "pctInSubject": 5.2,
-              "avgPerShift": 0.58,
-              "tier": "CORE",
-              "topTopics": [
-                "General Science (18 Feb 2026 Shift 2)",
-                "General Science (16 Feb 2026 Shift 1)",
-                "General Science (17 Feb 2026 Shift 2)"
-              ]
-            },
-            {
-              "chapter": "Physics: Mechanics, Motion & Energy",
-              "count": 6,
-              "pctInSubject": 4.5,
-              "avgPerShift": 0.5,
-              "tier": "CORE",
-              "topTopics": [
-                "General Science (18 Feb 2026 Shift 3)",
-                "General Science (13 Feb 2026 Shift 1)",
-                "General Science (16 Feb 2026 Shift 1)"
-              ]
-            },
-            {
               "chapter": "Biology: Plants, Cell & Ecosystem",
-              "count": 5,
-              "pctInSubject": 3.7,
-              "avgPerShift": 0.42,
-              "tier": "CORE",
+              "count": 6,
+              "pctInSubject": 7.7,
+              "avgPerShift": 0.5,
+              "tier": "HIGH YIELD",
               "topTopics": [
                 "General Science (18 Feb 2026 Shift 3)",
                 "General Science (16 Feb 2026 Shift 1)",
@@ -3271,7 +3359,7 @@ export const PYQ_WEIGHTAGE_STATS = {
             {
               "chapter": "Physics: Sound, Heat & Units",
               "count": 5,
-              "pctInSubject": 3.7,
+              "pctInSubject": 6.4,
               "avgPerShift": 0.42,
               "tier": "CORE",
               "topTopics": [
@@ -3281,21 +3369,31 @@ export const PYQ_WEIGHTAGE_STATS = {
               ]
             },
             {
-              "chapter": "Chemistry: Metals, Non-Metals & Organic",
-              "count": 4,
-              "pctInSubject": 3.0,
-              "avgPerShift": 0.33,
+              "chapter": "Chemistry: Atoms & Periodic Table",
+              "count": 2,
+              "pctInSubject": 2.6,
+              "avgPerShift": 0.17,
               "tier": "CORE",
               "topTopics": [
                 "General Science (18 Feb 2026 Shift 3)",
-                "General Science (17 Feb 2026 Shift 2)",
-                "General Science (18 Feb 2026 Shift 1)"
+                "General Science (16 Feb 2026 Shift 3)"
               ]
             },
             {
-              "chapter": "Chemistry: Atoms & Periodic Table",
+              "chapter": "Chemistry: Metals, Non-Metals & Organic",
+              "count": 2,
+              "pctInSubject": 2.6,
+              "avgPerShift": 0.17,
+              "tier": "CORE",
+              "topTopics": [
+                "General Science (18 Feb 2026 Shift 1)",
+                "General Science (18 Feb 2026 Shift 2)"
+              ]
+            },
+            {
+              "chapter": "Physics: Electricity & Magnetism",
               "count": 1,
-              "pctInSubject": 0.7,
+              "pctInSubject": 1.3,
               "avgPerShift": 0.08,
               "tier": "CORE",
               "topTopics": [
@@ -3305,108 +3403,51 @@ export const PYQ_WEIGHTAGE_STATS = {
           ]
         },
         {
-          "subject": "Basic Science & Engineering",
-          "totalCount": 87,
-          "avgPerShift": 7.2,
-          "pctOfExam": 9.2,
-          "chapters": [
-            {
-              "chapter": "Miscellaneous (Basic)",
-              "count": 31,
-              "pctInSubject": 35.6,
-              "avgPerShift": 2.58,
-              "tier": "MUST DO",
-              "topTopics": []
-            },
-            {
-              "chapter": "Work, Power, Energy & Motion",
-              "count": 17,
-              "pctInSubject": 19.5,
-              "avgPerShift": 1.42,
-              "tier": "MUST DO",
-              "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
-              ]
-            },
-            {
-              "chapter": "Engineering Drawing & Views",
-              "count": 16,
-              "pctInSubject": 18.4,
-              "avgPerShift": 1.33,
-              "tier": "MUST DO",
-              "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
-              ]
-            },
-            {
-              "chapter": "Basic Electricity, IT & Safety",
-              "count": 16,
-              "pctInSubject": 18.4,
-              "avgPerShift": 1.33,
-              "tier": "MUST DO",
-              "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
-              ]
-            },
-            {
-              "chapter": "Heat, Temperature & Units",
-              "count": 7,
-              "pctInSubject": 8.0,
-              "avgPerShift": 0.58,
-              "tier": "HIGH YIELD",
-              "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
-              ]
-            }
-          ]
-        },
-        {
           "subject": "General Awareness & GK",
-          "totalCount": 37,
-          "avgPerShift": 3.1,
-          "pctOfExam": 3.9,
+          "totalCount": 21,
+          "avgPerShift": 1.8,
+          "pctOfExam": 2.2,
           "chapters": [
+            {
+              "chapter": "Indian Polity & Constitution",
+              "count": 8,
+              "pctInSubject": 38.1,
+              "avgPerShift": 0.67,
+              "tier": "MUST DO",
+              "topTopics": [
+                "General Awareness (18 Feb 2026 Shift 3)",
+                "General Awareness (16 Feb 2026 Shift 1)",
+                "General Awareness (16 Feb 2026 Shift 2)"
+              ]
+            },
             {
               "chapter": "Miscellaneous (General)",
-              "count": 31,
-              "pctInSubject": 83.8,
-              "avgPerShift": 2.58,
+              "count": 8,
+              "pctInSubject": 38.1,
+              "avgPerShift": 0.67,
               "tier": "MUST DO",
               "topTopics": []
             },
             {
-              "chapter": "Science, Tech & Computers",
-              "count": 3,
-              "pctInSubject": 8.1,
-              "avgPerShift": 0.25,
-              "tier": "HIGH YIELD",
+              "chapter": "Awards, Sports, Books & Summits",
+              "count": 4,
+              "pctInSubject": 19.0,
+              "avgPerShift": 0.33,
+              "tier": "MUST DO",
               "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)"
+                "General Awareness (16 Feb 2026 Shift 2)",
+                "General Awareness (16 Feb 2026 Shift 3)",
+                "General Awareness (17 Feb 2026 Shift 1)"
               ]
             },
             {
               "chapter": "Economy, Banking & Schemes",
-              "count": 2,
-              "pctInSubject": 5.4,
-              "avgPerShift": 0.17,
-              "tier": "CORE",
-              "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 1)",
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
-              ]
-            },
-            {
-              "chapter": "Indian Polity & Constitution",
               "count": 1,
-              "pctInSubject": 2.7,
+              "pctInSubject": 4.8,
               "avgPerShift": 0.08,
               "tier": "CORE",
               "topTopics": [
-                "CEN 01/2025 CBT-2 Part A (28 Jul 2026 Shift 2)"
+                "General Awareness (17 Feb 2026 Shift 2)"
               ]
             }
           ]
@@ -3432,11 +3473,19 @@ export const PYQ_WEIGHTAGE_STATS = {
       "trend": "rising"
     },
     {
+      "subject": "Mathematics",
+      "chapter": "Trigonometry & Heights",
+      "prevAvg": 4.91,
+      "currAvg": 3.83,
+      "delta": -1.08,
+      "trend": "cooling"
+    },
+    {
       "subject": "General Awareness & GK",
       "chapter": "Awards, Sports, Books & Summits",
-      "prevAvg": 8.02,
+      "prevAvg": 8.04,
       "currAvg": 7.0,
-      "delta": -1.02,
+      "delta": -1.04,
       "trend": "cooling"
     },
     {
@@ -3457,27 +3506,11 @@ export const PYQ_WEIGHTAGE_STATS = {
     },
     {
       "subject": "Mathematics",
-      "chapter": "Trigonometry & Heights",
-      "prevAvg": 4.06,
-      "currAvg": 3.21,
-      "delta": -0.85,
-      "trend": "cooling"
-    },
-    {
-      "subject": "Mathematics",
       "chapter": "Time, Work & Pipes",
-      "prevAvg": 1.3,
-      "currAvg": 2.04,
-      "delta": 0.74,
+      "prevAvg": 1.28,
+      "currAvg": 2.0,
+      "delta": 0.72,
       "trend": "rising"
-    },
-    {
-      "subject": "Mathematics",
-      "chapter": "Percentage",
-      "prevAvg": 1.38,
-      "currAvg": 0.75,
-      "delta": -0.63,
-      "trend": "cooling"
     },
     {
       "subject": "General Awareness & GK",
@@ -3505,10 +3538,26 @@ export const PYQ_WEIGHTAGE_STATS = {
     },
     {
       "subject": "Mathematics",
+      "chapter": "Algebra & Equations",
+      "prevAvg": 1.43,
+      "currAvg": 1.88,
+      "delta": 0.45,
+      "trend": "rising"
+    },
+    {
+      "subject": "Mathematics",
       "chapter": "Ratio, Proportion & Mixture",
-      "prevAvg": 4.55,
-      "currAvg": 4.04,
-      "delta": -0.51,
+      "prevAvg": 4.57,
+      "currAvg": 4.12,
+      "delta": -0.45,
+      "trend": "cooling"
+    },
+    {
+      "subject": "Mathematics",
+      "chapter": "Percentage",
+      "prevAvg": 1.4,
+      "currAvg": 0.96,
+      "delta": -0.44,
       "trend": "cooling"
     },
     {
@@ -3520,14 +3569,6 @@ export const PYQ_WEIGHTAGE_STATS = {
       "trend": "cooling"
     },
     {
-      "subject": "Mathematics",
-      "chapter": "Algebra & Equations",
-      "prevAvg": 1.4,
-      "currAvg": 1.79,
-      "delta": 0.39,
-      "trend": "rising"
-    },
-    {
       "subject": "General Awareness & GK",
       "chapter": "Science, Tech & Computers",
       "prevAvg": 7.19,
@@ -3537,27 +3578,19 @@ export const PYQ_WEIGHTAGE_STATS = {
     },
     {
       "subject": "Mathematics",
-      "chapter": "Average & Weighted Mean",
-      "prevAvg": 1.68,
-      "currAvg": 1.96,
-      "delta": 0.28,
-      "trend": "rising"
-    },
-    {
-      "subject": "Mathematics",
       "chapter": "Mensuration 2D & 3D",
-      "prevAvg": 1.6,
-      "currAvg": 1.33,
-      "delta": -0.27,
+      "prevAvg": 1.62,
+      "currAvg": 1.29,
+      "delta": -0.33,
       "trend": "cooling"
     },
     {
       "subject": "Mathematics",
-      "chapter": "Statistics & Data Interpretation",
-      "prevAvg": 1.85,
-      "currAvg": 1.58,
-      "delta": -0.27,
-      "trend": "cooling"
+      "chapter": "Average & Weighted Mean",
+      "prevAvg": 1.66,
+      "currAvg": 1.96,
+      "delta": 0.3,
+      "trend": "rising"
     },
     {
       "subject": "Reasoning & Intelligence",
@@ -3576,19 +3609,11 @@ export const PYQ_WEIGHTAGE_STATS = {
       "trend": "stable"
     },
     {
-      "subject": "Mathematics",
-      "chapter": "Number System, HCF/LCM & Simplification",
-      "prevAvg": 5.64,
-      "currAvg": 5.83,
-      "delta": 0.19,
-      "trend": "stable"
-    },
-    {
       "subject": "General Awareness & GK",
       "chapter": "Geography, Rivers & Ecology",
-      "prevAvg": 5.7,
+      "prevAvg": 5.68,
       "currAvg": 5.54,
-      "delta": -0.16,
+      "delta": -0.14,
       "trend": "stable"
     },
     {
@@ -3597,6 +3622,14 @@ export const PYQ_WEIGHTAGE_STATS = {
       "prevAvg": 4.4,
       "currAvg": 4.5,
       "delta": 0.1,
+      "trend": "stable"
+    },
+    {
+      "subject": "Mathematics",
+      "chapter": "Geometry",
+      "prevAvg": 1.98,
+      "currAvg": 1.92,
+      "delta": -0.06,
       "trend": "stable"
     },
     {
@@ -3617,9 +3650,17 @@ export const PYQ_WEIGHTAGE_STATS = {
     },
     {
       "subject": "Mathematics",
-      "chapter": "Geometry",
-      "prevAvg": 1.98,
-      "currAvg": 1.96,
+      "chapter": "Statistics & Data Interpretation",
+      "prevAvg": 1.96,
+      "currAvg": 1.92,
+      "delta": -0.04,
+      "trend": "stable"
+    },
+    {
+      "subject": "Mathematics",
+      "chapter": "Number System, HCF/LCM & Simplification",
+      "prevAvg": 4.64,
+      "currAvg": 4.62,
       "delta": -0.02,
       "trend": "stable"
     },
