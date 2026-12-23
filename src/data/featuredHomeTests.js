@@ -3,7 +3,7 @@
 
 // Per-examYear counts, recounted from the full catalog 2026-12-22 (scripts/test_catalog_counts.mjs guards drift).
 export const HOME_CATALOG_COUNTS = {
-  total: 8409,
+  total: 8434,
   'ssc-gd-2026': 567,
   'ssc-gd-2025': 398,
   'ssc-mts-2025': 409,
@@ -21,7 +21,7 @@ export const HOME_CATALOG_COUNTS = {
   'alp-2026-cbt2-full-mock': 80,
   'ntpc-grad-2025': 144,
   'groupd-2025': 52,
-  'groupd-2026-full-mock': 5,
+  'groupd-2026-full-mock': 30,
   // Patched by scripts/generateGroupD2024Metadata.mjs as 2024 data lands.
   'groupd-2024': 723,
   'tech3-2024': 115,
@@ -73,7 +73,7 @@ export const HOME_EXAM_TEST_COUNTS = {
   'ntpc-ug': 620,
   tech3: 164,
   alp: 539,
-  groupd: 780,
+  groupd: 805,
   technician: 164,
   je: 274,
   rpf: 366,
