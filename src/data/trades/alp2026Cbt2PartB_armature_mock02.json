@@ -1,0 +1,2477 @@
+[
+ {
+  "id": 1,
+  "shiftQuestionNo": 1,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "While baking varnished winding in an oven, the operator should:",
+   "hi": "ओवन में वार्निश वाइंडिंग बेक करते समय ऑपरेटर को चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Seal oven airtight with no vent",
+    "Use temperature control and ventilation, avoid overheating",
+    "Heat until varnish burns",
+    "Put wet winding directly at maximum heat"
+   ],
+   "hi": [
+    "बिना वेंट ओवन वायुरोधी बंद करना",
+    "तापमान नियंत्रण व वेंटिलेशन उपयोग, अतितापन रोकना",
+    "वार्निश जलने तक गर्म करना",
+    "गीली वाइंडिंग सीधे अधिकतम ताप पर रखना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Controlled baking cures varnish safely; fumes need ventilation.",
+   "hi": "नियंत्रित बेकिंग वार्निश सुरक्षित ठीक करती है; धुएँ हेतु वेंटिलेशन चाहिए।"
+  }
+ },
+ {
+  "id": 2,
+  "shiftQuestionNo": 2,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A danger tag / lock on a motor starter during rewinding indicates:",
+   "hi": "रिवाइंडिंग दौरान मोटर स्टार्टर पर खतरा टैग/लॉक दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Motor is ready for load",
+    "Starter is faulty forever",
+    "Do not switch on, work in progress",
+    "Speed is high"
+   ],
+   "hi": [
+    "मोटर भार हेतु तैयार है",
+    "स्टार्टर हमेशा खराब है",
+    "चालू न करें, कार्य प्रगति पर है",
+    "गति उच्च है"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Lockout-tagout prevents accidental energising while men work.",
+   "hi": "लॉकआउट-टैगआउट कार्य दौरान आकस्मिक ऊर्जीकरण रोकता है।"
+  }
+ },
+ {
+  "id": 3,
+  "shiftQuestionNo": 3,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Which tool is used to insert coils into stator slots without damaging enamel?",
+   "hi": "इनेमल क्षति बिना स्टेटर स्लॉट में कॉइल डालने हेतु कौन-सा औज़ार उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Steel hammer directly on wire",
+    "Sharp screwdriver",
+    "Fibre drift / slot stick",
+    "Cold chisel"
+   ],
+   "hi": [
+    "तार पर सीधे स्टील हथौड़ा",
+    "तीखा स्क्रूड्राइवर",
+    "फाइबर ड्रिफ्ट/स्लॉट स्टिक",
+    "कोल्ड चिज़ल"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Tools. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Tools",
+   "en": "Non-metallic fibre tools push wires without cutting enamel insulation.",
+   "hi": "गैर-धात्विक फाइबर औज़ार इनेमल काटे बिना तार धकेलते हैं।"
+  }
+ },
+ {
+  "id": 4,
+  "shiftQuestionNo": 4,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A coil winding machine counter is used to:",
+   "hi": "कॉइल वाइंडिंग मशीन काउंटर किस हेतु उपयोग होता है?"
+  },
+  "options": {
+   "en": [
+    "Measure insulation resistance",
+    "Check air gap",
+    "Balance rotor",
+    "Count number of turns wound"
+   ],
+   "hi": [
+    "विद्युतरोधन प्रतिरोध मापना",
+    "वायु अंतराल जाँचना",
+    "रोटर संतुलित करना",
+    "वाइंड किए टर्न गिनना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Tools. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Tools",
+   "en": "Turn counter ensures each coil has specified turns.",
+   "hi": "टर्न काउंटर सुनिश्चित करता है प्रत्येक कॉइल में निर्दिष्ट टर्न हों।"
+  }
+ },
+ {
+  "id": 5,
+  "shiftQuestionNo": 5,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Mean length of turn is 0.6 m, turns per coil 80, coils 24. Total wire length approx is:",
+   "hi": "माध्य टर्न लंबाई 0.6 m, प्रति कॉइल टर्न 80, कॉइल 24 हैं। कुल तार लंबाई लगभग है:"
+  },
+  "options": {
+   "en": [
+    "1152 m",
+    "960 m",
+    "1440 m",
+    "480 m"
+   ],
+   "hi": [
+    "1152 m",
+    "960 m",
+    "1440 m",
+    "480 m"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Length = 0.6×80×24 = 1152 m.",
+   "hi": "लंबाई = 0.6×80×24 = 1152 m।"
+  }
+ },
+ {
+  "id": 6,
+  "shiftQuestionNo": 6,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "If 15% extra is added for leads/wastage on 200 m wire, wire to issue is:",
+   "hi": "200 m तार पर लीड/अपव्यय हेतु 15% अतिरिक्त जोड़ने पर जारी तार है:"
+  },
+  "options": {
+   "en": [
+    "215 m",
+    "200 m",
+    "260 m",
+    "230 m"
+   ],
+   "hi": [
+    "215 m",
+    "200 m",
+    "260 m",
+    "230 m"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Wire to issue = 200 + 15% of 200 = 230 m including leads and wastage.",
+   "hi": "जारी तार = 200 + 200 का 15% = 230 m, लीड व अपव्यय सहित।"
+  }
+ },
+ {
+  "id": 7,
+  "shiftQuestionNo": 7,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A coil of resistance 40 Ω draws 2.5 A. Power dissipated as heat is:",
+   "hi": "40 Ω प्रतिरोध कॉइल 2.5 A लेती है। ऊष्मा रूप क्षय शक्ति है:"
+  },
+  "options": {
+   "en": [
+    "100 W",
+    "250 W",
+    "625 W",
+    "16 W"
+   ],
+   "hi": [
+    "100 W",
+    "250 W",
+    "625 W",
+    "16 W"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electrical. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electrical",
+   "en": "P = I²R = 2.5²×40 = 250 W.",
+   "hi": "P = I²R = 2.5²×40 = 250 W।"
+  }
+ },
+ {
+  "id": 8,
+  "shiftQuestionNo": 8,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Three equal 9 Ω phase windings in star give resistance between two line terminals:",
+   "hi": "स्टार में तीन बराबर 9 Ω फेज वाइंडिंग दो लाइन टर्मिनलों बीच प्रतिरोध देती हैं:"
+  },
+  "options": {
+   "en": [
+    "18 Ω",
+    "9 Ω",
+    "27 Ω",
+    "6 Ω"
+   ],
+   "hi": [
+    "18 Ω",
+    "9 Ω",
+    "27 Ω",
+    "6 Ω"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electrical. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electrical",
+   "en": "Between two lines, two phase windings are in series: 9+9=18 Ω.",
+   "hi": "दो लाइनों बीच दो फेज वाइंडिंग सीरीज़ में हैं: 9+9=18 Ω।"
+  }
+ },
+ {
+  "id": 9,
+  "shiftQuestionNo": 9,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "In delta connection, line voltage is:",
+   "hi": "डेल्टा कनेक्शन में लाइन वोल्टेज है:"
+  },
+  "options": {
+   "en": [
+    "Equal to phase voltage",
+    "√3 times phase voltage",
+    "Half phase voltage",
+    "Zero"
+   ],
+   "hi": [
+    "फेज वोल्टेज बराबर",
+    "फेज वोल्टेज का √3 गुना",
+    "फेज वोल्टेज आधा",
+    "शून्य"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electrical. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electrical",
+   "en": "In delta VL = Vph and IL = √3 Iph.",
+   "hi": "डेल्टा में VL = Vph व IL = √3 Iph।"
+  }
+ },
+ {
+  "id": 10,
+  "shiftQuestionNo": 10,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A tong tester / clamp meter should be clamped around:",
+   "hi": "टॉन्ग टेस्टर/क्लैम्प मीटर किसके चारों ओर क्लैम्प करना चाहिए?"
+  },
+  "options": {
+   "en": [
+    "All three phase conductors together",
+    "Only one conductor",
+    "Earth wire only",
+    "Motor shaft"
+   ],
+   "hi": [
+    "तीनों फेज चालक एक साथ",
+    "केवल एक चालक",
+    "केवल अर्थ तार",
+    "मोटर शाफ्ट"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Measurement. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measurement",
+   "en": "Clamping all phases cancels fields and gives near zero reading.",
+   "hi": "सभी फेज क्लैम्प करने से क्षेत्र निरस्त होकर लगभग शून्य रीडिंग मिलती है।"
+  }
+ },
+ {
+  "id": 11,
+  "shiftQuestionNo": 11,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Shaft speed in rpm during a motor test is read with a:",
+   "hi": "मोटर परीक्षण दौरान rpm में शाफ्ट गति किससे पढ़ी जाती है?"
+  },
+  "options": {
+   "en": [
+    "Tachometer",
+    "Megger",
+    "Wattmeter",
+    "Earth tester"
+   ],
+   "hi": [
+    "टैकोमीटर",
+    "मेगर",
+    "वाटमीटर",
+    "अर्थ टेस्टर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Measurement. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Measurement",
+   "en": "Tachometer reads shaft speed, useful in no-load/load tests.",
+   "hi": "टैकोमीटर शाफ्ट गति पढ़ता है, नो-लोड/भार परीक्षण में उपयोगी।"
+  }
+ },
+ {
+  "id": 12,
+  "shiftQuestionNo": 12,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Class F insulation temperature limit is about:",
+   "hi": "Class F विद्युतरोधन तापमान सीमा लगभग है:"
+  },
+  "options": {
+   "en": [
+    "155°C",
+    "130°C",
+    "180°C",
+    "105°C"
+   ],
+   "hi": [
+    "155°C",
+    "130°C",
+    "180°C",
+    "105°C"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Insulation Materials. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Insulation Materials",
+   "en": "Class F = 155°C, between B (130) and H (180).",
+   "hi": "Class F = 155°C, B (130) व H (180) बीच।"
+  }
+ },
+ {
+  "id": 13,
+  "shiftQuestionNo": 13,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Glass fibre sleeving is valued in winding leads for:",
+   "hi": "वाइंडिंग लीड में ग्लास फाइबर स्लीविंग किस हेतु मूल्यवान है?"
+  },
+  "options": {
+   "en": [
+    "High conductivity",
+    "Heat resistance",
+    "Magnetic shielding",
+    "Low strength"
+   ],
+   "hi": [
+    "उच्च चालकता",
+    "ताप प्रतिरोध",
+    "चुंबकीय परिरक्षण",
+    "निम्न सामर्थ्य"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Insulation Materials. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Insulation Materials",
+   "en": "Glass fibre withstands high temperature near hot windings.",
+   "hi": "ग्लास फाइबर गर्म वाइंडिंग निकट उच्च तापमान सहती है।"
+  }
+ },
+ {
+  "id": 14,
+  "shiftQuestionNo": 14,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Phase separator / interphase insulation in stator prevents:",
+   "hi": "स्टेटर में फेज सेपरेटर/इंटरफेज विद्युतरोधन रोकता है:"
+  },
+  "options": {
+   "en": [
+    "Rotor rotation",
+    "Air flow",
+    "Bearing heating",
+    "Short circuit between different phase coils in end winding"
+   ],
+   "hi": [
+    "रोटर घूर्णन",
+    "वायु प्रवाह",
+    "बेयरिंग तापन",
+    "सिरा वाइंडिंग में भिन्न फेज कॉइल बीच शॉर्ट सर्किट"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Insulation Materials. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Insulation Materials",
+   "en": "Separators insulate overlapping end turns of different phases.",
+   "hi": "सेपरेटर भिन्न फेजों के अतिव्यापी सिरा टर्न विद्युतरोधित करते हैं।"
+  }
+ },
+ {
+  "id": 15,
+  "shiftQuestionNo": 15,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "SWG number increases, wire diameter:",
+   "hi": "SWG संख्या बढ़ने पर तार व्यास:"
+  },
+  "options": {
+   "en": [
+    "Decreases",
+    "Increases",
+    "Stays same",
+    "Doubles each step"
+   ],
+   "hi": [
+    "घटता है",
+    "बढ़ता है",
+    "समान रहता है",
+    "प्रत्येक चरण दोगुना होता है"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Conductors. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Conductors",
+   "en": "Higher SWG means thinner wire.",
+   "hi": "उच्च SWG अर्थात पतला तार।"
+  }
+ },
+ {
+  "id": 16,
+  "shiftQuestionNo": 16,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Current carrying capacity of winding wire mainly depends on:",
+   "hi": "वाइंडिंग तार की धारा वहन क्षमता मुख्यतः निर्भर करती है:"
+  },
+  "options": {
+   "en": [
+    "Wire colour",
+    "Cross-sectional area and cooling/insulation class",
+    "Number of slots only",
+    "Shaft diameter"
+   ],
+   "hi": [
+    "तार रंग",
+    "अनुप्रस्थ-काट क्षेत्रफल व शीतलन/विद्युतरोधन वर्ग",
+    "केवल स्लॉट संख्या",
+    "शाफ्ट व्यास"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Conductors. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Conductors",
+   "en": "Current density limit is set by conductor area and permissible temperature rise.",
+   "hi": "धारा घनत्व सीमा चालक क्षेत्रफल व अनुमेय तापमान वृद्धि से तय होती है।"
+  }
+ },
+ {
+  "id": 17,
+  "shiftQuestionNo": 17,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Armature reaction in DC machine causes:",
+   "hi": "DC मशीन में आर्मेचर प्रतिक्रिया करती है:"
+  },
+  "options": {
+   "en": [
+    "Increase in field resistance",
+    "Cooling of commutator",
+    "Reduction of slot number",
+    "Distortion of main flux and shift of neutral axis"
+   ],
+   "hi": [
+    "क्षेत्र प्रतिरोध वृद्धि",
+    "कम्यूटेटर शीतलन",
+    "स्लॉट संख्या कमी",
+    "मुख्य फ्लक्स विरूपण व न्यूट्रल अक्ष स्थानांतरण"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: DC Machine. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machine",
+   "en": "Armature MMF distorts pole flux, worsening commutation.",
+   "hi": "आर्मेचर MMF पोल फ्लक्स विरूपित कर कम्यूटेशन खराब करता है।"
+  }
+ },
+ {
+  "id": 18,
+  "shiftQuestionNo": 18,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Compensating winding in large DC machines is placed in:",
+   "hi": "बड़ी DC मशीनों में कम्पेन्सेटिंग वाइंडिंग रखी जाती है:"
+  },
+  "options": {
+   "en": [
+    "Commutator segments",
+    "Pole faces of main poles",
+    "Brush holder",
+    "Shaft"
+   ],
+   "hi": [
+    "कम्यूटेटर खंडों में",
+    "मुख्य पोलों के पोल फेस में",
+    "ब्रश होल्डर में",
+    "शाफ्ट में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: DC Machine. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machine",
+   "en": "It neutralises armature reaction under pole faces.",
+   "hi": "यह पोल फेस नीचे आर्मेचर प्रतिक्रिया निष्प्रभावी करती है।"
+  }
+ },
+ {
+  "id": 19,
+  "shiftQuestionNo": 19,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Commutator pitch for simplex lap winding is:",
+   "hi": "सिम्प्लेक्स लैप वाइंडिंग हेतु कम्यूटेटर पिच है:"
+  },
+  "options": {
+   "en": [
+    "±1 segment",
+    "Equal to pole pitch",
+    "Zero",
+    "Equal to slots"
+   ],
+   "hi": [
+    "±1 खंड",
+    "पोल पिच बराबर",
+    "शून्य",
+    "स्लॉट बराबर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Armature Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Armature Winding",
+   "en": "Lap winding ends connect to adjacent commutator segments, Yc = ±1.",
+   "hi": "लैप वाइंडिंग सिरे आसन्न कम्यूटेटर खंडों से जुड़ते हैं, Yc = ±1।"
+  }
+ },
+ {
+  "id": 20,
+  "shiftQuestionNo": 20,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Wave winding is preferred for machines requiring:",
+   "hi": "वेव वाइंडिंग उन मशीनों हेतु पसंद है जिन्हें चाहिए:"
+  },
+  "options": {
+   "en": [
+    "Very high current, low voltage",
+    "No commutator",
+    "Single pole",
+    "Higher voltage, lower current"
+   ],
+   "hi": [
+    "बहुत उच्च धारा, निम्न वोल्टेज",
+    "कोई कम्यूटेटर नहीं",
+    "एकल पोल",
+    "उच्च वोल्टेज, निम्न धारा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Armature Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Armature Winding",
+   "en": "Only two parallel paths means conductors in series add voltage.",
+   "hi": "केवल दो समानांतर पथ अर्थात सीरीज़ चालक वोल्टेज जोड़ते हैं।"
+  }
+ },
+ {
+  "id": 21,
+  "shiftQuestionNo": 21,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "How many coils are present when a simplex armature winding terminates on 84 commutator segments?",
+   "hi": "सिम्प्लेक्स आर्मेचर वाइंडिंग 84 कम्यूटेटर खंडों पर समाप्त हो तो कितनी कॉइल हैं?"
+  },
+  "options": {
+   "en": [
+    "84",
+    "42",
+    "168",
+    "21"
+   ],
+   "hi": [
+    "84",
+    "42",
+    "168",
+    "21"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Armature Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Armature Winding",
+   "en": "In simplex winding each coil ends on commutator segments, so coils equal segments = 84.",
+   "hi": "सिम्प्लेक्स वाइंडिंग में प्रत्येक कॉइल कम्यूटेटर खंडों पर समाप्त होती है, इसलिए कॉइल खंडों बराबर = 84।"
+  }
+ },
+ {
+  "id": 22,
+  "shiftQuestionNo": 22,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Progressive lap winding means commutator pitch is:",
+   "hi": "प्रोग्रेसिव लैप वाइंडिंग अर्थात कम्यूटेटर पिच है:"
+  },
+  "options": {
+   "en": [
+    "−1",
+    "0",
+    "+1",
+    "Equal to poles"
+   ],
+   "hi": [
+    "−1",
+    "0",
+    "+1",
+    "पोल बराबर"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Armature Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Armature Winding",
+   "en": "Progressive: Yc = +1; retrogressive: Yc = −1.",
+   "hi": "प्रोग्रेसिव: Yc = +1; रेट्रोग्रेसिव: Yc = −1।"
+  }
+ },
+ {
+  "id": 23,
+  "shiftQuestionNo": 23,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Coil span equal to pole pitch is called:",
+   "hi": "पोल पिच बराबर कॉइल स्पैन कहलाता है:"
+  },
+  "options": {
+   "en": [
+    "Short-pitched coil",
+    "Dummy coil",
+    "Open coil",
+    "Full-pitched coil"
+   ],
+   "hi": [
+    "शॉर्ट-पिच्ड कॉइल",
+    "डमी कॉइल",
+    "ओपन कॉइल",
+    "फुल-पिच्ड कॉइल"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Armature Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Armature Winding",
+   "en": "Full pitch spans 180° electrical, one pole pitch.",
+   "hi": "फुल पिच 180° विद्युत, एक पोल पिच फैलती है।"
+  }
+ },
+ {
+  "id": 24,
+  "shiftQuestionNo": 24,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Brush rocker adjustment is done to set brushes at:",
+   "hi": "ब्रश रॉकर समायोजन ब्रश किस पर रखने हेतु किया जाता है?"
+  },
+  "options": {
+   "en": [
+    "Any random position",
+    "Magnetic neutral axis for minimum sparking",
+    "Top of commutator only",
+    "Earth point"
+   ],
+   "hi": [
+    "कोई यादृच्छिक स्थिति",
+    "न्यूनतम चिंगारी हेतु चुंबकीय न्यूट्रल अक्ष",
+    "केवल कम्यूटेटर शीर्ष",
+    "अर्थ बिंदु"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: DC Machine. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machine",
+   "en": "Correct neutral position gives sparkless commutation.",
+   "hi": "सही न्यूट्रल स्थिति चिंगारीरहित कम्यूटेशन देती है।"
+  }
+ },
+ {
+  "id": 25,
+  "shiftQuestionNo": 25,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Riser connections connect armature coils to:",
+   "hi": "राइज़र कनेक्शन आर्मेचर कॉइल किससे जोड़ते हैं?"
+  },
+  "options": {
+   "en": [
+    "Field poles",
+    "Brush springs",
+    "Frame",
+    "Commutator segments"
+   ],
+   "hi": [
+    "क्षेत्र पोल",
+    "ब्रश स्प्रिंग",
+    "फ्रेम",
+    "कम्यूटेटर खंड"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: DC Machine. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "DC Machine",
+   "en": "Risers are copper strips joining coil ends to commutator segments.",
+   "hi": "राइज़र ताँबा पट्टियाँ हैं जो कॉइल सिरे कम्यूटेटर खंडों से जोड़ती हैं।"
+  }
+ },
+ {
+  "id": 26,
+  "shiftQuestionNo": 26,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Coil pitch of 8 slots in a 36-slot, 4-pole stator corresponds to electrical angle:",
+   "hi": "36-स्लॉट, 4-पोल स्टेटर में 8 स्लॉट कॉइल पिच किस विद्युत कोण के बराबर है:"
+  },
+  "options": {
+   "en": [
+    "160°",
+    "140°",
+    "180°",
+    "120°"
+   ],
+   "hi": [
+    "160°",
+    "140°",
+    "180°",
+    "120°"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Slot angle = 180x4/36 = 20 degrees; coil pitch angle = 8x20 = 160 degrees electrical.",
+   "hi": "स्लॉट कोण = 180x4/36 = 20 डिग्री; कॉइल पिच कोण = 8x20 = 160 डिग्री विद्युत।"
+  }
+ },
+ {
+  "id": 27,
+  "shiftQuestionNo": 27,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Total electrical degrees in a 6-pole machine are:",
+   "hi": "6-पोल मशीन में कुल विद्युत डिग्री हैं:"
+  },
+  "options": {
+   "en": [
+    "360°",
+    "720°",
+    "1080°",
+    "180°"
+   ],
+   "hi": [
+    "360°",
+    "720°",
+    "1080°",
+    "180°"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Electrical degrees = P/2 × 360 = 3×360 = 1080°.",
+   "hi": "विद्युत डिग्री = P/2 × 360 = 3×360 = 1080°।"
+  }
+ },
+ {
+  "id": 28,
+  "shiftQuestionNo": 28,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Single-layer winding has number of coils equal to:",
+   "hi": "सिंगल-लेयर वाइंडिंग में कॉइल संख्या बराबर होती है:"
+  },
+  "options": {
+   "en": [
+    "Half the number of slots",
+    "Number of slots",
+    "Double slots",
+    "Number of poles"
+   ],
+   "hi": [
+    "स्लॉट संख्या की आधी",
+    "स्लॉट संख्या",
+    "स्लॉट दोगुनी",
+    "पोल संख्या"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Each coil occupies two slots with one side each, so coils = slots/2.",
+   "hi": "प्रत्येक कॉइल एक-एक भुजा सहित दो स्लॉट लेती है, इसलिए कॉइल = स्लॉट/2।"
+  }
+ },
+ {
+  "id": 29,
+  "shiftQuestionNo": 29,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Basket winding is a type of:",
+   "hi": "बास्केट वाइंडिंग किसका प्रकार है?"
+  },
+  "options": {
+   "en": [
+    "Wave winding",
+    "Single-layer concentric-like winding",
+    "Field winding",
+    "Damper winding"
+   ],
+   "hi": [
+    "वेव वाइंडिंग",
+    "सिंगल-लेयर कॉन्सेंट्रिक-सदृश वाइंडिंग",
+    "क्षेत्र वाइंडिंग",
+    "डैम्पर वाइंडिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Basket winding coils are placed like basket weave in single layer.",
+   "hi": "बास्केट वाइंडिंग कॉइल सिंगल लेयर में टोकरी बुनाई समान रखी जाती हैं।"
+  }
+ },
+ {
+  "id": 30,
+  "shiftQuestionNo": 30,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Pitch factor for coil span 150° electrical is:",
+   "hi": "150° विद्युत कॉइल स्पैन हेतु पिच फैक्टर है:"
+  },
+  "options": {
+   "en": [
+    "1.5",
+    "0.5",
+    "sin(150°/2) ≈ 0.966",
+    "2"
+   ],
+   "hi": [
+    "1.5",
+    "0.5",
+    "sin(150°/2) ≈ 0.966",
+    "2"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "kp = sin(span/2) = sin75° ≈ 0.966.",
+   "hi": "kp = sin(स्पैन/2) = sin75° ≈ 0.966।"
+  }
+ },
+ {
+  "id": 31,
+  "shiftQuestionNo": 31,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Skewing of rotor slots in induction motor helps to reduce:",
+   "hi": "इंडक्शन मोटर में रोटर स्लॉट स्क्यूइंग किसे घटाने में सहायता करती है?"
+  },
+  "options": {
+   "en": [
+    "Insulation resistance",
+    "Supply voltage",
+    "Number of poles",
+    "Cogging and harmonic torque / noise"
+   ],
+   "hi": [
+    "विद्युतरोधन प्रतिरोध",
+    "आपूर्ति वोल्टेज",
+    "पोल संख्या",
+    "कॉगिंग व हार्मोनिक टॉर्क/शोर"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Skew reduces locking (cogging), harmonics and magnetic noise.",
+   "hi": "स्क्यू लॉकिंग (कॉगिंग), हार्मोनिक व चुंबकीय शोर घटाता है।"
+  }
+ },
+ {
+  "id": 32,
+  "shiftQuestionNo": 32,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Permanent split capacitor motor has capacitor connected:",
+   "hi": "परमानेंट स्प्लिट कैपेसिटर मोटर में कैपेसिटर जुड़ा होता है:"
+  },
+  "options": {
+   "en": [
+    "Permanently in auxiliary winding circuit",
+    "Only during starting then removed",
+    "Across supply earth",
+    "In rotor bars"
+   ],
+   "hi": [
+    "सहायक वाइंडिंग परिपथ में स्थायी",
+    "केवल प्रारंभ दौरान फिर हटाया",
+    "आपूर्ति अर्थ पर",
+    "रोटर बार में"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Single Phase Motor. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Single Phase Motor",
+   "en": "PSC motor runs with capacitor always in auxiliary circuit, no centrifugal switch.",
+   "hi": "PSC मोटर कैपेसिटर हमेशा सहायक परिपथ में रख चलती है, सेंट्रीफ्यूगल स्विच नहीं।"
+  }
+ },
+ {
+  "id": 33,
+  "shiftQuestionNo": 33,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Shaded pole motor starting torque is generally:",
+   "hi": "शेडेड पोल मोटर प्रारंभिक टॉर्क सामान्यतः है:"
+  },
+  "options": {
+   "en": [
+    "Low",
+    "Very high",
+    "Equal to 3-phase motor",
+    "Zero always"
+   ],
+   "hi": [
+    "निम्न",
+    "बहुत उच्च",
+    "3-फेज मोटर बराबर",
+    "हमेशा शून्य"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Single Phase Motor. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Single Phase Motor",
+   "en": "Shading ring gives weak phase shift, suitable for small fans.",
+   "hi": "शेडिंग रिंग दुर्बल फेज शिफ्ट देती है, छोटे पंखों हेतु उपयुक्त।"
+  }
+ },
+ {
+  "id": 34,
+  "shiftQuestionNo": 34,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Form-wound coils are generally used in:",
+   "hi": "फॉर्म-वाउंड कॉइल सामान्यतः उपयोग होती हैं:"
+  },
+  "options": {
+   "en": [
+    "Tiny toy motors only",
+    "Large / high-voltage machines",
+    "Resistors",
+    "Batteries"
+   ],
+   "hi": [
+    "केवल छोटे खिलौना मोटर में",
+    "बड़ी/उच्च-वोल्टेज मशीनों में",
+    "प्रतिरोधकों में",
+    "बैटरियों में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Preformed insulated coils suit large machines with open slots.",
+   "hi": "पूर्वनिर्मित विद्युतरोधित कॉइल खुले स्लॉट वाली बड़ी मशीनों हेतु उपयुक्त हैं।"
+  }
+ },
+ {
+  "id": 35,
+  "shiftQuestionNo": 35,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Mush winding is commonly used in:",
+   "hi": "मश वाइंडिंग सामान्यतः उपयोग होती है:"
+  },
+  "options": {
+   "en": [
+    "Large alternators only",
+    "Small AC motors with random-wound coils",
+    "Transformers",
+    "DC field poles only"
+   ],
+   "hi": [
+    "केवल बड़े अल्टरनेटर में",
+    "रैंडम-वाउंड कॉइल वाली छोटी AC मोटरों में",
+    "ट्रांसफॉर्मर में",
+    "केवल DC क्षेत्र पोल में"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Random/mush winding with round wire is standard for small motors.",
+   "hi": "गोल तार सहित रैंडम/मश वाइंडिंग छोटी मोटरों हेतु मानक है।"
+  }
+ },
+ {
+  "id": 36,
+  "shiftQuestionNo": 36,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "If a rewound motor draws high no-load current, one likely cause is:",
+   "hi": "रिवाइंड मोटर उच्च नो-लोड धारा ले तो एक संभावित कारण है:"
+  },
+  "options": {
+   "en": [
+    "More insulation",
+    "New bearings",
+    "Fewer turns than original",
+    "Correct pitch"
+   ],
+   "hi": [
+    "अधिक विद्युतरोधन",
+    "नए बेयरिंग",
+    "मूल से कम टर्न",
+    "सही पिच"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Fewer turns raise flux and magnetising current, risking saturation/heating.",
+   "hi": "कम टर्न फ्लक्स व चुंबकन धारा बढ़ाकर संतृप्ति/तापन जोखिम देते हैं।"
+  }
+ },
+ {
+  "id": 37,
+  "shiftQuestionNo": 37,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Star-delta starter initially connects motor in star to:",
+   "hi": "स्टार-डेल्टा स्टार्टर प्रारंभ में मोटर स्टार में जोड़ता है किस हेतु:"
+  },
+  "options": {
+   "en": [
+    "Increase starting torque",
+    "Reverse direction",
+    "Reduce starting voltage and current",
+    "Increase frequency"
+   ],
+   "hi": [
+    "प्रारंभिक टॉर्क बढ़ाना",
+    "दिशा उलटना",
+    "प्रारंभिक वोल्टेज व धारा घटाना",
+    "आवृत्ति बढ़ाना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: AC Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "AC Winding",
+   "en": "Star connection applies 1/√3 voltage per phase during starting.",
+   "hi": "स्टार कनेक्शन प्रारंभ दौरान प्रति फेज 1/√3 वोल्टेज देता है।"
+  }
+ },
+ {
+  "id": 38,
+  "shiftQuestionNo": 38,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Disc winding in transformers is suitable for:",
+   "hi": "ट्रांसफॉर्मर में डिस्क वाइंडिंग उपयुक्त है:"
+  },
+  "options": {
+   "en": [
+    "High-voltage windings with good cooling ducts",
+    "Only small bell transformers",
+    "Rotor winding",
+    "Brush gear"
+   ],
+   "hi": [
+    "अच्छे शीतलन डक्ट सहित उच्च-वोल्टेज वाइंडिंग",
+    "केवल छोटे बेल ट्रांसफॉर्मर",
+    "रोटर वाइंडिंग",
+    "ब्रश गियर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Transformer Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformer Winding",
+   "en": "Disc coils provide cooling surfaces and mechanical strength for HV.",
+   "hi": "डिस्क कॉइल HV हेतु शीतलन सतह व यांत्रिक सामर्थ्य देती हैं।"
+  }
+ },
+ {
+  "id": 39,
+  "shiftQuestionNo": 39,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Helical winding is used for transformer windings carrying:",
+   "hi": "हेलिकल वाइंडिंग उन ट्रांसफॉर्मर वाइंडिंग हेतु है जो ले जाती हैं:"
+  },
+  "options": {
+   "en": [
+    "Very small current at high voltage",
+    "No current",
+    "Large current at low voltage",
+    "DC only"
+   ],
+   "hi": [
+    "उच्च वोल्टेज पर बहुत छोटी धारा",
+    "कोई धारा नहीं",
+    "निम्न वोल्टेज पर बड़ी धारा",
+    "केवल DC"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Transformer Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformer Winding",
+   "en": "Helical winding uses parallel strips for high-current LV windings.",
+   "hi": "हेलिकल वाइंडिंग उच्च-धारा LV वाइंडिंग हेतु समानांतर पट्टियाँ उपयोग करती है।"
+  }
+ },
+ {
+  "id": 40,
+  "shiftQuestionNo": 40,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Transformer efficiency is maximum when:",
+   "hi": "ट्रांसफॉर्मर दक्षता अधिकतम होती है जब:"
+  },
+  "options": {
+   "en": [
+    "Copper loss is zero",
+    "Iron loss equals copper loss",
+    "Load is zero",
+    "Voltage is zero"
+   ],
+   "hi": [
+    "ताँबा हानि शून्य",
+    "आयरन हानि ताँबा हानि बराबर",
+    "भार शून्य",
+    "वोल्टेज शून्य"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Transformer. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformer",
+   "en": "Maximum efficiency condition: constant iron loss = variable copper loss.",
+   "hi": "अधिकतम दक्षता शर्त: स्थिर आयरन हानि = परिवर्ती ताँबा हानि।"
+  }
+ },
+ {
+  "id": 41,
+  "shiftQuestionNo": 41,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Breather in oil transformer contains:",
+   "hi": "तेल ट्रांसफॉर्मर ब्रीदर में होता है:"
+  },
+  "options": {
+   "en": [
+    "Copper wire",
+    "Insulating oil only",
+    "Silica gel to absorb moisture from incoming air",
+    "Carbon brushes"
+   ],
+   "hi": [
+    "ताँबा तार",
+    "केवल विद्युतरोधक तेल",
+    "आने वाली वायु से नमी सोखने हेतु सिलिका जेल",
+    "कार्बन ब्रश"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Transformer. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Transformer",
+   "en": "Silica gel dries air entering conservator as oil level changes.",
+   "hi": "तेल स्तर बदलने पर सिलिका जेल कंज़र्वेटर में आने वाली वायु सुखाती है।"
+  }
+ },
+ {
+  "id": 42,
+  "shiftQuestionNo": 42,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A 6-pole alternator at 1000 rpm generates frequency:",
+   "hi": "1000 rpm पर 6-पोल अल्टरनेटर आवृत्ति उत्पन्न करता है:"
+  },
+  "options": {
+   "en": [
+    "60 Hz",
+    "50 Hz",
+    "25 Hz",
+    "100 Hz"
+   ],
+   "hi": [
+    "60 Hz",
+    "50 Hz",
+    "25 Hz",
+    "100 Hz"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Alternator. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Alternator",
+   "en": "f = PN/120 = 6×1000/120 = 50 Hz.",
+   "hi": "f = PN/120 = 6×1000/120 = 50 Hz।"
+  }
+ },
+ {
+  "id": 43,
+  "shiftQuestionNo": 43,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Salient pole rotor is generally used in:",
+   "hi": "सेलिएंट पोल रोटर सामान्यतः उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "Very high-speed turbo alternators",
+    "Small DC motors",
+    "Transformers",
+    "Low-speed alternators (e.g. hydro)"
+   ],
+   "hi": [
+    "बहुत उच्च-गति टर्बो अल्टरनेटर",
+    "छोटी DC मोटर",
+    "ट्रांसफॉर्मर",
+    "निम्न-गति अल्टरनेटर (जैसे हाइड्रो)"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Alternator. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Alternator",
+   "en": "Salient poles suit low speed, many poles; cylindrical rotor suits high speed.",
+   "hi": "सेलिएंट पोल निम्न गति, कई पोल हेतु; बेलनाकार रोटर उच्च गति हेतु उपयुक्त।"
+  }
+ },
+ {
+  "id": 44,
+  "shiftQuestionNo": 44,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Field coil insulation failure to core is tested by:",
+   "hi": "कोर प्रति क्षेत्र कॉइल विद्युतरोधन विफलता परीक्षण होता है:"
+  },
+  "options": {
+   "en": [
+    "Clamp meter on shaft",
+    "Tachometer",
+    "Megger between winding and core",
+    "Feeler gauge"
+   ],
+   "hi": [
+    "शाफ्ट पर क्लैम्प मीटर",
+    "टैकोमीटर",
+    "वाइंडिंग व कोर बीच मेगर",
+    "फीलर गेज"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Field Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Field Winding",
+   "en": "Insulation resistance winding-to-core reveals earth fault.",
+   "hi": "वाइंडिंग-टू-कोर विद्युतरोधन प्रतिरोध अर्थ दोष प्रकट करता है।"
+  }
+ },
+ {
+  "id": 45,
+  "shiftQuestionNo": 45,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Pole shoe in DC machine helps to:",
+   "hi": "DC मशीन में पोल शू सहायता करता है:"
+  },
+  "options": {
+   "en": [
+    "Increase brush pressure",
+    "Reduce slot number",
+    "Spread flux over armature surface and support field coil",
+    "Earth the frame"
+   ],
+   "hi": [
+    "ब्रश दबाव बढ़ाना",
+    "स्लॉट संख्या घटाना",
+    "आर्मेचर सतह पर फ्लक्स फैलाना व क्षेत्र कॉइल सहारा",
+    "फ्रेम अर्थ करना"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Field Winding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Field Winding",
+   "en": "Pole shoe shapes air-gap flux distribution.",
+   "hi": "पोल शू वायु-अंतराल फ्लक्स वितरण आकार देता है।"
+  }
+ },
+ {
+  "id": 46,
+  "shiftQuestionNo": 46,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Vacuum pressure impregnation (VPI) is superior because it:",
+   "hi": "वैक्यूम प्रेशर इम्प्रेग्नेशन (VPI) श्रेष्ठ है क्योंकि यह:"
+  },
+  "options": {
+   "en": [
+    "Uses no resin",
+    "Removes air/moisture and forces resin deep into winding",
+    "Works only on cold winding",
+    "Removes copper"
+   ],
+   "hi": [
+    "रेज़िन उपयोग नहीं करता",
+    "वायु/नमी हटाकर रेज़िन वाइंडिंग गहराई तक धकेलता है",
+    "केवल ठंडी वाइंडिंग पर कार्य करता है",
+    "ताँबा हटाता है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Impregnation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Impregnation",
+   "en": "Vacuum then pressure gives void-free, well-bonded insulation.",
+   "hi": "वैक्यूम फिर दबाव रिक्तिरहित, अच्छी बँधी विद्युतरोधन देता है।"
+  }
+ },
+ {
+  "id": 47,
+  "shiftQuestionNo": 47,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Excess varnish dripping and pooling in slots should be avoided because it can:",
+   "hi": "स्लॉट में अधिक वार्निश टपकना व जमा होना रोकना चाहिए क्योंकि यह कर सकता है:"
+  },
+  "options": {
+   "en": [
+    "Improve cooling always",
+    "Block ventilation and make rotor/stator assembly difficult",
+    "Increase turns",
+    "Reduce weight"
+   ],
+   "hi": [
+    "हमेशा शीतलन सुधारना",
+    "वेंटिलेशन रोकना व रोटर/स्टेटर असेंबली कठिन बनाना",
+    "टर्न बढ़ाना",
+    "भार घटाना"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Impregnation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Impregnation",
+   "en": "Excess varnish obstructs air paths and clearances; draining is needed.",
+   "hi": "अधिक वार्निश वायु पथ व क्लीयरेंस रोकता है; ड्रेनिंग आवश्यक है।"
+  }
+ },
+ {
+  "id": 48,
+  "shiftQuestionNo": 48,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Correction weights for rotor balancing are added/removed at:",
+   "hi": "रोटर बैलेंसिंग हेतु सुधार भार जोड़े/हटाए जाते हैं:"
+  },
+  "options": {
+   "en": [
+    "Balancing planes near rotor ends",
+    "Commutator only",
+    "Brush holder",
+    "Terminal box"
+   ],
+   "hi": [
+    "रोटर सिरों निकट बैलेंसिंग प्लेन",
+    "केवल कम्यूटेटर",
+    "ब्रश होल्डर",
+    "टर्मिनल बॉक्स"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Balancing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Balancing",
+   "en": "Two-plane dynamic balancing corrects unbalance at both ends.",
+   "hi": "दो-प्लेन डायनामिक बैलेंसिंग दोनों सिरों असंतुलन सुधारती है।"
+  }
+ },
+ {
+  "id": 49,
+  "shiftQuestionNo": 49,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A rotor rubbing stator on one side during hand rotation indicates:",
+   "hi": "हाथ घूर्णन दौरान रोटर एक पक्ष स्टेटर रगड़ना दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Perfect alignment",
+    "High insulation",
+    "Bent shaft / worn bearing / uneven air gap",
+    "Correct varnish"
+   ],
+   "hi": [
+    "पूर्ण संरेखण",
+    "उच्च विद्युतरोधन",
+    "टेढ़ी शाफ्ट/घिसा बेयरिंग/असमान वायु अंतराल",
+    "सही वार्निश"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Balancing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Balancing",
+   "en": "Mechanical clearance fault must be corrected before energising.",
+   "hi": "ऊर्जीकरण से पहले यांत्रिक क्लीयरेंस दोष सुधारना चाहिए।"
+  }
+ },
+ {
+  "id": 50,
+  "shiftQuestionNo": 50,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "High-voltage (hi-pot) test on winding verifies:",
+   "hi": "वाइंडिंग पर उच्च-वोल्टेज (हाई-पॉट) परीक्षण सत्यापित करता है:"
+  },
+  "options": {
+   "en": [
+    "Speed of motor",
+    "Bearing condition",
+    "Direction of rotation",
+    "Dielectric strength of insulation to frame"
+   ],
+   "hi": [
+    "मोटर गति",
+    "बेयरिंग स्थिति",
+    "घूर्णन दिशा",
+    "फ्रेम प्रति विद्युतरोधन की परावैद्युत सामर्थ्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Testing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Testing",
+   "en": "Hi-pot applies specified high voltage for set time without breakdown.",
+   "hi": "हाई-पॉट निर्दिष्ट उच्च वोल्टेज निर्धारित समय बिना ब्रेकडाउन देता है।"
+  }
+ },
+ {
+  "id": 51,
+  "shiftQuestionNo": 51,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Continuity test of a phase winding with multimeter showing open circuit means:",
+   "hi": "मल्टीमीटर से फेज वाइंडिंग निरंतरता परीक्षण खुला परिपथ दर्शाए तो अर्थ है:"
+  },
+  "options": {
+   "en": [
+    "Shorted turns only",
+    "Good winding",
+    "Earth fault only",
+    "Broken conductor / open joint in that phase"
+   ],
+   "hi": [
+    "केवल शॉर्ट टर्न",
+    "अच्छी वाइंडिंग",
+    "केवल अर्थ दोष",
+    "उस फेज में टूटा चालक/खुला जोड़"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Testing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Testing",
+   "en": "Open circuit means no conducting path through phase winding.",
+   "hi": "खुला परिपथ अर्थात फेज वाइंडिंग में कोई चालक पथ नहीं।"
+  }
+ },
+ {
+  "id": 52,
+  "shiftQuestionNo": 52,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Comparing resistance of three phase windings, a large difference indicates:",
+   "hi": "तीन फेज वाइंडिंग प्रतिरोध तुलना में बड़ा अंतर दर्शाता है:"
+  },
+  "options": {
+   "en": [
+    "Balanced healthy winding",
+    "Correct earthing",
+    "Fault such as shorted turns or poor joint in one phase",
+    "New insulation"
+   ],
+   "hi": [
+    "संतुलित स्वस्थ वाइंडिंग",
+    "सही अर्थिंग",
+    "एक फेज में शॉर्ट टर्न या खराब जोड़ जैसा दोष",
+    "नया विद्युतरोधन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Testing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Testing",
+   "en": "Healthy phases have nearly equal resistance at same temperature.",
+   "hi": "स्वस्थ फेजों का समान तापमान पर लगभग बराबर प्रतिरोध होता है।"
+  }
+ },
+ {
+  "id": 53,
+  "shiftQuestionNo": 53,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Motor runs but takes high current on all phases and heats quickly. Possible cause:",
+   "hi": "मोटर चलती है पर सभी फेज उच्च धारा लेकर शीघ्र गर्म होती है। संभावित कारण:"
+  },
+  "options": {
+   "en": [
+    "Open earth",
+    "Excess grease only",
+    "Paint on frame",
+    "Overload or low supply voltage / wrong connection"
+   ],
+   "hi": [
+    "खुला अर्थ",
+    "केवल अधिक ग्रीस",
+    "फ्रेम पर पेंट",
+    "अतिभार या निम्न आपूर्ति वोल्टेज/गलत कनेक्शन"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Fault Finding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Fault Finding",
+   "en": "Overload, undervoltage or delta instead of star raises current and heating.",
+   "hi": "अतिभार, अल्पवोल्टेज या स्टार स्थान डेल्टा धारा व तापन बढ़ाता है।"
+  }
+ },
+ {
+  "id": 54,
+  "shiftQuestionNo": 54,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A burnt smell and blackened coil in one slot group most likely indicates:",
+   "hi": "एक स्लॉट समूह में जली गंध व काली कॉइल सबसे संभावित दर्शाती है:"
+  },
+  "options": {
+   "en": [
+    "Normal operation",
+    "Good varnish",
+    "Severe short circuit / insulation failure in that coil",
+    "Balanced load"
+   ],
+   "hi": [
+    "सामान्य संचालन",
+    "अच्छा वार्निश",
+    "उस कॉइल में गंभीर शॉर्ट सर्किट/विद्युतरोधन विफलता",
+    "संतुलित भार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Fault Finding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Fault Finding",
+   "en": "Local burning shows fault energy concentrated in that coil.",
+   "hi": "स्थानीय जलन दर्शाती है दोष ऊर्जा उस कॉइल में केंद्रित हुई।"
+  }
+ },
+ {
+  "id": 55,
+  "shiftQuestionNo": 55,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "DC motor fails to start but armature gets hot quickly. Check first for:",
+   "hi": "DC मोटर शुरू नहीं होती पर आर्मेचर शीघ्र गर्म होता है। पहले जाँचें:"
+  },
+  "options": {
+   "en": [
+    "Open field circuit / no field flux",
+    "Excess varnish",
+    "New brushes",
+    "Correct starter"
+   ],
+   "hi": [
+    "खुला क्षेत्र परिपथ/क्षेत्र फ्लक्स नहीं",
+    "अधिक वार्निश",
+    "नए ब्रश",
+    "सही स्टार्टर"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Fault Finding. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Fault Finding",
+   "en": "Without field flux torque is low and armature current excessive.",
+   "hi": "क्षेत्र फ्लक्स बिना टॉर्क निम्न व आर्मेचर धारा अत्यधिक होती है।"
+  }
+ },
+ {
+  "id": 56,
+  "shiftQuestionNo": 56,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Cleaning winding with dry compressed air is preferred over water because:",
+   "hi": "वाइंडिंग शुष्क संपीड़ित वायु से साफ करना पानी से पसंद है क्योंकि:"
+  },
+  "options": {
+   "en": [
+    "Air increases resistance",
+    "Water reduces insulation resistance and causes corrosion",
+    "Water improves insulation",
+    "Air removes copper"
+   ],
+   "hi": [
+    "वायु प्रतिरोध बढ़ाती है",
+    "पानी विद्युतरोधन प्रतिरोध घटाकर संक्षारण करता है",
+    "पानी विद्युतरोधन सुधारता है",
+    "वायु ताँबा हटाती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Maintenance. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Maintenance",
+   "en": "Moisture in winding lowers IR and promotes tracking/corrosion.",
+   "hi": "वाइंडिंग नमी IR घटाकर ट्रैकिंग/संक्षारण बढ़ाती है।"
+  }
+ },
+ {
+  "id": 57,
+  "shiftQuestionNo": 57,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "End shield / bearing bracket bolts should be tightened:",
+   "hi": "एंड शील्ड/बेयरिंग ब्रैकेट बोल्ट कसने चाहिए:"
+  },
+  "options": {
+   "en": [
+    "One side fully first",
+    "Loose for cooling",
+    "With hammer blows",
+    "Evenly in cross pattern to keep alignment"
+   ],
+   "hi": [
+    "एक पक्ष पहले पूर्ण",
+    "शीतलन हेतु ढीले",
+    "हथौड़ा प्रहार से",
+    "संरेखण रखने हेतु क्रॉस पैटर्न में समान"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Assembly. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Assembly",
+   "en": "Even tightening keeps rotor centred and air gap uniform.",
+   "hi": "समान कसाव रोटर केंद्रित व वायु अंतराल समान रखता है।"
+  }
+ },
+ {
+  "id": 58,
+  "shiftQuestionNo": 58,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Shaft key and keyway ensure:",
+   "hi": "शाफ्ट की व कीवे सुनिश्चित करते हैं:"
+  },
+  "options": {
+   "en": [
+    "Electrical insulation",
+    "Torque transmission to pulley/coupling without slipping",
+    "Cooling",
+    "Balancing only"
+   ],
+   "hi": [
+    "विद्युत विद्युतरोधन",
+    "बिना फिसले पुली/कपलिंग को टॉर्क स्थानांतरण",
+    "शीतलन",
+    "केवल बैलेंसिंग"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Assembly. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Assembly",
+   "en": "Key locks hub to shaft for torque transfer.",
+   "hi": "की हब को शाफ्ट से टॉर्क स्थानांतरण हेतु लॉक करती है।"
+  }
+ },
+ {
+  "id": 59,
+  "shiftQuestionNo": 59,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Coil former size must be correct otherwise coils will:",
+   "hi": "कॉइल फॉर्मर आकार सही होना चाहिए अन्यथा कॉइल होंगी:"
+  },
+  "options": {
+   "en": [
+    "Generate higher voltage",
+    "Need no insulation",
+    "Not fit slots or be too loose/tight",
+    "Become field coils"
+   ],
+   "hi": [
+    "उच्च वोल्टेज उत्पन्न करेंगी",
+    "विद्युतरोधन नहीं चाहिए",
+    "स्लॉट में फिट नहीं या बहुत ढीली/कसी होंगी",
+    "क्षेत्र कॉइल बनेंगी"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Winding Practice. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Winding Practice",
+   "en": "Former determines coil span and end shape for slot insertion.",
+   "hi": "फॉर्मर स्लॉट प्रवेश हेतु कॉइल स्पैन व सिरा आकार तय करता है।"
+  }
+ },
+ {
+  "id": 60,
+  "shiftQuestionNo": 60,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Taping of coil ends with insulation tape provides:",
+   "hi": "कॉइल सिरों पर विद्युतरोधन टेप लपेटना देता है:"
+  },
+  "options": {
+   "en": [
+    "Higher conductivity",
+    "Magnetic path",
+    "Mechanical protection and extra insulation",
+    "Cooling fins"
+   ],
+   "hi": [
+    "उच्च चालकता",
+    "चुंबकीय पथ",
+    "यांत्रिक सुरक्षा व अतिरिक्त विद्युतरोधन",
+    "शीतलन फिन"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Winding Practice. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Winding Practice",
+   "en": "Tape protects end turns from abrasion and phase-to-phase contact.",
+   "hi": "टेप सिरा टर्न घर्षण व फेज-टू-फेज संपर्क से बचाता है।"
+  }
+ },
+ {
+  "id": 61,
+  "shiftQuestionNo": 61,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Armature core slots are insulated before winding to prevent:",
+   "hi": "वाइंडिंग से पहले आर्मेचर कोर स्लॉट विद्युतरोधित किए जाते हैं किसे रोकने हेतु:"
+  },
+  "options": {
+   "en": [
+    "Rotor rotation",
+    "Flux production",
+    "Brush contact",
+    "Coil shorting to core laminations"
+   ],
+   "hi": [
+    "रोटर घूर्णन",
+    "फ्लक्स उत्पादन",
+    "ब्रश संपर्क",
+    "कॉइल का कोर लैमिनेशन से शॉर्ट होना"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Winding Practice. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Winding Practice",
+   "en": "Slot liners insulate conductors from earthed core.",
+   "hi": "स्लॉट लाइनर चालकों को अर्थ कोर से विद्युतरोधित करते हैं।"
+  }
+ },
+ {
+  "id": 62,
+  "shiftQuestionNo": 62,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Brazing is preferred over soft soldering for heavy coil joints because it gives:",
+   "hi": "भारी कॉइल जोड़ हेतु सॉफ्ट सोल्डरिंग से ब्रेज़िंग पसंद है क्योंकि यह देती है:"
+  },
+  "options": {
+   "en": [
+    "Lower melting point",
+    "Insulation",
+    "Higher strength and temperature resistance",
+    "Magnetic property"
+   ],
+   "hi": [
+    "निम्न गलनांक",
+    "विद्युतरोधन",
+    "उच्च सामर्थ्य व तापमान प्रतिरोध",
+    "चुंबकीय गुण"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Soldering. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Soldering",
+   "en": "Brazed joints withstand mechanical stress and heating better.",
+   "hi": "ब्रेज़ जोड़ यांत्रिक तनाव व तापन बेहतर सहते हैं।"
+  }
+ },
+ {
+  "id": 63,
+  "shiftQuestionNo": 63,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Power factor of a purely resistive load is:",
+   "hi": "शुद्ध प्रतिरोधी भार का शक्ति गुणांक है:"
+  },
+  "options": {
+   "en": [
+    "Unity (1)",
+    "Zero",
+    "0.5 lagging",
+    "Infinite"
+   ],
+   "hi": [
+    "इकाई (1)",
+    "शून्य",
+    "0.5 पश्चगामी",
+    "अनंत"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electrical. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electrical",
+   "en": "Voltage and current are in phase in pure resistance.",
+   "hi": "शुद्ध प्रतिरोध में वोल्टेज व धारा समान फेज में होते हैं।"
+  }
+ },
+ {
+  "id": 64,
+  "shiftQuestionNo": 64,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Capacitive reactance decreases when capacitance:",
+   "hi": "धारिता प्रतिघात घटता है जब धारिता:"
+  },
+  "options": {
+   "en": [
+    "Decreases",
+    "Increases",
+    "Becomes zero",
+    "Is removed"
+   ],
+   "hi": [
+    "घटती है",
+    "बढ़ती है",
+    "शून्य होती है",
+    "हटाई जाती है"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electrical. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electrical",
+   "en": "XC = 1/(2πfC), inversely proportional to capacitance.",
+   "hi": "XC = 1/(2πfC), धारिता के व्युत्क्रमानुपाती।"
+  }
+ },
+ {
+  "id": 65,
+  "shiftQuestionNo": 65,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Slip of induction motor at synchronous speed would be:",
+   "hi": "सिंक्रोनस गति पर इंडक्शन मोटर स्लिप होगी:"
+  },
+  "options": {
+   "en": [
+    "One",
+    "0.5",
+    "Negative large",
+    "Zero"
+   ],
+   "hi": [
+    "एक",
+    "0.5",
+    "बड़ी ऋणात्मक",
+    "शून्य"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Basic Electrical. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Basic Electrical",
+   "en": "s = (Ns−Nr)/Ns; Nr = Ns gives s = 0, no rotor EMF/torque.",
+   "hi": "s = (Ns−Nr)/Ns; Nr = Ns पर s = 0, रोटर EMF/टॉर्क नहीं।"
+  }
+ },
+ {
+  "id": 66,
+  "shiftQuestionNo": 66,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Motor output 7.5 kW, efficiency 85%. Input power approx is:",
+   "hi": "मोटर आउटपुट 7.5 kW, दक्षता 85% है। इनपुट शक्ति लगभग है:"
+  },
+  "options": {
+   "en": [
+    "8.82 kW",
+    "6.38 kW",
+    "7.5 kW",
+    "10 kW"
+   ],
+   "hi": [
+    "8.82 kW",
+    "6.38 kW",
+    "7.5 kW",
+    "10 kW"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Input = output/efficiency = 7.5/0.85 ≈ 8.82 kW.",
+   "hi": "इनपुट = आउटपुट/दक्षता = 7.5/0.85 ≈ 8.82 kW।"
+  }
+ },
+ {
+  "id": 67,
+  "shiftQuestionNo": 67,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A shaft of diameter 25 mm has radius:",
+   "hi": "25 mm व्यास शाफ्ट की त्रिज्या है:"
+  },
+  "options": {
+   "en": [
+    "25 mm",
+    "12.5 mm",
+    "50 mm",
+    "6.25 mm"
+   ],
+   "hi": [
+    "25 mm",
+    "12.5 mm",
+    "50 mm",
+    "6.25 mm"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Workshop Calculation. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Workshop Calculation",
+   "en": "Radius = diameter/2 = 12.5 mm.",
+   "hi": "त्रिज्या = व्यास/2 = 12.5 mm।"
+  }
+ },
+ {
+  "id": 68,
+  "shiftQuestionNo": 68,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Centre line in drawing is drawn as:",
+   "hi": "आरेख में केंद्र रेखा बनाई जाती है:"
+  },
+  "options": {
+   "en": [
+    "Thick continuous line",
+    "Freehand wavy line",
+    "Dotted hidden line",
+    "Long dash – short dash chain line"
+   ],
+   "hi": [
+    "मोटी सतत रेखा",
+    "मुक्तहस्त तरंग रेखा",
+    "बिंदुदार छिपी रेखा",
+    "लंबा डैश – छोटा डैश चेन रेखा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Centre lines are chain thin long-short dash lines.",
+   "hi": "केंद्र रेखाएँ चेन पतली लंबी-छोटी डैश रेखाएँ होती हैं।"
+  }
+ },
+ {
+  "id": 69,
+  "shiftQuestionNo": 69,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Sectional view of a motor is drawn to show:",
+   "hi": "मोटर का खंड दृश्य किसे दर्शाने हेतु बनाया जाता है:"
+  },
+  "options": {
+   "en": [
+    "Only outer paint",
+    "Supply tariff",
+    "Internal parts like slots, winding and air gap",
+    "Nameplate price"
+   ],
+   "hi": [
+    "केवल बाहरी पेंट",
+    "आपूर्ति टैरिफ",
+    "स्लॉट, वाइंडिंग व वायु अंतराल जैसे आंतरिक भाग",
+    "नेमप्लेट कीमत"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Engineering Drawing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Engineering Drawing",
+   "en": "Section cuts away material to reveal internal construction.",
+   "hi": "खंड पदार्थ काटकर आंतरिक संरचना प्रकट करता है।"
+  }
+ },
+ {
+  "id": 70,
+  "shiftQuestionNo": 70,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Insulated gloves / mat are used while testing live equipment to:",
+   "hi": "लाइव उपकरण परीक्षण समय विद्युतरोधित दस्ताने/मैट किस हेतु उपयोग होते हैं:"
+  },
+  "options": {
+   "en": [
+    "Reduce shock risk through body to earth",
+    "Increase current",
+    "Improve grip only",
+    "Cool hands"
+   ],
+   "hi": [
+    "शरीर से अर्थ तक झटका जोखिम घटाना",
+    "धारा बढ़ाना",
+    "केवल पकड़ सुधारना",
+    "हाथ ठंडा करना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Insulation in series with body limits shock current path.",
+   "hi": "शरीर सीरीज़ में विद्युतरोधन झटका धारा पथ सीमित करता है।"
+  }
+ },
+ {
+  "id": 71,
+  "shiftQuestionNo": 71,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Overload relay in motor starter protects winding against:",
+   "hi": "मोटर स्टार्टर में अतिभार रिले वाइंडिंग किससे बचाती है:"
+  },
+  "options": {
+   "en": [
+    "Earth fault only",
+    "Sustained overcurrent heating",
+    "Low frequency",
+    "Bearing noise"
+   ],
+   "hi": [
+    "केवल अर्थ दोष",
+    "सतत अतिधारा तापन",
+    "निम्न आवृत्ति",
+    "बेयरिंग शोर"
+   ]
+  },
+  "correctIndex": 1,
+  "correctIndexHi": 1,
+  "solution": {
+   "approach": "Identify the key concept: Safety. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Safety",
+   "en": "Overload relay trips after time delay on sustained excess current.",
+   "hi": "अतिभार रिले सतत अधिक धारा पर समय विलंब बाद ट्रिप करती है।"
+  }
+ },
+ {
+  "id": 72,
+  "shiftQuestionNo": 72,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "A vernier caliper can measure:",
+   "hi": "वर्नियर कैलिपर माप सकता है:"
+  },
+  "options": {
+   "en": [
+    "Insulation resistance",
+    "Speed",
+    "Current",
+    "Shaft diameter and slot dimensions"
+   ],
+   "hi": [
+    "विद्युतरोधन प्रतिरोध",
+    "गति",
+    "धारा",
+    "शाफ्ट व्यास व स्लॉट विमा"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Tools. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Tools",
+   "en": "Caliper measures external/internal dimensions and depth.",
+   "hi": "कैलिपर बाहरी/आंतरिक विमा व गहराई मापता है।"
+  }
+ },
+ {
+  "id": 73,
+  "shiftQuestionNo": 73,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Mica is used between commutator segments because it is:",
+   "hi": "कम्यूटेटर खंडों बीच माइका उपयोग होती है क्योंकि यह है:"
+  },
+  "options": {
+   "en": [
+    "Good conductor",
+    "Magnetic material",
+    "Lubricant",
+    "Good insulator with heat resistance"
+   ],
+   "hi": [
+    "अच्छा चालक",
+    "चुंबकीय पदार्थ",
+    "स्नेहक",
+    "ताप प्रतिरोध सहित अच्छा विद्युतरोधी"
+   ]
+  },
+  "correctIndex": 3,
+  "correctIndexHi": 3,
+  "solution": {
+   "approach": "Identify the key concept: Materials. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Materials",
+   "en": "Mica insulates segments and withstands commutator heating.",
+   "hi": "माइका खंड विद्युतरोधित करती व कम्यूटेटर तापन सहती है।"
+  }
+ },
+ {
+  "id": 74,
+  "shiftQuestionNo": 74,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Cast iron is commonly used for motor frame because of its:",
+   "hi": "मोटर फ्रेम हेतु ढलवाँ लोहा सामान्यतः किस कारण उपयोग होता है:"
+  },
+  "options": {
+   "en": [
+    "High electrical conductivity",
+    "Transparency",
+    "Strength, rigidity and damping of vibration",
+    "Low weight like plastic"
+   ],
+   "hi": [
+    "उच्च विद्युत चालकता",
+    "पारदर्शिता",
+    "सामर्थ्य, दृढ़ता व कंपन अवमंदन",
+    "प्लास्टिक जैसा निम्न भार"
+   ]
+  },
+  "correctIndex": 2,
+  "correctIndexHi": 2,
+  "solution": {
+   "approach": "Identify the key concept: Materials. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Materials",
+   "en": "Cast iron frame gives mechanical strength and vibration damping.",
+   "hi": "ढलवाँ लोहा फ्रेम यांत्रिक सामर्थ्य व कंपन अवमंदन देता है।"
+  }
+ },
+ {
+  "id": 75,
+  "shiftQuestionNo": 75,
+  "section": "Part B: Armature & Coil Winder",
+  "subject": "Armature & Coil Winder",
+  "topic": "Armature & Coil Winder Trade • ALP CBT-2 Part B Mock Test 02",
+  "question": {
+   "en": "Direction of rotation of 3-phase motor is reversed by:",
+   "hi": "3-फेज मोटर घूर्णन दिशा किससे उलटी जाती है:"
+  },
+  "options": {
+   "en": [
+    "Interchanging any two supply phases",
+    "Interchanging all three phases cyclically",
+    "Removing earth wire",
+    "Changing varnish"
+   ],
+   "hi": [
+    "कोई दो आपूर्ति फेज आपस बदलना",
+    "तीनों फेज चक्रीय बदलना",
+    "अर्थ तार हटाना",
+    "वार्निश बदलना"
+   ]
+  },
+  "correctIndex": 0,
+  "correctIndexHi": 0,
+  "solution": {
+   "approach": "Identify the key concept: Testing. Recall its defining feature or formula, then match it with the options and eliminate the rest.",
+   "keyConcept": "Testing",
+   "en": "Swapping two phases reverses rotating field direction.",
+   "hi": "दो फेज बदलने से घूर्णी क्षेत्र दिशा उलट जाती है।"
+  }
+ }
+]
