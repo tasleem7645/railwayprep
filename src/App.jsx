@@ -2831,7 +2831,7 @@ export default function App() {
               </div>
             </>
           )}
-          {['ssc-updates', 'hi/ssc-updates', 'ssc-mts-result', 'hi/ssc-mts-result', 'ssc-delhi-police-constable-result', 'hi/ssc-delhi-police-constable-result', 'ssc-jht-result', 'hi/ssc-jht-result'].includes(activeTab) && (
+          {['ssc-updates', 'hi/ssc-updates', 'ssc-stenographer-result', 'hi/ssc-stenographer-result', 'ssc-mts-result', 'hi/ssc-mts-result', 'ssc-delhi-police-constable-result', 'hi/ssc-delhi-police-constable-result', 'ssc-jht-result', 'hi/ssc-jht-result'].includes(activeTab) && (
             <>
               <SscUpdatesView
                 routeKey={activeTab}

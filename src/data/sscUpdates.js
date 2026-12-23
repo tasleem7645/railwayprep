@@ -1,4 +1,4 @@
-// Single source of truth for SSC OFFICIAL UPDATES (21 Dec 2026).
+// Single source of truth for SSC OFFICIAL UPDATES (23 Dec 2026).
 // SSC stays fully separate from Railway updates — this file feeds only
 // the SSC section (/ssc-updates and SSC result pages), never the
 // Railway Latest Updates page.
@@ -8,8 +8,8 @@
 // never shown as out, and old-cycle vacancy numbers are never shown
 // as a new notification.
 
-export const SSC_UPDATES_VERIFIED_ON = '21 December 2026';
-export const SSC_UPDATES_VERIFIED_ISO = '2026-12-21';
+export const SSC_UPDATES_VERIFIED_ON = '23 December 2026';
+export const SSC_UPDATES_VERIFIED_ISO = '2026-12-23';
 
 const SSC_HOME = 'https://ssc.gov.in/home/notice-board';
 
@@ -68,18 +68,19 @@ export const SSC_UPDATES = [
     headline: 'Delhi Police Constable (Exe) 2025 Final Result: 6,907 Selected, DV & Medical Venue Schedule 23–27 Dec 2026',
     title: 'Delhi Police Constable (Exe) 2025 Final Result: 6,907 Selected, UR Cutoff Male 87.61788, Female 71.41803',
     description: 'SSC declared the Delhi Police Constable (Executive) 2025 final result on 21 Dec 2026: 6,907 candidates provisionally selected against 7,201 vacancies (Male 4,189 + Male ESM 223 + Male ESM-Commando 139 + Female 2,356). UR cutoff: Male 87.61788, Female 71.41803. Codal formalities, DV and medical venue allocation: 23–27 Dec 2026, 7 AM, Sports Ground, New Police Lines, Kingsway Camp, Delhi (6,657 candidates called as per schedule annexures).',
-    noticeDate: '2026-12-21', updatedAt: '2026-12-21', vacancy: '7,201 posts',
+    noticeDate: '2026-12-21', updatedAt: '2026-12-23', vacancy: '7,201 posts',
     officialUrl: 'https://delhipolice.gov.in/recruitments',
     officialPdfUrl: null,
     sourceNote: 'Source: SSC final result write-up No. HQ-C-3020/1/2026-C-3 dated 21 December 2026 — 6,907 provisionally selected against 7,201 vacancies, with category-wise cutoff of the last selected candidate; cross-checked with same-day result reports. The earlier Delhi Police advisory dated 17 December 2026 (delhipolice.gov.in/recruitments) asked selected candidates to stay ready for short-notice reporting at Recruitment Cell, New Police Lines, Kingsway Camp, Delhi. Confirm your roll number only in the official SSC result lists on ssc.gov.in and Delhi Police schedule notice dated 21 December 2026 (listed on delhipolice.gov.in/recruitments) calls candidates for codal formalities, DV and medical venue allocation on 23–27 December 2026 at 7:00 AM at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009 — Annexure A (23 Dec) to E (27 Dec), 1,500 candidates each on 23–26 Dec and 657 on 27 Dec, total 6,657 called. Confirm your roll number only in the official SSC result lists on ssc.gov.in and your annexure/date in the official Delhi Police schedule.',
-    quickAnswerEn: 'SSC declared the Delhi Police Constable (Executive) 2025 final result on 21 December 2026. Against 7,201 vacancies, 6,907 candidates are provisionally selected — Male 4,189, Male ESM 223, Male ESM-Commando 139 and Female 2,356 (20 female vacancies remain unfilled due to temporary-unfit cases). UR cutoff of the last selected candidate: Male 87.61788 and Female 71.41803; full category cutoff is given below. Results of 231 candidates are withheld and 45 are in sealed cover; a 15% reserve panel is kept with Delhi Police. Delhi Police has issued the schedule for codal formalities, Document Verification and allocation of medical examination venue: 23–27 December 2026, reporting 7:00 AM sharp at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009. Annexure A candidates report on 23 Dec, B on 24 Dec, C on 25 Dec, D on 26 Dec (1,500 each: 1,000 male + 500 female) and E on 27 Dec (657: 341 male + 316 female) — 6,657 candidates called in the schedule. Bring original documents (educational, category, LMV licence for male candidates, etc.) and the prescribed forms as per the official notice. Marks will be uploaded later.',
-    quickAnswerHi: 'SSC ने 21 दिसंबर 2026 को Delhi Police Constable (Executive) 2025 का final result घोषित किया। 7,201 रिक्तियों के विरुद्ध 6,907 अभ्यर्थी provisionally selected हैं — Male 4,189, Male ESM 223, Male ESM-Commando 139 और Female 2,356 (temporary-unfit मामलों के कारण 20 female रिक्तियाँ unfilled हैं)। अंतिम चयनित अभ्यर्थी का UR cutoff: Male 87.61788 और Female 71.41803; पूरा category cutoff नीचे दिया है। 231 अभ्यर्थियों का परिणाम withheld है और 45 sealed cover में हैं; 15% reserve panel Delhi Police के पास है। Delhi Police ने codal formalities, Document Verification और medical examination venue allocation का schedule जारी किया है: 23–27 दिसंबर 2026, सुबह 7:00 बजे reporting, Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009। Annexure A के अभ्यर्थी 23 Dec, B 24 Dec, C 25 Dec, D 26 Dec (प्रत्येक 1,500: 1,000 male + 500 female) और E 27 Dec (657: 341 male + 316 female) को report करेंगे — schedule में कुल 6,657 अभ्यर्थी बुलाए गए हैं। Original documents और निर्धारित forms साथ लाएँ। Marks बाद में upload होंगे।',
+    quickAnswerEn: 'SSC declared the Delhi Police Constable (Executive) 2025 final result on 21 December 2026. Against 7,201 vacancies, 6,907 candidates are provisionally selected — Male 4,189, Male ESM 223, Male ESM-Commando 139 and Female 2,356 (20 female vacancies remain unfilled due to temporary-unfit cases). UR cutoff of the last selected candidate: Male 87.61788 and Female 71.41803; full category cutoff is given below. Results of 231 candidates are withheld and 45 are in sealed cover; a 15% reserve panel is kept with Delhi Police. Delhi Police has issued the schedule for codal formalities, Document Verification and allocation of medical examination venue: 23–27 December 2026, reporting 7:00 AM sharp at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009. Annexure A candidates report on 23 Dec, B on 24 Dec, C on 25 Dec, D on 26 Dec (1,500 each: 1,000 male + 500 female) and E on 27 Dec (657: 341 male + 316 female) — 6,657 candidates called in the schedule. Bring original documents (educational, category, LMV licence for male candidates, etc.) and the prescribed forms as per the official notice. Marks will be uploaded later. SSC clarification dated 23 December 2026: the 18 pairs (36 candidates) with similar details are 1 pair of twins and 17 pairs of siblings; the top-3 candidates appeared at different centres (the roll-number prefix does not indicate the centre); the higher cutoff is due to Equipercentile normalisation; candidates with a grievance may represent within 30 days of the result. The selected total remains 6,907.',
+    quickAnswerHi: 'SSC ने 21 दिसंबर 2026 को Delhi Police Constable (Executive) 2025 का final result घोषित किया। 7,201 रिक्तियों के विरुद्ध 6,907 अभ्यर्थी provisionally selected हैं — Male 4,189, Male ESM 223, Male ESM-Commando 139 और Female 2,356 (temporary-unfit मामलों के कारण 20 female रिक्तियाँ unfilled हैं)। अंतिम चयनित अभ्यर्थी का UR cutoff: Male 87.61788 और Female 71.41803; पूरा category cutoff नीचे दिया है। 231 अभ्यर्थियों का परिणाम withheld है और 45 sealed cover में हैं; 15% reserve panel Delhi Police के पास है। Delhi Police ने codal formalities, Document Verification और medical examination venue allocation का schedule जारी किया है: 23–27 दिसंबर 2026, सुबह 7:00 बजे reporting, Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009। Annexure A के अभ्यर्थी 23 Dec, B 24 Dec, C 25 Dec, D 26 Dec (प्रत्येक 1,500: 1,000 male + 500 female) और E 27 Dec (657: 341 male + 316 female) को report करेंगे — schedule में कुल 6,657 अभ्यर्थी बुलाए गए हैं। Original documents और निर्धारित forms साथ लाएँ। Marks बाद में upload होंगे। SSC का 23 दिसंबर 2026 का clarification: समान विवरण वाले 18 pairs (36 अभ्यर्थी) में 1 pair twins और 17 pairs siblings हैं; top-3 अभ्यर्थी अलग-अलग centres पर बैठे थे (roll-number prefix से centre पता नहीं चलता); cutoff अधिक होने की वजह Equipercentile normalisation है; grievance वाले अभ्यर्थी परिणाम से 30 दिनों के भीतर representation दे सकते हैं। Selected total 6,907 ही रहेगा।',
     keyDates: [
       { label: 'Final result declared', value: '21 December 2026 (SSC write-up No. HQ-C-3020/1/2026-C-3) — 6,907 provisionally selected against 7,201 vacancies', status: 'out' },
       { label: 'Selected breakup', value: 'Male 4,189 + Male ESM 223 + Male ESM-Commando 139 + Female 2,356 = 6,907; 20 female vacancies unfilled (temporary-unfit)', status: 'out' },
       { label: 'Withheld / sealed cover', value: '231 withheld, 45 sealed cover; 15% reserve panel with Delhi Police', status: 'live' },
       { label: 'DV / codal / medical venue schedule', value: '23–27 December 2026 — Annexure A: 23 Dec, B: 24 Dec, C: 25 Dec, D: 26 Dec (1,500 each), E: 27 Dec (657); total 6,657 called', status: 'out' },
       { label: 'Reporting place & time', value: 'Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009 — 7:00 AM sharp on your annexure date, with original documents and prescribed forms', status: 'out' },
+      { label: 'SSC clarification', value: '23 December 2026 — 18 pairs/36 candidates (1 twins + 17 siblings), top-3 at different centres, Equipercentile normalisation behind the cutoff; grievance representation within 30 days of the result. Selected total remains 6,907', status: 'out' },
       { label: 'Marks', value: 'To be uploaded later on ssc.gov.in', status: 'expected' },
     ],
     detailTable: {
@@ -96,11 +97,51 @@ export const SSC_UPDATES = [
       note: 'Cutoff is of the last selected candidate in each category as per the SSC final result write-up dated 21 December 2026. Confirm your roll number only in the official SSC result lists on ssc.gov.in. Keep originals ready for DME/reporting: photo ID + admit card, Class 12 marksheet/certificate, category certificate, valid LMV driving licence where required, NCC/sports originals if bonus marks were claimed, and recent photographs — follow the exact document list in the official advisory on delhipolice.gov.in/recruitments.',
     },
     faqs: [
+      { q: 'What did SSC clarify on 23 December 2026 about the Delhi Police Constable result?', a: 'SSC clarified that the 18 pairs (36 candidates) with similar details are 1 pair of twins and 17 pairs of siblings, the top-3 candidates appeared at different centres (the roll-number prefix does not indicate the centre), and the higher cutoff is due to Equipercentile normalisation. Candidates with a grievance may represent within 30 days of the result. The selected total remains 6,907 against 7,201 vacancies.' },
       { q: 'Is the Delhi Police Constable (Exe) 2025 final result out?', a: 'Yes. SSC declared the final result on 21 December 2026: 6,907 candidates are provisionally selected against 7,201 vacancies (Male 4,189, Male ESM 223, Male ESM-Commando 139, Female 2,356). UR cutoff is Male 87.61788 and Female 71.41803. The next stage is the Detailed Medical Examination (DME) by Delhi Police.' },
       { q: 'What is the Delhi Police Constable 2025 final cutoff?', a: 'Last-selected cutoff: Male — UR 87.61788, OBC 79.60194, EWS 78.63303, SC 70.65167, ST 68.85587. Female — UR 71.41803, EWS 68.78350, OBC 68.45926, SC 63.24835, ST 60.11983. The full table is given above.' },
       { q: 'When and where is Delhi Police Constable DV / medical reporting?', a: 'Delhi Police schedule notice dated 21 December 2026: codal formalities, Document Verification and medical venue allocation on 23–27 December 2026, reporting 7:00 AM sharp at Sports Ground, New Police Lines, Kingsway Camp, New Delhi-110009. Annexure A reports 23 Dec, B 24 Dec, C 25 Dec, D 26 Dec (1,500 each) and E 27 Dec (657) — 6,657 candidates called. Check your annexure/date in the official schedule on delhipolice.gov.in/recruitments and bring original documents and prescribed forms.' },
     ],
     funnel: { mockHref: '/ssc-delhi-police-constable', mockLabel: 'Delhi Police Constable mock tests — 383 tests (60 free)', checkerRoute: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
+  },
+  {
+    id: 'ssc-stenographer-cbe-result-2026',
+    route: 'ssc-stenographer-result', detail: true,
+    status: 'out', statusLabel: 'CBE Result Out — Skill Test Jan 2027 (Tentative)',
+    headline: 'SSC Stenographer Grade C & D 2026 Result: Grade C 5,744 and Grade D 18,666 Qualified for Skill Test',
+    title: 'SSC Stenographer Result 2026: Grade C 5,744, Grade D 18,666 Qualified, Category Cutoff',
+    description: 'SSC declared the Stenographer Grade C & D 2026 Computer Based Examination result on 23 Dec 2026: 5,744 candidates provisionally qualified for the Grade C Skill Test and 18,666 for the Grade D Skill Test. Grade C UR cutoff 153.35840, Grade D UR cutoff 141.94729. Skill Test tentatively in the last week of January 2027.',
+    noticeDate: '2026-12-23', updatedAt: '2026-12-23', vacancy: null,
+    officialUrl: SSC_HOME,
+    officialPdfUrl: null,
+    sourceNote: 'Source: SSC Stenographer Grade C & D 2026 CBE result write-up File No. E/13/2026-C-2 dated 23 December 2026 (ssc.gov.in) — Grade C 5,744 and Grade D 18,666 provisionally qualified for the Skill Test; 5 candidates withheld, 1 cancelled and 27 debarred candidates not processed. Final answer key and marks will be uploaded in due course. Confirm your roll number only in the official result lists on ssc.gov.in.',
+    quickAnswerEn: 'SSC declared the Stenographer Grade C & D 2026 Computer Based Examination (CBE) result on 23 December 2026. A total of 5,744 candidates are provisionally qualified for the Grade C Skill Test and 18,666 for the Grade D Skill Test. Grade C cutoff: UR/OBC/EWS 153.35840, SC 144.48840, ST 140.86314. Grade D cutoff: UR 141.94729, OBC 139.82898, EWS 133.67596, SC 126.18490, ST 105.24694. The Skill Test is tentatively scheduled in the last week of January 2027. Final answer key and marks will be uploaded in due course on ssc.gov.in.',
+    quickAnswerHi: 'SSC ने 23 दिसंबर 2026 को Stenographer Grade C & D 2026 Computer Based Examination (CBE) परिणाम घोषित किया। कुल 5,744 अभ्यर्थी Grade C Skill Test और 18,666 अभ्यर्थी Grade D Skill Test के लिए provisionally qualified हैं। Grade C cutoff: UR/OBC/EWS 153.35840, SC 144.48840, ST 140.86314। Grade D cutoff: UR 141.94729, OBC 139.82898, EWS 133.67596, SC 126.18490, ST 105.24694। Skill Test tentatively जनवरी 2027 के अंतिम सप्ताह में होगा। Final answer key और marks ssc.gov.in पर due course में upload होंगे।',
+    keyDates: [
+      { label: 'CBE result declared', value: '23 December 2026 (SSC write-up File No. E/13/2026-C-2)', status: 'out' },
+      { label: 'Qualified for Skill Test', value: 'Grade C: 5,744 · Grade D: 18,666 (provisionally qualified)', status: 'out' },
+      { label: 'Skill Test', value: 'Tentatively last week of January 2027', status: 'expected' },
+      { label: 'Final answer key & marks', value: 'To be uploaded in due course on ssc.gov.in', status: 'expected' },
+    ],
+    detailTable: {
+      title: 'Stenographer Grade C & D 2026 CBE cutoff (SSC write-up, 23 Dec 2026)',
+      columns: ['Category', 'Grade C cutoff · Grade D cutoff'],
+      rows: [
+        ['UR', 'Grade C 153.35840 · Grade D 141.94729'],
+        ['OBC', 'Grade C 153.35840 · Grade D 139.82898'],
+        ['EWS', 'Grade C 153.35840 · Grade D 133.67596'],
+        ['SC', 'Grade C 144.48840 · Grade D 126.18490'],
+        ['ST', 'Grade C 140.86314 · Grade D 105.24694'],
+        ['Qualified total', 'Grade C 5,744 · Grade D 18,666 provisionally qualified for Skill Test'],
+      ],
+      note: 'Cutoff is as per the SSC result write-up dated 23 December 2026. 5 candidates are withheld, 1 is cancelled and 27 debarred candidates were not processed. Confirm your roll number only in the official result lists on ssc.gov.in.',
+    },
+    faqs: [
+      { q: 'How many candidates qualified in SSC Stenographer 2026 CBE result?', a: 'SSC declared the result on 23 December 2026: 5,744 candidates are provisionally qualified for the Grade C Skill Test and 18,666 for the Grade D Skill Test.' },
+      { q: 'What is the SSC Stenographer 2026 cutoff?', a: 'Grade C: UR/OBC/EWS 153.35840, SC 144.48840, ST 140.86314. Grade D: UR 141.94729, OBC 139.82898, EWS 133.67596, SC 126.18490, ST 105.24694. The full table is given above.' },
+      { q: 'When is the SSC Stenographer Skill Test?', a: 'The Skill Test is tentatively scheduled in the last week of January 2027. SSC will announce the exact schedule separately on ssc.gov.in.' },
+    ],
+    funnel: { mockHref: '/ssc-stenographer', mockLabel: 'SSC Stenographer mock tests', checkerRoute: 'tools/ssc-stenographer-answer-key-calculator' },
   },
   {
     id: 'ssc-jht-paper1-result-2026',
@@ -233,19 +274,18 @@ export const SSC_UPDATES = [
     funnel: { mockHref: '/ssc-mts', mockLabel: 'SSC MTS mock tests — 409 tests (72 free)', checkerRoute: 'tools/ssc-mts-answer-key-calculator' },
   },
   {
-    id: 'ssc-stenographer-je-result-awaited-2026',
+    id: 'ssc-je-result-awaited-2026',
     route: 'ssc-updates', detail: false,
     status: 'awaited', statusLabel: 'Results Awaited',
-    headline: 'SSC Stenographer C&D 2026 & SSC JE 2026 Paper-I Results Awaited',
-    title: 'SSC Stenographer & JE 2026 Results Awaited',
-    description: 'SSC Stenographer Grade C&D 2026 result and SSC JE 2026 Paper-I result are awaited as of 18 Dec 2026. No official result dates announced.',
-    noticeDate: '2026-12-18', updatedAt: '2026-12-18', vacancy: null,
+    headline: 'SSC JE 2026 Paper-I Result Awaited',
+    title: 'SSC JE 2026 Paper-I Result Awaited',
+    description: 'SSC JE 2026 Paper-I result is awaited as of 23 Dec 2026. No official result date announced. SSC Stenographer Grade C&D 2026 CBE result was declared on 23 Dec 2026.',
+    noticeDate: '2026-12-23', updatedAt: '2026-12-23', vacancy: null,
     officialUrl: SSC_HOME, officialPdfUrl: null,
-    sourceNote: 'Source: SSC official notice board (ssc.gov.in), checked 18 December 2026.',
-    quickAnswerEn: 'The SSC Stenographer Grade C&D 2026 result (CBE held 9–15 September 2026, answer key 23 September; skill test after the result) and the SSC JE 2026 Paper-I result are both awaited as of 18 December 2026. SSC has not announced official result dates for either.',
-    quickAnswerHi: 'SSC Stenographer Grade C&D 2026 परिणाम (CBE 9–15 सितंबर 2026, answer key 23 सितंबर; skill test परिणाम के बाद) और SSC JE 2026 Paper-I परिणाम दोनों 18 दिसंबर 2026 तक awaited हैं। SSC ने दोनों के लिए कोई आधिकारिक परिणाम तिथि घोषित नहीं की है।',
+    sourceNote: 'Source: SSC official notice board (ssc.gov.in), checked 23 December 2026.',
+    quickAnswerEn: 'The SSC JE 2026 Paper-I result is awaited as of 23 December 2026 and SSC has not announced an official result date. The SSC Stenographer Grade C&D 2026 CBE result was declared on 23 December 2026 — see the SSC Stenographer result page.',
+    quickAnswerHi: 'SSC JE 2026 Paper-I परिणाम 23 दिसंबर 2026 तक awaited है और SSC ने कोई आधिकारिक परिणाम तिथि घोषित नहीं की है। SSC Stenographer Grade C&D 2026 CBE परिणाम 23 दिसंबर 2026 को घोषित हो गया है — SSC Stenographer result पृष्ठ देखें।',
     keyDates: [
-      { label: 'Stenographer C&D 2026 result', value: 'Awaited', status: 'expected' },
       { label: 'JE 2026 Paper-I result', value: 'Awaited', status: 'expected' },
     ],
     faqs: [],
@@ -270,8 +310,8 @@ export function isSscUpdateRoute(routeKey = '') {
 // llms.txt lines — SSC section only, kept separate from Railway updates.
 export function sscUpdatesLlmsLines() {
   const lines = [
-    '## Latest SSC updates (checked 21 December 2026, official SSC / Delhi Police sources only; SSC is a separate section from Railway updates)',
-    '- [Latest SSC Updates](https://railwayprep.com/ssc-updates): All current official SSC updates in one place — Delhi Police Constable final result (6,907 selected), MTS & Havaldar FRTA result, JHT Paper-I result and awaited-result status. Hindi version: https://railwayprep.com/hi/ssc-updates',
+    '## Latest SSC updates (checked 23 December 2026, official SSC / Delhi Police sources only; SSC is a separate section from Railway updates)',
+    '- [Latest SSC Updates](https://railwayprep.com/ssc-updates): All current official SSC updates in one place — Stenographer Grade C&D CBE result (Grade C 5,744, Grade D 18,666 qualified), Delhi Police Constable final result (6,907 selected, SSC clarification 23 Dec), MTS & Havaldar FRTA result, JHT Paper-I result and awaited-result status. Hindi version: https://railwayprep.com/hi/ssc-updates',
   ];
   for (const u of LATEST_SSC_UPDATES) {
     const url = u.detail ? `https://railwayprep.com/${u.route}` : 'https://railwayprep.com/ssc-updates';

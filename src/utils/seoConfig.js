@@ -871,10 +871,10 @@ export const SSC_UPDATES_SEO_ROUTES = [
   {
     routeKey: 'ssc-updates',
     path: '/ssc-updates',
-    title: 'Latest SSC Updates 2026: Delhi Police Final Result, MTS FRTA Result, JHT Result | RailwayPrep PRO',
+    title: 'Latest SSC Updates 2026: Stenographer Result, Delhi Police Final Result, MTS FRTA Result | RailwayPrep PRO',
     description:
-      'All current official SSC updates in one place, checked 21 Dec 2026: Delhi Police Constable (Exe) 2025 final result out (6,907 provisionally selected), MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL Tier-I result and GD/MTS notifications awaited.',
-    keywords: 'latest SSC updates, SSC MTS result, SSC result today, Delhi Police Constable result, SSC JHT result',
+      'All current official SSC updates in one place, checked 23 Dec 2026: Stenographer Grade C&D 2026 CBE result out (Grade C 5,744, Grade D 18,666 qualified for Skill Test), Delhi Police Constable (Exe) 2025 final result out (6,907 provisionally selected, SSC clarification 23 Dec), MTS & Havaldar 2025 FRTA result out (8,553 shortlisted), JHT Paper-I result (2,488 shortlisted), SI answer key challenge closed, CHSL Tier-I running, CGL Tier-I result and GD/MTS notifications awaited.',
+    keywords: 'latest SSC updates, SSC Stenographer result, SSC MTS result, SSC result today, Delhi Police Constable result, SSC JHT result',
     changefreq: 'daily',
     priority: '0.95',
     ogType: 'website',
@@ -886,7 +886,7 @@ export const SSC_UPDATES_SEO_ROUTES = [
     lang: 'hi',
     title: 'नवीनतम SSC अपडेट 2026: MTS FRTA परिणाम, Delhi Police DV Advisory, JHT परिणाम | RailwayPrep PRO',
     description:
-      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 21 दिसंबर 2026 को जाँचे गए: Delhi Police Constable (Exe) 2025 final result जारी (6,907 provisionally selected), MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL Tier-I परिणाम व GD/MTS notification awaited।',
+      'सभी वर्तमान आधिकारिक SSC अपडेट एक जगह, 23 दिसंबर 2026 को जाँचे गए: Stenographer Grade C&D 2026 CBE परिणाम जारी (Grade C 5,744, Grade D 18,666 Skill Test के लिए qualified), Delhi Police Constable (Exe) 2025 final result जारी (6,907 provisionally selected), MTS & Havaldar 2025 FRTA परिणाम जारी (8,553 शॉर्टलिस्ट), JHT Paper-I परिणाम (2,488 शॉर्टलिस्ट), CHSL Tier-I चल रहा है, CGL Tier-I परिणाम व GD/MTS notification awaited।',
     keywords: 'नवीनतम SSC अपडेट, SSC MTS परिणाम, SSC परिणाम, Delhi Police Constable परिणाम',
     changefreq: 'daily',
     priority: '0.95',
@@ -2349,7 +2349,7 @@ export function getInternalLinkGroups(routeKey = '') {
   const infoPage = EXAM_INFO_EXAMS.flatMap((e) => EXAM_INFO_KINDS.map((k) => ({ exam: e, ...k })))
     .find((p) => `${p.exam.slugBase}-${p.kind}` === base);
   const isSsc = base.startsWith('ssc-') || base.startsWith('tools/ssc-');
-  const sscResultRoutes = ['ssc-mts-result', 'ssc-delhi-police-constable-result', 'ssc-jht-result'];
+  const sscResultRoutes = ['ssc-stenographer-result', 'ssc-mts-result', 'ssc-delhi-police-constable-result', 'ssc-jht-result'];
 
   if (key === 'home' || key === 'hi' || base === 'mock-tests') {
     addGroup(L.railwayPractice, [
