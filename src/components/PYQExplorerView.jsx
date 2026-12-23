@@ -75,8 +75,26 @@ export default function PYQExplorerView({
 }) {
   // Level 1: Exam (a hierarchy key, or 'all' for All Exams) &
   // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
-  const [selectedExamKey, setSelectedExamKey] = useState('alp');
-  const [selectedYearKey, setSelectedYearKey] = useState('alp-2026');
+  // Deep link: /pyq-explorer?exam=<hierarchy key> opens that Railway exam
+  // (homepage Exam Home + cockpit PYQ buttons). Unknown/SSC keys fall
+  // back to ALP — SSC PYQ papers live in the SSC mock series, not here.
+  const [selectedExamKey, setSelectedExamKey] = useState(() => {
+    try {
+      const ex = new URLSearchParams(window.location.search).get('exam');
+      return EXAM_HIERARCHY.some((e) => e.key === ex) ? ex : 'alp';
+    } catch {
+      return 'alp';
+    }
+  });
+  const [selectedYearKey, setSelectedYearKey] = useState(() => {
+    try {
+      const ex = new URLSearchParams(window.location.search).get('exam');
+      const target = EXAM_HIERARCHY.find((e) => e.key === ex);
+      return target ? target.years[0].key : 'alp-2026';
+    } catch {
+      return 'alp-2026';
+    }
+  });
   const [selectedTradeKey, setSelectedTradeKey] = useState('electrician');
   const [loadAllShifts, setLoadAllShifts] = useState(false);
 
