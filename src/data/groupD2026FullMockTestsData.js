@@ -44,6 +44,10 @@ const MOCKS = [
   { no: '09', accessTier: 'pass', shiftLevel: 'tough', toughPortion: 'Mathematics + Science' },
   { no: '10', accessTier: 'pass', shiftLevel: 'moderate', toughPortion: 'General Intelligence & Reasoning' },
   { no: '11', accessTier: 'pass', shiftLevel: 'tough', toughPortion: 'Reasoning + Science' },
+  { no: '12', accessTier: 'pass', shiftLevel: 'easy', toughPortion: 'Mathematics' },
+  { no: '13', accessTier: 'pass', shiftLevel: 'moderate', toughPortion: 'General Science' },
+  { no: '14', accessTier: 'pass', shiftLevel: 'tough', toughPortion: 'Reasoning + Mathematics' },
+  { no: '15', accessTier: 'pass', shiftLevel: 'moderate', toughPortion: 'Mathematics' },
 ];
 
 function mockTests({ no, accessTier, shiftLevel, toughPortion }) {
