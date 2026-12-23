@@ -2,10 +2,15 @@
 // (75 Qs, 60 mins, -1/3 negative marking, 35% qualifying) set on the DGT
 // ITI trade syllabus with the chapter weightage and question types of the
 // previous Part B papers. Batch 1: Electrician + Fitter, 5 mocks each.
+// Batch 2: Mechanic Diesel + Electronics Mechanic + Mechanic Motor
+// Vehicle, 5 mocks each.
 // Access per trade: Mock 01 free, Mock 02 login, Mocks 03-05 Pass Pro.
 const TRADES = [
   { key: 'electrician', name: 'Electrician', branch: 'Electrical' },
   { key: 'fitter', name: 'Fitter', branch: 'Mechanical' },
+  { key: 'diesel', name: 'Mechanic Diesel', branch: 'Automobile' },
+  { key: 'electronics', name: 'Electronics Mechanic', branch: 'Electronics' },
+  { key: 'mmv', name: 'Mechanic Motor Vehicle', branch: 'Automobile' },
 ];
 
 const ACCESS = [
