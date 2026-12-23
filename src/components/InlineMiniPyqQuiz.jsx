@@ -29,6 +29,12 @@ export default function InlineMiniPyqQuiz({
   const hasAnsweredCurrent = currentChoice !== undefined;
 
   const handlePick = (optIdx) => {
+    // Login wall: attempting any quiz needs a free account; reading the
+    // page stays public.
+    if (!user) {
+      onOpenAuth?.('Create your free account to attempt this quiz. Your ₹40 Study Wallet is ready.');
+      return;
+    }
     if (hasAnsweredCurrent) return;
     const isCorrect = optIdx === current.correctIndex;
     const nextPicked = { ...picked, [current.id]: optIdx };

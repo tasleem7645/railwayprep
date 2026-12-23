@@ -79,7 +79,7 @@ export function NtpcFunnelTiles({
             {hi ? 'मुफ़्त NTPC मॉक टेस्ट शुरू करें' : 'Start Free NTPC Mock Test'}
           </span>
           <span className="mt-0.5 block text-[12px] sm:text-[12.5px] leading-snug text-orange-50 rp-keep-white" style={{color:"#FFF7ED"}}>
-            {hi ? 'Shift-1 बिना लॉगिन मुफ़्त · हिंदी + English' : 'Shift-1 free without login · Hindi + English'}
+            {hi ? 'Shift-1 मुफ़्त · हिंदी + English' : 'Shift-1 free with signup · Hindi + English'}
           </span>
         </span>
         <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-white mt-1" aria-hidden="true" />

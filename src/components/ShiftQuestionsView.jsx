@@ -139,6 +139,12 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
   };
 
   const openTest = async (t) => {
+    // Login wall: attempting an expected test needs a free account.
+    if (!profile && !isDemo) {
+      onOpenAuth?.();
+      setMsg('Create your free account to attempt this test. Your ₹40 Study Wallet is ready.');
+      return;
+    }
     setActiveTest(t);
     setView('attempt');
     setResult(null);

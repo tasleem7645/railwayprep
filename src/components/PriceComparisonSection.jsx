@@ -28,7 +28,7 @@ export default function PassProValueSection({
   };
 
   const freePoints = [
-    'Railway: Shift 1 mock tests free without login; Shifts 2 & 3 free after login',
+    'Railway: Shift 1, 2 & 3 mock tests free with a free account',
     'SSC: 121 free GD tests + 72 free MTS tests (selected shifts + chapter Part 1s)',
     'Railway Daily Quiz and current-affairs practice',
     'Answer-key checking with score and shift rank estimate',
@@ -75,7 +75,7 @@ export default function PassProValueSection({
             </span>
             <span className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-1 text-xs font-bold text-[#111827] dark:text-[#E2E8F0]">
               <PlayCircle className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
-              Free mock, no login needed
+              Free mock with signup
             </span>
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function PassProValueSection({
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-5 py-2.5 text-sm font-bold text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition-colors"
           >
             <PlayCircle className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
-            Start a free mock — no login
+            Start a free mock — free with signup
           </button>
           {onViewPricing && (
             <button

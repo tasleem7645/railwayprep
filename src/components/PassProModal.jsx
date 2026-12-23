@@ -178,7 +178,7 @@ export default function PassProModal({
     regularPrice: payments.passProRegularPrice,
     validityDays: payments.passProValidityDays,
     tagNote: '[NEW YEAR 18M]',
-    tagline: `1 Year + 6 Months FREE (547 Days) · All ${TEST_COUNT_LABEL} mock tests, NCERT labs and solved PDFs`,
+    tagline: `1 Year + 6 Months FREE (547 Days) · All ${TEST_COUNT_LABEL} mock tests and NCERT labs (PYQ PDFs free for everyone)`,
   };
 
   const markCheckoutIntentStarted = () => {
@@ -1034,7 +1034,7 @@ export default function PassProModal({
                 </h2>
               )}
               <p className="text-[12.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] mt-1">
-                Pass Pro base price ₹{payments.passProPrice} — pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift, for 18 months (547 days: 1 Year + 6 Months FREE). 21,483+ PYQs, 26 NCERT labs &amp; A4 solved PDFs, 100% ad-free on paid plans.
+                Pass Pro base price ₹{payments.passProPrice} — pay ₹49 with your ₹40 Study Wallet + ₹10 auto gift, for 18 months (547 days: 1 Year + 6 Months FREE). 21,483+ PYQs and 26 NCERT labs, 100% ad-free on paid plans. A4 solved PYQ PDFs are free for everyone, no login.
               </p>
               <ul className="mt-2 space-y-1 text-[12.5px] font-semibold text-[#111827] dark:text-[#E2E8F0]">
                 <li className="flex items-start gap-1.5">

@@ -151,7 +151,7 @@ export default function HomeShowcaseSections({
     {
       key: 'alp-2026-cbt1',
       image: '/images/track-alp.webp',
-      tag: 'SHIFT 1 FREE',
+      tag: 'FREE WITH SIGNUP',
       title: 'RRB ALP 2026 CBT-1 (CEN 01/2026) Series',
       totalTests: packCount('alp-2026-cbt1', (t) => t.examYear === 'alp-2026-cbt1'),
       bullets: ['9 Official Full Shifts (75 Qs) • Held in Nov 2026', 'Science, Maths & Reasoning Sectionals', 'English & हिंदी Toggle'],
@@ -170,7 +170,7 @@ export default function HomeShowcaseSections({
       tag: '101 OFFICIAL SHIFTS',
       title: 'RRB Group D Level-1 (CEN 08/2024) Series',
       totalTests: packCount('groupd-2024', (t) => t.examYear === 'groupd-2024'),
-      bullets: ['101 Official 100-Q Full Papers (Nov 2025–Feb 2026)', 'Sectionals + Chapter-wise Sets', 'Shift 1 Free • Shifts 2–3 Free on Login'],
+      bullets: ['101 Official 100-Q Full Papers (Nov 2025–Feb 2026)', 'Sectionals + Chapter-wise Sets', 'Shifts 1–3 Free with Signup'],
     },
     {
       key: 'tech3-2024',
@@ -419,7 +419,7 @@ export default function HomeShowcaseSections({
             <div className="flex items-center gap-2 mb-1">
               <span className="w-[3px] h-4 rounded-sm bg-[#C24E0A]" />
               <h2 className="text-[17px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
-                Try Shift-1 Free Without Login
+                Try Shift-1 Free with Signup
               </h2>
             </div>
             <p className="text-xs text-[#5B6570] mt-0.5">
@@ -667,7 +667,7 @@ export default function HomeShowcaseSections({
                 One Pass • All Railway Exams (ALP, NTPC, Group D, Tech &amp; JE)
               </div>
               <h3 className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] leading-tight">
-                Unlock 8,300+ Official Shift Mocks, 26 Visual Labs &amp; Unlimited A4 PDFs
+                Unlock 8,300+ Official Shift Mocks &amp; 26 Visual Labs — All PYQ PDFs Free, No Login
               </h3>
               <p className="text-[13.5px] text-[#3D4A57] leading-6">
                 Zero auto-renewal. Use coupon <code className="px-1.5 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#102A43] font-semibold">RAIL10</code> or refer a friend who buys Pass Pro for a free 3-month Pass.

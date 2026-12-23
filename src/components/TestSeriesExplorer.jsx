@@ -584,7 +584,7 @@ export default function TestSeriesExplorer({
             <span className="mr-2 inline-block px-2 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider align-middle">
               Exam Week
             </span>
-            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 — Shift-1 mock free, no login.
+            NTPC Graduate CBT-1: 23, 24, 28–31 Dec 2026 — Shift-1 mock free with signup; all solved PDFs free without login.
           </p>
           <button
             type="button"
@@ -1279,9 +1279,8 @@ export default function TestSeriesExplorer({
               <p className="text-xs sm:text-sm text-[#5B6570] dark:text-[#94A3B8] font-semibold tabular-nums">
                 {effectiveModeKey === 'sectional' ? 'Sectional tests organized cleanly by subject. ' : ''}
                 Showing {Math.min(visibleCount, displayedItems.length)} of {displayedItems.length} tests
-                {guestFreeCount > 0 ? ` • ${guestFreeCount} free without login` : ''}
-                {loginFreeCount > 0 ? ` • ${loginFreeCount} free after login` : ''}
-                {guestFreeCount + loginFreeCount > 0 ? ' • free tests first' : ''}
+                {Math.max(guestFreeCount, loginFreeCount) > 0 ? ` • ${Math.max(guestFreeCount, loginFreeCount)} free tests` : ''}
+                {Math.max(guestFreeCount, loginFreeCount) > 0 ? ' • free tests first' : ''}
               </p>
             </div>
 

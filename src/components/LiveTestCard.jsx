@@ -130,7 +130,7 @@ export default function LiveTestCard({
             {slot.label}
           </span>
           <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80] bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
-            FREE · No login needed
+            FREE · Free with signup
           </span>
         </div>
 

@@ -111,7 +111,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
               onClick={nav('mock-tests')}
               className="inline-flex items-center gap-2 min-h-[44px] bg-[#EA580C] hover:bg-[#C24E0A] transition-colors text-white rp-keep-white font-extrabold text-[14px] px-5 py-2.5 rounded-xl"
             >
-              <Play className="w-4 h-4 fill-white" aria-hidden="true" /> Take the timed mock test — free, no login required
+              <Play className="w-4 h-4 fill-white" aria-hidden="true" /> Take the timed mock test — free with signup
             </a>
             <button
               type="button"

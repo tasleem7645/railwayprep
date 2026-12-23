@@ -161,7 +161,7 @@ function railwaySyllabusPage(cfg) {
       },
       {
         q: `Where can I practise ${cfg.name} pattern mock tests free?`,
-        a: `RailwayPrep has free bilingual ${cfg.name} pattern mock tests with instant result and solutions. The first shift test is free without login; more free tests open after a free signup.`,
+        a: `RailwayPrep has free bilingual ${cfg.name} pattern mock tests with instant result and solutions. The first shift tests are free after a free signup.`,
       },
     ],
     officialUrl: RRB_OFFICIAL,
@@ -945,7 +945,7 @@ function sscSyllabusPage(cfg) {
       },
       {
         q: `Where can I practise ${cfg.name} pattern mock tests free?`,
-        a: `RailwayPrep has free bilingual SSC mock tests in the official pattern with instant result and solutions, kept in the separate SSC section. The first test is free without login; more free tests open after a free signup.`,
+        a: `RailwayPrep has free bilingual SSC mock tests in the official pattern with instant result and solutions, kept in the separate SSC section. The first tests are free after a free signup.`,
       },
     ],
     officialUrl: SSC_OFFICIAL,

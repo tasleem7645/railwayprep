@@ -1107,7 +1107,7 @@ export default function HomeExactA({
               className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-              {activeSavedSession ? 'Resume Last Shift' : 'Start Free Demo Mock'}
+              {activeSavedSession ? 'Resume Last Shift' : 'Start Free Mock'}
             </button>
           </div>
         </div>
@@ -1623,7 +1623,7 @@ export default function HomeExactA({
             <div className="flex items-center gap-2">
               <Zap className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
               <h3 className="text-[14.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                Popular Free Demo Mock Tests (No Login Needed)
+                Popular Free Mock Tests (Free with Signup)
               </h3>
             </div>
             <button

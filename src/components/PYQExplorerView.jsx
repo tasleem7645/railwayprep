@@ -250,7 +250,8 @@ export default function PYQExplorerView({
     const unlocked = [];
     const locked = [];
     packTests.forEach((t) => {
-      if (getTestAccess(t) === 'open') unlocked.push(t);
+      // Browsing questions is public content; attempting needs login.
+      if (getTestAccess(t) !== 'pass_pro_required') unlocked.push(t);
       else locked.push(t);
     });
     return { unlockedTests: unlocked, lockedTests: locked };
