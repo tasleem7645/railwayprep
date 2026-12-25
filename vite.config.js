@@ -62,6 +62,7 @@ export default defineConfig({
     // (zero impact on output files or live edge Brotli/gzip compression).
     reportCompressedSize: false,
     rollupOptions: {
+      maxParallelFileOps: 2,
       output: {
         manualChunks(id) {
           // Only vendor chunks are forced. Forcing app/data modules into
