@@ -24,6 +24,12 @@ export const EXAM_HIERARCHY = [
         filter: (t) => t.examYear === 'alp-2025-cbt1' && t.category !== 'sectional',
       },
       {
+        key: 'alp-2024',
+        label: '2024 CBT-1 (CEN 01/2024) • Held in Nov 2024 (15 Shifts)',
+        shortLabel: '2024 CBT-1',
+        filter: (t) => t.examYear === 'alp-2024-cbt1' && t.category === 'official',
+      },
+      {
         key: 'alp-cbt2-a',
         label: '2025 CBT-2 Part A (CEN 01/2025) • Held in Jul 2026 (2 Shifts)',
         shortLabel: 'CBT-2 Part A',
@@ -82,8 +88,20 @@ export const EXAM_HIERARCHY = [
       {
         key: 'ntpc-grad-2024',
         label: '2024 CBT-1 (CEN 05/2024) • Held in Jun 2025 (47 Shifts)',
-        shortLabel: '2024 (CEN 05/24)',
+        shortLabel: '2024 CBT-1',
         filter: (t) => t.examYear === 'ntpc-grad-2024' && t.category !== 'sectional',
+      },
+      {
+        key: 'ntpc-grad-2025-cbt2',
+        label: '2025 CBT-2 (CEN 06/2025) • Official Papers (1 Shift)',
+        shortLabel: '2025 CBT-2',
+        filter: (t) => t.examYear === 'ntpc-grad-2025-cbt2' && t.category === 'official',
+      },
+      {
+        key: 'ntpc-grad-2024-cbt2',
+        label: '2024 CBT-2 (CEN 05/2024) • Official Papers (2 Shifts)',
+        shortLabel: '2024 CBT-2',
+        filter: (t) => t.examYear === 'ntpc-grad-2024-cbt2' && t.category === 'official',
       },
     ],
   },
@@ -95,14 +113,26 @@ export const EXAM_HIERARCHY = [
       {
         key: 'ntpc-ug-2025',
         label: '2025 CBT-1 (CEN 07/2025) • Held in May–Jun 2026 (32 Shifts)',
-        shortLabel: '2025 (CEN 07/25)',
+        shortLabel: '2025 CBT-1',
         filter: (t) => t.examYear === 'ntpc-ug-2025' && t.category !== 'sectional' && t.category !== 'chapter-wise',
       },
       {
         key: 'ntpc-ug-2024',
         label: '2024 CBT-1 (CEN 06/2024) • Held in Aug–Sep 2025 (57 Shifts)',
-        shortLabel: '2024 (CEN 06/24)',
+        shortLabel: '2024 CBT-1',
         filter: (t) => t.examYear === 'ntpc-ug-2024' && t.category !== 'sectional',
+      },
+      {
+        key: 'ntpc-ug-2025-cbt2',
+        label: '2025 CBT-2 (CEN 07/2025) • Official Papers (1 Shift)',
+        shortLabel: '2025 CBT-2',
+        filter: (t) => t.examYear === 'ntpc-ug-2025-cbt2' && t.category === 'official',
+      },
+      {
+        key: 'ntpc-ug-2024-cbt2',
+        label: '2024 CBT-2 (CEN 06/2024) • Official Papers (1 Shift)',
+        shortLabel: '2024 CBT-2',
+        filter: (t) => t.examYear === 'ntpc-ug-2024-cbt2' && t.category === 'official',
       },
     ],
   },

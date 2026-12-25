@@ -1371,7 +1371,7 @@ export function normalizeSelection(raw) {
   if (yearKey && yearKey !== 'all' && !def.years.some((y) => y.key === yearKey)) {
     yearKey = null;
   }
-  if (cbtKey === 'cbt2-b' && yearKey && !['2024', '2025'].includes(yearKey)) {
+  if (cbtKey === 'cbt2-b' && yearKey && !['2024', '2025', '2026'].includes(yearKey)) {
     // No All-Years combined Part B: years/trades must never mix.
     yearKey = null;
   }

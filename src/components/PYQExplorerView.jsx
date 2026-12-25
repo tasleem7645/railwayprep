@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
-  Search, Zap, BookOpen, Lock, Check, X,
-  ChevronLeft, ChevronRight, Layers, Eye, EyeOff, RotateCcw,
+  Search, Zap, BookOpen, Lock, Check, X, Share2,
+  ChevronLeft, ChevronRight, ChevronDown, Layers, Eye, EyeOff, RotateCcw,
   Star, Flag, CheckCircle2, Printer, Flame, Crown,
   ClipboardList, Target, ArrowRight, Sparkles
 } from 'lucide-react';
@@ -57,16 +57,19 @@ function readDeepLinkFilter() {
   if (typeof window === 'undefined') return null;
   const sp = new URLSearchParams(window.location.search);
   const examParam = String(sp.get('exam') || '').toLowerCase().trim();
+  const yearParam = String(sp.get('year') || '').toLowerCase().trim();
   const boardParam = String(sp.get('board') || '').toLowerCase().trim();
   const isRailExam = EXAM_HIERARCHY.some((e) => e.key === examParam);
   const isSscExam = SSC_EXAM_HIERARCHY.some((e) => e.key === examParam);
   const validBoard = isSscExam || boardParam === 'ssc' ? 'ssc' : isRailExam || boardParam === 'railway' ? 'railway' : null;
-  const validExam = isRailExam || isSscExam ? examParam : examParam === 'all' ? 'all' : null;
+  const validExam = isRailExam || isSscExam ? examParam : null;
+  const matchedExam = validExam ? hierarchyForBoard(validBoard || 'railway').find((e) => e.key === validExam) : null;
+  const validYear = matchedExam && matchedExam.years.some((y) => y.key === yearParam) ? yearParam : null;
   const topic = getPyqTopicBySlug(sp.get('topic') || '');
-  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug, examKey: validExam, board: validBoard };
+  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug, examKey: validExam, yearKey: validYear, board: validBoard };
   const subject = SUBJECT_PARAM_MAP[String(sp.get('subject') || '').toLowerCase()];
-  if (subject) return { subject, chapter: 'All', topicSlug: null, examKey: validExam, board: validBoard };
-  if (validExam || validBoard) return { subject: 'All', chapter: 'All', topicSlug: null, examKey: validExam, board: validBoard };
+  if (subject) return { subject, chapter: 'All', topicSlug: null, examKey: validExam, yearKey: validYear, board: validBoard };
+  if (validExam || validBoard) return { subject: 'All', chapter: 'All', topicSlug: null, examKey: validExam, yearKey: validYear, board: validBoard };
   return null;
 }
 
@@ -87,9 +90,9 @@ const SSC_EXAM_TILE_ORDER = [
 ];
 
 function defaultYearForExam(examKey, board = 'railway') {
-  if (examKey === 'all') return 'all';
-  const found = hierarchyForBoard(board).find((e) => e.key === examKey);
-  return found?.years?.[0]?.key || 'all';
+  const list = hierarchyForBoard(board);
+  const found = list.find((e) => e.key === examKey) || list[0];
+  return found?.years?.[0]?.key || '';
 }
 
 export default function PYQExplorerView({
@@ -134,7 +137,6 @@ export default function PYQExplorerView({
   })();
   const initialExamKey = (() => {
     if (deepLink?.examKey) {
-      if (deepLink.examKey === 'all') return 'all';
       const list = hierarchyForBoard(initialBoard);
       if (list.some((e) => e.key === deepLink.examKey)) return deepLink.examKey;
     }
@@ -145,12 +147,14 @@ export default function PYQExplorerView({
   const [activeBoard, setActiveBoard] = useState(initialBoard);
   const currentHierarchy = useMemo(() => hierarchyForBoard(activeBoard), [activeBoard]);
 
-  // Level 1: Exam (a hierarchy key, or 'all' for All Exams within the active board) &
-  // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
+  // Strictly single Exam + single Stage/Year (never mixes CBT-1, CBT-2, Trades, or Years).
   const [selectedExamKey, setSelectedExamKey] = useState(initialExamKey);
-  const [selectedYearKey, setSelectedYearKey] = useState(() => defaultYearForExam(initialExamKey, initialBoard));
+  const [selectedYearKey, setSelectedYearKey] = useState(
+    () => deepLink?.yearKey || defaultYearForExam(initialExamKey, initialBoard)
+  );
   const [selectedTradeKey, setSelectedTradeKey] = useState('electrician');
   const [loadAllShifts, setLoadAllShifts] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState(false);
 
   const [loadedQuestions, setLoadedQuestions] = useState([]);
   const [loadingPack, setLoadingPack] = useState(false);
@@ -176,75 +180,36 @@ export default function PYQExplorerView({
   const [reportTarget, setReportTarget] = useState(null);
   const [crowdMap, setCrowdMap] = useState({});
 
-  const isAllExams = selectedExamKey === 'all';
-  const isAllYears = selectedYearKey === 'all';
-
-  // Every Year / Stage descriptor across the active board hierarchy, tagged with its exam
-  // so combined (All Exams) options and question rows stay labelled.
-  const allYearDescriptors = useMemo(
-    () =>
-      currentHierarchy.flatMap((ex) =>
-        ex.years.map((yr) => ({ ...yr, examKey: ex.key, examShortLabel: ex.shortLabel }))
-      ),
-    [currentHierarchy]
-  );
+  const isAllExams = false;
+  const isAllYears = false;
 
   const activeExam = useMemo(
-    () =>
-      isAllExams
-        ? {
-            key: 'all',
-            label: activeBoard === 'ssc' ? 'All SSC Exams' : 'All Railway Exams',
-            shortLabel: activeBoard === 'ssc' ? 'All SSC' : 'All Exams',
-            years: allYearDescriptors,
-          }
-        : currentHierarchy.find((e) => e.key === selectedExamKey) || currentHierarchy[0],
-    [isAllExams, activeBoard, currentHierarchy, selectedExamKey, allYearDescriptors]
+    () => currentHierarchy.find((e) => e.key === selectedExamKey) || currentHierarchy[0],
+    [currentHierarchy, selectedExamKey]
   );
 
   const yearOptions = useMemo(
     () =>
-      isAllExams
-        ? allYearDescriptors
-        : activeExam.years.map((yr) => ({
-            ...yr,
-            examKey: activeExam.key,
-            examShortLabel: activeExam.shortLabel,
-          })),
-    [isAllExams, activeExam, allYearDescriptors]
+      activeExam.years.map((yr) => ({
+        ...yr,
+        examKey: activeExam.key,
+        examShortLabel: activeExam.shortLabel,
+      })),
+    [activeExam]
   );
 
   const activeYear = useMemo(
-    () =>
-      isAllYears
-        ? {
-            key: 'all',
-            label: 'All Years / Stages',
-            shortLabel: 'All Years / Stages',
-            examKey: selectedExamKey,
-            examShortLabel: activeExam.shortLabel,
-          }
-        : yearOptions.find((y) => y.key === selectedYearKey) || yearOptions[0],
-    [isAllYears, yearOptions, selectedYearKey, selectedExamKey, activeExam.shortLabel]
+    () => yearOptions.find((y) => y.key === selectedYearKey) || yearOptions[0],
+    [yearOptions, selectedYearKey]
   );
 
-  // Display label for the Year / Stage selector; prefixed with the exam when
-  // All Exams is selected so a specific stage is never ambiguous.
-  const yearDisplayLabel = isAllYears
-    ? 'All Years / Stages'
-    : isAllExams
-      ? `${activeYear.examShortLabel} · ${activeYear.shortLabel}`
-      : activeYear.shortLabel;
-
-  // Year / Stage groups actually in scope for the current selection.
-  const scopeYears = useMemo(
-    () => (isAllYears ? yearOptions : [activeYear]),
-    [isAllYears, yearOptions, activeYear]
-  );
+  const yearDisplayLabel = activeYear?.shortLabel || '';
+  const scopeYears = useMemo(() => (activeYear ? [activeYear] : []), [activeYear]);
   const includesTradeStage = scopeYears.some((y) => y.key === 'alp-cbt2-b' || y.key === 'alp-cbt2-b-2024');
 
   const tradeOptions = useMemo(() => {
-    const tradeTests = railwayTests.filter((t) => t.stage === 'CBT-2 Part B');
+    if (!includesTradeStage || !activeYear) return [];
+    const tradeTests = railwayTests.filter((t) => activeYear.filter(t) && t.tradeKey);
     const seen = new Map();
     tradeTests.forEach((t) => {
       if (t.tradeKey && !seen.has(t.tradeKey)) {
@@ -252,7 +217,7 @@ export default function PYQExplorerView({
       }
     });
     return Array.from(seen.entries()).map(([key, name]) => ({ key, name }));
-  }, [railwayTests]);
+  }, [railwayTests, includesTradeStage, activeYear]);
 
   // Combined pack for the selection: union of every in-scope Year / Stage,
   // de-duplicated by test id. A specific trade narrows only the CBT-2 Part B
@@ -296,22 +261,19 @@ export default function PYQExplorerView({
   // Real shift count for an Exam + Year / Stage scope (de-duplicated union,
   // current trade filter applied to Part B shifts), used for selector counts.
   const shiftCountForScope = (examKey, yearKey) => {
-    const years =
-      examKey === 'all'
-        ? allYearDescriptors
-        : (currentHierarchy.find((e) => e.key === examKey)?.years || []).map((yr) => ({
-            ...yr,
-            examKey,
-          }));
-    const scoped = yearKey === 'all' ? years : years.filter((y) => y.key === yearKey);
+    const years = (currentHierarchy.find((e) => e.key === examKey)?.years || []).map((yr) => ({
+      ...yr,
+      examKey,
+    }));
+    const scoped = yearKey ? years.filter((y) => y.key === yearKey) : years;
     const seen = new Set();
     let count = 0;
     railwayTests.forEach((t) => {
       if (seen.has(t.id)) return;
       if (!scoped.some((y) => y.filter(t))) return;
       if (
-        selectedTradeKey !== 'all' &&
         t.stage === 'CBT-2 Part B' &&
+        selectedTradeKey &&
         t.tradeKey !== selectedTradeKey
       ) {
         return;
@@ -428,27 +390,43 @@ export default function PYQExplorerView({
   };
 
   const handleSelectExam = (examKey) => {
-    if (examKey === 'all') {
-      // All Exams keeps the current Year / Stage choice (specific or All).
-      setSelectedExamKey('all');
-      if (isAllYears) setSelectedTradeKey('all');
-    } else {
-      const targetExam = currentHierarchy.find((e) => e.key === examKey) || currentHierarchy[0];
-      setSelectedExamKey(targetExam.key);
-      // Keep All Years / Stages if chosen; otherwise start at the exam's
-      // first cycle, as before.
-      if (!isAllYears) setSelectedYearKey(targetExam.years[0].key);
-    }
+    const targetExam = currentHierarchy.find((e) => e.key === examKey) || currentHierarchy[0];
+    setSelectedExamKey(targetExam.key);
+    setSelectedYearKey(targetExam.years[0].key);
     setLoadAllShifts(false);
     setSearchQuery('');
   };
 
   const handleSelectYear = (yearKey) => {
     setSelectedYearKey(yearKey);
-    // All Years / Stages means every trade too, until narrowed explicitly.
-    if (yearKey === 'all') setSelectedTradeKey('all');
     setLoadAllShifts(false);
     setSearchQuery('');
+  };
+
+  const handleShareFilteredPyqs = async () => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams();
+    sp.set('exam', activeExam.key);
+    if (activeYear?.key) sp.set('year', activeYear.key);
+    if (selectedSubject !== 'All' && SUBJECT_TO_PARAM[selectedSubject]) {
+      sp.set('subject', SUBJECT_TO_PARAM[selectedSubject]);
+    }
+    const shareUrl = `${window.location.origin}/pyq-explorer?${sp.toString()}`;
+    const shareTitle = `${activeExam.shortLabel} • ${yearDisplayLabel} PYQs | RailwayPrep`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      }
+    } catch { /* fallback to clipboard */ }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareFeedback(true);
+      setTimeout(() => setShareFeedback(false), 2000);
+    } catch {
+      setShareFeedback(true);
+      setTimeout(() => setShareFeedback(false), 2000);
+    }
   };
 
   // Level 3: Subjects inside selected Exam -> Year
@@ -594,7 +572,7 @@ export default function PYQExplorerView({
       setActiveBoard(nextBoard);
       if (dl?.examKey) {
         setSelectedExamKey(dl.examKey);
-        setSelectedYearKey(defaultYearForExam(dl.examKey, nextBoard));
+        setSelectedYearKey(dl.yearKey || defaultYearForExam(dl.examKey, nextBoard));
       }
       setSelectedSubject(dl?.subject || 'All');
       setSelectedChapter(dl?.chapter || 'All');
@@ -604,21 +582,17 @@ export default function PYQExplorerView({
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Keep the URL shareable: reflect board/exam/subject/chapter selection as
-  // ?exam=<key>&topic=<slug> (known topic chapter) or ?subject=<slug>.
+  // Keep the URL shareable: reflect board/exam/year/subject/chapter selection as
+  // ?exam=<key>&year=<key>&topic=<slug> (known topic chapter) or ?subject=<slug>.
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.pathname !== '/pyq-explorer') return;
     const sp = new URLSearchParams(window.location.search);
     sp.delete('topic');
     sp.delete('subject');
-    if (selectedExamKey && selectedExamKey !== 'all') {
-      sp.set('exam', selectedExamKey);
-      sp.delete('board');
-    } else {
-      sp.delete('exam');
-      if (activeBoard === 'ssc') sp.set('board', 'ssc');
-      else sp.delete('board');
-    }
+    sp.delete('board');
+    sp.set('exam', activeExam.key);
+    if (activeYear?.key) sp.set('year', activeYear.key);
+    else sp.delete('year');
     const topic = selectedChapter !== 'All'
       ? getPyqTopicByExplorerChapter(selectedSubject, selectedChapter)
       : null;
@@ -636,7 +610,7 @@ export default function PYQExplorerView({
     } else {
       pyqPopRef.current = false;
     }
-  }, [activeBoard, selectedExamKey, selectedSubject, selectedChapter]);
+  }, [activeBoard, activeExam.key, activeYear?.key, selectedSubject, selectedChapter]);
 
   useEffect(() => {
     const cleanQ = searchQuery.trim();
@@ -1070,9 +1044,9 @@ export default function PYQExplorerView({
         </div>
       </div>
 
-      {/* Option 1: Board Switch + 4-Row Hierarchy Control Box (Exam -> Year & Stage -> Subject -> Chapter / Topic / Status) */}
-      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5 space-y-3.5">
-        {/* Board Switch: strictly separates Railway (RRB) and SSC PYQ banks */}
+      {/* Option 1: Board Switch + 4-Row Hierarchy Control Box (strictly separate Exam -> Stage & Year -> Trade -> Subject) */}
+      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-3.5 sm:p-5 space-y-3.5">
+        {/* Board Switch + Send Link button */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
           <div className="inline-flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F4F7FA] dark:bg-[#0B0E14] p-0.5" role="tablist" aria-label="PYQ Exam Board">
             {[
@@ -1085,7 +1059,7 @@ export default function PYQExplorerView({
                 role="tab"
                 aria-selected={activeBoard === board}
                 onClick={() => handleSwitchBoard(board)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-colors whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-colors whitespace-nowrap ${
                   activeBoard === board
                     ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white shadow-xs'
                     : 'text-[#475569] dark:text-[#CBD5E1] hover:text-[#102A43] dark:hover:text-white'
@@ -1095,37 +1069,120 @@ export default function PYQExplorerView({
               </button>
             ))}
           </div>
-          <span className="text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
-            {activeBoard === 'ssc' ? 'Official SSC Shift Papers (Full-Mock Pool)' : 'Official RRB Shift Papers & ITI Trades'}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+              {activeBoard === 'ssc' ? 'Official SSC Shift Papers (Single Stage)' : 'Official RRB Shift Papers (Single Stage & Year)'}
+            </span>
+            <button
+              type="button"
+              onClick={handleShareFilteredPyqs}
+              aria-label="Send or share filtered PYQ link"
+              className="min-h-[34px] px-3 rounded-lg border border-[#CBD5E1] dark:border-[#2E3648] bg-white dark:bg-[#1C2230] hover:border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              {shareFeedback ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Share2 className="w-3.5 h-3.5 text-[#EA580C]" />}
+              <span>{shareFeedback ? 'Copied' : 'Send'}</span>
+            </button>
+          </div>
         </div>
 
-        {/* Row 1: EXAM */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
+        {/* Mobile <lg: always-visible 2-col interactive selectors (never mixed, zero truncation) */}
+        <div className="grid grid-cols-2 gap-2 lg:hidden pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <label className="block space-y-1 min-w-0">
+            <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+              1. Exam
+            </span>
+            <div className="relative">
+              <select
+                value={activeExam.key}
+                onChange={(e) => handleSelectExam(e.target.value)}
+                className="appearance-none w-full min-h-[42px] rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] focus:border-[#EA580C] focus:outline-none px-3 pr-8 text-[12.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+              >
+                {orderedExams.map((ex) => (
+                  <option key={ex.key} value={ex.key}>
+                    {ex.shortLabel} ({shiftCountForScope(ex.key, ex.years[0]?.key)})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            </div>
+          </label>
+
+          <label className="block space-y-1 min-w-0">
+            <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+              2. Stage &amp; Year
+            </span>
+            <div className="relative">
+              <select
+                value={activeYear?.key || ''}
+                onChange={(e) => handleSelectYear(e.target.value)}
+                className="appearance-none w-full min-h-[42px] rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] focus:border-[#EA580C] focus:outline-none px-3 pr-8 text-[12.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+              >
+                {yearOptions.map((yr) => (
+                  <option key={yr.key} value={yr.key}>
+                    {yr.shortLabel}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            </div>
+          </label>
+
+          {includesTradeStage && tradeOptions.length > 0 && (
+            <label className="col-span-2 block space-y-1 min-w-0">
+              <span className="block text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#60A5FA] px-0.5">
+                ITI Trade (Separate)
+              </span>
+              <div className="relative">
+                <select
+                  value={selectedTradeKey}
+                  onChange={(e) => setSelectedTradeKey(e.target.value)}
+                  className="appearance-none w-full min-h-[42px] rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] focus:border-[#1D6FB8] focus:outline-none px-3 pr-8 text-[12.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+                >
+                  {tradeOptions.map((tr) => (
+                    <option key={tr.key} value={tr.key}>
+                      {tr.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+              </div>
+            </label>
+          )}
+
+          <label className="col-span-2 block space-y-1 min-w-0">
+            <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+              3. Subject
+            </span>
+            <div className="relative">
+              <select
+                value={selectedSubject}
+                onChange={(e) => handleSelectSubject(e.target.value)}
+                className="appearance-none w-full min-h-[42px] rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#2E3648] focus:border-[#EA580C] focus:outline-none px-3 pr-8 text-[12.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
+              >
+                {subjectsList.map((sub) => (
+                  <option key={sub.name} value={sub.name}>
+                    {sub.name === 'All' ? 'All Subjects' : sub.name} ({sub.count})
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+            </div>
+          </label>
+        </div>
+
+        {/* Desktop lg+: Row 1 EXAM (single exam only, no mixed All Exams) */}
+        <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
             1. EXAM
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => handleSelectExam('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                isAllExams
-                  ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white border-transparent'
-                  : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
-              }`}
-            >
-              All Exams ({shiftCountForScope('all', selectedYearKey)})
-            </button>
             {orderedExams.map((ex) => {
-              const active = selectedExamKey === ex.key;
+              const active = activeExam.key === ex.key;
               const cnt = shiftCountForScope(
                 ex.key,
-                isAllYears
-                  ? 'all'
-                  : ex.years.some((y) => y.key === selectedYearKey)
+                ex.years.some((y) => y.key === selectedYearKey)
                   ? selectedYearKey
-                  : ex.years[0].key
+                  : ex.years[0]?.key
               );
               return (
                 <button
@@ -1145,25 +1202,14 @@ export default function PYQExplorerView({
           </div>
         </div>
 
-        {/* Row 2: YEAR & STAGE */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
+        {/* Desktop lg+: Row 2 YEAR & STAGE (single stage/year only — never mixes CBT-1/CBT-2/Trades/Years) */}
+        <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
             2. YEAR &amp; STAGE
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => handleSelectYear('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                isAllYears
-                  ? 'bg-[#EA580C] text-white rp-keep-white border-[#EA580C]'
-                  : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
-              }`}
-            >
-              All Years / Stages ({shiftCountForScope(selectedExamKey, 'all')})
-            </button>
             {yearOptions.map((yr) => {
-              const active = !isAllYears && activeYear.key === yr.key;
+              const active = activeYear?.key === yr.key;
               return (
                 <button
                   key={yr.key}
@@ -1175,31 +1221,20 @@ export default function PYQExplorerView({
                       : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#EA580C]/50'
                   }`}
                 >
-                  {isAllExams ? `${yr.examShortLabel} · ${yr.shortLabel}` : yr.shortLabel}
+                  {yr.shortLabel}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Dynamic ITI Trade Row (for ALP CBT-2 Part B) */}
+        {/* Desktop lg+: Dynamic ITI Trade Row (single trade only for ALP CBT-2 Part B) */}
         {includesTradeStage && (
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
+          <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+            <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
               ITI TRADE
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => setSelectedTradeKey('all')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
-                  selectedTradeKey === 'all'
-                    ? 'bg-[#1D6FB8] text-white rp-keep-white border-transparent'
-                    : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1]'
-                }`}
-              >
-                All Trades
-              </button>
               {tradeOptions.map((tr) => (
                 <button
                   key={tr.key}
@@ -1218,9 +1253,9 @@ export default function PYQExplorerView({
           </div>
         )}
 
-        {/* Row 3: SUBJECT */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
+        {/* Desktop lg+: Row 3 SUBJECT */}
+        <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
             3. SUBJECT
           </span>
           <div className="flex flex-wrap items-center gap-1.5">

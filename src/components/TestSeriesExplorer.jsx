@@ -2,13 +2,16 @@ import React, { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'rea
 import {
   ArrowRight,
   BookOpen,
+  Check,
   CheckCircle2,
+  ChevronDown,
   FileCheck2,
   FileText,
   Layers,
   Play,
   RotateCcw,
   Search,
+  Share2,
   Sparkles,
   Wrench,
   X,
@@ -111,6 +114,7 @@ export default function TestSeriesExplorer({
   const [prefEditorBoard, setPrefEditorBoard] = useState('Railway (RRB)');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [catalogBoard, setCatalogBoard] = useState(null);
+  const [shareFeedback, setShareFeedback] = useState(false);
 
   const currentSel = useMemo(() => normalizeSelection(selection), [selection]);
   const updateSel = (patch, { scroll = false } = {}) => {
@@ -173,16 +177,13 @@ export default function TestSeriesExplorer({
 
   const effectiveStage = useMemo(() => {
     if (!effectiveExam || !stageOptions.length) return null;
-    if (currentSel.cbtKey === 'all') return null;
-    if (currentSel.cbtKey) {
+    if (currentSel.cbtKey && currentSel.cbtKey !== 'all') {
       return stageOptions.find((s) => s.key === currentSel.cbtKey) || stageOptions[0];
     }
     return stageOptions[0];
   }, [effectiveExam, stageOptions, currentSel.cbtKey]);
 
-  const effectiveCbtKey = isAllExams
-    ? (currentSel.cbtKey || 'all')
-    : (currentSel.cbtKey || effectiveStage?.key || null);
+  const effectiveCbtKey = effectiveStage?.key || null;
 
   // All tests matching Exam + Stage
   const examStageItems = useMemo(() => {
@@ -217,11 +218,10 @@ export default function TestSeriesExplorer({
 
   const effectiveYearKey = useMemo(() => {
     if (effectiveStage?.isCbatSimulator || effectiveStage?.isDestTool || effectiveStage?.isComingSoon) return null;
-    if (currentSel.yearKey) {
-      if (currentSel.yearKey === 'all' && !effectiveStage?.isTradeStage) return 'all';
-      if (yearOptions.some((y) => y.key === currentSel.yearKey)) return currentSel.yearKey;
+    if (currentSel.yearKey && currentSel.yearKey !== 'all' && yearOptions.some((y) => y.key === currentSel.yearKey)) {
+      return currentSel.yearKey;
     }
-    return yearOptions[0]?.key || 'all';
+    return yearOptions[0]?.key || null;
   }, [effectiveStage, currentSel.yearKey, yearOptions]);
 
   // Scoped items for Exam + Stage + Year
@@ -256,10 +256,11 @@ export default function TestSeriesExplorer({
   const effectiveModeKey = useMemo(() => {
     if (effectiveStage?.isDestTool) return 'dest';
     if (effectiveStage?.isCbatSimulator) return 'cbat';
-    if (currentSel.modeKey && (currentSel.modeKey === 'all' || availableModes.includes(currentSel.modeKey))) {
+    if (currentSel.modeKey && currentSel.modeKey !== 'all' && availableModes.includes(currentSel.modeKey)) {
       return currentSel.modeKey;
     }
-    return availableModes.length > 1 ? 'all' : (availableModes[0] || 'all');
+    if (availableModes.includes('full')) return 'full';
+    return availableModes[0] || 'full';
   }, [effectiveStage, currentSel.modeKey, availableModes]);
 
   const tradeModeItems = useMemo(() => {
@@ -312,8 +313,10 @@ export default function TestSeriesExplorer({
     })).filter((tr) => tr.count > 0);
   }, [effectiveStage, scopedItems, tradeModeItems]);
 
-  const effectiveTradeKey = currentSel.tradeKey
-    || (effectiveStage?.branchStage ? (availableTrades[0]?.key || 'all') : 'all');
+  const effectiveTradeKey =
+    currentSel.tradeKey && currentSel.tradeKey !== 'all' && availableTrades.some((tr) => tr.key === currentSel.tradeKey)
+      ? currentSel.tradeKey
+      : (availableTrades[0]?.key || null);
 
   useEffect(() => {
     setVisibleCount(24);
@@ -322,16 +325,16 @@ export default function TestSeriesExplorer({
   const baseContentItems = useMemo(() => {
     if (effectiveStage?.isCbatSimulator || effectiveStage?.isDestTool || effectiveModeKey === 'subject') return [];
     if (effectiveStage?.branchStage) {
-      const branchItems = effectiveTradeKey === 'all'
-        ? tradeModeItems
-        : tradeModeItems.filter((i) => i.test?.tradeKey === effectiveTradeKey);
+      const branchItems = effectiveTradeKey
+        ? tradeModeItems.filter((i) => i.test?.tradeKey === effectiveTradeKey)
+        : tradeModeItems;
       if ((effectiveModeKey === 'sectional' || effectiveModeKey === 'chapter') && effectiveSectionKey !== 'all') {
         return branchItems.filter((i) => (i.meta?.sectionKey || 'general') === effectiveSectionKey);
       }
       return branchItems;
     }
     if (effectiveStage?.isTradeStage || tradeItems.length > 0) {
-      if (effectiveTradeKey === 'all') return tradeModeItems;
+      if (!effectiveTradeKey) return tradeModeItems;
       return tradeModeItems.filter((i) => i.test?.tradeKey === effectiveTradeKey);
     }
     if (effectiveModeKey === 'full') return fullItems;
@@ -529,6 +532,47 @@ export default function TestSeriesExplorer({
       updateSel({ examKey: first.key, cbtKey: null, yearKey: null, modeKey: null, sectionKey: null, tradeKey: null });
     }
   };
+
+  const handleShareFilteredTests = async () => {
+    if (typeof window === 'undefined') return;
+    const sp = new URLSearchParams();
+    if (effectiveExam?.key) sp.set('exam', effectiveExam.key);
+    if (effectiveCbtKey) sp.set('cbt', effectiveCbtKey);
+    if (effectiveYearKey) sp.set('year', effectiveYearKey);
+    if (effectiveModeKey && effectiveModeKey !== 'cbat' && effectiveModeKey !== 'dest') sp.set('mode', effectiveModeKey);
+    if ((effectiveStage?.isTradeStage || effectiveStage?.branchStage) && effectiveTradeKey) sp.set('trade', effectiveTradeKey);
+    if (['sectional', 'chapter'].includes(effectiveModeKey) && effectiveSectionKey !== 'all') sp.set('section', effectiveSectionKey);
+    const shareUrl = `${window.location.origin}/mock-tests?${sp.toString()}`;
+    const shareTitle = [effectiveExam?.shortTitle, effectiveStage?.shortLabel, selectedYearObj?.shortLabel, MODE_LABELS[effectiveModeKey]].filter(Boolean).join(' • ');
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: `${shareTitle} | RailwayPrep`, url: shareUrl });
+        return;
+      }
+    } catch {
+      // User cancelled share sheet or browser denied it; fallback silently to copy if clipboard allowed.
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareFeedback(true);
+      setTimeout(() => setShareFeedback(false), 2000);
+    } catch {
+      setShareFeedback(true);
+      setTimeout(() => setShareFeedback(false), 2000);
+    }
+  };
+
+  const activeBoardExams = useMemo(() => examGroups[0]?.exams || [], [examGroups]);
+  const mobilePinnedBoardExams = useMemo(
+    () => pinnedExams.filter((e) => (activeBoard === 'ssc') === e.key.startsWith('ssc-')),
+    [pinnedExams, activeBoard]
+  );
+  const mobileOtherBoardExams = useMemo(
+    () => activeBoardExams.filter((e) => !mobilePinnedBoardExams.some((p) => p.key === e.key)),
+    [activeBoardExams, mobilePinnedBoardExams]
+  );
+  const selectBoxCls =
+    'appearance-none w-full min-h-[42px] rounded-xl bg-white dark:bg-[#141822] border border-[#CBD5E1] dark:border-[#2E3648] focus:border-[#EA580C] focus:outline-none px-3 pr-8 text-[12.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer';
   const renderExamPill = (ex) => {
     const active = effectiveExam?.key === ex.key;
     const cnt = examCounts[ex.key] || 0;
@@ -626,14 +670,23 @@ export default function TestSeriesExplorer({
                     </button>
                   </div>
                 )}
+                <button
+                  type="button"
+                  onClick={handleShareFilteredTests}
+                  aria-label="Send or share this exact exam mock list"
+                  className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] dark:border-[#2E3648] bg-white dark:bg-[#1C2230] hover:border-[#EA580C]/60 px-2.5 py-1 text-[11px] font-bold text-[#102A43] dark:text-[#E2E8F0] cursor-pointer transition-colors"
+                >
+                  {shareFeedback ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Share2 className="w-3.5 h-3.5 text-[#EA580C]" />}
+                  <span>{shareFeedback ? 'Copied' : 'Send'}</span>
+                </button>
                 <span className="rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-extrabold text-[#102A43] dark:text-[#E2E8F0] tabular-nums">
                   {TEST_COUNT_LABEL} CBT
                 </span>
               </div>
             </div>
 
-            {/* Mobile: clean 2-line bar so active exam NEVER truncates to "RRB NT..." */}
-            <div className="space-y-2 lg:hidden">
+            {/* Mobile: ALWAYS-VISIBLE interactive selectors + Send/Share button (zero confusion, zero mixed stages/years/formats) */}
+            <div className="space-y-2.5 lg:hidden">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] overflow-hidden shrink-0" role="tablist" aria-label="Exam board">
                   {[['railway', 'Railway'], ['ssc', 'SSC']].map(([board, label]) => (
@@ -643,7 +696,7 @@ export default function TestSeriesExplorer({
                       role="tab"
                       aria-selected={activeBoard === board}
                       onClick={() => switchBoard(board)}
-                      className={`min-h-[38px] px-3.5 text-[12.5px] font-extrabold cursor-pointer ${activeBoard === board ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1]'}`}
+                      className={`min-h-[38px] px-4 text-[12.5px] font-extrabold cursor-pointer ${activeBoard === board ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1]'}`}
                     >
                       {label}
                     </button>
@@ -651,26 +704,237 @@ export default function TestSeriesExplorer({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setFiltersOpen((v) => !v)}
-                  aria-expanded={filtersOpen}
-                  className="shrink-0 min-h-[38px] px-3 rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] text-[12.5px] font-extrabold cursor-pointer"
+                  onClick={handleShareFilteredTests}
+                  aria-label="Send or share filtered mock test link"
+                  className="shrink-0 min-h-[38px] px-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#2E3648] bg-white dark:bg-[#1C2230] hover:border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC] text-[12.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  {filtersOpen ? 'Hide Filters ▲' : 'Change Exam / Filters ▾'}
+                  {shareFeedback ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Share2 className="w-4 h-4 text-[#EA580C]" />}
+                  <span>{shareFeedback ? 'Link Copied' : 'Send Link'}</span>
                 </button>
               </div>
-              <div className="rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#E2E8F0] dark:border-[#252B3B] px-3 py-1.5 flex items-center justify-between gap-2 text-[12px]">
-                <span className="font-extrabold text-[#102A43] dark:text-[#F8FAFC] truncate">
-                  {[effectiveExam?.shortTitle, effectiveStage?.shortLabel, selectedYearObj?.shortLabel].filter(Boolean).join(' • ')}
-                </span>
-                <span className="shrink-0 font-bold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
-                  {displayedItems.length} Tests
-                </span>
+
+              <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#CBD5E1] dark:border-[#252B3B] p-2.5 space-y-2.5">
+                <div className="grid grid-cols-2 gap-2">
+                  {/* 1. EXAM */}
+                  <label className="block space-y-1 min-w-0">
+                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                      1. Exam
+                    </span>
+                    <div className="relative">
+                      <select
+                        value={effectiveExam?.key || ''}
+                        onChange={(e) => {
+                          const nextKey = e.target.value;
+                          if (!nextKey) return;
+                          resetListFilters();
+                          setCatalogBoard(nextKey.startsWith('ssc-') ? 'ssc' : 'railway');
+                          updateSel({
+                            examKey: nextKey,
+                            cbtKey: null,
+                            yearKey: null,
+                            modeKey: null,
+                            sectionKey: null,
+                            tradeKey: null,
+                          });
+                        }}
+                        className={selectBoxCls}
+                      >
+                        {mobilePinnedBoardExams.length > 0 && (
+                          <optgroup label="My Target Exams">
+                            {mobilePinnedBoardExams.map((ex) => (
+                              <option key={ex.key} value={ex.key}>
+                                {ex.shortTitle.replace('RRB ', '')} ({examCounts[ex.key] || 0})
+                              </option>
+                            ))}
+                          </optgroup>
+                        )}
+                        <optgroup label={activeBoard === 'ssc' ? 'SSC Exams' : 'Railway Exams'}>
+                          {(mobilePinnedBoardExams.length > 0 ? mobileOtherBoardExams : activeBoardExams).map((ex) => (
+                            <option key={ex.key} value={ex.key}>
+                              {ex.shortTitle.replace('RRB ', '')} ({examCounts[ex.key] || 0})
+                            </option>
+                          ))}
+                        </optgroup>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                    </div>
+                  </label>
+
+                  {/* 2. STAGE */}
+                  {stageOptions.length > 0 && (
+                    <label className="block space-y-1 min-w-0">
+                      <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                        2. Stage
+                      </span>
+                      <div className="relative">
+                        <select
+                          value={effectiveCbtKey || ''}
+                          onChange={(e) => {
+                            const st = stageOptions.find((s) => s.key === e.target.value);
+                            if (!st) return;
+                            updateSel({
+                              examKey: effectiveExam.key,
+                              cbtKey: st.key,
+                              yearKey: null,
+                              modeKey: st.isDestTool ? 'dest' : st.isCbatSimulator ? 'cbat' : null,
+                              sectionKey: null,
+                              tradeKey: null,
+                            });
+                          }}
+                          className={selectBoxCls}
+                        >
+                          {stageOptions.map((st) => (
+                            <option key={st.key} value={st.key}>
+                              {st.shortLabel}{st.totalCount > 0 ? ` (${st.totalCount})` : ''}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                      </div>
+                    </label>
+                  )}
+
+                  {/* 3. YEAR / CYCLE (strictly single year, never mixed) */}
+                  {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && !effectiveStage?.isComingSoon && yearOptions.length > 0 && (
+                    <label className="block space-y-1 min-w-0">
+                      <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                        3. Year / Cycle
+                      </span>
+                      <div className="relative">
+                        <select
+                          value={effectiveYearKey || ''}
+                          onChange={(e) => updateSel({
+                            examKey: effectiveExam?.key || 'alp',
+                            cbtKey: effectiveCbtKey,
+                            yearKey: e.target.value,
+                            modeKey: null,
+                            sectionKey: null,
+                            tradeKey: null,
+                          })}
+                          className={selectBoxCls}
+                        >
+                          {yearOptions.map((yr) => (
+                            <option key={yr.key} value={yr.key}>
+                              {yr.shortLabel}{yr.totalCount > 0 ? ` (${yr.totalCount})` : ''}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                      </div>
+                    </label>
+                  )}
+
+                  {/* 4. FORMAT (strictly single format: Full / Sectional / Chapter / Subject) */}
+                  {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && availableModes.length > 0 && (
+                    <label className="block space-y-1 min-w-0">
+                      <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                        4. Format
+                      </span>
+                      <div className="relative">
+                        <select
+                          value={effectiveModeKey || ''}
+                          onChange={(e) => updateSel({
+                            examKey: effectiveExam?.key || 'alp',
+                            cbtKey: effectiveCbtKey,
+                            yearKey: effectiveYearKey,
+                            modeKey: e.target.value,
+                            sectionKey: null,
+                            tradeKey: (effectiveStage?.isTradeStage || effectiveStage?.branchStage) ? effectiveTradeKey : null,
+                          })}
+                          className={selectBoxCls}
+                        >
+                          {availableModes.map((m) => (
+                            <option key={m} value={m}>
+                              {effectiveStage?.isTradeStage && m === 'full' ? 'Trade Papers' : (m === 'chapter' && isChapterMastery ? 'Chapter Mastery' : (MODE_LABELS[m] || m))}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                      </div>
+                    </label>
+                  )}
+                </div>
+
+                {/* Dynamic Trade / Branch Selector (CBT-2 Part B / JE CBT-2) */}
+                {!effectiveStage?.isCbatSimulator && availableTrades.length > 0 && (
+                  <label className="block space-y-1">
+                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] px-0.5">
+                      {effectiveStage?.branchStage ? 'Branch (Separate)' : 'ITI Trade (Separate)'}
+                    </span>
+                    <div className="relative">
+                      <select
+                        value={effectiveTradeKey || ''}
+                        onChange={(e) => updateSel({
+                          examKey: effectiveExam?.key || 'alp',
+                          cbtKey: effectiveCbtKey,
+                          yearKey: effectiveYearKey,
+                          modeKey: effectiveModeKey,
+                          sectionKey: null,
+                          tradeKey: e.target.value,
+                        })}
+                        className={selectBoxCls}
+                      >
+                        {availableTrades.map((tr) => (
+                          <option key={tr.key} value={tr.key}>
+                            {tr.name} ({tr.count})
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                    </div>
+                  </label>
+                )}
+
+                {/* Dynamic Subject Selector (Sectional / Chapter mode) */}
+                {['sectional', 'chapter'].includes(effectiveModeKey) && !effectiveStage?.isTradeStage && availableSectionals.length > 1 && (
+                  <label className="block space-y-1">
+                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                      Subject
+                    </span>
+                    <div className="relative">
+                      <select
+                        value={effectiveSectionKey}
+                        onChange={(e) => updateSel({
+                          examKey: effectiveExam?.key || 'alp',
+                          cbtKey: effectiveCbtKey,
+                          yearKey: effectiveYearKey,
+                          modeKey: effectiveModeKey,
+                          sectionKey: e.target.value,
+                        })}
+                        className={selectBoxCls}
+                      >
+                        <option value="all">All Subjects</option>
+                        {availableSectionals.map((sec) => (
+                          <option key={sec.key} value={sec.key}>
+                            {sec.short || sec.label} ({sec.count})
+                          </option>
+                        ))}
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-[#5B6570] pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+                    </div>
+                  </label>
+                )}
+
+                {/* Clean count + More Search/Status toggle */}
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E2E8F0] dark:border-[#252B3B]">
+                  <span className="text-[12px] font-extrabold text-[#16A34A] dark:text-[#4ADE80] tabular-nums">
+                    {displayedItems.length} {effectiveStage?.isTradeStage && effectiveModeKey === 'full' ? 'Trade Papers' : (MODE_LABELS[effectiveModeKey] || 'Tests')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setFiltersOpen((v) => !v)}
+                    aria-expanded={filtersOpen}
+                    className="min-h-[34px] px-3 rounded-lg border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] text-[11.5px] font-extrabold cursor-pointer"
+                  >
+                    {filtersOpen ? 'Hide Search ▲' : 'Search & Free Filter ▾'}
+                  </button>
+                </div>
               </div>
             </div>
 
             <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block space-y-2.5 lg:min-h-[260px]`}>
-              {/* ROW 1: EXAM */}
-              <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
+              {/* ROW 1: EXAM (Desktop pills; mobile uses always-visible 2x2 selector grid above) */}
+              <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-start gap-2">
                 <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                   Exam
                 </span>
@@ -778,9 +1042,9 @@ export default function TestSeriesExplorer({
                 </div>
               </div>
 
-              {/* ROW 2: STAGE (+ pattern info bar) */}
+              {/* ROW 2: STAGE (+ pattern info bar, desktop pills) */}
               {effectiveExam && stageOptions.length > 0 && (
-                <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
+                <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-start gap-2">
                   <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Stage
                   </span>
@@ -822,9 +1086,9 @@ export default function TestSeriesExplorer({
                 </div>
               )}
 
-              {/* ROW 3: YEAR */}
+              {/* ROW 3: YEAR (desktop pills; single year only) */}
               {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && !effectiveStage?.isComingSoon && yearOptions.length > 0 && (
-                <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
+                <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-center gap-2">
                   <span className="w-16 shrink-0 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Year
                   </span>
@@ -839,47 +1103,24 @@ export default function TestSeriesExplorer({
                           yearKey: yr.key,
                           modeKey: null,
                           sectionKey: null,
+                          tradeKey: null,
                         })}
                         className={pillCls(effectiveYearKey === yr.key)}
                       >
                         {yr.shortLabel}
                       </button>
                     ))}
-                    {yearOptions.length > 1 && !effectiveStage?.isTradeStage && (
-                      <button
-                        type="button"
-                        onClick={() => updateSel({
-                          examKey: effectiveExam?.key || 'all',
-                          cbtKey: effectiveCbtKey,
-                          yearKey: 'all',
-                          modeKey: null,
-                          sectionKey: null,
-                        })}
-                        className={pillCls(effectiveYearKey === 'all')}
-                      >
-                        All Years
-                      </button>
-                    )}
                   </div>
                 </div>
               )}
 
-              {/* DYNAMIC ROW: ITI TRADES (when CBT-2 Part B active) */}
+              {/* DYNAMIC ROW: ITI TRADES (when CBT-2 Part B active — desktop pills, strictly separate) */}
               {!effectiveStage?.isCbatSimulator && availableTrades.length > 0 && (
-                <div className="rounded-xl border border-[#EA580C]/35 dark:border-[#EA580C]/45 bg-[#FFF7ED]/70 dark:bg-[#161B26] p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
+                <div className="hidden lg:flex rounded-xl border border-[#EA580C]/35 dark:border-[#EA580C]/45 bg-[#FFF7ED]/70 dark:bg-[#161B26] p-2.5 flex-col sm:flex-row sm:items-start gap-2">
                   <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                     {effectiveStage?.branchStage ? 'Branch' : 'Trade'}
                   </span>
                   <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
-                    {!effectiveStage?.branchStage && (
-                      <button
-                        type="button"
-                        onClick={() => updateSel({ examKey: effectiveExam?.key || 'alp', cbtKey: effectiveCbtKey, yearKey: effectiveYearKey, modeKey: effectiveModeKey, sectionKey: null, tradeKey: 'all' })}
-                        className={pillCls(effectiveTradeKey === 'all')}
-                      >
-                        All {availableTrades.length} Trades
-                      </button>
-                    )}
                     {availableTrades.map((tr) => (
                       <button
                         key={tr.key}
@@ -895,30 +1136,14 @@ export default function TestSeriesExplorer({
                 </div>
               )}
 
-              {/* ROW 4: FORMAT (Clean 2 sub-rows: format pills + Search / Free Only / Attempted inline) */}
+              {/* ROW 4: FORMAT (Desktop pills + Search / Free Only / Attempted inline; mobile opens just Search/Status) */}
               {!effectiveStage?.isCbatSimulator && (
                 <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                  <span className="hidden lg:inline w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Format
                   </span>
                   <div className="flex-1 min-w-0 space-y-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      {availableModes.length > 1 && (
-                        <button
-                          type="button"
-                          onClick={() => updateSel({
-                            examKey: effectiveExam?.key || 'all',
-                            cbtKey: effectiveCbtKey,
-                            yearKey: effectiveYearKey,
-                            modeKey: 'all',
-                            sectionKey: null,
-                            tradeKey: (effectiveStage?.isTradeStage || effectiveStage?.branchStage) ? effectiveTradeKey : null,
-                          })}
-                          className={pillCls(effectiveModeKey === 'all')}
-                        >
-                          All Papers ({scopedItems.length})
-                        </button>
-                      )}
+                    <div className="hidden lg:flex flex-wrap gap-1.5">
                       {availableModes.map((m) => (
                         <button
                           key={m}
@@ -1025,9 +1250,9 @@ export default function TestSeriesExplorer({
                 </div>
               )}
 
-              {/* DYNAMIC ROW: SUBJECT (when Sectional / Chapter mode has multiple non-trade subjects) */}
+              {/* DYNAMIC ROW: SUBJECT (desktop pills) */}
               {['sectional', 'chapter'].includes(effectiveModeKey) && !effectiveStage?.isTradeStage && availableSectionals.length > 1 && (
-                <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-center gap-2">
+                <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-center gap-2">
                   <span className="w-16 shrink-0 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Subject
                   </span>
@@ -1279,7 +1504,7 @@ export default function TestSeriesExplorer({
           <section aria-label="Filtered Mock Tests" className="space-y-3.5 min-h-[480px]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                {[effectiveExam?.shortTitle || 'All RRB', effectiveStage?.shortLabel, selectedYearObj?.shortLabel || (effectiveYearKey === 'all' ? 'All Years' : null)].filter(Boolean).join(' • ')}
+                {[effectiveExam?.shortTitle || 'RRB', effectiveStage?.shortLabel, selectedYearObj?.shortLabel, effectiveStage?.isTradeStage && effectiveModeKey === 'full' ? 'Trade Papers' : MODE_LABELS[effectiveModeKey]].filter(Boolean).join(' • ')}
               </h2>
               <p className="text-xs sm:text-sm text-[#5B6570] dark:text-[#94A3B8] font-semibold tabular-nums">
                 {effectiveModeKey === 'sectional' ? 'Sectional tests organized cleanly by subject. ' : ''}
