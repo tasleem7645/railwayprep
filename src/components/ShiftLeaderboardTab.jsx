@@ -115,7 +115,7 @@ export default function ShiftLeaderboardTab({
         </div>
 
         <div className="text-right shrink-0">
-          <div className={`text-[15px] font-extrabold tabular-nums ${entry.rank === 1 ? 'text-[#EA580C]' : 'text-[#102A43] dark:text-[#F8FAFC]'}`}>{entry.score}</div>
+          <div className={`text-[15px] font-extrabold tabular-nums ${entry.rank === 1 ? 'text-[#C24E0A]' : 'text-[#102A43] dark:text-[#F8FAFC]'}`}>{entry.score}</div>
           <div className="text-[10px] text-[#68707A] dark:text-[#94A3B8] tabular-nums">
             / {entry.total_marks || test.maxMarks}
           </div>
@@ -127,7 +127,7 @@ export default function ShiftLeaderboardTab({
   if (leaderboard?.locked) {
     return (
       <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#141822] border border-[#F3C9A8] dark:border-[#EA580C]/40 text-center space-y-2.5">
-        <Trophy className="w-8 h-8 text-[#EA580C] mx-auto" aria-hidden="true" />
+        <Trophy className="w-8 h-8 text-[#C24E0A] mx-auto" aria-hidden="true" />
         <h3 className="text-base font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
           Live All-India Standings Sealed Until Window Closing
         </h3>
@@ -150,7 +150,7 @@ export default function ShiftLeaderboardTab({
             className="p-3.5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] dark:shadow-none text-center"
           >
             <div className="text-[11px] font-semibold uppercase tracking-wide text-[#68707A] dark:text-[#94A3B8] flex items-center justify-center gap-1">
-              <Icon className="w-3.5 h-3.5 text-[#EA580C]" />
+              <Icon className="w-3.5 h-3.5 text-[#C24E0A]" />
               <span>{label}</span>
             </div>
             <div className="text-xl font-bold text-[#102A43] dark:text-[#F8FAFC] mt-1 tabular-nums">{value}</div>
@@ -185,7 +185,7 @@ export default function ShiftLeaderboardTab({
       <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] dark:shadow-none space-y-4 min-w-0">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-[#EA580C]" />
+            <Trophy className="w-4 h-4 text-[#C24E0A]" />
             <h3 className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">Live Leaderboard (Top 10)</h3>
           </div>
           <button

@@ -767,7 +767,7 @@ export default function TestResultModal({
                 <span>Back</span>
               </button>
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] text-[10px] font-black uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] text-[10px] font-bold uppercase tracking-wider">
                   <Lock className="w-3 h-3" /> Response Sheet Sealed
                 </span>
                 <h1 className="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">
@@ -791,7 +791,7 @@ export default function TestResultModal({
             {/* Result Awaiting — Option 1 Hero Countdown (Stitch, user-approved) */}
             <div className="rounded-3xl overflow-hidden shadow-lg border border-[#1E2A4A]">
               <div className="bg-gradient-to-br from-[#0B1F4B] via-[#102A5E] to-[#1D3A7A] text-white px-5 sm:px-8 py-7 text-center">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-[10px] font-black uppercase tracking-widest text-[#FDBA74]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/25 text-[10px] font-bold uppercase tracking-widest text-[#FDBA74]">
                   <Lock className="w-3 h-3" /> Result Awaiting
                 </span>
                 <h2 className="mt-3 text-xl sm:text-2xl font-extrabold leading-snug">
@@ -811,7 +811,7 @@ export default function TestResultModal({
                       strokeDashoffset={ringCircumference * (1 - ringFraction)} />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-[#FDBA74]">Result in</span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#FDBA74]">Result in</span>
                     <span className="text-xl font-black tabular-nums">{formatLockCountdown(liveLock.remainingMs)}</span>
                   </div>
                 </div>
@@ -825,7 +825,7 @@ export default function TestResultModal({
                 <div className="grid grid-cols-2 gap-2.5 text-center">
                   {['Score', 'All-India Rank', 'Solutions', 'Analysis'].map((label) => (
                     <div key={label} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-                      <Lock className="w-4 h-4 mx-auto text-[#EA580C]" aria-hidden="true" />
+                      <Lock className="w-4 h-4 mx-auto text-[#C24E0A]" aria-hidden="true" />
                       <div className="mt-1 text-[11px] font-extrabold text-[#475569] dark:text-[#94A3B8]">{label} Locked</div>
                     </div>
                   ))}
@@ -841,7 +841,7 @@ export default function TestResultModal({
                   </div>
                   <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3">
                     <div className="text-[10.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">Time Taken</div>
-                    <div className="text-lg font-black text-[#EA580C] tabular-nums">{formatTime(timeTakenSeconds)}</div>
+                    <div className="text-lg font-black text-[#C24E0A] tabular-nums">{formatTime(timeTakenSeconds)}</div>
                   </div>
                 </div>
               </div>
@@ -1019,7 +1019,7 @@ export default function TestResultModal({
                 : 'border-transparent text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
-            <BarChart3 className="w-4 h-4 text-[#EA580C]" />
+            <BarChart3 className="w-4 h-4 text-[#C24E0A]" />
             <span className="sm:hidden">Overview</span><span className="hidden sm:inline">Overview Analytics</span>
           </button>
 
@@ -1033,7 +1033,7 @@ export default function TestResultModal({
                   : 'border-transparent text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
               }`}
             >
-              <Trophy className="w-4 h-4 text-[#EA580C]" />
+              <Trophy className="w-4 h-4 text-[#C24E0A]" />
               <span className="sm:hidden">Leaderboard</span><span className="hidden sm:inline">Live Shift Leaderboard</span>
               {hasLiveLeaderboard && (
                 <span className="px-1.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#1B2230] text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-bold tabular-nums">
@@ -1052,7 +1052,7 @@ export default function TestResultModal({
                 : 'border-transparent text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-white'
             }`}
           >
-            <BookOpen className="w-4 h-4 text-[#EA580C]" />
+            <BookOpen className="w-4 h-4 text-[#C24E0A]" />
             <span className="sm:hidden">Solutions</span><span className="hidden sm:inline">Detailed Solutions</span>
             <span className="px-1.5 py-0.5 rounded-full bg-[#EEF2F6] dark:bg-[#1B2230] text-[#102A43] dark:text-[#CBD5E1] text-[10px] font-bold tabular-nums">
               {test.questions.length}
@@ -1084,7 +1084,7 @@ export default function TestResultModal({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <Swords className="w-5 h-5 text-[#EA580C] shrink-0" />
+                      <Swords className="w-5 h-5 text-[#C24E0A] shrink-0" />
                       <h2 className="font-bold text-sm sm:text-[15px] text-[#102A43] dark:text-[#F8FAFC]">
                         {Number(finalScore) > Number(test.challengedBy.score || 0)
                           ? `You win! Beat ${test.challengedBy.challengerName} by ${(Number(finalScore) - Number(test.challengedBy.score || 0)).toFixed(2)} marks`
@@ -1336,7 +1336,7 @@ export default function TestResultModal({
                       onClick={handleShareChallenge}
                       className="min-h-[42px] px-3 rounded-xl bg-white dark:bg-[#1B2230] hover:bg-[#FFF3EC] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#2A3347] text-[#102A43] dark:text-[#F8FAFC] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
-                      <Swords className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
+                      <Swords className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" />
                       <span>1v1 WhatsApp</span>
                     </button>
                   </div>
@@ -1354,7 +1354,7 @@ export default function TestResultModal({
                       <Award className="w-6 h-6" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-amber-950/70 text-[#B45309] dark:text-[#FBBF24] text-[10px] font-black uppercase tracking-wider border border-amber-300/70">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF3C7] dark:bg-amber-950/70 text-[#B45309] dark:text-[#FBBF24] text-[10px] font-bold uppercase tracking-wider border border-amber-300/70">
                         {resolvedWinnerTier.badge}
                       </span>
                       <h2 className="mt-1 text-[15.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
@@ -1393,7 +1393,7 @@ export default function TestResultModal({
                   className="p-4 sm:p-5 rounded-2xl bg-[#FFF3EA] dark:bg-[#141822] border border-l-[6px] border-[#F0C9A8] border-l-[#EA580C] dark:border-[#EA580C]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="w-9 h-9 rounded-xl bg-[#EA580C]/15 text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#EA580C]/15 text-[#C24E0A] flex items-center justify-center shrink-0 mt-0.5">
                       <ShieldCheck className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <div className="space-y-0.5">
@@ -1431,7 +1431,7 @@ export default function TestResultModal({
                   className="rounded-2xl border border-[#EA580C]/40 bg-white dark:bg-[#141822] p-5 space-y-3"
                 >
                   <h2 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-                    <Target className="w-4 h-4 text-[#EA580C]" />
+                    <Target className="w-4 h-4 text-[#C24E0A]" />
                     <span>{isDiagnosticMock ? 'Diagnostic Breakdown' : 'Weak-Topic Improvement'}</span>
                   </h2>
                   {isDiagnosticMock ? (
@@ -1652,13 +1652,13 @@ export default function TestResultModal({
                 <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 space-y-3 flex flex-col justify-between shadow-xs">
                   <div className="space-y-3">
                     <h2 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-                      <Target className="w-4 h-4 text-[#EA580C]" />
+                      <Target className="w-4 h-4 text-[#C24E0A]" />
                       <span>Confidence &amp; What-If ROI</span>
                     </h2>
 
                     {!advanced.guessAnalysis.hasConfidenceData ? (
                       <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] leading-relaxed p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B]">
-                        Tip: In your next CBT test, mark <strong className="text-[#16A34A]">Sure</strong> or <strong className="text-[#EA580C]">Guess</strong> below options to unlock exact Blind Guess vs Sure ROI here.
+                        Tip: In your next CBT test, mark <strong className="text-[#16A34A]">Sure</strong> or <strong className="text-[#C24E0A]">Guess</strong> below options to unlock exact Blind Guess vs Sure ROI here.
                       </p>
                     ) : (
                       <>
@@ -1762,7 +1762,7 @@ export default function TestResultModal({
                         </div>
                         <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B]">
                           <div className="text-[10px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">Wasted Wrong/Skip</div>
-                          <div className="text-base font-extrabold text-[#EA580C] dark:text-[#FB923C] tabular-nums">
+                          <div className="text-base font-extrabold text-[#C24E0A] dark:text-[#FB923C] tabular-nums">
                             {formatShortSec(speedReport.wastedTimeSec)}
                           </div>
                         </div>
@@ -2283,8 +2283,8 @@ export default function TestResultModal({
                               aria-pressed={isBookmarked}
                               className={`w-8 h-8 rounded-full border flex items-center justify-center cursor-pointer transition-colors ${
                                 isBookmarked
-                                  ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/20 border-[#EA580C] text-[#EA580C]'
-                                  : 'bg-[#F5F8FC] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#EA580C]'
+                                  ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/20 border-[#EA580C] text-[#C24E0A]'
+                                  : 'bg-[#F5F8FC] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#C24E0A]'
                               }`}
                             >
                               <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
@@ -2308,7 +2308,7 @@ export default function TestResultModal({
                                 })
                               }
                               aria-label="Report question issue"
-                              className="w-8 h-8 rounded-full bg-[#F5F8FC] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#EA580C] flex items-center justify-center cursor-pointer"
+                              className="w-8 h-8 rounded-full bg-[#F5F8FC] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#C24E0A] flex items-center justify-center cursor-pointer"
                             >
                               <Flag className="w-3.5 h-3.5" />
                             </button>
@@ -2509,10 +2509,10 @@ export default function TestResultModal({
                     className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 w-11 sm:w-12 min-h-[128px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] cursor-pointer transition-all"
                   >
                     <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
-                    <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+                    <span className="text-[10px] font-bold tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
                       FILTER
                     </span>
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[11px] font-black tabular-nums leading-none">
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold tabular-nums leading-none">
                       {filteredQuestions.length ? `${safeReviewIdx + 1}/${filteredQuestions.length}` : '0'}
                     </span>
                   </button>
@@ -2538,7 +2538,7 @@ export default function TestResultModal({
                       className="lg:hidden absolute -left-11 top-1/2 -translate-y-1/2 w-11 h-24 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_20px_rgba(15,23,42,0.32)] flex flex-col items-center justify-center gap-1 cursor-pointer transition-all"
                     >
                       <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" />
-                      <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+                      <span className="text-[10px] font-bold tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
                         HIDE
                       </span>
                     </button>

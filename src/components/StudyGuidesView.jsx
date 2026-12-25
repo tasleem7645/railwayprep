@@ -90,7 +90,7 @@ export default function StudyGuidesView({
                 e.preventDefault();
                 handleOpenGuide(null);
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#C24E0A] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Exam &amp; Formula Study Guides</span>
@@ -107,7 +107,7 @@ export default function StudyGuidesView({
           {/* Option 1 Charcoal Guide Masthead Hero */}
           <header className={SEO_HERO}>
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
                 <FileText className="w-3.5 h-3.5" aria-hidden="true" />
                 {activeGuide.category}
               </span>
@@ -182,7 +182,7 @@ export default function StudyGuidesView({
                     <li key={sec.heading}>
                       <a
                         href={`#guide-section-${i + 1}`}
-                        className="flex items-start gap-2.5 px-2.5 py-1.5 rounded-xl text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C] hover:text-[#EA580C] transition-colors"
+                        className="flex items-start gap-2.5 px-2.5 py-1.5 rounded-xl text-[13.5px] font-semibold text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C] hover:text-[#C24E0A] transition-colors"
                       >
                         <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white text-[10.5px] font-extrabold shrink-0 mt-0.5">
                           {i + 1}
@@ -269,7 +269,7 @@ export default function StudyGuidesView({
 
                   {sec.callout && (
                     <div className="p-4 rounded-2xl bg-orange-50/80 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800/60 border-l-4 border-l-[#EA580C] text-[13.5px] text-[#7C2D12] dark:text-[#FDBA74] flex items-start gap-2.5">
-                      <Lightbulb className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C] shrink-0 mt-0.5" />
+                      <Lightbulb className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C] shrink-0 mt-0.5" />
                       <span className="leading-relaxed font-medium">{sec.callout}</span>
                     </div>
                   )}
@@ -282,7 +282,7 @@ export default function StudyGuidesView({
                   <h3 className="text-sm sm:text-base font-black text-[#111827] dark:text-[#F8FAFC]">
                     Verify Your RRB Answer Key Score, Normalized Marks &amp; Live Shift Rank
                   </h3>
-                  <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-[#15803D] dark:text-[#4ADE80] border border-emerald-200 dark:border-emerald-800/60">
+                  <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-[#15803D] dark:text-[#4ADE80] border border-emerald-200 dark:border-emerald-800/60">
                     Zero Ads • 100% Private
                   </span>
                 </div>
@@ -306,7 +306,7 @@ export default function StudyGuidesView({
                         onNavigateTab?.(item.route, '');
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] hover:border-[#EA580C] text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] transition-colors"
+                      className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#DFE3E8] dark:border-[#2A3244] hover:border-[#EA580C] text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#C24E0A] transition-colors"
                     >
                       {item.label} →
                     </a>
@@ -332,7 +332,7 @@ export default function StudyGuidesView({
                     >
                       <div>
                         <Chip tone={categoryTone(rel.category)}>{rel.category}</Chip>
-                        <div className="text-xs sm:text-sm font-bold text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#EA580C] mt-2 line-clamp-2">
+                        <div className="text-xs sm:text-sm font-bold text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#C24E0A] mt-2 line-clamp-2">
                           {rel.title}
                         </div>
                       </div>
@@ -355,7 +355,7 @@ export default function StudyGuidesView({
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-7">
         <header className={SEO_HERO}>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider mb-3">
             <FileText className="w-3.5 h-3.5" />
             <span>Verified Railway Study Guides &amp; Formula Compendium</span>
           </div>
@@ -428,7 +428,7 @@ export default function StudyGuidesView({
                     <Clock className="w-3 h-3" /> {g.readTime}
                   </span>
                 </div>
-                <h2 className="text-base font-black text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#EA580C] leading-snug">
+                <h2 className="text-base font-black text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#C24E0A] leading-snug">
                   {g.title}
                 </h2>
                 <p className="text-[13px] text-[#475569] dark:text-[#94A3B8] leading-relaxed line-clamp-3">

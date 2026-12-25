@@ -978,19 +978,19 @@ export default function CBTMockTestModal({
 
             <div className="space-y-3.5 text-xs sm:text-sm text-[#1C2733] dark:text-[#E2E8F0] leading-relaxed font-normal">
               <div className="flex items-start gap-2.5">
-                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                 <span>The test contains <strong>{totalQuestions} total questions</strong>.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                 <span>Each question has <strong>4 options</strong> out of which only one is correct.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                 <span>You have to finish the test in <strong>{test.durationMinutes} minutes</strong>.</span>
               </div>
               <div className="flex items-start gap-2.5">
-                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                 <span>
                   {isChsl2 ? (
                     <>SSC CHSL Tier-II marking: <strong className="text-[#16A34A] dark:text-[#4ADE80]">+3</strong> for correct and <strong className="text-[#DC2626] dark:text-[#F87171]">-1</strong> for each wrong answer. Merit is <strong>360</strong> (Section-I Maths + Reasoning 180 + Section-II English + General Awareness 180); Computer Knowledge and Typing/Skill are <strong>qualifying only</strong> and every section must be qualified separately (UR 30%, OBC/EWS 25%, others 20%). The English section is in English only, like the real exam; other sections can be switched between Hindi and English.{sectionTimers ? <> <strong>Sectional timer:</strong> Maths 30, Reasoning 30, English 40, General Awareness 20, Computer 15 minutes — each section locks when its time ends and unused time does not carry forward.</> : null}</>
@@ -1016,7 +1016,7 @@ export default function CBTMockTestModal({
               </div>
               {isSectionalTest && !(isChsl2 || isChsl || isCgl || isSelectionPost || isStenographer) && (
                 <div className="flex items-start gap-2.5 rounded-xl border border-[#F5C6A8] dark:border-[#EA580C]/40 bg-[#FFF7ED] dark:bg-[#231912] px-3 py-2.5">
-                  <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                  <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                   <span>
                     <strong>Sectional timer:</strong> each section has its own time —{' '}
                     {sectionRanges.map((r) => `${r.section} ${r.minutes} mins`).join(', ')}.
@@ -1026,17 +1026,17 @@ export default function CBTMockTestModal({
                 </div>
               )}
               <div className="flex items-start gap-2.5">
-                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                 <span>There is no negative marking for the questions that you have not attempted.</span>
               </div>
               {hasPartDChoice && (
                 <div className="flex items-start gap-2.5">
-                  <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                  <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                   <span><strong>Part-D choice:</strong> English and Hindi are different question sets in SSC GD. Choose one below — it stays locked for this attempt, like the real exam. Parts A–C can still be switched between English and Hindi.</span>
                 </div>
               )}
               <div className="flex items-start gap-2.5 pt-2 border-t border-[#E1E9F1] dark:border-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] text-[11px] sm:text-xs">
-                <span className="text-[#EA580C] text-lg leading-none shrink-0">•</span>
+                <span className="text-[#C24E0A] text-lg leading-none shrink-0">•</span>
                 <span>
                   I have read all the instructions carefully and have understood them. I agree not to cheat or use unfair means in this examination. I understand that using unfair means of any sort for my own or someone else's advantage will lead to my immediate disqualification. The decision of RailwayPrep will be final in these matters and cannot be appealed.
                 </span>
@@ -1286,7 +1286,7 @@ export default function CBTMockTestModal({
           )}
           <button
             onClick={() => setShowQuestionPaper(true)}
-            className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#EA580C] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
+            className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#C24E0A] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
           >
             <FileText className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Paper</span>
@@ -1294,7 +1294,7 @@ export default function CBTMockTestModal({
           <span className="text-[#CBD5E1] dark:text-[#334155] hidden md:inline">•</span>
           <button
             onClick={() => setShowInstructions(true)}
-            className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#EA580C] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
+            className="text-[#102A43] dark:text-[#E2E8F0] font-semibold hover:text-[#C24E0A] dark:hover:text-[#FB923C] flex items-center gap-1 cursor-pointer min-h-[38px] px-1"
           >
             <Info className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Instructions</span>
@@ -1353,7 +1353,7 @@ export default function CBTMockTestModal({
                     onClick={() => handleGlobalLangToggle(globalLang === 'hi' ? 'en' : 'hi')}
                     className="h-9 px-3 rounded-full bg-white dark:bg-[#141822] border border-[#D7E2EE] dark:border-[#252B3B] hover:border-[#EA580C] focus-visible:border-[#EA580C] text-xs font-bold cursor-pointer outline-none transition-colors text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <Globe className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                    <Globe className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                     {currentQ.partDVariant
                       ? (currentQLang === 'hi' ? 'हिन्दी' : 'English')
                       : (globalLang === 'hi' ? 'English' : 'हिन्दी')}
@@ -1364,7 +1364,7 @@ export default function CBTMockTestModal({
                     aria-label="Report this question"
                     title="Report question"
                     onClick={() => showReportToast('This question has been marked for reporting and verification.')}
-                    className="w-9 h-9 rounded-full hover:bg-[#FFF3EC] dark:hover:bg-[#EA580C]/15 hover:text-[#EA580C] transition-colors flex items-center justify-center cursor-pointer"
+                    className="w-9 h-9 rounded-full hover:bg-[#FFF3EC] dark:hover:bg-[#EA580C]/15 hover:text-[#C24E0A] transition-colors flex items-center justify-center cursor-pointer"
                   >
                     <AlertTriangle className="w-[17px] h-[17px]" />
                   </button>
@@ -1388,8 +1388,8 @@ export default function CBTMockTestModal({
                     }}
                     className={`w-9 h-9 rounded-full transition-colors flex items-center justify-center cursor-pointer ${
                       reviewStatus[currentQ.id]
-                        ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#EA580C]'
-                        : 'hover:bg-[#EEF4FB] dark:hover:bg-[#1B2230] hover:text-[#EA580C]'
+                        ? 'bg-[#FFF3EC] dark:bg-[#EA580C]/20 text-[#C24E0A]'
+                        : 'hover:bg-[#EEF4FB] dark:hover:bg-[#1B2230] hover:text-[#C24E0A]'
                     }`}
                   >
                     <Bookmark className={`w-[18px] h-[18px] ${reviewStatus[currentQ.id] ? 'fill-current' : ''}`} />
@@ -1477,7 +1477,7 @@ export default function CBTMockTestModal({
               {showSwipeHint && (
                 <div className="mt-3 sticky bottom-2 z-10 flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-[#EEF4FB] dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#252B3B] shadow-[0_6px_18px_rgba(16,42,67,0.14)] text-xs text-[#102A43] dark:text-[#E2E8F0]">
                   <span>Swipe left or right to move between questions.</span>
-                  <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#EA580C] dark:text-[#FB923C] hover:underline cursor-pointer shrink-0 min-h-[40px] px-3 rounded-full bg-white dark:bg-[#141822] border border-[#F5C6A8] dark:border-[#EA580C]/40">
+                  <button type="button" onClick={dismissSwipeHint} className="font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline cursor-pointer shrink-0 min-h-[40px] px-3 rounded-full bg-white dark:bg-[#141822] border border-[#F5C6A8] dark:border-[#EA580C]/40">
                     Got it
                   </button>
                 </div>
@@ -1621,7 +1621,7 @@ export default function CBTMockTestModal({
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[11px]">Time remaining</div>
-                <div className="text-[#EA580C] dark:text-[#FB923C] font-bold font-mono mt-0.5">{formatOverallTime(timeLeft)}</div>
+                <div className="text-[#C24E0A] dark:text-[#FB923C] font-bold font-mono mt-0.5">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
 
@@ -1652,7 +1652,7 @@ export default function CBTMockTestModal({
       {showSectionSubmit && currentSectionStats && (
         <div className="fixed inset-0 z-[80] bg-[#0B0E14]/70 backdrop-blur-[2px] flex items-center justify-center p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:p-4 overflow-y-auto overscroll-contain">
           <div role="alertdialog" aria-modal="true" aria-labelledby="section-submit-title" className="bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-5 my-auto">
-            <div className="w-12 h-12 rounded-full bg-[#FFF1E6] dark:bg-[#2A1D12] text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center mx-auto mb-3">
+            <div className="w-12 h-12 rounded-full bg-[#FFF1E6] dark:bg-[#2A1D12] text-[#C24E0A] dark:text-[#FB923C] flex items-center justify-center mx-auto mb-3">
               <AlertTriangle className="w-6 h-6" />
             </div>
             <h3 id="section-submit-title" className="text-lg font-bold text-center text-[#102A43] dark:text-[#F8FAFC]">Submit this section?</h3>
@@ -1675,7 +1675,7 @@ export default function CBTMockTestModal({
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Time left in section</div>
-                <div className="text-[#EA580C] dark:text-[#FB923C] font-bold mt-0.5 font-mono tabular-nums">{formatOverallTime(timeLeft)}</div>
+                <div className="text-[#C24E0A] dark:text-[#FB923C] font-bold mt-0.5 font-mono tabular-nums">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
 
@@ -1736,7 +1736,7 @@ export default function CBTMockTestModal({
               </div>
               <div>
                 <div className="text-[#5B6B7C] dark:text-[#94A3B8] text-[10px]">Time Left</div>
-                <div className="text-[#EA580C] dark:text-[#FB923C] font-bold mt-0.5 font-mono">{formatOverallTime(timeLeft)}</div>
+                <div className="text-[#C24E0A] dark:text-[#FB923C] font-bold mt-0.5 font-mono">{formatOverallTime(timeLeft)}</div>
               </div>
             </div>
 
@@ -1795,7 +1795,7 @@ export default function CBTMockTestModal({
             <div className="p-4 border-b border-[#E1E9F1] dark:border-[#252B3B] flex items-center justify-between">
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-2 min-w-0 break-words">
-                  <FileText className="w-4 h-4 text-[#EA580C]" />
+                  <FileText className="w-4 h-4 text-[#C24E0A]" />
                   <span>Question Paper View • {test.title}</span>
                 </h3>
                 <p className="text-[11px] text-[#5B6B7C] dark:text-[#94A3B8]">{isSectionalTest ? `Current section only: ${sectionRanges[sectionIdx].section} (${sectionRanges[sectionIdx].end - sectionRanges[sectionIdx].start + 1} Questions). Submitted sections stay locked.` : `Total ${questions.length} Questions`}</p>
@@ -1825,7 +1825,7 @@ export default function CBTMockTestModal({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#1C2733] dark:text-[#CBD5E1] pl-2">
                     {getOptionsList(q, q.partDVariant || globalLang).map((opt, oIdx) => (
                       <div key={oIdx} className="flex items-start gap-1">
-                        <span className="font-bold text-[#EA580C] dark:text-[#FB923C] shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
+                        <span className="font-bold text-[#C24E0A] dark:text-[#FB923C] shrink-0">{String.fromCharCode(65 + oIdx)}.</span>
                         <OptionContentRenderer value={opt} />
                       </div>
                     ))}
@@ -1855,7 +1855,7 @@ export default function CBTMockTestModal({
           <div className="max-w-xl w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain bg-white dark:bg-[#141822] border border-[#E1E9F1] dark:border-[#252B3B] rounded-[20px] shadow-[0_16px_48px_rgba(16,42,67,0.18)] p-5 space-y-4 my-auto">
             <div className="flex items-center justify-between border-b border-[#E1E9F1] dark:border-[#252B3B] pb-3">
               <h3 className="text-base font-bold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-2">
-                <Info className="w-4 h-4 text-[#EA580C]" />
+                <Info className="w-4 h-4 text-[#C24E0A]" />
                 <span>Test Instructions &amp; Rules</span>
               </h3>
               <button

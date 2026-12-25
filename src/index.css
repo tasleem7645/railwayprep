@@ -12,20 +12,29 @@
   --rp-navy-deep: #0d2238;
   --rp-orange: #ea580c;
   --rp-orange-hover: #c24e0a;
+  --rp-cta: #c24e0a;
+  --rp-cta-hover: #9a3412;
   --rp-orange-soft: #fff3ec;
   --rp-link: #1d6fb8;
-  --rp-green: #16a34a;
-  --rp-canvas: #ffffff;
+  --rp-green: #15803d;
+  --rp-canvas: #f5f8fc;
   --rp-surface: #ffffff;
-  --rp-surface-elevated: #f7f9fb;
+  --rp-surface-elevated: #f8fafc;
   --rp-border: #dfe3e8;
+  --rp-border-strong: #c3ccd4;
   --rp-border-highlight: rgba(16, 42, 67, 0.04);
   --rp-text: #1c2733;
   --rp-text-muted: #5b6570;
   --rp-accent: #c24e0a;
-  --rp-accent-strong: #b34a08;
+  --rp-accent-strong: #9a3412;
   --rp-amber: #c24e0a;
-  --rp-card-shadow: 0 1px 3px rgba(16, 42, 67, 0.07), 0 4px 14px rgba(16, 42, 67, 0.04);
+  --rp-radius-card: 16px;
+  --rp-radius-control: 12px;
+  --rp-radius-chip: 8px;
+  --rp-shadow-xs: 0 1px 2px rgba(16, 42, 67, 0.05);
+  --rp-shadow-sm: 0 1px 3px rgba(16, 42, 67, 0.07), 0 4px 14px rgba(16, 42, 67, 0.04);
+  --rp-shadow-md: 0 4px 12px rgba(16, 42, 67, 0.08), 0 12px 28px rgba(16, 42, 67, 0.06);
+  --rp-card-shadow: var(--rp-shadow-sm);
   --rp-scrollbar-track: #f1f4f7;
   --rp-scrollbar-thumb: #c3ccd4;
 }
@@ -207,10 +216,29 @@
     font-size-adjust: from-font;
     letter-spacing: -0.018em;
     line-height: 1.24;
+    text-wrap: balance;
   }
   h1 {
     letter-spacing: -0.024em;
     line-height: 1.15;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Harmonize legacy warm stone canvas (#FAF9F6) onto the single cool Flagship
+   Paper Light canvas (#F5F8FC) in Light Mode so every page feels unified. */
+:root:not(.dark) [class~="bg-[#FAF9F6]"],
+:root:not(.dark) [class~="bg-[#faf9f6]"] {
+  background-color: var(--rp-canvas);
+}
+
+/* Accessible focus rings in Windows High Contrast / Forced Colors Mode */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    box-shadow: none;
   }
 }
 

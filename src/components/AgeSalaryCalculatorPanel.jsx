@@ -72,7 +72,7 @@ export default function AgeSalaryCalculatorPanel() {
           }}
           className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black flex items-center gap-2 cursor-pointer transition-all ${
             subMode === 'age'
-              ? 'bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 shadow-lg'
+              ? 'bg-gradient-to-r from-sky-500 to-emerald-500 text-slate-950 shadow-lg'
               : 'bg-slate-900 border border-slate-800 text-slate-300 hover:text-white'
           }`}
         >
@@ -103,7 +103,7 @@ export default function AgeSalaryCalculatorPanel() {
           <div className="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl space-y-5">
             <div>
               <h2 className="text-lg font-black text-white flex items-center gap-2">
-                <Cake className="w-5 h-5 text-teal-400" />
+                <Cake className="w-5 h-5 text-sky-400" />
                 <span>Check Age Eligibility from Date of Birth</span>
               </h2>
               <p className="text-xs text-slate-400 mt-1">
@@ -121,7 +121,7 @@ export default function AgeSalaryCalculatorPanel() {
                     setDob(e.target.value);
                     trackEvent('age_salary_calculated', { mode: 'age', category: categoryId });
                   }}
-                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-bold text-white focus:border-teal-400 focus:outline-none"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none"
                 />
               </div>
 
@@ -131,7 +131,7 @@ export default function AgeSalaryCalculatorPanel() {
                   type="date"
                   value={refDate}
                   onChange={(e) => setRefDate(e.target.value)}
-                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-bold text-white focus:border-teal-400 focus:outline-none"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none"
                 />
                 <div className="flex gap-2 mt-2">
                   {['2026-01-01', '2026-07-01', '2027-01-01'].map((dt) => (
@@ -140,7 +140,7 @@ export default function AgeSalaryCalculatorPanel() {
                       type="button"
                       onClick={() => setRefDate(dt)}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer border ${
-                        refDate === dt ? 'bg-teal-500/20 border-teal-400 text-teal-300' : 'bg-slate-950 border-slate-800 text-slate-400'
+                        refDate === dt ? 'bg-sky-500/20 border-sky-400 text-sky-300' : 'bg-slate-950 border-slate-800 text-slate-400'
                       }`}
                     >
                       {dt}
@@ -154,7 +154,7 @@ export default function AgeSalaryCalculatorPanel() {
                 <select
                   value={categoryId}
                   onChange={(e) => setCategoryId(e.target.value)}
-                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-bold text-white focus:border-teal-400 focus:outline-none"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm font-bold text-white focus:border-sky-400 focus:outline-none"
                 >
                   {AGE_RELAXATION_CATEGORIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -166,9 +166,9 @@ export default function AgeSalaryCalculatorPanel() {
             </div>
 
             {ageResult && (
-              <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/35 text-center">
+              <div className="p-4 rounded-2xl bg-slate-950/90 border border-sky-500/35 text-center">
                 <div className="text-[11px] font-bold text-slate-400 uppercase">Age as on {refDate}</div>
-                <div className="text-2xl font-black text-teal-300 mt-1">
+                <div className="text-2xl font-black text-sky-300 mt-1">
                   {ageResult.age.years} Yrs • {ageResult.age.months} Mos • {ageResult.age.days} Days
                 </div>
                 <div className="text-[11px] text-emerald-400 mt-1 font-semibold">
@@ -196,15 +196,15 @@ export default function AgeSalaryCalculatorPanel() {
                       </div>
                     </div>
                     {r.status === 'eligible' ? (
-                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-black inline-flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold inline-flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Eligible
                       </span>
                     ) : r.status === 'underage' ? (
-                      <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-black inline-flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" /> Wait until {r.minAge} yrs
                       </span>
                     ) : (
-                      <span className="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-black inline-flex items-center gap-1">
+                      <span className="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold inline-flex items-center gap-1">
                         <XCircle className="w-3.5 h-3.5" /> Over Age
                       </span>
                     )}
@@ -294,8 +294,8 @@ export default function AgeSalaryCalculatorPanel() {
               </div>
 
               {salaryResult.preset.supportsRunning && (
-                <div className="p-4 rounded-2xl bg-slate-950/90 border border-teal-500/30 space-y-3">
-                  <div className="flex justify-between font-bold text-teal-300">
+                <div className="p-4 rounded-2xl bg-slate-950/90 border border-sky-500/30 space-y-3">
+                  <div className="flex justify-between font-bold text-sky-300">
                     <span>Monthly Running Kilometres (ALP / Goods Guard)</span>
                     <span>{monthlyKm} km</span>
                   </div>
@@ -356,8 +356,8 @@ export default function AgeSalaryCalculatorPanel() {
               </div>
               {salaryResult.runningAllowance > 0 && (
                 <div className="flex justify-between">
-                  <span className="text-teal-300 font-semibold">Kilometre Running Allowance</span>
-                  <span className="font-bold text-teal-300">+ ₹{salaryResult.runningAllowance.toLocaleString('en-IN')}</span>
+                  <span className="text-sky-300 font-semibold">Kilometre Running Allowance</span>
+                  <span className="font-bold text-sky-300">+ ₹{salaryResult.runningAllowance.toLocaleString('en-IN')}</span>
                 </div>
               )}
               <div className="flex justify-between pt-2 border-t border-slate-800/80">
@@ -369,7 +369,7 @@ export default function AgeSalaryCalculatorPanel() {
             <button
               type="button"
               onClick={handleShareSalary}
-              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <Share2 className="w-4 h-4" />
               <span>Share Salary Estimate on WhatsApp</span>

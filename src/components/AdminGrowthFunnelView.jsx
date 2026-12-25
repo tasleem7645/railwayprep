@@ -70,7 +70,7 @@ export default function AdminGrowthFunnelView({
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {[
           {
-            label: 'Signups (24h / 7d)', labelCls: 'text-[#EA580C]',
+            label: 'Signups (24h / 7d)', labelCls: 'text-[#C24E0A]',
             value: <>{f.signups_24h ?? 0} <span className="text-sm font-bold text-[#5B6570]">/ {f.signups_7d ?? 0}</span></>,
             sub: 'Tap to view new students',
             onClick: () => drill('growth_signups', 'New Signups (Last 7 Days)', 7),
@@ -101,7 +101,7 @@ export default function AdminGrowthFunnelView({
             title={`View ${c.label}`}
             className={cardCls + ' text-left w-full min-w-0 cursor-pointer hover:border-[#EA580C] hover:shadow-md active:scale-[0.99] transition-all'}
           >
-            <span className={`flex items-center justify-between gap-1 text-[11px] font-black uppercase ${c.labelCls}`}>
+            <span className={`flex items-center justify-between gap-1 text-[11px] font-bold uppercase ${c.labelCls}`}>
               <span className="truncate">{c.label}</span>
               <ChevronRight className="w-4 h-4 shrink-0 opacity-70" aria-hidden="true" />
             </span>
@@ -114,26 +114,26 @@ export default function AdminGrowthFunnelView({
       {f.otp_verified_7d != null && (
         <div className={cardCls + ' space-y-2'}>
           <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <UserCheck className="w-4 h-4 text-[#EA580C]" />Signup → OTP Verify
+            <UserCheck className="w-4 h-4 text-[#C24E0A]" />Signup → OTP Verify
           </h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center">
             <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Last 24 hours</p>
+              <p className="text-[11px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8]">Last 24 hours</p>
               <p className="mt-1 text-lg font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.otp_verified_24h ?? 0} verified</p>
               <p className="text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]">⏳ {f.otp_pending_24h ?? 0} pending OTP</p>
             </div>
             <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Last 7 days</p>
+              <p className="text-[11px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8]">Last 7 days</p>
               <p className="mt-1 text-lg font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.otp_verified_7d ?? 0} verified</p>
               <p className="text-[11px] font-bold text-[#B45309] dark:text-[#FBBF24]">⏳ {f.otp_pending_7d ?? 0} pending OTP</p>
             </div>
             <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Pending OTP (total)</p>
+              <p className="text-[11px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8]">Pending OTP (total)</p>
               <p className="mt-1 text-lg font-black text-[#B45309] dark:text-[#FBBF24]">{f.otp_pending_total ?? 0}</p>
               <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">Stopped at OTP step</p>
             </div>
             <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-3">
-              <p className="text-[11px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Reminders sent</p>
+              <p className="text-[11px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8]">Reminders sent</p>
               <p className="mt-1 text-lg font-black text-[#1C2733] dark:text-[#F8FAFC]">{f.otp_reminders_sent ?? 0}</p>
               <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">One email after ~24h</p>
             </div>
@@ -144,7 +144,7 @@ export default function AdminGrowthFunnelView({
       <div className={cardCls + ' space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <TrendingUp className="w-4 h-4 text-[#EA580C]" />Signup-to-Paid Conversion Funnel
+            <TrendingUp className="w-4 h-4 text-[#C24E0A]" />Signup-to-Paid Conversion Funnel
           </h2>
           <button type="button" className={ghostCls + ' !min-h-[34px] !py-1 !px-3 !text-xs'} onClick={load} disabled={loading}>
             <RefreshCw className={`inline w-3.5 h-3.5 mr-1 ${loading ? 'animate-spin' : ''}`} />Refresh Funnel
@@ -162,7 +162,7 @@ export default function AdminGrowthFunnelView({
                 className="block w-full text-left rounded-xl px-2 py-1.5 -mx-2 cursor-pointer hover:bg-[#FFF4EC] dark:hover:bg-[#1E1712] active:scale-[0.995] transition-all"
               >
                 <span className="flex justify-between gap-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] mb-1">
-                  <span className="inline-flex items-center gap-1 min-w-0"><span className="truncate">{label}</span><ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" /></span>
+                  <span className="inline-flex items-center gap-1 min-w-0"><span className="truncate">{label}</span><ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#C24E0A]" aria-hidden="true" /></span>
                   <span className="tabular-nums shrink-0">{val} ({pct}%)</span>
                 </span>
                 <span className="block h-2.5 rounded-full bg-[#EEF2F6] dark:bg-[#1C2230]">
@@ -177,7 +177,7 @@ export default function AdminGrowthFunnelView({
       <div className="grid lg:grid-cols-2 gap-4 items-start">
         <div className={cardCls + ' space-y-2.5'}>
           <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <Crown className="w-4 h-4 text-[#EA580C]" />Top Referrers Leaderboard
+            <Crown className="w-4 h-4 text-[#C24E0A]" />Top Referrers Leaderboard
           </h3>
           {topRefs.map((u) => (
             <button
@@ -188,11 +188,11 @@ export default function AdminGrowthFunnelView({
               className="w-full text-left rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 text-xs flex flex-wrap justify-between gap-2 cursor-pointer hover:border-[#EA580C] hover:bg-[#FFF4EC] dark:hover:bg-[#1E1712] active:scale-[0.995] transition-all"
             >
               <span className="min-w-0">
-                <span className="block font-bold text-[#1C2733] dark:text-[#F8FAFC] truncate">{u.full_name || 'Student'} • <span className="text-[#EA580C]">{u.referral_count} invites</span></span>
+                <span className="block font-bold text-[#1C2733] dark:text-[#F8FAFC] truncate">{u.full_name || 'Student'} • <span className="text-[#C24E0A]">{u.referral_count} invites</span></span>
                 <span className="block text-[#5B6570] dark:text-[#94A3B8] truncate">{u.email} • Wallet ₹{u.wallet_balance_inr ?? 0}</span>
               </span>
               <span className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1 font-bold inline-flex items-center gap-1 self-start">
-                <Users className="w-3 h-3" aria-hidden="true" />360°<ChevronRight className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                <Users className="w-3 h-3" aria-hidden="true" />360°<ChevronRight className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
               </span>
             </button>
           ))}
@@ -200,7 +200,7 @@ export default function AdminGrowthFunnelView({
             <button type="button" onClick={() => drill('growth_ref_signups', 'Signed Up Via Invite')}
               className="block w-full text-left text-xs text-[#5B6570] dark:text-[#94A3B8] rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#FFF4EC] dark:hover:bg-[#1E1712] transition-colors">
               No referral invites recorded yet.
-              <span className="font-bold text-[#EA580C]"> View invite signups →</span>
+              <span className="font-bold text-[#C24E0A]"> View invite signups →</span>
             </button>
           )}
         </div>
@@ -237,7 +237,7 @@ export default function AdminGrowthFunnelView({
                 title="Open 360 profile"
                 className="min-w-0 text-left cursor-pointer rounded-lg px-1 -mx-1 hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
               >
-                <span className="block font-bold text-[#EA580C]">Speed Anomaly: {a.accuracy}% in {a.time_taken_seconds}s<ChevronRight className="inline w-3.5 h-3.5 ml-1" aria-hidden="true" /></span>
+                <span className="block font-bold text-[#C24E0A]">Speed Anomaly: {a.accuracy}% in {a.time_taken_seconds}s<ChevronRight className="inline w-3.5 h-3.5 ml-1" aria-hidden="true" /></span>
                 <span className="block text-[#1C2733] dark:text-[#F8FAFC] font-semibold break-words">{a.full_name || a.email} • {a.test_title || a.test_id}</span>
                 <span className="block text-[#5B6570] dark:text-[#94A3B8]">{formatIstDateTime(a.created_at)}</span>
               </button>

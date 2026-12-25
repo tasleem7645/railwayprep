@@ -102,7 +102,7 @@ export default function GlobalLiveContestBar({
           onClick={handleOpen}
           className="flex-1 min-w-0 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-left cursor-pointer group"
         >
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-black uppercase tracking-wider shrink-0 shadow-xs">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold uppercase tracking-wider shrink-0 shadow-xs">
             <span aria-hidden="true">🔥</span>
             {state === 'live' ? 'HOT · LIVE CONTEST' : state === 'closed' ? '9 PM REVEAL OUT' : 'HOT CONTEST TODAY'}
           </span>

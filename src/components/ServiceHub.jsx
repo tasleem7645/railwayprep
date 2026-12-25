@@ -28,7 +28,7 @@ export function ServiceHub({ title = 'All Services', subtitle, groups = [], aria
           </span>
           {t.badge ? (
             <span
-              className={`shrink-0 rounded-full text-[10px] font-black uppercase tracking-wide px-1.5 py-0.5 ${
+              className={`shrink-0 rounded-full text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 ${
                 t.urgency === 'critical'
                   ? 'bg-[#B42318] text-white animate-pulse'
                   : t.urgency === 'urgent'
@@ -91,7 +91,7 @@ export function ServiceHub({ title = 'All Services', subtitle, groups = [], aria
       </div>
       {groups.map((g) => (
         <div key={g.label} className="space-y-2.5">
-          <h4 className={`text-[11px] font-black uppercase tracking-wider ${g.color || 'text-[#EA580C] dark:text-[#FB923C]'}`}>
+          <h4 className={`text-[11px] font-bold uppercase tracking-wider ${g.color || 'text-[#C24E0A] dark:text-[#FB923C]'}`}>
             {g.label}
           </h4>
           {g.desc ? (
@@ -114,7 +114,7 @@ export function ServiceBackBar({ title, onBack, backLabel = 'All Services' }) {
         onClick={onBack}
         className="min-h-[42px] shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 px-4 py-2 text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC] shadow-xs cursor-pointer transition-colors"
       >
-        <ArrowLeft className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> {backLabel}
+        <ArrowLeft className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> {backLabel}
       </button>
       {title ? (
         <h3 className="font-display text-lg sm:text-xl font-extrabold text-[#102A43] dark:text-[#F8FAFC] truncate">

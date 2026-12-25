@@ -98,7 +98,7 @@ export default function LiveTestCard({
 
   const stateBadge =
     state === 'live' ? (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wider">
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-bold uppercase tracking-wider">
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]" />
@@ -106,11 +106,11 @@ export default function LiveTestCard({
         Live Now
       </span>
     ) : state === 'upcoming' ? (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#181B22] dark:bg-[#252B3B] text-white text-[10px] font-black uppercase tracking-wider">
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#181B22] dark:bg-[#252B3B] text-white text-[10px] font-bold uppercase tracking-wider">
         <Clock className="w-3 h-3" /> Upcoming
       </span>
     ) : (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1F5F9] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] text-[#5B6570] dark:text-[#94A3B8] text-[10px] font-black uppercase tracking-wider">
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F1F5F9] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] text-[#5B6570] dark:text-[#94A3B8] text-[10px] font-bold uppercase tracking-wider">
         Closed
       </span>
     );
@@ -126,7 +126,7 @@ export default function LiveTestCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {stateBadge}
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
             {slot.label}
           </span>
           <span className="text-[11px] font-bold text-[#15803D] dark:text-[#4ADE80] bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 px-2.5 py-0.5 rounded-full">
@@ -189,7 +189,7 @@ export default function LiveTestCard({
         </span>
         {state !== 'closed' && (
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] tabular-nums">
-            <Clock className="w-3.5 h-3.5 text-[#EA580C] dark:text-[#FB923C]" aria-hidden="true" />
+            <Clock className="w-3.5 h-3.5 text-[#C24E0A] dark:text-[#FB923C]" aria-hidden="true" />
             <strong className="text-[#111827] dark:text-[#F8FAFC] text-[13px]">{formatCountdown(countdownMs)}</strong>
             <span className="text-[#64748B] dark:text-[#94A3B8] text-[11.5px]">{state === 'live' ? 'remaining' : 'to start'}</span>
           </span>
@@ -207,7 +207,7 @@ export default function LiveTestCard({
           </span>
         )}
         {localAttempt && state === 'live' && (
-          <span className="inline-flex items-center gap-1.5 font-bold text-[#EA580C] dark:text-[#FB923C]">
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#C24E0A] dark:text-[#FB923C]">
             <Lock className="w-3.5 h-3.5" aria-hidden="true" />
             Attempt Sealed · Scorecard &amp; Paper unlock at 9:00 PM IST
           </span>
@@ -238,7 +238,7 @@ export default function LiveTestCard({
               <ShieldCheck className="w-4 h-4 text-[#16A34A]" aria-hidden="true" />
               Submitted cleanly · Ranks, Solutions &amp; 9 PM Mystery Gift unlock at 9:00 PM IST
             </span>
-            <span className="font-black text-[#EA580C] tabular-nums">
+            <span className="font-black text-[#C24E0A] tabular-nums">
               {formatCountdown(countdownMs)} left
             </span>
           </div>
@@ -352,7 +352,7 @@ export default function LiveTestCard({
                       <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold uppercase shrink-0">You</span>
                     )}
                   </span>
-                  <strong className={`tabular-nums shrink-0 ${Number(t.rank) === 1 ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'}`}>
+                  <strong className={`tabular-nums shrink-0 ${Number(t.rank) === 1 ? 'text-[#C24E0A] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'}`}>
                     {t.score}/{t.total_marks}
                   </strong>
                 </li>

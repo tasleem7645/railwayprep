@@ -311,15 +311,15 @@ export default function PhotoDoubtSolverPanel({
   };
 
   return (
-    <div className="rp-tool-a rounded-3xl bg-slate-900/75 border border-indigo-500/30 p-4 sm:p-8 shadow-2xl space-y-6">
+    <div className="rp-tool-a rounded-3xl bg-slate-900/75 border border-sky-500/30 p-4 sm:p-8 shadow-2xl space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 text-[10px] font-black uppercase mb-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-[10px] font-bold uppercase mb-1.5">
             <Sparkles className="w-3 h-3 text-amber-300" />
             <span>Multimodal AI Camera Tutor • Auto-Zoom &amp; Python Verified</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-            <Camera className="w-6 h-6 text-teal-400" />
+            <Camera className="w-6 h-6 text-sky-400" />
             <span>AI Photo / Book Screenshot Doubt Solver</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -330,7 +330,7 @@ export default function PhotoDoubtSolverPanel({
         <button
           type="button"
           onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-          className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-black text-teal-300 inline-flex items-center gap-1.5 cursor-pointer self-start"
+          className="px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-sky-300 inline-flex items-center gap-1.5 cursor-pointer self-start"
         >
           <Globe className="w-3.5 h-3.5" />
           <span>{lang === 'hi' ? 'Hindi' : 'English'}</span>
@@ -339,7 +339,7 @@ export default function PhotoDoubtSolverPanel({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 space-y-4">
-          <label className="block p-5 rounded-2xl border-2 border-dashed border-indigo-400/40 hover:border-teal-400/70 bg-slate-950/70 text-center cursor-pointer transition-all">
+          <label className="block p-5 rounded-2xl border-2 border-dashed border-sky-400/40 hover:border-sky-400/70 bg-slate-950/70 text-center cursor-pointer transition-all">
             <input
               type="file"
               accept="image/*"
@@ -354,14 +354,14 @@ export default function PhotoDoubtSolverPanel({
                   alt="Uploaded doubt preview"
                   className="max-h-60 max-w-full w-auto mx-auto rounded-xl border border-slate-700 object-contain"
                 />
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-teal-300">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold text-sky-300">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Change Photo</span>
                 </span>
               </div>
             ) : (
               <div className="space-y-2 py-4">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/35 text-indigo-300 flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-300 flex items-center justify-center mx-auto">
                   <Camera className="w-6 h-6" />
                 </div>
                 <div className="text-sm font-black text-white">Tap to Take Photo or Upload Screenshot</div>
@@ -380,7 +380,7 @@ export default function PhotoDoubtSolverPanel({
                   onClick={handleRotate}
                   className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCw className="w-3.5 h-3.5 text-teal-300" />
+                  <RotateCw className="w-3.5 h-3.5 text-sky-300" />
                   <span>Rotate 90°</span>
                 </button>
                 <button
@@ -388,7 +388,7 @@ export default function PhotoDoubtSolverPanel({
                   onClick={() => setCropMode((c) => !c)}
                   className={`px-3 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                     cropMode
-                      ? 'bg-indigo-500/25 border-indigo-400 text-indigo-200'
+                      ? 'bg-sky-500/25 border-sky-400 text-sky-200'
                       : 'bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200'
                   }`}
                 >
@@ -403,7 +403,7 @@ export default function PhotoDoubtSolverPanel({
                     <label key={edge} className="space-y-0.5">
                       <div className="flex justify-between capitalize">
                         <span>Trim {edge}</span>
-                        <span className="text-teal-300 font-bold">{cropBox[edge]}%</span>
+                        <span className="text-sky-300 font-bold">{cropBox[edge]}%</span>
                       </div>
                       <input
                         type="range"
@@ -426,7 +426,7 @@ export default function PhotoDoubtSolverPanel({
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               placeholder={listeningHint ? 'Listening... speak your hint' : 'Optional hint: e.g., Find x, or explain the C9 method...'}
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
             />
             {isSpeechRecognitionSupported() && (
               <button
@@ -455,7 +455,7 @@ export default function PhotoDoubtSolverPanel({
                 className={`p-2.5 rounded-xl border cursor-pointer shrink-0 ${
                   listeningHint
                     ? 'bg-rose-500 border-rose-400 text-white animate-pulse'
-                    : 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-teal-300'
+                    : 'bg-slate-950 hover:bg-slate-800 border-slate-700 text-sky-300'
                 }`}
               >
                 {listeningHint ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -468,7 +468,7 @@ export default function PhotoDoubtSolverPanel({
               type="button"
               disabled={loading}
               onClick={handleSolvePhoto}
-              className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-teal-500 hover:brightness-110 text-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-60"
+              className="flex-1 py-3 rounded-xl bg-gradient-to-r from-sky-500 via-orange-500 to-sky-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4 text-amber-300" />}
               <span>{loading ? 'Reading Image & Solving...' : 'Solve Photo Doubt Now'}</span>
@@ -495,14 +495,14 @@ export default function PhotoDoubtSolverPanel({
           {!user && (
             <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[11px] text-slate-300 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5">
-                <LogIn className="w-3.5 h-3.5 text-teal-400" />
+                <LogIn className="w-3.5 h-3.5 text-sky-400" />
                 <span>Log in to get 2 free AI doubts plus the Camera Solver every day.</span>
               </span>
               {onOpenAuth && (
                 <button
                   type="button"
                   onClick={() => onOpenAuth('Log in to use the AI Photo Doubt Solver.')}
-                  className="px-2.5 py-1 rounded-lg bg-teal-500 text-slate-950 font-black text-[11px] cursor-pointer shrink-0"
+                  className="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 font-black text-[11px] cursor-pointer shrink-0"
                 >
                   Login
                 </button>
@@ -519,7 +519,7 @@ export default function PhotoDoubtSolverPanel({
                 <button
                   type="button"
                   onClick={() => onOpenPassPro('paid', 'maha_pack_vip')}
-                  className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Crown className="w-3.5 h-3.5" />
                   <span>Unlock Maha Pack VIP — Pay ₹{MAHA_OFFER_PRICE}</span>
@@ -529,19 +529,19 @@ export default function PhotoDoubtSolverPanel({
           )}
 
           {answer ? (
-            <div className="p-5 rounded-2xl bg-slate-950/90 border border-indigo-400/40 space-y-3.5 text-xs sm:text-sm text-slate-100">
+            <div className="p-5 rounded-2xl bg-slate-950/90 border border-sky-400/40 space-y-3.5 text-xs sm:text-sm text-slate-100">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-black text-indigo-300">AI Step-by-Step Solution</span>
+                  <span className="font-black text-sky-300">AI Step-by-Step Solution</span>
                   {structuredMcq?.subject && (
-                    <span className="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/35 text-teal-300 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/35 text-sky-300 text-[10px] font-bold">
                       {structuredMcq.subject} • {structuredMcq.topic}
                     </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2">
                   {modelUsed && (
-                    <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 text-[10px] font-bold">
                       {modelUsed}
                     </span>
                   )}
@@ -562,14 +562,14 @@ export default function PhotoDoubtSolverPanel({
                     onClick={handleToggleAudio}
                     className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    {speaking ? <Square className="w-3 h-3 fill-amber-300 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
+                    {speaking ? <Square className="w-3 h-3 fill-amber-300 text-amber-300" /> : <Volume2 className="w-3.5 h-3.5 text-sky-300" />}
                     <span>{speaking ? 'Stop Audio' : 'Listen (AI Voice)'}</span>
                   </button>
                   <button
                     type="button"
                     disabled={twinLoading}
                     onClick={handlePhotoTwinCheck}
-                    className="px-3 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-xs font-bold text-teal-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                    className="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-xs font-bold text-sky-200 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
                   >
                     {twinLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FlaskConical className="w-3.5 h-3.5" />}
                     <span>15s Twin Check</span>
@@ -583,7 +583,7 @@ export default function PhotoDoubtSolverPanel({
                   className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer ${
                     savedNote
                       ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                      : 'bg-slate-900 border-indigo-400/35 text-indigo-200'
+                      : 'bg-slate-900 border-sky-400/35 text-sky-200'
                   }`}
                 >
                   {savedNote ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
@@ -599,8 +599,8 @@ export default function PhotoDoubtSolverPanel({
 
               {/* 15-Sec Verification Check */}
               {twinData && (
-                <div className="p-3.5 rounded-xl bg-slate-900/95 border border-teal-500/40 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-black text-teal-300">
+                <div className="p-3.5 rounded-xl bg-slate-900/95 border border-sky-500/40 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-sky-300">
                     <span>15-Second Concept Check</span>
                     {twinSelected !== null && (
                       <span className={twinSelected === twinData.correctIndex ? 'text-emerald-300' : 'text-rose-300'}>
@@ -647,7 +647,7 @@ export default function PhotoDoubtSolverPanel({
               <div className="pt-2.5 border-t border-slate-800/80 space-y-2">
                 {followupReplies.map((fr, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
-                    <div className="text-[11px] font-bold text-teal-300 flex items-center gap-1">
+                    <div className="text-[11px] font-bold text-sky-300 flex items-center gap-1">
                       <MessageCircleQuestion className="w-3.5 h-3.5 shrink-0" />
                       <span>{fr.q}</span>
                     </div>
@@ -661,12 +661,12 @@ export default function PhotoDoubtSolverPanel({
                     value={followupInput}
                     onChange={(e) => setFollowupInput(e.target.value)}
                     placeholder="Ask a follow-up about this solution (e.g., How did Step 2 come?)"
-                    className="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                    className="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
                   />
                   <button
                     type="submit"
                     disabled={followupLoading || !followupInput.trim()}
-                    className="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold inline-flex items-center gap-1 disabled:opacity-50 cursor-pointer shrink-0"
+                    className="px-3 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold inline-flex items-center gap-1 disabled:opacity-50 cursor-pointer shrink-0"
                   >
                     {followupLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
                   </button>
@@ -681,7 +681,7 @@ export default function PhotoDoubtSolverPanel({
                 <li>2. The solver reads and verifies the question, then gives accurate steps with a short trick.</li>
                 <li>3. The subject and options are extracted automatically and saved to your Mistake Notebook as a playable MCQ.</li>
               </ul>
-              <div className="p-3 rounded-xl bg-teal-500/10 border border-teal-500/25 text-teal-300 text-[11px] font-semibold">
+              <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-300 text-[11px] font-semibold">
                 Telegram tip: you can also send a photo with <code>/ask</code> in our group @RailwayPrepDiscuss.
               </div>
             </div>

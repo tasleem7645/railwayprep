@@ -212,9 +212,9 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4">
-          <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={nav('home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="hover:text-[#EA580C] hover:underline">{page.crumb.replace(' Cutoff', '')}</a>
+          <a href={page.examLink.href} onClick={nav(page.examLink.route)} className="hover:text-[#C24E0A] hover:underline">{page.crumb.replace(' Cutoff', '')}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">Expected Cutoff</span>
         </nav>
@@ -222,7 +222,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
         {/* Flagship Option 4 Charcoal Hero with Exam Cross-Switcher */}
         <section className={SEO_HERO}>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <Target className="w-3.5 h-3.5" aria-hidden="true" />
               21-Zone Safe Score Matrix
             </span>
@@ -483,7 +483,7 @@ export default function CutoffPageView({ routeKey = 'rrb-ntpc-cutoff', onNavigat
           <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
             {page.faqs.map((faq) => (
               <details key={faq.q} className="px-4 sm:px-5 py-4">
-                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                 <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
               </details>
             ))}

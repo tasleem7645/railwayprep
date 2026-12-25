@@ -88,7 +88,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
   if (!items.length) {
     return (
       <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-6 sm:p-8 text-center space-y-3 shadow-sm">
-        <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border border-[#EA580C]/30 text-[#EA580C] dark:text-[#FF8A3D]">
+        <span className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border border-[#EA580C]/30 text-[#C24E0A] dark:text-[#FF8A3D]">
           <Star className="w-6 h-6" />
         </span>
         <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
@@ -122,7 +122,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
       </p>
       {groups.map((group) => (
         <div key={group.key} className="rounded-2xl bg-white dark:bg-[#141822] border border-[#EA580C]/30 dark:border-[#252B3B] p-4 sm:p-6 space-y-3 shadow-sm">
-          <h3 className="text-sm sm:text-base font-extrabold text-[#EA580C] dark:text-[#FF8A3D] break-words flex items-center gap-2">
+          <h3 className="text-sm sm:text-base font-extrabold text-[#C24E0A] dark:text-[#FF8A3D] break-words flex items-center gap-2">
             <Star className="w-4 h-4 shrink-0 fill-current" />
             <span className="min-w-0">{group.chapterTitle}</span>
             <span className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8] shrink-0">({group.items.length})</span>
@@ -151,7 +151,7 @@ export default function ImportantPointsView({ lang = 'hi', onJump, onBrowseNotes
                       {item.snippet}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#EA580C] dark:text-[#FF8A3D] mt-2">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C24E0A] dark:text-[#FF8A3D] mt-2">
                     {isHi ? 'अध्याय में खोलें' : 'Open in chapter'}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>

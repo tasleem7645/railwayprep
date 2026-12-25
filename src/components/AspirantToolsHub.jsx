@@ -158,7 +158,7 @@ const TOOL_GUIDE = {
 function OptionTiles({ label, options, value, onChange, ariaLabel }) {
   return (
     <div className="space-y-2">
-      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</h4>
+      <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</h4>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5" role="group" aria-label={ariaLabel || label}>
         {options.map((o) => {
           const Icon = o.icon;
@@ -176,15 +176,15 @@ function OptionTiles({ label, options, value, onChange, ariaLabel }) {
               }`}
             >
               <span className="flex items-start justify-between gap-2">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${selected ? 'bg-[#EA580C] text-white' : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C]'}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${selected ? 'bg-[#EA580C] text-white' : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A]'}`}>
                   {Icon ? <Icon className="w-4 h-4" aria-hidden="true" /> : null}
                 </span>
                 {selected ? (
-                  <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase px-1.5 py-0.5">
+                  <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-bold uppercase px-1.5 py-0.5">
                     Selected
                   </span>
                 ) : o.badge ? (
-                  <span className="shrink-0 rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#CBD5E1] text-[10px] font-black px-1.5 py-0.5">
+                  <span className="shrink-0 rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#CBD5E1] text-[10px] font-bold px-1.5 py-0.5">
                     {o.badge}
                   </span>
                 ) : null}
@@ -439,7 +439,7 @@ export default function AspirantToolsHub({
           <div className="mt-3 rounded-2xl border border-[#E5E7EB] dark:border-[#252B3B] bg-white dark:bg-[#12161F] divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden">
             {RRB_CHECKER_FAQS.map((faq) => (
               <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                 <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
               </details>
             ))}
@@ -541,7 +541,7 @@ export default function AspirantToolsHub({
           <div className={`lg:col-span-7 ${CARD} p-5 sm:p-6`}>
             <div className="mb-5">
               <h3 className="font-display text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                <Calculator className="w-5 h-5 text-[#EA580C]" />
+                <Calculator className="w-5 h-5 text-[#C24E0A]" />
                 <span>Railway Raw Score Calculator</span>
               </h3>
               <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">
@@ -702,7 +702,7 @@ export default function AspirantToolsHub({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <div className={`lg:col-span-7 ${CARD} p-5 sm:p-6`}>
             <h3 className="font-display text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2 mb-1">
-              <Scale className="w-5 h-5 text-[#EA580C]" />
+              <Scale className="w-5 h-5 text-[#C24E0A]" />
               <span>RRB Percentile Normalization Predictor</span>
             </h3>
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mb-5">
@@ -771,7 +771,7 @@ export default function AspirantToolsHub({
               </div>
               <div className="flex justify-between">
                 <span className="text-[#64748B] dark:text-[#94A3B8]">Selection Chance:</span>
-                <span className={`font-black ${calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#EA580C]'}`}>
+                <span className={`font-black ${calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#C24E0A]'}`}>
                   {calculateNormalizedScore() >= (ZONES.find(z => z.name === selectedZone)?.expectedCutoff || 50) ? 'High Chance' : 'Borderline'}
                 </span>
               </div>
@@ -785,7 +785,7 @@ export default function AspirantToolsHub({
         <div className={`${CARD} p-5 sm:p-7 space-y-6`}>
           <div>
             <h3 className="font-display text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-[#EA580C]" />
+              <GraduationCap className="w-5 h-5 text-[#C24E0A]" />
               <span>ALP and Technician Post &amp; Trade Eligibility</span>
             </h3>
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
@@ -850,7 +850,7 @@ export default function AspirantToolsHub({
 
             <div className="mt-4 pt-4 border-t border-[#DFE3E8] dark:border-[#252B3B] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="text-[#111827] dark:text-[#E2E8F0]">
-                <span className="font-black text-[#EA580C]">CBT-2 Part-B Qualifying Trade: </span>
+                <span className="font-black text-[#C24E0A]">CBT-2 Part-B Qualifying Trade: </span>
                 {userTrade === 'electrician' ? 'Electrician (75 Qs, 35% Qualifying)' : 'Fitter / Relevant Trade'}
               </div>
               <button
@@ -894,7 +894,7 @@ export default function AspirantToolsHub({
             {cheatItems.map((item) => (
               <div key={item.id} className={`${CARD} p-5 flex flex-col justify-between`}>
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60">
                     {item.category}
                   </span>
                   <h4 className="text-base font-black text-[#111827] dark:text-[#F8FAFC] mt-2 mb-3">{item.topic}</h4>
@@ -907,7 +907,7 @@ export default function AspirantToolsHub({
                           <button
                             type="button"
                             onClick={() => handleCopyFormula(f.formula, `${item.id}-${i}`)}
-                            className="text-[11px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#EA580C] flex items-center gap-1 cursor-pointer"
+                            className="text-[11px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#C24E0A] flex items-center gap-1 cursor-pointer"
                           >
                             {copiedId === `${item.id}-${i}` ? (
                               <>
@@ -931,7 +931,7 @@ export default function AspirantToolsHub({
 
                 {item.examTip && (
                   <div className="mt-4 p-3 rounded-xl bg-orange-50/70 dark:bg-orange-950/30 border border-orange-200 dark:border-orange-800/60 text-[11.5px] text-[#9A3412] dark:text-[#FDBA74] flex items-start gap-2">
-                    <Zap className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+                    <Zap className="w-4 h-4 text-[#C24E0A] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-extrabold">Exam Pro-Tip: </span>
                       <span>{item.examTip}</span>
@@ -956,7 +956,7 @@ export default function AspirantToolsHub({
         <div className={`${CARD} p-5 sm:p-6 space-y-5`}>
           <div>
             <h3 className="font-display text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-[#EA580C]" />
+              <Calendar className="w-5 h-5 text-[#C24E0A]" />
               <span>Railway Recruitment Board (RRB) Exam Calendar</span>
             </h3>
             <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
@@ -969,7 +969,7 @@ export default function AspirantToolsHub({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-extrabold text-sm text-[#111827] dark:text-[#F8FAFC]">{ev.exam}</span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase border ${ev.statusColor}`}>{ev.status}</span>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${ev.statusColor}`}>{ev.status}</span>
                   </div>
                   <div className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">{ev.stages}</div>
                   <div className="text-xs font-mono font-bold text-[#C24E0A] dark:text-[#FB923C] mt-0.5">{ev.dates}</div>
@@ -994,7 +994,7 @@ export default function AspirantToolsHub({
           <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {TOOL_GUIDE[activeTool].steps.map((stepText, i) => (
               <li key={i} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5 text-[13px] leading-relaxed text-[#334155] dark:text-[#CBD5E1]">
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#EA580C] text-white text-[11px] font-black mr-2">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#EA580C] text-white text-[11px] font-bold mr-2">
                   {i + 1}
                 </span>
                 {stepText}
@@ -1017,7 +1017,7 @@ export default function AspirantToolsHub({
           <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.95fr] gap-5 items-center">
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[10.5px] font-black uppercase text-white">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[10.5px] font-bold uppercase text-white">
                   100% Free
                 </span>
                 <span className="text-slate-300 font-bold">
@@ -1110,10 +1110,10 @@ export default function AspirantToolsHub({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="h-9 w-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] flex items-center justify-center">
+                        <span className="h-9 w-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] flex items-center justify-center">
                           <spot.icon className="w-4 h-4" />
                         </span>
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${getLightCardBadgeClass(spot.badge || 'FREE')}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getLightCardBadgeClass(spot.badge || 'FREE')}`}>
                           {spot.badge || 'FREE'}
                         </span>
                       </div>
@@ -1149,10 +1149,10 @@ export default function AspirantToolsHub({
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2">
-                              <span className="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] flex items-center justify-center">
+                              <span className="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] flex items-center justify-center">
                                 <Icon className="w-4 h-4" />
                               </span>
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${getLightCardBadgeClass(t.badge || 'FREE')}`}>
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${getLightCardBadgeClass(t.badge || 'FREE')}`}>
                                 {t.badge || 'FREE'}
                               </span>
                             </div>
@@ -1183,7 +1183,7 @@ export default function AspirantToolsHub({
                 onClick={backToHub}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-3.5 py-2 text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4 text-[#EA580C]" /> All {TOOL_TABS.length} Tools
+                <ChevronLeft className="w-4 h-4 text-[#C24E0A]" /> All {TOOL_TABS.length} Tools
               </button>
               <select
                 aria-label="Switch tool"
@@ -1206,7 +1206,7 @@ export default function AspirantToolsHub({
                   className="w-full rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] px-3 py-2 text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <ChevronLeft className="w-4 h-4 text-[#EA580C]" /> All {TOOL_TABS.length} Tools
+                    <ChevronLeft className="w-4 h-4 text-[#C24E0A]" /> All {TOOL_TABS.length} Tools
                   </span>
                   <span className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">Directory</span>
                 </button>
@@ -1214,7 +1214,7 @@ export default function AspirantToolsHub({
                 <div className="space-y-3">
                   {filteredRailGroups.map((g) => (
                     <div key={g.id} className="space-y-1">
-                      <p className="px-2 text-[10px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                      <p className="px-2 text-[10px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                         {g.label}
                       </p>
                       {g.tools.map((t) => {

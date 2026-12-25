@@ -19,7 +19,7 @@ export default function PdfLanguageSelector({ value, onChange, compact = false, 
   return (
     <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="PDF language">
       <span className={`inline-flex items-center gap-1.5 text-[12.5px] font-bold ${onDarkHero ? 'text-slate-300' : 'text-[#475569] dark:text-[#94A3B8]'}`}>
-        <Languages className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> PDF Language:
+        <Languages className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> PDF Language:
       </span>
       <div className={`inline-flex rounded-full border p-1 ${onDarkHero ? 'border-white/15 bg-white/10' : 'border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14]'}`}>
         {PDF_LANGUAGES.map((lang) => {

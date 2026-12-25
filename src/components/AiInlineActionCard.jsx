@@ -30,7 +30,7 @@ export default function AiInlineActionCard({
   onOpenPassPro = null,
   allowWhatsApp = false,
   compact = false,
-  accentClass = 'border-indigo-500/35 bg-indigo-950/20',
+  accentClass = 'border-sky-500/35 bg-sky-950/20',
   variant = 'dark',
 }) {
   const light = variant === 'light';
@@ -116,10 +116,10 @@ export default function AiInlineActionCard({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="min-w-0">
           <div className={`text-xs sm:text-sm font-black flex items-center gap-1.5 flex-wrap ${adaptive ? 'text-[#111827] dark:text-[#F8FAFC]' : light ? 'text-[#102A43]' : 'text-white'}`}>
-            <Sparkles className={`w-4 h-4 shrink-0 ${adaptive ? 'text-[#EA580C]' : light ? 'text-[#C24E0A]' : 'text-amber-300'}`} />
+            <Sparkles className={`w-4 h-4 shrink-0 ${adaptive ? 'text-[#C24E0A]' : light ? 'text-[#C24E0A]' : 'text-amber-300'}`} />
             <span>{title}</span>
             {modelTag && (
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${adaptive ? 'bg-orange-50 dark:bg-orange-950/50 border-orange-200 dark:border-orange-800 text-[#EA580C] dark:text-[#FB923C]' : 'bg-indigo-500/20 border-indigo-400/35 text-indigo-200'}`}>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${adaptive ? 'bg-orange-50 dark:bg-orange-950/50 border-orange-200 dark:border-orange-800 text-[#C24E0A] dark:text-[#FB923C]' : 'bg-sky-500/20 border-sky-400/35 text-sky-200'}`}>
                 {modelTag}
               </span>
             )}
@@ -136,14 +136,14 @@ export default function AiInlineActionCard({
           type="button"
           disabled={loading}
           onClick={handleTrigger}
-          className={`px-3.5 py-2 rounded-xl font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60 transition ${adaptive ? 'bg-white dark:bg-[#141822] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC]' : light ? 'bg-[#C24E0A] hover:bg-[#B34A08] text-white' : 'bg-gradient-to-r from-indigo-500/25 via-purple-500/25 to-teal-500/25 hover:brightness-115 border border-indigo-400/45 text-indigo-100'}`}
+          className={`px-3.5 py-2 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-60 transition ${adaptive ? 'bg-white dark:bg-[#141822] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC]' : light ? 'bg-[#C24E0A] hover:bg-[#B34A08] text-white' : 'bg-gradient-to-r from-sky-500/25 via-orange-500/25 to-sky-500/25 hover:brightness-115 border border-sky-400/45 text-sky-100'}`}
         >
           {loading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
           ) : !user ? (
-            <LogIn className={`w-3.5 h-3.5 ${adaptive ? 'text-[#EA580C]' : light ? '' : 'text-teal-300'}`} />
+            <LogIn className={`w-3.5 h-3.5 ${adaptive ? 'text-[#C24E0A]' : light ? '' : 'text-sky-300'}`} />
           ) : (
-            <Sparkles className={`w-3.5 h-3.5 ${adaptive ? 'text-[#EA580C]' : light ? '' : 'text-amber-300'}`} />
+            <Sparkles className={`w-3.5 h-3.5 ${adaptive ? 'text-[#C24E0A]' : light ? '' : 'text-amber-300'}`} />
           )}
           <span>{loading ? 'Analysing...' : resultText ? 'Regenerate AI Response' : buttonLabel}</span>
         </button>
@@ -187,7 +187,7 @@ export default function AiInlineActionCard({
                 {speaking ? (
                   <Square className="w-3 h-3 fill-amber-300 text-amber-300" />
                 ) : (
-                  <Volume2 className="w-3.5 h-3.5 text-teal-300" />
+                  <Volume2 className="w-3.5 h-3.5 text-sky-300" />
                 )}
                 <span>{speaking ? (lang === 'hi' ? 'ऑडियो रोकें' : 'Stop Audio') : lang === 'hi' ? 'सुनें' : 'Listen (AI Voice)'}</span>
               </button>

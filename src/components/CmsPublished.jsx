@@ -44,7 +44,7 @@ export default function CmsPublished({ kinds = [] }) {
           key={r.id}
           className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] border-l-4 border-l-[#EA580C] p-4 shadow-xs"
         >
-          <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
             {r.kind === 'note' ? 'Study Note Update' : 'Latest Update'}
             {r.publish_date ? ` · ${r.publish_date}` : ''}
           </p>

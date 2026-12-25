@@ -60,7 +60,7 @@ export default function TestCard({
                 <span>FREE WITH LOGIN</span>
               </span>
             ) : (
-              <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[4px] bg-orange-50 text-[#EA580C] border border-orange-200 dark:bg-orange-950/50 dark:text-[#FB923C] dark:border-orange-800/60 flex items-center gap-1">
+              <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-[4px] bg-orange-50 text-[#C24E0A] border border-orange-200 dark:bg-orange-950/50 dark:text-[#FB923C] dark:border-orange-800/60 flex items-center gap-1">
                 <Lock className="w-3 h-3" />
                 <span>PASS PRO</span>
               </span>

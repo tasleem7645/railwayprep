@@ -333,7 +333,7 @@ export default function AdminLeaderboardRewardsPanel({
           {cfg.tiers.map((tier, idx) => (
             <div key={idx} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-3 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase text-[#EA580C]">{tier.rankLabel}</span>
+                <span className="text-[11px] font-bold uppercase text-[#C24E0A]">{tier.rankLabel}</span>
                 <span className="text-[10.5px] font-bold text-[#16A34A]">₹{tier.walletInr} + {tier.passDays}d</span>
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -386,7 +386,7 @@ export default function AdminLeaderboardRewardsPanel({
           <div>
             <p className={labelCls}>Instant Wallet &amp; Pass Pro Payouts</p>
             <h3 className={titleCls + ' text-base flex items-center gap-2'}>
-              <Trophy className="w-4 h-4 text-[#EA580C]" />
+              <Trophy className="w-4 h-4 text-[#C24E0A]" />
               Live Standings &amp; 1-Click Topper Prize Payout
             </h3>
           </div>
@@ -420,7 +420,7 @@ export default function AdminLeaderboardRewardsPanel({
         {customDraft && (
           <div className="rounded-xl border-2 border-[#EA580C] bg-[#FFF7ED] dark:bg-[#1B2230] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-black text-[#1C2733] dark:text-[#FDBA74]">
+              <p className="text-xs font-bold text-[#1C2733] dark:text-[#FDBA74]">
                 Custom Wallet Prize for #{customDraft.rank} {customDraft.name}
               </p>
               <button
@@ -480,23 +480,23 @@ export default function AdminLeaderboardRewardsPanel({
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full bg-[#181B22] text-white text-[11px] font-black tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full bg-[#181B22] text-white text-[11px] font-bold tabular-nums">
                         #{r.rank}
                       </span>
                       <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC] truncate">
                         {r.full_name}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-black tabular-nums">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-bold tabular-nums">
                         Wallet ₹{Number(r.wallet_balance_inr || 0)}
                       </span>
                       {r.is_excluded && (
-                        <span className="px-2 py-0.5 rounded-full bg-red-50 text-[#DC2626] text-[10px] font-black uppercase">
+                        <span className="px-2 py-0.5 rounded-full bg-red-50 text-[#DC2626] text-[10px] font-bold uppercase">
                           Excluded
                         </span>
                       )}
                     </div>
                     <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1 truncate">
-                      {r.email} • Best: <strong className="text-[#EA580C]">{Number(r.best_score_pct || 0).toFixed(1)}%</strong> ({Number(r.best_accuracy || 0).toFixed(0)}% acc, {r.attempts} tests)
+                      {r.email} • Best: <strong className="text-[#C24E0A]">{Number(r.best_score_pct || 0).toFixed(1)}%</strong> ({Number(r.best_accuracy || 0).toFixed(0)}% acc, {r.attempts} tests)
                       {r.rrb_zone ? ` • ${r.rrb_zone}` : ''}
                     </p>
                   </div>
@@ -598,7 +598,7 @@ export default function AdminLeaderboardRewardsPanel({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className={titleCls + ' flex items-center gap-1.5 text-sm'}>
-              <ShieldAlert className="w-4 h-4 text-[#EA580C]" />
+              <ShieldAlert className="w-4 h-4 text-[#C24E0A]" />
               Student Exclusions ({exclusions.length} excluded)
             </h3>
             <p className={subCls + ' !text-xs'}>Search any registered account to exclude or restore from public leaderboards.</p>

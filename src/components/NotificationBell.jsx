@@ -71,7 +71,7 @@ export default function NotificationBell({ user = null, profile = null }) {
         onClick={() => { setOpen(!open); if (!open) { markAll(); markPersonalRead(); } }}
         className="relative min-w-[40px] min-h-[44px] flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer">
         <Bell className="w-5 h-5" />
-        {unread > 0 && <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24E0A] text-white text-[10px] font-black flex items-center justify-center">{unread}</span>}
+        {unread > 0 && <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24E0A] text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>}
       </button>
       {open && (
         <div className="rp-notification-panel fixed inset-x-3 top-[calc(env(safe-area-inset-top,0px)+60px)] z-50 max-h-[calc(100dvh-76px)] overflow-auto rounded-2xl bg-white border border-[#DFE3E8] shadow-xl p-4 space-y-3 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[360px] sm:max-h-[75vh]">

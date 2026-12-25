@@ -33,7 +33,7 @@ export function CascadeSelector({ id, label, value, options, openId, setOpenId, 
         <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">{label}</span>
         <span className="flex items-center justify-between gap-2">
           <span className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC] truncate">{value}</span>
-          <ChevronDown className={`w-4 h-4 shrink-0 text-[#EA580C] transition-transform ${open ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-4 h-4 shrink-0 text-[#C24E0A] transition-transform ${open ? 'rotate-180' : ''}`} />
         </span>
       </button>
       {open && (
@@ -82,7 +82,7 @@ export function SelectionPathBar({ steps = [], onChange = null, changeLabel = 'C
       <span className="text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">Selected</span>
       {visible.map((step, i) => (
         <React.Fragment key={`${step}-${i}`}>
-          {i > 0 && <ChevronRight className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />}
+          {i > 0 && <ChevronRight className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />}
           <span className={`text-sm truncate ${i === visible.length - 1 ? 'font-extrabold text-[#102A43] dark:text-[#F8FAFC]' : 'font-semibold text-[#5B6570] dark:text-[#94A3B8]'}`}>{step}</span>
         </React.Fragment>
       ))}
@@ -123,7 +123,7 @@ export function StepPathBar({ steps = [], onBack = null, onChange = null }) {
       )}
       {visible.map((step, i) => (
         <React.Fragment key={`${step.label}-${i}`}>
-          {i > 0 && <ChevronRight className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />}
+          {i > 0 && <ChevronRight className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />}
           {step.onClick ? (
             <button
               type="button"
@@ -178,7 +178,7 @@ export function StepOptions({ label, options = [], stepNumber = null, totalSteps
                 }`}
               >
                 {Icon && (
-                  <span className={`inline-flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${opt.iconBg || 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'}`}>
+                  <span className={`inline-flex items-center justify-center w-12 h-12 rounded-full shrink-0 ${opt.iconBg || 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D]'}`}>
                     <Icon className="w-6 h-6" aria-hidden="true" />
                   </span>
                 )}

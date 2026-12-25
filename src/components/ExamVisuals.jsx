@@ -126,7 +126,7 @@ export function KeyFactChips({ facts, accent, darkHero = false, className = '' }
         >
           {fact.icon && (
             <fact.icon
-              className={`w-3.5 h-3.5 shrink-0 ${darkHero ? 'text-[#FDBA74]' : (accent?.textCls || 'text-[#EA580C]')}`}
+              className={`w-3.5 h-3.5 shrink-0 ${darkHero ? 'text-[#FDBA74]' : (accent?.textCls || 'text-[#C24E0A]')}`}
               aria-hidden="true"
             />
           )}

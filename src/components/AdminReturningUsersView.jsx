@@ -60,7 +60,7 @@ function registeredFromCrm(rows) {
 function StatBox({ label, value, sub }) {
   return (
     <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 min-w-0">
-      <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">{label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</p>
       <p className="mt-1 text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums">{value ?? '—'}</p>
       {sub ? <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] mt-0.5">{sub}</p> : null}
     </div>
@@ -128,7 +128,7 @@ export default function AdminReturningUsersView({ cardCls, btnCls, ghostCls, set
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-              <Repeat className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <Repeat className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               New vs Returning Users
             </h2>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8] mt-1">
@@ -181,7 +181,7 @@ export default function AdminReturningUsersView({ cardCls, btnCls, ghostCls, set
 
       <div className={cardCls + ' space-y-3 overflow-x-clip'}>
         <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-          <Users className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+          <Users className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
           New vs Returning by period
         </h3>
         <div className="overflow-x-auto">

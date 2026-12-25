@@ -12,7 +12,7 @@ import AdminVerifiedBadge from './AdminVerifiedBadge';
 
 const card = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3.5';
 const rowCls = 'rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] px-3 py-2 text-xs';
-const label = 'text-[10px] font-black uppercase tracking-wider';
+const label = 'text-[10px] font-bold uppercase tracking-wider';
 const mainText = 'text-[#1C2733] dark:text-[#F8FAFC]';
 const subText = 'text-[#5B6570] dark:text-[#94A3B8]';
 const ghostBtn = 'min-h-[36px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-3 py-1.5 text-xs font-bold text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50';
@@ -32,7 +32,7 @@ function PassBadge({ user }) {
   const info = resolvePassType(user || {});
   const pro = Boolean(user?.is_pass_pro);
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${pro ? 'bg-[#181B22] text-white rp-keep-white' : 'bg-white dark:bg-[#1C2230] text-[#475569] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B]'}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${pro ? 'bg-[#181B22] text-white rp-keep-white' : 'bg-white dark:bg-[#1C2230] text-[#475569] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B]'}`}>
       {pro && <Crown className="w-3 h-3 text-[#FDBA74]" />}{info.label}
     </span>
   );
@@ -55,7 +55,7 @@ function UserMiniCard({ user, note, onOpenUser }) {
         <span className={`block truncate text-[11px] ${subText}`}>{user.email}</span>
         {note && <span className={`block text-[11px] ${subText}`}>{note}</span>}
       </span>
-      <ChevronRight className="w-4 h-4 shrink-0 text-[#EA580C]" />
+      <ChevronRight className="w-4 h-4 shrink-0 text-[#C24E0A]" />
     </button>
   );
 }
@@ -161,7 +161,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
           <div className="flex items-start gap-3 min-w-0">
             <Avatar name={p.full_name || p.email} />
             <div className="min-w-0">
-              <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">User 360° Profile</p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#FDBA74]">User 360° Profile</p>
               <h2 className="text-lg sm:text-xl font-black truncate">{p.full_name || 'Student Profile'}</h2>
               <p className="text-xs text-[#CBD5E1] break-all">{p.email}{p.phone ? ` • ${p.phone}` : ''}</p>
               <p className="text-[11px] text-[#94A3B8] mt-0.5">
@@ -186,17 +186,17 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
         <div className="flex flex-wrap gap-1.5 mt-3">
           <PassBadge user={p} />
           {data?.auth && <AdminVerifiedBadge row={data.auth} />}
-          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">{adFree ? 'Ad-Free' : 'Ads Shown'}</span>
+          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase">{adFree ? 'Ad-Free' : 'Ads Shown'}</span>
           {p.pass_pro_expires_at && (
-            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase">
               Pass till {new Date(p.pass_pro_expires_at).toLocaleDateString('en-IN')}
             </span>
           )}
-          {p.referral_code && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">Ref code: {p.referral_code}</span>}
-          {p.rrb_zone && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">{p.rrb_zone}</span>}
-          {p.category && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">{p.category}</span>}
+          {p.referral_code && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase">Ref code: {p.referral_code}</span>}
+          {p.rrb_zone && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase">{p.rrb_zone}</span>}
+          {p.category && <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase">{p.category}</span>}
           {(p.exam_preferences?.length ? p.exam_preferences : (p.target_exam ? [p.target_exam] : [])).map((e) => (
-            <span key={e} className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-black uppercase">{e}</span>
+            <span key={e} className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase">{e}</span>
           ))}
         </div>
       </div>
@@ -209,8 +209,8 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
           <>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
               <div className={card}>
-                <p className={`${label} text-[#EA580C]`}>Membership</p>
-                <p className={`mt-0.5 text-sm font-black ${mainText} flex items-center gap-1`}><Crown className="w-3.5 h-3.5 text-[#EA580C]" />{passInfo.label}</p>
+                <p className={`${label} text-[#C24E0A]`}>Membership</p>
+                <p className={`mt-0.5 text-sm font-black ${mainText} flex items-center gap-1`}><Crown className="w-3.5 h-3.5 text-[#C24E0A]" />{passInfo.label}</p>
                 <p className={`text-[11px] ${subText}`}>{p.pass_source ? `Source: ${p.pass_source}` : (adFree ? 'Ad-Free' : 'Ads shown')}</p>
               </div>
               <div className={card}>
@@ -232,7 +232,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
 
             {flags.length > 0 && (
               <div className="rounded-2xl border border-[#F59E0B] bg-amber-50 dark:bg-[#241A08] p-3.5 space-y-1">
-                <p className="text-[11px] font-black uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24] flex items-center gap-1.5">
                   <ShieldAlert className="w-4 h-4" />Needs attention (from stored data)
                 </p>
                 {flags.map((f) => <p key={f} className="text-xs font-semibold text-[#92400E] dark:text-[#FDE68A]">• {f}</p>)}
@@ -257,7 +257,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                 <AdminNotesCard userId={p.id} />
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <p className={`${label} text-[#EA580C] flex items-center gap-1`}><UserCheck className="w-3.5 h-3.5" />Invited by</p>
+                    <p className={`${label} text-[#C24E0A] flex items-center gap-1`}><UserCheck className="w-3.5 h-3.5" />Invited by</p>
                     {data.inviter ? (
                       <UserMiniCard
                         user={data.inviter}
@@ -276,10 +276,10 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                               <button type="button" onClick={() => onOpenUser?.(c.id, c.full_name || c.email)} className="rounded-full bg-orange-50 dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74] px-2.5 py-1 cursor-pointer hover:underline">
                                 {c.full_name || c.email}
                               </button>
-                              {i < arr.length - 1 && <ChevronRight className="w-3.5 h-3.5 text-[#EA580C]" />}
+                              {i < arr.length - 1 && <ChevronRight className="w-3.5 h-3.5 text-[#C24E0A]" />}
                             </span>
                           ))}
-                          <ChevronRight className="w-3.5 h-3.5 text-[#EA580C]" />
+                          <ChevronRight className="w-3.5 h-3.5 text-[#C24E0A]" />
                           <span className={`rounded-full bg-[#181B22] text-white rp-keep-white px-2.5 py-1`}>{p.full_name || 'This user'}</span>
                         </div>
                       </div>
@@ -309,7 +309,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                 </div>
 
                 <div className={`${card} space-y-3`}>
-                  <p className={`${label} text-[#EA580C]`}>Admin actions for this user</p>
+                  <p className={`${label} text-[#C24E0A]`}>Admin actions for this user</p>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" className={ghostBtn} disabled={busy === 'grant30'} onClick={() => act('grant30', async () => {
                       const { error } = await supabase.rpc('admin_set_membership', { p_user_id: p.id, p_days: 30, p_plan: 'admin_grant', p_ad_free: false, p_note: 'user360_grant_30d' });
@@ -408,7 +408,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                     </div>
                     <div className="text-right font-bold shrink-0">
                       <span className="text-[#16A34A]">{a.score}/{a.total_marks}</span>
-                      <span className="block text-[#EA580C]">{a.accuracy ?? 0}% accuracy</span>
+                      <span className="block text-[#C24E0A]">{a.accuracy ?? 0}% accuracy</span>
                     </div>
                   </div>
                 ))}
@@ -426,7 +426,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                 )}
                 {(data.saved_sessions || []).length > 0 && (
                   <>
-                    <p className={`${label} text-[#EA580C] pt-1 flex items-center gap-1`}><BookmarkCheck className="w-3.5 h-3.5" />Paused / incomplete tests</p>
+                    <p className={`${label} text-[#C24E0A] pt-1 flex items-center gap-1`}><BookmarkCheck className="w-3.5 h-3.5" />Paused / incomplete tests</p>
                     {data.saved_sessions.map((s, i) => (
                       <div key={i} className={`${rowCls} flex flex-wrap justify-between gap-2`}>
                         <span className={`font-bold ${mainText}`}>{s.test_title}</span>
@@ -452,10 +452,10 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
             {tab === 'money' && (
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <p className={`${label} text-[#EA580C]`}>Payments & Pass history</p>
+                  <p className={`${label} text-[#C24E0A]`}>Payments & Pass history</p>
                   {(data.payments || []).map((pay) => (
                     <div key={pay.id} className={rowCls}>
-                      <p className={`font-bold ${mainText}`}>₹{pay.amount} • {pay.plan_key} • <span className="uppercase text-[#EA580C]">{pay.status}</span></p>
+                      <p className={`font-bold ${mainText}`}>₹{pay.amount} • {pay.plan_key} • <span className="uppercase text-[#C24E0A]">{pay.status}</span></p>
                       <p className={`${subText} break-all`}>{formatIstDateTime(pay.created_at)}{pay.payment_method ? ` • ${pay.payment_method}` : ''}{pay.wallet_used_inr ? ` • wallet used ₹${pay.wallet_used_inr}` : ''}</p>
                       {pay.utr_or_payment_id && <p className={`${subText} font-mono text-[11px] break-all`}>{pay.utr_or_payment_id}</p>}
                     </div>
@@ -500,7 +500,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                   {(data.tickets || []).map((t) => (
                     <div key={t.id} className={rowCls}>
                       <p className={`font-bold ${mainText} break-words`}>{t.ticket_no ? `#${t.ticket_no} ` : ''}{t.subject}</p>
-                      <p className={subText}>{t.category || 'General'} • <span className="uppercase font-bold text-[#EA580C]">{t.status}</span> • {formatIstDateTime(t.created_at)}</p>
+                      <p className={subText}>{t.category || 'General'} • <span className="uppercase font-bold text-[#C24E0A]">{t.status}</span> • {formatIstDateTime(t.created_at)}</p>
                     </div>
                   ))}
                   {!(data.tickets || []).length && <p className={`text-xs ${subText}`}>No support tickets.</p>}
@@ -514,12 +514,12 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                   {!(data.notifications || []).length && <p className={`text-xs ${subText}`}>No notifications yet.</p>}
                 </div>
                 <div className="space-y-1.5">
-                  <p className={`${label} text-[#EA580C]`}>Question reports & contributions</p>
+                  <p className={`${label} text-[#C24E0A]`}>Question reports & contributions</p>
                   {(data.reports || []).map((r) => (
                     <div key={r.id} className={rowCls}>
                       <p className={`font-bold ${mainText} break-words`}>{r.issue_type}</p>
                       {r.issue_note && <p className={`${subText} break-words`}>{r.issue_note}</p>}
-                      <p className={subText}><span className="uppercase font-bold text-[#EA580C]">{r.status}</span> • {formatIstDateTime(r.created_at)}</p>
+                      <p className={subText}><span className="uppercase font-bold text-[#C24E0A]">{r.status}</span> • {formatIstDateTime(r.created_at)}</p>
                     </div>
                   ))}
                   {!(data.reports || []).length && <p className={`text-xs ${subText}`}>No reports or contributions yet.</p>}
@@ -531,7 +531,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
               <div className="space-y-3">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
                   <div className={card}>
-                    <p className={`${label} text-[#EA580C] flex items-center gap-1`}><LogIn className="w-3.5 h-3.5" />Last sign-in</p>
+                    <p className={`${label} text-[#C24E0A] flex items-center gap-1`}><LogIn className="w-3.5 h-3.5" />Last sign-in</p>
                     <p className={`text-[13px] font-black ${mainText}`}>{data.auth?.last_sign_in_at ? formatIstDateTime(data.auth.last_sign_in_at) : '—'}</p>
                     <p className={`text-[11px] ${subText}`}>Method: {data.auth?.provider || 'email'}</p>
                   </div>
@@ -564,7 +564,7 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                     ))}
                   </div>
                 )}
-                <p className={`${label} text-[#EA580C] flex items-center gap-1`}><History className="w-3.5 h-3.5" />Login history</p>
+                <p className={`${label} text-[#C24E0A] flex items-center gap-1`}><History className="w-3.5 h-3.5" />Login history</p>
                 {(data.login_history || []).map((e, i) => (
                   <div key={i} className={`${rowCls} flex flex-wrap justify-between gap-2`}>
                     <div className="min-w-0">
@@ -590,14 +590,14 @@ export default function AdminStudent360Modal({ userId, onOpenUser = null, trail 
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                     {data.top_pages.map((t) => (
                       <div key={t.page} className={card}>
-                        <p className={`${label} text-[#EA580C] break-all`}>{t.page}</p>
+                        <p className={`${label} text-[#C24E0A] break-all`}>{t.page}</p>
                         <p className={`text-base font-black ${mainText}`}>{t.views} views</p>
                         <p className={`text-[11px] ${subText}`}>Last {formatIstDateTime(t.last_viewed_at)}</p>
                       </div>
                     ))}
                   </div>
                 )}
-                <p className={`${label} text-[#EA580C] flex items-center gap-1`}><Route className="w-3.5 h-3.5" />Recent pages visited</p>
+                <p className={`${label} text-[#C24E0A] flex items-center gap-1`}><Route className="w-3.5 h-3.5" />Recent pages visited</p>
                 {(data.page_journey || []).map((j, i) => (
                   <div key={i} className={`${rowCls} flex flex-wrap justify-between gap-2`}>
                     <span className={`font-mono font-bold ${mainText} break-all`}>{j.page}</span>

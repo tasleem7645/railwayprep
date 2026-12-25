@@ -256,9 +256,9 @@ export default function RrbZonePageView({
         <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
-              <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+              <a href="/" onClick={nav('home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <a href="/rrb" onClick={(e) => handleOpenZone(e, null)} className="hover:text-[#EA580C] hover:underline">RRB Zones</a>
+              <a href="/rrb" onClick={(e) => handleOpenZone(e, null)} className="hover:text-[#C24E0A] hover:underline">RRB Zones</a>
               <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{activeZone.name} ({activeZone.code})</span>
             </nav>
@@ -275,7 +275,7 @@ export default function RrbZonePageView({
           {/* Charcoal Zone Masthead */}
           <header className={SEO_HERO}>
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 {activeZone.code} Official Zone Hub
               </span>
@@ -492,7 +492,7 @@ export default function RrbZonePageView({
                       </li>
                     ))}
                     <li>
-                      <a href={exam.cutoff.href} onClick={nav(exam.cutoff.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#475569] dark:text-[#CBD5E1] hover:text-[#EA580C] hover:underline break-words">
+                      <a href={exam.cutoff.href} onClick={nav(exam.cutoff.route)} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#475569] dark:text-[#CBD5E1] hover:text-[#C24E0A] hover:underline break-words">
                         {exam.cutoff.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                     </li>
@@ -514,7 +514,7 @@ export default function RrbZonePageView({
           {/* Category-wise expected safe cutoff table */}
           <section className="mt-8">
             <h2 className="text-[20px] sm:text-[22px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-              <Target className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <Target className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               {activeZone.name} Expected Safe Cutoff Benchmarks
             </h2>
             <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
@@ -589,7 +589,7 @@ export default function RrbZonePageView({
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="text-[20px] sm:text-[22px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <BellRing className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                  <BellRing className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
                   {`${activeZone.name} Latest Notices`}
                 </h2>
                 <p className="mt-1 text-[13.5px] text-[#64748B] dark:text-[#94A3B8]">
@@ -675,7 +675,7 @@ export default function RrbZonePageView({
           {/* Answer key checkers */}
           <section className={`mt-8 ${SEO_CARD} border-l-4 border-l-[#DC2626] p-5`}>
             <h2 className="text-[19px] sm:text-[20px] font-extrabold text-[#111827] dark:text-[#F8FAFC] flex flex-wrap items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <FileCheck2 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               Check your {activeZone.name} ({activeZone.code}) answer key score
             </h2>
             <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
@@ -711,7 +711,7 @@ export default function RrbZonePageView({
             <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
               {zoneFaqs.map((faq, i) => (
                 <details key={faq.q} open={i === 0} className="px-4 sm:px-5 py-4">
-                  <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                  <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                   <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
                     {faq.a.split(activeZone.officialUrl).map((part, j, arr) => (
                       <React.Fragment key={j}>
@@ -774,7 +774,7 @@ export default function RrbZonePageView({
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4">
-          <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={nav('home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">RRB Zones</span>
         </nav>
@@ -782,7 +782,7 @@ export default function RrbZonePageView({
         {/* Charcoal Hero + Search & Tier Controls */}
         <section className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
               21 Regional Boards
             </span>
@@ -885,7 +885,7 @@ export default function RrbZonePageView({
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
                 <h2 className="text-base font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <BellRing className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                  <BellRing className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                   Latest Official RRB Notices
                 </h2>
                 <span className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] font-semibold">

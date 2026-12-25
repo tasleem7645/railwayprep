@@ -39,7 +39,7 @@ export default function ReferralWelcomeBanner({ refCode, onClaimSignup }) {
               `Invite code ${refCode} applied — create your free account to claim your ₹40 Study Wallet bonus.`
             )
           }
-          className="px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+          className="px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
         >
           <span>Claim ₹40 Bonus &amp; Signup</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

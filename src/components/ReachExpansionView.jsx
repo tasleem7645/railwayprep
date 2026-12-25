@@ -319,7 +319,7 @@ export default function ReachExpansionView({ routeKey, onNavigateTab }) {
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
       <header className="space-y-2">
-        <p className="text-xs font-black tracking-wider text-[#B34A08]">
+        <p className="text-xs font-bold tracking-wider text-[#B34A08]">
           RAILWAYPREP PRO • {hi ? 'निःशुल्क • लॉगिन आवश्यक नहीं' : 'FREE • NO LOGIN REQUIRED'}
         </p>
         <h1 className="text-3xl font-black text-[#102A43] sm:text-4xl">{title}</h1>

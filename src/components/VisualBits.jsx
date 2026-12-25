@@ -157,7 +157,7 @@ export function LinkTile({ href, onClick, icon: Icon, title, sub, tone: toneName
         <span className="block text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] leading-snug break-words">{title}</span>
         {sub && <span className="block text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-snug break-words">{sub}</span>}
       </span>
-      <ArrowRight className="w-4 h-4 shrink-0 text-[#EA580C] dark:text-[#FB923C] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+      <ArrowRight className="w-4 h-4 shrink-0 text-[#C24E0A] dark:text-[#FB923C] group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
     </a>
   );
 }

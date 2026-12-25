@@ -99,7 +99,7 @@ export default function ChapterMasteryPanel({
   return (
     <div className="space-y-4">
       <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-4 sm:p-5">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">Chapter Mastery</p>
+        <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]">Chapter Mastery</p>
         <h2 className="mt-1 text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
           {chapters.length} Chapters • {totalParts} Part Tests + Continue Practice
         </h2>
@@ -179,7 +179,7 @@ export default function ChapterMasteryPanel({
                   <div className="rounded-xl border border-[#FED7AA] dark:border-[#5C3218] bg-[#FFF7ED] dark:bg-[#2B1D14] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                     <div className="flex-1 min-w-0">
                       <p className="flex items-center gap-1.5 text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                        <Target className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                        <Target className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                         {stats.isComplete ? 'Revision Round — Continue Practice' : 'Continue Practice'}
                         {!isPaidPro && (
                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[10px] font-extrabold bg-[#EA580C] text-white">

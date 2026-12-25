@@ -24,7 +24,7 @@ export default function ContributorRoleBadge({
   const label = short ? type.shortLabel : type.label;
   return (
     <span
-      className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide ${type.badgeClass} ${className}`}
+      className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${type.badgeClass} ${className}`}
       title={`${type.label}${badge && badge !== type.label ? ` • ${badge}` : ''} — ${type.description}`}
       aria-label={`Community role: ${type.label}${badge ? `, badge ${badge}` : ''}`}
     >

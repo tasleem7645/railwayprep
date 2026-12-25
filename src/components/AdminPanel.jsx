@@ -46,7 +46,7 @@ const ADMIN_DOMAINS = [
   {
     id: 'revenue',
     label: '1. Revenue & Ops',
-    accent: 'text-[#EA580C] dark:text-[#FB923C]',
+    accent: 'text-[#C24E0A] dark:text-[#FB923C]',
     items: [
       { key: 'payments', icon: Wallet, title: 'Payments', desc: 'Razorpay payments, activation pending, refunds', keywords: 'razorpay payment activation refund' },
       { key: 'revenue', icon: BarChart3, title: 'Revenue Ledger', desc: 'Daily, monthly, yearly & per-student revenue with fee and net', keywords: 'revenue ledger income daily monthly yearly fee settlement' },
@@ -173,7 +173,7 @@ const PINNED_ITEMS = [
   { key: 'livetest', icon: Trophy, title: 'Live Test' },
 ];
 
-function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, hint = '' }) {
+function Stat({ label, value, sub, accent = 'text-[#C24E0A]', onClick = null, hint = '' }) {
   const Tag = onClick ? 'button' : 'div';
   return (
     <Tag
@@ -181,10 +181,10 @@ function Stat({ label, value, sub, accent = 'text-[#EA580C]', onClick = null, hi
       onClick={onClick || undefined}
       className={`${cardCls} text-left w-full ${onClick ? 'cursor-pointer transition-all hover:border-[#EA580C]' : ''}`}
     >
-      <p className={`text-[11px] font-black uppercase tracking-wider ${accent}`}>{label}</p>
+      <p className={`text-[11px] font-bold uppercase tracking-wider ${accent}`}>{label}</p>
       <p className="mt-1 text-2xl font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums">{value ?? '—'}</p>
       {sub ? <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] mt-0.5">{sub}</p> : null}
-      {onClick ? <p className="mt-1.5 text-[11px] font-bold text-[#EA580C] dark:text-[#FB923C]">{hint || 'Open full view →'}</p> : null}
+      {onClick ? <p className="mt-1.5 text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C]">{hint || 'Open full view →'}</p> : null}
     </Tag>
   );
 }
@@ -573,7 +573,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       <div className="min-h-screen bg-[#FAF9F6] dark:bg-[#0B0E14] px-4 py-12">
         <div className="mx-auto max-w-xl">
           <div className={cardCls + ' text-center space-y-3'}>
-            <ShieldCheck className="mx-auto w-10 h-10 text-[#EA580C]" />
+            <ShieldCheck className="mx-auto w-10 h-10 text-[#C24E0A]" />
             <h1 className="text-xl font-black text-[#111827] dark:text-[#F8FAFC]">Admin Panel</h1>
             <p className="text-sm text-[#475569] dark:text-[#94A3B8]">This area is restricted to the RailwayPrep administrator. Please sign in with the admin account.</p>
             {onNavigateTab ? <button className={btnCls} onClick={() => window.open('/', '_blank', 'noopener')}>Go to Home</button> : null}
@@ -749,7 +749,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
   const renderAdminNav = (onSelect = null) => (
     <>
       <div className="space-y-1">
-        <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">Pinned — Daily Work</p>
+        <p className="px-2.5 text-[10.5px] font-bold uppercase tracking-wider text-[#8FB3D9]">Pinned — Daily Work</p>
         <div className="space-y-0.5">
           {PINNED_ITEMS.map((item) => {
             const active = view === item.key && !subViewOpen;
@@ -769,7 +769,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <span className="truncate">{item.title}</span>
                 </span>
                 {badge && Number(badge.text) > 0 && badge.urgent && (
-                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
+                  <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 tabular-nums bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
                 )}
               </button>
             );
@@ -778,7 +778,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
       </div>
       {ADMIN_DOMAINS.map((domain) => (
         <div key={domain.id} className="space-y-1">
-          <p className="px-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">{domain.label}</p>
+          <p className="px-2.5 text-[10.5px] font-bold uppercase tracking-wider text-[#8FB3D9]">{domain.label}</p>
           <div className="space-y-0.5">
             {domain.items.map((item) => {
               const active = view === item.key && !subViewOpen;
@@ -798,7 +798,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     <span className="truncate">{item.title}</span>
                   </span>
                   {badge && Number(badge.text) > 0 && (
-                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black shrink-0 tabular-nums ${
+                    <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 tabular-nums ${
                       active ? 'bg-white/20 text-white rp-keep-white' : badge.crit ? 'bg-[#DC2626] text-white rp-keep-white' : badge.urgent ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white/10 text-[#C7D8EA]'
                     }`}>{badge.text}</span>
                   )}
@@ -825,7 +825,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0B2A4A] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white rp-keep-white">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0B2A4A] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white rp-keep-white">
                   RailwayPrep Admin Panel
                 </p>
                 {pendingTotal > 0 && (
@@ -913,7 +913,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
 
           {studentMatches.length > 0 && (
             <div className="space-y-1.5 pt-1" aria-label="Student search results">
-              <span className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">Students — tap to open Student 360</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]">Students — tap to open Student 360</span>
               <div className="grid sm:grid-cols-2 gap-1.5">
                 {studentMatches.map((m) => (
                   <button
@@ -931,7 +931,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       <span className="block truncate text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{m.name}</span>
                       <span className="block truncate text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">{m.detail}</span>
                     </span>
-                    <span className="shrink-0 text-[11px] font-extrabold text-[#EA580C]">{m.kind === 'payment' ? 'Payment · 360 →' : 'Student 360 →'}</span>
+                    <span className="shrink-0 text-[11px] font-extrabold text-[#C24E0A]">{m.kind === 'payment' ? 'Payment · 360 →' : 'Student 360 →'}</span>
                   </button>
                 ))}
               </div>
@@ -991,10 +991,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                       : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#0B2A4A] dark:text-[#F8FAFC]'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  <Icon className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                   <span>{item.title}</span>
                   {badge && Number(badge.text) > 0 && badge.urgent && (
-                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EA580C] text-white rp-keep-white">{badge.text}</span>
                   )}
                 </button>
               );
@@ -1053,7 +1053,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   >
                     <span>{item.title}</span>
                     {badge && Number(badge.text) > 0 && (
-                      <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${badge.crit ? 'bg-[#DC2626] text-white rp-keep-white' : badge.urgent ? 'bg-orange-100 text-[#C24E0A]' : 'bg-slate-100 dark:bg-[#1E2433] text-[#475569] dark:text-slate-300'}`}>
+                      <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${badge.crit ? 'bg-[#DC2626] text-white rp-keep-white' : badge.urgent ? 'bg-orange-100 text-[#C24E0A]' : 'bg-slate-100 dark:bg-[#1E2433] text-[#475569] dark:text-slate-300'}`}>
                         {badge.text}
                       </span>
                     )}
@@ -1078,7 +1078,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
           >
             <div className="flex items-center justify-between gap-3 px-4 pt-5 pb-3 border-b border-white/10 shrink-0">
               <div className="min-w-0">
-                <p className="text-[10.5px] font-black uppercase tracking-wider text-[#8FB3D9]">RailwayPrep</p>
+                <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#8FB3D9]">RailwayPrep</p>
                 <p className="text-base font-black text-white rp-keep-white truncate">Admin Menu</p>
               </div>
               <button
@@ -1113,7 +1113,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             {(view || subViewOpen) && (
               <div className={`${cardCls} !py-3.5 flex flex-wrap items-center justify-between gap-3`}>
                 <div className="min-w-0">
-                  <p className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                     {student360State
                       ? 'User 360° Profile'
                       : membershipModalUser
@@ -1214,7 +1214,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                               {item.detail ? <span className="block truncate text-[12px] text-[#475569] dark:text-[#94A3B8]">{item.detail}</span> : null}
                             </span>
                             <span
-                              className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${
+                              className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${
                                 item.urgency === 'critical'
                                   ? 'bg-[#DC2626] text-white rp-keep-white'
                                   : item.urgency === 'urgent'
@@ -1301,7 +1301,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                   <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                     {ADMIN_DOMAINS.map((domain) => (
                       <div key={domain.id} className={`${cardCls} space-y-3`}>
-                        <p className={`text-xs font-black uppercase tracking-wider ${domain.accent}`}>
+                        <p className={`text-xs font-bold uppercase tracking-wider ${domain.accent}`}>
                           {domain.label}
                         </p>
                         <div className="space-y-1.5">
@@ -1321,7 +1321,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                                 className="w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#E5E7EB] dark:border-[#2A3244] hover:border-[#EA580C] text-left cursor-pointer transition-colors"
                               >
                                 <span className="inline-flex items-center gap-2.5 min-w-0">
-                                  <Icon className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                                  <Icon className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
                                   <span className="min-w-0">
                                     <span className="block text-[13px] font-bold text-[#111827] dark:text-[#F8FAFC] truncate">{item.title}</span>
                                     <span className="block text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">{item.desc}</span>
@@ -1329,7 +1329,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                                 </span>
                                 <span className="inline-flex items-center gap-1.5 shrink-0">
                                   {badge && Number(badge.text) > 0 && (
-                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${badge.crit ? 'bg-[#DC2626] text-white rp-keep-white' : badge.urgent ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-slate-300 border border-[#DFE3E8] dark:border-[#252B3B]'}`}>
+                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.crit ? 'bg-[#DC2626] text-white rp-keep-white' : badge.urgent ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-slate-300 border border-[#DFE3E8] dark:border-[#252B3B]'}`}>
                                       {badge.text}
                                     </span>
                                   )}
@@ -1394,7 +1394,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <section className="space-y-3">
                 <div className={cardCls + ' space-y-3'}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                       Showing {crmRows.length} of {crmTotal} users (Page {crmPage + 1}/{crmTotalPages})
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -1446,7 +1446,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     </button>
                     {selectedUserIds.length > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="font-black text-[#EA580C]">{selectedUserIds.length} user(s) selected</span>
+                        <span className="font-black text-[#C24E0A]">{selectedUserIds.length} user(s) selected</span>
                         <button type="button" className="text-[11px] font-bold text-[#64748B] underline cursor-pointer" onClick={() => setSelectedUserIds([])}>Clear</button>
                       </div>
                     )}
@@ -1456,7 +1456,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 {selectedUserIds.length > 0 && (
                   <div className="rounded-2xl border-2 border-[#EA580C] bg-orange-50/70 dark:bg-[#1E1712] p-4 shadow-xs space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs font-black uppercase tracking-wider text-[#EA580C]">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#C24E0A]">
                         Bulk Operation — {selectedUserIds.length} Selected Student{selectedUserIds.length > 1 ? 's' : ''}
                       </p>
                       <button type="button" className="text-xs font-bold text-[#64748B] hover:text-[#111827] dark:hover:text-white cursor-pointer" onClick={() => setSelectedUserIds([])}>Close</button>
@@ -1547,10 +1547,10 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] truncate">{p.full_name || 'Student'}</h3>
-                              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${p.is_pass_pro ? 'bg-[#181B22] text-white rp-keep-white' : 'bg-[#F8FAFC] dark:bg-[#1C2230] text-[#475569] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B]'}`}>
+                              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${p.is_pass_pro ? 'bg-[#181B22] text-white rp-keep-white' : 'bg-[#F8FAFC] dark:bg-[#1C2230] text-[#475569] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B]'}`}>
                                 {p.pass_pro_plan || (p.is_pass_pro ? 'Pass Pro' : 'Free')}
                               </span>
-                              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase ${adFree ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-orange-50 dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]'}`}>
+                              <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${adFree ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-orange-50 dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]'}`}>
                                 {adFree ? 'Ad-Free ✓' : 'Ads Shown'}
                               </span>
                               <AdminVerifiedBadge row={p} />
@@ -1620,7 +1620,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             {!subViewOpen && view === 'payments' && (
               <section className="space-y-4">
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <Stat label="Activation Pending" value={pendingPayCount} sub="Paid on Razorpay, Pass not active yet" accent="text-[#EA580C]" onClick={() => setPayFilter('pending')} hint="View activation pending →" />
+                  <Stat label="Activation Pending" value={pendingPayCount} sub="Paid on Razorpay, Pass not active yet" accent="text-[#C24E0A]" onClick={() => setPayFilter('pending')} hint="View activation pending →" />
                   <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${settledPayments.length} paid transactions${payments.length >= 500 ? ' (latest 500 loaded)' : ''}`} accent="text-[#16A34A] dark:text-[#4ADE80]" onClick={() => open('revenue')} hint="Open Revenue Ledger →" />
                   <Stat label="Live Telemetry" value="15m Pulse" sub="Active students & today earnings" accent="text-[#0369A1] dark:text-[#38BDF8]" onClick={() => open('live')} hint="Open Live Pulse →" />
                   <Stat label="Possible Duplicate Charges" value={duplicateSuspectIds.size} sub={duplicateSuspectIds.size ? 'Second approved payment within 7 days — refund check needed' : 'No double-charge suspects'} accent={duplicateSuspectIds.size ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[#16A34A] dark:text-[#4ADE80]'} onClick={() => setPayFilter('duplicates')} hint="View duplicates →" />
@@ -1679,12 +1679,12 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">₹{p.amount} • {p.plan_key || 'Pass Pro'}</h3>
                             {duplicateSuspectIds.has(String(p.id)) && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-black uppercase text-white">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold uppercase text-white">
                                 <AlertTriangle className="w-3 h-3" />Possible Duplicate — Refund Check
                               </span>
                             )}
                             {dupCount > 1 && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-[#3A1616] px-2 py-0.5 text-[10px] font-black uppercase text-[#DC2626] dark:text-[#F87171]">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 dark:bg-[#3A1616] px-2 py-0.5 text-[10px] font-bold uppercase text-[#DC2626] dark:text-[#F87171]">
                                 <AlertTriangle className="w-3 h-3" />Duplicate Payment ID ({dupCount}x)
                               </span>
                             )}
@@ -1693,7 +1693,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                             {p.user_email} • {payRef.label}: <span className="font-mono">{payRef.value}</span>
                             {p.payment_method ? ` • ${p.payment_method === 'razorpay' ? 'Razorpay' : p.payment_method}` : ''}
                           </p>
-                          <p className={`text-[12px] font-bold uppercase mt-0.5 ${payState.actionable ? 'text-[#EA580C]' : payState.kind === 'approved' ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>{payState.label} • {new Date(p.created_at).toLocaleString('en-IN')}</p>
+                          <p className={`text-[12px] font-bold uppercase mt-0.5 ${payState.actionable ? 'text-[#C24E0A]' : payState.kind === 'approved' ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>{payState.label} • {new Date(p.created_at).toLocaleString('en-IN')}</p>
                           {(payState.kind === 'incomplete_checkout' || payState.kind === 'checkout_in_progress' || payState.kind === 'expired') && (
                             <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">Checkout was not completed — no payment was received, so no action is needed. The student can pay again anytime.</p>
                           )}
@@ -1763,7 +1763,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
               <section className="space-y-3">
                 {(view === 'reports' ? openReports : contributions).map((r) => (
                   <div key={r.id} className={cardCls}>
-                    <p className="text-[11px] font-black uppercase text-[#EA580C]">{r.issue_type} • {r.status}</p>
+                    <p className="text-[11px] font-bold uppercase text-[#C24E0A]">{r.issue_type} • {r.status}</p>
                     <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] mt-0.5">{r.question_preview || r.shift_title || 'Report'}</h3>
                     <p className="text-[13px] text-[#475569] dark:text-[#94A3B8] whitespace-pre-wrap mt-1">{r.issue_note || ''}</p>
                     <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-1">{r.reporter_email || 'Guest'} • {new Date(r.created_at).toLocaleString('en-IN')}</p>
@@ -2010,14 +2010,14 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
             {!student360State && membershipModalUser && (
               <section aria-label="Flexible Membership & Ad-Free Override" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs overflow-hidden">
                 <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white">
-                  <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">Flexible Membership &amp; Ad-Free Override</p>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#FDBA74]">Flexible Membership &amp; Ad-Free Override</p>
                   <h3 className="text-lg font-black truncate text-white">{membershipModalUser.full_name || 'Student'}</h3>
                   <p className="text-xs text-slate-300 truncate">{membershipModalUser.email}</p>
                 </div>
                 <div className="p-4 sm:p-5 space-y-4">
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-[11px] font-black uppercase tracking-wider text-[#EA580C] mb-1">Plan Type</label>
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] mb-1">Plan Type</label>
                       <select
                         className={inputCls}
                         value={membershipDraft.plan || 'admin_grant'}
@@ -2041,7 +2041,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     </div>
                     <div className="grid sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[11px] font-black uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1">Validity Days</label>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1">Validity Days</label>
                         <input
                           type="number"
                           className={inputCls}
@@ -2051,7 +2051,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-black uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1">Admin Note (Optional)</label>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1">Admin Note (Optional)</label>
                         <input
                           className={inputCls}
                           placeholder="Reason / note"

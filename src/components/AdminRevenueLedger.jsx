@@ -163,7 +163,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <IndianRupee className="w-4 h-4 text-[#EA580C]" />Revenue Ledger
+            <IndianRupee className="w-4 h-4 text-[#C24E0A]" />Revenue Ledger
           </h2>
           <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
             Approved Razorpay payments only. Wallet amount is discount, not cash. Fee / net shows “—” until
@@ -188,7 +188,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
               title={`View ${label} payments`}
               className={`${cardCls} text-left w-full min-w-0 cursor-pointer transition-all hover:border-[#EA580C] ${active ? '!border-[#EA580C] ring-1 ring-[#EA580C]' : ''}`}
             >
-              <span className="flex items-center justify-between gap-1 text-[11px] font-black uppercase tracking-wider text-[#EA580C]">
+              <span className="flex items-center justify-between gap-1 text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]">
                 <span className="truncate">{label}</span>
                 <ChevronRight className="w-4 h-4 shrink-0 opacity-70" aria-hidden="true" />
               </span>
@@ -212,12 +212,12 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
         <button
           type="button"
           onClick={onOpenPayments}
-          className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8] underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#EA580C]"
+          className="text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8] underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#C24E0A]"
         >
           Failed / abandoned / pending checkouts: {notRevenue.length} (not revenue) — view in Payments →
         </button>
         {dayFilter && (
-          <button type="button" onClick={() => setDayFilter('')} className="block text-[11px] font-bold text-[#EA580C] underline cursor-pointer">
+          <button type="button" onClick={() => setDayFilter('')} className="block text-[11px] font-bold text-[#C24E0A] underline cursor-pointer">
             Clear day filter
           </button>
         )}
@@ -225,7 +225,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
 
       <div className={cardCls + ' space-y-3'}>
         <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-          <Wallet className="w-4 h-4 text-[#EA580C]" />Payments
+          <Wallet className="w-4 h-4 text-[#C24E0A]" />Payments
         </h3>
         {visible.length ? (
           <div className="overflow-x-auto -mx-1 px-1">
@@ -247,7 +247,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
                       <button
                         type="button"
                         onClick={() => p.user_id && onOpen360?.(p.user_id, nameById.get(String(p.user_id)) || '')}
-                        className="text-left font-bold cursor-pointer hover:text-[#EA580C]"
+                        className="text-left font-bold cursor-pointer hover:text-[#C24E0A]"
                         title="Open student 360 profile"
                       >
                         {nameById.get(String(p.user_id)) || p.user_email || 'Student'}
@@ -279,7 +279,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
       <div className="grid lg:grid-cols-2 gap-4 items-start">
         <div className={cardCls + ' space-y-2.5'}>
           <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <CalendarDays className="w-4 h-4 text-[#EA580C]" />Daily Revenue (IST)
+            <CalendarDays className="w-4 h-4 text-[#C24E0A]" />Daily Revenue (IST)
           </h3>
           {daily.length ? daily.map((d) => (
             <button
@@ -291,7 +291,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
             >
               <span className="flex flex-wrap justify-between gap-2">
                 <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] inline-flex items-center gap-1">
-                  {d.day}<ChevronRight className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  {d.day}<ChevronRight className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                 </span>
                 <span className="font-black tabular-nums text-[#111827] dark:text-[#F8FAFC]">{inr(d.gross)}</span>
               </span>
@@ -304,7 +304,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
 
         <div className={cardCls + ' space-y-2.5'}>
           <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-            <Users className="w-4 h-4 text-[#EA580C]" />Per-Student Total
+            <Users className="w-4 h-4 text-[#C24E0A]" />Per-Student Total
           </h3>
           {perUser.length ? perUser.map((u) => (
             <button
@@ -317,7 +317,7 @@ export default function AdminRevenueLedger({ payments = [], profiles = [], cardC
               <span className="flex flex-wrap justify-between gap-2">
                 <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] inline-flex items-center gap-1 min-w-0">
                   <span className="truncate">{nameById.get(String(u.userId)) || u.email || 'Student'}</span>
-                  <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                  <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
                 </span>
                 <span className="font-black tabular-nums text-[#111827] dark:text-[#F8FAFC]">{inr(u.gross)}</span>
               </span>

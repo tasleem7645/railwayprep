@@ -137,7 +137,7 @@ export default function PaidPdfBundleModal({
                   key={ex.key}
                   type="button"
                   onClick={() => handleSelectExam(ex.key)}
-                  className={`min-h-[40px] px-3 py-1.5 rounded-md text-xs font-black cursor-pointer transition-colors ${
+                  className={`min-h-[40px] px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer transition-colors ${
                     selectedExamKey === ex.key
                       ? 'bg-[#C24E0A] text-white'
                       : 'bg-white border border-[#DFE3E8] text-[#102A43] hover:border-[#C3CCD4]'
@@ -250,13 +250,13 @@ export default function PaidPdfBundleModal({
             <div className="p-4 rounded-lg bg-[#F7F9FB] border border-[#DFE3E8] space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <div className="text-xs font-black text-[#102A43]">{selectedTest.title}</div>
+                  <div className="text-xs font-bold text-[#102A43]">{selectedTest.title}</div>
                   <div className="text-[11px] text-[#5B6570] mt-0.5">
                     Includes diagrams, tables, highlighted official answer keys and bilingual solutions.
                   </div>
                 </div>
                 {accessStatus === 'open' && (
-                  <span className="px-2 py-0.5 rounded-md bg-[#1E7A46] text-white text-[10px] font-black shrink-0 flex items-center gap-1">
+                  <span className="px-2 py-0.5 rounded-md bg-[#1E7A46] text-white text-[10px] font-bold shrink-0 flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> FREE
                   </span>
                 )}
@@ -268,7 +268,7 @@ export default function PaidPdfBundleModal({
                     type="button"
                     disabled={generating}
                     onClick={() => handleExportPdf('print')}
-                    className="min-h-[48px] py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="min-h-[48px] py-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <Printer className="w-4 h-4" />
                     <span>{generating ? 'Preparing PDF…' : 'Save A4 PDF / Print'}</span>

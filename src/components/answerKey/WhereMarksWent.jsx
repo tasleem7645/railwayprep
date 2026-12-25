@@ -73,7 +73,7 @@ export default function WhereMarksWent({ result, className = '' }) {
               : 'An exact account of the gap between your score and full marks.'}
           </p>
         </div>
-        <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[11px] font-black text-[#1D6FB8] shrink-0">
+        <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[11px] font-bold text-[#1D6FB8] shrink-0">
           {formatMarks(equation.rawScore)} / {formatMarks(equation.maxMarks)} marks
         </span>
       </div>
@@ -159,7 +159,7 @@ export default function WhereMarksWent({ result, className = '' }) {
       {/* Section / subject bars */}
       {groups.length > 0 && (
         <div className="space-y-3 pt-1">
-          <h4 className="text-xs font-black text-[#102A43] flex items-center gap-2">
+          <h4 className="text-xs font-bold text-[#102A43] flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-[#1D6FB8]" />
             <span>
               {groupKind === 'section'
@@ -211,7 +211,7 @@ export default function WhereMarksWent({ result, className = '' }) {
       {/* Negative marking + skipped insight cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div className="p-3 rounded-2xl bg-[#FFF1F2] border border-[#F5B8C4] space-y-1">
-          <div className="text-xs font-black text-[#BE123C] flex items-center gap-1.5">
+          <div className="text-xs font-bold text-[#BE123C] flex items-center gap-1.5">
             <XCircle className="w-3.5 h-3.5" />
             <span>Negative marking cost: {formatMarks(negative.totalLoss)} marks</span>
           </div>
@@ -230,7 +230,7 @@ export default function WhereMarksWent({ result, className = '' }) {
         </div>
 
         <div className="p-3 rounded-2xl bg-[#FFF3EA] border border-[#F0C9A8] space-y-1">
-          <div className="text-xs font-black text-[#C24E0A] flex items-center gap-1.5">
+          <div className="text-xs font-bold text-[#C24E0A] flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>
               {skipped.count} skipped · {formatMarks(skipped.potentialMarks)} marks untouched
@@ -249,7 +249,7 @@ export default function WhereMarksWent({ result, className = '' }) {
       {/* Dropped / bonus clarity */}
       {bonus.count > 0 && (
         <div className="p-3 rounded-2xl bg-[#EEF5FC] border border-[#BFD9F2] space-y-1">
-          <div className="text-xs font-black text-[#1D6FB8] flex items-center gap-1.5">
+          <div className="text-xs font-bold text-[#1D6FB8] flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>
               {bonus.count} dropped question{bonus.count === 1 ? '' : 's'} ·{' '}
@@ -267,7 +267,7 @@ export default function WhereMarksWent({ result, className = '' }) {
       {/* Marked-for-review split (only when the sheet carries status) */}
       {markedReview && (
         <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] space-y-1">
-          <div className="text-xs font-black text-[#102A43] flex items-center gap-1.5">
+          <div className="text-xs font-bold text-[#102A43] flex items-center gap-1.5">
             <Bookmark className="w-3.5 h-3.5 text-[#C24E0A]" />
             <span>Questions you marked for review: {markedReview.marked.total}</span>
           </div>

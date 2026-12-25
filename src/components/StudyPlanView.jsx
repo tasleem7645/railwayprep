@@ -69,14 +69,14 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]" aria-label="Breadcrumb">
-            <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="hover:text-[#EA580C] hover:underline">
+            <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="hover:text-[#C24E0A] hover:underline">
               {hi ? 'होम' : 'Home'}
             </a>
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             <a
               href={hi ? `/hi/${plan.examRoute}` : plan.examHref}
               onClick={nav(hi ? `hi/${plan.examRoute}` : plan.examRoute)}
-              className="hover:text-[#EA580C] hover:underline"
+              className="hover:text-[#C24E0A] hover:underline"
             >
               {plan.nameEn}
             </a>
@@ -98,7 +98,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
         {/* Option 4 Charcoal Hero + Progress Meter */}
         <header className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <CalendarDays className="w-3.5 h-3.5" aria-hidden="true" />
               {hi ? '30-दिन रोडमैप' : '30-Day Mastery Roadmap'}
             </span>
@@ -165,7 +165,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
         {weeks.map(({ week, days }) => (
           <section key={week} id={`plan-week-${week}`} className="scroll-mt-24" aria-label={hi ? `सप्ताह ${week}` : `Week ${week}`}>
             <h2 className="text-[19px] font-extrabold text-[#111827] dark:text-[#F8FAFC] flex flex-wrap items-center gap-x-2 gap-y-1">
-              <CalendarDays className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <CalendarDays className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               {hi ? `सप्ताह ${week}` : `Week ${week}`}
               <span className="text-[13px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                 ({hi ? 'दिन' : 'Days'} {days[0].day}–{days[days.length - 1].day})
@@ -227,7 +227,7 @@ export default function StudyPlanView({ slug = '', lang = 'en', onNavigateTab = 
           <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#252B3B]">
             {faqs.map((f) => (
               <details key={f.q} className="py-3.5">
-                <summary className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{f.q}</summary>
+                <summary className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{f.q}</summary>
                 <p className="text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] mt-2 leading-relaxed">{f.a}</p>
               </details>
             ))}

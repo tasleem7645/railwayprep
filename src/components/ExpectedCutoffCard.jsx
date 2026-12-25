@@ -65,7 +65,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
       text: `+${delta} marks above the expected RRB ${benchmark.zone.name} (${selectedCategory}) zone cutoff estimate`,
       boxClass: 'border-emerald-500/40 bg-gradient-to-br from-emerald-950/35 via-slate-900/90 to-slate-900',
       badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-      barClass: 'bg-gradient-to-r from-teal-500 to-emerald-400',
+      barClass: 'bg-gradient-to-r from-sky-500 to-emerald-400',
       deltaClass: 'text-emerald-400',
     },
     borderline: {
@@ -92,9 +92,9 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <Target className="w-4 h-4 text-teal-400" />
+            <Target className="w-4 h-4 text-sky-400" />
             <h3 className="text-sm font-black text-white">RRB Zone Selection & Cutoff Predictor</h3>
-            <span className={`px-2 py-0.5 rounded-full border text-[10px] font-black uppercase ${statusConfig.badgeClass}`}>
+            <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase ${statusConfig.badgeClass}`}>
               {needsZone ? 'SELECT YOUR ZONE' : statusConfig.badge}
             </span>
           </div>
@@ -108,9 +108,9 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-black transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-teal-500 text-slate-950 shadow'
+                  ? 'bg-sky-500 text-slate-950 shadow'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -124,7 +124,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
       {benchmark.mode !== 'qualifying' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-1">
           <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800">
-            <MapPin className="w-3.5 h-3.5 text-teal-400 shrink-0" />
+            <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />
             <span className="text-slate-400 text-[11px] shrink-0">Target Zone:</span>
             <select
               value={selectedZoneCode}
@@ -230,7 +230,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
         <div className="p-3.5 rounded-xl bg-slate-950/75 border border-slate-800/80 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px]">
             <span className="font-bold text-slate-200 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-teal-400" />
+              <TrendingUp className="w-3.5 h-3.5 text-sky-400" />
               <span>Historical Cutoff Trend vs. Your Score ({selectedCategory})</span>
             </span>
             <span className="text-[10px] text-slate-400">Max: {benchmark.maxMarks}</span>
@@ -256,7 +256,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
                   <div className="col-span-6 h-2 rounded-full bg-slate-900 overflow-hidden">
                     <div className={`h-full rounded-full ${row.cls}`} style={{ width: `${barW}%` }} />
                   </div>
-                  <span className={`col-span-2 text-right font-mono ${row.highlight ? 'font-black text-teal-300' : 'text-slate-300 font-bold'}`}>
+                  <span className={`col-span-2 text-right font-mono ${row.highlight ? 'font-black text-sky-300' : 'text-slate-300 font-bold'}`}>
                     {row.val}
                   </span>
                 </div>
@@ -279,12 +279,12 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
               onClick={() => setSelectedCategory(cat)}
               className={`p-1.5 sm:p-2 rounded-xl border text-center transition-all cursor-pointer min-w-0 min-h-[52px] ${
                 isSelected
-                  ? 'border-teal-500/60 bg-slate-900'
+                  ? 'border-sky-500/60 bg-slate-900'
                   : 'border-slate-800/80 bg-slate-950/50 hover:border-slate-700'
               }`}
             >
               <div className="text-[10px] font-bold text-slate-400">{cat}</div>
-              <div className="text-xs font-black text-white mt-0.5">{catTarget}</div>
+              <div className="text-xs font-bold text-white mt-0.5">{catTarget}</div>
               <div className={`text-[10px] font-bold mt-0.5 ${passed ? 'text-emerald-400' : 'text-rose-400'}`}>
                 {passed ? 'Pass ✓' : 'Low'}
               </div>
@@ -297,7 +297,7 @@ export default function ExpectedCutoffCard({ test, finalScore }) {
       )}
 
       <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
-        <ShieldCheck className="w-3.5 h-3.5 text-teal-500/70 shrink-0" />
+        <ShieldCheck className="w-3.5 h-3.5 text-sky-500/70 shrink-0" />
         <span>{benchmark.note}</span>
       </div>
     </div>

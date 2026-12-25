@@ -64,7 +64,7 @@ export default function CompareChecks({ checks = [], defaultSelectedIds }) {
           const on = selected.includes(c.id);
           return (
             <button key={c.id} type="button" onClick={() => toggle(c.id)} aria-pressed={on}
-              className={`min-h-[38px] rounded-full px-3 text-xs font-black cursor-pointer border ${on
+              className={`min-h-[38px] rounded-full px-3 text-xs font-bold cursor-pointer border ${on
                 ? 'bg-[#102A43] text-white rp-keep-white border-[#102A43]'
                 : 'bg-[#F8FAFC] text-[#102A43] border-[#DFE3E8]'}`}>
               {nameOf(c, i)}
@@ -80,7 +80,7 @@ export default function CompareChecks({ checks = [], defaultSelectedIds }) {
           <table className="w-full text-[13px] sm:text-sm border-collapse min-w-[320px]">
             <thead>
               <tr>
-                <th className="sticky left-0 bg-white text-left text-[11px] font-black text-[#5B6570] py-2 pr-2 align-bottom"> </th>
+                <th className="sticky left-0 bg-white text-left text-[11px] font-bold text-[#5B6570] py-2 pr-2 align-bottom"> </th>
                 {chosen.map((c, i) => (
                   <th key={c.id} className="text-left font-black text-[#102A43] py-2 px-2 align-bottom min-w-[98px] break-words">
                     {nameOf(c, checks.indexOf(c))}
@@ -93,7 +93,7 @@ export default function CompareChecks({ checks = [], defaultSelectedIds }) {
                 const bestId = bestIdFor(row);
                 return (
                   <tr key={row.key} className="border-t border-[#DFE3E8]">
-                    <th scope="row" className="sticky left-0 bg-white text-left text-[11px] font-black text-[#5B6570] py-2.5 pr-2 whitespace-nowrap">
+                    <th scope="row" className="sticky left-0 bg-white text-left text-[11px] font-bold text-[#5B6570] py-2.5 pr-2 whitespace-nowrap">
                       {row.label}
                     </th>
                     {chosen.map((c) => {

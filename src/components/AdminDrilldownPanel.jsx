@@ -144,7 +144,7 @@ export default function AdminDrilldownPanel({
     >
       <div className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] px-5 py-4 text-white flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] font-black uppercase tracking-wider text-[#FDBA74]">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-[#FDBA74]">
             Live Drill-Down Records • {filtered.length} {filtered.length === 1 ? 'record' : 'records'}
           </p>
           <h3 className="font-black text-base sm:text-lg truncate text-white">
@@ -229,14 +229,14 @@ export default function AdminDrilldownPanel({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">{r.full_name || 'Student'}</span>
                       <span className="rounded-full bg-[#181B22] text-white px-2 py-0.5 text-[10px] font-bold">{r.pass_pro_plan || 'free'}</span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]'}`}>
                         {adFree ? 'Ad-Free ✓' : 'Ads On'}
                       </span>
                       <AdminVerifiedBadge row={r} />
                     </div>
                     <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">{r.email || r.user_id}</p>
                     <p className="text-[11px] font-semibold text-[#33506E] dark:text-[#CBD5E1] mt-1">
-                      Page: <span className="font-mono text-[#EA580C]">{r.page || '/'}</span> • Last seen: <b>{timeAgoLabel(r.last_seen)}</b> ({formatIstDateTime(r.last_seen)})
+                      Page: <span className="font-mono text-[#C24E0A]">{r.page || '/'}</span> • Last seen: <b>{timeAgoLabel(r.last_seen)}</b> ({formatIstDateTime(r.last_seen)})
                       {r.tests_today !== undefined ? ` • Tests today: ${r.tests_today}` : ''}
                     </p>
                   </div>
@@ -268,7 +268,7 @@ export default function AdminDrilldownPanel({
               return (
                 <div key={`${r.page}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-mono font-extrabold text-sm text-[#EA580C] break-all">{r.page || '/'}</p>
+                    <p className="font-mono font-extrabold text-sm text-[#C24E0A] break-all">{r.page || '/'}</p>
                     <p className="text-xs text-[#33506E] dark:text-[#CBD5E1] mt-1">
                       Visits: <b>{r.visits ?? 0}</b> • Views: <b>{r.pageviews ?? 0}</b> • Last hit: <b>{timeAgoLabel(r.last_hit_at)}</b> ({formatIstDateTime(r.last_hit_at)})
                     </p>
@@ -292,7 +292,7 @@ export default function AdminDrilldownPanel({
               return (
                 <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-black uppercase text-[#EA580C]">
+                    <p className="text-[11px] font-bold uppercase text-[#C24E0A]">
                       {r.test_title || r.test_id}
                     </p>
                     <p className="text-sm font-bold text-[#1C2733] dark:text-[#F8FAFC] mt-0.5">
@@ -326,7 +326,7 @@ export default function AdminDrilldownPanel({
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">{r.full_name || 'Student'}</span>
                       <span className="rounded-full bg-[#181B22] text-white px-2 py-0.5 text-[10px] font-bold">{r.pass_pro_plan || 'free'}</span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${adFree ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]'}`}>
                         {adFree ? 'Ad-Free ✓' : 'Ads On'}
                       </span>
                       <AdminVerifiedBadge row={r} />
@@ -357,7 +357,7 @@ export default function AdminDrilldownPanel({
                 <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-extrabold text-sm text-[#1C2733] dark:text-[#F8FAFC]">₹{r.amount} • {r.plan_key || 'Pass Pro'}</span>
-                    <span className="rounded-full bg-[#DCFCE7] dark:bg-[#0F2419] px-2 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">{classifyPayment(r).label}</span>
+                    <span className="rounded-full bg-[#DCFCE7] dark:bg-[#0F2419] px-2 py-0.5 text-[10px] font-bold uppercase text-[#15803D] dark:text-[#4ADE80]">{classifyPayment(r).label}</span>
                   </div>
                   <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] break-all mt-0.5">
                     {r.user_email} • {r.payment_method === 'razorpay' ? 'Razorpay' : (r.payment_method || 'Manual')} • {paymentReference(r).label}: <span className="font-mono">{paymentReference(r).value}</span>
@@ -385,7 +385,7 @@ export default function AdminDrilldownPanel({
             if (metric === 'answer_key_entries') {
               return (
                 <div key={`${r.id}-${idx}`} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-3">
-                  <p className="text-[11px] font-black uppercase text-[#EA580C]">
+                  <p className="text-[11px] font-bold uppercase text-[#C24E0A]">
                     {r.exam_preset} • {r.zone_code || 'All Zones'} • {r.category || 'UR'}
                   </p>
                   <p className="text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] mt-0.5">

@@ -72,7 +72,7 @@ export const DEMO_TRUSTED_QUEUE = [
 function Stat({ label, value, sub }) {
   return (
     <div className={cardCls + ' text-center'}>
-      <p className="text-[11px] font-black uppercase tracking-wide text-[#EA580C]">{label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-wide text-[#C24E0A]">{label}</p>
       <p className="mt-1 text-xl font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums">{value ?? '—'}</p>
       {sub ? <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">{sub}</p> : null}
     </div>
@@ -114,7 +114,7 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
         </p>
       ) : null}
       <div className={`rp-keep-dark rounded-2xl border p-5 shadow-sm ${role.panelClass}`}>
-        <p className="text-[11px] font-black uppercase tracking-widest opacity-85">My Community Role • Persistent</p>
+        <p className="text-[11px] font-bold uppercase tracking-widest opacity-85">My Community Role • Persistent</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <h2 className="font-display text-2xl font-black text-white">{panel.role_label}</h2>
           <ContributorRoleBadge role={panel.role} badge={panel.badge} />
@@ -128,7 +128,7 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
         </div>
         {panel.can_pre_review && onOpenTrusted ? (
           <button type="button" className="mt-4 min-h-[40px] rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-[#111827] cursor-pointer" onClick={onOpenTrusted}>
-            <ClipboardCheck className="mr-1.5 inline h-4 w-4 text-[#EA580C]" /> Open Trusted Review Panel
+            <ClipboardCheck className="mr-1.5 inline h-4 w-4 text-[#C24E0A]" /> Open Trusted Review Panel
           </button>
         ) : null}
       </div>
@@ -142,7 +142,7 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
 
       <div className={cardCls}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><Trophy className="h-5 w-5 text-[#EA580C]" /> Future Role Progress</h3>
+          <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><Trophy className="h-5 w-5 text-[#C24E0A]" /> Future Role Progress</h3>
           <span className="text-[12px] font-extrabold text-[#64748B] dark:text-[#94A3B8]">
             {panel.next_threshold ? `${panel.next_remaining} more approved for ${panel.next_label}` : 'Highest badge milestone reached'}
           </span>
@@ -169,7 +169,7 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
                   {earned ? (
                     <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
                   ) : (
-                    <span className="text-[10px] font-black uppercase text-[#64748B] dark:text-[#94A3B8]">Locked</span>
+                    <span className="text-[10px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8]">Locked</span>
                   )}
                 </div>
                 <p className="mt-2 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{step.label}</p>
@@ -185,12 +185,12 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className={cardCls}>
-          <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><Award className="h-5 w-5 text-[#EA580C]" /> My Badges</h3>
+          <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><Award className="h-5 w-5 text-[#C24E0A]" /> My Badges</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {(panel.badges || []).map((badge) => (
               <span
                 key={badge.badge_key}
-                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 dark:border-orange-800/70 bg-orange-50/70 dark:bg-orange-950/35 px-3 py-1.5 text-[12px] font-extrabold text-[#EA580C] dark:text-[#FB923C]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 dark:border-orange-800/70 bg-orange-50/70 dark:bg-orange-950/35 px-3 py-1.5 text-[12px] font-extrabold text-[#C24E0A] dark:text-[#FB923C]"
               >
                 <Star className="h-3.5 w-3.5" /> {badge.badge_label}
               </span>
@@ -199,7 +199,7 @@ export function ContributorDashboardPanel({ profile = null, demo = false, onOpen
           </div>
         </div>
         <div className={cardCls}>
-          <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><History className="h-5 w-5 text-[#EA580C]" /> Role History</h3>
+          <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><History className="h-5 w-5 text-[#C24E0A]" /> Role History</h3>
           <div className="mt-3 space-y-2">
             {(panel.role_history || []).map((item, index) => (
               <div
@@ -260,7 +260,7 @@ export function TrustedReviewPanel({ demo = false }) {
   return (
     <section className="space-y-4">
       <div className="rp-keep-dark rounded-2xl border border-[#2A303E] bg-gradient-to-r from-[#181B22] to-[#242936] p-5 text-white shadow-sm">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10.5px] font-black uppercase tracking-wider text-[#4ADE80]">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-[#4ADE80]">
           Trusted Panel • Pre-Review Access
         </p>
         <h2 className="mt-2 font-display text-2xl font-black text-white">Pre-review Shift Questions</h2>
@@ -276,12 +276,12 @@ export function TrustedReviewPanel({ demo = false }) {
       {queue.map((item) => (
         <article key={item.id} className={cardCls + ' space-y-3'}>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-black uppercase text-[#EA580C]">
+            <span className="text-[11px] font-bold uppercase text-[#C24E0A]">
               {item.exam} • {item.shift} • {item.subject}{item.topic ? ` • ${item.topic}` : ''}
             </span>
             <ContributorRoleBadge role={item.contributor_role} badge={item.contributor_badge} short />
             {Number(item.possible_duplicates) > 0 ? (
-              <span className="rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 px-2.5 py-0.5 text-[11px] font-black text-[#B91C1C] dark:text-[#FCA5A5]">
+              <span className="rounded-full bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 px-2.5 py-0.5 text-[11px] font-bold text-[#B91C1C] dark:text-[#FCA5A5]">
                 {item.possible_duplicates} possible duplicate{item.possible_duplicates === 1 ? '' : 's'}
               </span>
             ) : null}
@@ -405,7 +405,7 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
   return (
     <section className="space-y-4">
       <div className="rp-keep-dark rounded-2xl border border-[#2A303E] bg-gradient-to-r from-[#181B22] to-[#252936] p-5 text-white shadow-sm">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-[#FDBA74]">Admin Only • Community Roles</p>
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FDBA74]">Admin Only • Community Roles</p>
         <h2 className="mt-2 font-display text-2xl font-black text-white">Contributor Roles &amp; Future Moderators</h2>
         <p className="mt-1.5 max-w-2xl text-sm text-[#CBD5E1]">
           Automatic Contributor, Question Star and Shift Hero roles are earned from approved questions.
@@ -436,7 +436,7 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">{row.name}</h3>
                 <ContributorRoleBadge role={row.role} badge={row.badge} short />
-                {Number(row.approved) >= 25 ? <Crown className="h-4 w-4 text-[#EA580C]" /> : null}
+                {Number(row.approved) >= 25 ? <Crown className="h-4 w-4 text-[#C24E0A]" /> : null}
               </div>
               <p className="mt-1 break-all text-[13px] text-[#5B6570] dark:text-[#94A3B8]">{row.email}</p>
               <p className="mt-1 text-[13px] font-semibold text-[#33506E] dark:text-[#CBD5E1]">
@@ -482,7 +482,7 @@ export function AdminRoleManagementPanel({ setMsg = () => {} }) {
         Trusted access is limited to pre-review and duplicate reports. It does not grant admin, payment, user or final approval access.
       </p>
       <p className="flex items-center gap-2 text-[12px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
-        <Gift className="h-4 w-4 text-[#EA580C]" />
+        <Gift className="h-4 w-4 text-[#C24E0A]" />
         Earned badges and points remain with the student even if a trusted role is later revoked.
       </p>
     </section>

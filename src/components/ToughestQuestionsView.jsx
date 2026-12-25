@@ -18,7 +18,7 @@ import DailyCrossPromoStrip from './DailyCrossPromoStrip';
  */
 
 const CARD = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs';
-const LABEL = 'block text-[11px] font-black tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
+const LABEL = 'block text-[11px] font-bold tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
 const SELECT = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2.5 text-[14px] font-bold text-[#111827] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 
 const BAND_STYLE = {
@@ -138,7 +138,7 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
         <header className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-6 sm:p-8 text-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-bold uppercase tracking-wider">
                 <Flame className="w-3.5 h-3.5" aria-hidden="true" /> Toughest Shift Questions
               </span>
               <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#4ADE80]">
@@ -236,22 +236,22 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
         </section>
 
         <div className="flex items-start gap-2 text-[12.5px] text-[#475569] dark:text-[#94A3B8] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-xl px-4 py-3">
-          <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#EA580C]" />
+          <Info className="w-4 h-4 shrink-0 mt-0.5 text-[#C24E0A]" />
           <span>{sourceNote} {source === 'pyq-bank' && withData > 0 ? `${withData} of these questions already have real attempt data.` : ''} Percentages are never invented — where data is still building, “Early data” is shown.</span>
         </div>
 
         {source === 'loading' && (
           <div className={`${CARD} p-8 flex items-center justify-center gap-2 text-[#64748B] dark:text-[#94A3B8] font-bold`}>
-            <Loader2 className="w-5 h-5 animate-spin text-[#EA580C]" /> Loading toughest questions…
+            <Loader2 className="w-5 h-5 animate-spin text-[#C24E0A]" /> Loading toughest questions…
           </div>
         )}
         {error && <div className={`${CARD} p-5 text-[#B91C1C] dark:text-[#FCA5A5] font-bold`}>{error}</div>}
         {source === 'empty' && !error && (
           <div className={`${CARD} p-6 text-center space-y-2`}>
-            <Trophy className="w-8 h-8 mx-auto text-[#EA580C]" />
+            <Trophy className="w-8 h-8 mx-auto text-[#C24E0A]" />
             <p className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">Toughest questions are building for this exam</p>
             <p className="text-sm text-[#64748B] dark:text-[#94A3B8]">As students check answer keys, toughest shift items will appear here with real % correct data.</p>
-            <button type="button" onClick={() => onNavigateTab && onNavigateTab('tools/rrb-answer-key-calculator')} className="text-[#EA580C] font-extrabold text-sm cursor-pointer inline-flex items-center gap-1">
+            <button type="button" onClick={() => onNavigateTab && onNavigateTab('tools/rrb-answer-key-calculator')} className="text-[#C24E0A] font-extrabold text-sm cursor-pointer inline-flex items-center gap-1">
               Check your answer key <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -264,7 +264,7 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
             </h2>
             {group.chapters.map((ch) => (
               <div key={ch.chapter} className="space-y-3">
-                <h3 className="text-[14.5px] font-extrabold text-[#EA580C]">Chapter: {ch.chapter} ({ch.count})</h3>
+                <h3 className="text-[14.5px] font-extrabold text-[#C24E0A]">Chapter: {ch.chapter} ({ch.count})</h3>
                 {ch.topics.map((tp) => (
                   <div key={tp.topic} className="space-y-3">
                     <h4 className="text-[12px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Topic: {tp.topic}</h4>
@@ -275,7 +275,7 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
                       return (
                         <article key={`${it.shiftKey}-${it.rank}`} className={`${CARD} p-4 sm:p-5 space-y-3`}>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-lg bg-[#181B22] text-white text-[11.5px] font-black tabular-nums">#{it.rank}</span>
+                            <span className="px-2.5 py-0.5 rounded-lg bg-[#181B22] text-white text-[11.5px] font-bold tabular-nums">#{it.rank}</span>
                             <span className={`px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold ${BAND_STYLE[band.key]}`}>
                               {it.toughnessPct == null ? 'Early data' : `${pct(it.pctCorrect)} got it correct`}
                             </span>
@@ -309,7 +309,7 @@ export default function ToughestQuestionsView({ railwayTests = [], ensureCatalog
                             <button
                               type="button"
                               onClick={() => setRevealed((r) => ({ ...r, [it.rank]: !r[it.rank] }))}
-                              className="ml-auto rounded-lg bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] px-3 py-1 text-[#EA580C] font-extrabold cursor-pointer transition-colors"
+                              className="ml-auto rounded-lg bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] px-3 py-1 text-[#C24E0A] font-extrabold cursor-pointer transition-colors"
                             >
                               {isRevealed ? 'Hide Answer' : 'Reveal Answer'}
                             </button>

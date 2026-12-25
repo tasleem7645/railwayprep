@@ -200,7 +200,7 @@ export default function PhotoSignatureResizerPanel() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-teal-400" />
+              <ImageIcon className="w-5 h-5 text-sky-400" />
               <span>RRB Photo &amp; Signature KB Resizer</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
@@ -226,11 +226,11 @@ export default function PhotoSignatureResizerPanel() {
               onClick={() => handlePresetSwitch(p.id)}
               className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                 presetKey === p.id
-                  ? 'bg-teal-500/15 border-teal-400 text-white shadow-md shadow-teal-950/40'
+                  ? 'bg-sky-500/15 border-sky-400 text-white shadow-md shadow-teal-950/40'
                   : 'bg-slate-950/80 border-slate-800 text-slate-300 hover:border-slate-700'
               }`}
             >
-              <div className="text-xs font-black">{p.label}</div>
+              <div className="text-xs font-bold">{p.label}</div>
               <div className="text-[11px] text-slate-400 mt-0.5">
                 {p.width}×{p.height}px • Target {p.minKb}–{p.maxKb} KB
               </div>
@@ -239,7 +239,7 @@ export default function PhotoSignatureResizerPanel() {
         </div>
 
         <p className="text-[11px] text-slate-400 bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2">
-          <strong className="text-teal-300">Rule:</strong> {activePreset.note}
+          <strong className="text-sky-300">Rule:</strong> {activePreset.note}
         </p>
 
         {/* Custom Dimensions Box */}
@@ -287,13 +287,13 @@ export default function PhotoSignatureResizerPanel() {
         {/* Fit & Signature Options */}
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-3.5 h-3.5 text-teal-400" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-sky-400" />
             <span className="text-slate-400 font-bold">Fit:</span>
             <button
               type="button"
               onClick={() => setFitMode('contain')}
               className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
-                fitMode === 'contain' ? 'bg-teal-500 text-slate-950' : 'bg-slate-950 text-slate-300 border border-slate-800'
+                fitMode === 'contain' ? 'bg-sky-500 text-slate-950' : 'bg-slate-950 text-slate-300 border border-slate-800'
               }`}
             >
               No Crop (White Margin)
@@ -302,7 +302,7 @@ export default function PhotoSignatureResizerPanel() {
               type="button"
               onClick={() => setFitMode('cover')}
               className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
-                fitMode === 'cover' ? 'bg-teal-500 text-slate-950' : 'bg-slate-950 text-slate-300 border border-slate-800'
+                fitMode === 'cover' ? 'bg-sky-500 text-slate-950' : 'bg-slate-950 text-slate-300 border border-slate-800'
               }`}
             >
               Fill Box (Smart Crop)
@@ -332,7 +332,7 @@ export default function PhotoSignatureResizerPanel() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow-lg shadow-teal-950/40"
+            className="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:brightness-105 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow-lg shadow-teal-950/40"
           >
             <Upload className="w-4 h-4" />
             <span>{sourceInfo ? 'Choose Another Image' : 'Select Photo or Signature'}</span>
@@ -357,15 +357,15 @@ export default function PhotoSignatureResizerPanel() {
       </div>
 
       {/* Right: Output Preview & Download */}
-      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-5">
+      <div className="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-sky-500/30 rounded-3xl p-4 sm:p-8 shadow-2xl space-y-5">
         {outputInfo && sourceInfo ? (
           <>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-teal-300">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-sky-300">
                 Form-Ready JPEG Output
               </span>
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-black inline-flex items-center gap-1 border ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1 border ${
                   outputInfo.withinRange
                     ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
                     : 'bg-amber-500/15 text-amber-300 border-amber-500/35'
@@ -405,7 +405,7 @@ export default function PhotoSignatureResizerPanel() {
               type="button"
               onClick={handleDownload}
               disabled={busy}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-105 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 cursor-pointer disabled:opacity-60"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:brightness-105 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40 cursor-pointer disabled:opacity-60"
             >
               <Download className="w-4 h-4" />
               <span>{busy ? 'Compressing...' : `Download ${outputInfo.sizeKb} KB .JPG`}</span>
@@ -413,7 +413,7 @@ export default function PhotoSignatureResizerPanel() {
           </>
         ) : (
           <div className="py-12 text-center space-y-3">
-            <ImageIcon className="w-10 h-10 text-teal-400/70 mx-auto" />
+            <ImageIcon className="w-10 h-10 text-sky-400/70 mx-auto" />
             <div className="text-sm font-black text-white">Ready JPEG Preview Appears Here</div>
             <p className="text-xs text-slate-400 leading-relaxed">
               Choose your photo or signature, or tap <strong>Try Sample Photo</strong>. Your image is never uploaded; everything is processed on your device.

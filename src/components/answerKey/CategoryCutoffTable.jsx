@@ -86,11 +86,11 @@ export default function CategoryCutoffTable({
     <section aria-label="Category-wise expected cutoff" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5 space-y-3 shadow-xs">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-base sm:text-lg font-black text-[#111827] dark:text-[#F8FAFC] inline-flex items-center gap-2">
-          <Table2 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+          <Table2 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
           {isReference ? 'Category-wise Marks — All India Reference' : `Category-wise Expected Cutoff — RRB ${zoneDisplayName(zoneCode)}`}
         </h3>
         {isEarly && !loading && (
-          <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] text-[11px] font-bold">
+          <span className="px-2.5 py-1 rounded-full bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] text-[11px] font-bold">
             Early estimate
           </span>
         )}
@@ -157,7 +157,7 @@ export default function CategoryCutoffTable({
                       <td className="py-2.5 pr-1.5 font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                         {r.category === 'UR' ? 'UR' : r.label}
                         {mine && (
-                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-black align-middle">
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold align-middle">
                             YOU
                           </span>
                         )}

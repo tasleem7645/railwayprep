@@ -961,7 +961,7 @@ export default function AuthModal({
           {asPage && mode !== 'otp' && mode !== 'forgot' && mode !== 'reset' && (
             <a
               href="/mock-tests"
-              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#EA580C] dark:text-[#FB923C] hover:underline"
+              className="inline-flex items-center gap-1 text-[13px] font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline"
             >
               Mock Tests
             </a>
@@ -1070,7 +1070,7 @@ export default function AuthModal({
           className="mb-3.5 p-3 rounded-xl bg-slate-50 dark:bg-[#1C2230] border border-slate-200 dark:border-[#2E3648] text-[#111827] dark:text-[#F8FAFC] text-[12.5px] leading-relaxed flex items-start gap-2"
           role="status"
         >
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#EA580C]" aria-hidden="true" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#C24E0A]" aria-hidden="true" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -1208,7 +1208,7 @@ export default function AuthModal({
                 <button
                   type="button"
                   onClick={() => switchMode('forgot')}
-                  className="text-[12.5px] font-semibold text-[#EA580C] hover:underline underline-offset-2 cursor-pointer"
+                  className="text-[12.5px] font-semibold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -1392,7 +1392,7 @@ export default function AuthModal({
               type="button"
               onClick={handleResendOtp}
               disabled={loading}
-              className="font-semibold text-[#EA580C] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50"
+              className="font-semibold text-[#C24E0A] hover:underline underline-offset-2 cursor-pointer disabled:opacity-50"
             >
               Resend code
             </button>

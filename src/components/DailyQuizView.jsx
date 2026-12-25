@@ -289,11 +289,11 @@ export default function DailyQuizView({
         <div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-bold uppercase tracking-wider">
                 FREE
               </span>
               {quiz.tag && (
-                <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-black uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-bold uppercase tracking-wider">
                   {quiz.tag}
                 </span>
               )}
@@ -345,7 +345,7 @@ export default function DailyQuizView({
             {heroChallengeCopied === quiz.id ? (
               <Check className="w-4 h-4 text-[#16A34A]" aria-hidden="true" />
             ) : (
-              <Swords className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+              <Swords className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -365,12 +365,12 @@ export default function DailyQuizView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-7 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" aria-hidden="true" />
                 FREE BILINGUAL · {todayFormatted}
               </span>
               {featuredQuiz && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-bold uppercase tracking-wider">
                   {featuredQuiz.questionsCount} Qs · {featuredQuiz.durationMins} Mins
                 </span>
               )}
@@ -462,7 +462,7 @@ export default function DailyQuizView({
                   </p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-[#4ADE80] text-[10px] font-black uppercase">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-[#4ADE80] text-[10px] font-bold uppercase">
                 {streakDays > 0 ? 'ACTIVE' : 'READY'}
               </span>
             </div>
@@ -474,7 +474,7 @@ export default function DailyQuizView({
                 return (
                   <div key={idx} className="flex flex-col items-center gap-1">
                     <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black border ${
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold border ${
                         done
                           ? 'bg-[#16A34A] border-[#22C55E] text-white'
                           : 'bg-white/5 border-white/15 text-slate-400'
@@ -680,7 +680,7 @@ export default function DailyQuizView({
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 space-y-4 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] flex items-center justify-center">
+                <span className="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] flex items-center justify-center">
                   <Flame className="w-6 h-6" aria-hidden="true" />
                 </span>
                 <div>
@@ -707,7 +707,7 @@ export default function DailyQuizView({
 
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
-                <p className="text-2xl font-black text-[#EA580C] tabular-nums">{streakDays}</p>
+                <p className="text-2xl font-black text-[#C24E0A] tabular-nums">{streakDays}</p>
                 <p className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8] mt-0.5">{hi ? 'दिन की स्ट्रीक' : 'Day Streak'}</p>
               </div>
               <div className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5">
@@ -1028,7 +1028,7 @@ function RapidQuizRunnerModal({
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFE3E8] dark:border-[#252B3B]">
           <div className="min-w-0">
-            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C]">
+            <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C]">
               {quiz.subject}
             </span>
             <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-[#F8FAFC] mt-1.5 line-clamp-2 break-words">
@@ -1052,7 +1052,7 @@ function RapidQuizRunnerModal({
               onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
               className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-[#EA580C]" />
+              <Globe className="w-3.5 h-3.5 text-[#C24E0A]" />
               <span>{lang === 'hi' ? 'हिन्दी' : 'English'}</span>
             </button>
 
@@ -1090,7 +1090,7 @@ function RapidQuizRunnerModal({
                   setShowSwipeHint(false);
                   try { localStorage.setItem('railwayprep_swipe_hint_seen', '1'); } catch {}
                 }}
-                className="font-bold text-[#EA580C] hover:underline cursor-pointer shrink-0"
+                className="font-bold text-[#C24E0A] hover:underline cursor-pointer shrink-0"
               >
                 Got it
               </button>
@@ -1099,7 +1099,7 @@ function RapidQuizRunnerModal({
 
           {isSubmitted && !showReview ? (
             <div className="text-center py-3 space-y-5">
-              <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] flex items-center justify-center mx-auto">
                 <Trophy className="w-8 h-8" />
               </div>
 
@@ -1113,7 +1113,7 @@ function RapidQuizRunnerModal({
               <div className="grid grid-cols-3 gap-2 sm:gap-3 p-4 rounded-2xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-center">
                 <div>
                   <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase font-bold">Score</div>
-                  <div className="text-lg sm:text-xl font-black text-[#EA580C] mt-0.5 tabular-nums">
+                  <div className="text-lg sm:text-xl font-black text-[#C24E0A] mt-0.5 tabular-nums">
                     {score} <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">/ {questions.length}</span>
                   </div>
                 </div>
@@ -1158,7 +1158,7 @@ function RapidQuizRunnerModal({
                 <div className="rounded-xl border border-orange-200 dark:border-orange-800/70 bg-orange-50/70 dark:bg-orange-950/35 p-4 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-0.5">
                     <div className="text-xs font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                      <ShieldCheck className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
                       <span>Save Today&apos;s Streak &amp; {score}/{questions.length} Score FREE</span>
                     </div>
                     <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8]">
@@ -1215,7 +1215,7 @@ function RapidQuizRunnerModal({
                 <button
                   type="button"
                   onClick={() => setShowReview(true)}
-                  className="flex-1 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-black text-xs cursor-pointer"
+                  className="flex-1 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs cursor-pointer"
                 >
                   Review All Questions &amp; Solutions
                 </button>
@@ -1242,7 +1242,7 @@ function RapidQuizRunnerModal({
                   if (isCurrent) btnBg = 'bg-[#181B22] dark:bg-[#EA580C] text-white border-[#181B22] dark:border-[#EA580C] font-black scale-105';
                   else if (isCorrect) btnBg = 'bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] border-[#16A34A] font-bold';
                   else if (isWrong) btnBg = 'bg-red-50 dark:bg-red-950/50 text-[#B91C1C] dark:text-[#FCA5A5] border-[#DC2626] font-bold';
-                  else if (isAnswered) btnBg = 'bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] border-[#EA580C] font-bold';
+                  else if (isAnswered) btnBg = 'bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border-[#EA580C] font-bold';
 
                   return (
                     <button
@@ -1260,7 +1260,7 @@ function RapidQuizRunnerModal({
               {/* Question Text */}
               <div className="p-4 rounded-2xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B]">
                 <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-[#94A3B8] mb-2">
-                  <span className="font-extrabold text-[#EA580C]">
+                  <span className="font-extrabold text-[#C24E0A]">
                     Question {currentIndex + 1} of {questions.length}
                   </span>
                   <span className="tabular-nums">+1.00 / -0.33</span>
@@ -1376,7 +1376,7 @@ function RapidQuizRunnerModal({
                   <button
                     type="button"
                     onClick={() => setCurrentIndex((prev) => prev + 1)}
-                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer"
                   >
                     Next →
                   </button>
@@ -1384,7 +1384,7 @@ function RapidQuizRunnerModal({
                   <button
                     type="button"
                     onClick={handleSubmit}
-                    className="px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black cursor-pointer"
+                    className="px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer"
                   >
                     Submit Quiz
                   </button>

@@ -47,7 +47,7 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 shrink-0">
-            <Flame className={`w-6 h-6 ${current > 0 ? 'text-[#EA580C] fill-[#EA580C]' : 'text-[#98A2AD] dark:text-slate-500'}`} aria-hidden="true" />
+            <Flame className={`w-6 h-6 ${current > 0 ? 'text-[#C24E0A] fill-[#EA580C]' : 'text-[#98A2AD] dark:text-slate-500'}`} aria-hidden="true" />
           </span>
           <div className="min-w-0">
             <p className="text-[17px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums flex flex-wrap items-center gap-1.5">
@@ -99,7 +99,7 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
                 m.claimed
                   ? 'bg-[#E7F8EE] dark:bg-emerald-950/60 border-[#A7E8C5] dark:border-emerald-800/60 text-[#16A34A] dark:text-emerald-300'
                   : m.reached
-                    ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border-[#EA580C]/35 dark:border-[#EA580C]/45 text-[#EA580C] dark:text-[#FF8A3D]'
+                    ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border-[#EA580C]/35 dark:border-[#EA580C]/45 text-[#C24E0A] dark:text-[#FF8A3D]'
                     : 'bg-[#F8FAFC] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-slate-400'
               }`}
             >

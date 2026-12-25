@@ -303,7 +303,7 @@ ${url}`;
           <button
             type="button"
             onClick={handleShareWhatsApp}
-            className="flex-1 min-h-[48px] py-2.5 px-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 min-h-[48px] py-2.5 px-3 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>Share Challenge</span>
@@ -335,7 +335,7 @@ ${url}`;
               onClose();
               onStartMock?.();
             }}
-            className="min-h-[48px] py-2.5 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white font-black text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
+            className="min-h-[48px] py-2.5 rounded-md bg-[#102A43] hover:bg-[#1B3A5C] text-white font-bold text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" /> Free CBT Mock Tests
           </button>

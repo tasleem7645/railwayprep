@@ -327,12 +327,12 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                   <Users className="w-3 h-3" aria-hidden="true" />
                   FREE COMMUNITY · FREE WITH SIGNUP
                 </span>
                 {isDemo && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-bold uppercase">
                     Sample Preview
                   </span>
                 )}
@@ -368,7 +368,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
                 {room.mode === 'live' ? 'LIVE TOGETHER ROOM' : 'ANYTIME ROOM'} · {room.code}
               </span>
@@ -441,9 +441,9 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
           <section className={`lg:col-span-7 ${cardCls} space-y-4`} aria-label="Create group room">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#EA580C]" /> Create a Friends Group Room
+                <Users className="w-5 h-5 text-[#C24E0A]" /> Create a Friends Group Room
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-bold uppercase">
                 Instant Setup
               </span>
             </div>
@@ -504,7 +504,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                           : 'border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C]/50'
                       }`}
                     >
-                      <span className="text-[10.5px] font-black uppercase text-[#16A34A] dark:text-[#4ADE80]">
+                      <span className="text-[10.5px] font-bold uppercase text-[#16A34A] dark:text-[#4ADE80]">
                         {selected ? 'SELECTED · ' : ''}{t.exam || 'RRB'}
                       </span>
                       <span className="block font-bold text-[#111827] dark:text-[#F8FAFC] text-sm leading-snug mt-0.5">{t.title}</span>
@@ -528,7 +528,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                       : 'border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14]'
                   }`}
                 >
-                  <Timer className="w-5 h-5 text-[#EA580C]" />
+                  <Timer className="w-5 h-5 text-[#C24E0A]" />
                   <span className="block font-extrabold text-[#111827] dark:text-[#F8FAFC] text-sm mt-1">Live Together</span>
                   <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">Synchronized 15s countdown when host starts.</span>
                 </button>
@@ -591,7 +591,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                 </button>
               </div>
               {urlRoom && (
-                <p className="text-xs font-bold text-[#EA580C] mt-2">
+                <p className="text-xs font-bold text-[#C24E0A] mt-2">
                   Invited to room <strong>{urlRoom}</strong>. Enter your name &amp; tap Join!
                 </p>
               )}
@@ -600,7 +600,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
             {!isDemo && history.length > 0 && (
               <section className={cardCls} aria-label="Past group history">
                 <h2 className="text-base font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <History className="w-4 h-4 text-[#EA580C]" /> Past Group Rooms
+                  <History className="w-4 h-4 text-[#C24E0A]" /> Past Group Rooms
                 </h2>
                 <ul className="mt-3 divide-y divide-[#ECEFF4] dark:divide-[#232938]">
                   {history.slice(0, 5).map((h) => (
@@ -618,7 +618,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                           </span>
                         </span>
                         {h.my_rank && (
-                          <span className="text-xs font-black bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] px-2 py-0.5 rounded-full">
+                          <span className="text-xs font-bold bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] px-2 py-0.5 rounded-full">
                             #{h.my_rank}
                           </span>
                         )}
@@ -640,7 +640,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                   ['STEP 04', 'Compare subject & AIR rank gaps'],
                 ].map(([st, desc]) => (
                   <div key={st} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-2.5">
-                    <span className="text-[10px] font-black text-[#EA580C]">{st}</span>
+                    <span className="text-[10px] font-bold text-[#C24E0A]">{st}</span>
                     <p className="mt-0.5 font-semibold text-[#111827] dark:text-[#E2E8F0]">{desc}</p>
                   </div>
                 ))}
@@ -682,7 +682,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                           <PassTypeBadge passType={passType.key} short />
                           <ContributorRoleBadge role={m.contributor_role} badge={m.contributor_badge} short />
                           {m.is_host && (
-                            <span className="text-[10px] font-black bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] px-2 py-0.5 rounded-full">
+                            <span className="text-[10px] font-bold bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] px-2 py-0.5 rounded-full">
                               HOST
                             </span>
                           )}
@@ -755,7 +755,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
             {/* Group Standings */}
             <section className={cardCls} aria-label="Group leaderboard">
               <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-[#EA580C]" /> Group Standings
+                <Trophy className="w-5 h-5 text-[#C24E0A]" /> Group Standings
               </h2>
               {attempts.length === 0 && (
                 <p className="text-sm text-[#64748B] dark:text-[#94A3B8] mt-2">No attempts yet — leaderboard updates live as friends submit.</p>
@@ -792,7 +792,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                                 <PassTypeBadge passType={passType.key} short />
                               </span>
                             </td>
-                            <td className="py-2.5 pr-2 font-black text-[#EA580C] tabular-nums">{a.score}</td>
+                            <td className="py-2.5 pr-2 font-black text-[#C24E0A] tabular-nums">{a.score}</td>
                             <td className="py-2.5 pr-2 text-[#16A34A] dark:text-[#4ADE80] font-bold tabular-nums">{a.accuracy}%</td>
                             <td className="py-2.5 text-[#64748B] dark:text-[#94A3B8] tabular-nums">{fmtTime(a.time_taken_seconds)}</td>
                           </tr>
@@ -809,7 +809,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
             {myAttempt && compareAttempt && (
               <section className={cardCls} aria-label="Compare with friend">
                 <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <Swords className="w-5 h-5 text-[#EA580C]" /> Head-to-Head Compare
+                  <Swords className="w-5 h-5 text-[#C24E0A]" /> Head-to-Head Compare
                 </h2>
                 <div className="flex gap-2 mt-3 flex-wrap">
                   {attempts.filter((a) => a.member_id !== membership?.memberId).map((a) => (
@@ -834,7 +834,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                 ].map(([label, mine, theirs, max]) => (
                   <div key={label} className="mt-3">
                     <p className="text-xs font-bold text-[#475569] dark:text-[#CBD5E1]">
-                      {label}: You <strong className="text-[#EA580C]">{mine}</strong> · {memberById[compareAttempt.member_id]?.display_name} <strong>{theirs}</strong>
+                      {label}: You <strong className="text-[#C24E0A]">{mine}</strong> · {memberById[compareAttempt.member_id]?.display_name} <strong>{theirs}</strong>
                     </p>
                     <div className="h-2 rounded-full bg-[#ECEFF4] dark:bg-[#252B3B] mt-1 overflow-hidden">
                       <div className="h-full bg-[#EA580C] rounded-full" style={{ width: `${Math.min(100, (mine / max) * 100)}%` }} />
@@ -875,7 +875,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
             {/* Chat */}
             <section className={cardCls} aria-label="Group chat">
               <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                <MessageCircle className="w-5 h-5 text-[#EA580C]" /> Room Live Chat
+                <MessageCircle className="w-5 h-5 text-[#C24E0A]" /> Room Live Chat
               </h2>
               <ul className="mt-3 space-y-3 max-h-72 overflow-y-auto">
                 {(data?.messages || []).map((msg) => {
@@ -979,7 +979,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                             {r.display_name}{r.member_id === membership?.memberId ? ' (You)' : ''}
                           </span>
                           <span className="text-right">
-                            <span className="block font-black text-sm text-[#EA580C]">AIR #{r.ai_rank}</span>
+                            <span className="block font-black text-sm text-[#C24E0A]">AIR #{r.ai_rank}</span>
                             <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{r.score} marks · {r.percentile}%ile</span>
                           </span>
                         </div>
@@ -998,7 +998,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
             {data?.all_time?.length > 0 && (
               <section className={cardCls} aria-label="Winner history and all-time leaderboard">
                 <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <Medal className="w-5 h-5 text-[#EA580C]" /> Winner History &amp; Streaks
+                  <Medal className="w-5 h-5 text-[#C24E0A]" /> Winner History &amp; Streaks
                 </h2>
                 <ul className="mt-3 space-y-2.5">
                   {data.all_time.map((p, i) => {
@@ -1008,7 +1008,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                       <li key={p.identity} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-3">
                         <div className="flex items-center justify-between gap-2">
                           <div>
-                            <span className="font-black text-xs text-[#64748B] mr-1.5">#{i + 1}</span>
+                            <span className="font-bold text-xs text-[#64748B] mr-1.5">#{i + 1}</span>
                             <span className="font-extrabold text-sm text-[#111827] dark:text-[#F8FAFC]">{p.display_name}</span>
                             <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                               Played {p.played} · Best {p.best_score} · {p.avg_accuracy}% acc
@@ -1017,7 +1017,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                           <div className="text-right">
                             <span className="block font-black text-sm text-[#16A34A]">{p.wins} {p.wins === 1 ? 'win' : 'wins'}</span>
                             {streak >= 2 && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-black text-[#EA580C]">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#C24E0A]">
                                 <Flame className="w-3 h-3" />{streak} streak
                               </span>
                             )}

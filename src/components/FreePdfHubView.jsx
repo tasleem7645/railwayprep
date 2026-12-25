@@ -99,7 +99,7 @@ export default function FreePdfHubView({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white font-bold text-xs">
-              <span className="px-2 py-0.5 rounded bg-[#16A34A] text-white rp-keep-white text-[10px] font-black uppercase">
+              <span className="px-2 py-0.5 rounded bg-[#16A34A] text-white rp-keep-white text-[10px] font-bold uppercase">
                 FREE • NO LOGIN
               </span>
               <span>Printable A4 Study Notes &amp; Formula Sheets</span>
@@ -163,7 +163,7 @@ export default function FreePdfHubView({
               Print clean A4 PDFs directly in Chrome/Android or save offline HTML sheets for train travel.
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] border border-[#16A34A]/25 text-[11px] font-black">
+          <span className="px-2.5 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] border border-[#16A34A]/25 text-[11px] font-bold">
             4 High-Yield A4 Sheets
           </span>
         </div>
@@ -191,7 +191,7 @@ export default function FreePdfHubView({
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
                   <span className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-[#141822]/95 border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] dark:text-[#FF8A3D] text-[10px] font-black uppercase shadow-sm">
+                    <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-[#141822]/95 border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FF8A3D] text-[10px] font-bold uppercase shadow-sm">
                       {pack.badge}
                     </span>
                     <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-[#141822]/95 border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-bold text-[#102A43] dark:text-[#F8FAFC] shadow-sm">
@@ -204,7 +204,7 @@ export default function FreePdfHubView({
                     <button
                       type="button"
                       onClick={() => handlePrintSheet(pack.id)}
-                      className="text-left cursor-pointer touch-manipulation hover:text-[#EA580C] dark:hover:text-[#FF8A3D] transition-colors"
+                      className="text-left cursor-pointer touch-manipulation hover:text-[#C24E0A] dark:hover:text-[#FF8A3D] transition-colors"
                     >
                       {pack.title}
                     </button>
@@ -218,7 +218,7 @@ export default function FreePdfHubView({
                 <button
                   type="button"
                   onClick={() => handlePrintSheet(pack.id)}
-                  className="flex-1 min-w-[160px] min-h-[44px] py-2.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="flex-1 min-w-[160px] min-h-[44px] py-2.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print / Save A4 PDF</span>
@@ -251,7 +251,7 @@ export default function FreePdfHubView({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <BookOpen className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               <span>26 NCERT Class 9 &amp; 10 Chapter Notes &amp; Printable A4 Readers</span>
             </h2>
             <p className="text-xs text-[#5B6570] dark:text-[#94A3B8] mt-1">
@@ -312,7 +312,7 @@ export default function FreePdfHubView({
                     <span className="text-[#5B6570] dark:text-[#94A3B8]">
                       {ch.classId === 'class9' ? 'Class 9' : 'Class 10'} • {ch.subjectId}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] font-black">
+                    <span className="px-2 py-0.5 rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D] font-black">
                       {ch.pyqHits} PYQs
                     </span>
                   </div>
@@ -330,7 +330,7 @@ export default function FreePdfHubView({
                       </div>
                     </div>
                   )}
-                  <div className="text-[11px] font-black text-[#EA580C] dark:text-[#FF8A3D] flex items-center gap-1">
+                  <div className="text-[11px] font-bold text-[#C24E0A] dark:text-[#FF8A3D] flex items-center gap-1">
                     <FileText className="w-3.5 h-3.5" />
                     <span>Open Interactive Notes &amp; PDF</span>
                     <ArrowRight className="w-3 h-3" />
@@ -346,7 +346,7 @@ export default function FreePdfHubView({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="rp-keep-dark p-5 sm:p-6 rounded-2xl bg-[#181B22] border border-white/10 flex flex-col justify-between gap-4 text-white">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#FF8A3D]">FULL-LENGTH CBT SERIES</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF8A3D]">FULL-LENGTH CBT SERIES</span>
             <h3 className="text-base sm:text-lg font-extrabold text-white mt-1">
               Finished revising? Test yourself in a real CBT shift mock.
             </h3>
@@ -357,7 +357,7 @@ export default function FreePdfHubView({
           <button
             type="button"
             onClick={() => (onStartMock ? onStartMock() : goToRoute('mock-tests'))}
-            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
           >
             <Sparkles className="w-4 h-4" />
             <span>Attempt Free CBT Mock →</span>
@@ -366,7 +366,7 @@ export default function FreePdfHubView({
 
         <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] flex flex-col justify-between gap-4 shadow-sm">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#16A34A] dark:text-[#4ADE80]">FREE UTILITY TOOL</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A] dark:text-[#4ADE80]">FREE UTILITY TOOL</span>
             <h3 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC] mt-1">
               Digialm Answer Key &amp; Normalized Rank Checker
             </h3>
@@ -377,7 +377,7 @@ export default function FreePdfHubView({
           <button
             type="button"
             onClick={() => goToRoute('tools/rrb-answer-key-calculator')}
-            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#181B22] dark:bg-[#1B2230] hover:bg-[#252B3B] text-white rp-keep-white font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-[#252B3B]"
+            className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#181B22] dark:bg-[#1B2230] hover:bg-[#252B3B] text-white rp-keep-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-[#252B3B]"
           >
             <Target className="w-4 h-4 text-[#FF8A3D]" />
             <span>Check Answer Key Rank →</span>

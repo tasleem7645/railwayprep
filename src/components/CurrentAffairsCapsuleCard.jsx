@@ -23,7 +23,7 @@ export default function CurrentAffairsCapsuleCard({
     <article className="min-w-0 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs space-y-3.5 flex flex-col justify-between">
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] dark:text-[#FB923C] text-[10px] font-black uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-bold uppercase tracking-wider">
             <Newspaper className="w-3 h-3 shrink-0" aria-hidden="true" />
             {cap.tag}
           </span>
@@ -44,7 +44,7 @@ export default function CurrentAffairsCapsuleCard({
         <ul className="space-y-2 text-[13px] text-[#334155] dark:text-[#CBD5E1] leading-relaxed">
           {visiblePoints.map((pt, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="text-[#EA580C] font-black shrink-0" aria-hidden="true">
+              <span className="text-[#C24E0A] font-black shrink-0" aria-hidden="true">
                 •
               </span>
               <span className="min-w-0 break-words">{pt}</span>

@@ -356,16 +356,16 @@ export default function AiTrickTutorBox({
                 onClick={() => handleAskTutor(tab.id)}
                 className={`px-3 py-1.5 rounded-xl font-black text-[11px] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-all border ${
                   isSelected && activeEntry
-                    ? 'bg-indigo-500 text-white border-indigo-300 shadow-sm'
+                    ? 'bg-sky-500 text-white border-sky-300 shadow-sm'
                     : tab.id === 'shortcut'
-                    ? 'bg-gradient-to-r from-indigo-500/20 via-purple-500/20 to-teal-500/20 hover:brightness-115 border-indigo-400/50 text-indigo-200'
+                    ? 'bg-gradient-to-r from-sky-500/20 via-orange-500/20 to-sky-500/20 hover:brightness-115 border-sky-400/50 text-sky-200'
                     : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-300'
                 }`}
               >
                 {loading && selectedMode === tab.id ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Icon className={`w-3.5 h-3.5 ${tab.id === 'shortcut' ? 'text-amber-300' : 'text-teal-300'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${tab.id === 'shortcut' ? 'text-amber-300' : 'text-sky-300'}`} />
                 )}
                 <span>
                   {loading && selectedMode === tab.id
@@ -413,15 +413,15 @@ export default function AiTrickTutorBox({
 
       {!user && (
         <div className="text-[10px] text-slate-400 flex items-center gap-1">
-          <LogIn className="w-3 h-3 text-teal-400" />
+          <LogIn className="w-3 h-3 text-sky-400" />
           <span>2 free fresh AI doubts + cached tricks daily after 10-second login.</span>
         </div>
       )}
 
       {activeEntry && (
-        <div className="p-3.5 rounded-2xl bg-indigo-950/35 border border-indigo-400/40 text-xs text-slate-100 space-y-3">
+        <div className="p-3.5 rounded-2xl bg-sky-950/35 border border-sky-400/40 text-xs text-slate-100 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 text-indigo-300 font-black">
+            <div className="flex items-center gap-1.5 text-sky-300 font-black">
               <Lightbulb className="w-3.5 h-3.5 text-amber-300" />
               <span>RailwayPrep AI Trick Tutor</span>
             </div>
@@ -431,7 +431,7 @@ export default function AiTrickTutorBox({
                   {activeEntry.fuzzyCached ? 'Smart matched (cached)' : 'Instant (cached)'}
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200">
+                <span className="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200">
                   {activeEntry.model}
                 </span>
               )}
@@ -462,14 +462,14 @@ export default function AiTrickTutorBox({
                     : 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-200'
                 }`}
               >
-                {speaking ? <Square className="w-3 h-3 fill-amber-200" /> : <Volume2 className="w-3.5 h-3.5 text-teal-300" />}
+                {speaking ? <Square className="w-3 h-3 fill-amber-200" /> : <Volume2 className="w-3.5 h-3.5 text-sky-300" />}
                 <span>{speaking ? 'Stop Audio' : 'Listen'}</span>
               </button>
               <button
                 type="button"
                 disabled={twinLoading}
                 onClick={handleTwinCheck}
-                className="px-2.5 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-400/40 text-teal-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                className="px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
                 title="Test yourself with 1 changed-number verification MCQ"
               >
                 {twinLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <FlaskConical className="w-3 h-3" />}
@@ -494,7 +494,7 @@ export default function AiTrickTutorBox({
               className={`px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all border ${
                 savedNote
                   ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                  : 'bg-slate-900/90 hover:bg-slate-800 border-indigo-400/35 text-indigo-200'
+                  : 'bg-slate-900/90 hover:bg-slate-800 border-sky-400/35 text-sky-200'
               }`}
             >
               {savedNote ? <Check className="w-3.5 h-3.5" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
@@ -503,8 +503,8 @@ export default function AiTrickTutorBox({
           </div>
 
           {twinData && (
-            <div className="p-3 rounded-xl bg-slate-950/90 border border-teal-500/40 space-y-2">
-              <div className="text-[11px] font-black text-teal-300 flex items-center justify-between">
+            <div className="p-3 rounded-xl bg-slate-950/90 border border-sky-500/40 space-y-2">
+              <div className="text-[11px] font-bold text-sky-300 flex items-center justify-between">
                 <span>15-Second Concept Check (same trick, new numbers)</span>
                 {twinSelected !== null && (
                   <span className={twinSelected === twinData.correctIndex ? 'text-emerald-300' : 'text-rose-300'}>
@@ -550,7 +550,7 @@ export default function AiTrickTutorBox({
           {variantData && (
             <div className="p-3.5 rounded-xl bg-slate-950/95 border border-amber-400/45 space-y-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-black text-amber-300">
+                <span className="text-[11px] font-bold text-amber-300">
                   Next-exam 2026/27 unseen variant ({variantData.difficulty || 'hard'})
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -632,10 +632,10 @@ export default function AiTrickTutorBox({
           )}
 
           {/* Follow-up Doubt Section */}
-          <div className="pt-2.5 border-t border-indigo-400/20 space-y-2">
+          <div className="pt-2.5 border-t border-sky-400/20 space-y-2">
             {followupReplies.map((fr, idx) => (
               <div key={idx} className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-                <div className="text-[11px] font-bold text-teal-300 flex items-center gap-1">
+                <div className="text-[11px] font-bold text-sky-300 flex items-center gap-1">
                   <MessageCircleQuestion className="w-3.5 h-3.5 shrink-0" />
                   <span>{fr.q}</span>
                 </div>
@@ -650,7 +650,7 @@ export default function AiTrickTutorBox({
                   type="button"
                   disabled={followupLoading}
                   onClick={() => handleFollowup(qf)}
-                  className="px-2 py-0.5 rounded-full bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 hover:text-teal-300 cursor-pointer disabled:opacity-50"
+                  className="px-2 py-0.5 rounded-full bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-[10px] text-slate-300 hover:text-sky-300 cursor-pointer disabled:opacity-50"
                 >
                   + {qf}
                 </button>
@@ -669,12 +669,12 @@ export default function AiTrickTutorBox({
                 value={followupInput}
                 onChange={(e) => setFollowupInput(e.target.value)}
                 placeholder="Ask a follow-up question about this step..."
-                className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                className="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
               />
               <button
                 type="submit"
                 disabled={followupLoading || !followupInput.trim()}
-                className="px-2.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-[11px] font-bold inline-flex items-center gap-1 disabled:opacity-50 cursor-pointer shrink-0"
+                className="px-2.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold inline-flex items-center gap-1 disabled:opacity-50 cursor-pointer shrink-0"
               >
                 {followupLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Send className="w-3 h-3" />}
               </button>

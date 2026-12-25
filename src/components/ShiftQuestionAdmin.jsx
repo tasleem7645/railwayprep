@@ -64,7 +64,7 @@ export default function ShiftQuestionAdmin({ setMsg }) {
         return (
           <div key={it.id} className={cardCls + ' space-y-3 ' + (it.status === 'pending' ? 'border-2 !border-[#EA580C] bg-[#FFF7ED] dark:bg-[#1F1711]' : '')}>
             <div>
-              <p className="text-[11px] font-black uppercase text-[#EA580C]">
+              <p className="text-[11px] font-bold uppercase text-[#C24E0A]">
                 {it.exam} • {it.exam_date} • {it.shift} • {it.subject}{it.topic ? ` • ${it.topic}` : ''} • {it.status}
               </p>
               <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B6570] dark:text-[#94A3B8]">By <strong className="text-[#1C2733] dark:text-[#F8FAFC]">{it.display_name}</strong><ContributorRoleBadge role={it.contributor_role} badge={it.contributor_badge} short /> • {new Date(it.created_at).toLocaleString('en-IN')}</p>
@@ -83,7 +83,7 @@ export default function ShiftQuestionAdmin({ setMsg }) {
                       <span className="flex flex-wrap items-center gap-1.5 font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">
                         {review.reviewer_name}
                         <ContributorRoleBadge role={review.reviewer_role} short />
-                        <span className="rounded-full bg-[#DCFCE7] dark:bg-[#143322] px-2 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">{String(review.action).replaceAll('_', ' ')}</span>
+                        <span className="rounded-full bg-[#DCFCE7] dark:bg-[#143322] px-2 py-0.5 text-[10px] font-bold uppercase text-[#15803D] dark:text-[#4ADE80]">{String(review.action).replaceAll('_', ' ')}</span>
                       </span>
                       {review.note ? <span className="mt-1 block">{review.note}</span> : null}
                     </div>

@@ -76,9 +76,9 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4 flex-wrap">
-          <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={nav('home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href={`/${paper.landingRoute}`} onClick={nav(paper.landingRoute)} className="hover:text-[#EA580C] hover:underline">{paper.examLabel}</a>
+          <a href={`/${paper.landingRoute}`} onClick={nav(paper.landingRoute)} className="hover:text-[#C24E0A] hover:underline">{paper.examLabel}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">Previous Year Paper</span>
         </nav>
@@ -265,7 +265,7 @@ export default function PyqPaperPageView({ routeKey, onNavigateTab }) {
               { q: 'What should I practise after this paper?', a: 'Attempt another shift of the same exam from the list below, then use topic-wise previous-year questions for the subjects where you lost marks.' },
             ].map((faq) => (
               <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                 <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
               </details>
             ))}

@@ -156,11 +156,11 @@ export default function DailyAffairsView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div className="lg:col-span-8 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                 <Calendar className="w-3 h-3" aria-hidden="true" />
                 {hasTodayEntry ? (hi ? 'आज' : 'TODAY') : (hi ? 'अंतिम अपडेट' : 'LAST UPDATED')} · {hasTodayEntry || !latestDated ? todayLabel : `${latestDateLabel} (${latestAge})`}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-bold uppercase tracking-wider">
                 {entries.length} {hi ? 'कैप्सूल' : 'High-Yield Capsules'}
               </span>
             </div>
@@ -221,7 +221,7 @@ export default function DailyAffairsView({
           </div>
 
           <div className="lg:col-span-4 rounded-2xl bg-[#11151E] border border-white/15 p-4 space-y-2.5">
-            <p className="text-[10.5px] font-black uppercase tracking-wider text-[#FDBA74]">
+            <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#FDBA74]">
               {hi ? 'रिवीज़न स्नैपशॉट' : 'Revision Snapshot'}
             </p>
             <div className="grid grid-cols-2 gap-2 text-center">
@@ -384,12 +384,12 @@ export default function DailyAffairsView({
               className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 transition shadow-xs"
             >
               <div>
-                <span className="text-[10.5px] font-black uppercase text-[#EA580C]">PYQ Topic Bank</span>
+                <span className="text-[10.5px] font-bold uppercase text-[#C24E0A]">PYQ Topic Bank</span>
                 <p className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                   {hi ? 'भारतीय राजव्यवस्था PYQs' : 'Indian Polity Previous-Year Questions'}
                 </p>
               </div>
-              <Target className="w-5 h-5 text-[#EA580C] shrink-0" aria-hidden="true" />
+              <Target className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
             </a>
 
             <a
@@ -398,7 +398,7 @@ export default function DailyAffairsView({
               className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 transition shadow-xs"
             >
               <div>
-                <span className="text-[10.5px] font-black uppercase text-[#16A34A]">Static &amp; Current PYQs</span>
+                <span className="text-[10.5px] font-bold uppercase text-[#16A34A]">Static &amp; Current PYQs</span>
                 <p className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                   {hi ? 'पुरस्कार, खेल व पुस्तकें PYQs' : 'Awards, Sports & Books PYQs'}
                 </p>

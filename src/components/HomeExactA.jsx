@@ -10,6 +10,7 @@ import {
   FileText,
   Flame,
   Layers,
+  Lock,
   Play,
   Sparkles,
   Target,
@@ -501,7 +502,7 @@ export default function HomeExactA({
     {
       tag: '🔥 HOT',
       tagClass: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/50',
-      iconBoxClass: 'bg-orange-50 text-[#EA580C] border-orange-200/80 dark:bg-orange-950/40 dark:text-[#FB923C] dark:border-orange-800/40',
+      iconBoxClass: 'bg-orange-50 text-[#C24E0A] border-orange-200/80 dark:bg-orange-950/40 dark:text-[#FB923C] dark:border-orange-800/40',
       title: 'Today’s Mixed Live Contest (Win Prizes & Certificate)',
       icon: Flame,
       onClick: () => openAction('live-tests'),
@@ -531,7 +532,7 @@ export default function HomeExactA({
     {
       title: 'Practice Modules',
       icon: Layers,
-      iconClass: 'text-[#EA580C] bg-orange-50 dark:bg-orange-950/40 dark:text-[#FB923C]',
+      iconClass: 'text-[#C24E0A] bg-orange-50 dark:bg-orange-950/40 dark:text-[#FB923C]',
       items: [
         {
           label: 'Subject-wise Sectional Tests',
@@ -697,7 +698,7 @@ export default function HomeExactA({
           role="status"
           className="rounded-xl bg-[#FFF7EF] dark:bg-[#1B2230] border border-[#F0C9A8] dark:border-[#EA580C]/45 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]"
         >
-          <span className="px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-black uppercase tracking-wider shrink-0">
+          <span className="px-2 py-0.5 rounded-full bg-[#C24E0A] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
             Notice
           </span>
           <span className="flex-1 min-w-0">{cmsHome.announcement}</span>
@@ -716,7 +717,7 @@ export default function HomeExactA({
                   2025–26 RRB &amp; SSC CBT READY
                 </span>
                 {personalizedExamCards.length > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF7EF] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
                     <Target className="w-3 h-3 shrink-0" aria-hidden="true" />
                     {personalizedExamCards.length} Exam{personalizedExamCards.length > 1 ? 's' : ''} Active
                   </span>
@@ -737,10 +738,11 @@ export default function HomeExactA({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search exams, mock tests, PYQs and tools"
-                  className="mt-3 w-full h-11 px-3.5 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 flex items-center gap-2.5 text-left text-[13px] text-[#5B6570] dark:text-[#94A3B8] cursor-pointer transition-colors"
+                  className="mt-3 w-full h-11 px-3.5 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 flex items-center gap-2.5 text-left text-[13px] text-[#5B6570] dark:text-[#94A3B8] cursor-pointer transition-colors"
                 >
-                  <svg className="w-4 h-4 text-[#EA580C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <span className="truncate">Search NTPC, ALP, Group D, SSC CGL, PYQs, tools…</span>
+                  <svg className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span className="truncate sm:hidden">Search exams, mocks, PYQs…</span>
+                  <span className="hidden sm:inline truncate">Search NTPC, ALP, Group D, SSC CGL, PYQs, tools…</span>
                 </button>
               )}
 
@@ -748,7 +750,7 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('mock-tests')}
-                  className="col-span-2 sm:col-span-1 h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs"
+                  className="col-span-2 sm:col-span-1 h-10 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   Start Mock Tests
@@ -756,30 +758,32 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('pyq-explorer')}
-                  className="h-10 px-3.5 rounded-lg bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+                  className="h-10 px-3.5 rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                 >
                   Browse PYQs
                 </button>
                 <button
                   type="button"
                   onClick={() => openAction('free-pdfs')}
-                  className="h-10 px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap"
+                  className="h-10 px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap"
                 >
                   Free PDFs
                 </button>
               </div>
             </div>
 
-            <div className="hidden sm:block w-[180px] xl:w-[210px] shrink-0">
-              <img
-                src="/images/slide-cbt-simulator.webp"
-                width="210"
-                height="150"
-                fetchPriority="high"
-                decoding="async"
-                alt="RailwayPrep bilingual CBT exam simulator"
-                className="w-full h-[150px] object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
-              />
+            <div className="hidden sm:block w-[196px] xl:w-[224px] shrink-0 self-center">
+              <div className="rounded-xl overflow-hidden border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F5F8FC] dark:bg-[#0B0E14] shadow-xs aspect-[4/3]">
+                <img
+                  src="/images/slide-cbt-simulator.webp"
+                  width="224"
+                  height="168"
+                  fetchPriority="high"
+                  decoding="async"
+                  alt="RailwayPrep bilingual CBT exam simulator"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -791,20 +795,20 @@ export default function HomeExactA({
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#DC2626] text-white rp-keep-white">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#DC2626] text-white rp-keep-white whitespace-nowrap">
                     <span aria-hidden="true">🔥</span> HOT
                   </span>
                   {todaySlot?.state === 'live' ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60 whitespace-nowrap">
                       <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
                       LIVE NOW
                     </span>
                   ) : todaySlot?.state === 'upcoming' ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60 whitespace-nowrap">
                       UPCOMING LIVE
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60 whitespace-nowrap">
                       DAILY LIVE CBT
                     </span>
                   )}
@@ -812,9 +816,9 @@ export default function HomeExactA({
                     <button
                       type="button"
                       onClick={() => openAction('leaderboard')}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wide bg-emerald-50 text-[#15803D] border border-emerald-200 dark:bg-emerald-950/50 dark:text-[#4ADE80] dark:border-emerald-800/60 hover:border-emerald-400 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-emerald-50 text-[#15803D] border border-emerald-200 dark:bg-emerald-950/50 dark:text-[#4ADE80] dark:border-emerald-800/60 hover:border-emerald-400 cursor-pointer whitespace-nowrap"
                     >
-                      <Wallet className="w-3 h-3" aria-hidden="true" />
+                      <Wallet className="w-3 h-3 shrink-0" aria-hidden="true" />
                       {cmsHome.leaderboardRewards.homeBadgeText}
                     </button>
                   )}
@@ -829,12 +833,12 @@ export default function HomeExactA({
                 </span>
               </div>
 
-              <div className="mt-2.5 flex items-end justify-between gap-3">
+              <div className="mt-2.5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
                     Today's All-India Live Test
                   </h2>
-                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] truncate mt-0.5">
+                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] line-clamp-2 leading-relaxed mt-0.5">
                     {todaySlot?.baseTest
                       ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Mixed Multi-Shift · 9 PM Unlock`
                       : 'RRB NTPC, ALP & Group D Daily CBT · 9 PM Result & Gifts'}
@@ -842,10 +846,10 @@ export default function HomeExactA({
                 </div>
 
                 <div className="text-right shrink-0">
-                  <div className="text-[20px] sm:text-[22px] font-black tabular-nums text-[#EA580C] dark:text-[#FB923C] leading-none">
+                  <div className="text-[20px] sm:text-[22px] font-extrabold tabular-nums text-[#C24E0A] dark:text-[#FB923C] leading-none">
                     {liveCountdownText}
                   </div>
-                  <div className="text-[10px] font-extrabold tracking-wider text-[#475569] dark:text-[#94A3B8] mt-1">
+                  <div className="text-[10px] font-bold tracking-wider text-[#475569] dark:text-[#94A3B8] mt-1 whitespace-nowrap">
                     {liveCountdownCaption}
                   </div>
                 </div>
@@ -873,35 +877,40 @@ export default function HomeExactA({
                 type="button"
                 onClick={handleLivePrimaryAction}
                 disabled={Boolean(todaySlot?.baseTest && loadingTestId === todaySlot.baseTest.id) || liveReg.busy}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-bold transition cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[12px] font-bold transition cursor-pointer whitespace-nowrap ${
                   todaySlot?.state === 'upcoming' && liveReg.registered
-                    ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                    : 'bg-[#EA580C] hover:bg-[#C24E0A] text-white'
+                    ? 'bg-[#15803D] text-white hover:bg-[#166534] rp-keep-white'
+                    : 'bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white'
                 }`}
               >
-                {todaySlot?.state === 'live'
-                  ? todayLiveAttempt
-                    ? 'Sealed · Unlocks 9 PM'
-                    : user
-                      ? 'Start Live Now →'
-                      : '🔒 Login & Join Live →'
-                  : todaySlot?.state === 'upcoming'
-                    ? liveReg.registered
-                      ? 'Registered ✓'
-                      : 'Register Free'
-                    : 'Open Live Hub →'}
+                {todaySlot?.state === 'live' ? (
+                  todayLiveAttempt ? (
+                    'Sealed · Unlocks 9 PM'
+                  ) : user ? (
+                    'Start Live Now →'
+                  ) : (
+                    <>
+                      <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Login &amp; Join Live →</span>
+                    </>
+                  )
+                ) : todaySlot?.state === 'upcoming' ? (
+                  liveReg.registered ? 'Registered ✓' : 'Register Free'
+                ) : (
+                  'Open Live Hub →'
+                )}
               </button>
             </div>
           </div>
 
           {/* Card 2: Digialm Answer Key Checker */}
           <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-[14.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                <FileCheck2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
-                Digialm Answer Key Checker
+                <FileCheck2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8] shrink-0" aria-hidden="true" />
+                <span>Digialm Answer Key Checker</span>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60 whitespace-nowrap shrink-0">
                 ⚡ TRENDING · INSTANT
               </span>
             </div>
@@ -913,11 +922,11 @@ export default function HomeExactA({
                 onChange={(e) => setQuickAnswerUrl(e.target.value)}
                 placeholder="Paste RRB Digialm response sheet URL..."
                 aria-label="Paste RRB Digialm response sheet URL"
-                className="w-full sm:w-auto sm:flex-1 min-w-0 h-10 min-h-[40px] px-3 rounded-lg border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[12.5px] text-[#102A43] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
+                className="w-full sm:w-auto sm:flex-1 min-w-0 h-10 min-h-[40px] px-3 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F5F8FC] dark:bg-[#0B0E14] text-[12.5px] text-[#102A43] dark:text-[#F8FAFC] placeholder:text-[#64748B] dark:placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#C24E0A]/40"
               />
               <button
                 type="submit"
-                className="h-10 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold whitespace-nowrap transition cursor-pointer shrink-0"
+                className="h-10 px-3.5 rounded-xl bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[12px] font-bold whitespace-nowrap transition cursor-pointer shrink-0"
               >
                 Check Instant Rank Free
               </button>
@@ -934,7 +943,7 @@ export default function HomeExactA({
       <section ref={liveCatalogRef} aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Target className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+            <Target className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
             <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
               {personalizedExamCards.length > 0
                 ? `My Target Exams (${personalizedExamCards.length})`
@@ -1053,7 +1062,7 @@ export default function HomeExactA({
             <div className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white shadow-xs">
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white rp-keep-white text-[10px] font-bold uppercase tracking-wider">
                     <Flame className="w-3 h-3" aria-hidden="true" />
                     {todaySlot?.state === 'live' ? 'LIVE NOW' : 'ALL-INDIA LIVE'}
                   </span>
@@ -1104,7 +1113,7 @@ export default function HomeExactA({
                     {/* Header Row */}
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-2.5 min-w-0">
-                        <span className="w-9 h-9 rounded-xl bg-[#F5F8FC] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-center shrink-0 text-[#EA580C]">
+                        <span className="w-9 h-9 rounded-xl bg-[#F5F8FC] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-center shrink-0 text-[#C24E0A]">
                           <Target className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
@@ -1112,7 +1121,7 @@ export default function HomeExactA({
                             <span className="text-[15.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
                               {card.title}
                             </span>
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#F1F5F9] text-[#475569] border border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#F1F5F9] text-[#475569] border border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
                               {boardTag}
                             </span>
                           </div>
@@ -1162,7 +1171,7 @@ export default function HomeExactA({
                         className="w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] flex items-center justify-between gap-2 text-[12px] font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer transition"
                       >
                         <span className="truncate flex items-center gap-1.5">
-                          <Play className="w-3.5 h-3.5 text-[#EA580C] shrink-0" aria-hidden="true" />
+                          <Play className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" aria-hidden="true" />
                           <span>Resume: {stats.pausedSession.title || card.title}</span>
                         </span>
                         <span className="shrink-0 font-extrabold text-[#C24E0A] dark:text-[#FB923C]">
@@ -1232,7 +1241,7 @@ export default function HomeExactA({
                         onClick={() => openAction('live-tests')}
                         className="min-h-[38px] sm:min-h-[34px] px-2 sm:px-2.5 rounded-lg text-[11.5px] font-bold border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] hover:border-[#EA580C]/60 cursor-pointer transition inline-flex items-center justify-center gap-1 truncate"
                       >
-                        <Trophy className="w-3 h-3 text-[#EA580C] shrink-0" aria-hidden="true" />
+                        <Trophy className="w-3 h-3 text-[#C24E0A] shrink-0" aria-hidden="true" />
                         <span>Live & Prizes</span>
                       </button>
                     </div>
@@ -1284,7 +1293,7 @@ export default function HomeExactA({
               <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 shadow-xs space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="text-[13.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    <Sparkles className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                     <span>
                       Latest Updates for {activeFocusedId !== 'all' ? displayedPersonalizedCards[0]?.title : 'Your Exams'}
                     </span>
@@ -1432,7 +1441,7 @@ export default function HomeExactA({
         <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+              <Zap className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
               <h3 className="text-[14.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
                 Popular Free Mock Tests (Free with Signup)
               </h3>
@@ -1494,7 +1503,7 @@ export default function HomeExactA({
                   ? 'Hide Other Railway & SSC Exams'
                   : `Browse All Railway (${examCards.length}) & SSC (${sscExamCards.length}) Exams`}
               </span>
-              <span className="text-[#EA580C]">{showAllExams ? '▲' : '▼'}</span>
+              <span className="text-[#C24E0A]">{showAllExams ? '▲' : '▼'}</span>
             </button>
 
             {showAllExams && (
@@ -1656,7 +1665,7 @@ export default function HomeExactA({
       {/* 5c. Hot & Trending Now */}
       <section aria-label="Hot and Trending Updates">
         <div className="flex items-center gap-2 mb-3">
-          <Flame className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+          <Flame className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
           <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
             Hot &amp; Trending Now
           </h2>
@@ -1732,12 +1741,12 @@ export default function HomeExactA({
                       key={item.label}
                       type="button"
                       onClick={item.onClick}
-                      className="w-full py-2.5 flex items-center justify-between gap-2 text-[13px] font-medium text-[#334155] dark:text-slate-300 hover:text-[#EA580C] dark:hover:text-[#FB923C] transition cursor-pointer text-left"
+                      className="w-full py-2.5 flex items-center justify-between gap-2 text-[13px] font-medium text-[#334155] dark:text-slate-300 hover:text-[#C24E0A] dark:hover:text-[#FB923C] transition cursor-pointer text-left"
                     >
                       <span className="flex items-center gap-2 min-w-0">
                         <span className="truncate">{item.label}</span>
                         {item.badge && (
-                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black tracking-wide ${getLightCardBadgeClass(item.badge)}`}>
+                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide ${getLightCardBadgeClass(item.badge)}`}>
                             {item.badge}
                           </span>
                         )}

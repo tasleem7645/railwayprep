@@ -19,7 +19,7 @@ export default function RevisionDueCard({ onOpenChapter }) {
     >
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="inline-flex items-center gap-1.5 text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-          <History className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />
+          <History className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" />
           Revision Due
         </h3>
         <span className="rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D] text-[11px] font-extrabold px-2.5 py-0.5 tabular-nums">

@@ -97,7 +97,7 @@ export function NtpcFunnelTiles({
             {hi ? '10 प्रश्न · 10 मिनट · मुफ़्त रिवीज़न' : '10 questions · 10 minutes · free revision'}
           </span>
         </span>
-        <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#EA580C] mt-1" aria-hidden="true" />
+        <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#C24E0A] mt-1" aria-hidden="true" />
       </a>
 
       {user ? (
@@ -113,7 +113,7 @@ export function NtpcFunnelTiles({
               {hi ? 'परीक्षा के बाद रिस्पॉन्स शीट से स्कोर व रैंक जाँचें' : 'Check score and rank from your response sheet after the exam'}
             </span>
           </span>
-          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#EA580C] mt-1" aria-hidden="true" />
+          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#C24E0A] mt-1" aria-hidden="true" />
         </a>
       ) : (
         <button
@@ -128,7 +128,7 @@ export function NtpcFunnelTiles({
               {hi ? 'Shifts 2–3 अनलॉक · ₹40 वॉलेट बोनस · रैंक सेव करें' : 'Unlock Shifts 2–3 · ₹40 wallet bonus · save your rank'}
             </span>
           </span>
-          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#EA580C] mt-1" aria-hidden="true" />
+          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#C24E0A] mt-1" aria-hidden="true" />
         </button>
       )}
 
@@ -145,7 +145,7 @@ export function NtpcFunnelTiles({
               {hi ? 'सभी NTPC मॉक और PDF अनलॉक हैं' : 'All NTPC mocks and PDFs are unlocked'}
             </span>
           </span>
-          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#EA580C] mt-1" aria-hidden="true" />
+          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#C24E0A] mt-1" aria-hidden="true" />
         </a>
       ) : (
         <button
@@ -164,7 +164,7 @@ export function NtpcFunnelTiles({
                 : '₹99 base · after ₹40 wallet + ₹10 off · 18 months'}
             </span>
           </span>
-          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#EA580C] mt-1" aria-hidden="true" />
+          <ArrowRight className="w-4 h-4 ml-auto shrink-0 text-[#C24E0A] mt-1" aria-hidden="true" />
         </button>
       )}
     </div>
@@ -295,7 +295,7 @@ export function NtpcQuickAnswerBox({ lang = 'en', onNavigate = null }) {
           onClick={go('mock-tests?exam=ntpc-grad')}
           className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] text-[14px] font-bold hover:border-[#EA580C]/60 transition-colors"
         >
-          <Play className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+          <Play className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
           {hi ? 'मुफ़्त NTPC मॉक टेस्ट' : 'Free NTPC Mock Test'}
         </a>
       </div>
@@ -320,7 +320,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
     >
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-          <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
+          <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold uppercase tracking-wider">
             <BellRing className="w-3 h-3" aria-hidden="true" />
             Exam Alert
           </span>
@@ -342,7 +342,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
             onClick={go('mock-tests?exam=ntpc-grad')}
             className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold hover:border-[#EA580C]/60 transition-colors"
           >
-            <Play className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+            <Play className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
             Free NTPC Mock
           </a>
         </div>

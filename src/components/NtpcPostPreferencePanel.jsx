@@ -97,11 +97,11 @@ function Tile({ selected, onClick, icon: Icon, title, desc }) {
       }`}
     >
       <span className="flex items-start justify-between gap-2">
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${selected ? 'bg-[#EA580C] text-white' : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C]'}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${selected ? 'bg-[#EA580C] text-white' : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A]'}`}>
           {Icon ? <Icon className="w-4 h-4" aria-hidden="true" /> : null}
         </span>
         {selected ? (
-          <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wide px-2 py-0.5">
+          <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-bold uppercase tracking-wide px-2 py-0.5">
             Selected
           </span>
         ) : null}
@@ -177,7 +177,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         <div>
           <h3 className="font-display text-xl font-black tracking-tight text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2.5">
             <span className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 flex items-center justify-center shrink-0">
-              <ListOrdered className="w-5 h-5 text-[#EA580C]" />
+              <ListOrdered className="w-5 h-5 text-[#C24E0A]" />
             </span>
             <span>RRB NTPC Post Preference Order Generator</span>
           </h3>
@@ -187,7 +187,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">1. Exam Level</h4>
+          <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">1. Exam Level</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Exam level">
             <Tile selected={level === 'graduate'} onClick={() => setLevel('graduate')} icon={GraduationCap} title="Graduate" desc="CEN 06/2026 · 3,548 posts" />
             <Tile selected={level === 'ug'} onClick={() => setLevel('ug')} icon={BookOpen} title="Undergraduate (12th)" desc="CEN 07/2026 · 1,688 posts" />
@@ -195,7 +195,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">2. Your Top Priorities (choose up to 2)</h4>
+          <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">2. Your Top Priorities (choose up to 2)</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Top priorities">
             {PRIORITIES.map((p) => (
               <Tile key={p.key} selected={priorities.includes(p.key)} onClick={() => togglePriority(p.key)} icon={p.icon} title={p.label} desc={p.desc} />
@@ -207,7 +207,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">3. Work Style</h4>
+          <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">3. Work Style</h4>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label="Work style">
             {WORK_STYLES.map((w) => (
               <Tile key={w.key} selected={workStyle === w.key} onClick={() => setWorkStyle(w.key)} icon={w.icon} title={w.label} desc={w.desc} />
@@ -216,7 +216,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">4. Vision / Medical (optional)</h4>
+          <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">4. Vision / Medical (optional)</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Vision and medical">
             {VISION_OPTIONS.map((v) => (
               <Tile key={v.key} selected={vision === v.key} onClick={() => setVision(v.key)} icon={Eye} title={v.label} desc={v.desc} />
@@ -284,9 +284,9 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
           This order is guidance based on your priorities, pay level, vacancies and job profile — it is not an official RRB recommendation. The final choice is yours. Always confirm medical standard, typing requirement and post-wise eligibility in the official CEN notification before locking preferences.
         </p>
         <div className="flex flex-wrap gap-3 text-[12px] font-bold">
-          <a href="/mock-tests?exam=ntpc-grad" className="text-[#EA580C] underline">NTPC free mock tests</a>
-          <a href="/tools/rrb-age-salary-calculator" className="text-[#EA580C] underline">Salary calculator</a>
-          <a href="/tools/railway-eligibility-checker" className="text-[#EA580C] underline">Eligibility checker</a>
+          <a href="/mock-tests?exam=ntpc-grad" className="text-[#C24E0A] underline">NTPC free mock tests</a>
+          <a href="/tools/rrb-age-salary-calculator" className="text-[#C24E0A] underline">Salary calculator</a>
+          <a href="/tools/railway-eligibility-checker" className="text-[#C24E0A] underline">Eligibility checker</a>
         </div>
       </div>
     </div>

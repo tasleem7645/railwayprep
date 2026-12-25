@@ -102,7 +102,7 @@ export default function AiPersonalMockView({
         {/* Charcoal Hero Masthead */}
         <section className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-6 sm:p-8 text-white shadow-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               {isDiagnostic ? 'Diagnostic Engine' : 'Adaptive Weakness Engine'}
             </span>
@@ -136,7 +136,7 @@ export default function AiPersonalMockView({
               <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" /> Free with signup
             </li>
             <li className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> Official PYQs · +1 / −1/3 marking
+              <ShieldCheck className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> Official PYQs · +1 / −1/3 marking
             </li>
             <li className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5">
               <Clock className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" /> Full CBT timer &amp; bilingual toggle
@@ -154,10 +154,10 @@ export default function AiPersonalMockView({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <Target className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                  <Target className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
                   {isDiagnostic ? 'Why start with a diagnostic?' : `Targeted Weakness Allocation (${size} Qs)`}
                 </h2>
-                <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black text-[#15803D] dark:text-[#4ADE80]">
+                <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-bold text-[#15803D] dark:text-[#4ADE80]">
                   {isDiagnostic ? 'Balanced Baseline' : 'AI Weighted'}
                 </span>
               </div>
@@ -188,7 +188,7 @@ export default function AiPersonalMockView({
                       >
                         <span>{weak.topic}</span>
                         <span className="text-[#64748B] dark:text-[#94A3B8] text-[11px]">{weak.subject}</span>
-                        <span className="rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-2 py-0.5 text-[11px] font-black text-[#C24E0A] dark:text-[#FB923C]">
+                        <span className="rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-2 py-0.5 text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C]">
                           {weak.accuracy}%
                         </span>
                       </li>
@@ -204,7 +204,7 @@ export default function AiPersonalMockView({
               {!isDiagnostic && focusRows.length > 0 && (
                 <div className="mt-5 pt-4 border-t border-[#DFE3E8] dark:border-[#252B3B]">
                   <h3 className="text-[13px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    <BarChart3 className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                     Subject Breakdown Preview ({size} Qs)
                   </h3>
                   <ul className="mt-3 space-y-3">
@@ -217,7 +217,7 @@ export default function AiPersonalMockView({
                             <span className="font-extrabold tabular-nums text-[#475569] dark:text-[#94A3B8]">
                               ~{row.count} Qs
                               {row.accuracy !== null && (
-                                <span className={`ml-1.5 ${highAcc ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#EA580C]'}`}>
+                                <span className={`ml-1.5 ${highAcc ? 'text-[#16A34A] dark:text-[#4ADE80]' : 'text-[#C24E0A]'}`}>
                                   · {row.accuracy}% accuracy
                                 </span>
                               )}
@@ -265,7 +265,7 @@ export default function AiPersonalMockView({
                   },
                 ].map((step) => (
                   <li key={step.title} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-4">
-                    <span className="w-8 h-8 rounded-lg bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 flex items-center justify-center text-[#EA580C]">
+                    <span className="w-8 h-8 rounded-lg bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 flex items-center justify-center text-[#C24E0A]">
                       <step.icon className="w-4 h-4" aria-hidden="true" />
                     </span>
                     <h3 className="mt-2.5 text-[14px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{step.title}</h3>
@@ -281,14 +281,14 @@ export default function AiPersonalMockView({
                     onClick={() => onNavigateTab('toughest-questions')}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] px-4 py-2.5 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer transition-colors"
                   >
-                    Toughest Shift Questions <ArrowRight className="w-4 h-4 text-[#EA580C]" />
+                    Toughest Shift Questions <ArrowRight className="w-4 h-4 text-[#C24E0A]" />
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigateTab('tools')}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] px-4 py-2.5 text-[13px] font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer transition-colors"
                   >
-                    All 23 Aspirant Tools <ArrowRight className="w-4 h-4 text-[#EA580C]" />
+                    All 23 Aspirant Tools <ArrowRight className="w-4 h-4 text-[#C24E0A]" />
                   </button>
                 </div>
               )}
@@ -303,7 +303,7 @@ export default function AiPersonalMockView({
             >
               <div>
                 <h2 className="font-display text-lg font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <Layers className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                  <Layers className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
                   Configure Adaptive Mock
                 </h2>
                 <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
@@ -385,7 +385,7 @@ export default function AiPersonalMockView({
                     onClick={onOpenAuth}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] hover:border-[#EA580C] px-4 py-2 text-[12.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] cursor-pointer transition-colors"
                   >
-                    <LogIn className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    <LogIn className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                     Sign in to Sync Progress
                   </button>
                 </div>

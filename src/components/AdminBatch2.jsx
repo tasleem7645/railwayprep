@@ -40,7 +40,7 @@ function FunnelBars({ stages, emptyNote }) {
               : 'block w-full px-2 py-1.5 -mx-2'}
           >
             <div className="flex flex-wrap justify-between gap-x-2 text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] mb-1">
-              <span className="inline-flex items-center gap-1">{s.label}{s.onClick ? <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" /> : null}</span>
+              <span className="inline-flex items-center gap-1">{s.label}{s.onClick ? <ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-orange-300" aria-hidden="true" /> : null}</span>
               <span className="tabular-nums">
                 {val}
                 {i > 0 && prev > 0 ? <span className="text-[#5B6570] dark:text-[#94A3B8]"> · {pct(val, prev)} of previous{drop > 0 ? ` · ${drop}% drop-off` : ''}</span> : null}
@@ -66,7 +66,7 @@ function Section({ icon: Icon, title, sub, cardCls, children }) {
     <div className={cardCls + ' space-y-3'}>
       <div>
         <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
-          <Icon className="w-4 h-4 text-[#7C3AED] dark:text-violet-300" />{title}
+          <Icon className="w-4 h-4 text-[#7C3AED] dark:text-orange-300" />{title}
         </h3>
         {sub ? <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">{sub}</p> : null}
       </div>
@@ -111,7 +111,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
     <section className="space-y-4" aria-label="Growth funnel batch 2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-black text-[#1C2733] dark:text-[#F8FAFC] flex items-center gap-1.5">
-          <TrendingUp className="w-4 h-4 text-[#7C3AED] dark:text-violet-300" />
+          <TrendingUp className="w-4 h-4 text-[#7C3AED] dark:text-orange-300" />
           Growth Funnel — Sources, Referral, Checkout, Revenue
         </h2>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -152,8 +152,8 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
                   className="block w-full text-left rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 text-xs cursor-pointer hover:border-[#7C3AED] hover:bg-[#F5F0FF] dark:hover:bg-[#1E1830] active:scale-[0.995] transition-all"
                 >
                   <span className="flex flex-wrap justify-between gap-2">
-                    <span className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] inline-flex items-center gap-1">{s.source}<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" /></span>
-                    <span className="font-black tabular-nums text-[#7C3AED] dark:text-violet-300">{s.signups} signups</span>
+                    <span className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] inline-flex items-center gap-1">{s.source}<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-orange-300" aria-hidden="true" /></span>
+                    <span className="font-black tabular-nums text-[#7C3AED] dark:text-orange-300">{s.signups} signups</span>
                   </span>
                   <span className="block text-[#5B6570] dark:text-[#94A3B8] mt-0.5 tabular-nums">
                     Took a test: {s.took_test} ({pct(s.took_test, s.signups)}) · PRO: {s.pro} ({pct(s.pro, s.signups)})
@@ -178,7 +178,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
           />
           {inviters.length ? (
             <div className="space-y-2 pt-1">
-              <p className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">Top inviters in this period</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">Top inviters in this period</p>
               {inviters.map((u) => (
                 <button
                   key={u.user_id}
@@ -192,7 +192,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
                     <span className="block text-[#5B6570] dark:text-[#94A3B8] tabular-nums">Clicks {u.clicks} · Signups {u.signups} · PRO {u.pro} · Total invites {u.total_invites}</span>
                   </span>
                   <span className="rounded-lg border border-[#DFE3E8] dark:border-[#2A3347] px-2.5 py-1 font-bold self-start inline-flex items-center gap-1">
-                    360 Profile<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" />
+                    360 Profile<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-orange-300" aria-hidden="true" />
                   </span>
                 </button>
               ))}
@@ -212,11 +212,11 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
           />
           <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] tabular-nums flex flex-wrap gap-x-3 gap-y-1">
             <button type="button" onClick={() => drill('growth_co_abandoned', { title: 'Abandoned / Failed Orders' })}
-              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-violet-300">
+              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-orange-300">
               Abandoned / failed orders: {co.abandoned_orders || 0} →
             </button>
             <button type="button" onClick={() => drill('growth_co_pending', { title: 'Pending Orders' })}
-              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-violet-300">
+              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-orange-300">
               Pending orders: {co.pending_orders || 0} →
             </button>
           </p>
@@ -239,9 +239,9 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
                 title={`View payments: ${label}`}
                 className="text-left rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] p-2.5 cursor-pointer hover:border-[#7C3AED] hover:bg-[#F5F0FF] dark:hover:bg-[#1E1830] active:scale-[0.99] transition-all min-w-0"
               >
-                <span className="flex items-center justify-between gap-1 text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                <span className="flex items-center justify-between gap-1 text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                   <span className="truncate">{label}</span>
-                  <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" />
+                  <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#7C3AED] dark:text-orange-300" aria-hidden="true" />
                 </span>
                 <span className="block mt-0.5 text-lg font-black tabular-nums text-[#1C2733] dark:text-[#F8FAFC]">{value}</span>
               </button>
@@ -249,11 +249,11 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
           </div>
           <p className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] tabular-nums flex flex-wrap gap-x-3 gap-y-1">
             <button type="button" onClick={() => drill('growth_co_abandoned', { title: 'Abandoned / Failed Orders' })}
-              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-violet-300">
+              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-orange-300">
               Failed / abandoned in period: {rev.range_failed_abandoned || 0} →
             </button>
             <button type="button" onClick={() => drill('growth_rev_refunds', { title: 'Refunded Orders' })}
-              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-violet-300">
+              className="font-bold underline decoration-dotted underline-offset-2 cursor-pointer hover:text-[#7C3AED] dark:hover:text-orange-300">
               Refunds: {rev.refunded_orders || 0}{rev.refunded_orders ? ` (${inr(rev.refunded_amount)})` : ''} →
             </button>
           </p>
@@ -265,7 +265,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
           >
             <b>{rev.expiring_next_30d || 0}</b> PRO pass{Number(rev.expiring_next_30d || 0) === 1 ? '' : 'es'} expiring in the next 30 days.
             If all renew at ₹49, expected renewal is about <b>{inr(expectedRenewal)}</b> — this is an estimate, not a promise.
-            <span className="font-bold text-[#7C3AED] dark:text-violet-300"> View students →</span>
+            <span className="font-bold text-[#7C3AED] dark:text-orange-300"> View students →</span>
           </button>
         </Section>
 
@@ -282,11 +282,11 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
                 >
                   <span className="flex flex-wrap justify-between gap-2">
                     <span className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC]">{c.code}
-                      <span className={`ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-black ${c.active ? 'bg-[#DCFCE7] text-[#166534] dark:bg-[#14532D] dark:text-[#BBF7D0]' : 'bg-[#FEE2E2] text-[#991B1B] dark:bg-[#7F1D1D] dark:text-[#FECACA]'}`}>
+                      <span className={`ml-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold ${c.active ? 'bg-[#DCFCE7] text-[#166534] dark:bg-[#14532D] dark:text-[#BBF7D0]' : 'bg-[#FEE2E2] text-[#991B1B] dark:bg-[#7F1D1D] dark:text-[#FECACA]'}`}>
                         {c.active ? 'Active' : 'Inactive'}
                       </span>
                     </span>
-                    <span className="tabular-nums font-bold inline-flex items-center gap-1">{c.kind} · {c.value}<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" /></span>
+                    <span className="tabular-nums font-bold inline-flex items-center gap-1">{c.kind} · {c.value}<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-orange-300" aria-hidden="true" /></span>
                   </span>
                   <span className="block text-[#5B6570] dark:text-[#94A3B8] mt-0.5 tabular-nums">
                     Used in period: {c.redeemed_in_range} · Total used: {c.used_count || 0}{c.max_uses ? ` / ${c.max_uses}` : ''}
@@ -300,7 +300,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
             <button type="button" onClick={() => drill('growth_coupons', { title: 'All Coupons', drillDays: 0 })}
               className="block w-full text-left text-xs text-[#5B6570] dark:text-[#94A3B8] rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#F5F0FF] dark:hover:bg-[#1E1830] transition-colors">
               No coupons created yet — create one from Coupons &amp; Checkout Offers and its performance will show here.
-              <span className="font-bold text-[#7C3AED] dark:text-violet-300"> View all coupons →</span>
+              <span className="font-bold text-[#7C3AED] dark:text-orange-300"> View all coupons →</span>
             </button>
           )}
         </Section>
@@ -318,7 +318,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
                 >
                   <span className="flex flex-wrap justify-between gap-2">
                     <span className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] truncate">{c.title || 'Campaign'}</span>
-                    <span className="font-bold inline-flex items-center gap-1">{c.status || ''}{c.coupon_code ? ` · ${c.coupon_code}` : ''}<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-violet-300" aria-hidden="true" /></span>
+                    <span className="font-bold inline-flex items-center gap-1">{c.status || ''}{c.coupon_code ? ` · ${c.coupon_code}` : ''}<ChevronRight className="w-3.5 h-3.5 text-[#7C3AED] dark:text-orange-300" aria-hidden="true" /></span>
                   </span>
                   <span className="block text-[#5B6570] dark:text-[#94A3B8] mt-0.5 tabular-nums">
                     Delivered: {c.deliveries} · Clicked: {c.clicks} ({pct(c.clicks, c.deliveries)}) · Paid within 7 days: {c.paid_within_7d}
@@ -330,7 +330,7 @@ export default function AdminBatch2Growth({ setMsg, onOpen360, onOpenDrilldown, 
             <button type="button" onClick={() => drill('growth_campaigns', { title: 'All Campaigns' })}
               className="block w-full text-left text-xs text-[#5B6570] dark:text-[#94A3B8] rounded-lg px-1.5 py-1 -mx-1.5 cursor-pointer hover:bg-[#F5F0FF] dark:hover:bg-[#1E1830] transition-colors">
               No campaigns sent yet — campaign results will appear here after the first offer/notification send.
-              <span className="font-bold text-[#7C3AED] dark:text-violet-300"> View all campaigns →</span>
+              <span className="font-bold text-[#7C3AED] dark:text-orange-300"> View all campaigns →</span>
             </button>
           )}
         </Section>

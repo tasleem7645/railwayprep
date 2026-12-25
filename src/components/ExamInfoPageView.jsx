@@ -189,7 +189,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
             href="#alp-cbat-roll-check"
             className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl"
           >
-            <ListChecks className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Check your roll number
+            <ListChecks className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Check your roll number
           </a>
         </div>
         <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
@@ -363,7 +363,7 @@ function AlpCbatResultSection({ nav, user, onOpenAuth }) {
         <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
           {ALP_CBAT_FAQS.map((faq) => (
             <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-              <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+              <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
               <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
             </details>
           ))}
@@ -387,7 +387,7 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
     <>
       <section className={`mt-5 ${SEO_CARD} p-5 sm:p-6 border-l-4 border-l-[#EA580C]`} aria-label="Official update quick answer">
         <div className="flex flex-wrap items-center gap-2 mb-2.5">
-          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${statusTone} text-white rp-keep-white text-[11px] font-black uppercase tracking-wider`}>
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${statusTone} text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider`}>
             <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" /> {update.statusLabel}
           </span>
           <span className={`${SEO_MUTED} px-3 py-1 text-[11px] font-bold text-[#111827] dark:text-[#F8FAFC]`}>CEN {update.cen}</span>
@@ -418,10 +418,10 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
                   <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">
                     {row.value}
                     {row.status === 'closed' && (
-                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-black uppercase">Closed</span>
+                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold uppercase">Closed</span>
                     )}
                     {row.status === 'expected' && (
-                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-black uppercase">Expected</span>
+                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-bold uppercase">Expected</span>
                     )}
                   </td>
                 </tr>
@@ -465,7 +465,7 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
           {update.officialPdfUrl && (
             <a href={update.officialPdfUrl} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
-              <FileText className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <FileText className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               {hi ? 'आधिकारिक नोटिस PDF' : 'Official notice PDF'}
             </a>
           )}
@@ -478,7 +478,7 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
           )}
           <a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
-            <Share2 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> {hi ? 'शेयर करें' : 'Share'}
+            <Share2 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> {hi ? 'शेयर करें' : 'Share'}
           </a>
         </div>
         <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">{update.sourceNote}</p>
@@ -521,7 +521,7 @@ function OfficialUpdateSection({ update, exam, nav, user, onOpenAuth, lang = 'en
           <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
             {update.faqs.map((faq) => (
               <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                 <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
               </details>
             ))}
@@ -603,9 +603,9 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4 flex-wrap">
-          <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={nav('home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="hover:text-[#EA580C] hover:underline">{exam.name}</a>
+          <a href={`/${exam.landingRoute}`} onClick={nav(exam.landingRoute)} className="hover:text-[#C24E0A] hover:underline">{exam.name}</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{label}</span>
         </nav>
@@ -613,7 +613,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
         {/* Option 2 Charcoal Exam Update Masthead Hero */}
         <header className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <KindIcon className="w-3.5 h-3.5" aria-hidden="true" />
               {label}
             </span>
@@ -716,7 +716,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
                 onClick={nav('daily-quiz')}
                 className="inline-flex items-center justify-center gap-2 min-h-[46px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[14px] px-4 py-2.5 rounded-xl text-center"
               >
-                <CalendarDays className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                <CalendarDays className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                 {lang === 'hi' ? 'आज की डेली क्विज़' : "Today's Daily Quiz"}
               </a>
               <a
@@ -903,7 +903,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             {Array.isArray(entry.pipeline) && entry.pipeline.length > 0 && (
               <>
                 <h3 className="mt-7 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <Route className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Selection stages
+                  <Route className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Selection stages
                 </h3>
                 <div className={`mt-3 ${SEO_CARD} p-4 sm:p-5`}>
                   <StepList steps={entry.pipeline.map((step) => ({ title: step.title, desc: step.desc }))} />
@@ -913,7 +913,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             {Array.isArray(entry.stages) && entry.stages.length > 0 && (
               <>
                 <h3 className="mt-7 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <Target className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Exam pattern at a glance
+                  <Target className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Exam pattern at a glance
                 </h3>
                 <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {entry.stages.map((stage) => (
@@ -950,13 +950,13 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             {Array.isArray(entry.subjectBreakdown) && entry.subjectBreakdown.length > 0 && (
               <>
                 <h3 className="mt-7 text-[17px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Syllabus subjects — what to study
+                  <BookOpen className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Syllabus subjects — what to study
                 </h3>
                 <p className="mt-1.5 text-[14px] text-[#64748B] dark:text-[#94A3B8]">Tap a subject to see its tracked topic list. Confirm the final syllabus in the official notification.</p>
                 <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
                   {entry.subjectBreakdown.map((subject) => (
                     <details key={subject.subject} className="px-4 sm:px-5 py-3.5">
-                      <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{subject.subject}</summary>
+                      <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{subject.subject}</summary>
                       <ul className="mt-2.5 space-y-1.5 text-[14px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed list-disc pl-5">
                         {(subject.topics || []).map((topic) => (
                           <li key={topic}>{topic}</li>
@@ -1009,7 +1009,7 @@ export default function ExamInfoPageView({ routeKey, onNavigateTab, user = null,
             <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
               {statusGenericFaqs(exam, label).map((faq) => (
                 <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-                  <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                  <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                   <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
                 </details>
               ))}

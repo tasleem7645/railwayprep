@@ -215,7 +215,7 @@ export default function ProCarouselSlider({
             className={`rp-press pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center border transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
               variant === 'hero'
                 ? 'rp-keep-dark bg-slate-950/80 hover:bg-slate-900 text-white rp-keep-white border-white/25 backdrop-blur-md shadow-lg opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100'
-                : `bg-slate-900/95 hover:bg-teal-500 text-slate-200 hover:text-slate-950 border-slate-700 shadow-xl ${
+                : `bg-slate-900/95 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border-slate-700 shadow-xl ${
                     canScrollPrev ? 'opacity-100' : 'opacity-60 hover:opacity-100'
                   }`
             }`}
@@ -230,7 +230,7 @@ export default function ProCarouselSlider({
             className={`rp-press pointer-events-auto w-10 h-10 rounded-full flex items-center justify-center border transition-all cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${
               variant === 'hero'
                 ? 'rp-keep-dark bg-slate-950/80 hover:bg-slate-900 text-white rp-keep-white border-white/25 backdrop-blur-md shadow-lg opacity-95 sm:opacity-0 sm:group-hover/carousel:opacity-100 focus-visible:opacity-100'
-                : `bg-slate-900/95 hover:bg-teal-500 text-slate-200 hover:text-slate-950 border-slate-700 shadow-xl ${
+                : `bg-slate-900/95 hover:bg-sky-500 text-slate-200 hover:text-slate-950 border-slate-700 shadow-xl ${
                     canScrollNext ? 'opacity-100' : 'opacity-60 hover:opacity-100'
                   }`
             }`}
@@ -305,7 +305,7 @@ export default function ProCarouselSlider({
                     <span
                       className={`block h-1.5 rounded-full transition-all duration-300 ${
                         active
-                          ? 'w-6 bg-teal-400 shadow-[0_0_8px_rgba(20,184,166,0.55)]'
+                          ? 'w-6 bg-sky-400 shadow-[0_0_8px_rgba(20,184,166,0.55)]'
                           : 'w-1.5 bg-slate-600 hover:bg-slate-400'
                       }`}
                     />

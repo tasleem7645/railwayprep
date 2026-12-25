@@ -97,8 +97,8 @@ function LeadRow({ lead, onOpen360 }) {
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-1.5">
           <span className="truncate text-sm font-extrabold text-[#111827] dark:text-[#F8FAFC]">{p.full_name || p.email || 'Student'}</span>
-          <span className="rounded-full bg-slate-100 dark:bg-[#1C2230] px-2 py-0.5 text-[10px] font-black uppercase text-[#475569] dark:text-[#CBD5E1]">{examOf(p)}</span>
-          <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${TIER_STYLE[lead.tier]}`}>{lead.tier}</span>
+          <span className="rounded-full bg-slate-100 dark:bg-[#1C2230] px-2 py-0.5 text-[10px] font-bold uppercase text-[#475569] dark:text-[#CBD5E1]">{examOf(p)}</span>
+          <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${TIER_STYLE[lead.tier]}`}>{lead.tier}</span>
         </span>
         <span className="block text-[12.5px] leading-snug text-[#475569] dark:text-[#94A3B8]">{lead.reason}</span>
       </span>
@@ -151,12 +151,12 @@ export function LiveControlCard({ live, onOpen }) {
   return (
     <section className={`${cardCls} p-4 sm:p-5 space-y-3`} aria-label="Live Test control">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className={`${titleCls} text-base inline-flex items-center gap-2`}><Trophy className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />Live Test Control</h2>
-        <span className={`rounded-full px-2.5 py-1 text-[10.5px] font-black uppercase ${state.tone}`}>{state.label}</span>
+        <h2 className={`${titleCls} text-base inline-flex items-center gap-2`}><Trophy className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" />Live Test Control</h2>
+        <span className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase ${state.tone}`}>{state.label}</span>
       </div>
       <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#1A202C] border border-[#E5E7EB] dark:border-[#2A3244] p-3.5 space-y-1.5 text-[13px] text-[#334155] dark:text-[#CBD5E1]">
         <p className="font-extrabold text-[#111827] dark:text-[#F8FAFC] inline-flex items-center gap-1.5">
-          <Clock3 className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+          <Clock3 className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
           Today&apos;s full Live Mock: 9:00 AM – 9:00 PM IST
         </p>
         <p>Attempted so far: <b>{live.loading ? '…' : live.participants == null ? 'could not load' : `${live.participants} student${live.participants === 1 ? '' : 's'}`}</b>
@@ -181,8 +181,8 @@ export function BackupHealthCard({ onOpen, onSyncSheets, syncingSheets }) {
   return (
     <section className={`${cardCls} p-4 sm:p-5 space-y-3`} aria-label="Backup and health">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className={`${titleCls} text-base inline-flex items-center gap-2`}><HeartPulse className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />Backup &amp; Health</h2>
-        <button type="button" onClick={() => onOpen?.('report')} className="text-[12px] font-extrabold text-[#EA580C] cursor-pointer">Daily Report &amp; Backup →</button>
+        <h2 className={`${titleCls} text-base inline-flex items-center gap-2`}><HeartPulse className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" />Backup &amp; Health</h2>
+        <button type="button" onClick={() => onOpen?.('report')} className="text-[12px] font-extrabold text-[#C24E0A] cursor-pointer">Daily Report &amp; Backup →</button>
       </div>
       <ul className="space-y-2 text-[13px] text-[#334155] dark:text-[#CBD5E1]">
         <li className="flex gap-2"><CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0 text-[#16A34A]" aria-hidden="true" />
@@ -211,7 +211,7 @@ export function EntitlementList({ entitlements, profiles, onOpen360, compact = f
     <section className={`${cardCls} p-4 sm:p-5 space-y-3`} aria-label="Entitlement pending">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className={`${titleCls} text-base`}>Entitlement Pending</h2>
-        <span className="rounded-full bg-orange-50 dark:bg-[#2B1D14] px-2.5 py-1 text-[11px] font-black text-[#C24E0A] dark:text-[#FDBA74]">
+        <span className="rounded-full bg-orange-50 dark:bg-[#2B1D14] px-2.5 py-1 text-[11px] font-bold text-[#C24E0A] dark:text-[#FDBA74]">
           {entitlements.loading ? '…' : `${pending.length} pending`}
         </span>
       </div>
@@ -232,7 +232,7 @@ export function EntitlementList({ entitlements, profiles, onOpen360, compact = f
             <button key={r.id} type="button" disabled={!p}
               onClick={() => p && onOpen360?.(p.id, 'Back to Entitlements', p.full_name || p.email)}
               className="w-full flex items-center gap-3 py-3 text-left cursor-pointer disabled:cursor-default hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C] rounded-lg px-1 transition-colors">
-              <span className="shrink-0 w-9 h-9 rounded-full bg-[#E3ECF7] dark:bg-[#1E2A3D] text-[#0B2A4A] dark:text-[#BFDBFE] text-[11px] font-black flex items-center justify-center">{initials(p)}</span>
+              <span className="shrink-0 w-9 h-9 rounded-full bg-[#E3ECF7] dark:bg-[#1E2A3D] text-[#0B2A4A] dark:text-[#BFDBFE] text-[11px] font-bold flex items-center justify-center">{initials(p)}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-extrabold text-[#111827] dark:text-[#F8FAFC]">{p?.full_name || p?.email || 'Student'}</span>
                 <span className="block truncate text-[12px] text-[#475569] dark:text-[#94A3B8]">
@@ -240,7 +240,7 @@ export function EntitlementList({ entitlements, profiles, onOpen360, compact = f
                   {r.status === 'consumed' && r.consumed_at ? ` · applied ${fmtTime(r.consumed_at)}` : ''}
                 </span>
               </span>
-              <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${r.status === 'pending' ? 'bg-orange-100 dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]' : r.status === 'consumed' ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-slate-100 dark:bg-[#1C2230] text-[#64748B]'}`}>{r.status}</span>
+              <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${r.status === 'pending' ? 'bg-orange-100 dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]' : r.status === 'consumed' ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-slate-100 dark:bg-[#1C2230] text-[#64748B]'}`}>{r.status}</span>
               {p && <ChevronRight className="shrink-0 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />}
             </button>
           );
@@ -278,7 +278,7 @@ export function TodayScreen({ stats, pendingCounts, profiles, payments, batch1Co
           <h2 className="font-display text-[26px] leading-tight font-black text-[#0B2A4A] dark:text-[#F8FAFC]">Today</h2>
           <p className={subCls}>{dateLabel} — everything that needs your decision today</p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-[#2B1D14] px-3 py-1.5 text-[11px] font-black uppercase text-[#C24E0A] dark:text-[#FDBA74]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 dark:bg-[#2B1D14] px-3 py-1.5 text-[11px] font-bold uppercase text-[#C24E0A] dark:text-[#FDBA74]">
           <span className="w-2 h-2 rounded-full bg-[#EA580C]" aria-hidden="true" />Live Ops
         </span>
       </div>
@@ -289,11 +289,11 @@ export function TodayScreen({ stats, pendingCounts, profiles, payments, batch1Co
             className={`${cardCls} p-4 text-left cursor-pointer transition-colors hover:border-[#EA580C] ${label === 'Open Support' ? 'col-span-2 md:col-span-1' : ''}`}>
             <span className="flex items-start justify-between gap-2">
               <span className="text-[12px] font-bold text-[#334155] dark:text-[#CBD5E1]">{label}</span>
-              <Icon className="w-4 h-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
+              <Icon className="w-4 h-4 shrink-0 text-[#C24E0A]" aria-hidden="true" />
             </span>
             <span className="mt-2 block text-[26px] leading-none font-black text-[#0B2A4A] dark:text-[#F8FAFC] tabular-nums">{value}</span>
             <span className="mt-1.5 block text-[11.5px] font-semibold text-[#64748B] dark:text-[#94A3B8]">{sub}</span>
-            <span className="mt-1 block text-[11px] font-extrabold text-[#EA580C]">Open →</span>
+            <span className="mt-1 block text-[11px] font-extrabold text-[#C24E0A]">Open →</span>
           </button>
         ))}
       </section>
@@ -302,8 +302,8 @@ export function TodayScreen({ stats, pendingCounts, profiles, payments, batch1Co
         <div className="space-y-4 min-w-0">
           <section className={`${cardCls} overflow-hidden`} aria-label="New signups and hot leads">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 border-b border-[#EEF2F6] dark:border-[#252B3B]">
-              <h3 className={`${titleCls} inline-flex items-center gap-2`}><Flame className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />New Signups &amp; Hot Leads</h3>
-              <button type="button" onClick={() => onOpen?.('leads')} className="text-[12px] font-extrabold text-[#EA580C] cursor-pointer">View all leads →</button>
+              <h3 className={`${titleCls} inline-flex items-center gap-2`}><Flame className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" />New Signups &amp; Hot Leads</h3>
+              <button type="button" onClick={() => onOpen?.('leads')} className="text-[12px] font-extrabold text-[#C24E0A] cursor-pointer">View all leads →</button>
             </div>
             {hotLeads.length ? (
               <div className="divide-y divide-[#EEF2F6] dark:divide-[#252B3B]">
@@ -335,8 +335,8 @@ export function TodayScreen({ stats, pendingCounts, profiles, payments, batch1Co
                 className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#EEF2F6] dark:border-[#252B3B] px-3.5 py-2.5 text-left cursor-pointer hover:border-[#EA580C] transition-colors">
                 <span className="text-[13px] font-bold text-[#111827] dark:text-[#F8FAFC]">{row.label}</span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black tabular-nums ${row.value > 0 ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-slate-100 dark:bg-[#1C2230] text-[#64748B] dark:text-[#94A3B8]'}`}>{row.value}</span>
-                  <span className="text-[12px] font-extrabold text-[#EA580C]">View</span>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold tabular-nums ${row.value > 0 ? 'bg-[#EA580C] text-white rp-keep-white' : 'bg-slate-100 dark:bg-[#1C2230] text-[#64748B] dark:text-[#94A3B8]'}`}>{row.value}</span>
+                  <span className="text-[12px] font-extrabold text-[#C24E0A]">View</span>
                 </span>
               </button>
             ))}
@@ -369,7 +369,7 @@ export function LeadsScreen({ profiles, payments, onOpen360, onOpen }) {
         {['HOT', 'WARM', 'COLD'].map((t) => (
           <button key={t} type="button" onClick={() => setTier(tier === t ? 'all' : t)}
             className={`${cardCls} p-4 text-left cursor-pointer hover:border-[#EA580C] transition-colors ${tier === t ? '!border-[#EA580C] ring-1 ring-[#EA580C]/40' : ''}`}>
-            <span className={`rounded-full px-2.5 py-1 text-[10.5px] font-black uppercase ${TIER_STYLE[t]}`}>{t}</span>
+            <span className={`rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase ${TIER_STYLE[t]}`}>{t}</span>
             <span className="mt-2 block text-2xl font-black text-[#0B2A4A] dark:text-[#F8FAFC] tabular-nums">{counts[t]}</span>
             <span className="text-[11.5px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
               {t === 'HOT' ? 'Checkout incomplete ≤7 days' : t === 'WARM' ? 'New / older checkout / wallet' : 'No recent buying signal'}
@@ -388,7 +388,7 @@ export function LeadsScreen({ profiles, payments, onOpen360, onOpen }) {
       </section>
       <div className={`${cardCls} p-4 flex flex-wrap items-center justify-between gap-3`}>
         <p className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] max-w-xl">
-          <Mail className="inline w-4 h-4 mr-1.5 text-[#EA580C]" aria-hidden="true" />
+          <Mail className="inline w-4 h-4 mr-1.5 text-[#C24E0A]" aria-hidden="true" />
           Marketing consent is <b>not collected yet</b> (no consent checkbox live), so this list is read-only — no offer mail is sent from here.
           Abandoned-checkout reminders already run automatically (max 2) and appear in Email Log.
         </p>
@@ -505,7 +505,7 @@ export function CouponControlScreen({ setMsg, onOpen }) {
 
       <section className={`${cardCls} p-4 sm:p-5 space-y-3`} aria-label="Database coupons">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className={`${titleCls} inline-flex items-center gap-2`}><TicketPercent className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />Database Coupons</h3>
+          <h3 className={`${titleCls} inline-flex items-center gap-2`}><TicketPercent className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" />Database Coupons</h3>
           <button type="button" className={ghostCls} onClick={() => onOpen?.('coupons')}>Create Coupon →</button>
         </div>
         {loading && <p className={subCls}>Loading coupons…</p>}
@@ -523,19 +523,19 @@ export function CouponControlScreen({ setMsg, onOpen }) {
                   <p className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                     {r.code} <span className="text-[12px] font-bold text-[#64748B] dark:text-[#94A3B8]">· {r.kind} · value {r.value} · used {r.used_count}{r.max_uses ? `/${r.max_uses}` : ''}</span>
                   </p>
-                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase ${expired ? 'bg-rose-50 dark:bg-[#3A1616] text-[#BE123C] dark:text-[#FDA4AF]' : r.active ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-slate-100 dark:bg-[#1C2230] text-[#64748B]'}`}>
+                  <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${expired ? 'bg-rose-50 dark:bg-[#3A1616] text-[#BE123C] dark:text-[#FDA4AF]' : r.active ? 'bg-emerald-50 dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-slate-100 dark:bg-[#1C2230] text-[#64748B]'}`}>
                     {expired ? 'Expired' : r.active ? 'Active' : 'Off'}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 items-end">
                   <label className="block">
-                    <span className="block text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-1">Expiry date</span>
+                    <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-1">Expiry date</span>
                     <input type="date" className={`${inputCls} w-full`}
                       value={draft.expires !== undefined ? draft.expires : (r.expires_at ? istDateKey(new Date(r.expires_at)) : '')}
                       onChange={(e) => setDrafts((d) => ({ ...d, [r.code]: { ...d[r.code], expires: e.target.value } }))} />
                   </label>
                   <label className="block">
-                    <span className="block text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-1">Max uses (1 = one-time)</span>
+                    <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-1">Max uses (1 = one-time)</span>
                     <input type="number" min="1" placeholder="Unlimited" className={`${inputCls} w-full`}
                       value={draft.maxUses !== undefined ? draft.maxUses : (r.max_uses ?? '')}
                       onChange={(e) => setDrafts((d) => ({ ...d, [r.code]: { ...d[r.code], maxUses: e.target.value } }))} />
@@ -556,7 +556,7 @@ export function CouponControlScreen({ setMsg, onOpen }) {
       </section>
 
       <section className={`${cardCls} p-4 sm:p-5 space-y-3`} aria-label="Hard-coded checkout coupons">
-        <h3 className={`${titleCls} inline-flex items-center gap-2`}><Gift className="w-4.5 h-4.5 text-[#EA580C]" aria-hidden="true" />Checkout Codes in Code (read-only)</h3>
+        <h3 className={`${titleCls} inline-flex items-center gap-2`}><Gift className="w-4.5 h-4.5 text-[#C24E0A]" aria-hidden="true" />Checkout Codes in Code (read-only)</h3>
         <p className={subCls}>
           These codes live in the site config, not the database — expiry and one-time use do not apply to them yet.
           Plan lock is enforced in checkout: MAHA20 works only on Maha Pack VIP, and the old NY49/NY50 codes were removed
@@ -647,7 +647,7 @@ export function ReferralCreditScreen({ setMsg, onOpen360 }) {
         </button>
       </div>
       <div className={`${cardCls} p-4 sm:p-5 space-y-3`}>
-        <h3 className={`${titleCls} inline-flex items-center gap-2`}><Gift className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+        <h3 className={`${titleCls} inline-flex items-center gap-2`}><Gift className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
           Credits — Earned {counts.earned || 0} · Redeemed {counts.redeemed || 0} · Reversed {counts.reversed || 0}</h3>
         {loading && <p className={subCls}>Loading credits…</p>}
         {error && <p className="text-sm font-semibold text-[#BE123C] dark:text-[#FDA4AF]">Credits could not load: {error}</p>}
@@ -669,7 +669,7 @@ export function ReferralCreditScreen({ setMsg, onOpen360 }) {
                 </button>
                 <span className={subCls}> · ₹{r.credit_inr} · {fmtTime(r.earned_at)}</span>
               </span>
-              <span className="font-black uppercase text-[11px] text-[#EA580C]">{r.status}</span>
+              <span className="font-black uppercase text-[11px] text-[#C24E0A]">{r.status}</span>
             </li>
           ))}
         </ul>

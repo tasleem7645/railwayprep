@@ -123,7 +123,7 @@ export default function PricingPageView({
                   <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                   Transparent INR Pricing · Zero Auto-Renewal
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-1 text-[10.5px] font-black uppercase tracking-wider text-white">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-white">
                   <Tag className="w-3 h-3" aria-hidden="true" />
                   {isPaidAdFree ? 'Your Pass Pro Is Active' : <>1 Yr + 6M FREE · ₹{annualPrice} → Pay ₹49</>}
                 </span>
@@ -162,7 +162,7 @@ export default function PricingPageView({
             <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5 text-[#111827] dark:text-[#F8FAFC] shadow-lg">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C] flex items-center gap-1">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#C24E0A] flex items-center gap-1">
                     <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
                     Live Savings &amp; Wallet Estimator
                   </p>
@@ -171,7 +171,7 @@ export default function PricingPageView({
                   </p>
                 </div>
                 {calcQuote.totalDiscount > 0 && (
-                  <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black text-[#15803D] dark:text-[#4ADE80] tabular-nums">
+                  <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-bold text-[#15803D] dark:text-[#4ADE80] tabular-nums">
                     Save ₹{calcQuote.totalDiscount}
                   </span>
                 )}
@@ -196,7 +196,7 @@ export default function PricingPageView({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-[11px] font-bold text-[#475569] dark:text-[#94A3B8] truncate">{opt.title}</span>
-                        <span className={`text-[10px] font-black uppercase px-1.5 py-0.5 rounded shrink-0 ${active ? 'bg-[#EA580C] text-white' : 'bg-[#DFE3E8] dark:bg-[#252B3B] text-[#475569] dark:text-[#CBD5E1]'}`}>
+                        <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shrink-0 ${active ? 'bg-[#EA580C] text-white' : 'bg-[#DFE3E8] dark:bg-[#252B3B] text-[#475569] dark:text-[#CBD5E1]'}`}>
                           {opt.tag}
                         </span>
                       </div>
@@ -213,7 +213,7 @@ export default function PricingPageView({
                 {calcPlanKey === 'pass_pro_annual' ? (
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2">
                     <span className="flex items-center gap-2 font-bold text-[#111827] dark:text-[#E2E8F0]">
-                      <Gift className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                      <Gift className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                       Auto gift (auto-applied)
                     </span>
                     <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">-₹{calcQuote.autoCouponApplied}</span>
@@ -227,7 +227,7 @@ export default function PricingPageView({
                         onChange={(e) => setApplyRail10(e.target.checked)}
                         className="accent-[#EA580C] rounded"
                       />
-                      <Ticket className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                      <Ticket className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                       Coupon: RAIL10
                     </span>
                     <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">{applyRail10 ? '-₹10' : '₹0'}</span>
@@ -253,7 +253,7 @@ export default function PricingPageView({
 
               <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#86EFAC] dark:border-[#1E4631] bg-[#ECFDF5] dark:bg-[#0F2419] px-3.5 py-2.5 tabular-nums">
                 <div>
-                  <span className="text-[10.5px] font-black uppercase tracking-wider text-[#15803D] dark:text-[#4ADE80]">
+                  <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#15803D] dark:text-[#4ADE80]">
                     Estimated Net Payable
                   </span>
                   <div className="text-[24px] font-black leading-none text-[#111827] dark:text-[#F8FAFC] mt-0.5">
@@ -331,10 +331,10 @@ export default function PricingPageView({
             <article className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-6 flex flex-col justify-between shadow-xs">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                     Starter Access
                   </span>
-                  <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">
+                  <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#15803D] dark:text-[#4ADE80]">
                     Free
                   </span>
                 </div>
@@ -372,13 +372,13 @@ export default function PricingPageView({
 
             {/* Tier 2: Pass Pro Annual (Highlighted Recommended) */}
             <article className="relative rounded-2xl bg-white dark:bg-[#141822] border-2 border-[#EA580C] p-6 flex flex-col justify-between shadow-md">
-              <span className="absolute -top-3 left-6 rounded-full bg-[#EA580C] px-3 py-0.5 text-[10.5px] font-black uppercase tracking-wider text-white">
+              <span className="absolute -top-3 left-6 rounded-full bg-[#EA580C] px-3 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-white">
                 Most Popular · 100% Ad-Free
               </span>
               <div>
                 <div className="flex items-center justify-between gap-2 pt-1">
                   <PassTypeBadge passType="pass_pro_annual" short />
-                  <span className="text-[11px] font-black uppercase text-[#16A34A] dark:text-[#4ADE80]">
+                  <span className="text-[11px] font-bold uppercase text-[#16A34A] dark:text-[#4ADE80]">
                     Best Value
                   </span>
                 </div>
@@ -427,7 +427,7 @@ export default function PricingPageView({
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <PassTypeBadge passType="maha_pack_vip" short />
-                  <span className="rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 px-2.5 py-0.5 text-[10px] font-black uppercase text-amber-800 dark:text-amber-300">
+                  <span className="rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">
                     All-In-One VIP
                   </span>
                 </div>
@@ -478,7 +478,7 @@ export default function PricingPageView({
         {showBlock('earn') && (
           <section aria-label="Earn Free Pass Pro" className="space-y-3">
             <div className="flex items-center gap-2">
-              <Crown className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <Crown className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               <h2 className="font-display text-xl font-black text-[#111827] dark:text-[#F8FAFC]">
                 Earn Pass Pro Free (Zero Cash Required)
               </h2>
@@ -488,7 +488,7 @@ export default function PricingPageView({
               <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 flex flex-col justify-between shadow-xs">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">
+                    <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-bold uppercase text-[#15803D] dark:text-[#4ADE80]">
                       Referral Reward
                     </span>
                     <span className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
@@ -516,7 +516,7 @@ export default function PricingPageView({
               <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 flex flex-col justify-between shadow-xs">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 px-2.5 py-0.5 text-[10.5px] font-black uppercase text-[#EA580C]">
+                    <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 px-2.5 py-0.5 text-[10.5px] font-bold uppercase text-[#C24E0A]">
                       Community Points
                     </span>
                     <span className="text-xs font-bold text-[#64748B] dark:text-[#94A3B8]">
@@ -535,7 +535,7 @@ export default function PricingPageView({
                   onClick={() => onNavigateRoute?.('shift-questions')}
                   className="mt-5 w-full sm:w-auto self-start min-h-[42px] rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] px-5 py-2.5 text-sm font-extrabold text-[#111827] dark:text-[#F8FAFC] inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
-                  <Coins className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                  <Coins className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                   <span>Contribute Questions &amp; Earn</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -561,10 +561,10 @@ export default function PricingPageView({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-[13px]">
                   <thead>
-                    <tr className="bg-[#FAF9F6] dark:bg-[#0B0E14] border-b border-[#DFE3E8] dark:border-[#252B3B] text-[11.5px] font-black uppercase tracking-wide text-[#475569] dark:text-[#94A3B8]">
+                    <tr className="bg-[#FAF9F6] dark:bg-[#0B0E14] border-b border-[#DFE3E8] dark:border-[#252B3B] text-[11.5px] font-bold uppercase tracking-wide text-[#475569] dark:text-[#94A3B8]">
                       <th className="py-3 px-4 sm:px-5">Platform Feature</th>
                       <th className="py-3 px-4 text-center">Free (₹0)</th>
-                      <th className="py-3 px-4 text-center text-[#EA580C]">Pass Pro (Pay ₹49)</th>
+                      <th className="py-3 px-4 text-center text-[#C24E0A]">Pass Pro (Pay ₹49)</th>
                       <th className="py-3 px-4 text-center">Maha Pack (Pay ₹109)</th>
                     </tr>
                   </thead>
@@ -614,7 +614,7 @@ export default function PricingPageView({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
               <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 shadow-xs min-w-0">
                 <span className="w-9 h-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-center">
-                  <Lock className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                  <Lock className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                 </span>
                 <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC] break-all">
                   Razorpay Secure Checkout
@@ -631,7 +631,7 @@ export default function PricingPageView({
                 <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC]">Instant Digital Activation</div>
                 <p className="mt-1 text-xs leading-5 text-[#475569] dark:text-[#94A3B8]">
                   Zero shipping fees. Access unlocks immediately after verified checkout.{' '}
-                  <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#EA580C] font-bold underline">
+                  <a href="/shipping-policy" onClick={(e) => handleLink(e, 'shipping-policy')} className="text-[#C24E0A] font-bold underline">
                     Delivery Policy
                   </a>
                 </p>
@@ -644,7 +644,7 @@ export default function PricingPageView({
                 <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC]">5–7 Day Refund Protection</div>
                 <p className="mt-1 text-xs leading-5 text-[#475569] dark:text-[#94A3B8]">
                   Duplicate or failed debits refunded within 5–7 business days.{' '}
-                  <a href="/refund-policy" onClick={(e) => handleLink(e, 'refund-policy')} className="text-[#EA580C] font-bold underline">
+                  <a href="/refund-policy" onClick={(e) => handleLink(e, 'refund-policy')} className="text-[#C24E0A] font-bold underline">
                     Refund Policy
                   </a>
                 </p>
@@ -652,7 +652,7 @@ export default function PricingPageView({
 
               <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 shadow-xs min-w-0">
                 <span className="w-9 h-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-center">
-                  <CheckCircle2 className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                  <CheckCircle2 className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                 </span>
                 <div className="mt-3 font-extrabold text-[13.5px] text-[#111827] dark:text-[#F8FAFC]">No Auto-Renewal</div>
                 <p className="mt-1 text-xs leading-5 text-[#475569] dark:text-[#94A3B8]">
@@ -663,7 +663,7 @@ export default function PricingPageView({
 
             <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-5 sm:p-6 shadow-xs">
               <h2 className="font-display text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                <CircleHelp className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                <CircleHelp className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
                 Billing &amp; Membership FAQs
               </h2>
               <div className="mt-4 space-y-2.5">
@@ -682,7 +682,7 @@ export default function PricingPageView({
                       >
                         <span className="text-[14px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{item.q}</span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#64748B] dark:text-[#94A3B8] shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#EA580C]' : ''}`}
+                          className={`w-4 h-4 text-[#64748B] dark:text-[#94A3B8] shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#C24E0A]' : ''}`}
                           aria-hidden="true"
                         />
                       </button>

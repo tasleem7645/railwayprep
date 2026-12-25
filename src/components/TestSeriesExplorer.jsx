@@ -626,7 +626,7 @@ export default function TestSeriesExplorer({
           className="rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B2230] px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2"
         >
           <p className="flex-1 min-w-[200px] text-[12px] sm:text-[13px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
-            <span className="mr-1.5 inline-block px-1.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider align-middle">
+            <span className="mr-1.5 inline-block px-1.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold uppercase tracking-wider align-middle">
               Exam Week
             </span>
             NTPC Grad CBT-1: 23, 24, 28–31 Dec — Shift-1 free with signup; PDFs free.
@@ -664,7 +664,7 @@ export default function TestSeriesExplorer({
                     <button
                       type="button"
                       onClick={() => onNavigateTab?.(`pyq-explorer?exam=${mockExamKeyToPyqKey(effectiveExam.key)}`)}
-                      className="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1] hover:text-[#EA580C] cursor-pointer transition-colors"
+                      className="px-2.5 py-1 rounded-md text-[11px] font-bold text-[#475569] dark:text-[#CBD5E1] hover:text-[#C24E0A] cursor-pointer transition-colors"
                     >
                       PYQs
                     </button>
@@ -676,7 +676,7 @@ export default function TestSeriesExplorer({
                   aria-label="Send or share this exact exam mock list"
                   className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-[#CBD5E1] dark:border-[#2E3648] bg-white dark:bg-[#1C2230] hover:border-[#EA580C]/60 px-2.5 py-1 text-[11px] font-bold text-[#102A43] dark:text-[#E2E8F0] cursor-pointer transition-colors"
                 >
-                  {shareFeedback ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Share2 className="w-3.5 h-3.5 text-[#EA580C]" />}
+                  {shareFeedback ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Share2 className="w-3.5 h-3.5 text-[#C24E0A]" />}
                   <span>{shareFeedback ? 'Copied' : 'Send'}</span>
                 </button>
                 <span className="rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1C2230] px-2.5 py-1 text-[11px] font-extrabold text-[#102A43] dark:text-[#E2E8F0] tabular-nums">
@@ -708,7 +708,7 @@ export default function TestSeriesExplorer({
                   aria-label="Send or share filtered mock test link"
                   className="shrink-0 min-h-[38px] px-3.5 rounded-xl border border-[#CBD5E1] dark:border-[#2E3648] bg-white dark:bg-[#1C2230] hover:border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC] text-[12.5px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  {shareFeedback ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Share2 className="w-4 h-4 text-[#EA580C]" />}
+                  {shareFeedback ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Share2 className="w-4 h-4 text-[#C24E0A]" />}
                   <span>{shareFeedback ? 'Link Copied' : 'Send Link'}</span>
                 </button>
               </div>
@@ -717,7 +717,7 @@ export default function TestSeriesExplorer({
                 <div className="grid grid-cols-2 gap-2">
                   {/* 1. EXAM */}
                   <label className="block space-y-1 min-w-0">
-                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
                       1. Exam
                     </span>
                     <div className="relative">
@@ -763,7 +763,7 @@ export default function TestSeriesExplorer({
                   {/* 2. STAGE */}
                   {stageOptions.length > 0 && (
                     <label className="block space-y-1 min-w-0">
-                      <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
                         2. Stage
                       </span>
                       <div className="relative">
@@ -797,7 +797,7 @@ export default function TestSeriesExplorer({
                   {/* 3. YEAR / CYCLE (strictly single year, never mixed) */}
                   {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && !effectiveStage?.isComingSoon && yearOptions.length > 0 && (
                     <label className="block space-y-1 min-w-0">
-                      <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
                         3. Year / Cycle
                       </span>
                       <div className="relative">
@@ -827,7 +827,7 @@ export default function TestSeriesExplorer({
                   {/* 4. FORMAT (strictly single format: Full / Sectional / Chapter / Subject) */}
                   {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && availableModes.length > 0 && (
                     <label className="block space-y-1 min-w-0">
-                      <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
                         4. Format
                       </span>
                       <div className="relative">
@@ -858,7 +858,7 @@ export default function TestSeriesExplorer({
                 {/* Dynamic Trade / Branch Selector (CBT-2 Part B / JE CBT-2) */}
                 {!effectiveStage?.isCbatSimulator && availableTrades.length > 0 && (
                   <label className="block space-y-1">
-                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] px-0.5">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] px-0.5">
                       {effectiveStage?.branchStage ? 'Branch (Separate)' : 'ITI Trade (Separate)'}
                     </span>
                     <div className="relative">
@@ -888,7 +888,7 @@ export default function TestSeriesExplorer({
                 {/* Dynamic Subject Selector (Sectional / Chapter mode) */}
                 {['sectional', 'chapter'].includes(effectiveModeKey) && !effectiveStage?.isTradeStage && availableSectionals.length > 1 && (
                   <label className="block space-y-1">
-                    <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
                       Subject
                     </span>
                     <div className="relative">
@@ -935,13 +935,13 @@ export default function TestSeriesExplorer({
             <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block space-y-2.5 lg:min-h-[260px]`}>
               {/* ROW 1: EXAM (Desktop pills; mobile uses always-visible 2x2 selector grid above) */}
               <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-start gap-2">
-                <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                   Exam
                 </span>
                 <div className="flex-1 min-w-0 space-y-2">
                   {pinnedExams.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 pb-1.5 border-b border-[#E2E8F0] dark:border-[#252B3B]">
-                      <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] sm:mr-1">
+                      <span className="w-full sm:w-auto text-[10px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C] sm:mr-1">
                         My Exams
                       </span>
                       {pinnedExams.filter((e) => (activeBoard === 'ssc') === e.key.startsWith('ssc-')).map(renderExamPill)}
@@ -1033,7 +1033,7 @@ export default function TestSeriesExplorer({
                   </div>
                   {shouldShowAllExamGroups && examGroups.map((group) => (
                     <div key={group.label} className="flex flex-wrap items-center gap-1.5">
-                      <span className="w-full sm:w-auto text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:mr-1">
+                      <span className="w-full sm:w-auto text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:mr-1">
                         {group.label}
                       </span>
                       {group.exams.map(renderExamPill)}
@@ -1045,7 +1045,7 @@ export default function TestSeriesExplorer({
               {/* ROW 2: STAGE (+ pattern info bar, desktop pills) */}
               {effectiveExam && stageOptions.length > 0 && (
                 <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                  <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Stage
                   </span>
                   <div className="flex-1 min-w-0 space-y-1.5">
@@ -1089,7 +1089,7 @@ export default function TestSeriesExplorer({
               {/* ROW 3: YEAR (desktop pills; single year only) */}
               {!effectiveStage?.isCbatSimulator && !effectiveStage?.isDestTool && !effectiveStage?.isComingSoon && yearOptions.length > 0 && (
                 <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-center gap-2">
-                  <span className="w-16 shrink-0 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                  <span className="w-16 shrink-0 text-[10.5px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Year
                   </span>
                   <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
@@ -1117,7 +1117,7 @@ export default function TestSeriesExplorer({
               {/* DYNAMIC ROW: ITI TRADES (when CBT-2 Part B active — desktop pills, strictly separate) */}
               {!effectiveStage?.isCbatSimulator && availableTrades.length > 0 && (
                 <div className="hidden lg:flex rounded-xl border border-[#EA580C]/35 dark:border-[#EA580C]/45 bg-[#FFF7ED]/70 dark:bg-[#161B26] p-2.5 flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
+                  <span className="w-16 shrink-0 pt-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                     {effectiveStage?.branchStage ? 'Branch' : 'Trade'}
                   </span>
                   <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
@@ -1139,7 +1139,7 @@ export default function TestSeriesExplorer({
               {/* ROW 4: FORMAT (Desktop pills + Search / Free Only / Attempted inline; mobile opens just Search/Status) */}
               {!effectiveStage?.isCbatSimulator && (
                 <div className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex flex-col sm:flex-row sm:items-start gap-2">
-                  <span className="hidden lg:inline w-16 shrink-0 pt-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                  <span className="hidden lg:inline w-16 shrink-0 pt-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Format
                   </span>
                   <div className="flex-1 min-w-0 space-y-2">
@@ -1253,7 +1253,7 @@ export default function TestSeriesExplorer({
               {/* DYNAMIC ROW: SUBJECT (desktop pills) */}
               {['sectional', 'chapter'].includes(effectiveModeKey) && !effectiveStage?.isTradeStage && availableSectionals.length > 1 && (
                 <div className="hidden lg:flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC]/80 dark:bg-[#0B0E14]/60 p-2.5 flex-col sm:flex-row sm:items-center gap-2">
-                  <span className="w-16 shrink-0 text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                  <span className="w-16 shrink-0 text-[10.5px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                     Subject
                   </span>
                   <div className="flex flex-wrap gap-1.5 flex-1 min-w-0">
@@ -1333,7 +1333,7 @@ export default function TestSeriesExplorer({
 
             {/* Core Strengths & Tools Card */}
             <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 shadow-xs space-y-2">
-              <p className="text-[10.5px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+              <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                 Core Strengths &amp; Tools
               </p>
               <button
@@ -1346,7 +1346,7 @@ export default function TestSeriesExplorer({
                 className="w-full rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] hover:border-[#EA580C]/60 px-3 py-2.5 text-left flex items-center justify-between gap-2 cursor-pointer transition-colors"
               >
                 <span className="flex items-center gap-2 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-lg bg-orange-50 dark:bg-orange-950/40 text-[#C24E0A] dark:text-[#FB923C] flex items-center justify-center shrink-0">
                     <FileCheck2 className="w-4 h-4" />
                   </span>
                   <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">
@@ -1632,7 +1632,7 @@ export default function TestSeriesExplorer({
             className="rp-keep-dark rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#2A303E] px-3.5 py-3 sm:px-6 sm:py-4 text-white shadow-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5"
           >
             <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white shrink-0">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shrink-0">
                 <Sparkles className="w-3 h-3" /> Limited Offer
               </span>
               <p className="text-[12.5px] sm:text-[15px] font-extrabold text-white leading-snug">
@@ -1653,7 +1653,7 @@ export default function TestSeriesExplorer({
         {!isSscExam && UPCOMING_SYLLABUS_EXAMS.length > 0 && (
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                 More Railway Tracks &amp; Syllabus
               </p>
               <p className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">
@@ -1668,7 +1668,7 @@ export default function TestSeriesExplorer({
                   onClick={() => onNavigateTab?.(u.routeTab)}
                   className="min-h-[38px] px-3.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] hover:border-[#EA580C] text-xs font-bold text-[#102A43] dark:text-[#E2E8F0] inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-[#EA580C]" />
+                  <BookOpen className="w-3.5 h-3.5 text-[#C24E0A]" />
                   <span>{u.title}</span>
                 </button>
               ))}

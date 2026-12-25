@@ -37,7 +37,7 @@ const AnswerKeyCheckerPanel = lazyWithRetry(() => import('./AnswerKeyCheckerPane
  */
 
 const CARD = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs';
-const LABEL = 'block text-[11px] font-black tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
+const LABEL = 'block text-[11px] font-bold tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
 const SELECT = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2.5 text-[14px] font-bold text-[#111827] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 
 const SPECIFIC_ZONES = RRB_ZONES.filter((z) => z.code !== 'ALL');
@@ -87,7 +87,7 @@ function DistributionChart({ buckets, marks, maxMarks }) {
     <div className="space-y-2" role="img" aria-label="Marks distribution chart">
       {buckets.map((b, i) => (
         <div key={b.label} className="flex items-center gap-2.5 text-[12.5px]">
-          <span className={`w-14 shrink-0 text-right font-extrabold tabular-nums ${i === userBucket ? 'text-[#EA580C]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>{b.label}</span>
+          <span className={`w-14 shrink-0 text-right font-extrabold tabular-nums ${i === userBucket ? 'text-[#C24E0A]' : 'text-[#64748B] dark:text-[#94A3B8]'}`}>{b.label}</span>
           <div className="flex-1 h-5 rounded-lg bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] overflow-hidden">
             <div
               className={`h-full rounded-lg transition-all ${i === userBucket ? 'bg-[#EA580C]' : 'bg-[#334155] dark:bg-[#475569]'}`}
@@ -99,7 +99,7 @@ function DistributionChart({ buckets, marks, maxMarks }) {
           </span>
         </div>
       ))}
-      {userBucket >= 0 && <p className="pt-1 text-[12px] font-extrabold text-[#EA580C]">Saffron bar = your marks bucket</p>}
+      {userBucket >= 0 && <p className="pt-1 text-[12px] font-extrabold text-[#C24E0A]">Saffron bar = your marks bucket</p>}
     </div>
   );
 }
@@ -108,13 +108,13 @@ function TopList({ title, rows }) {
   return (
     <section className={`${CARD} p-4 sm:p-5`}>
       <h3 className="flex items-center gap-2 text-[15px] font-black text-[#111827] dark:text-[#F8FAFC]">
-        <Trophy className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> {title}
+        <Trophy className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> {title}
       </h3>
       {rows?.length ? (
         <ol className="mt-3 divide-y divide-[#DFE3E8] dark:divide-[#252B3B]">
           {rows.map((t) => (
             <li key={t.rank} className="flex items-center gap-2.5 py-2 text-[13px]">
-              <span className="w-7 shrink-0 font-black text-[#EA580C] tabular-nums">#{t.rank}</span>
+              <span className="w-7 shrink-0 font-black text-[#C24E0A] tabular-nums">#{t.rank}</span>
               <span className="flex-1 font-bold text-[#111827] dark:text-[#F8FAFC] truncate">{t.display_name || `Student #${t.rank}`}</span>
               <span className="text-[#64748B] dark:text-[#94A3B8] text-[11.5px] font-semibold">{t.category} · {t.zone_code}</span>
               <span className="font-black text-[#16A34A] dark:text-[#4ADE80] tabular-nums">{Number(t.raw_score).toFixed(2)}</span>
@@ -243,7 +243,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         <section className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-6 sm:p-8 text-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                 <Target className="w-3.5 h-3.5" aria-hidden="true" />
                 Cutoff Predictor Studio
               </span>
@@ -291,11 +291,11 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
               <h2 className="font-display text-lg font-black text-[#111827] dark:text-[#F8FAFC]">Parameter Control</h2>
               <div className="flex items-center gap-1.5">
                 {fromAnswerKey && (
-                  <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 px-2 py-0.5 text-[10px] font-black text-[#EA580C]">
+                  <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 px-2 py-0.5 text-[10px] font-bold text-[#C24E0A]">
                     Answer Key Synced
                   </span>
                 )}
-                <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black text-[#15803D] dark:text-[#4ADE80]">
+                <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-bold text-[#15803D] dark:text-[#4ADE80]">
                   {loading ? 'Loading…' : `${totalStudents} scores`}
                 </span>
               </div>
@@ -367,7 +367,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
               {!myZone ? (
                 <>
                   <p className="text-[12.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#EA580C]" /> Pick your RRB zone for verdict
+                    <MapPin className="w-4 h-4 text-[#C24E0A]" /> Pick your RRB zone for verdict
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {SPECIFIC_ZONES.slice(0, 8).map((z) => (
@@ -381,11 +381,11 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
               ) : (
                 <>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                       Safe Range · {myZoneObj.name} ({categoryLabel})
                     </span>
                     {position && (
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         position.key === 'above'
                           ? 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'
                           : position.key === 'borderline'
@@ -414,7 +414,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
             <section className={`${CARD} p-5 space-y-4`} aria-label="Marks distribution">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
-                  <BarChart3 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Marks Range Histogram
+                  <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Marks Range Histogram
                 </h2>
                 <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Distribution slice">
                   {[['all_india', 'All India'], ['zone', viewZoneCode === 'ALL' ? 'Zone' : viewZoneCode], ['category', 'Category'], ['selected', 'Zone + Cat']].map(([key, label]) => (
@@ -445,7 +445,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
                     ...(myZone && personalSource?.slices ? [['Zone + Cat', personalSource.slices.zone_category]] : []),
                   ].map(([label, s]) => (
                     <div key={label} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-2.5">
-                      <p className="text-[10px] font-black uppercase text-[#64748B] dark:text-[#94A3B8] truncate">{label}</p>
+                      <p className="text-[10px] font-bold uppercase text-[#64748B] dark:text-[#94A3B8] truncate">{label}</p>
                       <p className="text-[16px] font-black text-[#111827] dark:text-[#F8FAFC] mt-0.5">{s?.n ?? 0} <span className="text-[10.5px] font-bold text-[#64748B]">n</span></p>
                       <p className="text-[11px] text-[#475569] dark:text-[#94A3B8]">Avg {s?.avg ?? '—'}</p>
                     </div>
@@ -522,7 +522,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`}>
             <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
-              <Users className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Category Breakdown
+              <Users className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Category Breakdown
             </h2>
             <table className="mt-3 w-full text-[13.5px] min-w-[340px]">
               <thead>
@@ -548,7 +548,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
 
           <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`}>
             <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
-              <MapPin className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Zone Breakdown
+              <MapPin className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Zone Breakdown
             </h2>
             {(data?.zone_breakdown || []).length ? (
               <table className="mt-3 w-full text-[13.5px] min-w-[300px]">
@@ -582,7 +582,7 @@ export default function CutoffPredictorView({ onNavigateTab, user = null, profil
         {/* Honesty Methodology */}
         <section className={`${CARD} p-5 sm:p-6`}>
           <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
-            <Info className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> How this estimate works
+            <Info className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> How this estimate works
           </h2>
           <ul className="mt-2.5 space-y-2 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] list-disc pl-5">
             <li>Scores come anonymously from students using the Answer Key Checker (never names or emails).</li>

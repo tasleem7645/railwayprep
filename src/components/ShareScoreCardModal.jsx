@@ -125,7 +125,7 @@ export default function ShareScoreCardModal({
         </button>
 
         <div className="mb-4 pr-8">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF5FB] text-[#102A43] border border-[#C9D8E8] text-[10px] font-black uppercase mb-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF5FB] text-[#102A43] border border-[#C9D8E8] text-[10px] font-bold uppercase mb-1.5">
             <Sparkles className="w-3 h-3" />
             <span>WhatsApp Status & Telegram Ready</span>
           </div>
@@ -161,7 +161,7 @@ export default function ShareScoreCardModal({
             type="button"
             onClick={handleNativeImageShare}
             disabled={generating}
-            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer disabled:opacity-60 transition-all"
+            className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950 cursor-pointer disabled:opacity-60 transition-all"
           >
             <Share2 className="w-4 h-4" />
             <span>Share Image on WhatsApp Status / Apps</span>

@@ -113,11 +113,11 @@ export default function LiveSurpriseScratchCard({
     return (
       <div className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B1612] p-4 flex items-center justify-between gap-3">
         <div className="flex items-start gap-3 min-w-0">
-          <span className="w-10 h-10 rounded-xl bg-[#EA580C]/15 text-[#EA580C] flex items-center justify-center shrink-0">
+          <span className="w-10 h-10 rounded-xl bg-[#EA580C]/15 text-[#C24E0A] flex items-center justify-center shrink-0">
             <Lock className="w-5 h-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <p className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
               9 PM MYSTERY SURPRISE CARD LOCKED
             </p>
             <p className="text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC] mt-0.5">
@@ -137,7 +137,7 @@ export default function LiveSurpriseScratchCard({
             <Gift className="w-5 h-5" aria-hidden="true" />
           </span>
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C]/12 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C]/12 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-bold uppercase tracking-wider">
               <Sparkles className="w-3 h-3" aria-hidden="true" />
               Post-Window Gift Drop
             </span>
@@ -165,7 +165,7 @@ export default function LiveSurpriseScratchCard({
 
         <div className="shrink-0">
           {claimedReward ? (
-            <div className="px-4 py-2.5 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#16A34A]/40 text-[#15803D] dark:text-[#4ADE80] text-xs font-black inline-flex items-center gap-1.5">
+            <div className="px-4 py-2.5 rounded-xl bg-[#ECFDF5] dark:bg-[#0F2419] border border-[#86EFAC] dark:border-[#16A34A]/40 text-[#15803D] dark:text-[#4ADE80] text-xs font-bold inline-flex items-center gap-1.5">
               {claimedReward.reward_type === 'wallet' ? (
                 <Wallet className="w-4 h-4" />
               ) : (

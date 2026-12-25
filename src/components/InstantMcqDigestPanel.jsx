@@ -38,7 +38,7 @@ export default function InstantMcqDigestPanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#ECEFF4] dark:border-[#232938]">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">
+          <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#C24E0A]">
             <Zap className="w-3.5 h-3.5" aria-hidden="true" />
             {hi ? 'तुरंत 5-प्रश्न अभ्यास' : 'Morning Sprint · Instant 5-MCQ Digest'}
           </span>
@@ -58,7 +58,7 @@ export default function InstantMcqDigestPanel({
             onClick={() => setViewLang((v) => (v === 'hi' ? 'en' : 'hi'))}
             className="min-h-[36px] px-3 py-1 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] text-xs font-bold text-[#111827] dark:text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <Globe className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+            <Globe className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
             <span>{hi ? 'English' : 'हिन्दी'}</span>
           </button>
           {onStartFullQuiz && (
@@ -94,12 +94,12 @@ export default function InstantMcqDigestPanel({
               >
                 <div className="flex items-start justify-between gap-2 text-sm font-bold text-[#111827] dark:text-[#F8FAFC] leading-relaxed break-words">
                   <div>
-                    <span className="text-[#EA580C] font-black mr-1.5">Q.{qIdx + 1}</span>
+                    <span className="text-[#C24E0A] font-black mr-1.5">Q.{qIdx + 1}</span>
                     <span>{stem}</span>
                   </div>
                   {answered && (
                     <span
-                      className={`shrink-0 px-2 py-0.5 rounded-full text-[10.5px] font-black uppercase border ${
+                      className={`shrink-0 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase border ${
                         picked === q.correctIndex
                           ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-[#15803D] dark:text-[#4ADE80]'
                           : 'bg-red-50 dark:bg-red-950/50 border-red-200 dark:border-red-800 text-[#B91C1C] dark:text-[#FCA5A5]'

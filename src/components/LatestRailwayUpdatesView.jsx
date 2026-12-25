@@ -44,7 +44,7 @@ export default function LatestRailwayUpdatesView({ routeKey = 'railway-updates',
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4 flex-wrap">
-          <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="hover:text-[#EA580C] hover:underline">
+          <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="hover:text-[#C24E0A] hover:underline">
             {hi ? 'होम' : 'Home'}
           </a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -53,16 +53,16 @@ export default function LatestRailwayUpdatesView({ routeKey = 'railway-updates',
           </span>
           <span className="ml-auto text-[13px] font-semibold">
             {hi ? (
-              <a href="/railway-updates" onClick={nav('railway-updates')} className="hover:text-[#EA580C] hover:underline">English</a>
+              <a href="/railway-updates" onClick={nav('railway-updates')} className="hover:text-[#C24E0A] hover:underline">English</a>
             ) : (
-              <a href="/hi/railway-updates" onClick={nav('hi/railway-updates')} className="hover:text-[#EA580C] hover:underline">हिंदी</a>
+              <a href="/hi/railway-updates" onClick={nav('hi/railway-updates')} className="hover:text-[#C24E0A] hover:underline">हिंदी</a>
             )}
           </span>
         </nav>
 
         <header className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <BellRing className="w-3.5 h-3.5" aria-hidden="true" />
               {hi ? 'आधिकारिक अपडेट' : 'Official Updates'}
             </span>
@@ -133,7 +133,7 @@ export default function LatestRailwayUpdatesView({ routeKey = 'railway-updates',
                 {items.map((u) => (
                   <article key={u.id} className={`${SEO_CARD} p-4 sm:p-5 flex flex-col`}>
                     <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${statusTone[u.status] || 'bg-slate-500'} text-white rp-keep-white text-[10.5px] font-black uppercase tracking-wide`}>
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full ${statusTone[u.status] || 'bg-slate-500'} text-white rp-keep-white text-[10.5px] font-bold uppercase tracking-wide`}>
                         <BadgeCheck className="w-3 h-3" aria-hidden="true" /> {u.statusLabel}
                       </span>
                       <span className={`${SEO_MUTED} px-2.5 py-0.5 text-[10.5px] font-bold text-[#111827] dark:text-[#F8FAFC]`}>

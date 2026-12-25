@@ -87,9 +87,9 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
         <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]" aria-label="Breadcrumb">
-          <a href="/" onClick={(e) => nav(e, 'home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={(e) => nav(e, 'home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href="/notes" onClick={(e) => nav(e, 'notes')} className="hover:text-[#EA580C] hover:underline">Notes</a>
+          <a href="/notes" onClick={(e) => nav(e, 'notes')} className="hover:text-[#C24E0A] hover:underline">Notes</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{cat.name} Notes</span>
         </nav>
@@ -98,7 +98,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         <header className="rp-keep-dark rounded-3xl bg-[#181B22] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] border border-[#2A303E] p-6 sm:p-8 text-white shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="max-w-3xl space-y-2.5">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
                 {cat.nameHi} · {cat.count} Study Items
               </span>
               <h1 className="font-display text-2xl sm:text-[34px] font-black text-white leading-tight">
@@ -161,7 +161,7 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
           />
           {[...groupedNotes.values()].map((grp) => (
             <div key={grp.label} className="space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                 {grp.label} ({grp.items.length})
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -178,12 +178,12 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60">
+                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60">
                             <Icon className="w-4 h-4" aria-hidden="true" />
                           </span>
                           <Chip tone={completed ? 'green' : 'blue'}>{completed ? 'Completed' : 'Free'}</Chip>
                         </div>
-                        <h4 className="text-[15.5px] font-bold text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#EA580C] leading-snug">
+                        <h4 className="text-[15.5px] font-bold text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#C24E0A] leading-snug">
                           {item.title}
                         </h4>
                         <p className="text-[13px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
@@ -247,14 +247,14 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
                 className={`${SEO_CARD} p-4 hover:border-[#EA580C] transition-colors flex items-center justify-between gap-3 group`}
               >
                 <div>
-                  <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#EA580C]">
+                  <div className="text-[15px] font-bold text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#C24E0A]">
                     {c.name} Notes
                   </div>
                   <div className="text-[12.5px] text-[#475569] dark:text-[#94A3B8]">
                     {c.count} items · {c.nameHi}
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -263,13 +263,13 @@ export default function NotesCategoryView({ slug = '', onNavigateTab = null }) {
         {/* FAQs */}
         <section className={`${SEO_CARD} p-5 sm:p-6`}>
           <h2 className="text-[19px] font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+            <HelpCircle className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
             Frequently Asked Questions
           </h2>
           <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#252B3B]">
             {faqs.map((f, i) => (
               <details key={f.q} open={i === 0} className="py-3.5">
-                <summary className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">
+                <summary className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">
                   {f.q}
                 </summary>
                 <p className="text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] mt-2 leading-relaxed">

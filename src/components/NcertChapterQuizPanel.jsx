@@ -83,13 +83,13 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
       : '';
 
     return (
-      <div className="max-w-3xl mx-auto bg-slate-900/80 border border-teal-500/35 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+      <div className="max-w-3xl mx-auto bg-slate-900/80 border border-sky-500/35 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
           <div>
             <button
               type="button"
               onClick={() => setActiveChapter(null)}
-              className="text-xs font-bold text-teal-300 hover:underline cursor-pointer mb-1 block"
+              className="text-xs font-bold text-sky-300 hover:underline cursor-pointer mb-1 block"
             >
               ← All 26 NCERT Chapters
             </button>
@@ -102,10 +102,10 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
               onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
               className="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-bold text-slate-300 inline-flex items-center gap-1 cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-teal-400" />
+              <Globe className="w-3.5 h-3.5 text-sky-400" />
               <span>{lang === 'hi' ? 'Hindi' : 'English'}</span>
             </button>
-            <span className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-black">
+            <span className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-bold">
               Score: {correctCount} / {answeredCount}
             </span>
           </div>
@@ -126,7 +126,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
               {opts.map((opt, idx) => {
                 const isOptCorrect = idx === currentQ.correctIndex;
                 const isPicked = picked === idx;
-                let cls = 'bg-slate-950 border-slate-800 text-slate-200 hover:border-teal-400';
+                let cls = 'bg-slate-950 border-slate-800 text-slate-200 hover:border-sky-400';
                 if (isAnswered) {
                   if (isOptCorrect) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-300 font-bold';
                   else if (isPicked) cls = 'bg-rose-500/15 border-rose-500 text-rose-300';
@@ -150,7 +150,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
             </div>
 
             {isAnswered && solText && (
-              <div className="p-3.5 rounded-2xl bg-slate-950 border border-teal-500/30 text-xs text-teal-200">
+              <div className="p-3.5 rounded-2xl bg-slate-950 border border-sky-500/30 text-xs text-sky-200">
                 {solText}
               </div>
             )}
@@ -169,7 +169,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
                   type="button"
                   disabled={qIdx >= questions.length - 1}
                   onClick={() => setQIdx((p) => Math.min(questions.length - 1, p + 1))}
-                  className="px-4 py-2 rounded-xl bg-teal-500 disabled:opacity-40 text-slate-950 text-xs font-black cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-sky-500 disabled:opacity-40 text-slate-950 text-xs font-bold cursor-pointer"
                 >
                   Next →
                 </button>
@@ -198,7 +198,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-teal-400" />
+            <BookOpen className="w-5 h-5 text-sky-400" />
             <span>NCERT Class 9 &amp; 10 Interactive Chapter PYQ Quizzer (26 Chapters)</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1">
@@ -209,7 +209,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
         <button
           type="button"
           onClick={() => onStartMock?.()}
-          className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
         >
           Full Science Mocks <ArrowRight className="w-3.5 h-3.5" />
         </button>
@@ -227,7 +227,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
             type="button"
             onClick={() => setClassFilter(c.id)}
             className={`px-3.5 py-1.5 rounded-xl font-bold cursor-pointer border ${
-              classFilter === c.id ? 'bg-teal-500 text-slate-950 border-teal-400 font-black' : 'bg-slate-950 border-slate-800 text-slate-300'
+              classFilter === c.id ? 'bg-sky-500 text-slate-950 border-sky-400 font-black' : 'bg-slate-950 border-slate-800 text-slate-300'
             }`}
           >
             {c.label}
@@ -257,10 +257,10 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
             key={ch.id}
             type="button"
             onClick={() => handleOpenChapterQuiz(ch)}
-            className="p-4 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/45 text-left transition-all cursor-pointer flex flex-col justify-between gap-2"
+            className="p-4 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/45 text-left transition-all cursor-pointer flex flex-col justify-between gap-2"
           >
             <div>
-              <div className="flex items-center justify-between text-[10px] font-black uppercase text-teal-300">
+              <div className="flex items-center justify-between text-[10px] font-bold uppercase text-sky-300">
                 <span>{ch.classId === 'class9' ? 'Class 9' : 'Class 10'} • {ch.subjectId}</span>
                 <span className="text-amber-300 inline-flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> {ch.pyqHits} Hits
@@ -269,7 +269,7 @@ export default function NcertChapterQuizPanel({ onStartMock }) {
               <div className="font-bold text-xs sm:text-sm text-white mt-1 line-clamp-2">{ch.title.en}</div>
               <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-1">{ch.title.hi}</div>
             </div>
-            <div className="text-[11px] font-black text-[#B34A08] pt-1">
+            <div className="text-[11px] font-bold text-[#B34A08] pt-1">
               Start 10-Q Chapter Drill →
             </div>
           </button>

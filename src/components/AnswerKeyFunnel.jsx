@@ -139,7 +139,7 @@ export default function AnswerKeyFunnel({
           <BookOpen className="h-4 w-4" /> Explore free notes
         </a>
         <a href="#ak-distribution" className="inline-flex min-h-[44px] w-full sm:w-auto justify-center text-center items-center gap-2 rounded-xl border border-[#EA580C]/40 bg-[#FFF7F2] dark:bg-[#1B2230] px-3.5 py-2 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#FFEFE5] dark:hover:bg-[#252B3B]">
-          <BarChart3 className="h-4 w-4 text-[#EA580C]" /> See marks distribution, top 10 &amp; free PDF report
+          <BarChart3 className="h-4 w-4 text-[#C24E0A]" /> See marks distribution, top 10 &amp; free PDF report
         </a>
       </div>
 
@@ -174,7 +174,7 @@ export default function AnswerKeyFunnel({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="inline-flex items-center gap-2 font-bold text-white">
-                <Crown className="h-4 w-4 text-[#EA580C]" /> Pass Pro — 1 Yr + 6M Free · Pay ₹49 <span className="line-through opacity-70 text-xs">₹350</span>
+                <Crown className="h-4 w-4 text-[#C24E0A]" /> Pass Pro — 1 Yr + 6M Free · Pay ₹49 <span className="line-through opacity-70 text-xs">₹350</span>
               </div>
               <p className="mt-1 text-xs sm:text-sm text-slate-300">
                 18 Months all mock tests &amp; PYQs unlocked + ₹40 Signup Bonus &amp; free 3-month Pass when a friend buys Pass Pro (no auto-debit).

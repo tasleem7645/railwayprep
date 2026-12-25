@@ -60,7 +60,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
                 }`}
               >
                 <div className="text-xs sm:text-sm font-bold text-white leading-relaxed">
-                  <span className="text-teal-400 mr-1.5">{idx + 1}.</span>
+                  <span className="text-sky-400 mr-1.5">{idx + 1}.</span>
                   {item.question}
                 </div>
 
@@ -102,9 +102,9 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
       </div>
 
       {/* Right Summary Panel */}
-      <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-teal-500/30 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5">
+      <div className="lg:col-span-4 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-sky-500/30 rounded-3xl p-4 sm:p-7 shadow-2xl space-y-5">
         <div>
-          <div className="text-[11px] font-bold text-teal-300 uppercase tracking-wider">Audit Status</div>
+          <div className="text-[11px] font-bold text-sky-300 uppercase tracking-wider">Audit Status</div>
           <div className="text-3xl font-black text-white mt-1">
             {safeCount} <span className="text-base text-slate-400">/ {totalCount} Checks Passed</span>
           </div>
@@ -136,7 +136,7 @@ export default function FormRejectionCheckerPanel({ onSwitchTool }) {
         <button
           type="button"
           onClick={() => onSwitchTool?.('photo-resizer')}
-          className="w-full py-3 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
         >
           <ImageIcon className="w-4 h-4" />
           <span>Fix Photo / Signature KB Size Now →</span>

@@ -132,7 +132,7 @@ export default function AdminOverridesView({
     <section className="grid lg:grid-cols-12 gap-4 items-start">
       <div className={cardCls + ' lg:col-span-6 space-y-3'}>
         <div>
-          <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">Zero-Deploy Live Patch</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]">Zero-Deploy Live Patch</p>
           <h2 className="font-extrabold text-lg text-[#1C2733] dark:text-[#F8FAFC]">
             Live Static Question Override
           </h2>
@@ -178,8 +178,8 @@ export default function AdminOverridesView({
         {shown.map((r) => (
           <div key={r.question_uid} className={cardCls}>
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] font-black font-mono text-[#EA580C]">{r.question_uid}</p>
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${r.is_hidden ? 'bg-[#FEE2E2] text-[#DC2626]' : 'bg-[#DCFCE7] text-[#15803D]'}`}>
+              <p className="text-[11px] font-bold font-mono text-[#C24E0A]">{r.question_uid}</p>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${r.is_hidden ? 'bg-[#FEE2E2] text-[#DC2626]' : 'bg-[#DCFCE7] text-[#15803D]'}`}>
                 {r.is_hidden ? 'Hidden Globally' : 'Live Patched'}
               </span>
             </div>

@@ -73,7 +73,7 @@ export default function ContinueTestsSection({
           onClick={() => onResumeTest?.(primary.testId)}
           className="min-w-0 flex-1 text-left flex items-start sm:items-center gap-2.5 cursor-pointer disabled:cursor-default group"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <span className="w-8 h-8 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
             <PauseCircle className="w-4 h-4" aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1 block">
@@ -105,7 +105,7 @@ export default function ContinueTestsSection({
                 </span>
               )}
             </span>
-            <span className="block text-[13px] sm:text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] truncate mt-0.5 group-hover:text-[#EA580C] transition-colors">
+            <span className="block text-[13px] sm:text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] truncate mt-0.5 group-hover:text-[#C24E0A] transition-colors">
               {titleFor(primary)}
             </span>
           </span>

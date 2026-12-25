@@ -87,7 +87,7 @@ export default function RapidFlashcardsPanel({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <Layers className="w-5 h-5 text-teal-400" />
+              <Layers className="w-5 h-5 text-sky-400" />
               <span>Railway Rapid Memory Flashcards</span>
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -95,12 +95,12 @@ export default function RapidFlashcardsPanel({
             </p>
           </div>
           <div className="text-right">
-            <div className="text-xs font-black text-emerald-300">
+            <div className="text-xs font-bold text-emerald-300">
               {masteredInDeck} / {deck.length} Mastered ({progressPct}%)
             </div>
             <div className="w-40 h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800 mt-1">
               <div
-                className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-300"
+                className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -120,7 +120,7 @@ export default function RapidFlashcardsPanel({
               }}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer border transition-all ${
                 selectedCat === cat.id
-                  ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
+                  ? 'bg-sky-500 text-slate-950 border-sky-400 font-black'
                   : 'bg-slate-950 text-slate-300 border-slate-800 hover:text-white'
               }`}
             >
@@ -132,7 +132,7 @@ export default function RapidFlashcardsPanel({
 
       {/* Main Interactive Card */}
       {currentCard && (
-        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-teal-500/35 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
+        <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-900 border border-sky-500/35 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6">
           <div className="flex items-center justify-between text-xs text-slate-400 font-bold">
             <span>
               Card {safeIdx + 1} of {deck.length} • {currentCard.category.toUpperCase()}
@@ -166,22 +166,22 @@ export default function RapidFlashcardsPanel({
             className={`w-full min-h-[210px] rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-center break-words flex flex-col items-center justify-center gap-3 border transition-all cursor-pointer ${
               flipped
                 ? 'bg-emerald-950/35 border-emerald-500/45 shadow-inner'
-                : 'bg-slate-950/90 border-slate-800 hover:border-teal-500/50'
+                : 'bg-slate-950/90 border-slate-800 hover:border-sky-500/50'
             }`}
           >
             {!flipped ? (
               <>
-                <span className="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 border border-teal-500/30 text-[10px] font-black uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px] font-bold uppercase">
                   Question Prompt — Tap to Reveal
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-white leading-snug">
                   {currentCard.frontEn}
                 </h3>
-                <p className="text-sm sm:text-base font-bold text-teal-300">{currentCard.frontHi}</p>
+                <p className="text-sm sm:text-base font-bold text-sky-300">{currentCard.frontHi}</p>
               </>
             ) : (
               <>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold uppercase">
                   Verified Answer
                 </span>
                 <div className="text-xl sm:text-2xl font-black text-emerald-300 leading-snug">
@@ -219,10 +219,10 @@ export default function RapidFlashcardsPanel({
             <button
               type="button"
               onClick={handleToggleMastered}
-              className={`px-5 py-2.5 rounded-xl font-black text-xs flex items-center gap-2 cursor-pointer transition-all ${
+              className={`px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 cursor-pointer transition-all ${
                 isMastered
                   ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-lg'
+                  : 'bg-gradient-to-r from-emerald-500 to-sky-500 text-slate-950 shadow-lg'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />

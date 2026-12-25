@@ -289,7 +289,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
         <div>
           <h2 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
             {subMode === 'medical' ? (
-              <Eye className="w-6 h-6 text-cyan-400" />
+              <Eye className="w-6 h-6 text-sky-400" />
             ) : (
               <FileCheck2 className="w-6 h-6 text-emerald-400" />
             )}
@@ -311,7 +311,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
             type="button"
             onClick={() => setSubMode('medical')}
             className={`px-3.5 py-2 rounded-lg font-black cursor-pointer transition-all ${
-              subMode === 'medical' ? 'bg-cyan-500 text-slate-950' : 'text-slate-300 hover:text-white'
+              subMode === 'medical' ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white'
             }`}
           >
             A-1/A-2 Eye Test
@@ -334,7 +334,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
           <div className="p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-xs font-black text-cyan-300 uppercase">Test 1 • Colour Vision</div>
+                <div className="text-xs font-bold text-sky-300 uppercase">Test 1 • Colour Vision</div>
                 <h3 className="text-base font-black text-white">Ishihara Plate Simulator</h3>
               </div>
               <span className="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs font-bold text-slate-300">
@@ -367,11 +367,11 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                     value={plateInput}
                     onChange={(e) => setPlateInput(e.target.value)}
                     placeholder="Type the number you see..."
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs cursor-pointer shrink-0"
+                    className="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs cursor-pointer shrink-0"
                   >
                     Next Plate →
                   </button>
@@ -404,7 +404,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                     >
                       <span className="text-slate-300">Plate {i + 1}:</span>
                       <span className="font-mono">
-                        Yours: <b>{r.entered}</b> • Actual: <b className="text-cyan-300">{r.expected}</b>{' '}
+                        Yours: <b>{r.entered}</b> • Actual: <b className="text-sky-300">{r.expected}</b>{' '}
                         {r.ok ? '✓' : '✕'}
                       </span>
                     </div>
@@ -427,10 +427,10 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
           <div className="p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-xs font-black text-amber-300 uppercase">Test 2 • Distant Acuity</div>
+                <div className="text-xs font-bold text-amber-300 uppercase">Test 2 • Distant Acuity</div>
                 <h3 className="text-base font-black text-white">Landolt-C Gap Direction Check</h3>
               </div>
-              <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs font-black text-amber-300">
+              <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs font-bold text-amber-300">
                 Level: {LANDOLT_LEVELS[acuityIdx].label}
               </span>
             </div>
@@ -469,7 +469,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                   key={dir}
                   type="button"
                   onClick={() => handleAcuityGuess(dir)}
-                  className="min-h-[44px] py-2.5 px-1 rounded-xl bg-slate-950 hover:bg-teal-500 hover:text-slate-950 border border-slate-700 text-slate-200 font-black text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors"
+                  className="min-h-[44px] py-2.5 px-1 rounded-xl bg-slate-950 hover:bg-sky-500 hover:text-slate-950 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-1 cursor-pointer transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                   <span>{label}</span>
@@ -492,7 +492,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                     setAcuityIdx(0);
                     setAcuityLog([]);
                   }}
-                  className="text-cyan-400 font-bold hover:underline cursor-pointer"
+                  className="text-sky-400 font-bold hover:underline cursor-pointer"
                 >
                   Reset
                 </button>
@@ -573,7 +573,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                   : 'bg-amber-950/35 border-amber-500/40 text-amber-200'
               } space-y-1.5`}
             >
-              <div className="flex items-center gap-2 text-xs font-black">
+              <div className="flex items-center gap-2 text-xs font-bold">
                 {dvVerdict.ok ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 ) : (
@@ -588,10 +588,10 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
           <div className="lg:col-span-5 p-4 sm:p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-3.5">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-black text-white flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-teal-400" />
+                <ShieldCheck className="w-4 h-4 text-sky-400" />
                 <span>DV Folder Checklist</span>
               </h3>
-              <span className="text-xs font-black text-teal-300">
+              <span className="text-xs font-bold text-sky-300">
                 {docsDoneCount}/{docsTotalCount} Ready
               </span>
             </div>
@@ -620,7 +620,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
             ].map((item) => (
               <label
                 key={item.key}
-                className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-teal-500/40"
+                className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 cursor-pointer hover:border-sky-500/40"
               >
                 <input
                   type="checkbox"

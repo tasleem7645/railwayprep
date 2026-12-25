@@ -737,7 +737,7 @@ export default function PassProModal({
         {/* Sticky Charcoal Masthead (Option 4 Flagship) */}
         <div className={`rp-keep-dark sticky top-0 z-10 flex items-center justify-between gap-3 bg-gradient-to-r from-[#181B22] to-[#242936] px-4 sm:px-6 py-3.5 border-b border-[#2A303E] text-white ${justPaid || verifyingPayment ? 'hidden' : ''}`}>
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#EA580C]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#C24E0A]">
               <Crown className="w-4 h-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -877,7 +877,7 @@ export default function PassProModal({
           </div>
         ) : isPaidPro && !referralIntent && !forceCheckout ? (
           <div className="text-center py-6 space-y-4">
-            <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
+            <div className="w-16 h-16 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
               <Crown className="w-8 h-8" aria-hidden="true" />
             </div>
             <h2 id="passpro-modal-title" className="font-display text-2xl font-black text-[#111827] dark:text-[#F8FAFC]">
@@ -917,7 +917,7 @@ export default function PassProModal({
                 onClick={openReferralTab}
                 className="px-5 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Gift className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                <Gift className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                 <span>Refer and Earn Points</span>
               </button>
               {profile?.pass_pro_plan === 'paid' && (
@@ -929,7 +929,7 @@ export default function PassProModal({
                   }}
                   className="px-5 py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <Crown className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+                  <Crown className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                   <span>Renew / Extend Pass Pro</span>
                 </button>
               )}
@@ -944,7 +944,7 @@ export default function PassProModal({
           </div>
         ) : realPending && !referralIntent && !forceCheckout ? (
           <div className="text-center py-5 space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] border border-orange-200 dark:border-orange-800/60 flex items-center justify-center mx-auto">
               <Clock className="w-7 h-7" />
             </div>
             <h2 id="passpro-modal-title" className="font-display text-xl font-black text-[#111827] dark:text-[#F8FAFC]">
@@ -952,7 +952,7 @@ export default function PassProModal({
             </h2>
             <p className="text-xs text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-sm mx-auto">
               We have received your payment reference <b className="text-[#111827] dark:text-white font-mono">{pendingPayment.utr_or_payment_id}</b> (₹{pendingPayment.amount}). We are checking your payment status automatically every few seconds — please do not pay again, even if your UPI app still shows a Pay button. {verifyTimedOut ? 'It is taking longer than usual; ' : ''}You can also tap Check Activation Status, or email{' '}
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#EA580C] font-bold hover:underline">{SUPPORT_EMAIL}</a>{' '}
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#C24E0A] font-bold hover:underline">{SUPPORT_EMAIL}</a>{' '}
               with this Payment ID if it stays inactive.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -1080,7 +1080,7 @@ export default function PassProModal({
               >
                 <span className="flex items-center gap-1.5">
                   <span>Refer Friends</span>
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase ${activeTab === 'referral' ? 'bg-[#16A34A] text-white' : 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${activeTab === 'referral' ? 'bg-[#16A34A] text-white' : 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'}`}>
                     +₹40 Each
                   </span>
                 </span>
@@ -1152,10 +1152,10 @@ export default function PassProModal({
                     <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B]">
                       <div className="flex items-center justify-between text-xs mb-3">
                         <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                          <Users className="w-4 h-4 text-[#EA580C]" />
+                          <Users className="w-4 h-4 text-[#C24E0A]" />
                           <span>5-Friend Wallet Progress</span>
                         </span>
-                        <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-black text-[#15803D] dark:text-[#4ADE80] tabular-nums">
+                        <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10.5px] font-bold text-[#15803D] dark:text-[#4ADE80] tabular-nums">
                           {Math.min(5, refCount)} / 5 Completed
                         </span>
                       </div>
@@ -1166,7 +1166,7 @@ export default function PassProModal({
                           return (
                             <div key={step} className="flex flex-col items-center gap-1">
                               <span
-                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all ${
+                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${
                                   done
                                     ? 'bg-[#16A34A] border-[#16A34A] text-white'
                                     : 'bg-white dark:bg-[#141822] border-dashed border-[#DFE3E8] dark:border-[#334155] text-[#64748B] dark:text-[#94A3B8]'
@@ -1194,7 +1194,7 @@ export default function PassProModal({
                         <div className="text-[10px] font-bold uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8]">
                           Your invite link (code: <b className="text-[#111827] dark:text-white">{refCode}</b>)
                         </div>
-                        <div className="font-mono text-[#EA580C] font-bold truncate mt-0.5">{refLink}</div>
+                        <div className="font-mono text-[#C24E0A] font-bold truncate mt-0.5">{refLink}</div>
                       </div>
                       <button
                         type="button"
@@ -1250,7 +1250,7 @@ export default function PassProModal({
                         onClick={handleCopyYtCaption}
                         className="min-h-[42px] py-2 px-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                       >
-                        {copiedYt ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5 text-[#EA580C]" />}
+                        {copiedYt ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5 text-[#C24E0A]" />}
                         <span>{copiedYt ? 'Caption Copied!' : 'Copy Group / YT Comment Post'}</span>
                       </button>
                     </div>
@@ -1274,7 +1274,7 @@ export default function PassProModal({
                 )}
                 {Object.keys(planCatalog).length > 1 && (
                   <div>
-                    <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2">
                       {isPage ? 'Step 1 · Select Membership Plan' : 'Select Membership Plan'}
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 text-left" role="radiogroup" aria-label="Choose a plan">
@@ -1310,7 +1310,7 @@ export default function PassProModal({
                               }`}
                             >
                               {pl.key === 'pass_pro_annual' && (
-                                <span className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-black uppercase whitespace-nowrap">
+                                <span className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-bold uppercase whitespace-nowrap">
                                   1 Yr + 6M Free
                                 </span>
                               )}
@@ -1335,7 +1335,7 @@ export default function PassProModal({
 
                 {isPage && (
                   <section aria-label="Order summary" className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5 text-xs tabular-nums">
-                    <p className="text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Order Summary</p>
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">Order Summary</p>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold">{activePlan.key === 'maha_pack_vip' ? 'Maha Pack VIP' : 'Pass Pro'} · 18 months (547 days)</span>
                       <span className="font-black">₹{activePlan.price}</span>
@@ -1476,7 +1476,7 @@ export default function PassProModal({
                         {activePlan.validityDays} days (1 Year + 6 Months Free) · One-time payment · No auto-debit
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+                    <span className="rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
                       {checkoutQuote.autoCouponApplied > 0 ? 'Gift Auto-Applied' : 'No Auto-Debit'}
                     </span>
                   </div>
@@ -1503,7 +1503,7 @@ export default function PassProModal({
                     </div>
                   )}
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/90 dark:bg-[#141822] text-[#111827] dark:text-[#E2E8F0] border border-[#DFE3E8] dark:border-[#252B3B] text-[10.5px] font-bold">
-                    <ShieldOff className="w-3.5 h-3.5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                    <ShieldOff className="w-3.5 h-3.5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
                     <span>{activePlan.tagline}</span>
                   </div>
                   {activePlan.key === 'maha_pack_vip' && (
@@ -1542,10 +1542,10 @@ export default function PassProModal({
                   <div className="p-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                        <CreditCard className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                        <CreditCard className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                         <span>Razorpay Secure Checkout</span>
                       </span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[10px] font-black text-[#15803D] dark:text-[#4ADE80]">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[10px] font-bold text-[#15803D] dark:text-[#4ADE80]">
                         <ShieldCheck className="w-3 h-3" aria-hidden="true" />
                         Instant Auto-Activation
                       </span>
@@ -1587,7 +1587,7 @@ export default function PassProModal({
 
                     <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed text-center">
                       Protected by 256-bit TLS encryption via Razorpay. Your 18-Month Pass Pro activates automatically upon payment. Paid but Pass not active?{' '}
-                      <a href="/support?cat=payment" onClick={(e) => { if (!e.metaKey && !e.ctrlKey && onNavigateRoute) { e.preventDefault(); if (!isPage && onClose) onClose(); onNavigateRoute('support', '?cat=payment'); } }} className="text-[#EA580C] font-bold hover:underline">Payment help</a>{' '}or email {SUPPORT_EMAIL}.
+                      <a href="/support?cat=payment" onClick={(e) => { if (!e.metaKey && !e.ctrlKey && onNavigateRoute) { e.preventDefault(); if (!isPage && onClose) onClose(); onNavigateRoute('support', '?cat=payment'); } }} className="text-[#C24E0A] font-bold hover:underline">Payment help</a>{' '}or email {SUPPORT_EMAIL}.
                     </p>
                     <CheckoutHelpCard onNavigateRoute={onNavigateRoute} onClose={onClose} isPage={isPage} />
                   </div>
@@ -1595,19 +1595,19 @@ export default function PassProModal({
 
                 {/* Policy & Pricing Links */}
                 <div className="pt-2 border-t border-[#DFE3E8] dark:border-[#252B3B] flex flex-wrap items-center justify-center gap-3 text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">
-                  <a href="/pricing" onClick={(e) => openPolicyLink(e, 'pricing')} className="text-[#EA580C] font-semibold hover:underline underline-offset-2">
+                  <a href="/pricing" onClick={(e) => openPolicyLink(e, 'pricing')} className="text-[#C24E0A] font-semibold hover:underline underline-offset-2">
                     Full Pricing
                   </a>
                   <span>•</span>
-                  <a href="/refund-policy" onClick={(e) => openPolicyLink(e, 'refund-policy')} className="text-[#EA580C] font-semibold hover:underline underline-offset-2">
+                  <a href="/refund-policy" onClick={(e) => openPolicyLink(e, 'refund-policy')} className="text-[#C24E0A] font-semibold hover:underline underline-offset-2">
                     Refund Policy
                   </a>
                   <span>•</span>
-                  <a href="/shipping-policy" onClick={(e) => openPolicyLink(e, 'shipping-policy')} className="text-[#EA580C] font-semibold hover:underline underline-offset-2">
+                  <a href="/shipping-policy" onClick={(e) => openPolicyLink(e, 'shipping-policy')} className="text-[#C24E0A] font-semibold hover:underline underline-offset-2">
                     Digital Delivery
                   </a>
                   <span>•</span>
-                  <a href="/terms-and-conditions" onClick={(e) => openPolicyLink(e, 'terms-and-conditions')} className="text-[#EA580C] font-semibold hover:underline underline-offset-2">
+                  <a href="/terms-and-conditions" onClick={(e) => openPolicyLink(e, 'terms-and-conditions')} className="text-[#C24E0A] font-semibold hover:underline underline-offset-2">
                     Terms
                   </a>
                 </div>
@@ -1623,10 +1623,10 @@ export default function PassProModal({
                   className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#111827] dark:text-[#E2E8F0] font-bold text-xs flex items-center justify-between gap-2 cursor-pointer transition-colors"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <Gift className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+                    <Gift className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
                     Refer Friends &amp; Earn ₹40 Study Wallet Each
                   </span>
-                  <span className="text-[#EA580C]">{showReferral ? 'Hide' : 'Show'}</span>
+                  <span className="text-[#C24E0A]">{showReferral ? 'Hide' : 'Show'}</span>
                 </button>
               </div>
             )}

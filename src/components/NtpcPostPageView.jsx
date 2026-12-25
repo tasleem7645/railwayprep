@@ -65,9 +65,9 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab, user = null,
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4 flex-wrap">
-          <a href="/" onClick={nav('home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={nav('home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href="/rrb-ntpc" onClick={nav('rrb-ntpc')} className="hover:text-[#EA580C] hover:underline">RRB NTPC</a>
+          <a href="/rrb-ntpc" onClick={nav('rrb-ntpc')} className="hover:text-[#C24E0A] hover:underline">RRB NTPC</a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{post.name}</span>
         </nav>
@@ -75,7 +75,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab, user = null,
         {/* Option 2 Charcoal Post Specification Masthead */}
         <header className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
               {post.department}
             </span>
@@ -148,7 +148,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab, user = null,
             {selectionSteps.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5" aria-label="Selection stages">
                 <span className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#111827] dark:text-[#F8FAFC] mr-1">
-                  <Route className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> Selection:
+                  <Route className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> Selection:
                 </span>
                 {selectionSteps.map((step, i) => (
                   <span key={step} className="inline-flex items-center gap-1.5">
@@ -237,7 +237,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab, user = null,
               <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
                 {post.faqs.map((faq) => (
                   <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-                    <summary className="font-semibold text-[#111827] dark:text-[#F8FAFC] text-[15px] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                    <summary className="font-semibold text-[#111827] dark:text-[#F8FAFC] text-[15px] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                     <p className="mt-2 text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
                   </details>
                 ))}
@@ -280,7 +280,7 @@ export default function NtpcPostPageView({ routeKey, onNavigateTab, user = null,
           {/* Sticky Right Option 2 Quick Directory (All 9 NTPC Posts) */}
           <aside className="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
             <div className={`${SEO_CARD} p-4 sm:p-5`}>
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                 All {NTPC_POSTS.length} NTPC Posts Directory
               </p>
               <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-0.5">

@@ -26,7 +26,7 @@ export default function ExamPreferencePicker({ value = [], onChange, compact = f
 
       {EXAM_BOARDS.map((board) => (
         <div key={board} className="mt-4">
-          <p className="text-[11px] font-black uppercase tracking-[0.12em] text-[#C24E0A]">{board}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C24E0A]">{board}</p>
           <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={`${board} exams`}>
             {EXAM_CATALOG.filter((e) => e.board === board).map((exam) => {
               const active = selected.has(exam.id);

@@ -88,12 +88,12 @@ function PodiumCard({ row, first = false, rewardsCfg }) {
     >
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {first ? (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 text-[#B45309] dark:text-[#FBBF24] text-[11px] font-black">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/70 text-[#B45309] dark:text-[#FBBF24] text-[11px] font-bold">
             <Crown className="w-3.5 h-3.5" aria-hidden="true" />
             #1 Topper
           </span>
         ) : (
-          <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#F1F5F9] dark:bg-[#252B3B] text-[#334155] dark:text-[#CBD5E1] text-[11px] font-black tabular-nums">
+          <span className="inline-flex px-2.5 py-0.5 rounded-full bg-[#F1F5F9] dark:bg-[#252B3B] text-[#334155] dark:text-[#CBD5E1] text-[11px] font-bold tabular-nums">
             #{rankNum}
           </span>
         )}
@@ -135,7 +135,7 @@ function PodiumCard({ row, first = false, rewardsCfg }) {
 
       <p
         className={`text-[16px] sm:text-[19px] font-black tabular-nums ${
-          first ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'
+          first ? 'text-[#C24E0A] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'
         }`}
       >
         {row.scoreDisplay}
@@ -176,7 +176,7 @@ function RankRow({ row, rewardsCfg }) {
           <PassTypeBadge passType={row.passType.key} short />
           <ContributorRoleBadge role={row.contributorRole} badge={row.contributorBadge} short />
           {row.isMe && (
-            <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-black uppercase">
+            <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold uppercase">
               You
             </span>
           )}
@@ -501,12 +501,12 @@ export default function LeaderboardView({
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse" />
                   LIVE AIR RANKINGS
                 </span>
                 {rewardsCfg.active && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-bold uppercase tracking-wider">
                     <Wallet className="w-3 h-3" aria-hidden="true" />
                     {formatLeaderboardCycleTag(rewardsCfg.activePeriod)}
                   </span>
@@ -564,7 +564,7 @@ export default function LeaderboardView({
               },
               {
                 border: 'border-orange-200 dark:border-orange-800/70',
-                iconBg: 'bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C]',
+                iconBg: 'bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C]',
                 pill: 'bg-orange-50 dark:bg-orange-950/60 text-[#C24E0A] dark:text-[#FB923C] border-orange-200 dark:border-orange-800/60',
                 tag: tier.walletInr > 0 ? 'Wallet + Pass' : 'Runner-Up',
               },
@@ -586,10 +586,10 @@ export default function LeaderboardView({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                       {tier.rankLabel}
                     </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase border ${accents.pill}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${accents.pill}`}>
                       {accents.tag}
                     </span>
                   </div>
@@ -611,7 +611,7 @@ export default function LeaderboardView({
         {/* Row 1: Flexible Period Selector */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span className="block text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">
+            <span className="block text-[10.5px] font-bold uppercase tracking-wider text-[#C24E0A]">
               Leaderboard Period (Flexible Cycle)
             </span>
             <p className="text-[12.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
@@ -638,7 +638,7 @@ export default function LeaderboardView({
                   <span>{opt.label}</span>
                   {isReward && (
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase ${
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
                         active ? 'bg-white/20 text-white' : 'bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'
                       }`}
                     >
@@ -805,7 +805,7 @@ export default function LeaderboardView({
       {/* Per-Test Leaderboard Explainer Panel */}
       {scope === 'per-test' ? (
         <section className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-5 py-8 text-center shadow-xs">
-          <Trophy className="w-10 h-10 text-[#EA580C] mx-auto" aria-hidden="true" />
+          <Trophy className="w-10 h-10 text-[#C24E0A] mx-auto" aria-hidden="true" />
           <h2 className="mt-3 text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
             Every Mock Test &amp; PYQ Shift Has Its Own Live Rank
           </h2>
@@ -915,7 +915,7 @@ export default function LeaderboardView({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-4 py-3.5 text-[13px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
             <div className="flex items-start gap-2.5">
-              <Info className="mt-0.5 w-4 h-4 shrink-0 text-[#EA580C]" aria-hidden="true" />
+              <Info className="mt-0.5 w-4 h-4 shrink-0 text-[#C24E0A]" aria-hidden="true" />
               <span>
                 Showing <strong>{scopeLabel}</strong> · <strong>{periodLabel}</strong> standings.{' '}
                 {isSsc
@@ -926,7 +926,7 @@ export default function LeaderboardView({
             <button
               type="button"
               onClick={handleDownloadPdf}
-              className="shrink-0 min-h-[38px] px-3.5 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] text-[12.5px] font-extrabold text-[#EA580C] dark:text-[#FB923C] inline-flex items-center gap-1.5 cursor-pointer"
+              className="shrink-0 min-h-[38px] px-3.5 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] text-[12.5px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               Download PDF
@@ -1031,7 +1031,7 @@ export default function LeaderboardView({
             className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
           >
             <div>
-              <span className="text-[10.5px] font-black uppercase tracking-wider text-[#EA580C]">Full Test Series</span>
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#C24E0A]">Full Test Series</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                 8,300+ CBT Mock Tests
               </div>
@@ -1039,7 +1039,7 @@ export default function LeaderboardView({
                 Railway: RRB ALP, NTPC, Group D &amp; Technician. SSC: GD 567 + MTS 409 full &amp; sectional series.
               </p>
             </div>
-            <Layers className="w-6 h-6 text-[#EA580C] shrink-0" aria-hidden="true" />
+            <Layers className="w-6 h-6 text-[#C24E0A] shrink-0" aria-hidden="true" />
           </button>
 
           <button
@@ -1048,7 +1048,7 @@ export default function LeaderboardView({
             className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#16A34A] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
           >
             <div>
-              <span className="text-[10.5px] font-black uppercase tracking-wider text-[#16A34A]">Instant URL Parser</span>
+              <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#16A34A]">Instant URL Parser</span>
               <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                 Answer Key Rank Checker — Railway &amp; SSC
               </div>

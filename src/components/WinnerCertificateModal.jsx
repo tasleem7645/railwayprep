@@ -124,7 +124,7 @@ export default function WinnerCertificateModal({
           <div className="flex items-center gap-2.5 min-w-0">
             <Award className="w-5 h-5 text-[#FBBF24] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="text-[11px] font-black uppercase tracking-wider text-[#FDBA74] truncate">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#FDBA74] truncate">
                 {tier.badge}
               </p>
               <h2 className="text-[15px] font-extrabold text-white truncate">
@@ -165,7 +165,7 @@ export default function WinnerCertificateModal({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] dark:text-[#94A3B8]">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <ShieldCheck className="w-4 h-4 text-[#16A34A]" aria-hidden="true" />
-              Verification ID: <strong className="font-mono text-[#EA580C]">{asset?.certCode || 'RP-VERIFIED'}</strong>
+              Verification ID: <strong className="font-mono text-[#C24E0A]">{asset?.certCode || 'RP-VERIFIED'}</strong>
             </span>
             <span>Official 1400×1000 HD Landscape PNG / PDF</span>
           </div>

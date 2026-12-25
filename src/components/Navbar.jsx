@@ -68,7 +68,7 @@ export default function Navbar({
               type="button"
               onClick={onOpenMenu}
               aria-label="Toggle side panel"
-              className="min-w-[36px] sm:min-w-[40px] min-h-[44px] -ml-0.5 sm:-ml-1 flex items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
+              className="min-w-[36px] sm:min-w-[40px] min-h-[44px] -ml-0.5 sm:-ml-1 flex items-center justify-center rounded-lg text-[#102A43] dark:text-[#E2E8F0] hover:bg-[#EEF3F8] dark:hover:bg-[#1B2230] cursor-pointer touch-manipulation shrink-0"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -92,7 +92,7 @@ export default function Navbar({
               decoding="sync"
               className="w-7 h-7 sm:w-[34px] sm:h-[34px] rounded-[9px] object-cover shadow-sm"
             />
-            <span className={`font-display text-[15px] sm:text-[18px] font-extrabold tracking-tight text-[#102A43] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
+            <span className={`font-display text-[15px] sm:text-[18px] font-extrabold tracking-tight text-[#102A43] dark:text-[#F8FAFC] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
               RailwayPrep
             </span>
           </button>
@@ -104,23 +104,25 @@ export default function Navbar({
                 type="button"
                 onClick={() => go(link.tab)}
                 aria-current={isActive(link) ? 'page' : undefined}
-                className={`relative min-h-[44px] px-2 xl:px-2.5 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap cursor-pointer touch-manipulation transition-colors inline-flex items-center gap-1 ${
-                  isActive(link) ? 'text-[#C24E0A]' : 'text-[#33475C] hover:text-[#102A43]'
+                className={`relative min-h-[44px] px-2 xl:px-2.5 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap cursor-pointer touch-manipulation transition-colors inline-flex items-center gap-1.5 ${
+                  isActive(link)
+                    ? 'text-[#C24E0A] dark:text-[#FB923C]'
+                    : 'text-[#33475C] dark:text-[#CBD5E1] hover:text-[#102A43] dark:hover:text-white'
                 }`}
               >
                 <span>{link.label}</span>
                 {link.hotBadge && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-black leading-none tracking-tight rp-keep-white">
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold leading-none tracking-tight rp-keep-white">
                     {link.hotBadge}
                   </span>
                 )}
                 {link.promoBadge && (
-                  <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/60 dark:text-[#38BDF8] dark:border-sky-800/60 text-[10px] font-black leading-none tracking-tight">
+                  <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/60 dark:text-[#38BDF8] dark:border-sky-800/60 text-[10px] font-bold leading-none tracking-tight">
                     {link.promoBadge}
                   </span>
                 )}
                 {isActive(link) && (
-                  <span aria-hidden="true" className="absolute left-2 right-2 bottom-1.5 h-[2px] rounded-full bg-[#C24E0A]" />
+                  <span aria-hidden="true" className="absolute left-2 right-2 bottom-1.5 h-[2px] rounded-full bg-[#C24E0A] dark:bg-[#FB923C]" />
                 )}
               </button>
             ))}
@@ -133,7 +135,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search RRB exams, PYQs"
-                  className="hidden min-[1380px]:flex items-center gap-2 w-[200px] h-10 px-3 rounded-[10px] bg-[#F2F6FA] border border-[#E1E9F1] text-[13px] text-[#7A8A99] hover:border-[#C9D6E2] cursor-pointer text-left"
+                  className="hidden min-[1380px]:flex items-center gap-2 w-[200px] h-10 px-3 rounded-[10px] bg-[#F2F6FA] dark:bg-[#1B2230] border border-[#E1E9F1] dark:border-[#2E3648] text-[13px] text-[#5B6570] dark:text-[#94A3B8] hover:border-[#C9D6E2] dark:hover:border-[#475569] cursor-pointer text-left transition-colors"
                 >
                   <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">Search exams, PYQs...</span>
@@ -142,7 +144,7 @@ export default function Navbar({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search RRB exams, PYQs"
-                  className="flex min-[1380px]:hidden min-w-[38px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
+                  className="flex min-[1380px]:hidden min-w-[38px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] dark:text-[#E2E8F0] hover:bg-[#EEF3F8] dark:hover:bg-[#1B2230] cursor-pointer touch-manipulation shrink-0"
                 >
                   <Search className="w-5 h-5" aria-hidden="true" />
                 </button>

@@ -216,11 +216,11 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                 EXAM DAY · STUDENTS HELPING STUDENTS
               </span>
               {isDemo && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-black uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/45 text-[#FDBA74] text-[10.5px] font-bold uppercase">
                   Sample Preview
                 </span>
               )}
@@ -296,7 +296,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
                 <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">Submit Memory-Based Shift Question</h2>
                 <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">Verified submissions earn points toward 7-Day Pass Pro &amp; Shift Hero status.</p>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-black uppercase">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-bold uppercase">
                 Earn Points
               </span>
             </div>
@@ -350,7 +350,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
                 {['A', 'B', 'C', 'D'].map((x, i) => <option key={x} value={i}>Option {x} is correct</option>)}
               </select>
               <label className={ghostCls + ' flex items-center justify-center gap-2'}>
-                <Camera className="w-4 h-4 text-[#EA580C]" /> {form.photo ? 'Photo added ✓' : 'Add photo (optional)'}
+                <Camera className="w-4 h-4 text-[#C24E0A]" /> {form.photo ? 'Photo added ✓' : 'Add photo (optional)'}
                 <input type="file" accept="image/*" className="hidden" onChange={(e) => onPhoto(e.target.files?.[0])} />
               </label>
             </div>
@@ -388,7 +388,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
             <section className={cardCls + ' space-y-3'}>
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold text-[#111827] dark:text-[#F8FAFC]">Live Expected Shift Tests</h2>
-                <button type="button" onClick={() => setView('tests')} className="text-xs font-extrabold text-[#EA580C] hover:underline cursor-pointer">
+                <button type="button" onClick={() => setView('tests')} className="text-xs font-extrabold text-[#C24E0A] hover:underline cursor-pointer">
                   View All →
                 </button>
               </div>
@@ -396,8 +396,8 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
                 tests.slice(0, 2).map((t) => (
                   <div key={`${t.exam}-${t.exam_date}-${t.shift}`} className="rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10.5px] font-black uppercase text-[#EA580C]">{t.exam} — {t.shift}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black">FREE</span>
+                      <span className="text-[10.5px] font-bold uppercase text-[#C24E0A]">{t.exam} — {t.shift}</span>
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-bold">FREE</span>
                     </div>
                     <p className="text-xs text-[#64748B] dark:text-[#94A3B8]">
                       {t.questions} questions · {t.contributors} contributors · {t.attempts} attempts
@@ -415,9 +415,9 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
             <section className={cardCls + ' space-y-3'}>
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#EA580C]" /> Role Progression Ladder
+                  <Award className="w-4 h-4 text-[#C24E0A]" /> Role Progression Ladder
                 </h2>
-                <button type="button" onClick={() => setView('roles')} className="text-xs font-extrabold text-[#EA580C] hover:underline cursor-pointer">
+                <button type="button" onClick={() => setView('roles')} className="text-xs font-extrabold text-[#C24E0A] hover:underline cursor-pointer">
                   My Badges →
                 </button>
               </div>
@@ -434,7 +434,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
             <section className={cardCls + ' space-y-2.5'}>
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold text-[#111827] dark:text-[#F8FAFC]">Top Contributors</h2>
-                <button type="button" onClick={() => setView('contributors')} className="text-xs font-extrabold text-[#EA580C] hover:underline cursor-pointer">
+                <button type="button" onClick={() => setView('contributors')} className="text-xs font-extrabold text-[#C24E0A] hover:underline cursor-pointer">
                   Full List →
                 </button>
               </div>
@@ -458,7 +458,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
           {tests.map((t) => (
             <div key={`${t.exam}-${t.exam_date}-${t.shift}`} className={cardCls + ' flex flex-wrap items-center justify-between gap-3'}>
               <div>
-                <p className="text-[11px] font-black uppercase text-[#EA580C]">Expected Test • Memory-Based</p>
+                <p className="text-[11px] font-bold uppercase text-[#C24E0A]">Expected Test • Memory-Based</p>
                 <h3 className="font-extrabold text-base text-[#111827] dark:text-[#F8FAFC]">{t.exam} — {t.shift}</h3>
                 <p className="text-[13px] text-[#64748B] dark:text-[#94A3B8]">
                   {new Date(t.exam_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })} • {t.questions} questions ({t.with_answer} with answer) • {t.contributors} contributors • {t.attempts} attempts
@@ -492,7 +492,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
 
           {questions.map((q, qi) => (
             <div key={q.id} className={cardCls}>
-              <p className="text-[11px] font-black uppercase text-[#EA580C]">Q{qi + 1} • {q.subject}{q.topic ? ` • ${q.topic}` : ''}</p>
+              <p className="text-[11px] font-bold uppercase text-[#C24E0A]">Q{qi + 1} • {q.subject}{q.topic ? ` • ${q.topic}` : ''}</p>
               <p className="font-bold text-[#111827] dark:text-[#F8FAFC] mt-1 whitespace-pre-wrap">{q.question_text}</p>
               {q.photo_data && <img src={q.photo_data} alt="Question" className="max-h-56 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] mt-2" />}
               <div className="grid sm:grid-cols-2 gap-2 mt-3">
@@ -531,14 +531,14 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
           {questions.length > 0 && !result && <button className={btnCls} disabled={busy} onClick={submitAttempt}>Submit Expected Test</button>}
           {result && (
             <div className="rp-keep-dark rounded-2xl bg-[#181B22] border border-[#2A303E] text-white p-5">
-              <p className="text-[11px] font-black uppercase tracking-wider text-[#FDBA74]">Your Expected Test Result</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#FDBA74]">Your Expected Test Result</p>
               <p className="text-3xl font-black mt-1 tabular-nums">{result.score} / {result.total}</p>
               <p className="text-sm text-slate-300 mt-0.5">{result.correct} correct • {result.wrong} wrong • {result.skipped} skipped</p>
             </div>
           )}
           {board.length > 0 && (
             <div className={cardCls}>
-              <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><Trophy className="w-5 h-5 text-[#EA580C]" /> Expected Test Leaderboard</h3>
+              <h3 className="font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2"><Trophy className="w-5 h-5 text-[#C24E0A]" /> Expected Test Leaderboard</h3>
               <div className="mt-3 space-y-2">
                 {board.map((b, i) => (
                   <div key={i} className="flex items-center justify-between gap-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] px-3.5 py-2.5 text-sm">
@@ -546,7 +546,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
                       #{i + 1} {b.name}{i === 0 && <Crown className="inline w-4 h-4 text-[#D97706]" />}
                       <ContributorRoleBadge role={b.contributor_role} badge={b.contributor_badge} short />
                     </span>
-                    <span className="font-black text-[#EA580C] tabular-nums">{b.score}/{b.total_questions}</span>
+                    <span className="font-black text-[#C24E0A] tabular-nums">{b.score}/{b.total_questions}</span>
                   </div>
                 ))}
               </div>
@@ -560,7 +560,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
         <div className="space-y-4">
           <section className={cardCls}>
             <h2 className="text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-              <Users className="w-5 h-5 text-[#EA580C]" /> Top Shift Contributors
+              <Users className="w-5 h-5 text-[#C24E0A]" /> Top Shift Contributors
             </h2>
             <div className="mt-3 space-y-2">
               {contributors.map((c, i) => (
@@ -570,7 +570,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
                     <ContributorRoleBadge role={c.contributor_role} badge={c.badge} short />
                   </span>
                   <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">{c.approved} questions • {c.shifts_helped} shifts</span>
-                  <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] dark:text-[#FB923C] text-[11px] font-black px-2.5 py-1">
+                  <span className="rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C] text-[11px] font-bold px-2.5 py-1">
                     {c.badge} • {c.points} pts
                   </span>
                 </div>
@@ -597,7 +597,7 @@ export default function ShiftQuestionsView({ profile = null, onOpenAuth = null, 
               <h3 className="text-base font-extrabold text-[#111827] dark:text-[#F8FAFC]">My Submitted Shift Questions</h3>
               {(mine.items || []).map((it) => (
                 <div key={it.id} className={cardCls}>
-                  <p className="text-[11px] font-black uppercase text-[#EA580C]">
+                  <p className="text-[11px] font-bold uppercase text-[#C24E0A]">
                     {it.exam} • {it.shift} • {it.status}{it.reward_points ? ` • +${it.reward_points} pts` : ''}
                   </p>
                   <p className="text-sm font-semibold text-[#111827] dark:text-[#F8FAFC] mt-1">{it.question}…</p>

@@ -776,7 +776,7 @@ export default function PYQExplorerView({
           } else if (att && !att.isCorrect) {
             btnCls = 'bg-rose-500 text-white rp-keep-white border-rose-500';
           } else if (isStar) {
-            btnCls = 'bg-[#EA580C]/15 text-[#EA580C] dark:text-[#FF8A3D] border-[#EA580C]';
+            btnCls = 'bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FF8A3D] border-[#EA580C]';
           }
           return (
             <button
@@ -828,7 +828,7 @@ export default function PYQExplorerView({
         <div className="lg:col-span-7 rp-keep-dark rounded-2xl bg-[#181B22] border border-white/10 p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white rp-keep-white text-[10px] font-bold uppercase tracking-wider">
                 {activeBoard === 'ssc' ? 'SSC OFFICIAL SHIFT PYQs · FREE' : '21,483+ BILINGUAL OFFICIAL PYQs'}
               </span>
 
@@ -925,7 +925,7 @@ export default function PYQExplorerView({
             <button
               type="button"
               onClick={() => goRoute(selectedExamKey && selectedExamKey !== 'all' ? `mock-tests?exam=${selectedExamKey}` : 'mock-tests')}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
+              className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-bold cursor-pointer transition-colors"
             >
               {activeBoard === 'ssc' ? `${activeExam.shortLabel} CBT Mocks →` : '8,300+ CBT Mocks →'}
             </button>
@@ -958,7 +958,7 @@ export default function PYQExplorerView({
                 Launch a simulated TCS timer mock or export a solved A4 PDF from your current filters.
               </p>
             </div>
-            <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] border border-[#16A34A]/25 text-[11px] font-black tabular-nums">
+            <span className="shrink-0 px-2.5 py-1 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] border border-[#16A34A]/25 text-[11px] font-bold tabular-nums">
               {filteredQuestions.length} Qs
             </span>
           </div>
@@ -983,7 +983,7 @@ export default function PYQExplorerView({
                 type="button"
                 disabled={filteredQuestions.length === 0 || loadingPack}
                 onClick={() => handleLaunchTopicQuiz()}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
               >
                 <Zap className="w-4 h-4 fill-current" />
                 <span>
@@ -1030,7 +1030,7 @@ export default function PYQExplorerView({
                     taxonomyAndSearchMatched.filter((q) => Boolean(progress.bookmarks[q._uid]))
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] border border-[#EA580C]/30 font-bold cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D] border border-[#EA580C]/30 font-bold cursor-pointer"
               >
                 Test {scopeStats.starred} Starred
               </button>
@@ -1079,7 +1079,7 @@ export default function PYQExplorerView({
               aria-label="Send or share filtered PYQ link"
               className="min-h-[34px] px-3 rounded-lg border border-[#CBD5E1] dark:border-[#2E3648] bg-white dark:bg-[#1C2230] hover:border-[#EA580C] text-[#102A43] dark:text-[#F8FAFC] text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              {shareFeedback ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Share2 className="w-3.5 h-3.5 text-[#EA580C]" />}
+              {shareFeedback ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Share2 className="w-3.5 h-3.5 text-[#C24E0A]" />}
               <span>{shareFeedback ? 'Copied' : 'Send'}</span>
             </button>
           </div>
@@ -1088,7 +1088,7 @@ export default function PYQExplorerView({
         {/* Mobile <lg: always-visible 2-col interactive selectors (never mixed, zero truncation) */}
         <div className="grid grid-cols-2 gap-2 lg:hidden pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B]">
           <label className="block space-y-1 min-w-0">
-            <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
               1. Exam
             </span>
             <div className="relative">
@@ -1108,7 +1108,7 @@ export default function PYQExplorerView({
           </label>
 
           <label className="block space-y-1 min-w-0">
-            <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
               2. Stage &amp; Year
             </span>
             <div className="relative">
@@ -1129,7 +1129,7 @@ export default function PYQExplorerView({
 
           {includesTradeStage && tradeOptions.length > 0 && (
             <label className="col-span-2 block space-y-1 min-w-0">
-              <span className="block text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#60A5FA] px-0.5">
+              <span className="block text-[10px] font-bold uppercase tracking-wider text-[#1D6FB8] dark:text-[#60A5FA] px-0.5">
                 ITI Trade (Separate)
               </span>
               <div className="relative">
@@ -1150,7 +1150,7 @@ export default function PYQExplorerView({
           )}
 
           <label className="col-span-2 block space-y-1 min-w-0">
-            <span className="block text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] px-0.5">
               3. Subject
             </span>
             <div className="relative">
@@ -1172,7 +1172,7 @@ export default function PYQExplorerView({
 
         {/* Desktop lg+: Row 1 EXAM (single exam only, no mixed All Exams) */}
         <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
             1. EXAM
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1204,7 +1204,7 @@ export default function PYQExplorerView({
 
         {/* Desktop lg+: Row 2 YEAR & STAGE (single stage/year only — never mixes CBT-1/CBT-2/Trades/Years) */}
         <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
             2. YEAR &amp; STAGE
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1231,7 +1231,7 @@ export default function PYQExplorerView({
         {/* Desktop lg+: Dynamic ITI Trade Row (single trade only for ALP CBT-2 Part B) */}
         {includesTradeStage && (
           <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
               ITI TRADE
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1255,7 +1255,7 @@ export default function PYQExplorerView({
 
         {/* Desktop lg+: Row 3 SUBJECT */}
         <div className="hidden lg:flex sm:items-center gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-          <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] w-28 shrink-0">
             3. SUBJECT
           </span>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -1377,7 +1377,7 @@ export default function PYQExplorerView({
           </div>
           {lockedTests.length > 0 && (
             <div className="flex items-center gap-2">
-              <span className="text-[#EA580C] dark:text-[#FF8A3D] flex items-center gap-1 font-bold">
+              <span className="text-[#C24E0A] dark:text-[#FF8A3D] flex items-center gap-1 font-bold">
                 <Lock className="w-3.5 h-3.5" />
                 {lockedTests.length} more {lockedTests.length === 1 ? 'shift' : 'shifts'} locked
               </span>
@@ -1456,7 +1456,7 @@ export default function PYQExplorerView({
                       <span className="px-2.5 py-0.5 rounded-full bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-semibold">
                         {q._subject}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D] font-bold">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D] font-bold">
                         {q._chapter}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA] font-semibold">
@@ -1479,8 +1479,8 @@ export default function PYQExplorerView({
                         title={isStarred ? 'Remove Bookmark' : 'Star for Revision'}
                         className={`p-1.5 rounded-lg border cursor-pointer transition-colors ${
                           isStarred
-                            ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border-[#EA580C] text-[#EA580C]'
-                            : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#EA580C]'
+                            ? 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border-[#EA580C] text-[#C24E0A]'
+                            : 'bg-[#F4F7FA] dark:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#C24E0A]'
                         }`}
                       >
                         <Star className={`w-3.5 h-3.5 ${isStarred ? 'fill-[#EA580C]' : ''}`} />
@@ -1588,7 +1588,7 @@ export default function PYQExplorerView({
                                 : String(q.question || ''),
                           })
                         }
-                        className="text-[#5B6570] dark:text-[#94A3B8] hover:text-[#EA580C] flex items-center gap-1 cursor-pointer transition-colors"
+                        className="text-[#5B6570] dark:text-[#94A3B8] hover:text-[#C24E0A] flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Flag className="w-3 h-3" />
                         <span>Report Issue</span>
@@ -1645,7 +1645,7 @@ export default function PYQExplorerView({
                   <span>Previous</span>
                 </button>
                 <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">
-                  Page <b className="text-[#EA580C]">{page}</b> of {totalPages} ({filteredQuestions.length} PYQs)
+                  Page <b className="text-[#C24E0A]">{page}</b> of {totalPages} ({filteredQuestions.length} PYQs)
                 </span>
                 <button
                   type="button"
@@ -1689,7 +1689,7 @@ export default function PYQExplorerView({
                 <button
                   type="button"
                   onClick={() => handleLaunchTopicQuiz()}
-                  className="py-2 px-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
+                  className="py-2 px-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-bold cursor-pointer transition-colors"
                 >
                   Start Timed CBT
                 </button>
@@ -1704,7 +1704,7 @@ export default function PYQExplorerView({
             </div>
 
             <div className="rp-keep-dark rounded-2xl bg-[#181B22] border border-white/10 p-5 text-white space-y-3">
-              <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase">
+              <span className="inline-flex items-center px-2 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold uppercase">
                 EXAM DAY SIMULATOR
               </span>
               <h3 className="text-base font-extrabold text-white leading-snug">
@@ -1717,7 +1717,7 @@ export default function PYQExplorerView({
                 <button
                   type="button"
                   onClick={() => goRoute(selectedExamKey && selectedExamKey !== 'all' ? `mock-tests?exam=${selectedExamKey}` : 'mock-tests')}
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-bold flex items-center justify-between cursor-pointer transition-colors"
                 >
                   <span>{activeBoard === 'ssc' ? `${activeExam.shortLabel} CBT Mock Tests` : '8,300+ CBT Mock Tests'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1746,10 +1746,10 @@ export default function PYQExplorerView({
             className="lg:hidden fixed right-0 top-[32%] -translate-y-1/2 z-40 w-10 min-h-[104px] py-3 px-1 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all"
           >
             <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
-            <span className="text-[11px] font-black tracking-[0.16em] [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
+            <span className="text-[11px] font-bold tracking-[0.16em] [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
               Q-GRID
             </span>
-            <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-black tabular-nums leading-none">
+            <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold tabular-nums leading-none">
               {pagedQuestions.length}
             </span>
           </button>
@@ -1781,7 +1781,7 @@ export default function PYQExplorerView({
                       setMobileNavOpen(false);
                       handleLaunchTopicQuiz();
                     }}
-                    className="w-full py-2.5 rounded-xl bg-[#EA580C] text-white rp-keep-white text-xs font-black cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[#EA580C] text-white rp-keep-white text-xs font-bold cursor-pointer"
                   >
                     Start Timed CBT →
                   </button>

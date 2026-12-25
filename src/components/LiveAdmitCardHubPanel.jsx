@@ -76,7 +76,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('official_notice_link_click', { source: 'ntpc_city_slip', cen: '06/2026' })}
-            className="px-4 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs inline-flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs inline-flex items-center gap-1.5"
           >
             <span>Check Exam City on Official RRB Website</span>
             <ExternalLink className="w-4 h-4" />
@@ -133,7 +133,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
           <button
             type="button"
             onClick={() => onSwitchTool?.('answer-key')}
-            className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             <FileCheck2 className="w-4 h-4" />
             <span>Open Answer Key Checker →</span>
@@ -162,11 +162,11 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
             {filteredNotices.slice(0, 20).map((n) => (
               <div
                 key={n.uid}
-                className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 hover:border-sky-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-black">
-                    <span className="px-2 py-0.5 rounded bg-teal-500/15 text-teal-300 border border-teal-500/30">
+                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">
                       {n.source}
                     </span>
                     {n.cen && (
@@ -188,7 +188,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackEvent('official_notice_link_click', { source: n.source, cen: n.cen || 'na' })}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs inline-flex items-center gap-1.5 shrink-0"
+                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sky-300 font-bold text-xs inline-flex items-center gap-1.5 shrink-0"
                   >
                     <span>Open Official Link</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -209,10 +209,10 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-              <Globe className="w-5 h-5 text-teal-400" />
+              <Globe className="w-5 h-5 text-sky-400" />
               <span>All 21 Official RRB Regional Websites Directory</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">Avoid fake websites — use only the official .gov.in / .nic.in portals, or open the <a href="/rrb" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb'); }} className="text-teal-300 font-bold hover:underline">Zone Cutoff and Notices Hub</a>:</p>
+            <p className="text-xs text-slate-400 mt-0.5">Avoid fake websites — use only the official .gov.in / .nic.in portals, or open the <a href="/rrb" onClick={(e) => { e.preventDefault(); onNavigateRoute?.('rrb'); }} className="text-sky-300 font-bold hover:underline">Zone Cutoff and Notices Hub</a>:</p>
           </div>
           <div className="relative w-full sm:w-64">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
@@ -221,7 +221,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
               value={zoneQuery}
               onChange={(e) => setZoneQuery(e.target.value)}
               placeholder="Search RRB Ahmedabad, Patna..."
-              className="w-full rounded-xl bg-slate-950 border border-slate-700 pl-8 pr-3 py-2 text-xs text-white focus:border-teal-400 focus:outline-none"
+              className="w-full rounded-xl bg-slate-950 border border-slate-700 pl-8 pr-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"
             />
           </div>
         </div>
@@ -232,7 +232,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
             return (
               <div
                 key={z.code}
-                className="p-3.5 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-teal-500/40 flex flex-col justify-between gap-2 text-xs transition-all"
+                className="p-3.5 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-slate-800 hover:border-sky-500/40 flex flex-col justify-between gap-2 text-xs transition-all"
               >
                 <a
                   href={z.url}
@@ -243,7 +243,7 @@ export default function LiveAdmitCardHubPanel({ onSwitchTool, onNavigateRoute, o
                 >
                   <div className="min-w-0">
                     <div className="font-bold text-white">{z.name}</div>
-                    <div className="text-[11px] font-mono text-teal-400 truncate">{z.url}</div>
+                    <div className="text-[11px] font-mono text-sky-400 truncate">{z.url}</div>
                   </div>
                   <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </a>

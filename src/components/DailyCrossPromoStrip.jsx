@@ -32,7 +32,7 @@ export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock
         className="text-left rounded-2xl bg-gradient-to-br from-[#FFF7EF] to-white dark:from-[#211813] dark:to-[#141822] border-2 border-[#EA580C]/55 hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
       >
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-black uppercase tracking-wider rp-keep-white">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-bold uppercase tracking-wider rp-keep-white">
             <span aria-hidden="true">🔥</span> {hi ? 'हॉट कॉन्टेस्ट' : 'HOT CONTEST'}
           </span>
           <div className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
@@ -53,7 +53,7 @@ export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock
         className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
       >
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-[10px] font-black uppercase tracking-wider text-[#EA580C] dark:text-[#FB923C]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/60 text-[10px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
             {hi ? '🎯 फ्री शिफ्ट-1 · फुल टेस्ट सीरीज़' : '🎯 FREE SHIFT-1 · FULL TEST SERIES'}
           </span>
           <div className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
@@ -65,7 +65,7 @@ export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock
               : 'Bilingual full & sectional tests on exact TCS CBT pattern for RRB ALP, NTPC & Group D.'}
           </p>
         </div>
-        <Layers className="w-6 h-6 text-[#EA580C] shrink-0" aria-hidden="true" />
+        <Layers className="w-6 h-6 text-[#C24E0A] shrink-0" aria-hidden="true" />
       </button>
 
       <button
@@ -74,7 +74,7 @@ export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock
         className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#16A34A] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
       >
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/60 text-[10px] font-black uppercase tracking-wider text-[#0369A1] dark:text-[#38BDF8]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/60 text-[10px] font-bold uppercase tracking-wider text-[#0369A1] dark:text-[#38BDF8]">
             {hi ? '⚡ ट्रेंडिंग · तुरंत रैंक टूल' : '⚡ TRENDING · INSTANT URL PARSER'}
           </span>
           <div className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">

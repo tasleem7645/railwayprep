@@ -18,7 +18,7 @@ export default function PassTypeBadge({ profile = null, passType = null, short =
   const Icon = ICONS[type.key] || Sparkles;
   return (
     <span
-      className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wide ${type.badgeClass} ${className}`}
+      className={`inline-flex max-w-full shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${type.badgeClass} ${className}`}
       title={`${type.label} · ${type.tierLabel}${type.vip ? ' — VIP treatment, rank by score only' : ''}`}
       aria-label={`Pass type: ${type.label}, ${type.tierLabel}`}
     >

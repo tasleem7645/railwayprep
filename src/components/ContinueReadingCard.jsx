@@ -25,7 +25,7 @@ export default function ContinueReadingCard({ onContinue }) {
       className="relative rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5"
     >
       <div className="flex items-center gap-2 pr-8">
-        <p className="text-[11px] font-black uppercase tracking-[0.12em] text-[#EA580C]">Continue Reading</p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#C24E0A]">Continue Reading</p>
         {hubLabel ? (
           <span className="shrink-0 rounded-full bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA] text-[11px] font-bold px-2 py-0.5">
             {hubLabel}

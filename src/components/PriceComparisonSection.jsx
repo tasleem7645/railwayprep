@@ -53,7 +53,7 @@ export default function PassProValueSection({
       <div className="p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 max-w-2xl">
-            <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]">
               RailwayPrep Pass Pro Value Summary
             </p>
             <h2
@@ -74,7 +74,7 @@ export default function PassProValueSection({
               No auto-debit
             </span>
             <span className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-1 text-xs font-bold text-[#111827] dark:text-[#E2E8F0]">
-              <PlayCircle className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" />
+              <PlayCircle className="h-3.5 w-3.5 text-[#C24E0A]" aria-hidden="true" />
               Free mock with signup
             </span>
           </div>
@@ -85,7 +85,7 @@ export default function PassProValueSection({
           <div className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">Free Plan</h3>
-              <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10px] font-black uppercase text-[#15803D] dark:text-[#4ADE80]">
+              <span className="rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#15803D] dark:text-[#4ADE80]">
                 Ad-Supported
               </span>
             </div>
@@ -108,7 +108,7 @@ export default function PassProValueSection({
 
           {/* Pass Pro */}
           <div className="relative rounded-2xl border-2 border-[#EA580C] bg-orange-50/40 dark:bg-orange-950/15 p-4 sm:p-5">
-            <span className="absolute -top-2.5 left-4 rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
+            <span className="absolute -top-2.5 left-4 rounded-full bg-[#EA580C] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
               1 Yr + 6M Free · 100% Ad-Free
             </span>
             <h3 className="mt-1 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">Pass Pro (18 Months)</h3>
@@ -152,14 +152,14 @@ export default function PassProValueSection({
             onClick={handle('start_free_mock', onStartFreeMock)}
             className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] px-5 py-2.5 text-sm font-bold text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer transition-colors"
           >
-            <PlayCircle className="h-4 w-4 text-[#EA580C]" aria-hidden="true" />
+            <PlayCircle className="h-4 w-4 text-[#C24E0A]" aria-hidden="true" />
             Start a free mock — free with signup
           </button>
           {onViewPricing && (
             <button
               type="button"
               onClick={handle('view_pricing', onViewPricing)}
-              className="inline-flex min-h-[44px] items-center justify-center px-2 py-2.5 text-sm font-bold text-[#EA580C] hover:underline underline-offset-4 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center justify-center px-2 py-2.5 text-sm font-bold text-[#C24E0A] hover:underline underline-offset-4 cursor-pointer"
             >
               View full pricing
             </button>

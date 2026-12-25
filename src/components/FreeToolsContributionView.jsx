@@ -672,7 +672,7 @@ export default function FreeToolsContributionView({routeKey,onNavigateTab,onOpen
   const title=(TITLES[key]||TITLES['tools/free-railway-tools'])[hi?1:0];
   return <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
     <header className="space-y-2">
-      <p className="text-xs font-black tracking-wider text-[#B34A08]">RAILWAYPREP PRO • {hi?'मुफ़्त टूल • लॉगिन आवश्यक नहीं':'FREE TOOL • NO LOGIN REQUIRED'}</p>
+      <p className="text-xs font-bold tracking-wider text-[#B34A08]">RAILWAYPREP PRO • {hi?'मुफ़्त टूल • लॉगिन आवश्यक नहीं':'FREE TOOL • NO LOGIN REQUIRED'}</p>
       <h1 className="text-3xl sm:text-4xl font-black text-[#102A43]">{title}</h1>
       <p className="text-[#3D4A57] text-sm">{hi?'अंतिम अद्यतन':'Last updated'}: {UPDATED} • Hindi + English • <button className="underline text-[#B34A08] font-bold" onClick={()=>nav(hi?key:`hi/${key}`)}>{hi?'View in English':'हिंदी में देखें'}</button></p>
     </header>

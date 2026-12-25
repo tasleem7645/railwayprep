@@ -293,7 +293,7 @@ export default function CbatPsychoSimulator({
       <div className="rp-tool-a bg-slate-900/70 border border-slate-800 rounded-3xl p-4 sm:p-8 shadow-xl max-w-4xl mx-auto space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-xs font-black uppercase mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-purple-300 text-xs font-bold uppercase mb-2">
               <Brain className="w-3.5 h-3.5 text-purple-400" />
               <span>RDSO ALP Stage-3 CBAT Psychometric Lab • All 5 Batteries</span>
             </div>
@@ -307,7 +307,7 @@ export default function CbatPsychoSimulator({
           <button
             type="button"
             onClick={launchFullExam}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-black text-xs uppercase tracking-wide shadow-lg shadow-purple-950/60 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-bold text-xs uppercase tracking-wide shadow-lg shadow-purple-950/60 flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
             <Play className="w-4 h-4 fill-white" />
             <span>Start Full 5-Battery CBAT</span>
@@ -345,7 +345,7 @@ export default function CbatPsychoSimulator({
   if (stage === 'briefing') {
     return (
       <div className="rp-tool-a bg-slate-900/70 border border-purple-500/35 rounded-3xl p-4 sm:p-8 shadow-xl max-w-2xl mx-auto text-center space-y-5">
-        <div className="inline-flex px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-black">
+        <div className="inline-flex px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold">
           Full CBAT Exam • Battery {batteryIdx + 1} of 5
         </div>
         <h3 className="text-xl sm:text-2xl font-black text-white">{activeBattery.name}</h3>
@@ -368,7 +368,7 @@ export default function CbatPsychoSimulator({
           <button
             type="button"
             onClick={startBriefedBattery}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-teal-500 text-slate-950 font-black text-xs cursor-pointer shadow-lg flex items-center gap-2"
+            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-teal-500 text-slate-950 font-bold text-xs cursor-pointer shadow-lg flex items-center gap-2"
           >
             <Play className="w-4 h-4 fill-slate-950" />
             <span>Begin Battery {batteryIdx + 1} Now</span>
@@ -395,7 +395,7 @@ export default function CbatPsychoSimulator({
           </span>{' '}
           <span className="text-xs text-slate-400">(Min Required: 42.0)</span>
         </div>
-        <div className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-black border ${
+        <div className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold border ${
           qualified
             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
             : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
@@ -415,7 +415,7 @@ export default function CbatPsychoSimulator({
           <button
             type="button"
             onClick={() => setStage('hub')}
-            className="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-black cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold cursor-pointer"
           >
             All 5 Batteries
           </button>
@@ -456,7 +456,7 @@ export default function CbatPsychoSimulator({
                   <span className="font-bold text-white">{b.name}</span>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="text-slate-400 font-mono">{b.rawScore}/{b.totalItems}</span>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                       b.qualified
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35'
                         : 'bg-rose-500/20 text-rose-300 border-rose-500/35'
@@ -517,7 +517,7 @@ export default function CbatPsychoSimulator({
           <button
             type="button"
             onClick={launchFullExam}
-            className="px-5 py-2.5 min-h-[40px] rounded-xl bg-purple-500 hover:bg-purple-400 text-white rp-keep-white text-xs font-black cursor-pointer"
+            className="px-5 py-2.5 min-h-[40px] rounded-xl bg-purple-500 hover:bg-purple-400 text-white rp-keep-white text-xs font-bold cursor-pointer"
           >
             Retake Full CBAT Exam
           </button>
@@ -525,7 +525,7 @@ export default function CbatPsychoSimulator({
             <button
               type="button"
               onClick={() => onStartMock()}
-              className="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-black cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold cursor-pointer"
             >
               CBT-2 Part A Mock →
             </button>
@@ -546,7 +546,7 @@ export default function CbatPsychoSimulator({
           </span>
         </div>
         <div className="flex items-center gap-3">
-          <span className={`px-3 py-1 rounded-xl font-mono text-xs font-black border ${
+          <span className={`px-3 py-1 rounded-xl font-mono text-xs font-bold border ${
             timer <= 8 ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse' : 'bg-slate-950 text-teal-300 border-slate-800'
           }`}>
             <Clock className="w-3.5 h-3.5 inline mr-1" />
@@ -648,7 +648,7 @@ export default function CbatPsychoSimulator({
             <div key={p.id} className="p-4 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col sm:flex-row items-center gap-5">
               <IsometricBrickCluster blocks={p.blocks} highlightLabel={p.askLabel} />
               <div className="flex-1 space-y-3 text-center sm:text-left">
-                <div className="text-xs font-black text-white">
+                <div className="text-xs font-bold text-white">
                   Q.{p.qNo}: Highlighted Brick <span className="px-2 py-0.5 rounded bg-teal-500 text-slate-950">{p.askLabel}</span> how many other bricks does it touch?
                 </div>
                 <div className="flex flex-wrap justify-center sm:justify-start gap-2">
@@ -708,7 +708,7 @@ export default function CbatPsychoSimulator({
                       key={opt}
                       type="button"
                       onClick={() => setDirAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-black border cursor-pointer ${
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
                         dirAnswers[q.id] === opt
                           ? 'bg-teal-500 text-slate-950 border-teal-400'
                           : 'bg-slate-900 text-slate-300 border-slate-700'
@@ -741,7 +741,7 @@ export default function CbatPsychoSimulator({
                   <button
                     type="button"
                     onClick={() => setConcAnswers((p) => ({ ...p, [pair.id]: true }))}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
                       ans === true
                         ? 'bg-emerald-500 text-slate-950 border-emerald-400'
                         : 'bg-slate-900 text-slate-300 border-slate-700'
@@ -752,7 +752,7 @@ export default function CbatPsychoSimulator({
                   <button
                     type="button"
                     onClick={() => setConcAnswers((p) => ({ ...p, [pair.id]: false }))}
-                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-black border cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer ${
                       ans === false
                         ? 'bg-amber-500 text-slate-950 border-amber-400'
                         : 'bg-slate-900 text-slate-300 border-slate-700'
@@ -773,7 +773,7 @@ export default function CbatPsychoSimulator({
           {simPuzzles.map((p, idx) => (
             <div key={p.id} className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 flex flex-col md:flex-row items-center gap-4">
               <div className="p-2.5 rounded-2xl bg-slate-900 border border-teal-500/40 text-center shrink-0">
-                <div className="text-[10px] font-black text-teal-300 uppercase mb-1">Q.{idx + 1} Target</div>
+                <div className="text-[10px] font-bold text-teal-300 uppercase mb-1">Q.{idx + 1} Target</div>
                 <SimilarityGlyphSvg glyph={p.target} size={74} />
               </div>
               <div className="grid grid-cols-5 gap-1.5 sm:gap-2 flex-1 w-full min-w-0">
@@ -789,7 +789,7 @@ export default function CbatPsychoSimulator({
                     }`}
                   >
                     <SimilarityGlyphSvg glyph={opt} size={58} />
-                    <div className="text-[10px] font-black text-slate-300 mt-1">{String.fromCharCode(65 + optIdx)}</div>
+                    <div className="text-[10px] font-bold text-slate-300 mt-1">{String.fromCharCode(65 + optIdx)}</div>
                   </button>
                 ))}
               </div>
@@ -803,7 +803,7 @@ export default function CbatPsychoSimulator({
           <button
             type="button"
             onClick={gradeCurrentBattery}
-            className="w-full sm:w-auto min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-black text-xs cursor-pointer shadow-lg"
+            className="w-full sm:w-auto min-h-[44px] px-4 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-bold text-xs cursor-pointer shadow-lg"
           >
             {isFullExam && batteryIdx < CBAT_BATTERIES.length - 1
               ? `Submit Battery ${batteryIdx + 1} & Next →`

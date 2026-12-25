@@ -197,7 +197,7 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
             <div className="space-y-2.5 max-h-[68dvh] overflow-y-auto">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Cookie className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                  <Cookie className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
                   <h2 className="text-[14px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                     Cookie Preferences
                   </h2>

@@ -1345,7 +1345,7 @@ export default function AnswerKeyCheckerPanel({
               onClick={() => { setActiveService('check'); handleLoadSample(); }}
               className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 hover:brightness-95 transition-all"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#EA580C]" /> Try Sample Shift Demo
+              <Sparkles className="w-3.5 h-3.5 text-[#C24E0A]" /> Try Sample Shift Demo
             </button>
             <button
               type="button"
@@ -1360,7 +1360,7 @@ export default function AnswerKeyCheckerPanel({
 
         {/* Dedicated Exam Calculator Quick Links */}
         <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 pt-3 border-t border-[#DFE3E8] dark:border-[#252B3B] overflow-x-auto no-scrollbar -mx-1 px-1">
-          <span className="text-[10px] font-black uppercase text-[#5B6570] dark:text-slate-400 mr-1 shrink-0">Exam Shortcuts:</span>
+          <span className="text-[10px] font-bold uppercase text-[#5B6570] dark:text-slate-400 mr-1 shrink-0">Exam Shortcuts:</span>
           {QUICK_EXAM_SWITCHER.map((item) => {
             const isCurr = initialRouteKey === item.route || examPreset === item.preset;
             return (
@@ -1382,7 +1382,7 @@ export default function AnswerKeyCheckerPanel({
               >
                 <span>{item.label}</span>
                 {item.badge && (
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white rp-keep-white text-[10px] font-black leading-none">
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white rp-keep-white text-[10px] font-bold leading-none">
                     {item.badge}
                   </span>
                 )}
@@ -1396,7 +1396,7 @@ export default function AnswerKeyCheckerPanel({
           <div className="rounded-2xl bg-[#FFF1F2]/60 dark:bg-rose-950/30 border border-[#F5B8C4] dark:border-rose-800/50 p-4 space-y-3">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFF1F2] dark:bg-rose-950/60 border border-[#F5B8C4] dark:border-rose-800/60 text-[#BE123C] dark:text-rose-300 text-[10px] font-black uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFF1F2] dark:bg-rose-950/60 border border-[#F5B8C4] dark:border-rose-800/60 text-[#BE123C] dark:text-rose-300 text-[10px] font-bold uppercase tracking-wider">
                   <Stethoscope className="w-3 h-3" />
                   <span>CEN 05/2026 • RRB Paramedical Answer Key Out (590 Posts)</span>
                 </div>
@@ -1413,7 +1413,7 @@ export default function AnswerKeyCheckerPanel({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('paramedical_official_login_click', { portal: '33244_103377' })}
-                  className="min-h-[40px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 shadow-md transition-colors"
+                  className="min-h-[40px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white rp-keep-white font-bold text-xs inline-flex items-center gap-1.5 shadow-md transition-colors"
                 >
                   <span>Step 1: Official Digialm Login</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -1421,7 +1421,7 @@ export default function AnswerKeyCheckerPanel({
                 <button
                   type="button"
                   onClick={handleShareTelegramGroup}
-                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1D6FB8] hover:brightness-110 text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#1D6FB8] hover:brightness-110 text-white rp-keep-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Share Telegram {profile?.referral_code ? '(+₹5)' : ''}</span>
@@ -1448,7 +1448,7 @@ export default function AnswerKeyCheckerPanel({
       {!embeddedInPredictor && (activeService === 'friend' || activeService === 'objection') && !result && (
         <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-6 sm:p-8 text-center space-y-4 shadow-xs">
           {activeService === 'friend'
-            ? <Swords className="w-12 h-12 text-[#EA580C] mx-auto" aria-hidden="true" />
+            ? <Swords className="w-12 h-12 text-[#C24E0A] mx-auto" aria-hidden="true" />
             : <Flag className="w-12 h-12 text-[#BE123C] dark:text-rose-400 mx-auto" aria-hidden="true" />}
           <div className="text-base sm:text-lg font-black text-[#102A43] dark:text-[#F8FAFC]">
             {activeService === 'friend' ? 'Check your score first, then challenge a friend' : 'Check your answer key first'}
@@ -1468,9 +1468,9 @@ export default function AnswerKeyCheckerPanel({
       {showCheck && friendBenchmark && (
         <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#EA580C]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Swords className="w-5 h-5 text-[#EA580C] shrink-0" />
+            <Swords className="w-5 h-5 text-[#C24E0A] shrink-0" />
             <div className="text-xs">
-              <div className="font-black text-[#EA580C]">
+              <div className="font-black text-[#C24E0A]">
                 Your friend scored {friendBenchmark.score}
                 {friendBenchmark.maxMarks ? `/${friendBenchmark.maxMarks}` : ''}
                 {friendBenchmark.rank ? ` · Live Rank #${friendBenchmark.rank}` : ''}
@@ -1483,7 +1483,7 @@ export default function AnswerKeyCheckerPanel({
           </div>
           {result && (
             <span
-              className={`px-3 py-1 rounded-xl text-xs font-black ${
+              className={`px-3 py-1 rounded-xl text-xs font-bold ${
                 activeMeritScore >= friendBenchmark.score
                   ? 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 border border-[#A7E8C5] dark:border-emerald-800/60'
                   : 'bg-[#FFF1F2] dark:bg-rose-950/60 text-[#BE123C] dark:text-rose-300 border border-[#F5B8C4] dark:border-rose-800/60'
@@ -1510,7 +1510,7 @@ export default function AnswerKeyCheckerPanel({
           />
 
           {/* 3 Input Modes */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-black">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EEF2F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-bold">
             <button
               type="button"
               onClick={() => {
@@ -1631,7 +1631,7 @@ export default function AnswerKeyCheckerPanel({
                             // Ignore
                           }
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] text-[10px] font-black cursor-pointer shrink-0"
+                        className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] text-[10px] font-bold cursor-pointer shrink-0"
                       >
                         {copiedBookmarklet ? 'Copied ✓' : 'Copy Code'}
                       </button>
@@ -1655,9 +1655,9 @@ export default function AnswerKeyCheckerPanel({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="w-full py-3 rounded-xl bg-[#181B22] hover:bg-[#252936] text-white rp-keep-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full py-3 rounded-xl bg-[#181B22] hover:bg-[#252936] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <Upload className="w-4 h-4 text-[#EA580C]" />
+                <Upload className="w-4 h-4 text-[#C24E0A]" />
                 <span>{fileName ? `Loaded: ${fileName.slice(0, 28)} (Change)` : 'Choose Saved Digialm .HTML File'}</span>
               </button>
               <textarea
@@ -1700,7 +1700,7 @@ export default function AnswerKeyCheckerPanel({
                     max={selectedStage?.maxMarks || activePresetObj.maxMarks}
                     value={manualScoreInput}
                     onChange={(e) => setManualScoreInput(e.target.value)}
-                    className="w-full rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-3 py-2 text-xs font-black text-[#1D6FB8] dark:text-[#38BDF8]"
+                    className="w-full rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-3 py-2 text-xs font-bold text-[#1D6FB8] dark:text-[#38BDF8]"
                   />
                 </div>
               </div>
@@ -1710,8 +1710,8 @@ export default function AnswerKeyCheckerPanel({
           {/* CATEGORY & RRB ZONE SELECTOR (Always neatly accessible) */}
           <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-[11px] font-black uppercase text-[#1D6FB8] dark:text-[#38BDF8] tracking-wider flex items-center gap-1.5">
-                <Trophy className="w-3.5 h-3.5 text-[#EA580C]" />
+              <div className="text-[11px] font-bold uppercase text-[#1D6FB8] dark:text-[#38BDF8] tracking-wider flex items-center gap-1.5">
+                <Trophy className="w-3.5 h-3.5 text-[#C24E0A]" />
                 <span>Category &amp; RRB Zone</span>
               </div>
               <span className="text-[10px] font-bold text-[#5B6570] dark:text-slate-400">
@@ -1725,7 +1725,7 @@ export default function AnswerKeyCheckerPanel({
                   key={c}
                   type="button"
                   onClick={() => setCategory(c)}
-                  className={`py-1.5 rounded-lg text-[11px] font-black border cursor-pointer transition-colors ${
+                  className={`py-1.5 rounded-lg text-[11px] font-bold border cursor-pointer transition-colors ${
                     category === c
                       ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white border-[#181B22] dark:border-[#EA580C]'
                       : 'bg-white dark:bg-[#141822] text-[#3D4A57] dark:text-slate-300 border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/50'
@@ -1803,7 +1803,7 @@ export default function AnswerKeyCheckerPanel({
                       key={mp.id}
                       type="button"
                       onClick={() => handleRuleChange(mp.id, countMarkedReview, countBonus)}
-                      className={`px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
                         markingMode === mp.id ? 'bg-[#EA580C] text-white rp-keep-white' : 'text-[#5B6570] dark:text-slate-400 hover:text-[#102A43] dark:hover:text-white'
                       }`}
                     >
@@ -1942,7 +1942,7 @@ export default function AnswerKeyCheckerPanel({
                           type="button"
                           disabled={busyRecheckId === chk.id}
                           onClick={() => handleRecheckPrevious(chk)}
-                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 text-[11px] font-black text-[#1D6FB8] dark:text-[#38BDF8] shrink-0 cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 text-[11px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] shrink-0 cursor-pointer"
                         >
                           {busyRecheckId === chk.id ? '...' : 'Reopen'}
                         </button>
@@ -1963,7 +1963,7 @@ export default function AnswerKeyCheckerPanel({
                       ['3', 'Paste Left for Instant Rank', 'Get raw marks, shift-wise score adjustment, zone cutoff safety & live AIR.'],
                     ].map(([stepNo, title, desc]) => (
                       <div key={stepNo} className="flex items-start gap-2.5 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-2.5">
-                        <span className="h-6 w-6 rounded-full bg-[#181B22] text-white rp-keep-white text-[11px] font-black flex items-center justify-center shrink-0">
+                        <span className="h-6 w-6 rounded-full bg-[#181B22] text-white rp-keep-white text-[11px] font-bold flex items-center justify-center shrink-0">
                           {stepNo}
                         </span>
                         <div className="min-w-0">
@@ -1980,7 +1980,7 @@ export default function AnswerKeyCheckerPanel({
             {/* Card B: Flagship Charcoal Live Rank & Core Strengths CTA Card */}
             <div className="rounded-2xl bg-[#181B22] border border-[#252B3B] rp-keep-dark p-4 sm:p-5 space-y-3.5 text-white shadow-sm">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-400">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                   <span>Live Rank &amp; TCS Prep Engine</span>
                 </span>
@@ -1998,7 +1998,7 @@ export default function AnswerKeyCheckerPanel({
                 <button
                   type="button"
                   onClick={() => { setActiveService('check'); handleLoadSample(); }}
-                  className="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-black text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 min-h-[40px] px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Try Live Shift Demo</span>
@@ -2028,7 +2028,7 @@ export default function AnswerKeyCheckerPanel({
           { icon: Table2, badge: 'PUBLIC', tint: 'bg-[#EEF5FC] dark:bg-[#1B2230] text-[#1D6FB8] dark:text-[#38BDF8]', title: 'Category Cutoff Table', desc: 'UR, OBC, EWS, SC, ST zone ranges', href: '#category', service: 'category' },
           { icon: Download, badge: 'CSV / PDF', tint: 'bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-400', title: 'Download Reports', desc: 'Free creator exports — no login', href: '#reports', service: 'reports' },
           { icon: History, badge: `${previousChecks.length}`, tint: 'bg-[#EEF5FC] dark:bg-[#1B2230] text-[#1D6FB8] dark:text-[#38BDF8]', title: 'Previous Device Checks', desc: 'Reopen saved sheets in 1 tap', href: '#previous', service: 'previous' },
-          { icon: Swords, badge: '1v1', tint: 'bg-[#FFF3EA] dark:bg-orange-950/60 text-[#EA580C]', title: 'Friend 1v1 Challenge', desc: 'Compare shift score head-to-head', href: '#friend', service: 'friend' },
+          { icon: Swords, badge: '1v1', tint: 'bg-[#FFF3EA] dark:bg-orange-950/60 text-[#C24E0A]', title: 'Friend 1v1 Challenge', desc: 'Compare shift score head-to-head', href: '#friend', service: 'friend' },
           { icon: Flag, badge: 'PROOF', tint: 'bg-[#FFF1F2] dark:bg-rose-950/60 text-[#BE123C] dark:text-rose-400', title: 'Objection Helper', desc: 'Draft official RRB key proof & flags', href: '#objection', service: 'objection' },
         ];
         return (
@@ -2055,11 +2055,11 @@ export default function AnswerKeyCheckerPanel({
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${t.tint}`}>
                       <t.icon className="w-4.5 h-4.5" aria-hidden="true" />
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-black text-[#5B6570] dark:text-slate-400">
+                    <span className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-bold text-[#5B6570] dark:text-slate-400">
                       {t.badge}
                     </span>
                   </span>
-                  <span className="block mt-2.5 text-[13px] sm:text-sm font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC] group-hover:text-[#EA580C] transition-colors">{t.title}</span>
+                  <span className="block mt-2.5 text-[13px] sm:text-sm font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC] group-hover:text-[#C24E0A] transition-colors">{t.title}</span>
                   <span className="block mt-0.5 text-[11px] sm:text-xs leading-snug text-[#5B6570] dark:text-slate-400">{t.desc}</span>
                 </a>
               ))}
@@ -2107,7 +2107,7 @@ export default function AnswerKeyCheckerPanel({
           <div className="rounded-2xl bg-[#181B22] border border-[#252B3B] rp-keep-dark p-4 sm:p-5 text-white shadow-sm space-y-3">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-2 text-[10px] font-black uppercase tracking-wider">
+                <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
                   <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border ${isSampleDemo ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'}`}>
                     <span className={`h-1.5 w-1.5 rounded-full ${isSampleDemo ? 'bg-amber-400' : 'bg-emerald-400'}`} /> {isSampleDemo ? 'Sample Result — Demo Only' : 'Verified Result'}
                   </span>
@@ -2140,7 +2140,7 @@ export default function AnswerKeyCheckerPanel({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Recheck Another Key</span>
@@ -2189,7 +2189,7 @@ export default function AnswerKeyCheckerPanel({
                   return (
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" aria-label="Result summary KPIs">
                       <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5 min-w-0">
-                        <div className="text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-slate-400">
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-slate-400">
                           {result.meritSummary ? 'Part A Raw Marks' : 'Raw Marks'}
                         </div>
                         <div className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums mt-1 truncate">
@@ -2197,15 +2197,15 @@ export default function AnswerKeyCheckerPanel({
                           <span className="text-xs font-semibold text-[#5B6570] dark:text-slate-400"> / {activeMeritMax}</span>
                         </div>
                         <div className="text-[11px] font-semibold text-[#5B6570] dark:text-slate-400 mt-1">
-                          Acc: <strong className="text-[#EA580C]">{result.meritSummary?.accuracy ?? result.accuracy}%</strong>
+                          Acc: <strong className="text-[#C24E0A]">{result.meritSummary?.accuracy ?? result.accuracy}%</strong>
                         </div>
                       </div>
 
                       <div className="rounded-xl bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] p-3.5 min-w-0">
                         <div className="flex items-center justify-between gap-1">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">Normalized</span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">Normalized</span>
                           {Number.isFinite(Number(normBoost)) && (
-                            <span className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#0B0E14] text-[10px] font-black text-[#1D6FB8] dark:text-[#38BDF8]">
+                            <span className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#0B0E14] text-[10px] font-bold text-[#1D6FB8] dark:text-[#38BDF8]">
                               {Number(normBoost) >= 0 ? `+${normBoost}` : normBoost}
                             </span>
                           )}
@@ -2220,7 +2220,7 @@ export default function AnswerKeyCheckerPanel({
                       </div>
 
                       <div className="rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3.5 min-w-0">
-                        <div className="text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-slate-400">Shift Rank</div>
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-slate-400">Shift Rank</div>
                         <div className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums mt-1 truncate">
                           {rankReport?.shiftStats?.overall_rank ? `#${Number(rankReport.shiftStats.overall_rank).toLocaleString('en-IN')}` : rankLoading ? '...' : 'Fresh'}
                         </div>
@@ -2240,14 +2240,14 @@ export default function AnswerKeyCheckerPanel({
                           ? 'bg-[#FFF3EA] dark:bg-amber-950/35 border-[#F0C9A8] dark:border-amber-800/50'
                           : 'bg-[#FFF1F2] dark:bg-rose-950/35 border-[#F5B8C4] dark:border-rose-800/50'
                       }`}>
-                        <div className="text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-slate-400">Zone Cutoff</div>
+                        <div className="text-[10px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-slate-400">Zone Cutoff</div>
                         <div className={`text-lg sm:text-xl font-black leading-tight mt-1.5 ${
                           !zoneCode
                             ? 'text-[#5B6570] dark:text-slate-300'
                             : effEval?.status === 'safe'
                             ? 'text-[#16A34A] dark:text-emerald-400'
                             : effEval?.status === 'borderline'
-                            ? 'text-[#EA580C]'
+                            ? 'text-[#C24E0A]'
                             : 'text-[#BE123C] dark:text-rose-400'
                         }`}>
                           {!zoneCode
@@ -2303,7 +2303,7 @@ export default function AnswerKeyCheckerPanel({
                     <span className="block text-[14px] font-extrabold text-white">Cutoff Predictor — will {activeMeritScore} marks clear your zone cutoff?</span>
                     <span className="block text-[12px] text-slate-300">Estimated range from real student scores, distribution and marks analysis PDF.</span>
                   </span>
-                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#EA580C]" aria-hidden="true" />
+                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
                 </button>
                 )}
 
@@ -2383,7 +2383,7 @@ export default function AnswerKeyCheckerPanel({
                 {/* Score & Normalized Dual Hero */}
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-[11px] font-black uppercase text-[#1D6FB8] tracking-wider">
+                    <div className="text-[11px] font-bold uppercase text-[#1D6FB8] tracking-wider">
                       {result.examTitle}
                       {result.meritSummary && (
                         <span className="ml-2 px-2 py-0.5 rounded bg-[#FFF3EA] text-[#C24E0A] text-[10px]">
@@ -2404,7 +2404,7 @@ export default function AnswerKeyCheckerPanel({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-4 rounded-2xl bg-[#F7F9FB] dark:bg-[#141822] border border-[#A7E8C5] dark:border-[#22C55E]/40 shadow-lg">
-                      <div className="text-[10px] font-black uppercase tracking-wider text-[#1E7A46] dark:text-[#4ADE80]">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#1E7A46] dark:text-[#4ADE80]">
                         Raw Marks
                       </div>
                       <div className="text-3xl sm:text-4xl font-black text-[#102A43] dark:text-[#F8FAFC] mt-1 tabular-nums">
@@ -2421,10 +2421,10 @@ export default function AnswerKeyCheckerPanel({
                       return (
                         <div className="p-4 rounded-2xl bg-[#F7F9FB] dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#38BDF8]/40 shadow-lg">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">
                               Normalization Mark
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] dark:bg-[#38BDF8]/15 border border-[#BFD9F2] dark:border-[#38BDF8]/35 text-[10px] font-black text-[#1D6FB8] dark:text-[#7DD3FC]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] dark:bg-[#38BDF8]/15 border border-[#BFD9F2] dark:border-[#38BDF8]/35 text-[10px] font-bold text-[#1D6FB8] dark:text-[#7DD3FC]">
                               {normObj.boost >= 0 ? `+${normObj.boost}` : normObj.boost} Shift Diff
                             </span>
                           </div>
@@ -2530,7 +2530,7 @@ export default function AnswerKeyCheckerPanel({
                 {rankReport && (
                   <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#38BDF8]/35 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-black uppercase text-[#1D6FB8] dark:text-[#38BDF8] flex items-center gap-1.5">
+                      <span className="text-[11px] font-bold uppercase text-[#1D6FB8] dark:text-[#38BDF8] flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5" />
                         <span>Your rank — zone rank is selection-relevant, All India is comparison only</span>
                       </span>
@@ -2595,7 +2595,7 @@ export default function AnswerKeyCheckerPanel({
                           .map((sec) => (
                             <div key={sec.title} className="space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2 pb-1 border-b border-[#DFE3E8]">
-                                <span className="text-xs font-black text-[#102A43] flex items-center gap-1.5">
+                                <span className="text-xs font-bold text-[#102A43] flex items-center gap-1.5">
                                   {sec.isNormSection ? (
                                     <TrendingUp className="w-3.5 h-3.5 text-[#1D6FB8]" />
                                   ) : (
@@ -2635,7 +2635,7 @@ export default function AnswerKeyCheckerPanel({
                                             {card.label}
                                           </span>
                                           {card.rankJump > 0 && (
-                                            <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#1E7A46] text-[10px] font-black">
+                                            <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#1E7A46] text-[10px] font-bold">
                                               ↑ +{card.rankJump.toLocaleString('en-IN')}
                                             </span>
                                           )}
@@ -2645,7 +2645,7 @@ export default function AnswerKeyCheckerPanel({
                                             Out of <strong className="text-[#243444]">{Number(card.outOf || 0).toLocaleString('en-IN')}</strong>
                                           </span>
                                           {card.topPctLabel && (
-                                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#ECFDF5] border border-[#A7E8C5] text-[10px] font-black text-[#1E7A46]">
+                                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#ECFDF5] border border-[#A7E8C5] text-[10px] font-bold text-[#1E7A46]">
                                               <ArrowUpRight className="w-2.5 h-2.5" />
                                               {card.topPctLabel}
                                             </span>
@@ -2698,7 +2698,7 @@ export default function AnswerKeyCheckerPanel({
                         <div className="text-[10px] text-[#5B6570]">
                           RRB {rankReport.cutoffBenchmark.zone.name} — your zone ({category}{reservation !== 'none' ? ` + ${reservation.toUpperCase()}` : ''}) expected cutoff estimate: <strong className="text-[#102A43]">{rankReport.threshold}</strong>
                         </div>
-                        <div className="text-xs font-black mt-0.5 flex items-center gap-1">
+                        <div className="text-xs font-bold mt-0.5 flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 text-[#1D6FB8] shrink-0" />
                           {(() => {
                             const effEval = liveNormCutoffEval || rankReport.normCutoffEval;
@@ -2729,7 +2729,7 @@ export default function AnswerKeyCheckerPanel({
                       <button
                         type="button"
                         onClick={() => setShowAllZones((v) => !v)}
-                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-black text-[#1D6FB8] inline-flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-bold text-[#1D6FB8] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <MapPin className="w-3.5 h-3.5" />
                         <span>Other zones (reference only)</span>
@@ -2794,7 +2794,7 @@ export default function AnswerKeyCheckerPanel({
                     {!user && onOpenAuth && (
                       <div className="mt-2 p-3.5 rounded-xl bg-[#FFF3EA] border border-[#F0C9A8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-0.5">
-                          <div className="text-[11px] font-black text-[#102A43]">
+                          <div className="text-[11px] font-bold text-[#102A43]">
                             Track Live Rank Updates &amp; Save {result.examTitle} Report FREE
                           </div>
                           <div className="text-[10.5px] text-[#3D4A57] leading-relaxed">
@@ -2851,7 +2851,7 @@ export default function AnswerKeyCheckerPanel({
                                 <span>{sec.name}</span>
                                 {isQualifyingTrade && (
                                   <span
-                                    className={`ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-black ${
+                                    className={`ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${
                                       secPct >= 35
                                         ? 'bg-[#ECFDF5] text-[#1E7A46] border border-[#A7E8C5]'
                                         : 'bg-[#FFF1F2] text-[#BE123C] border border-[#F5B8C4]'
@@ -2874,7 +2874,7 @@ export default function AnswerKeyCheckerPanel({
                           );
                         })}
                         <tr className="bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#F8FAFC] font-black">
-                          <td className="px-3 py-2.5 text-[#EA580C]">Total Overall</td>
+                          <td className="px-3 py-2.5 text-[#C24E0A]">Total Overall</td>
                           <td className="px-2 py-2.5 text-center">{result.totalQuestions}</td>
                           <td className="px-2 py-2.5 text-center text-[#1E7A46]">
                             {result.correct}
@@ -2894,7 +2894,7 @@ export default function AnswerKeyCheckerPanel({
                 {Array.isArray(result.subjectBreakdown) && result.subjectBreakdown.length > 1 && (
                   <div className="rounded-2xl border border-[#BFD9F2] bg-[#EEF5FC] overflow-x-auto max-w-full">
                     <div className="px-3.5 py-2.5 border-b border-[#BFD9F2] flex flex-wrap items-center justify-between gap-2 bg-white">
-                      <span className="text-xs font-black text-[#1D6FB8] flex items-center gap-1.5">
+                      <span className="text-xs font-bold text-[#1D6FB8] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Subject-wise score</span>
                       </span>
@@ -2941,7 +2941,7 @@ export default function AnswerKeyCheckerPanel({
                       type="button"
                       disabled={downloadingPng}
                       onClick={() => handleDownloadScorecardPng(false)}
-                      className="py-3 px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                      className="py-3 px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-colors"
                     >
                       <Download className="w-4 h-4 shrink-0" />
                       <span>{downloadingPng ? 'Rendering...' : 'Download HD Scorecard PNG'}</span>
@@ -2953,7 +2953,7 @@ export default function AnswerKeyCheckerPanel({
                         const { exportAnswerKeyCleanPdf } = await import('../utils/answerKeyPdfExport');
                         exportAnswerKeyCleanPdf({ result, rankReport, category });
                       }}
-                      className="py-3 px-3.5 rounded-xl bg-white dark:bg-[#0B0E14] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="py-3 px-3.5 rounded-xl bg-white dark:bg-[#0B0E14] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <FileText className="w-4 h-4 shrink-0" />
                       <span>Save Clean A4 PDF</span>
@@ -2961,7 +2961,7 @@ export default function AnswerKeyCheckerPanel({
                     <button
                       type="button"
                       onClick={handleShareWhatsApp}
-                      className="py-3 px-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      className="py-3 px-3.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                     >
                       <Share2 className="w-4 h-4 shrink-0" />
                       <span>Share Rank on WhatsApp</span>
@@ -2971,7 +2971,7 @@ export default function AnswerKeyCheckerPanel({
                   {/* Option 2/4 Charcoal Score Booster Card (.rp-keep-dark) */}
                   <div className="rounded-2xl bg-[#181B22] border border-[#252B3B] rp-keep-dark p-4 sm:p-5 text-white space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#FB923C]">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#FB923C]">
                         <Zap className="w-3.5 h-3.5" />
                         <span>Instant Score Recovery Plan</span>
                       </span>
@@ -2990,7 +2990,7 @@ export default function AnswerKeyCheckerPanel({
                         <button
                           type="button"
                           onClick={handleLaunchOwnWrongCbt}
-                          className="min-h-[44px] py-2.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                          className="min-h-[44px] py-2.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors"
                         >
                           <Play className="w-4 h-4 fill-white shrink-0" />
                           <span>
@@ -3004,7 +3004,7 @@ export default function AnswerKeyCheckerPanel({
                         type="button"
                         disabled={launchingDrill}
                         onClick={handleLaunchWeakDrill}
-                        className={`min-h-[44px] py-2.5 px-4 rounded-xl bg-[#252936] hover:bg-[#313748] border border-white/10 text-slate-100 font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors ${
+                        className={`min-h-[44px] py-2.5 px-4 rounded-xl bg-[#252936] hover:bg-[#313748] border border-white/10 text-slate-100 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors ${
                           result.format === 'manual_score' || (!result.wrong && !result.unattempted) || !onStartCustomQuiz
                             ? 'sm:col-span-2'
                             : ''
@@ -3153,7 +3153,7 @@ export default function AnswerKeyCheckerPanel({
                       type="button"
                       disabled={downloadingPng}
                       onClick={() => handleDownloadScorecardPng(false)}
-                      className="flex-1 py-3 px-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                      className="flex-1 py-3 px-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-60 text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                     >
                       <Download className="w-4 h-4 shrink-0" />
                       <span>{downloadingPng ? 'Rendering...' : 'HD Scorecard PNG'}</span>
@@ -3178,7 +3178,7 @@ export default function AnswerKeyCheckerPanel({
                       const { exportAnswerKeyCleanPdf } = await import('../utils/answerKeyPdfExport');
                       exportAnswerKeyCleanPdf({ result, rankReport, category });
                     }}
-                    className="py-3 px-3 rounded-xl bg-white dark:bg-[#0B0E14] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="py-3 px-3 rounded-xl bg-white dark:bg-[#0B0E14] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[#1D6FB8] dark:text-[#38BDF8] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
                     <span>Save Clean A4 PDF</span>
@@ -3188,7 +3188,7 @@ export default function AnswerKeyCheckerPanel({
                     <button
                       type="button"
                       onClick={handleShareWhatsApp}
-                      className="flex-1 py-3 px-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex-1 py-3 px-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Share2 className="w-4 h-4 shrink-0" />
                       <span>Share Rank</span>
@@ -3229,16 +3229,16 @@ export default function AnswerKeyCheckerPanel({
                     <button
                       type="button"
                       onClick={() => setPngTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-black text-[#243444] dark:text-slate-200 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-bold text-[#243444] dark:text-slate-200 cursor-pointer"
                     >
                       {pngTheme === 'dark' ? (
                         <>
-                          <Moon className="w-3 h-3 text-[#EA580C]" />
+                          <Moon className="w-3 h-3 text-[#C24E0A]" />
                           <span>Dark Card</span>
                         </>
                       ) : (
                         <>
-                          <Sun className="w-3 h-3 text-[#EA580C]" />
+                          <Sun className="w-3 h-3 text-[#C24E0A]" />
                           <span>Light Print</span>
                         </>
                       )}
@@ -3247,7 +3247,7 @@ export default function AnswerKeyCheckerPanel({
                   <button
                     type="button"
                     onClick={() => handleDownloadScorecardPng(true)}
-                    className="text-[11px] font-black text-[#C24E0A] dark:text-[#FB923C] underline underline-offset-2 cursor-pointer"
+                    className="text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C] underline underline-offset-2 cursor-pointer"
                   >
                     {pngPreviewAsset ? 'Refresh PNG Preview' : 'Preview PNG Card →'}
                   </button>
@@ -3256,14 +3256,14 @@ export default function AnswerKeyCheckerPanel({
                 {pngPreviewAsset?.dataUrl && (
                   <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3 sm:p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-black text-[#C24E0A] dark:text-[#FB923C]">
+                      <span className="text-xs font-bold text-[#C24E0A] dark:text-[#FB923C]">
                         HD Scorecard Preview (4:5 Status &amp; Telegram Ready)
                       </span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={handleNativeSharePng}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Share2 className="w-3.5 h-3.5" />
                           <span>Share PNG</span>
@@ -3271,7 +3271,7 @@ export default function AnswerKeyCheckerPanel({
                         <button
                           type="button"
                           onClick={() => handleDownloadScorecardPng(false)}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-black inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download</span>
@@ -3327,7 +3327,7 @@ export default function AnswerKeyCheckerPanel({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-                      <TrendingUp className="w-4 h-4 text-[#EA580C]" />
+                      <TrendingUp className="w-4 h-4 text-[#C24E0A]" />
                       <span>Digialm Response Sheet Question Inspector</span>
                     </h3>
                     <p className="text-[11px] text-[#5B6570] dark:text-slate-400">
@@ -3347,7 +3347,7 @@ export default function AnswerKeyCheckerPanel({
                         setMistakeSaveFeedback(res);
                         trackEvent('answer_key_import_mistakes', { added: res.added });
                       }}
-                      className="px-3.5 py-2 rounded-xl bg-[#FFF1F2] dark:bg-rose-950/50 hover:brightness-95 border border-[#F5B8C4] dark:border-rose-800/60 text-[#BE123C] dark:text-rose-300 text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                      className="px-3.5 py-2 rounded-xl bg-[#FFF1F2] dark:bg-rose-950/50 hover:brightness-95 border border-[#F5B8C4] dark:border-rose-800/60 text-[#BE123C] dark:text-rose-300 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                     >
                       <Bookmark className="w-3.5 h-3.5" />
                       <span>Save {result.wrong} wrong questions to Mistake Diary</span>
@@ -3406,7 +3406,7 @@ export default function AnswerKeyCheckerPanel({
                 {Object.keys(objectionData.counts || {}).length > 0 && (
                   <div className="p-3 rounded-xl bg-[#FFF1F2] dark:bg-rose-950/40 border border-[#F5B8C4] dark:border-rose-800/50 flex flex-wrap items-center gap-2 text-[11px]">
                     <span className="font-black text-[#BE123C] dark:text-rose-300 inline-flex items-center gap-1">
-                      <Flame className="w-3.5 h-3.5 text-[#EA580C]" />
+                      <Flame className="w-3.5 h-3.5 text-[#C24E0A]" />
                       Crowd Flagged Wrong Key QIDs:
                     </span>
                     {Object.entries(objectionData.counts)
@@ -3420,7 +3420,7 @@ export default function AnswerKeyCheckerPanel({
                             setQFilter('all');
                             setQSearch(qid);
                           }}
-                          className="px-2 py-0.5 rounded-lg bg-white dark:bg-[#141822] border border-[#F5B8C4] dark:border-rose-800/60 text-[#EA580C] font-mono font-bold cursor-pointer"
+                          className="px-2 py-0.5 rounded-lg bg-white dark:bg-[#141822] border border-[#F5B8C4] dark:border-rose-800/60 text-[#C24E0A] font-mono font-bold cursor-pointer"
                         >
                           {qid} ({cnt})
                         </button>
@@ -3449,22 +3449,22 @@ export default function AnswerKeyCheckerPanel({
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div className="min-w-0 space-y-1">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="px-2 py-0.5 rounded bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-black text-[#102A43] dark:text-[#F8FAFC]">
+                                <span className="px-2 py-0.5 rounded bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-bold text-[#102A43] dark:text-[#F8FAFC]">
                                   Q.{q.qNo}
                                 </span>
                                 <span className="text-[10px] font-bold text-[#1D6FB8] dark:text-[#38BDF8]">{q.section}</span>
                                 {q.status === 'wrong' && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#FFF1F2] dark:bg-rose-950/60 text-[#BE123C] dark:text-rose-300 text-[10px] font-black">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#FFF1F2] dark:bg-rose-950/60 text-[#BE123C] dark:text-rose-300 text-[10px] font-bold">
                                     Chosen {OPTION_LABELS[q.chosenOption] || q.chosenOption} → Right {OPTION_LABELS[q.correctOption] || q.correctOption}
                                   </span>
                                 )}
                                 {q.status === 'correct' && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-black">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-bold">
                                     ✓ Correct ({OPTION_LABELS[q.chosenOption] || q.chosenOption})
                                   </span>
                                 )}
                                 {q.status === 'bonus' && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#FFF3EA] dark:bg-amber-950/60 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-black">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#FFF3EA] dark:bg-amber-950/60 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-bold">
                                     ★ Bonus / Dropped (+1)
                                   </span>
                                 )}
@@ -3508,7 +3508,7 @@ export default function AnswerKeyCheckerPanel({
                                 }`}
                                 title="Report/Flag Official Key Error in Crowd Consensus"
                               >
-                                <Flame className="w-3 h-3 text-[#EA580C]" />
+                                <Flame className="w-3 h-3 text-[#C24E0A]" />
                                 <span>
                                   Flag ({objectionData.counts?.[String(q.id)] || 0})
                                 </span>
@@ -3598,7 +3598,7 @@ export default function AnswerKeyCheckerPanel({
                           {showObjDraft && (
                             <div className="p-3 rounded-xl bg-[#FFF3EA] dark:bg-[#1B2230] border border-[#F0C9A8] dark:border-[#EA580C]/40 space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="text-[11px] font-black text-[#C24E0A] dark:text-[#FB923C]">
+                                <span className="text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C]">
                                   Official RRB Objection Representation Draft (QID {q.id})
                                 </span>
                                 <div className="flex items-center gap-2">
@@ -3624,7 +3624,7 @@ export default function AnswerKeyCheckerPanel({
                                         // Ignore
                                       }
                                     }}
-                                    className="px-2.5 py-1 rounded-lg bg-[#EA580C] text-white rp-keep-white text-[10px] font-black inline-flex items-center gap-1 cursor-pointer"
+                                    className="px-2.5 py-1 rounded-lg bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer"
                                   >
                                     {copiedObjDraft === rowKey ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                                     <span>{copiedObjDraft === rowKey ? 'Copied Draft!' : 'Copy Draft'}</span>
@@ -3669,7 +3669,7 @@ export default function AnswerKeyCheckerPanel({
               <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-28">
                 <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 shadow-xs space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h4 className="text-xs font-black uppercase tracking-wider text-[#102A43] dark:text-[#F8FAFC]">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-[#102A43] dark:text-[#F8FAFC]">
                       Question Jump Grid ({result.questions.length})
                     </h4>
                     <span className="text-[10px] font-bold text-[#5B6570] dark:text-slate-400">Tap to jump</span>
@@ -3714,10 +3714,10 @@ export default function AnswerKeyCheckerPanel({
                   className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-30 flex flex-col items-center justify-center gap-1.5 w-11 sm:w-12 min-h-[120px] py-3.5 px-1.5 bg-[#0F172A] hover:bg-[#1E293B] border-2 border-r-0 border-[#EA580C]/85 rp-keep-dark text-white rp-keep-white rounded-l-2xl shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] cursor-pointer transition-all"
                 >
                   <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
-                  <span className="text-[11px] font-black tracking-[0.16em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
+                  <span className="text-[11px] font-bold tracking-[0.16em] uppercase [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">
                     GRID
                   </span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-black tabular-nums leading-none">
+                  <span className="px-1.5 py-0.5 rounded-md bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold tabular-nums leading-none">
                     {result.questions.length}
                   </span>
                 </button>
@@ -3739,12 +3739,12 @@ export default function AnswerKeyCheckerPanel({
                       className="absolute -left-11 top-1/2 -translate-y-1/2 w-11 h-24 bg-[#0F172A] hover:bg-[#1E293B] border-2 border-r-0 border-[#EA580C]/85 rp-keep-dark text-white rp-keep-white rounded-l-2xl flex flex-col items-center justify-center gap-1 shadow-[-6px_6px_20px_rgba(15,23,42,0.32)] cursor-pointer transition-all"
                     >
                       <ChevronRight className="w-5 h-5 text-[#FB923C] shrink-0" />
-                      <span className="text-[10px] font-black tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
+                      <span className="text-[10px] font-bold tracking-[0.15em] uppercase [writing-mode:vertical-rl] rotate-180 text-slate-200 rp-keep-white leading-none">
                         HIDE
                       </span>
                     </button>
                     <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#DFE3E8] dark:border-[#252B3B]">
-                      <span className="text-xs font-black uppercase text-[#102A43] dark:text-[#F8FAFC]">
+                      <span className="text-xs font-bold uppercase text-[#102A43] dark:text-[#F8FAFC]">
                         Jump to Question ({result.questions.length})
                       </span>
                       <button
@@ -3887,7 +3887,7 @@ export default function AnswerKeyCheckerPanel({
             </p>
           </div>
           <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5">
-            <div className="font-black text-[#EA580C]">Subject-wise score</div>
+            <div className="font-black text-[#C24E0A]">Subject-wise score</div>
             <p className="text-[11px] text-[#3D4A57] dark:text-slate-300 leading-relaxed">
               Even when the official sheet shows all questions in one section, we split your score subject-wise so you can see where you lost marks.
             </p>
@@ -3895,7 +3895,7 @@ export default function AnswerKeyCheckerPanel({
         </div>
 
         <div className="pt-2 border-t border-[#DFE3E8] dark:border-[#252B3B] space-y-2.5">
-          <div className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-slate-400">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-slate-400">
             Answer key checkers for each exam
           </div>
           <div className="flex flex-wrap gap-2 text-xs">
@@ -3965,7 +3965,7 @@ export default function AnswerKeyCheckerPanel({
       {!embeddedInPredictor && (
         <div className="rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#252B3B] rp-keep-dark p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] text-[10px] font-bold uppercase tracking-wider">
               1 Yr + 6M Free · ₹350 → Pay ₹49 Only
             </span>
             <h3 className="text-base sm:text-xl font-extrabold text-white">
@@ -3986,7 +3986,7 @@ export default function AnswerKeyCheckerPanel({
             <button
               type="button"
               onClick={() => onOpenPassPro?.('answer_key_strip')}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-black cursor-pointer shadow-xs"
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer shadow-xs"
             >
               Unlock 18M Pass Pro (Pay ₹49) →
             </button>

@@ -56,7 +56,7 @@ function Lever({ label, hint, value, max, gainEach, gainTotal, onChange }) {
           <span className="block text-[11px] font-normal text-[#5B6570]">{hint}</span>
         </span>
         <span className="flex items-center gap-2 shrink-0">
-          <span className="text-[11px] font-black text-[#1E7A46]">
+          <span className="text-[11px] font-bold text-[#1E7A46]">
             {value > 0 ? `+${formatMarks(gainTotal)} marks` : `+${formatMarks(gainEach)} each`}
           </span>
           <span className="inline-flex items-center rounded-lg border border-[#DFE3E8] overflow-hidden">
@@ -69,7 +69,7 @@ function Lever({ label, hint, value, max, gainEach, gainTotal, onChange }) {
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
-            <span className="min-w-8 text-center text-xs font-black text-[#102A43]" aria-live="polite">
+            <span className="min-w-8 text-center text-xs font-bold text-[#102A43]" aria-live="polite">
               {value}
             </span>
             <button
@@ -182,7 +182,7 @@ export default function WhatIfSimulator({
           <button
             type="button"
             onClick={reset}
-            className="px-2.5 py-1.5 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[11px] font-black text-[#1D6FB8] inline-flex items-center gap-1 shrink-0 cursor-pointer hover:brightness-105"
+            className="px-2.5 py-1.5 rounded-lg bg-[#EEF5FC] border border-[#BFD9F2] text-[11px] font-bold text-[#1D6FB8] inline-flex items-center gap-1 shrink-0 cursor-pointer hover:brightness-105"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Reset</span>
@@ -293,7 +293,7 @@ export default function WhatIfSimulator({
       {/* Cutoff verdict */}
       {cutoff && verdict && (
         <div className={`p-3 rounded-2xl border space-y-1 ${verdict.cls}`}>
-          <div className="text-xs font-black flex items-center gap-1.5">
+          <div className="text-xs font-bold flex items-center gap-1.5">
             <Target className="w-3.5 h-3.5 shrink-0" />
             <span>
               {verdict.label}

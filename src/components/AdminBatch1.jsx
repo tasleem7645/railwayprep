@@ -19,7 +19,7 @@ const btnCls = 'min-h-[40px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-
 const ghostCls = 'min-h-[38px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-3.5 py-1.5 text-[13px] font-bold text-[#111827] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50 transition-colors';
 const mainText = 'text-[#111827] dark:text-[#F8FAFC]';
 const subText = 'text-[#475569] dark:text-[#94A3B8]';
-const labelCls = 'text-[11px] font-black uppercase tracking-wider';
+const labelCls = 'text-[11px] font-bold uppercase tracking-wider';
 
 const fmtDate = (v) => (v ? new Date(v).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 const fmtDateTime = (v) => (v ? formatIstDateTime(v) : '—');
@@ -27,7 +27,7 @@ const fmtDateTime = (v) => (v ? formatIstDateTime(v) : '—');
 function Avatar({ name }) {
   const initials = String(name || 'S').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
   return (
-    <span className="w-9 h-9 shrink-0 rounded-full bg-[#EA580C] text-white rp-keep-white text-xs font-black flex items-center justify-center">
+    <span className="w-9 h-9 shrink-0 rounded-full bg-[#EA580C] text-white rp-keep-white text-xs font-bold flex items-center justify-center">
       {initials || 'S'}
     </span>
   );
@@ -96,11 +96,11 @@ function UserRow({ user, meta, onOpen360, children }) {
           <span className={`flex flex-wrap items-center gap-1.5 text-[13px] font-extrabold ${mainText}`}>
             <span className="truncate">{user.full_name || 'Student'}</span>
             {user.is_pass_pro && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#181B22] text-white rp-keep-white px-2 py-0.5 text-[10px] font-black uppercase">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#181B22] text-white rp-keep-white px-2 py-0.5 text-[10px] font-bold uppercase">
                 <Crown className="w-3 h-3 text-[#FDBA74]" />{user.pass_pro_plan || 'PRO'}
               </span>
             )}
-            {uid && <ChevronRight className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />}
+            {uid && <ChevronRight className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" />}
           </span>
           <span className={`block truncate text-[11px] ${subText}`}>{user.email || user.user_email || ''}{user.phone ? ` • ${user.phone}` : ''}</span>
           {meta && <span className={`block text-[11px] font-semibold ${subText}`}>{meta}</span>}
@@ -111,13 +111,13 @@ function UserRow({ user, meta, onOpen360, children }) {
   );
 }
 
-function Section({ icon: Icon, title, count, accent = 'text-[#EA580C]', empty, children }) {
+function Section({ icon: Icon, title, count, accent = 'text-[#C24E0A]', empty, children }) {
   return (
     <section className={cardCls + ' space-y-3'}>
       <h3 className={`flex items-center gap-2 text-sm font-black ${mainText}`}>
         <Icon className={`w-4 h-4 ${accent}`} />
         {title}
-        <span className="rounded-full bg-[#F1F5F9] dark:bg-[#1C2230] px-2 py-0.5 text-[11px] font-black">{count}</span>
+        <span className="rounded-full bg-[#F1F5F9] dark:bg-[#1C2230] px-2 py-0.5 text-[11px] font-bold">{count}</span>
       </h3>
       {count === 0 ? <p className={`text-[13px] ${subText}`}>{empty}</p> : <div className="space-y-2">{children}</div>}
     </section>
@@ -141,10 +141,10 @@ export function Batch1AttentionStrip({ counts, onOpen }) {
   return (
     <section aria-label="Retention and follow-up summary" className={cardCls + ' !py-3.5 space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className={`${labelCls} text-[#EA580C] dark:text-[#FB923C] flex items-center gap-1.5`}>
+        <p className={`${labelCls} text-[#C24E0A] dark:text-[#FB923C] flex items-center gap-1.5`}>
           <CalendarClock className="w-4 h-4" />Expiry, Checkouts &amp; Follow-ups
         </p>
-        <button type="button" onClick={onOpen} className="text-[12px] font-extrabold text-[#EA580C] dark:text-[#FB923C] cursor-pointer hover:underline">
+        <button type="button" onClick={onOpen} className="text-[12px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] cursor-pointer hover:underline">
           Open full lists →
         </button>
       </div>
@@ -521,7 +521,7 @@ function AuditLogView({ onOpen360 }) {
             <div key={r.id} className={cardCls + ' !p-3.5 space-y-1.5'}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <p className={`flex items-center gap-2 text-[13px] font-extrabold ${mainText}`}>
-                  <History className="w-4 h-4 text-[#EA580C] shrink-0" />
+                  <History className="w-4 h-4 text-[#C24E0A] shrink-0" />
                   {ACTION_LABELS[r.action] || r.action}
                 </p>
                 <p className={`text-[11px] font-bold ${subText}`}>{fmtDateTime(r.created_at)}</p>
@@ -530,7 +530,7 @@ function AuditLogView({ onOpen360 }) {
                 <p className={`text-[12px] ${subText}`}>
                   Student:{' '}
                   {targetId ? (
-                    <button type="button" className="font-extrabold text-[#EA580C] dark:text-[#FB923C] cursor-pointer hover:underline" onClick={() => onOpen360?.(targetId, r.target_name || r.target_email || 'User')}>
+                    <button type="button" className="font-extrabold text-[#C24E0A] dark:text-[#FB923C] cursor-pointer hover:underline" onClick={() => onOpen360?.(targetId, r.target_name || r.target_email || 'User')}>
                       {r.target_name || r.target_email}
                     </button>
                   ) : (
@@ -540,7 +540,7 @@ function AuditLogView({ onOpen360 }) {
                 </p>
               )}
               {summary && <p className={`text-[12px] font-semibold ${mainText} break-words`}>{summary}</p>}
-              <button type="button" className="text-[11px] font-extrabold text-[#EA580C] dark:text-[#FB923C] cursor-pointer hover:underline" onClick={() => setExpanded(expanded === r.id ? null : r.id)}>
+              <button type="button" className="text-[11px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] cursor-pointer hover:underline" onClick={() => setExpanded(expanded === r.id ? null : r.id)}>
                 {expanded === r.id ? 'Hide full detail' : 'Show full detail'}
               </button>
               {expanded === r.id && (

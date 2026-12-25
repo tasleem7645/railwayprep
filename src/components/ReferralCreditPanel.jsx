@@ -46,7 +46,7 @@ export default function ReferralCreditPanel({ user, profile, onRefreshProfile })
     <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#FED7AA] dark:border-[#252B3B] space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-black text-[#EA580C] uppercase tracking-wide">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#C24E0A] uppercase tracking-wide">
             <Gift className="w-4 h-4" />
             <span>Referral Credit — Free {config.pass_months}-Month Pass</span>
           </div>
@@ -68,7 +68,7 @@ export default function ReferralCreditPanel({ user, profile, onRefreshProfile })
           {credits === null ? 'Loading credits…' : `${earned.length} credit${earned.length === 1 ? '' : 's'} available`}
         </div>
         <button type="button" onClick={redeem} disabled={busy || earned.length === 0}
-          className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-50 text-white rp-keep-white font-black text-xs cursor-pointer transition-all">
+          className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] disabled:opacity-50 text-white rp-keep-white font-bold text-xs cursor-pointer transition-all">
           {busy ? 'Activating…' : `Redeem ${config.pass_months}-Month Pass — ₹0`}
         </button>
       </div>

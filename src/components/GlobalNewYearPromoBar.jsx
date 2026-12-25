@@ -84,7 +84,7 @@ export default function GlobalNewYearPromoBar({
           }}
           className="flex-1 min-w-0 flex flex-wrap sm:flex-nowrap items-center gap-x-2.5 gap-y-1 cursor-pointer group"
         >
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-black uppercase tracking-wider shrink-0">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
             <Sparkles className="w-3 h-3" aria-hidden="true" />
             <span>NEW YEAR · 1 YR + 6M FREE</span>
           </span>
@@ -122,7 +122,7 @@ export default function GlobalNewYearPromoBar({
           <button
             type="button"
             onClick={handlePrimaryClick}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-black cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-bold cursor-pointer transition-colors"
           >
             <span>{isPaidPro ? 'Refer +₹40' : 'Claim ₹49'}</span>
             <ArrowRight className="w-3 h-3" aria-hidden="true" />

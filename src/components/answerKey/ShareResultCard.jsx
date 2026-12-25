@@ -142,14 +142,14 @@ export default function ShareResultCard({ result, shareUrl = 'https://railwaypre
 
       {/* Styled preview (mirrors the PNG) */}
       <div className="rounded-2xl bg-[#102A43] text-center px-4 py-5 space-y-1">
-        <div className="text-[10px] font-black tracking-widest text-[#F5A25D]">RAILWAYPREP · ANSWER KEY CHECKER</div>
+        <div className="text-[10px] font-bold tracking-widest text-[#F5A25D]">RAILWAYPREP · ANSWER KEY CHECKER</div>
         <div className="text-white rp-keep-white font-black text-base">{d.examTitle || 'RRB Exam'}</div>
         <div className="text-white rp-keep-white font-black text-5xl leading-none pt-1">{fmt(d.score)}</div>
         <div className="text-[#B9C9D8] text-xs font-bold">{d.maxMarks ? `out of ${d.maxMarks} marks` : 'marks'}</div>
         <div className="flex flex-wrap justify-center gap-2 pt-2">
-          {d.normalised != null && <span className="rounded-lg bg-white/10 text-white rp-keep-white text-xs font-black px-2.5 py-1.5">Normalised (est.) {fmt(d.normalised)}</span>}
-          {d.rank ? <span className="rounded-lg bg-white/10 text-white rp-keep-white text-xs font-black px-2.5 py-1.5">Live Rank #{d.rank}{d.rankTotal ? ` / ${d.rankTotal}` : ''}</span> : null}
-          {d.percentile != null && <span className="rounded-lg bg-white/10 text-white rp-keep-white text-xs font-black px-2.5 py-1.5">{fmt(d.percentile)} percentile</span>}
+          {d.normalised != null && <span className="rounded-lg bg-white/10 text-white rp-keep-white text-xs font-bold px-2.5 py-1.5">Normalised (est.) {fmt(d.normalised)}</span>}
+          {d.rank ? <span className="rounded-lg bg-white/10 text-white rp-keep-white text-xs font-bold px-2.5 py-1.5">Live Rank #{d.rank}{d.rankTotal ? ` / ${d.rankTotal}` : ''}</span> : null}
+          {d.percentile != null && <span className="rounded-lg bg-white/10 text-white rp-keep-white text-xs font-bold px-2.5 py-1.5">{fmt(d.percentile)} percentile</span>}
         </div>
         {[d.category, d.zoneName].filter(Boolean).length > 0 && (
           <div className="text-[#E8EEF4] text-xs font-bold pt-1">{[d.category, d.zoneName].filter(Boolean).join(' · ')}</div>

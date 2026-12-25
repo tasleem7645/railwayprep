@@ -66,7 +66,7 @@ export default function AffiliateBooksSection() {
               <div>
                 {/* Book Badge */}
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8]">
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-[#FFF3E8] text-[#B34A08] border border-[#F3C9A8]">
                     {book.badge}
                   </span>
                   <span className="text-[10px] font-bold text-[#102A43] bg-[#EEF3F8] px-1.5 py-0.5 rounded-md border border-[#D6E2EE]">
@@ -116,7 +116,7 @@ export default function AffiliateBooksSection() {
                     subject_filter: selectedSubject,
                   })
                 }
-                className="w-full min-h-[44px] py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-black text-xs flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[44px] py-2.5 rounded-md bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors"
               >
                 <ShoppingCart className="w-3.5 h-3.5" />
                 <span>View on Amazon.in</span>

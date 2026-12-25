@@ -31,7 +31,7 @@ import DailyCrossPromoStrip from './DailyCrossPromoStrip';
  */
 
 const CARD = 'rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-xs';
-const LABEL = 'block text-[11px] font-black tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
+const LABEL = 'block text-[11px] font-bold tracking-wider uppercase text-[#64748B] dark:text-[#94A3B8] mb-1.5';
 const SELECT = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347] bg-[#FAF9F6] dark:bg-[#0B0E14] px-3 py-2.5 text-[14px] font-bold text-[#111827] dark:text-[#F8FAFC] outline-none focus:border-[#EA580C]';
 
 const DIFFICULTY_STYLE = {
@@ -175,7 +175,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
         <section className="rp-keep-dark rounded-3xl border border-[#2A303E] bg-gradient-to-br from-[#181B22] via-[#1E232F] to-[#252936] p-6 sm:p-8 text-white shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                 <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
                 Shift-wise Normalization Studio
               </span>
@@ -219,7 +219,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
               ['Top score', fmt(overall.top), `of ${maxMarks} marks`],
             ].map(([label, value, sub]) => (
               <div key={label} className="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <p className="text-[10.5px] font-black tracking-wider uppercase text-slate-300">{label}</p>
+                <p className="text-[10.5px] font-bold tracking-wider uppercase text-slate-300">{label}</p>
                 <p className="mt-1 text-[22px] font-black text-white leading-none">{value}</p>
                 <p className="mt-1 text-[11px] font-semibold text-slate-400">{sub}</p>
               </div>
@@ -250,7 +250,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
 
           {loading && (
             <p className="inline-flex items-center gap-2 text-[13.5px] font-bold text-[#64748B] dark:text-[#94A3B8]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#EA580C]" aria-hidden="true" /> Loading live student data…
+              <Loader2 className="w-4 h-4 animate-spin text-[#C24E0A]" aria-hidden="true" /> Loading live student data…
             </p>
           )}
           {error && (
@@ -272,7 +272,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
         {!loading && !error && shifts.length === 0 && (
           <section className={`${CARD} p-6 sm:p-8`}>
             <h2 className="flex items-center gap-2 text-[20px] font-black text-[#111827] dark:text-[#F8FAFC]">
-              <Users className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> No submitted scores for this exam yet
+              <Users className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> No submitted scores for this exam yet
             </h2>
             <p className="mt-2 text-[14px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
               Shift averages appear here as soon as students check response sheets. Check yours to contribute anonymously!
@@ -290,7 +290,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             <section className={`${CARD} p-5 sm:p-6`} aria-label="Average marks by shift chart">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="flex items-center gap-2 font-display text-[18px] font-black text-[#111827] dark:text-[#F8FAFC]">
-                  <BarChart3 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Average marks by shift
+                  <BarChart3 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Average marks by shift
                 </h2>
                 <div className="flex flex-wrap items-center gap-3 text-[12px] font-bold text-[#64748B] dark:text-[#94A3B8]">
                   {[['easy', 'Easy'], ['moderate', 'Moderate'], ['tough', 'Tough'], ['early', 'Early data']].map(([key, label]) => (
@@ -310,10 +310,10 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                   <div key={s.shift_key}>
                     <div className="flex items-baseline justify-between gap-2 text-[13px]">
                       <span className="font-bold text-[#111827] dark:text-[#F8FAFC] truncate">
-                        <span className={`mr-1.5 px-1.5 py-0.5 rounded-md text-[11px] font-black ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span>
+                        <span className={`mr-1.5 px-1.5 py-0.5 rounded-md text-[11px] font-bold ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span>
                         {s.shortLabel}
                         {ownShiftKeys.has(s.shift_key) && (
-                          <span className="ml-2 px-2 py-0.5 rounded-full border border-[#EA580C] text-[#EA580C] text-[10.5px] font-black">Your shift</span>
+                          <span className="ml-2 px-2 py-0.5 rounded-full border border-[#EA580C] text-[#C24E0A] text-[10.5px] font-bold">Your shift</span>
                         )}
                       </span>
                       <span className="font-black text-[#111827] dark:text-[#F8FAFC] tabular-nums shrink-0">
@@ -379,14 +379,14 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <h3 className="text-[15.5px] font-black text-[#111827] dark:text-[#F8FAFC]">
-                        <span className={`mr-2 px-2 py-0.5 rounded-lg text-[11.5px] font-black align-middle ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span>
+                        <span className={`mr-2 px-2 py-0.5 rounded-lg text-[11.5px] font-bold align-middle ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span>
                         {s.label}
                       </h3>
                       <span className="flex flex-wrap gap-1.5">
                         {isOwn && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-[#EA580C] text-[#EA580C] text-[11px] font-black">Your shift</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-[#EA580C] text-[#C24E0A] text-[11px] font-bold">Your shift</span>
                         )}
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${DIFFICULTY_STYLE[s.difficulty.key].badge}`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${DIFFICULTY_STYLE[s.difficulty.key].badge}`}>
                           {s.difficulty.label}
                         </span>
                       </span>
@@ -461,7 +461,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             {/* Shift Table */}
             <section className={`${CARD} p-5 sm:p-6 overflow-x-auto`} aria-label="Shift-wise marks table">
               <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
-                <Trophy className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Shift Table
+                <Trophy className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Shift Table
               </h2>
               <table className="mt-3 w-full text-[13px] min-w-[760px]">
                 <thead>
@@ -481,10 +481,10 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                 <tbody className="divide-y divide-[#DFE3E8] dark:divide-[#252B3B]">
                   {pageShifts.map((s) => (
                     <tr key={s.shift_key} className={ownShiftKeys.has(s.shift_key) ? 'bg-orange-50/70 dark:bg-orange-950/25' : ''}>
-                      <td className="py-2.5 pr-2 text-center"><span className={`px-2 py-0.5 rounded-lg text-[11.5px] font-black ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span></td>
+                      <td className="py-2.5 pr-2 text-center"><span className={`px-2 py-0.5 rounded-lg text-[11.5px] font-bold ${DIFFICULTY_STYLE[s.difficulty.key].cell}`}>#{s.toughnessRank}</span></td>
                       <td className="py-2.5 pr-2 font-bold text-[#111827] dark:text-[#F8FAFC]">
                         {s.label}
-                        {ownShiftKeys.has(s.shift_key) && <span className="ml-1.5 text-[10.5px] font-black text-[#EA580C]">Your shift</span>}
+                        {ownShiftKeys.has(s.shift_key) && <span className="ml-1.5 text-[10.5px] font-bold text-[#C24E0A]">Your shift</span>}
                       </td>
                       <td className="py-2.5 px-2 text-right tabular-nums">{s.n}</td>
                       <td className={`py-2.5 px-2 text-right tabular-nums font-black ${DIFFICULTY_STYLE[s.difficulty.key].text}`}>{fmt(s.avg)}</td>
@@ -492,7 +492,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
                       <td className="py-2.5 px-2 text-right tabular-nums">{fmt(s.top)}</td>
                       <td className="py-2.5 px-2 text-right tabular-nums">{fmt(s.pct_above_60)}%</td>
                       <td className="py-2.5 px-2">
-                        <span className={`px-2 py-0.5 rounded-full text-[11px] font-black ${DIFFICULTY_STYLE[s.difficulty.key].badge}`}>
+                        <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${DIFFICULTY_STYLE[s.difficulty.key].badge}`}>
                           {s.difficulty.label}
                         </span>
                       </td>
@@ -518,7 +518,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
             <section className={`${CARD} p-5 sm:p-6 space-y-4`} aria-label="Download full report">
               <div>
                 <h2 className="flex items-center gap-2 font-display text-[18px] font-black text-[#111827] dark:text-[#F8FAFC]">
-                  <Download className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                  <Download className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
                   Download Full Report — All {shifts.length} Shift{shifts.length === 1 ? '' : 's'}
                 </h2>
                 <p className="mt-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
@@ -558,7 +558,7 @@ export default function ShiftWiseAnalysisView({ onNavigateTab }) {
         {/* Methodology */}
         <section className={`${CARD} p-5 sm:p-6`}>
           <h2 className="flex items-center gap-2 font-display text-[17px] font-black text-[#111827] dark:text-[#F8FAFC]">
-            <Info className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> Methodology &amp; Honesty Note
+            <Info className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> Methodology &amp; Honesty Note
           </h2>
           <ul className="mt-2.5 space-y-2 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8] list-disc pl-5">
             <li>Shifts are sorted <strong>toughest first (#1, lowest average)</strong> to easiest last. Tougher shifts gain more normalisation boost; easier shifts gain less.</li>

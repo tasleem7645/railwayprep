@@ -281,7 +281,7 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
               {isHindiEssay ? task.topicEn : task.topicHi}
             </p>
             {task.wordLimit && (
-              <p className="text-xs font-black tracking-wider text-[#B34A08] mt-2">WORD LIMIT: {task.wordLimit.toUpperCase()}</p>
+              <p className="text-xs font-bold tracking-wider text-[#B34A08] mt-2">WORD LIMIT: {task.wordLimit.toUpperCase()}</p>
             )}
           </div>
         </div>
@@ -325,14 +325,14 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       <header className="space-y-2">
-        <p className="text-xs font-black tracking-wider text-[#B34A08]">SSC JHT PAPER-II • DESCRIPTIVE PRACTICE • FREE TOOL</p>
+        <p className="text-xs font-bold tracking-wider text-[#B34A08]">SSC JHT PAPER-II • DESCRIPTIVE PRACTICE • FREE TOOL</p>
         <h1 className="text-3xl sm:text-4xl font-black text-[#102A43]">SSC JHT Descriptive Practice Tool</h1>
         <p className="text-[#3D4A57] text-sm leading-relaxed">
           Practise the descriptive Paper-II pattern — translation both ways plus one Hindi and one English
           essay — under a {set.durationMin || 120}-minute timer, then compare your writing with the model
           answer and rubric. Nothing here is auto-marked; honest self-checking is the practice.
         </p>
-        <p className="inline-block rounded-full bg-[#FFF3EC] border border-[#F3C9A8] px-3 py-1 text-xs font-black tracking-wide text-[#B34A08]">
+        <p className="inline-block rounded-full bg-[#FFF3EC] border border-[#F3C9A8] px-3 py-1 text-xs font-bold tracking-wide text-[#B34A08]">
           RAILWAYPREP PRACTICE SET — NOT A PREVIOUS-YEAR PAPER
         </p>
         {onBack && (
@@ -380,7 +380,7 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
         <section className={`${card} !p-4`} aria-label="Timer">
           <div className="flex flex-wrap items-center gap-3">
             <div className="min-w-[7.5rem]">
-              <p className="text-xs font-black tracking-wider text-[#B34A08]">TIME LEFT</p>
+              <p className="text-xs font-bold tracking-wider text-[#B34A08]">TIME LEFT</p>
               <p className={`text-3xl font-black tabular-nums ${lowTime ? 'text-red-600' : 'text-[#102A43]'}`} aria-live="polite">
                 {fmtClock(secondsLeft)}
               </p>
@@ -431,7 +431,7 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
                 onClick={() => { setSection(s.key); setConfirmKey(null); }}
                 className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${active ? 'border-[#C24E0A] bg-[#C24E0A] text-white' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}
               >
-                <span className="block text-[11px] font-black tracking-wider opacity-80">{s.short.toUpperCase()}</span>
+                <span className="block text-[11px] font-bold tracking-wider opacity-80">{s.short.toUpperCase()}</span>
                 {s.label}
                 <span className="block text-xs font-bold opacity-80">{words} {words === 1 ? 'word' : 'words'}</span>
               </button>

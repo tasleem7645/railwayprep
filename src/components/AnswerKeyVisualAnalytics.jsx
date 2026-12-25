@@ -178,7 +178,7 @@ export default function AnswerKeyVisualAnalytics({
               <span>Section-Wise Accuracy &amp; Negative Bleed Telemetry</span>
             </h3>
             {negPenalty > 0 && (
-              <span className="px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-rose-950/50 border border-[#F5B8C4] dark:border-rose-800/60 text-[11px] font-black text-[#BE123C] dark:text-rose-300">
+              <span className="px-2.5 py-1 rounded-lg bg-[#FFF1F2] dark:bg-rose-950/50 border border-[#F5B8C4] dark:border-rose-800/60 text-[11px] font-bold text-[#BE123C] dark:text-rose-300">
                 Negative Penalty Lost: -{negPenalty} marks
               </span>
             )}
@@ -203,7 +203,7 @@ export default function AnswerKeyVisualAnalytics({
                       {bleed > 0 && (
                         <span className="text-[#BE123C] dark:text-rose-400 font-bold">-{bleed} neg</span>
                       )}
-                      <span className="text-[#EA580C] font-bold">{sec.accuracy}% Acc</span>
+                      <span className="text-[#C24E0A] font-bold">{sec.accuracy}% Acc</span>
                       <span className="text-[#1D6FB8] dark:text-[#38BDF8] font-black">
                         {sec.rawScore} / {sec.total}
                       </span>
@@ -228,7 +228,7 @@ export default function AnswerKeyVisualAnalytics({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-                <Flame className="w-4 h-4 text-[#EA580C]" />
+                <Flame className="w-4 h-4 text-[#C24E0A]" />
                 <span>Shift Score Distribution Curve (Score Brackets)</span>
               </h3>
               <p className="text-[11px] text-[#5B6570] dark:text-slate-400 mt-0.5">
@@ -237,7 +237,7 @@ export default function AnswerKeyVisualAnalytics({
                   : 'Real crowdsourced score brackets submitted by candidates in your exact shift.'}
               </p>
             </div>
-            <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[10px] font-black text-[#1D6FB8] dark:text-[#38BDF8]">
+            <span className="px-2.5 py-1 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[10px] font-bold text-[#1D6FB8] dark:text-[#38BDF8]">
               {rankReport.distribution?.isEstimated ? 'CALIBRATED CURVE' : 'LIVE SHIFT DATA'}
             </span>
           </div>
@@ -247,9 +247,9 @@ export default function AnswerKeyVisualAnalytics({
               const barH = Math.max(14, Math.min(100, b.share * 1.9));
               return (
                 <div key={b.label} className="flex flex-col items-center justify-end h-full gap-1.5">
-                  <div className="text-[10px] font-black text-[#3D4A57] dark:text-slate-300">
+                  <div className="text-[10px] font-bold text-[#3D4A57] dark:text-slate-300">
                     {b.isUser && (
-                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-black">
+                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold">
                         YOU
                       </span>
                     )}
@@ -267,7 +267,7 @@ export default function AnswerKeyVisualAnalytics({
                   </div>
                   <div
                     className={`text-[10px] font-bold truncate max-w-full ${
-                      b.isUser ? 'text-[#EA580C]' : 'text-[#5B6570] dark:text-slate-400'
+                      b.isUser ? 'text-[#C24E0A]' : 'text-[#5B6570] dark:text-slate-400'
                     }`}
                   >
                     {b.label}
@@ -284,7 +284,7 @@ export default function AnswerKeyVisualAnalytics({
         <div className="rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm sm:text-base font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#EA580C]" />
+              <Award className="w-4 h-4 text-[#C24E0A]" />
               <span>All-Shifts Difficulty &amp; Average Leaderboard</span>
             </h3>
             {shiftComparison.global_avg !== null && (
@@ -295,7 +295,7 @@ export default function AnswerKeyVisualAnalytics({
           </div>
           <div className="overflow-x-auto max-w-full rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B]">
             <table className="w-full min-w-[580px] text-left text-xs">
-              <thead className="bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#5B6570] dark:text-slate-400 uppercase text-[10px] font-black">
+              <thead className="bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#5B6570] dark:text-slate-400 uppercase text-[10px] font-bold">
                 <tr>
                   <th className="px-3 py-2">Shift</th>
                   <th className="px-2 py-2 text-center">Checked</th>
@@ -317,14 +317,14 @@ export default function AnswerKeyVisualAnalytics({
                   return (
                     <tr key={sh.shift_key} className={isCurrent ? 'bg-[#EEF5FC] dark:bg-[#1B2230]' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1B2230]/60'}>
                       <td className="px-3 py-2 font-bold text-[#102A43] dark:text-[#F8FAFC] max-w-[210px] truncate">
-                        {isCurrent && <span className="text-[#EA580C] mr-1">★</span>}
+                        {isCurrent && <span className="text-[#C24E0A] mr-1">★</span>}
                         {sh.exam_title || sh.shift_key}
                       </td>
                       <td className="px-2 py-2 text-center text-[#3D4A57] dark:text-slate-300 font-bold">{sh.candidates}</td>
                       <td className="px-2 py-2 text-center text-[#1D6FB8] dark:text-[#38BDF8] font-black">{sh.avg_score}</td>
-                      <td className="px-2 py-2 text-center text-[#EA580C] font-bold">{sh.topper_score}</td>
+                      <td className="px-2 py-2 text-center text-[#C24E0A] font-bold">{sh.topper_score}</td>
                       <td className="px-3 py-2 text-right">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-black ${diffLabel.cls}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${diffLabel.cls}`}>
                           {diffLabel.txt}
                         </span>
                       </td>
@@ -350,7 +350,7 @@ export default function AnswerKeyVisualAnalytics({
             </p>
           </div>
           <div className="px-3.5 py-2 rounded-2xl bg-[#FFF3EA] border border-[#F0C9A8] text-right">
-            <div className="text-[10px] font-black uppercase text-[#C24E0A]">Formula Output</div>
+            <div className="text-[10px] font-bold uppercase text-[#C24E0A]">Formula Output</div>
             <div className="text-lg font-black text-[#102A43]">
               {officialNormScore}{' '}
               <span className={`text-xs ${officialNormScore >= rawScore ? 'text-[#1E7A46]' : 'text-[#BE123C]'}`}>
@@ -397,7 +397,7 @@ export default function AnswerKeyVisualAnalytics({
       {/* 4. NEXT-STAGE EXAM SELECTION ROADMAP CARD */}
       <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF5FC] border border-[#BFD9F2] text-[10px] font-black uppercase text-[#1D6FB8]">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF5FC] border border-[#BFD9F2] text-[10px] font-bold uppercase text-[#1D6FB8]">
             <Compass className="w-3 h-3" />
             <span>Next-Stage Strategy • {roadmap.badge}</span>
           </div>
@@ -415,7 +415,7 @@ export default function AnswerKeyVisualAnalytics({
           <button
             type="button"
             onClick={() => onNavigateRoute(roadmap.ctaRoute)}
-            className="px-4 py-3 rounded-2xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-lg shadow-[#EA580C]/20 self-start sm:self-center"
+            className="px-4 py-3 rounded-2xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs inline-flex items-center gap-1.5 shrink-0 cursor-pointer shadow-lg shadow-[#EA580C]/20 self-start sm:self-center"
           >
             <Zap className="w-4 h-4 fill-slate-950" />
             <span>{roadmap.ctaLabel}</span>

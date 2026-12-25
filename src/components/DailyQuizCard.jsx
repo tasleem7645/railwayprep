@@ -17,7 +17,7 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-2xl w-full">
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/70 text-[11px] font-black uppercase">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/70 text-[11px] font-bold uppercase">
                 <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Daily Free Practice Streak · {todayLabel}</span>
               </div>
@@ -51,13 +51,13 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-[#64748B] dark:text-[#94A3B8] mt-4 tabular-nums">
               <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> 10 Mins Duration
+                <Clock className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> 10 Mins Duration
               </span>
               <span className="flex items-center gap-1.5">
-                <Award className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> 10 Marks (+1, -0.33)
+                <Award className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> 10 Marks (+1, -0.33)
               </span>
               <span className="flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> Hindi + English
+                <Users className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> Hindi + English
               </span>
             </div>
           </div>
@@ -77,8 +77,8 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
         {latestCapsule && (
           <div className="mt-6 pt-5 border-t border-[#ECEFF4] dark:border-[#232938]">
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-black uppercase">
-                <Newspaper className="w-3.5 h-3.5 text-[#EA580C]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#111827] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-bold uppercase">
+                <Newspaper className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                 {capsuleIsToday ? "Today's Current Affairs" : 'Latest Current Affairs'} · {formatEntryDate(latestCapsule)}{capsuleIsToday ? '' : ` (${entryAgeLabel(latestCapsule, 'en', todayIst)})`}
               </span>
             </div>
@@ -96,7 +96,7 @@ export default function DailyQuizCard({ onStartMock, onOpenCurrentAffairs, study
                   onOpenCurrentAffairs();
                 }
               }}
-              className="inline-flex items-center gap-1.5 mt-3 text-sm font-extrabold text-[#EA580C] hover:underline"
+              className="inline-flex items-center gap-1.5 mt-3 text-sm font-extrabold text-[#C24E0A] hover:underline"
             >
               Read the full {formatEntryDate(latestCapsule)} capsule (English + हिन्दी) →
             </a>

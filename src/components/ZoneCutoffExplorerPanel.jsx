@@ -51,7 +51,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="font-display text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#EA580C]" />
+            <BarChart3 className="w-5 h-5 text-[#C24E0A]" />
             <span>RRB Zone-Wise Competition &amp; Safe Cutoff Explorer</span>
           </h2>
           <p className="text-xs text-[#64748B] dark:text-[#94A3B8] mt-1">
@@ -127,7 +127,7 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
       {/* Responsive Table */}
       <div className="overflow-x-auto max-w-full rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B]">
         <table className="w-full text-left text-xs">
-          <thead className="bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#64748B] dark:text-[#94A3B8] uppercase text-[10.5px] font-black border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <thead className="bg-[#FAF9F6] dark:bg-[#0B0E14] text-[#64748B] dark:text-[#94A3B8] uppercase text-[10.5px] font-bold border-b border-[#DFE3E8] dark:border-[#252B3B]">
             <tr>
               <th className="py-3 px-3 sm:px-4">RRB Zone</th>
               <th className="py-3 px-3 sm:px-4">Competition Tier</th>
@@ -148,19 +148,19 @@ export default function ZoneCutoffExplorerPanel({ onStartMock, onNavigateRoute }
                           e.preventDefault();
                           onNavigateRoute?.(zoneSeo.routeKey);
                         }}
-                        className="hover:text-[#EA580C] hover:underline"
+                        className="hover:text-[#C24E0A] hover:underline"
                       >
-                        {r.name} <span className="text-[10px] font-mono text-[#EA580C] ml-1">({r.code})</span>
+                        {r.name} <span className="text-[10px] font-mono text-[#C24E0A] ml-1">({r.code})</span>
                       </a>
                     ) : (
                       <>
-                        {r.name} <span className="text-[10px] font-mono text-[#EA580C] ml-1">({r.code})</span>
+                        {r.name} <span className="text-[10px] font-mono text-[#C24E0A] ml-1">({r.code})</span>
                       </>
                     );
                   })()}
                 </td>
                 <td className="py-3 px-3 sm:px-4">
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${badgeClass(r.competition)}`}>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass(r.competition)}`}>
                     {r.competition}
                   </span>
                 </td>

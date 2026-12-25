@@ -192,7 +192,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                   href="/rrb"
                   className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C] font-semibold"
                 >
-                  <span className="inline-flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-[#EA580C]" /> All 21 RRB Zones</span>
+                  <span className="inline-flex items-center gap-2"><MapPin className="w-3.5 h-3.5 text-[#C24E0A]" /> All 21 RRB Zones</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
                 </a>
                 {CUTOFF_HREFS[activeExam.id] && (
@@ -278,7 +278,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                   </div>
                   <div className={`${SEO_MUTED} p-3.5`}>
                     <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase font-bold flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#EA580C] dark:text-[#FB923C]" /> Modify Form
+                      <Calendar className="w-3.5 h-3.5 text-[#C24E0A] dark:text-[#FB923C]" /> Modify Form
                     </div>
                     <div className="font-bold text-[#C24E0A] dark:text-[#FB923C] mt-1">{activeExam.dates.editWindow}</div>
                   </div>
@@ -304,7 +304,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                 )}
 
                 <div className={`${SEO_MUTED} p-4 flex items-start gap-3`}>
-                  <Eye className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C] shrink-0 mt-0.5" />
+                  <Eye className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">Medical Fitness Standard: </span>
                     <span className="text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{activeExam.medicalStandard}</span>
@@ -336,7 +336,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
               <div id="syllabus-pattern" className="xl:col-span-7 space-y-6 scroll-mt-24">
                 <div className="pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
                   <h2 className="text-lg sm:text-xl font-black text-[#111827] dark:text-[#F8FAFC] flex items-center gap-2">
-                    <Layers className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+                    <Layers className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
                     <span>Exam Pattern &amp; Subject Weightage</span>
                   </h2>
                 </div>
@@ -430,7 +430,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
-                          <Eye className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C] shrink-0 mt-0.5" />
+                          <Eye className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C] shrink-0 mt-0.5" />
                           <div>
                             <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">Mandatory Vision Document: </span>
                             <span className="text-[#475569] dark:text-[#CBD5E1]">{activeExam.cbatDetails.visionDocRequired}</span>
@@ -493,7 +493,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                       </div>
                       {activeExam.petDetails.ccaaBenefit && (
                         <div className="flex items-start gap-2">
-                          <Sparkles className="w-4 h-4 text-[#EA580C] dark:text-[#FB923C] shrink-0 mt-0.5" />
+                          <Sparkles className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C] shrink-0 mt-0.5" />
                           <div>
                             <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">Railway Act Apprentices (CCAA) 1/3rd Weightage: </span>
                             <span className="text-[#475569] dark:text-[#CBD5E1]">{activeExam.petDetails.ccaaBenefit}</span>
@@ -569,7 +569,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                 <div className={`${SEO_CARD} p-5 sm:p-6 xl:sticky xl:top-20`}>
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
                     <h2 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC] uppercase tracking-wider flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-[#EA580C]" />
+                      <BookOpen className="w-4 h-4 text-[#C24E0A]" />
                       <span>Subject-wise Syllabus Topics</span>
                     </h2>
                     <span className="text-[11px] text-[#16A34A] dark:text-[#4ADE80] font-bold inline-flex items-center gap-1">

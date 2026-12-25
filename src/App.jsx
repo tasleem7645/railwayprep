@@ -366,7 +366,7 @@ function RouteLoadingFallback({ route }) {
 
   if (route === 'mock-tests') {
     return (
-      <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading Mock Tests Catalog">
+      <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading Mock Tests Catalog">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             <div className="lg:col-span-8 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs space-y-3 min-h-[340px]">
@@ -414,10 +414,10 @@ function RouteLoadingFallback({ route }) {
 
   if (isToolRoute(route) && route !== 'tools') {
     return (
-      <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Utility">
+      <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading Railway Utility">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-6">
           <div className="rounded-3xl rp-keep-dark bg-[#181B22] border border-[#2A303E] p-5 sm:p-7 space-y-3 text-white">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#EA580C] text-white text-[11px] font-bold uppercase tracking-wider">
               Free Aspirant Tool • Instant Calculation
             </span>
             <h1 className="font-display text-xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -436,7 +436,7 @@ function RouteLoadingFallback({ route }) {
 
   if (isRrbZoneRoute(route)) {
     return (
-      <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
+      <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading RRB Zone Hub">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-7">
           <div className="rounded-3xl rp-keep-dark bg-[#181B22] border border-[#2A303E] p-6 sm:p-8 space-y-4 min-h-[220px] text-white">
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{heading}</h1>
@@ -453,7 +453,7 @@ function RouteLoadingFallback({ route }) {
   }
 
   return (
-    <div className="bg-[#FAF9F6] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading module">
+    <div className="bg-[#F5F8FC] dark:bg-[#0B0E14] min-h-[115vh]" aria-busy="true" aria-label="Loading module">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
         <div className="rounded-3xl rp-keep-dark bg-[#181B22] border border-[#2A303E] p-6 sm:p-8 space-y-3 text-white">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EA580C] text-white font-bold text-xs uppercase tracking-wider">

@@ -20,7 +20,7 @@ const STATUS_TONE = {
 
 function StatusBadge({ update }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${STATUS_TONE[update.status] || 'bg-slate-500'} text-white rp-keep-white text-[11px] font-black uppercase tracking-wider`}>
+    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${STATUS_TONE[update.status] || 'bg-slate-500'} text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider`}>
       <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" /> {update.statusLabel}
     </span>
   );
@@ -130,10 +130,10 @@ function SscDetailPage({ update, nav, user, onOpenAuth, hi }) {
                   <td className="px-4 py-3 text-[#475569] dark:text-[#CBD5E1]">
                     {row.value}
                     {row.status === 'closed' && (
-                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-black uppercase">Closed</span>
+                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[11px] font-bold uppercase">Closed</span>
                     )}
                     {row.status === 'expected' && (
-                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-black uppercase">Awaited</span>
+                      <span className="ml-2 inline-block px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-bold uppercase">Awaited</span>
                     )}
                   </td>
                 </tr>
@@ -151,20 +151,20 @@ function SscDetailPage({ update, nav, user, onOpenAuth, hi }) {
           {update.officialPdfUrl && (
             <a href={update.officialPdfUrl} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
-              <FileText className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <FileText className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               {update.officialPdfLabel || (hi ? 'आधिकारिक नोटिस PDF' : 'Official notice PDF')}
             </a>
           )}
           {(update.extraLinks || []).map((link) => (
             <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
-              <FileText className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <FileText className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               {link.label}
             </a>
           ))}
           <a href={`https://wa.me/?text=${shareText}`} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 min-h-[48px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[15px] px-5 py-3 rounded-xl">
-            <Share2 className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> {hi ? 'शेयर करें' : 'Share'}
+            <Share2 className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> {hi ? 'शेयर करें' : 'Share'}
           </a>
         </div>
         <p className="mt-3 text-[13px] text-[#64748B] dark:text-[#94A3B8]">{update.sourceNote}</p>
@@ -179,7 +179,7 @@ function SscDetailPage({ update, nav, user, onOpenAuth, hi }) {
           <div className={`mt-3 ${SEO_CARD} divide-y divide-[#E5E7EB] dark:divide-[#252B3B] overflow-hidden`}>
             {update.faqs.map((faq) => (
               <details key={faq.q} className="px-4 sm:px-5 py-3.5">
-                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{faq.q}</summary>
+                <summary className="text-[15px] font-semibold text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{faq.q}</summary>
                 <p className="mt-2 text-[14.5px] text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{faq.a}</p>
               </details>
             ))}
@@ -209,11 +209,11 @@ export default function SscUpdatesView({ routeKey = 'ssc-updates', onNavigateTab
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-[13px] text-[#64748B] dark:text-[#94A3B8] mb-4 flex-wrap">
-          <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="hover:text-[#EA580C] hover:underline">
+          <a href={hi ? '/hi' : '/'} onClick={nav(hi ? 'hi' : 'home')} className="hover:text-[#C24E0A] hover:underline">
             {hi ? 'होम' : 'Home'}
           </a>
           <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <a href="/ssc-updates" onClick={nav('ssc-updates')} className="hover:text-[#EA580C] hover:underline">
+          <a href="/ssc-updates" onClick={nav('ssc-updates')} className="hover:text-[#C24E0A] hover:underline">
             {hi ? 'SSC अपडेट' : 'SSC Updates'}
           </a>
           {detail && (
@@ -224,16 +224,16 @@ export default function SscUpdatesView({ routeKey = 'ssc-updates', onNavigateTab
           )}
           <span className="ml-auto text-[13px] font-semibold">
             {hi ? (
-              <a href={`/${detail ? detail.route : 'ssc-updates'}`} onClick={nav(detail ? detail.route : 'ssc-updates')} className="hover:text-[#EA580C] hover:underline">English</a>
+              <a href={`/${detail ? detail.route : 'ssc-updates'}`} onClick={nav(detail ? detail.route : 'ssc-updates')} className="hover:text-[#C24E0A] hover:underline">English</a>
             ) : (
-              <a href={`/hi/${detail ? detail.route : 'ssc-updates'}`} onClick={nav(`hi/${detail ? detail.route : 'ssc-updates'}`)} className="hover:text-[#EA580C] hover:underline">हिंदी</a>
+              <a href={`/hi/${detail ? detail.route : 'ssc-updates'}`} onClick={nav(`hi/${detail ? detail.route : 'ssc-updates'}`)} className="hover:text-[#C24E0A] hover:underline">हिंदी</a>
             )}
           </span>
         </nav>
 
         <header className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <BellRing className="w-3.5 h-3.5" aria-hidden="true" />
               {hi ? 'आधिकारिक SSC अपडेट' : 'Official SSC Updates'}
             </span>

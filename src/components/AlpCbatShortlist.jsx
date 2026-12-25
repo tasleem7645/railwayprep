@@ -98,7 +98,7 @@ function NextAttemptTiles({ onOpenAuth, user, compact = false }) {
             {...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             className={TILE_CLS}
           >
-            <t.icon className="w-5 h-5 shrink-0 mt-0.5 text-[#EA580C]" aria-hidden="true" />
+            <t.icon className="w-5 h-5 shrink-0 mt-0.5 text-[#C24E0A]" aria-hidden="true" />
             <span className="min-w-0">
               <span className={TILE_TITLE_CLS}>{t.title}</span>
               <span className={TILE_SUB_CLS}>{t.sub}</span>
@@ -238,7 +238,7 @@ export function AlpCbatRollCheck({ onOpenAuth = null, user = null } = {}) {
       {result && result.found && (
         <div ref={resultRef} className="rp-congrats-pop mt-4 rounded-2xl border-2 border-[#16A34A]/50 bg-[#F0FDF4] dark:bg-[#052E16] p-5 sm:p-6 text-center scroll-mt-24" role="status">
           <style>{`@keyframes rpCongratsPop{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.015);opacity:1}100%{transform:scale(1);opacity:1}}.rp-congrats-pop{animation:rpCongratsPop .45s ease-out}@keyframes rpTrophyBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}.rp-trophy{animation:rpTrophyBounce 1.1s ease-in-out 3}@media (prefers-reduced-motion: reduce){.rp-congrats-pop,.rp-trophy{animation:none}}`}</style>
-          <Trophy className="rp-trophy mx-auto w-12 h-12 text-[#EA580C]" aria-hidden="true" />
+          <Trophy className="rp-trophy mx-auto w-12 h-12 text-[#C24E0A]" aria-hidden="true" />
           <p className="mt-2 text-[26px] sm:text-[30px] leading-tight font-extrabold text-[#15803D] dark:text-[#4ADE80]">
             Congratulations!
           </p>
@@ -272,14 +272,14 @@ export function AlpCbatRollCheck({ onOpenAuth = null, user = null } = {}) {
               target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 min-h-[44px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[14px] px-5 py-2.5 rounded-xl"
             >
-              <Send className="w-4 h-4 text-[#EA580C]" aria-hidden="true" /> Telegram
+              <Send className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" /> Telegram
             </a>
             <button
               type="button"
               onClick={handleCopyShare}
               className="inline-flex items-center gap-2 min-h-[44px] bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 transition-colors text-[#111827] dark:text-[#F8FAFC] font-bold text-[14px] px-5 py-2.5 rounded-xl"
             >
-              {copied ? <Check className="w-4 h-4 text-[#16A34A]" aria-hidden="true" /> : <Copy className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />}
+              {copied ? <Check className="w-4 h-4 text-[#16A34A]" aria-hidden="true" /> : <Copy className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />}
               {copied ? 'Copied!' : 'Copy message'}
             </button>
           </div>
@@ -360,7 +360,7 @@ export function AlpCbatZoneListPanel({ zoneName, onClose }) {
     <div id="alp-cbat-zone-list" className={`mt-4 ${SEO_CARD} p-4 sm:p-5 scroll-mt-24`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 text-[16px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-          <ListChecks className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+          <ListChecks className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
           {zone.name} — shortlisted roll numbers
           <Chip tone="green" icon={BadgeCheck}>{zone.shortlisted.toLocaleString('en-IN')} for DV</Chip>
         </h3>

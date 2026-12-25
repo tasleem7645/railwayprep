@@ -73,7 +73,7 @@ const maskEmail = (email) => {
 function OptionTiles({ label, options, value, onChange, ariaLabel }) {
   return (
     <div className="space-y-2.5">
-      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</h4>
+      <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</h4>
       <div className="grid grid-cols-2 gap-2.5" role="group" aria-label={ariaLabel || label}>
         {options.map((o) => {
           const Icon = o.icon;
@@ -96,9 +96,9 @@ function OptionTiles({ label, options, value, onChange, ariaLabel }) {
                   {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
                 </span>
                 {selected ? (
-                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span>
+                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5">Selected</span>
                 ) : o.badge ? (
-                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span>
+                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span>
                 ) : null}
               </span>
               <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{o.title}</span>
@@ -805,7 +805,7 @@ export default function UserDashboardModal({
                   <PassTypeBadge profile={hasPassPro ? { ...profile, plan_key: profile?.plan_key || myLatestPayment?.plan_key } : { pass_type: 'free' }} />
                   <ContributorRoleBadge role={contributorPanel?.role} badge={contributorPanel?.badge} short />
                   {isAdmin && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 text-[10px] font-black uppercase tracking-wide">
+                    <span className="px-2 py-0.5 rounded-full bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30 text-[10px] font-bold uppercase tracking-wide">
                       ADMIN
                     </span>
                   )}
@@ -913,7 +913,7 @@ export default function UserDashboardModal({
                 <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>{tab.label}</span>
                 {tab.badge > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white rp-keep-white text-[10px] font-black leading-none">
+                  <span className="px-1.5 py-0.5 rounded-full bg-rose-500 text-white rp-keep-white text-[10px] font-bold leading-none">
                     {tab.badge}
                   </span>
                 )}
@@ -937,7 +937,7 @@ export default function UserDashboardModal({
                 onClick={openChangePassword}
                 className="w-full min-h-[50px] px-4 py-3 rounded-xl bg-white dark:bg-[#141822] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
+                <KeyRound className="w-4 h-4 text-[#C24E0A] shrink-0" />
                 <span>Change Password</span>
               </button>
               {!hasPassPro && (
@@ -951,7 +951,7 @@ export default function UserDashboardModal({
                   <button
                     type="button"
                     onClick={() => { onClose(); onOpenPassPro('paid', 'pass_pro_annual'); }}
-                    className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs shrink-0 cursor-pointer transition-all"
+                    className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs shrink-0 cursor-pointer transition-all"
                   >
                     Claim for ₹49
                   </button>
@@ -960,7 +960,7 @@ export default function UserDashboardModal({
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#EA580C]/10 via-rose-500/10 to-white dark:from-[#EA580C]/20 dark:via-rose-500/10 dark:to-[#141822] border border-[#EA580C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">
-                    <AlertTriangle className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-[#C24E0A] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-black text-[#C24E0A] dark:text-[#FF8A3D]">
                         Pass Expiring in {daysUntilExpiry === 0 ? 'Less than 24h' : `${daysUntilExpiry} Day${daysUntilExpiry > 1 ? 's' : ''}`}!
@@ -977,7 +977,7 @@ export default function UserDashboardModal({
                       onClose();
                       onOpenPassPro('paid', 'pass_pro_annual');
                     }}
-                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs shrink-0 cursor-pointer transition-all"
+                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs shrink-0 cursor-pointer transition-all"
                   >
                     Renew with RAIL10
                   </button>
@@ -990,7 +990,7 @@ export default function UserDashboardModal({
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">Day Streak</span>
                     <span className="w-8 h-8 rounded-xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 flex items-center justify-center">
-                      <Flame className="w-4 h-4 text-[#EA580C]" />
+                      <Flame className="w-4 h-4 text-[#C24E0A]" />
                     </span>
                   </div>
                   <div className="mt-2 text-xl sm:text-2xl font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums">
@@ -1037,10 +1037,10 @@ export default function UserDashboardModal({
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">Readiness</span>
                     <span className="w-8 h-8 rounded-xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 flex items-center justify-center">
-                      <Sparkles className="w-4 h-4 text-[#EA580C]" />
+                      <Sparkles className="w-4 h-4 text-[#C24E0A]" />
                     </span>
                   </div>
-                  <div className="mt-2 text-xl sm:text-2xl font-black text-[#EA580C] dark:text-[#FF8A3D] tabular-nums">
+                  <div className="mt-2 text-xl sm:text-2xl font-black text-[#C24E0A] dark:text-[#FF8A3D] tabular-nums">
                     {readinessReport.readinessPct}%
                   </div>
                   <div className="text-[11px] font-bold text-[#3D4A57] dark:text-[#CBD5E1] mt-0.5 truncate">
@@ -1120,7 +1120,7 @@ export default function UserDashboardModal({
                         <button
                           type="button"
                           onClick={() => { onClose?.(); onNavigateTab?.('notes'); }}
-                          className="shrink-0 px-3 py-1.5 rounded-lg bg-[#EA580C] text-white rp-keep-white text-[11px] font-black cursor-pointer"
+                          className="shrink-0 px-3 py-1.5 rounded-lg bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold cursor-pointer"
                         >
                           Revise Notes
                         </button>
@@ -1129,7 +1129,7 @@ export default function UserDashboardModal({
 
                     {/* Subject Mastery Bars */}
                     <div className="pt-2 border-t border-[#DFE3E8] dark:border-[#252B3B] space-y-2.5">
-                      <div className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
                         Subject Mastery Breakdown
                       </div>
                       {analyticsReport.subjectStats.length > 0 ? (
@@ -1222,7 +1222,7 @@ export default function UserDashboardModal({
                         <AlertCircle className="w-4 h-4 text-[#BE123C] dark:text-[#FB7185]" />
                         Priority Weak Topics
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185] text-[10px] font-bold">
                         {analyticsReport.weakTopics.length}
                       </span>
                     </div>
@@ -1239,7 +1239,7 @@ export default function UserDashboardModal({
                                 type="button"
                                 onClick={() => onLaunchWeakMiniMock(w)}
                                 disabled={Boolean(launchingWeakTopicKey)}
-                                className="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#EA580C] text-white rp-keep-white text-[10px] font-black cursor-pointer disabled:opacity-60"
+                                className="shrink-0 px-2.5 py-1.5 rounded-lg bg-[#EA580C] text-white rp-keep-white text-[10px] font-bold cursor-pointer disabled:opacity-60"
                               >
                                 15-Q CBT
                               </button>
@@ -1266,7 +1266,7 @@ export default function UserDashboardModal({
                 <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 flex flex-col justify-between gap-3">
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                      <NotebookPen className="w-4 h-4 text-[#EA580C]" />
+                      <NotebookPen className="w-4 h-4 text-[#C24E0A]" />
                       <span>Mistake Diary &amp; Bookmarks</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -1275,7 +1275,7 @@ export default function UserDashboardModal({
                         onClick={() => openSection('mistake')}
                         className="p-3 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-left hover:border-[#EA580C]/40 cursor-pointer"
                       >
-                        <div className="text-lg font-black text-[#EA580C] dark:text-[#FF8A3D] tabular-nums">
+                        <div className="text-lg font-black text-[#C24E0A] dark:text-[#FF8A3D] tabular-nums">
                           {analyticsReport.summary.activeMistakesCount}
                         </div>
                         <div className="text-[11px] font-bold text-[#102A43] dark:text-[#F8FAFC]">Mistake Diary</div>
@@ -1306,14 +1306,14 @@ export default function UserDashboardModal({
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-extrabold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                        <Crown className="w-4 h-4 text-[#EA580C]" />
+                        <Crown className="w-4 h-4 text-[#C24E0A]" />
                         Wallet, Friends &amp; Pass
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                           hasPassPro
                             ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
-                            : 'bg-[#EA580C]/10 text-[#EA580C]'
+                            : 'bg-[#EA580C]/10 text-[#C24E0A]'
                         }`}
                       >
                         {hasPassPro ? 'PRO ACTIVE' : 'Pay ₹49 · 18M'}
@@ -1353,7 +1353,7 @@ export default function UserDashboardModal({
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-extrabold text-white">AI Personal Mock Builder</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#16A34A] text-white rp-keep-white text-[10px] font-black tracking-wide">FREE</span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#16A34A] text-white rp-keep-white text-[10px] font-bold tracking-wide">FREE</span>
                     </div>
                     <p className="text-xs text-white/75 mt-0.5 leading-relaxed">
                       Custom TCS-pattern mock test automatically generated from your weak chapters and saved mistakes.
@@ -1435,7 +1435,7 @@ export default function UserDashboardModal({
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
                   <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] font-semibold">Best Mock Score</div>
-                  <div className="text-lg font-black text-[#EA580C] dark:text-[#FF8A3D] mt-0.5">{analyticsReport.summary.bestScoreText}</div>
+                  <div className="text-lg font-black text-[#C24E0A] dark:text-[#FF8A3D] mt-0.5">{analyticsReport.summary.bestScoreText}</div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
                   <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] font-semibold">PYQs / Mistakes</div>
@@ -1476,7 +1476,7 @@ export default function UserDashboardModal({
               {analyticsReport.recentTrend.length > 0 && (
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
                   <div className="flex items-center justify-between">
-                    <div className="text-xs font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
                       <TrendingUp className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
                       <span>Recent Mock Tests Accuracy Trend</span>
                     </div>
@@ -1488,7 +1488,7 @@ export default function UserDashboardModal({
                         t.accuracy >= 75 ? 'bg-[#16A34A] dark:bg-[#22C55E]' : t.accuracy >= 50 ? 'bg-[#EA580C]' : 'bg-rose-500';
                       return (
                         <div key={t.id} className="p-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5">
-                          <div className="flex items-center justify-between text-[11px] font-black">
+                          <div className="flex items-center justify-between text-[11px] font-bold">
                             <span className="text-[#102A43] dark:text-[#F8FAFC]">{t.accuracy}%</span>
                             <span className="text-[10px] text-[#5B6570] dark:text-[#94A3B8] font-semibold">{t.score}/{t.totalMarks}</span>
                           </div>
@@ -1509,7 +1509,7 @@ export default function UserDashboardModal({
               {/* Subject-Wise Mastery Breakdown */}
               {analyticsReport.subjectStats.length > 0 && (
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
-                  <div className="text-xs font-black text-[#102A43] dark:text-[#F8FAFC]">Subject-Wise Mastery Breakdown</div>
+                  <div className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC]">Subject-Wise Mastery Breakdown</div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {analyticsReport.subjectStats.map((s) => {
                       const badgeCls =
@@ -1528,7 +1528,7 @@ export default function UserDashboardModal({
                         <div key={s.subject} className="p-3 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">{s.subject}</span>
-                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border uppercase ${badgeCls}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase ${badgeCls}`}>
                               {s.total > 0 ? `${s.accuracy}% (${s.status})` : `${s.mistakeBacklog} Mistakes`}
                             </span>
                           </div>
@@ -1556,7 +1556,7 @@ export default function UserDashboardModal({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
                   <div className="space-y-1">
                     <div className="text-xs sm:text-sm font-black text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-[#EA580C]" />
+                      <Sparkles className="w-4 h-4 text-[#C24E0A]" />
                       <span>🧬 Selection Readiness &amp; 2026/27 Exam Pattern Simulator</span>
                     </div>
                     <p className="text-[11px] text-[#3D4A57] dark:text-[#CBD5E1] leading-relaxed">{readinessReport.diagnosis}</p>
@@ -1592,7 +1592,7 @@ export default function UserDashboardModal({
                       options={GEAR_LEVEL_OPTIONS.map((g) => ({
                         value: g.id,
                         icon: Zap,
-                        tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]',
+                        tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D]',
                         title: g.shortLabel,
                         desc: g.desc,
                         badge: readinessReport.recommendedGear === g.id ? 'AI Pick' : undefined,
@@ -1618,7 +1618,7 @@ export default function UserDashboardModal({
                               gear: adaptiveGear,
                             })
                           }
-                          className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
+                          className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shadow"
                         >
                           {launchingAdaptive ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5 fill-current" />}
                           <span>{launchingAdaptive ? 'Building CBT...' : 'Launch 30-Q CBT'}</span>
@@ -1649,7 +1649,7 @@ export default function UserDashboardModal({
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-[#BE123C] dark:text-[#FB7185]" />
-                      <span className="text-xs font-black text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">
+                      <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">
                         Priority Weak Topics ({analyticsReport.weakTopics.length}) — fix these first
                       </span>
                     </div>
@@ -1679,7 +1679,7 @@ export default function UserDashboardModal({
                               type="button"
                               onClick={() => onLaunchWeakMiniMock(w)}
                               disabled={Boolean(launchingWeakTopicKey)}
-                              className="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-md disabled:opacity-60"
+                              className="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-md disabled:opacity-60"
                             >
                               {launchingWeakTopicKey === `${w.subject}::${w.topic}` ? (
                                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1721,7 +1721,7 @@ export default function UserDashboardModal({
               {/* Strong Topics Badges */}
               {analyticsReport.strongTopics.length > 0 && (
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#16A34A]/30 space-y-2.5">
-                  <div className="text-xs font-black text-[#16A34A] dark:text-[#4ADE80] flex items-center gap-1.5">
+                  <div className="text-xs font-bold text-[#16A34A] dark:text-[#4ADE80] flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Strong Topics Mastery (75%+ Accuracy)</span>
                   </div>
@@ -1733,7 +1733,7 @@ export default function UserDashboardModal({
                         </span>
                         <span className="block mt-2 text-sm font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{st.topic}</span>
                         <span className="block mt-0.5 text-xs leading-snug text-[#5B6570] dark:text-[#94A3B8]">{st.subject} · {st.accuracy}% accuracy</span>
-                        <span className="inline-block mt-1.5 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wide px-2 py-0.5">Strong</span>
+                        <span className="inline-block mt-1.5 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] text-[10px] font-bold uppercase tracking-wide px-2 py-0.5">Strong</span>
                       </div>
                     ))}
                   </div>
@@ -1780,14 +1780,14 @@ export default function UserDashboardModal({
                     return (
                       <div key={a.id} className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 flex flex-col justify-between gap-3 min-w-0">
                         <div className="min-w-0">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C]">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A]">
                             <Trophy className="w-5 h-5" aria-hidden="true" />
                           </span>
                           <div className="mt-2.5 text-sm font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{a.test_title}</div>
                           <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
                             {new Date(a.created_at).toLocaleString('en-IN')}
                             {lockInfo.locked ? (
-                              <> • <b className="text-[#EA580C]">Unlocks {lockInfo.unlockLabel}</b></>
+                              <> • <b className="text-[#C24E0A]">Unlocks {lockInfo.unlockLabel}</b></>
                             ) : (
                               <> • Accuracy: <b className="text-[#1D6FB8] dark:text-[#60A5FA]">{a.accuracy}%</b></>
                             )}
@@ -1795,7 +1795,7 @@ export default function UserDashboardModal({
                         </div>
                         <div className="flex flex-wrap items-center gap-2.5 text-xs shrink-0">
                           {lockInfo.locked ? (
-                            <div className="px-3 py-1 rounded-lg bg-[#FFF7EF] dark:bg-[#231912] text-[#EA580C] dark:text-[#FB923C] font-bold border border-[#F3C9A8] dark:border-[#EA580C]/40">
+                            <div className="px-3 py-1 rounded-lg bg-[#FFF7EF] dark:bg-[#231912] text-[#C24E0A] dark:text-[#FB923C] font-bold border border-[#F3C9A8] dark:border-[#EA580C]/40">
                               Result Sealed Until {lockInfo.unlockLabel}
                             </div>
                           ) : (
@@ -1848,12 +1848,12 @@ export default function UserDashboardModal({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <div className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] flex items-center gap-1.5">
-                      <Crown className="w-4 h-4 text-[#EA580C]" /> Pass Pro
+                      <Crown className="w-4 h-4 text-[#C24E0A]" /> Pass Pro
                     </div>
                     <div className="text-lg font-black text-[#102A43] dark:text-[#F8FAFC] mt-1 flex items-center gap-2">
                       {hasPassPro ? (
                         <>
-                          <Crown className="w-5 h-5 text-[#EA580C] fill-[#EA580C]" />
+                          <Crown className="w-5 h-5 text-[#C24E0A] fill-[#EA580C]" />
                           <span>
                             {resolvePassType({ ...profile, plan_key: profile?.plan_key || myLatestPayment?.plan_key }).label} active
                           </span>
@@ -1911,7 +1911,7 @@ export default function UserDashboardModal({
               {showExpiryWarning && (
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-[#EA580C]/10 via-rose-500/10 to-white dark:from-[#EA580C]/20 dark:via-rose-500/10 dark:to-[#141822] border border-[#EA580C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5 text-xs">
-                    <AlertTriangle className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-4 h-4 text-[#C24E0A] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-black text-[#C24E0A] dark:text-[#FF8A3D]">
                         Pass Expiring in {daysUntilExpiry === 0 ? 'Less than 24h' : `${daysUntilExpiry} Day${daysUntilExpiry > 1 ? 's' : ''}`}!
@@ -1927,7 +1927,7 @@ export default function UserDashboardModal({
                       onClose();
                       onOpenPassPro('paid', 'pass_pro_annual');
                     }}
-                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs shrink-0 cursor-pointer transition-all"
+                    className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs shrink-0 cursor-pointer transition-all"
                   >
                     Renew with RAIL10
                   </button>
@@ -1982,7 +1982,7 @@ export default function UserDashboardModal({
               <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#252B3B] space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs font-black text-[#1D6FB8] dark:text-[#60A5FA] uppercase tracking-wide">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#1D6FB8] dark:text-[#60A5FA] uppercase tracking-wide">
                       <Gift className="w-4 h-4" />
                       <span>Direct Referral Invite Link — Friend Buys Pass, You Get a Free 3-Month Pass</span>
                     </div>
@@ -2015,7 +2015,7 @@ export default function UserDashboardModal({
                           setCopiedLink(true);
                           setTimeout(() => setCopiedLink(false), 2500);
                         }}
-                        className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-all"
+                        className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 transition-all"
                       >
                         {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedLink ? 'Link Copied!' : 'Copy Invite Link'}</span>
@@ -2062,7 +2062,7 @@ export default function UserDashboardModal({
                                 className={`px-2 py-0.5 rounded font-bold text-[10px] uppercase ${
                                   r.status === 'verified'
                                     ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
-                                    : 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'
+                                    : 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D]'
                                 }`}
                               >
                                 {r.status === 'verified' ? 'Verified ✓' : 'Pending Verify'}
@@ -2088,15 +2088,15 @@ export default function UserDashboardModal({
               <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Flame className={`w-4 h-4 ${streakInfo.activeStreak > 0 ? 'text-[#EA580C] fill-[#EA580C]' : 'text-[#5B6570] dark:text-[#94A3B8]'}`} />
-                    <span className="text-xs font-black text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">Daily Study Streak &amp; Badges</span>
+                    <Flame className={`w-4 h-4 ${streakInfo.activeStreak > 0 ? 'text-[#C24E0A] fill-[#EA580C]' : 'text-[#5B6570] dark:text-[#94A3B8]'}`} />
+                    <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">Daily Study Streak &amp; Badges</span>
                   </div>
                   <div className="flex items-center gap-3 text-[11px] font-bold flex-wrap">
-                    <span className="text-[#EA580C] dark:text-[#FF8A3D]">🔥 Current: {streakInfo.activeStreak}d</span>
+                    <span className="text-[#C24E0A] dark:text-[#FF8A3D]">🔥 Current: {streakInfo.activeStreak}d</span>
                     <span className="text-[#5B6570] dark:text-[#94A3B8]">Best: {streakInfo.bestStreak}d</span>
                     <span className="text-[#1D6FB8] dark:text-[#60A5FA]">Sets: {streakInfo.totalSessions}</span>
                     {streakInfo.streakBonusActive ? (
-                      <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 border border-[#16A34A]/25 text-[#16A34A] dark:text-[#4ADE80] text-[10px] font-black">
+                      <span className="px-2 py-0.5 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 border border-[#16A34A]/25 text-[#16A34A] dark:text-[#4ADE80] text-[10px] font-bold">
                         7-Day Streak Milestone Earned
                       </span>
                     ) : (
@@ -2120,7 +2120,7 @@ export default function UserDashboardModal({
                         }`}
                       >
                         <div className="text-lg">{b.icon}</div>
-                        <div className="text-[10px] font-black mt-0.5 truncate">{b.title}</div>
+                        <div className="text-[10px] font-bold mt-0.5 truncate">{b.title}</div>
                         <div className="text-[10px] leading-tight mt-0.5">{earned ? 'Unlocked ✓' : b.desc}</div>
                       </div>
                     );
@@ -2170,13 +2170,13 @@ export default function UserDashboardModal({
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Cloud className="w-4 h-4 text-[#1D6FB8] dark:text-[#60A5FA]" />
-                        <span className="text-xs font-black text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">
+                        <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">
                           Multi-Device Cloud Study Sync
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             syncStatus === 'syncing'
-                              ? 'bg-[#EA580C]/10 text-[#EA580C]'
+                              ? 'bg-[#EA580C]/10 text-[#C24E0A]'
                               : syncStatus === 'error'
                               ? 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]'
                               : 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
@@ -2213,7 +2213,7 @@ export default function UserDashboardModal({
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Send className="w-4 h-4 text-[#1D6FB8] dark:text-[#60A5FA]" />
-                    <span className="text-xs font-black text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">
+                    <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] uppercase tracking-wide">
                       Telegram AI Bot Sync (@RailwayPrepOfficialBot)
                     </span>
                     {tgLink && (
@@ -2231,7 +2231,7 @@ export default function UserDashboardModal({
                         href={`https://t.me/RailwayPrepOfficialBot?start=link_${tgLinkCode}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-xl bg-[#1D6FB8] hover:bg-[#155A94] text-white rp-keep-white font-black text-xs inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl bg-[#1D6FB8] hover:bg-[#155A94] text-white rp-keep-white font-bold text-xs inline-flex items-center gap-1.5"
                       >
                         <Send className="w-3.5 h-3.5" />
                         <span>Open Telegram &amp; Tap Start (15m valid)</span>
@@ -2255,7 +2255,7 @@ export default function UserDashboardModal({
                     type="button"
                     disabled={tgLinking}
                     onClick={handleGenerateTelegramLink}
-                    className="px-3.5 py-2 rounded-xl bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 hover:bg-[#DCECF9] dark:hover:bg-[#1D6FB8]/30 border border-[#BFD9F2] dark:border-[#1D6FB8]/30 text-[#1D6FB8] dark:text-[#60A5FA] text-xs font-black shrink-0 cursor-pointer disabled:opacity-60"
+                    className="px-3.5 py-2 rounded-xl bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 hover:bg-[#DCECF9] dark:hover:bg-[#1D6FB8]/30 border border-[#BFD9F2] dark:border-[#1D6FB8]/30 text-[#1D6FB8] dark:text-[#60A5FA] text-xs font-bold shrink-0 cursor-pointer disabled:opacity-60"
                   >
                     {tgLinking ? 'Generating...' : tgLinkCode ? 'Regenerate Link' : 'Connect Telegram Bot'}
                   </button>
@@ -2301,7 +2301,7 @@ export default function UserDashboardModal({
                     const fields = [
                       { field: 'rrb_zone', label: 'RRB Zone', icon: Trophy, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', options: PROFILE_ZONE_OPTIONS },
                       { field: 'category', label: 'Category', icon: Users, tint: 'bg-[#F3EEFC] dark:bg-purple-500/20 text-[#5B3FA8] dark:text-purple-300', options: PROFILE_CATEGORY_OPTIONS },
-                      { field: 'gender', label: 'Gender', icon: User, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]', options: PROFILE_GENDER_OPTIONS },
+                      { field: 'gender', label: 'Gender', icon: User, tint: 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D]', options: PROFILE_GENDER_OPTIONS },
                     ];
                     const active = fields.find((f) => f.field === nestedProfileField);
                     if (active) {
@@ -2351,7 +2351,7 @@ export default function UserDashboardModal({
               <div id="rp-dash-alerts" className="grid grid-cols-1 sm:grid-cols-2 gap-3 scroll-mt-4">
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm flex flex-col justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-black text-[#1D6FB8] dark:text-[#60A5FA]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#1D6FB8] dark:text-[#60A5FA]">
                       <WifiOff className="w-4 h-4 shrink-0" />
                       <span>Offline Train Travel Mode</span>
                     </div>
@@ -2384,7 +2384,7 @@ export default function UserDashboardModal({
 
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#252B3B] flex flex-col justify-between gap-3">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-black text-[#1D6FB8] dark:text-[#60A5FA]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#1D6FB8] dark:text-[#60A5FA]">
                       <Bell className="w-4 h-4 shrink-0" />
                       <span>RRB Exam &amp; Answer Key Alerts</span>
                     </div>
@@ -2459,7 +2459,7 @@ export default function UserDashboardModal({
                         if (onNavigateTab) onNavigateTab('admin');
                         else window.location.assign('/admin');
                       }}
-                      className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black inline-flex items-center gap-1.5 cursor-pointer"
+                      className="min-h-[40px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <span>Open Full Admin</span>
                       <ChevronRight className="w-4 h-4" />
@@ -2476,7 +2476,7 @@ export default function UserDashboardModal({
                     { value: 'payments', icon: Wallet, tint: 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]', title: 'Payments & Approvals', desc: 'Razorpay · activation pending', badge: String(countActionablePending(payments)) },
                     { value: 'users', icon: Users, tint: 'bg-[#EEF5FC] dark:bg-[#1D6FB8]/20 text-[#1D6FB8] dark:text-[#60A5FA]', title: 'Users CRM', desc: 'Registered aspirants', badge: String(allProfiles.length) },
                     { value: 'reports', icon: Flag, tint: 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]', title: 'Question Error Queue', desc: 'Reported question errors', badge: `${questionReports.filter((r) => r.status === 'open').length} open` },
-                    { value: 'emails', icon: Mail, tint: 'bg-[#FFF7ED] dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]', title: 'Email Log', desc: 'Sent · opened · clicked · bounced', badge: 'New' },
+                    { value: 'emails', icon: Mail, tint: 'bg-[#FFF7ED] dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D]', title: 'Email Log', desc: 'Sent · opened · clicked · bounced', badge: 'New' },
                   ]}
                 />
               </div>
@@ -2521,7 +2521,7 @@ export default function UserDashboardModal({
                     <button
                       type="button"
                       onClick={() => exportIncomeProofCsv(payments, allProfiles)}
-                      className="px-3 py-1.5 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#EA580C]/35 text-[#EA580C] dark:text-[#FF8A3D] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#EA580C]/35 text-[#C24E0A] dark:text-[#FF8A3D] font-bold inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Income Proof CSV</span>
@@ -2593,7 +2593,7 @@ export default function UserDashboardModal({
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="font-bold text-[#102A43] dark:text-[#F8FAFC]">{u.full_name || 'Aspirant'}</span>
                               <span className="text-[#5B6570] dark:text-[#94A3B8] font-mono text-[11px]">{u.email}</span>
-                              <span className={`px-2 py-0.5 rounded text-[10px] font-black uppercase ${
+                              <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                                 u.pass_pro_plan === 'paid'
                                   ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
                                   : u.is_pass_pro
@@ -2642,13 +2642,13 @@ export default function UserDashboardModal({
                                   ? 'bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80]'
                                   : p.status === 'rejected'
                                   ? 'bg-[#FFF1F2] dark:bg-rose-500/15 text-[#BE123C] dark:text-[#FB7185]'
-                                  : 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#EA580C] dark:text-[#FF8A3D]'
+                                  : 'bg-[#EA580C]/10 dark:bg-[#EA580C]/20 text-[#C24E0A] dark:text-[#FF8A3D]'
                               }`}>
                                 {payState.label}
                               </span>
                             </div>
                             <div className="text-xs text-[#3D4A57] dark:text-[#CBD5E1] font-mono">
-                              {payRef.label}: <b className="text-[#EA580C] dark:text-[#FF8A3D]">{payRef.value}</b> • ₹{p.amount}
+                              {payRef.label}: <b className="text-[#C24E0A] dark:text-[#FF8A3D]">{payRef.value}</b> • ₹{p.amount}
                             </div>
                             {p.notes && (
                               <div className="text-[10px] text-[#1D6FB8] dark:text-[#60A5FA] font-bold">
@@ -2666,7 +2666,7 @@ export default function UserDashboardModal({
                                 type="button"
                                 disabled={actionLoadingId === p.id}
                                 onClick={() => handleVerifyPayment(p.id, true)}
-                                className="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-black text-xs cursor-pointer disabled:opacity-50"
+                                className="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white rp-keep-white font-bold text-xs cursor-pointer disabled:opacity-50"
                               >
                                 Activate Pass
                               </button>
@@ -2785,7 +2785,7 @@ export default function UserDashboardModal({
                                     type="button"
                                     disabled={actionLoadingId === r.id}
                                     onClick={() => handleUpdateReportStatus(r.id, 'open')}
-                                    className="px-2.5 py-1 rounded-lg bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#DCE5EE] dark:hover:bg-[#252B3B] text-[#EA580C] dark:text-[#FF8A3D] font-bold cursor-pointer disabled:opacity-50"
+                                    className="px-2.5 py-1 rounded-lg bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#DCE5EE] dark:hover:bg-[#252B3B] text-[#C24E0A] dark:text-[#FF8A3D] font-bold cursor-pointer disabled:opacity-50"
                                   >
                                     Reopen
                                   </button>

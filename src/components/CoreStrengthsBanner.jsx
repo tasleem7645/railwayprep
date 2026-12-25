@@ -270,14 +270,14 @@ export default function CoreStrengthsBanner({ activeTab = '', onNavigateTab }) {
                       {c.tag}
                     </span>
                   </div>
-                  <h3 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] group-hover:text-[#EA580C] dark:group-hover:text-[#FB923C] transition-colors">
+                  <h3 className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] group-hover:text-[#C24E0A] dark:group-hover:text-[#FB923C] transition-colors">
                     {c.title}
                   </h3>
                   <p className="text-xs sm:text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {c.desc}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#EA580C] dark:text-[#FB923C]">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-[#C24E0A] dark:text-[#FB923C]">
                   {c.cta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>

@@ -263,7 +263,7 @@ export default function AdminCmsEditor({
       <div className={cardCls + ' lg:col-span-7 space-y-3'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">CMS 2.0 • Live Pipeline</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]">CMS 2.0 • Live Pipeline</p>
             <h2 className="font-extrabold text-lg text-[#1C2733] dark:text-[#F8FAFC]">
               {form.id ? 'Edit CMS Content' : 'Create Live CMS Content'}
             </h2>
@@ -312,7 +312,7 @@ export default function AdminCmsEditor({
             {(form.visual.questions || []).map((q, idx) => (
               <div key={idx} className="rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-3 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-black uppercase text-[#EA580C]">Question #{idx + 1}</span>
+                  <span className="text-xs font-bold uppercase text-[#C24E0A]">Question #{idx + 1}</span>
                   {(form.visual.questions || []).length > 1 && (
                     <button type="button" className="text-xs font-bold text-[#DC2626] hover:underline cursor-pointer" onClick={() => setVisual({ questions: form.visual.questions.filter((_, i) => i !== idx) })}>
                       <Trash2 className="inline w-3.5 h-3.5 mr-0.5" />Remove
@@ -403,7 +403,7 @@ export default function AdminCmsEditor({
           <div key={c.id} className={cardCls}>
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] font-black uppercase text-[#EA580C]">
+                <p className="text-[11px] font-bold uppercase text-[#C24E0A]">
                   {c.kind} • <span className={c.status === 'published' ? 'text-[#16A34A]' : 'text-[#64748B]'}>{c.status}</span> • {c.publish_date || 'Undated'}
                 </p>
                 <h3 className="font-extrabold text-[#1C2733] dark:text-[#F8FAFC] truncate mt-0.5">{c.title}</h3>

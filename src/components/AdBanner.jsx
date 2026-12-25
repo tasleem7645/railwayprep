@@ -67,7 +67,7 @@ export default function AdBanner({
             </button>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)]">
+                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[var(--rp-surface-elevated)] text-[#102A43] border border-[var(--rp-border)]">
                   Featured Plan
                 </span>
                 <span className="text-xs text-[var(--rp-text-muted)] font-semibold">Full Access Upgrade</span>
@@ -106,7 +106,7 @@ export default function AdBanner({
           </button>
           <div>
             <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <span className="text-[10px] font-black uppercase px-1.5 py-0.2 rounded bg-[var(--rp-surface-elevated)] text-[var(--rp-text-muted)] border border-[var(--rp-border)]">
+              <span className="text-[10px] font-bold uppercase px-1.5 py-0.2 rounded bg-[var(--rp-surface-elevated)] text-[var(--rp-text-muted)] border border-[var(--rp-border)]">
                 Study Resource • Pro Vault
               </span>
               <button type="button" onClick={onOpenPdfModal} className="text-xs text-[#102A43] font-bold text-left cursor-pointer touch-manipulation hover:underline">RRB ALP, NTPC &amp; Group D Solved PDFs</button>

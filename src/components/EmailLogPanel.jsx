@@ -78,13 +78,13 @@ export default function EmailLogPanel({ onOpen360 = null }) {
             className={`${cardCls} p-4 text-left cursor-pointer transition-colors hover:border-[#EA580C] ${statusFilter === filter && filter !== 'all' ? '!border-[#EA580C] ring-1 ring-[#EA580C]/40' : ''}`}>
             <span className="flex items-center justify-between gap-2">
               <span className="text-[12px] font-bold text-[#475569] dark:text-[#94A3B8]">{label}</span>
-              <span className="rounded-lg bg-orange-50 dark:bg-[#2B1D14] p-1.5 text-[#EA580C]"><Icon className="w-4 h-4" aria-hidden="true" /></span>
+              <span className="rounded-lg bg-orange-50 dark:bg-[#2B1D14] p-1.5 text-[#C24E0A]"><Icon className="w-4 h-4" aria-hidden="true" /></span>
             </span>
             <span className="mt-1 flex items-baseline gap-2">
               <span className="text-2xl font-black text-[#0B2A4A] dark:text-[#F8FAFC] tabular-nums">{value}</span>
               <span className="text-[11px] font-bold text-[#64748B] dark:text-[#94A3B8]">{sub}</span>
             </span>
-            <span className="mt-1 block text-[11px] font-bold text-[#EA580C]">Filter list →</span>
+            <span className="mt-1 block text-[11px] font-bold text-[#C24E0A]">Filter list →</span>
           </button>
         ))}
       </div>
@@ -118,7 +118,7 @@ export default function EmailLogPanel({ onOpen360 = null }) {
 
       {!loading && filtered.length > 0 && (
         <div className={`${cardCls} overflow-hidden`}>
-          <div className="hidden sm:grid grid-cols-[1.2fr_1.6fr_auto_auto] gap-3 px-4 py-2.5 text-[10.5px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <div className="hidden sm:grid grid-cols-[1.2fr_1.6fr_auto_auto] gap-3 px-4 py-2.5 text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] border-b border-[#DFE3E8] dark:border-[#252B3B]">
             <span>Student</span><span>Subject</span><span>Status</span><span>Time</span>
           </div>
           <div className="divide-y divide-[#EEF2F6] dark:divide-[#252B3B]">
@@ -127,14 +127,14 @@ export default function EmailLogPanel({ onOpen360 = null }) {
                 <button type="button" onClick={() => setSelected(selected?.id === r.id ? null : r)}
                   className="w-full text-left px-4 py-3 cursor-pointer hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C] transition-colors">
                   <span className="flex items-center gap-3">
-                    <span className="shrink-0 w-9 h-9 rounded-full bg-[#E3ECF7] dark:bg-[#1E2A3D] text-[#0B2A4A] dark:text-[#BFDBFE] text-[11px] font-black flex items-center justify-center">
+                    <span className="shrink-0 w-9 h-9 rounded-full bg-[#E3ECF7] dark:bg-[#1E2A3D] text-[#0B2A4A] dark:text-[#BFDBFE] text-[11px] font-bold flex items-center justify-center">
                       {initials(r.recipient_name, r.recipient_email)}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-extrabold text-[#111827] dark:text-[#F8FAFC]">{r.recipient_name || r.recipient_email}</span>
                       <span className="block truncate text-[12.5px] text-[#475569] dark:text-[#94A3B8]">{r.subject || '(no subject)'} · <span className="uppercase font-bold">{r.email_type}</span></span>
                     </span>
-                    <span className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${STATUS_STYLE[r.status] || STATUS_STYLE.sent}`}>{r.status}</span>
+                    <span className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${STATUS_STYLE[r.status] || STATUS_STYLE.sent}`}>{r.status}</span>
                     <span className="hidden sm:block shrink-0 text-[12px] font-semibold text-[#64748B] dark:text-[#94A3B8] tabular-nums">{fmt(r.sent_at)}</span>
                     <ChevronRight className="shrink-0 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
                   </span>
@@ -151,7 +151,7 @@ export default function EmailLogPanel({ onOpen360 = null }) {
                     {r.clicked_url && <p className="break-all">Clicked link: {r.clicked_url}</p>}
                     {onOpen360 && r.user_id && (
                       <button type="button" onClick={() => onOpen360(r.user_id, 'Back to Email Log', r.recipient_name || r.recipient_email)}
-                        className="mt-1 text-[12px] font-extrabold text-[#EA580C] cursor-pointer">Open Student 360 →</button>
+                        className="mt-1 text-[12px] font-extrabold text-[#C24E0A] cursor-pointer">Open Student 360 →</button>
                     )}
                   </div>
                 )}

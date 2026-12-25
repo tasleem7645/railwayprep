@@ -63,7 +63,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-xl font-black text-white flex items-center gap-2">
-              <ClipboardCheck className="w-5 h-5 text-teal-400" />
+              <ClipboardCheck className="w-5 h-5 text-sky-400" />
               <span>Interactive Chapter Weightage &amp; Syllabus Tracker</span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
@@ -73,12 +73,12 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
 
           <div className="flex items-center gap-3">
             <div className="text-right">
-              <div className="text-xs font-black text-emerald-300">
+              <div className="text-xs font-bold text-emerald-300">
                 {stats.done} / {stats.total} Done ({stats.pct}%)
               </div>
               <div className="w-36 h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden mt-1">
                 <div
-                  className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all"
+                  className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all"
                   style={{ width: `${stats.pct}%` }}
                 />
               </div>
@@ -103,7 +103,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
               onClick={() => setExamId(ex.id)}
               className={`px-4 py-2 rounded-xl text-xs font-bold cursor-pointer border transition-all ${
                 examId === ex.id
-                  ? 'bg-teal-500 text-slate-950 border-teal-400 font-black'
+                  ? 'bg-sky-500 text-slate-950 border-sky-400 font-black'
                   : 'bg-slate-950 border-slate-800 text-slate-300 hover:text-white'
               }`}
             >
@@ -112,7 +112,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
           ))}
         </div>
 
-        <div className="text-xs text-teal-300 font-semibold">{activeExam.subTitle}</div>
+        <div className="text-xs text-sky-300 font-semibold">{activeExam.subTitle}</div>
 
         {/* Sections Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -122,7 +122,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
               <div key={sec.subject} className="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-black text-white">{sec.subject}</h3>
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-black">
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-bold">
                     ~{sec.weightPct}% Weightage
                   </span>
                 </div>
@@ -143,7 +143,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
                           className={`w-full text-left p-2.5 rounded-xl border text-xs flex items-start gap-2.5 cursor-pointer transition-all ${
                             checked
                               ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200 line-through opacity-85'
-                              : 'bg-slate-900/70 border-slate-800 text-slate-200 hover:border-teal-500/40'
+                              : 'bg-slate-900/70 border-slate-800 text-slate-200 hover:border-sky-500/40'
                           }`}
                         >
                           {checked ? (
@@ -173,7 +173,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
           <button
             type="button"
             onClick={() => onStartMock?.()}
-            className="px-4 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
           >
             Attempt CBT Mock <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -182,7 +182,7 @@ export default function SyllabusTrackerPanel({ onStartMock }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
           {topScienceHotspots.map((ch, idx) => (
             <div key={ch.id} className="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1">
-              <div className="flex items-center justify-between text-[10px] font-black text-amber-300 uppercase">
+              <div className="flex items-center justify-between text-[10px] font-bold text-amber-300 uppercase">
                 <span>Priority #{idx + 1} • {ch.subjectId}</span>
                 <span>{ch.pyqHits} PYQ Hits</span>
               </div>

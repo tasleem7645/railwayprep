@@ -70,7 +70,7 @@ export default function LegalCompliancePage({
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, 'home')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#C24E0A] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Home</span>
@@ -193,7 +193,7 @@ export default function LegalCompliancePage({
                   </div>
                   <a
                     href={`mailto:${meta.supportEmail}`}
-                    className="block text-sm font-mono font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#EA580C] break-all"
+                    className="block text-sm font-mono font-bold text-[#111827] dark:text-[#F8FAFC] hover:text-[#C24E0A] break-all"
                   >
                     {meta.supportEmail}
                   </a>
@@ -231,7 +231,7 @@ export default function LegalCompliancePage({
                 </div>
 
                 <div className={`${SEO_MUTED} p-4 space-y-1.5`}>
-                  <div className="flex items-center gap-2 text-[#EA580C] dark:text-[#FB923C] font-bold text-xs">
+                  <div className="flex items-center gap-2 text-[#C24E0A] dark:text-[#FB923C] font-bold text-xs">
                     <Building2 className="w-4 h-4" />
                     <span>Grievance &amp; Operating Hours</span>
                   </div>

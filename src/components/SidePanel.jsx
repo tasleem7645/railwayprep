@@ -362,7 +362,7 @@ export default function SidePanel({
         <nav aria-label="Main workspace navigation" className="space-y-0.5">
           {pinnedItems.length > 0 && (
             <div className="mb-2 pb-2 border-b border-white/10 space-y-0.5">
-              <p className="px-3 pt-1 pb-1 text-[10px] font-black uppercase tracking-wider text-[#FB923C]">
+              <p className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#FB923C]">
                 My Target Exams ({pinnedItems.length})
               </p>
               {pinnedItems.map((pi) => (
@@ -377,7 +377,7 @@ export default function SidePanel({
             </div>
           )}
 
-          <p className="px-3 pt-1 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
+          <p className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
             Workspace
           </p>
           <NavItem icon={Home} label="Dashboard" tab="home" onClick={() => go({ tab: 'home', search: '' })} />
@@ -629,7 +629,7 @@ export default function SidePanel({
         ) : (
           <div className="rounded-xl bg-[#21252F] border border-white/15 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between gap-1">
-              <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-black tracking-wide rp-keep-white">
+              <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold tracking-wide rp-keep-white">
                 PRO
               </span>
               <span className="text-[10.5px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>Pay ₹49 · 18M</span>

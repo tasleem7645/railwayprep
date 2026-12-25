@@ -242,7 +242,7 @@ export default function NestedSubjectDrillPanel({
   if (loading) {
     return (
       <div className="rp-tool-a py-12 px-4 rounded-3xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
-        <div className="w-7 h-7 border-2 border-teal-400 border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-7 h-7 border-2 border-sky-400 border-t-transparent rounded-full animate-spin mx-auto" />
         <div className="text-xs font-bold text-slate-300">
           Loading {examTitle} ({yearLabel} • {cbtLabel}) Subjects &amp; Chapters...
         </div>
@@ -258,7 +258,7 @@ export default function NestedSubjectDrillPanel({
           <button
             type="button"
             onClick={handleStepBack}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-teal-300 font-bold cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-sky-300 font-bold cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>
@@ -277,7 +277,7 @@ export default function NestedSubjectDrillPanel({
             {selectedSubject && (
               <>
                 <ChevronRight className="w-3.5 h-3.5" />
-                <span className={!selectedChapter ? 'text-teal-300 font-bold' : 'text-slate-300'}>
+                <span className={!selectedChapter ? 'text-sky-300 font-bold' : 'text-slate-300'}>
                   {selectedSubject}
                 </span>
               </>
@@ -307,7 +307,7 @@ export default function NestedSubjectDrillPanel({
             <button
               type="button"
               onClick={() => setLoadAllShifts(true)}
-              className="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-500/40 text-teal-300 text-[11px] font-bold cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[11px] font-bold cursor-pointer"
             >
               Load All {unlockedTests.length} +
             </button>
@@ -328,7 +328,7 @@ export default function NestedSubjectDrillPanel({
       {/* LEVEL 3A: VERTICAL SUBJECT LIST ROWS */}
       {!selectedSubject && (
         <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
-          <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-black uppercase tracking-wider text-slate-400">
+          <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Choose Subject ({subjectsList.length})
           </div>
           {subjectsList.map((sub) => {
@@ -348,7 +348,7 @@ export default function NestedSubjectDrillPanel({
                     <SubjectIcon className="w-5 h-5 text-[#102A43]" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-teal-300 transition-colors break-words">
+                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-sky-300 transition-colors break-words">
                       {sub.name}
                     </div>
                     <div className="text-[11px] text-slate-400 mt-0.5">
@@ -374,7 +374,7 @@ export default function NestedSubjectDrillPanel({
                     type="button"
                     onClick={() => setSelectedSubject(sub.name)}
                     aria-label={`Open ${sub.name} chapters`}
-                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-400 hover:text-teal-300 cursor-pointer shrink-0"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-slate-400 hover:text-sky-300 cursor-pointer shrink-0"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -389,7 +389,7 @@ export default function NestedSubjectDrillPanel({
       {selectedSubject && !selectedChapter && (
         <div className="space-y-3">
           {selectedSubject.toLowerCase().includes('science') && onOpenNcertNotes && (
-            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900 to-teal-950/50 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900 to-sky-950/50 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-2 text-emerald-200 font-semibold">
                 <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>NCERT Class 9 &amp; 10 Visual Science Pro Notes &amp; SVG Labs available!</span>
@@ -397,7 +397,7 @@ export default function NestedSubjectDrillPanel({
               <button
                 type="button"
                 onClick={() => onOpenNcertNotes('ncert')}
-                className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs shrink-0 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shrink-0 cursor-pointer"
               >
                 Open NCERT Pro Notes →
               </button>
@@ -415,7 +415,7 @@ export default function NestedSubjectDrillPanel({
               <button
                 type="button"
                 onClick={() => onOpenNcertNotes('maths')}
-                className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shrink-0 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shrink-0 cursor-pointer"
               >
                 Open Maths Pro Hub →
               </button>
@@ -423,7 +423,7 @@ export default function NestedSubjectDrillPanel({
           )}
 
           <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
-            <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-black uppercase tracking-wider text-slate-400">
+            <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               {selectedSubject} — Choose Chapter ({chaptersList.length})
             </div>
             {chaptersList.map((chap) => {
@@ -443,11 +443,11 @@ export default function NestedSubjectDrillPanel({
                     className="flex-1 text-left cursor-pointer group min-w-0"
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-white group-hover:text-teal-300 transition-colors">
+                      <span className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors">
                         {chap.name}
                       </span>
                       {isWeak && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-black">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold">
                           <AlertTriangle className="w-3 h-3" /> Weak ({chap.accuracy}%)
                         </span>
                       )}
@@ -485,7 +485,7 @@ export default function NestedSubjectDrillPanel({
                         setSelectedTopic(null);
                       }}
                       aria-label={`Open ${chap.name} topics`}
-                      className="p-1.5 rounded-xl text-slate-400 hover:text-teal-300 cursor-pointer"
+                      className="p-1.5 rounded-xl text-slate-400 hover:text-sky-300 cursor-pointer"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
@@ -501,9 +501,9 @@ export default function NestedSubjectDrillPanel({
       {selectedSubject && selectedChapter && !selectedTopic && (
         <div className="space-y-4">
           {/* Chapter-Level Full CBT Action */}
-          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-950/35 via-slate-900 to-teal-950/35 border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-950/35 via-slate-900 to-sky-950/35 border border-amber-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
                 Full Chapter Test
               </div>
               <div className="text-base font-black text-white">{selectedChapter}</div>
@@ -517,7 +517,7 @@ export default function NestedSubjectDrillPanel({
                     type="button"
                     onClick={() => setQuizSize(sz)}
                     className={`px-2.5 py-1 rounded-lg font-bold cursor-pointer ${
-                      quizSize === sz ? 'bg-teal-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                      quizSize === sz ? 'bg-sky-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
                     }`}
                   >
                     {sz}Q
@@ -527,7 +527,7 @@ export default function NestedSubjectDrillPanel({
               <button
                 type="button"
                 onClick={() => launchCbtFromPool(scopedTopicQuestions, selectedChapter)}
-                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer shadow"
+                className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow"
               >
                 <Play className="w-3.5 h-3.5 fill-slate-950" />
                 <span>Start Chapter CBT →</span>
@@ -537,7 +537,7 @@ export default function NestedSubjectDrillPanel({
 
           {/* Vertical Topic List Rows */}
           <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
-            <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-black uppercase tracking-wider text-slate-400">
+            <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Choose Specific Topic ({topicsList.length})
             </div>
             {topicsList.map((tp) => (
@@ -553,9 +553,9 @@ export default function NestedSubjectDrillPanel({
                   }}
                   className="flex-1 flex items-center gap-3 text-left cursor-pointer group min-w-0"
                 >
-                  <Layers className="w-4 h-4 text-teal-400 shrink-0" />
+                  <Layers className="w-4 h-4 text-sky-400 shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-sm font-bold text-white group-hover:text-teal-300 transition-colors break-words">
+                    <div className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors break-words">
                       {tp.name}
                     </div>
                     <div className="text-[11px] text-slate-400">{tp.count} Questions</div>
@@ -570,7 +570,7 @@ export default function NestedSubjectDrillPanel({
                         tp.name
                       )
                     }
-                    className="px-3 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500 hover:text-slate-950 border border-teal-500/35 text-teal-300 font-bold text-[11px] cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500 hover:text-slate-950 border border-sky-500/35 text-sky-300 font-bold text-[11px] cursor-pointer transition-colors"
                   >
                     Start CBT
                   </button>
@@ -580,7 +580,7 @@ export default function NestedSubjectDrillPanel({
                       setSelectedTopic(tp.name);
                       setShowInlineFeed(true);
                     }}
-                    className="p-1.5 text-slate-400 hover:text-teal-300 cursor-pointer"
+                    className="p-1.5 text-slate-400 hover:text-sky-300 cursor-pointer"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -596,7 +596,7 @@ export default function NestedSubjectDrillPanel({
         <div className="space-y-4">
           <div className="p-4 sm:p-5 rounded-3xl bg-slate-900/85 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-[11px] font-bold text-teal-400 uppercase">{selectedChapter}</div>
+              <div className="text-[11px] font-bold text-sky-400 uppercase">{selectedChapter}</div>
               <h4 className="text-base sm:text-lg font-black text-white">{selectedTopic}</h4>
               <p className="text-xs text-slate-400">{scopedTopicQuestions.length} Questions</p>
             </div>
@@ -604,7 +604,7 @@ export default function NestedSubjectDrillPanel({
               <button
                 type="button"
                 onClick={() => launchCbtFromPool(scopedTopicQuestions, selectedTopic)}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-xs flex items-center gap-1.5 cursor-pointer shadow"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow"
               >
                 <Play className="w-3.5 h-3.5 fill-slate-950" />
                 <span>Start {Math.min(quizSize, scopedTopicQuestions.length)}-Q Topic CBT</span>
@@ -612,7 +612,7 @@ export default function NestedSubjectDrillPanel({
               <button
                 type="button"
                 onClick={() => setShowInlineFeed((s) => !s)}
-                className="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-teal-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sky-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>{showInlineFeed ? 'Hide Questions' : 'Show Questions'}</span>
@@ -636,7 +636,7 @@ export default function NestedSubjectDrillPanel({
                     className="p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <span className="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 font-black">
+                      <span className="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-black">
                         Q.{idx + 1}
                       </span>
                       <span className="text-slate-400">{q._shiftName}</span>
@@ -655,7 +655,7 @@ export default function NestedSubjectDrillPanel({
                         let cls =
                           'p-2.5 rounded-xl border text-left text-xs flex items-center justify-between gap-2 cursor-pointer transition-all ';
                         if (!hasAnswered) {
-                          cls += 'bg-slate-950 border-slate-800 hover:border-teal-500/50 text-slate-200';
+                          cls += 'bg-slate-950 border-slate-800 hover:border-sky-500/50 text-slate-200';
                         } else if (isCorr) {
                           cls += 'bg-emerald-950/60 border-emerald-500 text-white font-semibold';
                         } else if (isPick) {
@@ -690,7 +690,7 @@ export default function NestedSubjectDrillPanel({
                         onClick={() =>
                           setRevealedSolutions((prev) => ({ ...prev, [q._uid]: !isSolShown }))
                         }
-                        className="text-teal-400 font-bold flex items-center gap-1 cursor-pointer"
+                        className="text-sky-400 font-bold flex items-center gap-1 cursor-pointer"
                       >
                         {isSolShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         <span>{isSolShown ? 'Hide Solution' : 'View Solution'}</span>
@@ -707,7 +707,7 @@ export default function NestedSubjectDrillPanel({
                     </div>
 
                     {isSolShown && q.solution && (
-                      <div className="p-3 rounded-xl bg-slate-950 border border-teal-500/30">
+                      <div className="p-3 rounded-xl bg-slate-950 border border-sky-500/30">
                         <MultiMethodSolutionBox solution={q.solution} lang={lang} compact />
                       </div>
                     )}

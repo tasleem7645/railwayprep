@@ -60,9 +60,9 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
     <div className={SEO_PAGE}>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
         <nav className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]" aria-label="Breadcrumb">
-          <a href="/" onClick={(e) => nav(e, 'home')} className="hover:text-[#EA580C] hover:underline">Home</a>
+          <a href="/" onClick={(e) => nav(e, 'home')} className="hover:text-[#C24E0A] hover:underline">Home</a>
           <ChevronRight className="w-3.5 h-3.5" />
-          <a href="/pyq-explorer" onClick={(e) => nav(e, 'pyq-explorer')} className="hover:text-[#EA580C] hover:underline">PYQ Explorer</a>
+          <a href="/pyq-explorer" onClick={(e) => nav(e, 'pyq-explorer')} className="hover:text-[#C24E0A] hover:underline">PYQ Explorer</a>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{topic.name}</span>
         </nav>
@@ -70,7 +70,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
         {/* Option 3 Charcoal Topic Masthead */}
         <header className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />
               {topic.subject}
             </span>
@@ -120,7 +120,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
             </p>
           </div>
           <div className={`min-w-0 p-3.5 sm:p-5 ${SEO_CARD} text-center sm:text-left`}>
-            <div className="text-[20px] sm:text-[28px] font-extrabold text-[#EA580C] dark:text-[#FB923C] tabular-nums break-all">~{topic.avgPerShift}</div>
+            <div className="text-[20px] sm:text-[28px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] tabular-nums break-all">~{topic.avgPerShift}</div>
             <p className="text-[11px] sm:text-[13px] leading-snug text-[#64748B] dark:text-[#94A3B8] mt-1 break-words">average questions per shift from this topic</p>
           </div>
           <div className={`min-w-0 p-3.5 sm:p-5 ${SEO_CARD} text-center sm:text-left`}>
@@ -137,7 +137,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
             <ul className="mt-3 space-y-2 text-[15px] text-[#334155] dark:text-[#CBD5E1]">
               {topic.subtopics.map((s) => (
                 <li key={s} className="flex items-start gap-2.5">
-                  <span className="text-[#EA580C] font-black">•</span>
+                  <span className="text-[#C24E0A] font-black">•</span>
                   <span>{s}</span>
                 </li>
               ))}
@@ -167,7 +167,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
                 key={href}
                 href={href}
                 onClick={(e) => nav(e, route)}
-                className={`${SEO_MUTED} inline-flex items-center min-h-[36px] px-3.5 py-1.5 font-semibold text-[14px] text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] hover:text-[#EA580C] transition-colors`}
+                className={`${SEO_MUTED} inline-flex items-center min-h-[36px] px-3.5 py-1.5 font-semibold text-[14px] text-[#111827] dark:text-[#F8FAFC] hover:border-[#EA580C] hover:text-[#C24E0A] transition-colors`}
               >
                 {label}
               </a>
@@ -185,7 +185,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
                 onClick={(e) => nav(e, t.routeKey)}
                 className={`min-w-0 p-4 ${SEO_CARD} hover:border-[#EA580C] block break-words transition-colors group`}
               >
-                <div className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#EA580C] leading-snug">{t.name}</div>
+                <div className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] group-hover:text-[#C24E0A] leading-snug">{t.name}</div>
                 <div className="text-[13px] text-[#64748B] dark:text-[#94A3B8] mt-1">
                   {t.count.toLocaleString('en-IN')} PYQs · ~{t.avgPerShift}/shift
                 </div>
@@ -199,7 +199,7 @@ export default function PyqTopicView({ slug = '', onNavigateTab = null }) {
           <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#252B3B]">
             {faqs.map((f) => (
               <details key={f.q} className="py-3.5">
-                <summary className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#EA580C]">{f.q}</summary>
+                <summary className="font-bold text-[15px] text-[#111827] dark:text-[#F8FAFC] cursor-pointer marker:text-[#C24E0A]">{f.q}</summary>
                 <p className="text-[14.5px] sm:text-[15px] text-[#475569] dark:text-[#CBD5E1] mt-2 leading-relaxed">{f.a}</p>
               </details>
             ))}

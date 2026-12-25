@@ -143,7 +143,7 @@ export default function SscJhtLandingView({ routeKey = 'ssc-jht', onNavigateTab 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1 gap-y-1 text-[13px] text-[#64748B] dark:text-[#94A3B8]">
-            <a href={lang === 'hi' ? '/hi' : '/'} onClick={nav(lang === 'hi' ? 'hi' : 'home')} className="hover:text-[#EA580C] hover:underline">{L.home}</a>
+            <a href={lang === 'hi' ? '/hi' : '/'} onClick={nav(lang === 'hi' ? 'hi' : 'home')} className="hover:text-[#C24E0A] hover:underline">{L.home}</a>
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="text-[#111827] dark:text-[#F8FAFC] font-semibold">{L.crumb}</span>
           </nav>
@@ -156,7 +156,7 @@ export default function SscJhtLandingView({ routeKey = 'ssc-jht', onNavigateTab 
 
         <section className={SEO_HERO}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-black uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EA580C] text-white rp-keep-white text-[11px] font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               {L.badge}
             </span>
@@ -222,7 +222,7 @@ export default function SscJhtLandingView({ routeKey = 'ssc-jht', onNavigateTab 
 
         <section className="mt-5">
           <h2 className="text-[20px] sm:text-[24px] font-extrabold tracking-tight flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#EA580C]" aria-hidden="true" /> {L.syllabusTitle}
+            <BookOpen className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" /> {L.syllabusTitle}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-3">
             {L.syllabus.map(([title, desc]) => (
@@ -246,7 +246,7 @@ export default function SscJhtLandingView({ routeKey = 'ssc-jht', onNavigateTab 
               <details key={faq.q} className={`${SEO_CARD} p-4 sm:p-5 group`}>
                 <summary className="cursor-pointer text-[15px] font-extrabold list-none flex items-center justify-between gap-3">
                   {faq.q}
-                  <ChevronRight className="w-4 h-4 shrink-0 text-[#EA580C] transition-transform group-open:rotate-90" aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4 shrink-0 text-[#C24E0A] transition-transform group-open:rotate-90" aria-hidden="true" />
                 </summary>
                 <p className={`mt-2.5 text-[14px] leading-relaxed ${SEO_MUTED}`}>{faq.a}</p>
               </details>

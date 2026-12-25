@@ -106,11 +106,11 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="flex items-center gap-2 text-[17px] sm:text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-              <Trophy className="w-5 h-5 text-[#EA580C]" aria-hidden="true" />
+              <Trophy className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
               All-India Leaderboard
             </h2>
             {rewardsCfg.active && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70 text-[#15803D] dark:text-[#4ADE80] text-[10.5px] font-bold uppercase tracking-wider">
                 <Wallet className="w-3 h-3" aria-hidden="true" />
                 {rewardsCfg.homeBadgeText}
               </span>
@@ -188,7 +188,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
               >
                 <span
                   className={`w-6 shrink-0 text-center text-[14px] font-black tabular-nums ${
-                    rankNum === 1 ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#64748B] dark:text-[#94A3B8]'
+                    rankNum === 1 ? 'text-[#C24E0A] dark:text-[#FB923C]' : 'text-[#64748B] dark:text-[#94A3B8]'
                   }`}
                 >
                   #{rankNum}
@@ -221,7 +221,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
                   </span>
                 </span>
                 <span className="shrink-0 text-right">
-                  <span className={`block text-[14.5px] font-black tabular-nums ${rankNum === 1 ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'}`}>
+                  <span className={`block text-[14.5px] font-black tabular-nums ${rankNum === 1 ? 'text-[#C24E0A] dark:text-[#FB923C]' : 'text-[#111827] dark:text-[#F8FAFC]'}`}>
                     {r.best_score_pct != null ? `${Number(r.best_score_pct).toFixed(1)}%` : '—'}
                   </span>
                   {r.best_accuracy != null && (
@@ -244,7 +244,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
             onOpenLeaderboard('leaderboard');
           }
         }}
-        className="mt-4 flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] text-[13.5px] font-extrabold text-[#EA580C] dark:text-[#FB923C] transition"
+        className="mt-4 flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] text-[13.5px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] transition"
       >
         View Full Leaderboard &amp; Wallet Prizes
         <ArrowRight className="w-4 h-4" aria-hidden="true" />

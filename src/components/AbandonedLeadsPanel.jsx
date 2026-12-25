@@ -63,7 +63,7 @@ export default function AbandonedLeadsPanel({ cardCls, ghostCls, act }) {
             Auto follow-up: first message ~3 hours after checkout, second after 3 days. Maximum 2 messages per student.
           </p>
         </div>
-        <span className="text-xs font-black text-[#EA580C]">
+        <span className="text-xs font-bold text-[#C24E0A]">
           {leads ? `${leads.filter((l) => l.status === 'open').length} open` : ''}
         </span>
       </div>
@@ -115,11 +115,11 @@ export default function AbandonedLeadsPanel({ cardCls, ghostCls, act }) {
             <p className="font-extrabold text-[#111827] dark:text-[#F8FAFC]">
               {l.full_name || 'Student'} <span className="font-bold text-[#64748B] dark:text-[#94A3B8]">• ₹{l.amount}</span>
             </p>
-            <span className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase ${
+            <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
               l.status === 'converted'
                 ? 'bg-[#DCFCE7] text-[#15803D]'
                 : l.status === 'open'
-                  ? 'bg-[#FFF7ED] text-[#EA580C]'
+                  ? 'bg-[#FFF7ED] text-[#C24E0A]'
                   : 'bg-[#F1F5F9] text-[#64748B]'
             }`}>
               {STATUS_LABEL[l.status] || l.status}

@@ -89,7 +89,7 @@ export function RichFormatText({ text = '', className = '' }) {
       return (
         <span
           key={idx}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-800/90 text-cyan-200 border border-slate-700 font-bold text-[0.92em]"
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-800/90 text-sky-200 border border-slate-700 font-bold text-[0.92em]"
         >
           <MathText text={part.slice(1, -1)} />
         </span>
@@ -123,7 +123,7 @@ export function AiFormattedText({ text = '', className = '' }) {
         if (/^#{1,3}\s+/.test(line)) {
           const title = line.replace(/^#{1,3}\s+/, '');
           return (
-            <div key={idx} className="font-black text-teal-200 pt-0.5">
+            <div key={idx} className="font-black text-sky-200 pt-0.5">
               <RichFormatText text={title} />
             </div>
           );
@@ -134,7 +134,7 @@ export function AiFormattedText({ text = '', className = '' }) {
           const prefix = line.match(/^(\d+[.)])/)?.[1] || '•';
           return (
             <div key={idx} className="flex items-start gap-2 pl-0.5">
-              <span className="text-teal-400 font-black shrink-0">{prefix}</span>
+              <span className="text-sky-400 font-black shrink-0">{prefix}</span>
               <span className="min-w-0 flex-1 break-words">
                 <RichFormatText text={bulletMatch[1]} />
               </span>
@@ -246,7 +246,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
               onClick={() => setZoomSrc(p.src)}
               title="Tap to zoom diagram/equation"
               style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-              className="inline-flex items-center bg-white text-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-300 shadow-sm hover:ring-2 hover:ring-teal-400 cursor-zoom-in"
+              className="inline-flex items-center bg-white text-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-300 shadow-sm hover:ring-2 hover:ring-sky-400 cursor-zoom-in"
             >
               <img
                 src={p.src}
@@ -339,7 +339,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
             type="button"
             onClick={() => setZoomSrc(image)}
             style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-            className="group p-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 inline-block shadow-lg hover:ring-2 hover:ring-teal-400 cursor-zoom-in transition-all"
+            className="group p-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 inline-block shadow-lg hover:ring-2 hover:ring-sky-400 cursor-zoom-in transition-all"
             title="Tap to zoom"
           >
             <img
@@ -353,7 +353,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
           <button
             type="button"
             onClick={() => setZoomSrc(image)}
-            className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-teal-300 italic cursor-zoom-in"
+            className="mt-1.5 inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-sky-300 italic cursor-zoom-in"
           >
             <ZoomIn className="w-3 h-3" />
             <span>{imageCaption}</span>

@@ -43,15 +43,15 @@ const TIER_STYLES = {
 
 const REPEAT_TYPE_META = {
   exact: { label: 'Exact Verbatim', short: 'Exact Repeat', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40' },
-  concept: { label: 'Concept Twin', short: 'Concept Twin', cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40' },
-  template: { label: 'Pattern Template', short: 'High-Freq Pattern', cls: 'bg-purple-500/15 text-purple-300 border-purple-500/40' },
+  concept: { label: 'Concept Twin', short: 'Concept Twin', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/40' },
+  template: { label: 'Pattern Template', short: 'High-Freq Pattern', cls: 'bg-orange-500/15 text-orange-300 border-orange-500/40' },
 };
 
 const SUBJECT_ACCENT = {
-  Mathematics: 'from-cyan-500 to-teal-400',
-  'Reasoning & Intelligence': 'from-purple-500 to-indigo-400',
+  Mathematics: 'from-sky-500 to-sky-400',
+  'Reasoning & Intelligence': 'from-orange-500 to-sky-400',
   'General Awareness & GK': 'from-amber-500 to-orange-400',
-  'General Science': 'from-emerald-500 to-teal-400',
+  'General Science': 'from-emerald-500 to-sky-400',
   'Basic Science & Engineering': 'from-sky-500 to-blue-400',
 };
 
@@ -217,10 +217,10 @@ export default function PyqWeightageAnalyzerPanel({
   return (
     <div className="rp-tool-a space-y-6">
       {/* HERO HEADER + KPI STATS */}
-      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950/35 border border-slate-800 p-4 sm:p-7 shadow-xl">
+      <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/35 border border-slate-800 p-4 sm:p-7 shadow-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-300 text-[11px] font-black uppercase tracking-wider mb-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[11px] font-bold uppercase tracking-wider mb-2.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>OFFICIAL PYQ INTELLIGENCE • {summary.totalShifts} SHIFTS ANALYZED</span>
             </div>
@@ -236,7 +236,7 @@ export default function PyqWeightageAnalyzerPanel({
             <button
               type="button"
               onClick={() => setActiveSubTab('repeated')}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-lg shadow-teal-950/60 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-teal-950/60 cursor-pointer"
             >
               <Repeat className="w-3.5 h-3.5" />
               <span>Practice {summary.repeatedBankCount} Top Repeats</span>
@@ -247,7 +247,7 @@ export default function PyqWeightageAnalyzerPanel({
                 onClick={() => onNavigateRoute('pyq-explorer')}
                 className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
               >
-                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+                <BookOpen className="w-3.5 h-3.5 text-sky-400" />
                 <span>Full PYQ Explorer</span>
               </button>
             )}
@@ -261,12 +261,12 @@ export default function PyqWeightageAnalyzerPanel({
             <div className="text-lg sm:text-xl font-black text-white mt-0.5">
               {PYQ_COUNT_LABEL}
             </div>
-            <div className="text-[10px] text-teal-400 font-bold">100% Bilingual Official Keys</div>
+            <div className="text-[10px] text-sky-400 font-bold">100% Bilingual Official Keys</div>
           </div>
           <div className="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-3.5">
             <div className="text-[11px] font-bold text-slate-400">Official Shifts Parsed</div>
             <div className="text-lg sm:text-xl font-black text-white mt-0.5">{summary.totalShifts}</div>
-            <div className="text-[10px] text-cyan-400 font-bold">{summary.examCount} Railway CBT Cycles</div>
+            <div className="text-[10px] text-sky-400 font-bold">{summary.examCount} Railway CBT Cycles</div>
           </div>
           <div className="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-3.5">
             <div className="text-[11px] font-bold text-slate-400">NTPC Shift Compare</div>
@@ -293,7 +293,7 @@ export default function PyqWeightageAnalyzerPanel({
               onClick={() => setActiveSubTab(tab.id)}
               className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black border flex items-center gap-2 transition-all cursor-pointer ${
                 active
-                  ? 'bg-teal-500 text-slate-950 border-teal-400 shadow-lg shadow-teal-950/60'
+                  ? 'bg-sky-500 text-slate-950 border-sky-400 shadow-lg shadow-teal-950/60'
                   : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-700 hover:text-white'
               }`}
             >
@@ -310,11 +310,11 @@ export default function PyqWeightageAnalyzerPanel({
           {/* Exam Cycle Pills */}
           <div className="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-black text-slate-300 uppercase tracking-wider">
-                <Filter className="w-3.5 h-3.5 text-teal-400" />
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <Filter className="w-3.5 h-3.5 text-sky-400" />
                 <span>Select Exam Track ({examProfiles.length} Datasets)</span>
               </div>
-              <span className="text-[11px] font-bold text-teal-300">
+              <span className="text-[11px] font-bold text-sky-300">
                 {activeProfile.key === 'all'
                   ? `${activeProfile.shiftsCount} Shifts • ${PYQ_COUNT_LABEL} Official PYQs`
                   : activeProfile.subtitle}
@@ -330,7 +330,7 @@ export default function PyqWeightageAnalyzerPanel({
                     onClick={() => setSelectedExamKey(prof.key)}
                     className={`px-3 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
                       isSel
-                        ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/70'
+                        ? 'bg-sky-500/20 text-sky-200 border-sky-400/70'
                         : 'bg-slate-950 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200'
                     }`}
                   >
@@ -348,11 +348,11 @@ export default function PyqWeightageAnalyzerPanel({
               onClick={() => setSelectedSubject('ALL')}
               className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
                 selectedSubject === 'ALL'
-                  ? 'bg-teal-500/15 border-teal-400 text-white'
+                  ? 'bg-sky-500/15 border-sky-400 text-white'
                   : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700'
               }`}
             >
-              <div className="flex items-center justify-between text-[11px] font-black uppercase text-teal-300">
+              <div className="flex items-center justify-between text-[11px] font-bold uppercase text-sky-300">
                 <span>All Subjects</span>
                 <Layers className="w-4 h-4" />
               </div>
@@ -375,13 +375,13 @@ export default function PyqWeightageAnalyzerPanel({
                   onClick={() => setSelectedSubject(isSel ? 'ALL' : subj.subject)}
                   className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
                     isSel
-                      ? 'bg-teal-500/15 border-teal-400 text-white shadow-lg shadow-teal-950/40'
+                      ? 'bg-sky-500/15 border-sky-400 text-white shadow-lg shadow-teal-950/40'
                       : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-white truncate">{subj.subject}</span>
-                    <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[10px] font-black text-cyan-300 shrink-0">
+                    <span className="text-xs font-bold text-white truncate">{subj.subject}</span>
+                    <span className="px-2 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-[10px] font-bold text-sky-300 shrink-0">
                       {subj.pctOfExam}%
                     </span>
                   </div>
@@ -396,7 +396,7 @@ export default function PyqWeightageAnalyzerPanel({
                   <div className="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden mt-2.5">
                     <div
                       className={`h-full rounded-full bg-gradient-to-r ${
-                        SUBJECT_ACCENT[subj.subject] || 'from-teal-500 to-emerald-400'
+                        SUBJECT_ACCENT[subj.subject] || 'from-sky-500 to-emerald-400'
                       }`}
                       style={{ width: `${Math.min(100, Math.max(6, subj.pctOfExam))}%` }}
                     />
@@ -409,7 +409,7 @@ export default function PyqWeightageAnalyzerPanel({
           {/* Chapter-Wise Weightage Bars per Subject */}
           <div className="space-y-5">
             {filteredWeightageSubjects.map((subj) => {
-              const barGradient = SUBJECT_ACCENT[subj.subject] || 'from-teal-500 to-emerald-400';
+              const barGradient = SUBJECT_ACCENT[subj.subject] || 'from-sky-500 to-emerald-400';
               return (
                 <div
                   key={subj.subject}
@@ -420,7 +420,7 @@ export default function PyqWeightageAnalyzerPanel({
                       <h3 className="text-base sm:text-lg font-black text-white">{subj.subject}</h3>
                       <p className="text-xs text-slate-400">
                         {subj.totalCount.toLocaleString('en-IN')} questions audited • Avg{' '}
-                        <span className="text-teal-300 font-bold">{subj.avgPerShift} questions/shift</span>{' '}
+                        <span className="text-sky-300 font-bold">{subj.avgPerShift} questions/shift</span>{' '}
                         ({subj.pctOfExam}% of paper)
                       </p>
                     </div>
@@ -428,7 +428,7 @@ export default function PyqWeightageAnalyzerPanel({
                       <button
                         type="button"
                         onClick={() => onNavigateRoute('pyq-explorer')}
-                        className="px-3.5 py-1.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 text-xs font-extrabold flex items-center gap-1 cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 text-xs font-extrabold flex items-center gap-1 cursor-pointer"
                       >
                         <span>Practice in PYQ Explorer</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -441,12 +441,12 @@ export default function PyqWeightageAnalyzerPanel({
                       <div key={ch.chapter} className="p-4 sm:px-5 hover:bg-slate-800/30 transition-colors">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 flex-wrap">
-                            <span className="w-6 h-6 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-black text-slate-400 flex items-center justify-center shrink-0">
+                            <span className="w-6 h-6 rounded-lg bg-slate-950 border border-slate-800 text-[11px] font-bold text-slate-400 flex items-center justify-center shrink-0">
                               {idx + 1}
                             </span>
                             <span className="text-sm font-black text-white">{ch.chapter}</span>
                             <span
-                              className={`px-2 py-0.5 rounded-md border text-[10px] font-black uppercase ${
+                              className={`px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${
                                 TIER_STYLES[ch.tier] || TIER_STYLES.CORE
                               }`}
                             >
@@ -459,10 +459,10 @@ export default function PyqWeightageAnalyzerPanel({
                             <span className="text-slate-400">
                               {ch.count.toLocaleString('en-IN')} Qs
                             </span>
-                            <span className="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-teal-300 font-black">
+                            <span className="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-sky-300 font-black">
                               {ch.avgPerShift} Q/shift
                             </span>
-                            <span className="w-14 text-right text-cyan-300 font-black">
+                            <span className="w-14 text-right text-sky-300 font-black">
                               {ch.pctInSubject}%
                             </span>
                           </div>
@@ -527,7 +527,7 @@ export default function PyqWeightageAnalyzerPanel({
                     onClick={() => setTrendDirection(d.k)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
                       trendDirection === d.k
-                        ? 'bg-teal-500 text-slate-950 border-teal-400'
+                        ? 'bg-sky-500 text-slate-950 border-sky-400'
                         : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -545,7 +545,7 @@ export default function PyqWeightageAnalyzerPanel({
                   onClick={() => setTrendSubject(s)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
                     trendSubject === s
-                      ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/60'
+                      ? 'bg-sky-500/20 text-sky-200 border-sky-400/60'
                       : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
                   }`}
                 >
@@ -570,18 +570,18 @@ export default function PyqWeightageAnalyzerPanel({
                     className="rounded-2xl bg-slate-950/85 border border-slate-800 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3 min-w-0"
                   >
                     <div className="min-w-0">
-                      <div className="text-[10px] font-black uppercase text-slate-400 truncate">
+                      <div className="text-[10px] font-bold uppercase text-slate-400 truncate">
                         {tr.subject}
                       </div>
                       <div className="text-sm font-black text-white truncate mt-0.5">{tr.chapter}</div>
                       <div className="flex items-center gap-2 text-xs text-slate-400 mt-1.5">
                         <span>Jun 2025: <strong className="text-slate-200">{tr.prevAvg}</strong>/sh</span>
                         <span>→</span>
-                        <span>Mar 2026: <strong className="text-teal-300">{tr.currAvg}</strong>/sh</span>
+                        <span>Mar 2026: <strong className="text-sky-300">{tr.currAvg}</strong>/sh</span>
                       </div>
                     </div>
 
-                    <div className={`px-3 py-2 rounded-xl border text-xs font-black flex items-center gap-1 shrink-0 ${badgeCls}`}>
+                    <div className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1 shrink-0 ${badgeCls}`}>
                       {isUp && <ArrowUpRight className="w-4 h-4" />}
                       {isDown && <ArrowDownRight className="w-4 h-4" />}
                       {!isUp && !isDown && <Minus className="w-3.5 h-3.5" />}
@@ -601,9 +601,9 @@ export default function PyqWeightageAnalyzerPanel({
       {activeSubTab === 'repeated' && (
         <div className="space-y-5">
           {/* Live CBT Drill Launcher Banner */}
-          <div className="rounded-3xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-teal-950/60 border border-teal-500/35 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="rounded-3xl bg-gradient-to-r from-sky-950/70 via-slate-900 to-sky-950/60 border border-sky-500/35 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-              <div className="text-[11px] font-black uppercase text-teal-300 tracking-wider mb-1">
+              <div className="text-[11px] font-bold uppercase text-sky-300 tracking-wider mb-1">
                 1-CLICK TCS iON PRACTICE DRILL
               </div>
               <h3 className="text-base sm:text-lg font-black text-white">
@@ -620,9 +620,9 @@ export default function PyqWeightageAnalyzerPanel({
                   key={cnt}
                   type="button"
                   onClick={() => setQuizSize(cnt)}
-                  className={`px-3 py-2 rounded-xl text-xs font-black border cursor-pointer ${
+                  className={`px-3 py-2 rounded-xl text-xs font-bold border cursor-pointer ${
                     quizSize === cnt
-                      ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400'
+                      ? 'bg-sky-500/20 text-sky-200 border-sky-400'
                       : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
                   }`}
                 >
@@ -633,7 +633,7 @@ export default function PyqWeightageAnalyzerPanel({
                 type="button"
                 disabled={loadingBank || !filteredRepeatedQuestions.length}
                 onClick={handleLaunchRepeatedMiniCbt}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 disabled:opacity-50 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-lg shadow-teal-950/60 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 disabled:opacity-50 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-teal-950/60 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-slate-950" />
                 <span>Start {Math.min(quizSize, filteredRepeatedQuestions.length || quizSize)} Q Mini CBT</span>
@@ -660,7 +660,7 @@ export default function PyqWeightageAnalyzerPanel({
                     }}
                     className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer ${
                       repeatTypeFilter === rt.id
-                        ? 'bg-teal-500 text-slate-950 border-teal-400'
+                        ? 'bg-sky-500 text-slate-950 border-sky-400'
                         : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -674,7 +674,7 @@ export default function PyqWeightageAnalyzerPanel({
                 onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
                 className="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs font-extrabold text-slate-200 inline-flex items-center gap-1.5 self-start cursor-pointer"
               >
-                <Globe className="w-3.5 h-3.5 text-teal-400" />
+                <Globe className="w-3.5 h-3.5 text-sky-400" />
                 <span>Language: {lang === 'hi' ? 'Hindi (HI)' : 'English (EN)'}</span>
               </button>
             </div>
@@ -690,7 +690,7 @@ export default function PyqWeightageAnalyzerPanel({
                     setVisibleCount(12);
                   }}
                   placeholder="Search question, chapter, theorem, or exam (e.g., Article, trigonometry, NTPC)..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-400"
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
                 />
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -704,7 +704,7 @@ export default function PyqWeightageAnalyzerPanel({
                     }}
                     className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold border cursor-pointer ${
                       repeatSubjectFilter === s
-                        ? 'bg-cyan-500/20 text-cyan-200 border-cyan-400/60'
+                        ? 'bg-sky-500/20 text-sky-200 border-sky-400/60'
                         : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
                     }`}
                   >
@@ -730,7 +730,7 @@ export default function PyqWeightageAnalyzerPanel({
                   setRepeatSubjectFilter('ALL');
                   setSearchTerm('');
                 }}
-                className="px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-extrabold text-teal-300 inline-flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs font-extrabold text-sky-300 inline-flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset Filters</span>
@@ -758,13 +758,13 @@ export default function PyqWeightageAnalyzerPanel({
                     {/* Metadata Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-black text-slate-400">
+                        <span className="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-bold text-slate-400">
                           #{idx + 1}
                         </span>
-                        <span className={`px-2.5 py-0.5 rounded-lg border text-[10px] font-black ${meta.cls}`}>
+                        <span className={`px-2.5 py-0.5 rounded-lg border text-[10px] font-bold ${meta.cls}`}>
                           Repeated: {meta.short} ({item.repeatCount} shifts)
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-bold text-teal-300">
+                        <span className="px-2.5 py-0.5 rounded-lg bg-slate-950 border border-slate-800 text-[10px] font-bold text-sky-300">
                           {item.chapter}
                         </span>
                       </div>
@@ -791,7 +791,7 @@ export default function PyqWeightageAnalyzerPanel({
                         const isCorrect = oIdx === correctIdx;
                         const isPicked = pickedIdx === oIdx;
                         let optCls =
-                          'bg-slate-950 border-slate-800 text-slate-200 hover:border-teal-400/70';
+                          'bg-slate-950 border-slate-800 text-slate-200 hover:border-sky-400/70';
                         if (isAnswered) {
                           if (isCorrect) {
                             optCls = 'bg-emerald-500/15 border-emerald-500 text-emerald-300 font-bold';
@@ -828,8 +828,8 @@ export default function PyqWeightageAnalyzerPanel({
                     </div>
 
                     {isAnswered && solText && (
-                      <div className="p-3 rounded-xl bg-slate-950 border border-teal-500/30 text-xs text-teal-200 leading-relaxed">
-                        <strong className="text-teal-300 mr-1">Verified Solution:</strong>
+                      <div className="p-3 rounded-xl bg-slate-950 border border-sky-500/30 text-xs text-sky-200 leading-relaxed">
+                        <strong className="text-sky-300 mr-1">Verified Solution:</strong>
                         <MathText text={solText} />
                       </div>
                     )}
@@ -871,7 +871,7 @@ export default function PyqWeightageAnalyzerPanel({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((v) => v + 15)}
-                    className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-teal-500/40 text-teal-300 text-xs font-black cursor-pointer"
+                    className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-sky-500/40 text-sky-300 text-xs font-bold cursor-pointer"
                   >
                     Load More Repeated PYQs ({filteredRepeatedQuestions.length - visibleCount} remaining)
                   </button>

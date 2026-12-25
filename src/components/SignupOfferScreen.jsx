@@ -33,7 +33,7 @@ export default function SignupOfferScreen({ onClaim, onLater }) {
 
         <div className="mt-5 flex flex-col items-center text-center">
           <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#FFEDD5] dark:bg-[#431407]">
-            <PartyPopper className="h-9 w-9 text-[#EA580C] dark:text-[#FF8A3D]" />
+            <PartyPopper className="h-9 w-9 text-[#C24E0A] dark:text-[#FF8A3D]" />
           </span>
           <h1 className="mt-4 text-[32px] font-black leading-tight tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
             Congratulations!

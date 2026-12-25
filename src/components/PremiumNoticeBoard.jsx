@@ -288,19 +288,18 @@ export default function PremiumNoticeBoard({
             onClick={handlePassProCta}
             className="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer"
           >
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EA580C] px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-white rp-keep-white">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C24E0A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white rp-keep-white">
               {isPaidPro ? <Users className="w-2.5 h-2.5" aria-hidden="true" /> : <Crown className="w-2.5 h-2.5 text-[#FDE68A]" aria-hidden="true" />}
               {isPaidPro ? 'Refer' : '1 Yr + 6M Free'}
             </span>
-            <span className="truncate font-bold text-slate-100 rp-keep-white text-[11.5px] sm:text-[12.5px] tabular-nums">
+            <span className="min-w-0 truncate font-semibold text-slate-100 rp-keep-white text-[11.5px] sm:text-[12.5px] tabular-nums">
               {isPaidPro ? (
                 'Refer friends & earn a free 3-month Pass'
               ) : (
                 <>
                   <span className="line-through text-slate-400 mr-1">₹350</span>
-                  <span className="text-[#FDBA74] font-black mr-1">Pay ₹49</span>
-                  <span className="hidden sm:inline text-slate-300 font-semibold">· 18M Pass Pro · 8,300+ Mocks &amp; Ad-free</span>
-                  <span className="sm:hidden text-slate-300 font-semibold">· 18M Pass Pro</span>
+                  <span className="text-[#FDBA74] font-extrabold">Pay ₹49</span>
+                  <span className="hidden sm:inline text-slate-300 font-medium"> · 18M Pass Pro · 8,300+ Mocks &amp; Ad-free</span>
                 </>
               )}
             </span>
@@ -308,7 +307,7 @@ export default function PremiumNoticeBoard({
           <button
             type="button"
             onClick={handlePassProCta}
-            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] px-2.5 sm:px-3.5 py-1 text-[11px] font-black text-white rp-keep-white cursor-pointer whitespace-nowrap transition-colors"
+            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#C24E0A] hover:bg-[#9A3412] px-2.5 sm:px-3.5 py-1.5 text-[11px] font-bold text-white rp-keep-white cursor-pointer whitespace-nowrap transition-colors"
           >
             <span>{isPaidPro ? 'Refer' : 'Claim ₹49'}</span>
             <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -337,7 +336,7 @@ export default function PremiumNoticeBoard({
             <div className="rp-passpro-price flex-none text-center rounded-2xl bg-[#FFFFFF] dark:bg-[#FFFFFF] text-[#9A3412] px-3 py-2.5 sm:px-4 shadow-[0_10px_24px_rgba(124,45,18,0.35)]">
               {isPaidPro ? (
                 <>
-                  <div className="text-[10px] font-black uppercase tracking-[0.1em]">Earn</div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.1em]">Earn</div>
                   <div className="text-[26px] sm:text-[32px] font-black leading-none">₹40</div>
                   <div className="text-[10px] font-extrabold">per friend</div>
                 </>
@@ -351,7 +350,7 @@ export default function PremiumNoticeBoard({
             </div>
             <div className="min-w-[180px] flex-1">
               <span className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/20 px-2 py-1 text-[10px] whitespace-nowrap font-black uppercase tracking-[0.05em] sm:tracking-[0.09em] text-white">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/20 px-2 py-1 text-[10px] whitespace-nowrap font-bold uppercase tracking-[0.05em] sm:tracking-[0.08em] text-white">
                   {isPaidPro ? (
                     <Users className="w-3 h-3" aria-hidden="true" />
                   ) : (
@@ -360,7 +359,7 @@ export default function PremiumNoticeBoard({
                   {isPaidPro ? 'Refer & Earn' : 'New Year · Pass Pro'}
                 </span>
                 {!isPaidPro && (
-                  <span className="rp-expiring-badge inline-flex shrink-0 items-center gap-1 rounded-full bg-[#DC2626] px-2 py-1 text-[10px] whitespace-nowrap font-black uppercase tracking-[0.05em] sm:tracking-[0.09em] text-white">
+                  <span className="rp-expiring-badge inline-flex shrink-0 items-center gap-1 rounded-full bg-[#DC2626] px-2 py-1 text-[10px] whitespace-nowrap font-bold uppercase tracking-[0.05em] sm:tracking-[0.08em] text-white">
                     <span className="rp-notice-live-dot" aria-hidden="true" />
                     Expiring Soon
                   </span>
@@ -434,7 +433,7 @@ export default function PremiumNoticeBoard({
                     className={`${isActive && animateSlide ? 'rp-notice-slide ' : ''}col-start-1 row-start-1 flex flex-col px-4 py-3 sm:px-5 ${isActive ? '' : 'invisible pointer-events-none'}`}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.09em] text-white rp-keep-white">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.09em] text-white rp-keep-white">
                         {slide.live ? (
                           <span className="rp-notice-live-dot" aria-hidden="true" />
                         ) : (

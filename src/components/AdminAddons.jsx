@@ -11,7 +11,7 @@ const inputCls = 'w-full rounded-xl border border-[#DFE3E8] dark:border-[#2A3347
 const btnCls = 'min-h-[42px] rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] px-4 py-2 text-sm font-extrabold text-white rp-keep-white cursor-pointer disabled:opacity-50 transition-colors';
 const ghostCls = 'min-h-[40px] rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2A3347] px-4 py-2 text-[13px] font-bold text-[#1C2733] dark:text-[#E2E8F0] hover:border-[#EA580C] cursor-pointer disabled:opacity-50 transition-colors';
 const cardCls = 'rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 shadow-sm';
-const labelCls = 'text-[11px] font-black uppercase tracking-wider text-[#EA580C]';
+const labelCls = 'text-[11px] font-bold uppercase tracking-wider text-[#C24E0A]';
 const titleCls = 'font-extrabold text-[#1C2733] dark:text-[#F8FAFC]';
 const subCls = 'text-sm text-[#5B6570] dark:text-[#94A3B8]';
 
@@ -539,7 +539,7 @@ export default function AdminAddons({
             <div className="flex items-center justify-between gap-2">
               <p className={labelCls}>Pick Questions from QBank ({selectedQidList.length} selected)</p>
               {selectedQidList.length > 0 && (
-                <button type="button" className="text-[11px] font-bold text-[#EA580C] hover:underline cursor-pointer" onClick={() => f('qids', '')}>Clear all</button>
+                <button type="button" className="text-[11px] font-bold text-[#C24E0A] hover:underline cursor-pointer" onClick={() => f('qids', '')}>Clear all</button>
               )}
             </div>
             <label className="relative block">
@@ -553,7 +553,7 @@ export default function AdminAddons({
                   <label key={q.id} className={`flex items-start gap-2.5 rounded-xl border px-3 py-2 cursor-pointer transition-colors ${checked ? 'border-[#EA580C] bg-[#FFF7ED] dark:bg-[#2B1D14]' : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822]'}`}>
                     <input type="checkbox" checked={checked} onChange={() => togglePickerQuestion(q.id)} className="mt-1 accent-[#EA580C]" />
                     <span className="min-w-0 text-xs">
-                      <span className="block font-bold text-[#EA580C] uppercase">{q.exam} • {q.subject}{q.chapter ? ` • ${q.chapter}` : ''}</span>
+                      <span className="block font-bold text-[#C24E0A] uppercase">{q.exam} • {q.subject}{q.chapter ? ` • ${q.chapter}` : ''}</span>
                       <span className="block text-[#1C2733] dark:text-[#E2E8F0] line-clamp-2">{q.question}</span>
                     </span>
                   </label>
@@ -740,7 +740,7 @@ export default function AdminAddons({
               <div key={item.id} className={cardCls + (item.verified ? '' : ' border-l-4 !border-l-[#EA580C]')}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className={labelCls}>{item.exam_key} • {item.subject} • {item.difficulty || 'medium'} • {item.model_used || 'AI'}</p>
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${item.verified ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#EA580C] dark:text-[#FDBA74]'}`}>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${item.verified ? 'bg-[#DCFCE7] dark:bg-[#0F2419] text-[#15803D] dark:text-[#4ADE80]' : 'bg-[#FFF7ED] dark:bg-[#2B1D14] text-[#C24E0A] dark:text-[#FDBA74]'}`}>
                     {item.verified ? 'Verified Live' : 'Unverified'} • 👍 {item.thumbs_up || 0} / 👎 {item.thumbs_down || 0}
                   </span>
                 </div>
