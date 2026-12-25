@@ -136,7 +136,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
                 className="min-w-0 flex-1 flex items-start sm:items-center gap-2 text-sm font-bold leading-snug text-[#102A43] hover:text-[#1D6FB8] transition-colors group"
                 title={currentNotice.headline}
               >
-                <span className="hidden min-[430px]:inline-block px-1.5 py-0.5 rounded bg-white border border-[#F0C9A8] text-[10px] font-bold text-[#102A43] shrink-0">
+                <span className="hidden min-[430px]:inline-block px-1.5 py-0.5 rounded bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#252B3B] text-[10px] font-bold text-[#102A43] dark:text-[#F8FAFC] shrink-0">
                   {currentNotice.source}
                 </span>
                 <span className="min-w-0 break-words line-clamp-2 sm:line-clamp-1">{currentNotice.headline}</span>
@@ -210,7 +210,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
           }
           pressedOutsideRef.current = false;
         }}
-        className="m-auto w-[min(94vw,46rem)] max-h-[85vh] rounded-lg bg-white text-[#1C2733] border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-0 backdrop:bg-[#102A43]/50"
+        className="m-auto w-[min(94vw,46rem)] max-h-[85vh] rounded-lg bg-white dark:bg-[#141822] text-[#1C2733] dark:text-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-0 backdrop:bg-[#102A43]/50"
       >
         <div className="flex flex-col max-h-[85vh]">
           <div className="p-4 sm:p-5 border-b border-[#DFE3E8] flex items-center justify-between gap-3">
@@ -266,7 +266,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
                 name="rrb-zone-filter"
                 value={selectedZone}
                 onChange={(e) => setSelectedZone(e.target.value)}
-                className="max-w-[180px] min-h-[40px] px-2 py-1 rounded bg-white border border-[#C3CCD4] text-xs font-bold text-[#1C2733] focus:outline-none focus:border-[#1D6FB8] cursor-pointer"
+                className="max-w-[180px] min-h-[40px] px-2 py-1 rounded bg-white dark:bg-[#141822] border border-[#C3CCD4] dark:border-[#252B3B] text-xs font-bold text-[#1C2733] dark:text-[#F8FAFC] focus:outline-none focus:border-[#1D6FB8] cursor-pointer"
               >
                 <option value="all">All 21 RRB Zones</option>
                 {RRB_ZONES.map((z) => (
@@ -328,7 +328,7 @@ export default function LiveNoticeTicker({ onOpenRoute = null }) {
           </div>
 
           {/* Modal Footer CTA */}
-          <div className="p-4 border-t border-[#DFE3E8] bg-white flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="p-4 border-t border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] flex flex-col sm:flex-row items-center justify-between gap-3">
             <span className="text-xs text-[#3D4A57]">
               Get first-page PDF previews, instant alerts and free revision PDFs on Telegram:
             </span>

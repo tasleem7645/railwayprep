@@ -36,7 +36,7 @@ export default function ExamPreferencePicker({ value = [], onChange, compact = f
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggle(exam.id)}
-                  className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-[13px] font-extrabold cursor-pointer border transition touch-manipulation ${active ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0] hover:border-[#B9C9DA]'}`}
+                  className={`inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-[13px] font-extrabold cursor-pointer border transition touch-manipulation ${active ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white dark:bg-[#141822] text-[#33506E] dark:text-[#CBD5E1] border-[#DCE6F0] dark:border-[#252B3B] hover:border-[#B9C9DA]'}`}
                 >
                   {active && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                   {exam.label}

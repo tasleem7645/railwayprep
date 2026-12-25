@@ -160,7 +160,7 @@ export default function HomeBannerPro({ onOpenTab, onOpenPassPro }) {
       }}
     >
       {announcement ? <div className="mb-3 rounded-2xl bg-[#102A43] px-5 py-3 text-sm font-bold text-white">{announcement}</div> : null}
-      <div className="rounded-2xl bg-white border border-[#E3EAF2] shadow-[0_10px_30px_rgba(16,42,67,0.08)] px-5 py-5 sm:px-7 sm:py-6">
+      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_10px_30px_rgba(16,42,67,0.08)] px-5 py-5 sm:px-7 sm:py-6">
         <div key={slide.id} className="flex items-center gap-4 sm:gap-6">
           <div className="min-w-0 flex-1">
             <p className="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.14em] text-[#C24E0A]">
@@ -205,7 +205,7 @@ export default function HomeBannerPro({ onOpenTab, onOpenPassPro }) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? 'Play banner rotation' : 'Pause banner rotation'}
-            className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full bg-white border border-[#E3EAF2] text-[12.5px] font-semibold text-[#33506E] cursor-pointer touch-manipulation"
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[12.5px] font-semibold text-[#33506E] dark:text-[#CBD5E1] cursor-pointer touch-manipulation"
           >
             {paused
               ? <Play className="w-3.5 h-3.5" aria-hidden="true" />

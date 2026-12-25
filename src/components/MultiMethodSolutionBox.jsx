@@ -66,7 +66,7 @@ export default function MultiMethodSolutionBox({
     return (
       <div className="space-y-2.5 text-xs sm:text-sm text-[#5B6570] leading-relaxed">
         {solution.approach && (
-          <div className="p-3 rounded-xl bg-white border border-[#E3EAF2] text-[#243B53]">
+          <div className="p-3 rounded-xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[#243B53] dark:text-[#CBD5E1]">
             <strong className="text-[#102A43]">
               {isHi ? 'उत्तर सारांश: ' : 'Answer Key Verdict: '}
             </strong>
@@ -74,7 +74,7 @@ export default function MultiMethodSolutionBox({
           </div>
         )}
         {solution.keyConcept && (
-          <div className="p-3 rounded-xl bg-white border border-[#E3EAF2] font-mono text-xs text-[#B34700] font-bold">
+          <div className="p-3 rounded-xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] font-mono text-xs text-[#B34700] font-bold">
             <MathText text={solution.keyConcept} />
           </div>
         )}
@@ -160,7 +160,7 @@ export default function MultiMethodSolutionBox({
       )}
 
       {solution.keyConcept && (
-        <div className="px-3 py-2 rounded-xl bg-white border border-[#F5C6A8] text-[#B34700] font-semibold text-xs">
+        <div className="px-3 py-2 rounded-xl bg-white dark:bg-[#141822] border border-[#F5C6A8] text-[#B34700] font-semibold text-xs">
           <strong className="text-[#B34700] mr-1.5">{isHi ? 'Key Rule:' : 'Core Rule:'}</strong>
           <RichFormatText text={solution.keyConcept} />
         </div>

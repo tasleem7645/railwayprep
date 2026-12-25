@@ -42,7 +42,7 @@ export default function LegalModal({ initialTab = 'privacy', onClose, onNavigate
 
   return (
     <div className="fixed inset-0 z-50 bg-[#102A43]/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="max-w-3xl w-full max-h-[90vh] bg-white border border-[#E3EAF2] rounded-3xl p-5 sm:p-8 shadow-[0_8px_32px_rgba(16,42,67,0.10)] relative flex flex-col overflow-hidden">
+      <div className="max-w-3xl w-full max-h-[90vh] bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-3xl p-5 sm:p-8 shadow-[0_8px_32px_rgba(16,42,67,0.10)] relative flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-[#E3EAF2]">
           <div className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export default function LegalModal({ initialTab = 'privacy', onClose, onNavigate
             <a
               href={activePolicy.slug}
               onClick={handleOpenDedicatedPage}
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#DCE6F0] text-[11px] font-bold text-[#1D6FB8] hover:border-[#1D6FB8] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DCE6F0] dark:border-[#252B3B] text-[11px] font-bold text-[#1D6FB8] hover:border-[#1D6FB8] transition-colors"
             >
               <span>Full Page</span>
               <ExternalLink className="w-3 h-3" />

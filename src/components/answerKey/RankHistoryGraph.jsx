@@ -47,7 +47,7 @@ export default function RankHistoryGraph({ snapshots, check, title = 'Your rank 
   const delta = points.length >= 2 ? first.rank - last.rank : 0;
 
   return (
-    <section aria-label={title} className="rounded-2xl bg-white border border-[#DFE3E8] p-4 space-y-2">
+    <section aria-label={title} className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 space-y-2">
       <h3 className="text-sm font-black text-[#102A43] inline-flex items-center gap-1.5">
         <TrendingUp className="w-4 h-4 text-[#1D6FB8]" /> {title}
       </h3>

@@ -43,7 +43,7 @@ export default function PassProBanner({ variant = 'large', onOpenPassPro, hide =
     return (
       <section aria-label="Pass Pro days remaining" className={darkBanner
         ? `relative overflow-hidden rounded-2xl border p-6 sm:p-9 ${passInfo.passType.panelClass}`
-        : `rounded-2xl border bg-white p-5 sm:p-6 ${passInfo.passType.rowClass}`}>
+        : `rounded-2xl border bg-white dark:bg-[#141822] p-5 sm:p-6 ${passInfo.passType.rowClass}`}>
         <div className="flex flex-wrap items-center gap-2.5">
           <h2 className={`text-[22px] sm:text-[26px] font-extrabold leading-tight ${darkBanner ? 'text-white' : 'text-[#102A43]'}`} style={darkBanner ? { color: '#FFFFFF' } : undefined}>
             Your {passInfo.passType.label} is active

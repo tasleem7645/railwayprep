@@ -18,11 +18,17 @@ test('AdminPanel removes ServiceHub click-walls and adopts Flagship Left-Rail Wo
     '#5B6570',
     '#102A43',
     '#FFF3EC',
-    'fixed inset-0',
     'Viewing details below',
   ]) {
     assert.ok(!adminSrc.includes(forbidden), `AdminPanel.jsx must not contain "${forbidden}"`);
   }
+  // Allow only the responsive mobile slide-in drawer backdrop (md:hidden fixed inset-0),
+  // never a desktop/unconditional full-screen modal overlay wrapping the workstation.
+  const fixedOverlays = adminSrc.split('\n').filter((line) => line.includes('fixed inset-0'));
+  assert.ok(
+    fixedOverlays.every((line) => line.includes('md:hidden')),
+    `AdminPanel.jsx must not use desktop fixed inset-0 overlays; found: ${fixedOverlays.join(' | ')}`
+  );
 
   for (const required of [
     'bg-[#FAF9F6]',
@@ -35,7 +41,7 @@ test('AdminPanel removes ServiceHub click-walls and adopts Flagship Left-Rail Wo
     'globalQuery',
     'Executive Overview',
     'Find in CRM',
-    'Check UTR / Pay',
+    'Check Payment ID',
     'AdminDrilldownPanel',
     'AdminStudent360Modal',
     'AdminCmsEditor',

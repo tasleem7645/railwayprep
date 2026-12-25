@@ -74,7 +74,7 @@ export default function NotificationBell({ user = null, profile = null }) {
         {unread > 0 && <span className="absolute top-1 right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C24E0A] text-white text-[10px] font-bold flex items-center justify-center">{unread}</span>}
       </button>
       {open && (
-        <div className="rp-notification-panel fixed inset-x-3 top-[calc(env(safe-area-inset-top,0px)+60px)] z-50 max-h-[calc(100dvh-76px)] overflow-auto rounded-2xl bg-white border border-[#DFE3E8] shadow-xl p-4 space-y-3 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[360px] sm:max-h-[75vh]">
+        <div className="rp-notification-panel fixed inset-x-3 top-[calc(env(safe-area-inset-top,0px)+60px)] z-50 max-h-[calc(100dvh-76px)] overflow-auto rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xl p-4 space-y-3 sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[360px] sm:max-h-[75vh]">
           <div className="flex items-center justify-between gap-3">
             <h2 className="font-extrabold text-[#102A43]">Notifications</h2>
             <button type="button" aria-label="Close notifications" onClick={() => setOpen(false)}

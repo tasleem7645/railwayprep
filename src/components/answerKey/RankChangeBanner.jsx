@@ -43,7 +43,7 @@ export default function RankChangeBanner({ onRecheck = null, onMoved = null, com
             key={check.id}
             className="rounded-2xl bg-[#EEF5FC] border border-[#BFD9F2] px-4 py-3 flex items-start gap-3"
           >
-            <span className="w-9 h-9 rounded-xl bg-white border border-[#BFD9F2] inline-flex items-center justify-center shrink-0">
+            <span className="w-9 h-9 rounded-xl bg-white dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#252B3B] inline-flex items-center justify-center shrink-0">
               <BellRing className="w-4.5 h-4.5 text-[#1D6FB8]" aria-hidden="true" />
             </span>
             <div className="flex-1 min-w-0">

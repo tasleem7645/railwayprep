@@ -31,8 +31,11 @@ test('AuthModal implements clean 1-Page 1-Step Minimalist UI (Light + Dark) with
   assert.ok(src.includes('dark:bg-[#0B0E14]'), 'AuthModal missing Cool Midnight dark canvas/input background');
   assert.ok(src.includes('bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white'), 'AuthModal missing Saffron CTA with rp-keep-white');
 
-  // Dedicated /login and /signup page mode
-  assert.ok(src.includes('asPage = false'), 'AuthModal must support dedicated asPage route rendering');
+  // Dedicated /login and /signup page mode (asPage kept as alias alongside pageMode)
+  assert.ok(
+    src.includes('asPage: asPageProp = false') && src.includes('const asPage = asPageProp || pageMode'),
+    'AuthModal must support dedicated asPage/pageMode route rendering'
+  );
 });
 
 test('Dedicated /login and /signup routes build cleanly as noindex app shells excluded from sitemap', () => {

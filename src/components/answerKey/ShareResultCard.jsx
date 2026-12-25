@@ -135,7 +135,7 @@ export default function ShareResultCard({ result, shareUrl = 'https://railwaypre
   const btn = 'flex-1 min-h-[44px] rounded-xl text-[13px] sm:text-sm font-black whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer px-2';
 
   return (
-    <section aria-label="Share your result" className="rounded-2xl bg-white border border-[#DFE3E8] p-4 space-y-3">
+    <section aria-label="Share your result" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 space-y-3">
       <h3 className="text-sm font-black text-[#102A43] inline-flex items-center gap-1.5">
         <Share2 className="w-4 h-4 text-[#C24E0A]" /> Share your result
       </h3>

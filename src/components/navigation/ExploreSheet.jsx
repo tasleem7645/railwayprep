@@ -256,7 +256,7 @@ export default function ExploreSheet({
           <button
             type="button"
             onClick={() => { onClose(); onOpenSearch?.(); }}
-            className="mt-4 w-full min-h-[52px] px-4 flex items-center gap-3 rounded-lg bg-white text-left cursor-pointer touch-manipulation"
+            className="mt-4 w-full min-h-[52px] px-4 flex items-center gap-3 rounded-lg bg-white dark:bg-[#141822] text-left cursor-pointer touch-manipulation"
           >
             <Search className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
             <span className="text-[15.5px] text-[#5B6570]">
@@ -405,7 +405,7 @@ export default function ExploreSheet({
       </div>
 
       {/* Footer: plans + account always accessible, at every step */}
-      <div className="shrink-0 border-t border-[#DFE3E8] bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className="shrink-0 border-t border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="max-w-3xl mx-auto grid grid-cols-2 gap-2.5" role="group" aria-label="Plans and account">
           <button
             type="button"
@@ -426,7 +426,7 @@ export default function ExploreSheet({
               if (user) onOpenDashboard?.();
               else onOpenAuth?.();
             }}
-            className="min-h-[56px] px-3.5 py-2.5 flex items-center gap-2.5 text-left bg-white border border-[#DFE3E8] rounded-lg cursor-pointer touch-manipulation min-w-0"
+            className="min-h-[56px] px-3.5 py-2.5 flex items-center gap-2.5 text-left bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-lg cursor-pointer touch-manipulation min-w-0"
           >
             <LogIn className="w-5 h-5 text-[#C24E0A] shrink-0" aria-hidden="true" />
             <span className="flex-1 min-w-0">

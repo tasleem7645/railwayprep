@@ -2478,7 +2478,7 @@ export default function AnswerKeyCheckerPanel({
                     const minQ = getParamedicalMinimumQualifying(category, activeMeritMax || 100);
                     const qualified = activeMeritScore >= minQ.minMarks;
                     return (
-                      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-[#DFE3E8] text-[11px]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px]">
                         <div>
                           <span className="text-[#5B6570]">CEN 05/2026 Minimum Qualifying ({minQ.category} {minQ.minPct}%): </span>
                           <strong className={qualified ? 'text-[#1E7A46]' : 'text-[#BE123C]'}>
@@ -2622,7 +2622,7 @@ export default function AnswerKeyCheckerPanel({
                                   return (
                                     <div
                                       key={`${sec.title}-${card.key}`}
-                                      className={`px-3 py-2.5 rounded-xl bg-white border ${st.row} flex items-center justify-between gap-2.5`}
+                                      className={`px-3 py-2.5 rounded-xl bg-white dark:bg-[#141822] border ${st.row} flex items-center justify-between gap-2.5`}
                                     >
                                       <div className="min-w-0 space-y-0.5">
                                         <div className="flex flex-wrap items-center gap-1.5">
@@ -2729,7 +2729,7 @@ export default function AnswerKeyCheckerPanel({
                       <button
                         type="button"
                         onClick={() => setShowAllZones((v) => !v)}
-                        className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EEF2F6] border border-[#DFE3E8] text-[11px] font-bold text-[#1D6FB8] inline-flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#141822] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-bold text-[#1D6FB8] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <MapPin className="w-3.5 h-3.5" />
                         <span>Other zones (reference only)</span>
@@ -2770,7 +2770,7 @@ export default function AnswerKeyCheckerPanel({
                         {(rankReport.allZoneBenchmarks || []).map((z) => (
                           <div
                             key={z.code}
-                            className="px-2.5 py-1.5 rounded-lg bg-white border border-[#DFE3E8] flex items-center justify-between gap-2"
+                            className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] flex items-center justify-between gap-2"
                           >
                             <span className="font-bold text-[#243444] truncate">{z.name}</span>
                             <span
@@ -2828,7 +2828,7 @@ export default function AnswerKeyCheckerPanel({
                 {result.sections?.length > 0 && (
                   <div className="overflow-x-auto max-w-full rounded-2xl border border-[#DFE3E8]">
                     <table className="w-full min-w-[580px] text-left text-xs">
-                      <thead className="bg-white text-[#1D6FB8] font-black uppercase text-[10px]">
+                      <thead className="bg-white dark:bg-[#141822] text-[#1D6FB8] font-black uppercase text-[10px]">
                         <tr>
                           <th className="px-3 py-2.5">Section</th>
                           <th className="px-2 py-2.5 text-center">Total</th>
@@ -2893,7 +2893,7 @@ export default function AnswerKeyCheckerPanel({
                 {/* BILINGUAL AUTO SUBJECT BREAKDOWN (When Digialm Groups Entire Paper Into 1 Label e.g. RRB ALP) */}
                 {Array.isArray(result.subjectBreakdown) && result.subjectBreakdown.length > 1 && (
                   <div className="rounded-2xl border border-[#BFD9F2] bg-[#EEF5FC] overflow-x-auto max-w-full">
-                    <div className="px-3.5 py-2.5 border-b border-[#BFD9F2] flex flex-wrap items-center justify-between gap-2 bg-white">
+                    <div className="px-3.5 py-2.5 border-b border-[#BFD9F2] dark:border-[#252B3B] flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#141822]">
                       <span className="text-xs font-bold text-[#1D6FB8] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Subject-wise score</span>
@@ -2904,7 +2904,7 @@ export default function AnswerKeyCheckerPanel({
                     </div>
                     <table className="w-full min-w-[580px] text-left text-xs">
                       <thead>
-                        <tr className="text-[10px] uppercase tracking-wider text-[#5B6570] bg-white border-b border-[#DFE3E8]">
+                        <tr className="text-[10px] uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] bg-white dark:bg-[#141822] border-b border-[#DFE3E8] dark:border-[#252B3B]">
                           <th className="px-3 py-2">Subject</th>
                           <th className="px-2 py-2 text-center">Qs</th>
                           <th className="px-2 py-2 text-center text-[#1E7A46]">Right</th>
@@ -3550,7 +3550,7 @@ export default function AnswerKeyCheckerPanel({
                                       key={imgIdx}
                                       src={imgSrc}
                                       alt={`Question ${q.qNo} diagram ${imgIdx + 1}`}
-                                      className="max-h-48 rounded-xl bg-white p-1.5 border border-[#DFE3E8]"
+                                      className="max-h-48 rounded-xl bg-white dark:bg-white p-1.5 border border-[#DFE3E8]"
                                     />
                                   ))}
                                 </div>
@@ -3584,7 +3584,7 @@ export default function AnswerKeyCheckerPanel({
                                         <img
                                           src={opImg}
                                           alt={`Question ${q.qNo} option ${num}`}
-                                          className="max-h-24 rounded-lg bg-white p-1 border border-slate-300"
+                                          className="max-h-24 rounded-lg bg-white dark:bg-white p-1 border border-slate-300"
                                         />
                                       )}
                                     </div>

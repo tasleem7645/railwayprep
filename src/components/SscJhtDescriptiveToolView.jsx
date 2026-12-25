@@ -20,8 +20,8 @@ import { SSC_JHT_DESCRIPTIVE_SETS } from '../data/sscJhtDescriptiveSets';
 
 // Styling conventions copied from FreeToolsContributionView (the existing
 // typing / Stenographer dictation skill tools).
-const card = 'rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
-const inp = 'w-full rounded-xl border border-[#C9DCEC] bg-white px-3 py-2.5 text-[#1C2733]';
+const card = 'rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
+const inp = 'w-full rounded-xl border border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3 py-2.5 text-[#1C2733] dark:text-[#F8FAFC]';
 const btnPrimary = 'px-4 py-2.5 rounded-xl bg-[#C24E0A] text-white font-black disabled:bg-[#D8DEE6] disabled:text-[#5B6570] disabled:cursor-not-allowed';
 const btnGhost = 'px-3 py-2 rounded-lg border border-[#C9DCEC] text-[#102A43] text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed';
 const passageBox = 'rounded-xl bg-[#EFF5FB] p-4 text-[#1C2733] leading-relaxed whitespace-pre-line';
@@ -364,7 +364,7 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
               type="button"
               onClick={() => selectSet(s.id)}
               aria-pressed={s.id === set.id}
-              className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${s.id === set.id ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43]' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}
+              className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${s.id === set.id ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43] dark:text-[#F8FAFC]' : 'border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#3D4A57] dark:text-[#CBD5E1]'}`}
             >
               {s.title}
             </button>
@@ -429,7 +429,7 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => { setSection(s.key); setConfirmKey(null); }}
-                className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${active ? 'border-[#C24E0A] bg-[#C24E0A] text-white' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}
+                className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${active ? 'border-[#C24E0A] bg-[#C24E0A] text-white' : 'border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#3D4A57] dark:text-[#CBD5E1]'}`}
               >
                 <span className="block text-[11px] font-bold tracking-wider opacity-80">{s.short.toUpperCase()}</span>
                 {s.label}
@@ -464,7 +464,7 @@ export default function SscJhtDescriptiveToolView({ onBack = null }) {
               const k = `${set.id}:check:${i}`;
               return (
                 <li key={i}>
-                  <label className="flex items-start gap-3 rounded-xl border border-[#E3EAF2] bg-white p-3 text-sm text-[#3D4A57] cursor-pointer">
+                  <label className="flex items-start gap-3 rounded-xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-3 text-sm text-[#3D4A57] dark:text-[#CBD5E1] cursor-pointer">
                     <input
                       type="checkbox"
                       className="mt-0.5 h-5 w-5 shrink-0 accent-[#C24E0A]"

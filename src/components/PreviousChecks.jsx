@@ -69,7 +69,7 @@ export default function PreviousChecks({ checks, onRecheck, onDelete, onClearAll
                         onClick={() => { onRename(c.id, draftName.trim()); setEditingId(null); }}>
                         <Check className="w-4 h-4" />
                       </button>
-                      <button type="button" aria-label="Cancel" className="p-1.5 rounded-lg bg-white border border-[#DFE3E8] text-[#5B6570] cursor-pointer"
+                      <button type="button" aria-label="Cancel" className="p-1.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] cursor-pointer"
                         onClick={() => setEditingId(null)}>
                         <X className="w-4 h-4" />
                       </button>

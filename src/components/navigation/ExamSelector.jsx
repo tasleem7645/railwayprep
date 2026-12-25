@@ -120,10 +120,10 @@ export default function ExamSelector({
         className={
           mobile
             ? `w-full min-h-[46px] px-3 py-1.5 rounded-lg border flex items-center justify-between gap-3 cursor-pointer touch-manipulation text-left transition-colors ${
-                open ? 'bg-white border-[#C24E0A]' : 'bg-[#16324F] border-white/25 hover:border-white/50'
+                open ? 'bg-white dark:bg-[#141822] border-[#C24E0A]' : 'bg-[#16324F] border-white/25 hover:border-white/50'
               }`
             : `min-h-[48px] px-3 py-1.5 rounded-lg border flex items-center gap-2.5 cursor-pointer touch-manipulation text-left transition-colors ${
-                open ? 'bg-white border-[#C24E0A]' : 'bg-[#16324F] border-white/25 hover:border-white/50'
+                open ? 'bg-white dark:bg-[#141822] border-[#C24E0A]' : 'bg-[#16324F] border-white/25 hover:border-white/50'
               }`
         }
       >
@@ -157,7 +157,7 @@ export default function ExamSelector({
 
       {open && (
         <div
-          className={`absolute z-50 mt-2 rounded-lg bg-white border border-[#DFE3E8] shadow-[0_16px_40px_rgba(16,42,67,0.25)] overflow-hidden ${
+          className={`absolute z-50 mt-2 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_16px_40px_rgba(16,42,67,0.25)] overflow-hidden ${
             mobile ? 'left-0 right-0' : 'left-0 w-[340px]'
           }`}
         >

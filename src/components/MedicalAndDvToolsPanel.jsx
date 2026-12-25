@@ -347,7 +347,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
                 <div className="flex justify-center py-2">
                   <svg
                     viewBox="0 0 240 240"
-                    className="rp-chart w-56 h-56 rounded-full bg-white p-1.5 shadow-xl border-4 border-slate-800"
+                    className="rp-chart w-56 h-56 rounded-full bg-white dark:bg-white p-1.5 shadow-xl border-4 border-slate-800"
                     role="img"
                     aria-label={activePlate.title}
                   >
@@ -435,7 +435,7 @@ export default function MedicalAndDvToolsPanel({ initialMode = 'medical' }) {
               </span>
             </div>
 
-            <div className="rp-chart p-4 sm:p-6 rounded-2xl bg-white flex flex-col items-center justify-center min-h-[210px] border-4 border-slate-800">
+            <div className="rp-chart p-4 sm:p-6 rounded-2xl bg-white dark:bg-white flex flex-col items-center justify-center min-h-[210px] border-4 border-slate-800">
               <div
                 style={{
                   width: LANDOLT_LEVELS[acuityIdx].px,

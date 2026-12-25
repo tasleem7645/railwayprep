@@ -81,7 +81,7 @@ export default function QuickSelector({ onNavigate, selectedGoal, onSelectExamGo
               className={`min-h-[44px] px-3.5 rounded-full border text-[13.5px] font-bold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
                 selected
                   ? 'bg-[#102A43] border-[#102A43] text-white'
-                  : 'bg-white border-[#C9D1D9] text-[#102A43] hover:border-[#C24E0A]'
+                  : 'bg-white dark:bg-[#141822] border-[#C9D1D9] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C24E0A]'
               }`}
             >
               {e.label}
@@ -101,7 +101,7 @@ export default function QuickSelector({ onNavigate, selectedGoal, onSelectExamGo
               className={`min-h-[96px] px-3.5 py-3.5 rounded-lg border text-left cursor-pointer touch-manipulation transition-colors ${
                 b.primary
                   ? 'bg-[#C24E0A] border-[#C24E0A] text-white hover:bg-[#B34A08]'
-                  : 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#C24E0A]'
+                  : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#1C2733] dark:text-[#F8FAFC] hover:border-[#C24E0A]'
               }`}
             >
               <span className="flex items-start justify-between gap-2">

@@ -7,7 +7,7 @@ import { pickEmbedQuiz } from './EmbedDailyQuiz';
 // - /telegram-daily-question (+ /hi/telegram-daily-question): daily question on Telegram
 // Copy is professional English on English pages and Devanagari Hindi on Hindi pages.
 
-const card = 'rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
+const card = 'rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
 const codeBox = 'w-full rounded-xl border border-[#E3EAF2] bg-[#F5F8FC] px-3 py-2.5 font-mono text-[12px] leading-relaxed text-[#102A43]';
 
 function CopyBlock({ label, code, hi }) {
@@ -109,7 +109,7 @@ function WidgetLanding({ lang, nav }) {
             src={`/embed/daily-quiz${hi ? '?lang=hi' : ''}`}
             title={hi ? 'रेलवे दैनिक प्रश्नोत्तरी विजेट — पूर्वावलोकन' : 'Railway Daily Quiz widget — preview'}
             loading="lazy"
-            className="h-[560px] w-full rounded-xl border-0 bg-white"
+            className="h-[560px] w-full rounded-xl border-0 bg-white dark:bg-white"
           />
         </div>
       </section>

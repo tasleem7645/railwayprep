@@ -70,7 +70,7 @@ export default function AnswerKeyFunnel({
   };
 
   return (
-    <section aria-label="Your result and next steps" className="rounded-lg border border-[#DFE3E8] bg-white p-4 sm:p-5 shadow-sm space-y-4 min-w-0">
+    <section aria-label="Your result and next steps" className="rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5 shadow-sm space-y-4 min-w-0">
       <div>
         <h3 className="text-lg font-bold text-[#102A43]">Your result and next steps</h3>
         <p className="mt-1 text-sm text-[#5B6570]">
@@ -181,7 +181,7 @@ export default function AnswerKeyFunnel({
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a href="/pricing" onClick={go('pricing')} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DFE3E8] bg-white px-4 py-2.5 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]">
+              <a href="/pricing" onClick={go('pricing')} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-2.5 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]">
                 View pricing <ArrowRight className="h-4 w-4" />
               </a>
               {onOpenPassPro && (

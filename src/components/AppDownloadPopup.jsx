@@ -286,7 +286,7 @@ export default function AppDownloadPopup({ suppressed = false, canInstallPwa = f
             width="64"
             height="64"
             loading="lazy"
-            className="rounded-lg bg-white p-1 shrink-0"
+            className="rounded-lg bg-white dark:bg-white p-1 shrink-0"
           />
           <div className="text-[11.5px] leading-snug text-slate-300 rp-keep-white">
             <p className="font-bold text-white rp-keep-white">Scan with phone camera</p>

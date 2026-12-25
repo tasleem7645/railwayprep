@@ -13,8 +13,12 @@ test('UserDashboardModal implements Flagship Option 1+5 Cockpit, 6 workspace tab
     'utf8'
   );
 
-  // Opens directly on Overview & Progress without hidden 15-tile wall
-  assert.ok(modal.includes("useState('overview')"), 'UserDashboardModal should default activeTab to overview');
+  // Opens directly on Overview & Progress (honoring ?tab= deep link) without hidden 15-tile wall
+  assert.ok(
+    modal.includes("const [activeTab, setActiveTab] = useState(() =>") &&
+      modal.includes(": 'overview';"),
+    'UserDashboardModal should default activeTab to overview'
+  );
   for (const legacy of ['dashView', 'inDash(', 'backToHub']) {
     assert.ok(!modal.includes(legacy), `UserDashboardModal should not reference legacy hub symbol: ${legacy}`);
   }

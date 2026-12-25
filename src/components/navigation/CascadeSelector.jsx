@@ -210,7 +210,7 @@ export function StepOptions({ label, options = [], stepNumber = null, totalSteps
     );
   }
   return (
-    <div className="rounded-2xl border border-[#E3EAF2] bg-white overflow-hidden animate-[rpStepIn_180ms_ease-out]">
+    <div className="rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] overflow-hidden animate-[rpStepIn_180ms_ease-out]">
       <style>{'@keyframes rpStepIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}'}</style>
       <div className="px-3.5 pt-3 pb-1 flex items-baseline justify-between gap-2">
         <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B6570]">{label}</span>

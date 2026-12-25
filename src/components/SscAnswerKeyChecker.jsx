@@ -153,8 +153,8 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
     setService(key);
   }
 
-  const selectCls = 'w-full rounded-xl border border-[#D7E2EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#102A43]';
-  const chip = (active) => `px-3 py-1.5 rounded-full text-sm font-bold border ${active ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#102A43] border-[#D7E2EE]'}`;
+  const selectCls = 'w-full rounded-xl border border-[#D7E2EE] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3 py-2.5 text-sm font-semibold text-[#102A43] dark:text-[#F8FAFC]';
+  const chip = (active) => `px-3 py-1.5 rounded-full text-sm font-bold border ${active ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#F8FAFC] border-[#D7E2EE] dark:border-[#252B3B]'}`;
 
   const sliceFields = (
     <div className="grid grid-cols-2 gap-3">
@@ -259,7 +259,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
               <p className={`text-xs font-extrabold tracking-wide ${g.group.startsWith('PUBLIC') ? 'text-[#0F766E]' : 'text-[#C24E0A]'}`}>{g.group}</p>
               <div className="grid grid-cols-2 gap-3 mt-2">
                 {g.items.map((t) => (
-                  <button key={t.key} onClick={() => openTile(t.key)} className="text-left bg-white border border-[#E3EAF2] rounded-2xl p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+                  <button key={t.key} onClick={() => openTile(t.key)} className="text-left bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
                     <t.icon className="w-6 h-6 text-[#C24E0A]" />
                     <span className="block font-extrabold text-[#102A43] mt-2">{t.title}</span>
                     <span className="block text-xs text-[#627D98] mt-1">{t.sub}</span>
@@ -278,7 +278,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       )}
 
       {service === 'check' && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-4">
           <h3 className="font-extrabold text-[#102A43]">Check Score & Rank — {exam.label}{selectedStage ? ` · ${selectedStage.label}` : ''}</h3>
           <p className="text-sm text-[#486581]">The SSC response sheet is available inside your login at ssc.gov.in. Upload the sheet HTML file or paste the complete HTML. Your name and roll number stay on this device and are never sent to our server.</p>
           {sliceFields}
@@ -345,21 +345,21 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
           </div>
 
           {result.sessionI && (
-            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+            <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Session-I (Qualifying Only)</h4>
               <p className="text-sm text-[#486581] mt-1">{result.sessionI.score}/{result.sessionI.max} · Qualifying mark: {qualPct}% = {(result.sessionI.max * qualPct / 100).toFixed(1)} marks ({category}) — <b>{result.sessionI.score >= result.sessionI.max * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. Session-I marks are not counted in the merit score.</p>
               <p className="text-sm text-[#486581] mt-1">Session-II qualifying: {qualPct}% = {(150 * qualPct / 100).toFixed(1)}/150 — <b>{result.meritScore >= 150 * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b></p>
             </div>
           )}
           {!result.sessionI && (
-            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+            <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Minimum Qualifying</h4>
               <p className="text-sm text-[#486581] mt-1">For {category}: {qualPct}% = {(result.exam.meritMaxMarks * qualPct / 100).toFixed(2)}/{result.exam.meritMaxMarks} — <b>{result.meritScore >= result.exam.meritMaxMarks * qualPct / 100 ? 'Qualified ✓' : 'Not qualified ✗'}</b>. This is the qualifying floor before normalisation and bonus; the actual cutoff follows the basis above: {exam.cutoffBasis}.</p>
             </div>
           )}
 
           {exam.sectionalGates && result.groups?.length > 0 && (
-            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+            <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Sectional Qualifying Gates</h4>
               <p className="text-xs text-[#627D98] mt-1">Minimum qualifying for {category} is {qualPct}% in each section/module. Failing any gate removes the candidate regardless of the total. {examId === 'ssc-cgl' ? 'DEST is a separate qualifying test (8,000 KDPH).' : 'The Typing/Skill Test is a separate qualifying test for the post.'}</p>
               {result.groups.map((g) => (
@@ -371,7 +371,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
             </div>
           )}
 
-          <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+          <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
             <h4 className="font-extrabold text-[#102A43]">Section-wise Marks</h4>
             {result.sections.map((s) => (
               <div key={s.name} className="flex justify-between gap-3 py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
@@ -381,7 +381,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
             ))}
           </div>
 
-          <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
+          <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-3">
             <h4 className="font-extrabold text-[#102A43]">Share & Challenge</h4>
             <div className="flex flex-wrap gap-2">
               <a className="rounded-xl bg-[#128C4B] text-white font-bold px-4 py-2.5 text-sm" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}>WhatsApp</a>
@@ -398,7 +398,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       )}
 
       {service === 'previous' && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-extrabold text-[#102A43]">Previous SSC Checks</h3>
             {previous.length > 0 && (
@@ -420,7 +420,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       )}
 
       {(service === 'challenge' || service === 'objection') && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-3">
           <h3 className="font-extrabold text-[#102A43]">{service === 'challenge' ? 'Friend Challenge' : 'Objection Helper'}</h3>
           {service === 'objection' ? (
             <p className="text-sm text-[#486581]">SSC objections can be submitted only through your ssc.gov.in login, at <b>₹50 per question</b>, usually within a 3–5 day window. Keep the question number, the correct answer and supporting evidence ready. Objections are not accepted against the final answer key. Check your score first; the list of incorrect questions will then appear in your result.</p>
@@ -434,7 +434,7 @@ export default function SscAnswerKeyChecker({ initialExam = 'ssc-gd', onNavigate
       )}
 
       {service === 'public' && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-4">
           <h3 className="font-extrabold text-[#102A43]">{isStateWise ? 'State-wise' : 'Category-wise'} Cutoff & Toppers — {exam.label}{selectedStage ? ` · ${selectedStage.label}` : ''}</h3>
           <p className="text-sm text-[#486581]">No answer-key check and no login required — for students, YouTubers, bloggers and teachers. {exam.cutoffNote}</p>
           {sliceFields}

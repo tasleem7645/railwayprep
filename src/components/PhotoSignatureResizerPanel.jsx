@@ -376,7 +376,7 @@ export default function PhotoSignatureResizerPanel() {
               </span>
             </div>
 
-            <div className="rounded-2xl bg-white p-3 flex items-center justify-center border border-slate-700 min-h-[180px]">
+            <div className="rounded-2xl bg-white dark:bg-white p-3 flex items-center justify-center border border-slate-700 min-h-[180px]">
               <img
                 src={outputInfo.url}
                 alt="Compressed RRB Output Preview"

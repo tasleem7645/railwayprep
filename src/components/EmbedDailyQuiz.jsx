@@ -108,11 +108,11 @@ export default function EmbedDailyQuiz() {
 
   const shell = dark
     ? 'bg-[#0B1526] text-slate-100 border-slate-700'
-    : 'bg-white text-[#1C2733] border-[#DFE3E8]';
+    : 'bg-white dark:bg-[#141822] text-[#1C2733] dark:text-[#F8FAFC] border-[#DFE3E8] dark:border-[#252B3B]';
   const muted = dark ? 'text-slate-400' : 'text-[#68707A]';
   const optionBase = dark
     ? 'border-slate-700 bg-slate-900 hover:border-orange-400'
-    : 'border-[#DFE3E8] bg-white hover:border-[#C24E0A]';
+    : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] hover:border-[#C24E0A]';
 
   const attribution = (
     <footer className={`mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[12px] ${dark ? 'border-slate-700' : 'border-[#DFE3E8]'}`}>

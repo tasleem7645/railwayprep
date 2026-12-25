@@ -72,7 +72,7 @@ export default function HindiHomeView({ onNavigateTab }) {
       key={card.route}
       href={card.href}
       onClick={nav(card.route)}
-      className={`block min-w-0 border border-[#E3EAF2] rounded-2xl p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C24E0A] bg-white ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7F0]' : ''}`}
+      className={`block min-w-0 border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] hover:border-[#C24E0A] bg-white dark:bg-[#141822] ${card.route === 'hi/daily-quiz' ? 'sm:col-span-2 border-l-[6px] border-l-[#C24E0A] bg-[#FFF7F0]' : ''}`}
     >
       <span className="flex flex-wrap items-center gap-2 text-[16px] font-bold text-[#102A43] break-words">
         {card.route === 'hi/daily-quiz'
@@ -111,7 +111,7 @@ export default function HindiHomeView({ onNavigateTab }) {
             ['Pay ₹49 (₹350 Cut)', 'Pass Pro — 1 Yr + 6M Free (18M)'],
             ['₹0', 'पहला मॉक टेस्ट, बिना लॉगिन'],
           ].map(([value, label]) => (
-            <div key={label} className="min-w-0 rounded-2xl border border-[#E3EAF2] bg-white p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+            <div key={label} className="min-w-0 rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
               <div className="text-[20px] font-extrabold tracking-tight text-[#102A43]">{value}</div>
               <div className="mt-0.5 text-[13px] leading-snug text-[#5B6570]">{label}</div>
             </div>
@@ -132,7 +132,7 @@ export default function HindiHomeView({ onNavigateTab }) {
           {renderCard(DAILY_QUIZ_CARD)}
         </div>
 
-        <section className="mt-8 border border-[#E3EAF2] rounded-2xl bg-white p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+        <section className="mt-8 border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl bg-white dark:bg-[#141822] p-4 sm:p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
           <h2 className="text-[18px] font-bold text-[#102A43]">अभ्यास शुरू करें</h2>
           <ul className="mt-3 space-y-2.5 text-[15px]">
             <li>

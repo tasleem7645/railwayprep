@@ -11,6 +11,7 @@ import {
   Flame,
   Layers,
   Lock,
+  MapPin,
   Play,
   Sparkles,
   Target,
@@ -838,7 +839,7 @@ export default function HomeExactA({
                   <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
                     Today's All-India Live Test
                   </h2>
-                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] line-clamp-2 leading-relaxed mt-0.5">
+                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] line-clamp-3 sm:line-clamp-2 leading-relaxed mt-0.5">
                     {todaySlot?.baseTest
                       ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Mixed Multi-Shift · 9 PM Unlock`
                       : 'RRB NTPC, ALP & Group D Daily CBT · 9 PM Result & Gifts'}
@@ -1434,6 +1435,48 @@ export default function HomeExactA({
                 </button>
               )}
             </div>
+            {guestBoardTab === 'railway' && (
+              <div className="mt-3 pt-3 border-t border-[#ECEFF4] dark:border-[#232938] flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#475569] dark:text-[#94A3B8] mr-1 shrink-0">
+                  <MapPin className="w-3.5 h-3.5 text-[#C24E0A] dark:text-[#FB923C]" aria-hidden="true" />
+                  Quick-Jump Zones:
+                </span>
+                {[
+                  ['prayagraj', 'Prayagraj'],
+                  ['patna', 'Patna'],
+                  ['ranchi', 'Ranchi'],
+                  ['kolkata', 'Kolkata'],
+                  ['mumbai', 'Mumbai'],
+                  ['chennai', 'Chennai'],
+                  ['bilaspur', 'Bilaspur'],
+                  ['secunderabad', 'Secunderabad'],
+                  ['bengaluru', 'Bengaluru'],
+                  ['gorakhpur', 'Gorakhpur'],
+                ].map(([slug, label]) => (
+                  <a
+                    key={slug}
+                    href={`/rrb/${slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openAction(`rrb/${slug}`);
+                    }}
+                    className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F8FAFC] dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#CBD5E1] hover:border-[#1D6FB8] hover:text-[#1D6FB8] dark:hover:text-[#38BDF8] transition whitespace-nowrap"
+                  >
+                    {label}
+                  </a>
+                ))}
+                <a
+                  href="/rrb"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openAction('rrb');
+                  }}
+                  className="px-2.5 py-1 rounded-full text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline whitespace-nowrap"
+                >
+                  All 21 Zones →
+                </a>
+              </div>
+            )}
           </div>
         )}
 

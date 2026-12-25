@@ -164,7 +164,7 @@ export default function WhatIfSimulator({
   return (
     <section
       aria-label="What-if score simulator"
-      className={`rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-4 ${className}`}
+      className={`rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-4 ${className}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -234,7 +234,7 @@ export default function WhatIfSimulator({
             {touched ? `+${formatMarks(delta)} vs your ${formatMarks(base.rawScore)}` : `Your actual score`}
           </div>
         </div>
-        <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] min-w-0">
+        <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] min-w-0">
           <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">
             Normalised (est.)
           </div>
@@ -247,7 +247,7 @@ export default function WhatIfSimulator({
               : 'No normalisation boost yet'}
           </div>
         </div>
-        <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] min-w-0">
+        <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] min-w-0">
           <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Accuracy</div>
           <div className="text-base sm:text-lg font-black text-[#C24E0A] leading-tight">
             {projected.accuracy}%
@@ -257,7 +257,7 @@ export default function WhatIfSimulator({
             {projected.counts.unattempted} skipped
           </div>
         </div>
-        <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] min-w-0">
+        <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] min-w-0">
           <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">
             {zones ? 'Zones above cutoff' : 'Shift rank'}
           </div>

@@ -258,7 +258,7 @@ export function TopicNavBar({ topics = [], activeIndex = 0, onSelect, isDone = f
           aria-label="Select Topic"
           value={activeIndex}
           onChange={(e) => onSelect?.(Number(e.target.value))}
-          className="flex-1 min-w-0 min-h-[48px] px-3.5 rounded-full bg-white border border-[#D7E1EC] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-sm font-bold text-[#102A43] cursor-pointer touch-manipulation focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20"
+          className="flex-1 min-w-0 min-h-[48px] px-3.5 rounded-full bg-white dark:bg-[#141822] border border-[#D7E1EC] dark:border-[#252B3B] shadow-[0_1px_3px_rgba(16,42,67,0.07),0_4px_14px_rgba(16,42,67,0.04)] text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer touch-manipulation focus:outline-none focus:border-[#C24E0A] focus:ring-2 focus:ring-[#C24E0A]/20"
         >
           {topics.map((t, i) => (
             <option key={t.id} value={i}>{t.label}</option>
@@ -275,7 +275,7 @@ export function TopicNavBar({ topics = [], activeIndex = 0, onSelect, isDone = f
             className={`shrink-0 inline-flex items-center gap-1 min-h-[48px] px-2.5 sm:px-3 rounded-full border text-[12px] sm:text-[13px] whitespace-nowrap font-extrabold cursor-pointer touch-manipulation transition-colors ${
               isDone
                 ? 'bg-[#1E7A46] border-[#1E7A46] text-white'
-                : 'bg-white border-[#D7E1EC] text-[#102A43] hover:border-[#1E7A46]'
+                : 'bg-white dark:bg-[#141822] border-[#D7E1EC] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#1E7A46]'
             }`}
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -300,7 +300,7 @@ export function TopicNavBar({ topics = [], activeIndex = 0, onSelect, isDone = f
             className={`shrink-0 min-h-[40px] px-3.5 rounded-full border text-[13px] font-bold whitespace-nowrap cursor-pointer touch-manipulation transition-colors ${
               i === activeIndex
                 ? 'bg-[#C24E0A] border-[#C24E0A] text-white'
-                : 'bg-white border-[#D7E1EC] text-[#3D4A57] hover:border-[#C24E0A]'
+                : 'bg-white dark:bg-[#141822] border-[#D7E1EC] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#C24E0A]'
             }`}
           >
             {t.label}
@@ -321,7 +321,7 @@ export function TopicPrevNext({ topics = [], activeIndex = 0, onSelect }) {
         type="button"
         disabled={isFirst}
         onClick={() => onSelect?.(activeIndex - 1)}
-        className="flex-1 min-h-[52px] px-3 rounded-[10px] border border-[#102A43] bg-white text-[#102A43] text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation disabled:opacity-40 disabled:cursor-default"
+        className="flex-1 min-h-[52px] px-3 rounded-[10px] border border-[#102A43] bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#F8FAFC] text-sm font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation disabled:opacity-40 disabled:cursor-default"
       >
         <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span className="truncate">Previous</span>

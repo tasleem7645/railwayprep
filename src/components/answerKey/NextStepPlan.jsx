@@ -116,7 +116,7 @@ export default function NextStepPlan({ result, onNavigateRoute = null, onStartWe
   return (
     <section
       aria-label="Your next-step plan"
-      className="min-w-0 rounded-2xl border border-[#DFE3E8] bg-white p-4 shadow-sm sm:p-5"
+      className="min-w-0 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 shadow-sm sm:p-5"
     >
       <h3 className="flex items-center gap-2 text-base font-bold text-[#102A43] sm:text-lg">
         <Target className="h-5 w-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
@@ -142,7 +142,7 @@ export default function NextStepPlan({ result, onNavigateRoute = null, onStartWe
                   {i + 1}. {topic.name}
                 </span>
                 {topic.accuracy !== null && (
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#5B6570]">
+                  <span className="rounded-full bg-white dark:bg-[#141822] px-2 py-0.5 text-[11px] font-bold text-[#5B6570] dark:text-[#94A3B8]">
                     {topic.accuracy}% accuracy
                   </span>
                 )}
@@ -169,7 +169,7 @@ export default function NextStepPlan({ result, onNavigateRoute = null, onStartWe
               <a
                 href={topic.notes.href}
                 onClick={go(topic.notes.route, 'notes')}
-                className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DFE3E8] bg-white px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]"
+                className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3.5 py-2 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]"
               >
                 <BookOpen className="h-4 w-4 text-[#1D6FB8]" aria-hidden="true" />
                 Revise {topic.name} — {topic.notes.label}
@@ -212,7 +212,7 @@ export default function NextStepPlan({ result, onNavigateRoute = null, onStartWe
           <a
             href={weakest ? weakest.notes.href : '/notes'}
             onClick={go(weakest ? weakest.notes.route : 'notes', 'notes_step')}
-            className="flex min-h-[52px] items-center gap-3 rounded-lg border border-[#DFE3E8] bg-white px-4 py-3 text-[#102A43] hover:bg-[#F7F9FB]"
+            className="flex min-h-[52px] items-center gap-3 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3 text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]"
           >
             <BookOpen className="h-5 w-5 shrink-0 text-[#1D6FB8]" aria-hidden="true" />
             <span className="min-w-0 flex-1">
@@ -231,7 +231,7 @@ export default function NextStepPlan({ result, onNavigateRoute = null, onStartWe
           <a
             href="/daily-quiz"
             onClick={go('daily-quiz', 'daily_quiz')}
-            className="flex min-h-[52px] items-center gap-3 rounded-lg border border-[#DFE3E8] bg-white px-4 py-3 text-[#102A43] hover:bg-[#F7F9FB]"
+            className="flex min-h-[52px] items-center gap-3 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3 text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]"
           >
             <CalendarCheck2 className="h-5 w-5 shrink-0 text-[#1E7A46]" aria-hidden="true" />
             <span className="min-w-0 flex-1">

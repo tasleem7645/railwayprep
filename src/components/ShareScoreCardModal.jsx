@@ -116,7 +116,7 @@ export default function ShareScoreCardModal({
 
   return (
     <div className="rp-tool-a rp-tool-overlay fixed inset-0 z-[60] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="max-w-lg w-full bg-white border border-[#E3EAF2] rounded-3xl p-5 sm:p-6 shadow-2xl relative my-auto">
+      <div className="max-w-lg w-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-3xl p-5 sm:p-6 shadow-2xl relative my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"

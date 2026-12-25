@@ -127,7 +127,7 @@ export default function FocusPomodoroWidget({ onClose }) {
               setSecondsLeft(m * 60);
             }}
             className={`px-2.5 py-1.5 rounded-full font-bold cursor-pointer transition-colors ${
-              minutes === m ? 'bg-[#102A43] text-white' : 'bg-white text-[#33506E] border border-[#DCE6F0] hover:border-[#C9DCEC]'
+              minutes === m ? 'bg-[#102A43] text-white' : 'bg-white dark:bg-[#141822] text-[#33506E] dark:text-[#CBD5E1] border border-[#DCE6F0] dark:border-[#252B3B] hover:border-[#C9DCEC] dark:hover:border-[#334155]'
             }`}
           >
             {m === 5 ? '5m Break' : `${m}m`}
@@ -151,7 +151,7 @@ export default function FocusPomodoroWidget({ onClose }) {
             setSecondsLeft(minutes * 60);
           }}
           aria-label="Reset timer"
-          className="p-2.5 rounded-full bg-white border border-[#DCE6F0] text-[#33506E] hover:text-[#102A43] hover:bg-[#F7F9FB] cursor-pointer transition-colors"
+          className="p-2.5 rounded-full bg-white dark:bg-[#141822] border border-[#DCE6F0] dark:border-[#252B3B] text-[#33506E] dark:text-[#CBD5E1] hover:text-[#102A43] dark:hover:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230] cursor-pointer transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
@@ -162,7 +162,7 @@ export default function FocusPomodoroWidget({ onClose }) {
           className={`p-2.5 rounded-full border cursor-pointer transition-colors ${
             rainOn
               ? 'bg-[#DCEBFA] border-[#C9DCEC] text-[#1D6FB8]'
-              : 'bg-white border-[#DCE6F0] text-[#5B6B7C] hover:text-[#102A43] hover:bg-[#F7F9FB]'
+              : 'bg-white dark:bg-[#141822] border-[#DCE6F0] dark:border-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]'
           }`}
         >
           {rainOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}

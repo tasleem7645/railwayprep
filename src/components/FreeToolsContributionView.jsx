@@ -51,8 +51,8 @@ function Cta({nav,lang,shareText,path}) {
     {shareText && <Share text={shareText} path={path} />}
   </section>;
 }
-const inp = 'w-full rounded-xl border border-[#C9DCEC] bg-white px-3 py-2.5 text-[#1C2733]';
-const card = 'rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
+const inp = 'w-full rounded-xl border border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3 py-2.5 text-[#1C2733] dark:text-[#F8FAFC]';
+const card = 'rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 space-y-4';
 
 const EDU = [['10th','Class 10 pass',1],['12th','Class 12 pass',2],['iti','Class 10 + ITI',3],['diploma','Diploma / Engineering',4],['graduate','Graduate',5],['btech','B.Tech / B.Sc (Engg/Science)',6]];
 const EDU_REQ = {
@@ -269,7 +269,7 @@ function ChslTyping({lang, nav}) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label={hi ? 'टाइपिंग प्रीसेट चुनें' : 'Choose typing preset'}>
       {CHSL_PRESETS.map((p) => (
         <button key={p.key} onClick={() => reset(p.key)}
-          className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${p.key === presetKey ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43]' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}>
+          className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${p.key === presetKey ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43] dark:text-[#F8FAFC]' : 'border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#3D4A57] dark:text-[#CBD5E1]'}`}>
           {hi ? p.labelHi : p.label}
         </button>
       ))}
@@ -421,7 +421,7 @@ function PointsPanel({lang,onOpenAuth}) {
       {pending.map(r=><div key={r.id} className="rounded-xl bg-[#EFF5FB] p-3 space-y-2 text-sm">
         <p className="text-[#3D4A57]"><b className="text-[#102A43]">{r.issue_type.replace('Contribution: ','')}</b> • {r.reporter_id?(r.reporter_email||'Logged-in contributor'):'Guest (cannot receive points)'}<br/>{r.question_preview||''}</p>
         <div className="flex flex-wrap gap-2 items-center">
-          <select className="rounded-lg border border-[#C9DCEC] bg-white px-2 py-2 text-[#1C2733]" value={awardPts[r.id] ?? defaultAwardPoints(r.issue_type)}
+          <select className="rounded-lg border border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-2 py-2 text-[#1C2733] dark:text-[#F8FAFC]" value={awardPts[r.id] ?? defaultAwardPoints(r.issue_type)}
             onChange={e=>setAwardPts(p=>({...p,[r.id]:Number(e.target.value)}))}>
             {[10,20,30].map(n=><option key={n} value={n}>{n} points</option>)}
           </select>
@@ -471,7 +471,7 @@ function Contribute({lang,nav,onOpenAuth}) {
     <PointsPanel lang={lang} onOpenAuth={onOpenAuth} />
     <div className="grid sm:grid-cols-2 gap-3">
       {rewardCards.map(([enTitle,hiTitle,enPoints,hiPoints])=>
-      <div key={enTitle} className="rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4"><p className="font-black text-[#102A43]">{hi?hiTitle:enTitle}</p><p className="text-[#B34A08] font-bold text-sm">{hi?hiPoints:enPoints} ({hi?'समीक्षा के बाद':'after review'})</p></div>)}
+      <div key={enTitle} className="rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-4"><p className="font-black text-[#102A43]">{hi?hiTitle:enTitle}</p><p className="text-[#B34A08] font-bold text-sm">{hi?hiPoints:enPoints} ({hi?'समीक्षा के बाद':'after review'})</p></div>)}
     </div>
     <div className={card}><h2 className="font-black text-[#102A43] text-lg">{hi?'पॉइंट कैसे कार्य करते हैं':'How points work'}</h2>
       <ul className="list-disc pl-5 text-sm text-[#3D4A57] space-y-1">
@@ -590,7 +590,7 @@ function StenoSkill({lang, nav}) {
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2" role="group" aria-label={hi ? 'स्किल प्रीसेट चुनें' : 'Choose skill preset'}>
       {STENO_PRESETS.map((p) => (
         <button key={p.key} onClick={() => reset(p.key)}
-          className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${p.key === presetKey ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43]' : 'border-[#C9DCEC] bg-white text-[#3D4A57]'}`}>
+          className={`px-3 py-2.5 rounded-xl border text-sm font-bold text-left ${p.key === presetKey ? 'border-[#C24E0A] bg-[#FFF3EC] text-[#102A43] dark:text-[#F8FAFC]' : 'border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#3D4A57] dark:text-[#CBD5E1]'}`}>
           {hi ? p.labelHi : p.label}
         </button>
       ))}
@@ -648,7 +648,7 @@ function Hub({lang,nav}) {
   const hi = lang==='hi';
   return <div className="space-y-5">
     <div className="grid sm:grid-cols-2 gap-3">{TOOLS.map(([route,en,hiTitle,enDesc,hiDesc])=>
-      <button key={route} onClick={()=>nav(hi?`hi/${route}`:route)} className="text-left rounded-2xl border border-[#E3EAF2] bg-white shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 hover:border-[#C24E0A]">
+      <button key={route} onClick={()=>nav(hi?`hi/${route}`:route)} className="text-left rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] shadow-[0_4px_18px_rgba(16,42,67,0.06)] p-5 hover:border-[#C24E0A]">
         <p className="font-black text-[#102A43] text-lg">{hi?hiTitle:en}</p><p className="text-sm text-[#3D4A57] mt-1">{hi?hiDesc:enDesc}</p>
         <p className="text-[#B34A08] font-bold text-sm mt-2">{hi?'मुफ़्त टूल खोलें →':'Open free tool →'}</p></button>)}
     </div>

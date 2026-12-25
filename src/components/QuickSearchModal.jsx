@@ -405,7 +405,7 @@ export default function QuickSearchModal({
 
       <div className="relative w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col rounded-3xl bg-[#F5F8FC] border border-[#DCE6F0] shadow-2xl overflow-hidden">
         {/* Search box + Cancel (single close affordance) */}
-        <div className="flex items-center gap-2.5 px-3.5 py-3 bg-white border-b border-[#E3EAF2]">
+        <div className="flex items-center gap-2.5 px-3.5 py-3 bg-white dark:bg-[#141822] border-b border-[#E3EAF2] dark:border-[#252B3B]">
           <div className="flex-1 min-w-0 flex items-center gap-2 px-3.5 rounded-2xl bg-[#F5F8FC] border border-[#DCE6F0] focus-within:border-[#C24E0A]">
             <Search className="w-4.5 h-4.5 text-[#5B6B7C] shrink-0" />
             <input
@@ -467,7 +467,7 @@ export default function QuickSearchModal({
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
+                    className="px-3 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[13px] text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
                   >
                     <Clock className="w-3.5 h-3.5 text-[#5B6B7C]" />
                     {term}
@@ -486,7 +486,7 @@ export default function QuickSearchModal({
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
+                    className="px-3 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[13px] text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
                   >
                     <TrendingUp className="w-3.5 h-3.5 text-[#C24E0A]" />
                     {term}
@@ -505,7 +505,7 @@ export default function QuickSearchModal({
                     key={term}
                     type="button"
                     onClick={() => setQuery(term)}
-                    className="px-3 py-2 rounded-full bg-white border border-[#E3EAF2] text-[13px] text-[#102A43] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
+                    className="px-3 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[13px] text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#C24E0A]"
                   >
                     <TrendingUp className="w-3.5 h-3.5 text-[#1D6FB8]" />
                     {term}
@@ -516,7 +516,7 @@ export default function QuickSearchModal({
           )}
 
           {displayResults.length === 0 ? (
-            <div className="py-10 px-4 text-center bg-white rounded-2xl border border-[#E3EAF2]">
+            <div className="py-10 px-4 text-center bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B]">
               <p className="text-sm font-bold text-[#102A43]">
                 No matches for &ldquo;{query}&rdquo;
               </p>
@@ -535,7 +535,7 @@ export default function QuickSearchModal({
                   .filter(({ item }) => (item.group || 'Exams') === group);
                 if (groupItems.length === 0) return null;
                 return (
-                  <section key={group} className="bg-white rounded-2xl border border-[#E3EAF2] shadow-sm px-3.5 py-3">
+                  <section key={group} className="bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-sm px-3.5 py-3">
                     <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-[#102A43] mb-1">
                       {group}
                     </h3>

@@ -182,7 +182,7 @@ export default function MeritChanceMeter({
     return (
       <section
         aria-label="Merit chance"
-        className="min-w-0 rounded-2xl border border-[#DFE3E8] bg-white p-4 shadow-sm sm:p-5"
+        className="min-w-0 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 shadow-sm sm:p-5"
       >
         <h3 className="flex items-center gap-2 text-base font-bold text-[#102A43] sm:text-lg">
           <Gauge className="h-5 w-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
@@ -209,7 +209,7 @@ export default function MeritChanceMeter({
   return (
     <section
       aria-label="Merit chance"
-      className="min-w-0 rounded-2xl border border-[#DFE3E8] bg-white p-4 shadow-sm sm:p-5"
+      className="min-w-0 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 shadow-sm sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">

@@ -39,7 +39,7 @@ export default function NotFoundView({ onNavigateTab, onOpenSearch }) {
   return (
     <div className="bg-[#F5F8FC] text-[#1C2733]">
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <section className="rounded-2xl border border-[#E3EAF2] bg-white p-6 text-center shadow-[0_4px_18px_rgba(16,42,67,0.06)] sm:p-10">
+        <section className="rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-6 text-center shadow-[0_4px_18px_rgba(16,42,67,0.06)] sm:p-10">
           <p className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-[#B34A08]">Error 404</p>
           <h1 className="mt-3 text-[28px] font-extrabold leading-tight tracking-tight text-[#102A43] sm:text-[36px]">
             This page could not be found
@@ -62,7 +62,7 @@ export default function NotFoundView({ onNavigateTab, onOpenSearch }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search tests, PYQs, notes and tools"
-              className="min-h-[52px] flex-1 rounded-[10px] border border-[#C9DCEC] bg-white px-4 text-[15px] text-[#1C2733] outline-none placeholder:text-[#68707A] focus:border-[#C24E0A]"
+              className="min-h-[52px] flex-1 rounded-[10px] border border-[#C9DCEC] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 text-[15px] text-[#1C2733] dark:text-[#F8FAFC] outline-none placeholder:text-[#68707A] dark:text-[#94A3B8] focus:border-[#C24E0A]"
             />
             <button
               type="submit"
@@ -90,7 +90,7 @@ export default function NotFoundView({ onNavigateTab, onOpenSearch }) {
               key={route}
               href={href}
               onClick={nav(route)}
-              className="block min-w-0 rounded-2xl border border-[#E3EAF2] bg-white p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] transition-colors hover:border-[#C24E0A]"
+              className="block min-w-0 rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-5 shadow-[0_4px_18px_rgba(16,42,67,0.06)] transition-colors hover:border-[#C24E0A]"
             >
               <span className="flex items-center gap-2 text-[16px] font-bold text-[#102A43]">
                 <Icon className="h-5 w-5 shrink-0 text-[#B34A08]" aria-hidden="true" />

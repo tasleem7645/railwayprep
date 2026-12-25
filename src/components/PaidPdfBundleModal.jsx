@@ -96,7 +96,7 @@ export default function PaidPdfBundleModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-[#102A43]/60 flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="paid-pdf-modal-title">
-      <div className="max-w-2xl w-full max-h-[90vh] bg-white border border-[#F0C9A8] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-7 shadow-[0_2px_8px_rgba(16,42,67,0.10)] relative flex flex-col overflow-hidden">
+      <div className="max-w-2xl w-full max-h-[90vh] bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#252B3B] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-7 shadow-[0_2px_8px_rgba(16,42,67,0.10)] relative flex flex-col overflow-hidden">
         <button
           type="button"
           onClick={onClose}
@@ -140,7 +140,7 @@ export default function PaidPdfBundleModal({
                   className={`min-h-[40px] px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer transition-colors ${
                     selectedExamKey === ex.key
                       ? 'bg-[#C24E0A] text-white'
-                      : 'bg-white border border-[#DFE3E8] text-[#102A43] hover:border-[#C3CCD4]'
+                      : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C3CCD4] dark:hover:border-[#334155]'
                   }`}
                 >
                   {ex.label}
@@ -158,7 +158,7 @@ export default function PaidPdfBundleModal({
                   className={`min-h-[40px] px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer border ${
                     activeYear.key === yr.key
                       ? 'bg-[#102A43] text-white border-[#102A43]'
-                      : 'bg-white text-[#102A43] border-[#DFE3E8] hover:border-[#C3CCD4]'
+                      : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#F8FAFC] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#C3CCD4] dark:hover:border-[#334155]'
                   }`}
                 >
                   {yr.shortLabel}
@@ -174,7 +174,7 @@ export default function PaidPdfBundleModal({
               <select
                 value={selectedTest?.id || ''}
                 onChange={(e) => setSelectedTestId(e.target.value)}
-                className="w-full min-h-[48px] px-3 py-2.5 rounded-md bg-white border border-[#C3CCD4] text-xs font-bold text-[#102A43] focus:outline-none focus:border-[#C24E0A] cursor-pointer"
+                className="w-full min-h-[48px] px-3 py-2.5 rounded-md bg-white dark:bg-[#141822] border border-[#C3CCD4] dark:border-[#252B3B] text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] focus:outline-none focus:border-[#C24E0A] cursor-pointer"
               >
                 {shiftsList.map((t) => {
                   const st = getPdfAccess(t);
@@ -191,7 +191,7 @@ export default function PaidPdfBundleModal({
 
           {/* PDF Language & Layout Options */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] space-y-2">
+            <div className="p-3.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-2">
               <div className="text-[11px] font-bold text-[#5B6570] flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                 <span>PDF Language Mode</span>
@@ -209,7 +209,7 @@ export default function PaidPdfBundleModal({
                     className={`min-h-[44px] py-2 rounded-md text-[11px] font-bold cursor-pointer border ${
                       langMode === l.key
                         ? 'bg-[#C24E0A] text-white border-[#C24E0A]'
-                        : 'bg-white border-[#DFE3E8] text-[#102A43] hover:border-[#C3CCD4]'
+                        : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C3CCD4] dark:hover:border-[#334155]'
                     }`}
                   >
                     {l.label}
@@ -218,7 +218,7 @@ export default function PaidPdfBundleModal({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-lg bg-white border border-[#DFE3E8] space-y-2">
+            <div className="p-3.5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-2">
               <div className="text-[11px] font-bold text-[#5B6570] flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-[#C24E0A]" aria-hidden="true" />
                 <span>Paper Format</span>
@@ -235,7 +235,7 @@ export default function PaidPdfBundleModal({
                     className={`min-h-[44px] py-2 rounded-md text-[11px] font-bold cursor-pointer border ${
                       layoutMode === m.key
                         ? 'bg-[#102A43] text-white border-[#102A43]'
-                        : 'bg-white border-[#DFE3E8] text-[#102A43] hover:border-[#C3CCD4]'
+                        : 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C3CCD4] dark:hover:border-[#334155]'
                     }`}
                   >
                     {m.label}
@@ -278,7 +278,7 @@ export default function PaidPdfBundleModal({
                     type="button"
                     disabled={generating}
                     onClick={() => handleExportPdf('offline')}
-                    className="min-h-[48px] py-3 rounded-md bg-white hover:bg-[#F6F8F9] text-[#102A43] border border-[#C3CCD4] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="min-h-[48px] py-3 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F6F8F9] dark:hover:bg-[#1B2230] text-[#102A43] dark:text-[#F8FAFC] border border-[#C3CCD4] dark:border-[#252B3B] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <Download className="w-4 h-4" />
                     <span>Download Offline Sheet</span>

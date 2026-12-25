@@ -312,7 +312,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
                 key={t.id}
                 type="button"
                 onClick={() => answerWith(t, t.label)}
-                className="px-2.5 py-1.5 rounded-full bg-white hover:border-[#C24E0A] border border-[#C9DCEC] text-[11px] font-bold text-[#102A43] cursor-pointer"
+                className="px-2.5 py-1.5 rounded-full bg-white dark:bg-[#141822] hover:border-[#C24E0A] border border-[#C9DCEC] dark:border-[#252B3B] text-[11px] font-bold text-[#102A43] dark:text-[#F8FAFC] cursor-pointer"
               >
                 {t.label}
               </button>
@@ -326,7 +326,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
             className={
               m.role === 'user'
                 ? 'ml-10 px-3.5 py-2.5 rounded-2xl rounded-br-md bg-[#102A43] text-white text-[13px] leading-relaxed whitespace-pre-wrap break-words'
-                : 'mr-4 px-3.5 py-3 rounded-2xl rounded-bl-md bg-white border border-[#E3EAF2] shadow-sm text-[#102A43] text-[13px] leading-relaxed space-y-2'
+                : 'mr-4 px-3.5 py-3 rounded-2xl rounded-bl-md bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] shadow-sm text-[#102A43] dark:text-[#F8FAFC] text-[13px] leading-relaxed space-y-2'
             }
           >
             <div className="whitespace-pre-wrap break-words">{m.text}</div>
@@ -371,7 +371,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
         ))}
 
         {supportOpen && (
-          <form onSubmit={submitSupport} className="mr-4 p-3.5 rounded-2xl bg-white border border-[#E3EAF2] shadow-sm space-y-2">
+          <form onSubmit={submitSupport} className="mr-4 p-3.5 rounded-2xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] shadow-sm space-y-2">
             <p className="text-[12px] font-extrabold text-[#102A43]">Support ticket</p>
             <input
               value={support.subject}
@@ -391,7 +391,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
               <button type="submit" disabled={supportState === 'sending'} className="px-3.5 py-2 rounded-full bg-[#C24E0A] hover:bg-[#B34A08] text-white font-bold text-[12px] disabled:opacity-50 cursor-pointer">
                 {supportState === 'sending' ? 'Sending…' : 'Send ticket'}
               </button>
-              <button type="button" onClick={() => setSupportOpen(false)} className="px-3.5 py-2 rounded-full bg-white border border-[#DCE6F0] text-[#33506E] font-bold text-[12px] cursor-pointer">
+              <button type="button" onClick={() => setSupportOpen(false)} className="px-3.5 py-2 rounded-full bg-white dark:bg-[#141822] border border-[#DCE6F0] dark:border-[#252B3B] text-[#33506E] dark:text-[#CBD5E1] font-bold text-[12px] cursor-pointer">
                 Cancel
               </button>
             </div>
@@ -401,7 +401,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
 
       <form
         onSubmit={(e) => { e.preventDefault(); handleAsk(); }}
-        className="px-3 pt-2.5 pb-2 border-t border-[#E3EAF2] bg-white"
+        className="px-3 pt-2.5 pb-2 border-t border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822]"
       >
         {voiceNotice && (
           <p className="mb-2 px-3 py-2 rounded-xl bg-[#FFF4E8] border border-[#F6D9BC] text-[11.5px] font-semibold text-[#8A4A12]" role="status">

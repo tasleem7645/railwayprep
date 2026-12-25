@@ -23,12 +23,12 @@ export default function HomeFaqSection({ onOpenRoute }) {
         </p>
       </div>
 
-      <div className="bg-white border border-[#DFE3E8] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] divide-y divide-[#DFE3E8] overflow-hidden">
+      <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] divide-y divide-[#DFE3E8] dark:divide-[#252B3B] overflow-hidden">
         {HOME_FAQS.map((item, idx) => (
           <details
             key={item.q}
             open={idx === 0}
-            className="group bg-white"
+            className="group bg-white dark:bg-[#141822]"
           >
             <summary className="list-none flex items-center justify-between gap-3 px-4 py-3 cursor-pointer text-sm font-semibold text-[#1C2733] select-none">
               <span>{item.q}</span>
@@ -43,7 +43,7 @@ export default function HomeFaqSection({ onOpenRoute }) {
 
       {onOpenRoute && (
         <div className="mt-4 space-y-4">
-          <div className="rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] p-4 sm:p-5">
+          <div className="rounded-lg bg-white dark:bg-[#141822] border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#1D6FB8]">
                 Featured Exam &amp; Formula Study Guides
@@ -67,7 +67,7 @@ export default function HomeFaqSection({ onOpenRoute }) {
                   key={g.key}
                   href={`/${g.key}`}
                   onClick={(e) => { e.preventDefault(); onOpenRoute(g.key); }}
-                  className="px-3 py-2 rounded-md text-[13px] bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] hover:border-[#B9C4CE] text-[#1C2733] hover:text-[#1D6FB8] font-semibold transition-colors truncate"
+                  className="px-3 py-2 rounded-md text-[13px] bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-[#1C2733] dark:text-[#F8FAFC] hover:text-[#1D6FB8] font-semibold transition-colors truncate"
                 >
                   {g.label}
                 </a>

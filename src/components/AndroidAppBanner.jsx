@@ -36,7 +36,7 @@ export default function AndroidAppBanner() {
             width="116"
             height="116"
             loading="lazy"
-            className="rounded-xl bg-white p-2"
+            className="rounded-xl bg-white dark:bg-white p-2"
           />
           <p className="text-[12px] font-semibold text-slate-300">Scan to download</p>
         </div>

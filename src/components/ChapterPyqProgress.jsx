@@ -70,7 +70,7 @@ export function ChapterPyqBookmarkButton({ bookmarked, onToggle, lang = 'en' }) 
       className={`inline-flex items-center justify-center w-9 h-9 rounded-full border cursor-pointer touch-manipulation ${
         bookmarked
           ? 'bg-[#FFF3EC] border-[#F5C6A8] text-[#C24E0A]'
-          : 'bg-white border-[#E3EAF2] text-[#5B6570] hover:text-[#102A43]'
+          : 'bg-white dark:bg-[#141822] border-[#E3EAF2] dark:border-[#252B3B] text-[#5B6570] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-[#F8FAFC]'
       }`}
     >
       <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-[#C24E0A]' : ''}`} aria-hidden="true" />

@@ -79,7 +79,7 @@ export default function HomeDesignASections({
                   key={tile.id}
                   type="button"
                   onClick={tile.onClick}
-                  className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 min-h-[128px] cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] hover:-translate-y-0.5 transition-all touch-manipulation"
+                  className="text-left bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 min-h-[128px] cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] hover:-translate-y-0.5 transition-all touch-manipulation"
                 >
                   <span className={`inline-flex w-11 h-11 rounded-xl items-center justify-center ${tile.iconBg}`}>
                     <Icon className="w-5 h-5" aria-hidden="true" />
@@ -120,7 +120,7 @@ export default function HomeDesignASections({
                   type="button"
                   disabled={Boolean(loadingTestId)}
                   onClick={() => onStartMock?.(test)}
-                  className="relative text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 pr-10 cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow touch-manipulation disabled:opacity-60"
+                  className="relative text-left bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 pr-10 cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow touch-manipulation disabled:opacity-60"
                 >
                   {isFree && (
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#2EE59D] text-[#06351F] text-[11px] font-extrabold tracking-wide">
@@ -149,7 +149,7 @@ export default function HomeDesignASections({
           <button
             type="button"
             onClick={() => onOpenTab?.('daily-quiz')}
-            className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 min-h-[118px] cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow touch-manipulation"
+            className="text-left bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 min-h-[118px] cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow touch-manipulation"
           >
             <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#FDE8D7] text-[#B34A08]">
               <Zap className="w-5 h-5" aria-hidden="true" />
@@ -160,7 +160,7 @@ export default function HomeDesignASections({
           <button
             type="button"
             onClick={() => onOpenTab?.('current-affairs')}
-            className="text-left bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 min-h-[118px] cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow touch-manipulation"
+            className="text-left bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 sm:p-5 min-h-[118px] cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow touch-manipulation"
           >
             <span className="inline-flex w-11 h-11 rounded-xl items-center justify-center bg-[#DCEBFA] text-[#102A43]">
               <Newspaper className="w-5 h-5" aria-hidden="true" />

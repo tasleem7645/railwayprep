@@ -209,7 +209,7 @@ export default function LiveMegaBanner({
               <button
                 type="button"
                 onClick={() => setShowToppers((prev) => !prev)}
-                className="flex-1 sm:flex-none justify-center min-h-[44px] px-3.5 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[var(--rp-text)] font-bold text-xs cursor-pointer flex items-center gap-1"
+                className="flex-1 sm:flex-none justify-center min-h-[44px] px-3.5 py-2.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#FFF3EC] dark:hover:bg-[#1B2230] border border-[#C3CCD4] dark:border-[#252B3B] text-[var(--rp-text)] font-bold text-xs cursor-pointer flex items-center gap-1"
               >
                 <Trophy className="w-3.5 h-3.5 text-[#102A43]" />
                 <span>AIR Toppers</span>
@@ -231,7 +231,7 @@ export default function LiveMegaBanner({
                     const msg = `*All-India Weekend Mega Mock Challenge!*\nI scored *${localAttempt.score}/${activeShift.maxMarks || 100}*.\nBeat my score here:\n${url}`;
                     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
                   }}
-                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-3.5 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#1D6FB8] font-bold text-xs cursor-pointer flex items-center gap-1"
+                  className="flex-1 sm:flex-none justify-center min-h-[44px] px-3.5 py-2.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#FFF3EC] dark:hover:bg-[#1B2230] border border-[#C3CCD4] dark:border-[#252B3B] text-[#1D6FB8] font-bold text-xs cursor-pointer flex items-center gap-1"
                 >
                   <Swords className="w-3.5 h-3.5" />
                   <span>Challenge Friend</span>

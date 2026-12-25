@@ -23,7 +23,7 @@ export default function RelatedLinksSection({ routeKey = 'home', onNavigateTab }
       aria-label={hi ? 'संबंधित पृष्ठ' : 'Related pages'}
       className="mx-auto w-full max-w-6xl px-4 pb-10 pt-2 sm:px-6"
     >
-      <div className="rounded-2xl border border-[#DFE3E8] bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-5 shadow-sm sm:p-6">
         <h2 className="text-lg font-extrabold text-[#102A43] sm:text-xl">
           {hi ? 'और देखें' : 'Explore more'}
         </h2>

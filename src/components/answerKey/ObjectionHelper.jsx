@@ -177,7 +177,7 @@ export default function ObjectionHelper({
   return (
     <section
       aria-label="Objection helper"
-      className="min-w-0 rounded-2xl border border-[#DFE3E8] bg-white p-4 shadow-sm sm:p-5"
+      className="min-w-0 rounded-2xl border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 shadow-sm sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -194,7 +194,7 @@ export default function ObjectionHelper({
           <button
             type="button"
             onClick={() => handleCopy('all', copyAllText, 'all')}
-            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DFE3E8] bg-white px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]"
+            className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3.5 py-2 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]"
           >
             {copiedKey === 'all' ? (
               <Check className="h-4 w-4 text-[#1E7A46]" aria-hidden="true" />
@@ -286,7 +286,7 @@ export default function ObjectionHelper({
                 const isOpen = openKey === key;
                 const draft = buildObjectionText(result, q || { id: qid });
                 return (
-                  <li key={key} className="rounded-lg border border-[#DFE3E8] bg-white px-3.5 py-3">
+                  <li key={key} className="rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3.5 py-3">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                       {q && <span className="font-bold text-[#102A43]">Q.{q.qNo}</span>}
                       <span className="font-mono text-[13px] font-semibold text-[#1D6FB8]">
@@ -358,7 +358,7 @@ export default function ObjectionHelper({
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenKey(isOpen ? null : key)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#DFE3E8] bg-white px-3.5 py-2 text-sm font-bold text-[#102A43] hover:bg-[#F7F9FB]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3.5 py-2 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]"
                       >
                         {isOpen ? 'Hide draft' : 'Preview draft'}
                         {isOpen ? (
@@ -374,7 +374,7 @@ export default function ObjectionHelper({
                           className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-bold ${
                             flaggedByMe
                               ? 'border-[#F5B8C4] bg-[#FFF1F2] text-[#BE123C]'
-                              : 'border-[#DFE3E8] bg-white text-[#102A43] hover:bg-[#F7F9FB]'
+                              : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]'
                           }`}
                         >
                           <Flag className="h-4 w-4" aria-hidden="true" />

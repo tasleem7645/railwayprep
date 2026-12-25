@@ -47,7 +47,7 @@ export default function AffiliateBooksSection() {
                 className={`min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedSubject === f.key
                     ? 'bg-[#C24E0A] text-white font-black'
-                    : 'bg-white border border-[#DFE3E8] text-[#102A43] hover:border-[#C3CCD4] hover:bg-[#F7F9FB]'
+                    : 'bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C3CCD4] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]'
                 }`}
               >
                 {f.label}
@@ -61,7 +61,7 @@ export default function AffiliateBooksSection() {
           {filteredBooks.map(book => (
             <div 
               key={book.id}
-              className="p-5 rounded-lg bg-white border border-[#DFE3E8] hover:border-[#C3CCD4] transition-colors shadow-[0_1px_3px_rgba(16,42,67,0.07)] flex flex-col justify-between group"
+              className="p-5 rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#C3CCD4] transition-colors shadow-[0_1px_3px_rgba(16,42,67,0.07)] flex flex-col justify-between group"
             >
               <div>
                 {/* Book Badge */}

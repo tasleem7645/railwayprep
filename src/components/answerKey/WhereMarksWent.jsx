@@ -40,7 +40,7 @@ const GAP_COLORS = {
 
 function StatTile({ label, value, sub, valueClass = 'text-[#102A43]' }) {
   return (
-    <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] min-w-0">
+    <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] min-w-0">
       <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">{label}</div>
       <div className={`text-base sm:text-lg font-black leading-tight ${valueClass}`}>{value}</div>
       {sub ? <div className="text-[10px] text-[#5B6570] leading-snug">{sub}</div> : null}
@@ -59,7 +59,7 @@ export default function WhereMarksWent({ result, className = '' }) {
   return (
     <section
       aria-label="Where your marks went"
-      className={`rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-4 ${className}`}
+      className={`rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-4 ${className}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
@@ -266,7 +266,7 @@ export default function WhereMarksWent({ result, className = '' }) {
 
       {/* Marked-for-review split (only when the sheet carries status) */}
       {markedReview && (
-        <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] space-y-1">
+        <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1">
           <div className="text-xs font-bold text-[#102A43] flex items-center gap-1.5">
             <Bookmark className="w-3.5 h-3.5 text-[#C24E0A]" />
             <span>Questions you marked for review: {markedReview.marked.total}</span>

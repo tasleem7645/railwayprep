@@ -194,7 +194,7 @@ export function OptionContentRenderer({ value = '' }) {
             alt={p.alt}
             loading="lazy"
             style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-            className="inline-block max-h-14 sm:max-h-16 max-w-full bg-white text-slate-900 px-2 py-1 rounded-lg border border-slate-300/70 shadow-sm object-contain align-middle"
+            className="inline-block max-h-14 sm:max-h-16 max-w-full bg-white dark:bg-white text-slate-900 px-2 py-1 rounded-lg border border-slate-300/70 shadow-sm object-contain align-middle"
           />
         )
       )}
@@ -246,14 +246,14 @@ export default function QuestionContentRenderer({ text = '', image = null, class
               onClick={() => setZoomSrc(p.src)}
               title="Tap to zoom diagram/equation"
               style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-              className="inline-flex items-center bg-white text-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-300 shadow-sm hover:ring-2 hover:ring-sky-400 cursor-zoom-in"
+              className="inline-flex items-center bg-white dark:bg-white text-slate-900 px-2.5 py-1.5 rounded-xl border border-slate-300 shadow-sm hover:ring-2 hover:ring-sky-400 cursor-zoom-in"
             >
               <img
                 src={p.src}
                 alt={p.alt}
                 loading="lazy"
                 style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-                className={`${p.alt === 'Question' ? 'max-h-52 sm:max-h-64' : 'max-h-40'} max-w-full bg-white object-contain`}
+                className={`${p.alt === 'Question' ? 'max-h-52 sm:max-h-64' : 'max-h-40'} max-w-full bg-white dark:bg-white object-contain`}
               />
             </button>
           )
@@ -339,14 +339,14 @@ export default function QuestionContentRenderer({ text = '', image = null, class
             type="button"
             onClick={() => setZoomSrc(image)}
             style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-            className="group p-2.5 rounded-xl bg-white text-slate-900 border border-slate-300 inline-block shadow-lg hover:ring-2 hover:ring-sky-400 cursor-zoom-in transition-all"
+            className="group p-2.5 rounded-xl bg-white dark:bg-white text-slate-900 border border-slate-300 inline-block shadow-lg hover:ring-2 hover:ring-sky-400 cursor-zoom-in transition-all"
             title="Tap to zoom"
           >
             <img
               src={image}
               alt="Question Figure / Diagram"
               style={{ colorScheme: 'light', forcedColorAdjust: 'none' }}
-              className="max-h-52 sm:max-h-64 max-w-full rounded-lg bg-white object-contain"
+              className="max-h-52 sm:max-h-64 max-w-full rounded-lg bg-white dark:bg-white object-contain"
               loading="lazy"
             />
           </button>
@@ -368,7 +368,7 @@ export default function QuestionContentRenderer({ text = '', image = null, class
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-3xl w-full bg-white rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-300 text-center"
+            className="relative max-w-3xl w-full bg-white dark:bg-white rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-300 text-center"
           >
             <button
               type="button"

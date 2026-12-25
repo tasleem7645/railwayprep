@@ -167,8 +167,8 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
     else window.location.href = `/${routes[b]}`;
   }
 
-  const selectCls = 'w-full rounded-xl border border-[#D7E2EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#102A43]';
-  const numCls = 'w-full rounded-xl border border-[#D7E2EE] bg-white px-3 py-2.5 text-sm font-semibold text-[#102A43]';
+  const selectCls = 'w-full rounded-xl border border-[#D7E2EE] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3 py-2.5 text-sm font-semibold text-[#102A43] dark:text-[#F8FAFC]';
+  const numCls = 'w-full rounded-xl border border-[#D7E2EE] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3 py-2.5 text-sm font-semibold text-[#102A43] dark:text-[#F8FAFC]';
 
   const sliceFields = (
     <div className="grid grid-cols-2 gap-3">
@@ -242,7 +242,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
               <p className={`text-xs font-extrabold tracking-wide ${g.group.startsWith('PUBLIC') ? 'text-[#0F766E]' : 'text-[#C24E0A]'}`}>{g.group}</p>
               <div className="grid grid-cols-2 gap-3 mt-2">
                 {g.items.map((t) => (
-                  <button key={t.key} onClick={() => openTile(t.key)} className="text-left bg-white border border-[#E3EAF2] rounded-2xl p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
+                  <button key={t.key} onClick={() => openTile(t.key)} className="text-left bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-4 shadow-[0_4px_18px_rgba(16,42,67,0.06)]">
                     <t.icon className="w-6 h-6 text-[#C24E0A]" />
                     <span className="block font-extrabold text-[#102A43] mt-2">{t.title}</span>
                     <span className="block text-xs text-[#627D98] mt-1">{t.sub}</span>
@@ -261,7 +261,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
       )}
 
       {service === 'check' && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-4">
           <h3 className="font-extrabold text-[#102A43]">{exam.estimator ? 'Estimate Score & Rank' : 'Check Score & Rank'} — {exam.label}{stage ? ` · ${stage.label}` : ''}</h3>
           {!selectionComplete && <p className="text-sm font-semibold text-[#B45309]">Select Board, Exam and Stage above first. Each exam and stage has its own marking rules and rank pool.</p>}
           {sliceFields}
@@ -313,7 +313,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
           </div>
 
           {(stage.passMarks != null || qualPct != null) && (
-            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+            <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Qualifying Verdict</h4>
               <p className="text-sm text-[#486581] mt-1">
                 {stage.passMarks != null
@@ -326,7 +326,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
           )}
 
           {result.sections.some((s) => s.qualifyingPct) && (
-            <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+            <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
               <h4 className="font-extrabold text-[#102A43]">Sectional Qualifying Gates</h4>
               {result.sections.filter((s) => s.qualifyingPct).map((s) => (
                 <div key={s.name} className="flex justify-between gap-3 py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
@@ -338,7 +338,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
             </div>
           )}
 
-          <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+          <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
             <h4 className="font-extrabold text-[#102A43]">Section-wise Marks</h4>
             {result.sections.map((s) => (
               <div key={s.name} className="flex justify-between gap-3 py-2 border-b border-[#EEF3F8] last:border-0 text-sm">
@@ -349,7 +349,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
             ))}
           </div>
 
-          <div className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
+          <div className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-3">
             <h4 className="font-extrabold text-[#102A43]">Share & Challenge</h4>
             <div className="flex flex-wrap gap-2">
               <a className="rounded-xl bg-[#128C4B] text-white font-bold px-4 py-2.5 text-sm" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}>WhatsApp</a>
@@ -366,7 +366,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
       )}
 
       {service === 'previous' && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5">
           <div className="flex items-center justify-between gap-2">
             <h3 className="font-extrabold text-[#102A43]">Previous {BOARD_SHORT_LABELS[initialBoard] || ''} Checks</h3>
             {previous.length > 0 && (
@@ -388,7 +388,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
       )}
 
       {(service === 'challenge' || service === 'objection') && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-3">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-3">
           <h3 className="font-extrabold text-[#102A43]">{service === 'challenge' ? 'Friend Challenge' : 'Objection Helper'}</h3>
           <p className="text-sm text-[#486581]">
             {service === 'objection' ? exam.objection : 'Check your score first, then challenge a friend from your result. Your friend can check their own score and compare.'}
@@ -400,7 +400,7 @@ export default function MoreExamsChecker({ initialBoard = 'up-police', initialEx
       )}
 
       {service === 'public' && (
-        <section className="bg-white border border-[#E3EAF2] rounded-2xl p-5 space-y-4">
+        <section className="bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] rounded-2xl p-5 space-y-4">
           <h3 className="font-extrabold text-[#102A43]">Cutoff & Toppers — {exam.label}{stage ? ` · ${stage.label}` : ''}</h3>
           <p className="text-sm text-[#486581]">No check and no login required — for students, YouTubers, bloggers and teachers. {exam.cutoffNote}</p>
           {sliceFields}

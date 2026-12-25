@@ -133,7 +133,7 @@ export default function AdBanner({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Free Telegram PDFs"
-            className="min-h-[44px] px-3.5 py-2 rounded-md bg-white hover:bg-[var(--rp-surface-elevated)] text-[#1D6FB8] border border-[var(--rp-border)] font-bold text-xs flex items-center gap-1.5 transition-all"
+            className="min-h-[44px] px-3.5 py-2 rounded-md bg-white dark:bg-[#141822] hover:bg-[var(--rp-surface-elevated)] text-[#1D6FB8] border border-[var(--rp-border)] font-bold text-xs flex items-center gap-1.5 transition-all"
           >
             <Send className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Free Telegram PDFs</span>

@@ -106,7 +106,7 @@ export default function HomeBannerImages({ onOpenTab, onOpenPassPro }) {
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? 'Play banner rotation' : 'Pause banner rotation'}
-          className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full bg-white border border-[#E3EAF2] text-[12.5px] font-semibold text-[#33506E] cursor-pointer touch-manipulation"
+          className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[12.5px] font-semibold text-[#33506E] dark:text-[#CBD5E1] cursor-pointer touch-manipulation"
         >
           {paused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
           {paused ? 'Play' : 'Pause'}

@@ -62,7 +62,7 @@ export default function ChallengeQuestionModal({
   if (loading || !resolved) {
     return (
       <div className="fixed inset-0 z-[70] bg-[#102A43]/60 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white border border-[#DFE3E8] border-t-[6px] border-t-[#C24E0A] rounded-lg p-6 text-center text-xs text-[#3D4A57] font-bold" role="status">
+        <div className="max-w-md w-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] border-t-[6px] border-t-[#C24E0A] rounded-lg p-6 text-center text-xs text-[#3D4A57] dark:text-[#CBD5E1] font-bold" role="status">
           Loading challenge question…
         </div>
       </div>
@@ -74,7 +74,7 @@ export default function ChallengeQuestionModal({
     const challengerTime = formatChallengeTime(ch.timeTakenSeconds);
     return (
       <div className="fixed inset-0 z-[70] bg-[#102A43]/60 flex items-center justify-center p-4 overflow-y-auto">
-        <div className="max-w-md w-full bg-white border border-[#F0C9A8] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
+        <div className="max-w-md w-full bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#252B3B] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
           <button
             type="button"
             onClick={onClose}
@@ -138,7 +138,7 @@ export default function ChallengeQuestionModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full min-h-[48px] py-2.5 rounded-md bg-white hover:bg-[#F6F8F9] border border-[#C3CCD4] text-[#102A43] font-bold text-[13px] cursor-pointer touch-manipulation"
+              className="w-full min-h-[48px] py-2.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F6F8F9] dark:hover:bg-[#1B2230] border border-[#C3CCD4] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-[13px] cursor-pointer touch-manipulation"
             >
               Maybe Later
             </button>
@@ -211,7 +211,7 @@ ${url}`;
 
   return (
     <div className="fixed inset-0 z-[70] bg-[#102A43]/60 flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="max-w-lg w-full bg-white border border-[#F0C9A8] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
+      <div className="max-w-lg w-full bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#252B3B] border-t-[6px] border-t-[#C24E0A] rounded-lg p-5 sm:p-6 shadow-[0_2px_8px_rgba(16,42,67,0.10)] space-y-4 relative my-auto">
         <button
           type="button"
           onClick={onClose}
@@ -231,7 +231,7 @@ ${url}`;
           <button
             type="button"
             onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-            className="min-h-[40px] px-2.5 py-1 rounded-md bg-white border border-[#C3CCD4] text-[11px] font-bold text-[#102A43] inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[40px] px-2.5 py-1 rounded-md bg-white dark:bg-[#141822] border border-[#C3CCD4] dark:border-[#252B3B] text-[11px] font-bold text-[#102A43] dark:text-[#F8FAFC] inline-flex items-center gap-1 cursor-pointer"
           >
             <Globe className="w-3 h-3 text-[#C24E0A]" aria-hidden="true" />
             <span>{lang === 'hi' ? 'हिन्दी' : 'English'}</span>
@@ -259,7 +259,7 @@ ${url}`;
           {options.map((opt, idx) => {
             const isOptCorrect = idx === correctIdx;
             const isPicked = selectedIdx === idx;
-            let cls = 'bg-white border-[#DFE3E8] text-[#1C2733] hover:border-[#C24E0A] hover:bg-[#FFF7F2]';
+            let cls = 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#1C2733] dark:text-[#F8FAFC] hover:border-[#C24E0A] hover:bg-[#FFF7F2] dark:hover:bg-[#1B2230]';
             if (isAnswered) {
               if (isOptCorrect) cls = 'bg-[#EAF5EE] border-[#1E7A46] text-[#14532D] font-bold';
               else if (isPicked) cls = 'bg-[#FDECEA] border-[#D92D20] text-[#7A271A]';
@@ -311,7 +311,7 @@ ${url}`;
           <button
             type="button"
             onClick={handleNextChallenge}
-            className="min-h-[48px] py-2.5 px-3 rounded-md bg-white hover:bg-[#F6F8F9] border border-[#C3CCD4] text-[#102A43] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[48px] py-2.5 px-3 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F6F8F9] dark:hover:bg-[#1B2230] border border-[#C3CCD4] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
           >
             Next Question <ArrowRight className="w-3.5 h-3.5" />
           </button>
@@ -325,7 +325,7 @@ ${url}`;
               if (isRepeatedPyq && onOpenRepeatedPyqs) onOpenRepeatedPyqs();
               else onOpenDailyQuiz?.();
             }}
-            className="min-h-[48px] py-2.5 rounded-md bg-white hover:bg-[#F6F8F9] border border-[#C3CCD4] text-[#102A43] font-bold text-xs cursor-pointer"
+            className="min-h-[48px] py-2.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F6F8F9] dark:hover:bg-[#1B2230] border border-[#C3CCD4] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-xs cursor-pointer"
           >
             {isRepeatedPyq ? 'View All 120 Repeated Questions' : 'More Daily Quizzes'}
           </button>

@@ -142,7 +142,7 @@ export default function MistakeNotebookModal({
     `px-3.5 py-2 rounded-full text-[13px] font-bold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
       active
         ? 'bg-[#102A43] text-white border-[#102A43]'
-        : 'bg-white text-[#5B6B7C] border-[#E3EAF2] hover:border-[#C9DCEC] hover:text-[#102A43]'
+        : 'bg-white dark:bg-[#141822] text-[#5B6B7C] dark:text-[#94A3B8] border-[#E3EAF2] dark:border-[#252B3B] hover:border-[#C9DCEC] dark:hover:border-[#334155] hover:text-[#102A43] dark:hover:text-[#F8FAFC]'
     }`;
 
   return (
@@ -161,14 +161,14 @@ export default function MistakeNotebookModal({
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')}
-                className="min-h-[40px] px-3 rounded-full bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer"
+                className="min-h-[40px] px-3 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[#33506E] dark:text-[#CBD5E1] font-bold text-xs cursor-pointer"
               >
                 {lang === 'hi' ? 'English' : 'हिंदी'}
               </button>
               <button
                 onClick={onClose}
                 aria-label="Close Mistake Diary"
-                className="min-w-[40px] min-h-[40px] rounded-full bg-white border border-[#E3EAF2] text-[#5B6B7C] hover:text-[#102A43] flex items-center justify-center cursor-pointer"
+                className="min-w-[40px] min-h-[40px] rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[#5B6B7C] dark:text-[#94A3B8] hover:text-[#102A43] dark:hover:text-[#F8FAFC] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -176,7 +176,7 @@ export default function MistakeNotebookModal({
           </div>
 
           {/* Stats from real saved data */}
-          <div className="mt-3.5 bg-white rounded-2xl border border-[#E3EAF2] shadow-sm grid grid-cols-3 divide-x divide-[#EEF3F9] py-3">
+          <div className="mt-3.5 bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-sm grid grid-cols-3 divide-x divide-[#EEF3F9] dark:divide-[#252B3B] py-3">
             <div className="text-center px-1">
               <div className="text-xl font-extrabold text-[#102A43]">{mistakes.length}</div>
               <div className="text-[11px] text-[#5B6B7C] mt-0.5">Mistakes saved</div>
@@ -230,7 +230,7 @@ export default function MistakeNotebookModal({
                 title="AI Mistake Pattern Check"
                 subtitle="Looks at the subjects and topics in your diary and points out repeat error patterns."
                 buttonLabel="Check my mistake pattern"
-                accentClass="border-[#E3EAF2] bg-white"
+                accentClass="border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822]"
                 variant="light"
                 payloadBuilder={() => ({
                   mode: 'test_recovery',
@@ -267,7 +267,7 @@ export default function MistakeNotebookModal({
           )}
 
           {filteredMistakes.length === 0 ? (
-            <div className="text-center py-12 px-4 bg-white rounded-2xl border border-[#E3EAF2]">
+            <div className="text-center py-12 px-4 bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B]">
               <CheckCircle2 className="w-11 h-11 text-[#1E7A46] mx-auto mb-3" />
               <h4 className="text-base font-extrabold text-[#102A43]">
                 {mistakes.length === 0
@@ -305,7 +305,7 @@ export default function MistakeNotebookModal({
               const revisedNow = userAttempt !== undefined && userAttempt === correctIdx;
 
               return (
-                <article key={q.id || idx} className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E3EAF2] shadow-sm space-y-3">
+                <article key={q.id || idx} className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] shadow-sm space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="px-2.5 py-1 rounded-full bg-[#EAF2FB] text-[#102A43] text-[11px] font-bold">
                       {q.subject || 'General'}{q.topic ? ` · ${q.topic}` : ''}
@@ -353,7 +353,7 @@ export default function MistakeNotebookModal({
                         const isCorrect = optIdx === correctIdx;
                         const isUserPrevWrong = optIdx === q.userAnswerIndex;
                         const isUserReattempt = userAttempt === optIdx;
-                        let cls = 'border-[#E3EAF2] bg-white hover:border-[#C9DCEC] text-[#243B53]';
+                        let cls = 'border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] hover:border-[#C9DCEC] dark:hover:border-[#334155] text-[#243B53] dark:text-[#CBD5E1]';
                         if (userAttempt !== undefined) {
                           if (isCorrect) cls = 'border-[#1E7A46] bg-[#E6F4EA] text-[#1E7A46] font-bold';
                           else if (isUserReattempt) cls = 'border-[#E5B4B0] bg-[#FDF0EF] text-[#B3261E] font-bold';
@@ -394,7 +394,7 @@ export default function MistakeNotebookModal({
                             type="button"
                             onClick={() => speakAiText(q.aiTrickNote, lang)}
                             onDoubleClick={() => stopAiSpeech()}
-                            className="px-2 py-0.5 rounded-full bg-white border border-[#E3EAF2] text-[11px] font-bold text-[#33506E] cursor-pointer"
+                            className="px-2 py-0.5 rounded-full bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[11px] font-bold text-[#33506E] dark:text-[#CBD5E1] cursor-pointer"
                           >
                             Listen
                           </button>
@@ -441,7 +441,7 @@ export default function MistakeNotebookModal({
         </div>
 
         {/* Footer actions */}
-        <div className="px-4 sm:px-6 py-3 border-t border-[#E3EAF2] bg-white flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="px-4 sm:px-6 py-3 border-t border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <span className="hidden sm:inline text-xs text-[#5B6B7C]">
             Revision schedule: Day 1, 3, 7 and 21.
           </span>
@@ -450,7 +450,7 @@ export default function MistakeNotebookModal({
               <button
                 type="button"
                 onClick={() => handleLaunchReTest(null, dueMistakes, 'due')}
-                className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
+                className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[#33506E] dark:text-[#CBD5E1] font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Revise due ({dueMistakes.length})
@@ -460,7 +460,7 @@ export default function MistakeNotebookModal({
               <button
                 type="button"
                 onClick={() => handleLaunchReTest(10)}
-                className="px-3.5 py-2.5 rounded-xl bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer"
+                className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[#33506E] dark:text-[#CBD5E1] font-bold text-xs cursor-pointer"
               >
                 Quick 10 re-test
               </button>
@@ -479,7 +479,7 @@ export default function MistakeNotebookModal({
             )}
             <button
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-white border border-[#E3EAF2] text-[#33506E] font-bold text-xs cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] text-[#33506E] dark:text-[#CBD5E1] font-bold text-xs cursor-pointer"
             >
               Close
             </button>

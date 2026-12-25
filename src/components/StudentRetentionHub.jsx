@@ -80,7 +80,7 @@ export default function StudentRetentionHub({
       aria-label="Personal Daily Study Tracker"
       className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4"
     >
-      <div className="rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] p-3.5 sm:p-4">
+      <div className="rounded-lg bg-white dark:bg-[#141822] border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] dark:border-[#252B3B] p-3.5 sm:p-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Left: Personalized Status & Inline Exam Goal Personalizer */}
           <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0 max-w-full">
@@ -115,7 +115,7 @@ export default function StudentRetentionHub({
             </span>
 
             {onSelectGoal ? (
-              <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#DFE3E8] hover:border-[#B9C4CE] text-[11px] font-semibold text-[#3D4A57] transition-colors cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-[11px] font-semibold text-[#3D4A57] dark:text-[#CBD5E1] transition-colors cursor-pointer">
                 <Target className="w-3.5 h-3.5 text-[#1D6FB8] shrink-0" />
                 <select
                   aria-label="Select Target Railway Exam"
@@ -124,14 +124,14 @@ export default function StudentRetentionHub({
                   className="bg-transparent text-[#1C2733] font-semibold focus:outline-none cursor-pointer min-w-0 max-w-[150px] min-[430px]:max-w-[200px] sm:max-w-xs truncate"
                 >
                   {RAILWAY_EXAM_GOALS.map((g) => (
-                    <option key={g} value={g} className="bg-white text-[#1C2733]">
+                    <option key={g} value={g} className="bg-white dark:bg-[#141822] text-[#1C2733] dark:text-[#F8FAFC]">
                       {g}
                     </option>
                   ))}
                 </select>
               </label>
             ) : (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-[#DFE3E8] text-[11px] font-semibold text-[#3D4A57]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[11px] font-semibold text-[#3D4A57] dark:text-[#CBD5E1]">
                 <Target className="w-3.5 h-3.5 text-[#1D6FB8]" />
                 <span className="truncate max-w-[200px] sm:max-w-xs">{selectedGoal}</span>
               </span>
@@ -164,7 +164,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#1C2733] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#1C2733] dark:text-[#F8FAFC] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#1E7A46]" />
                 <span>Mistake Notebook ({snapshot.totalMistakes})</span>
@@ -173,7 +173,7 @@ export default function StudentRetentionHub({
               <button
                 type="button"
                 onClick={onOpenMistakes}
-                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] text-[#3D4A57] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="min-h-[40px] max-w-full px-3 py-1.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] font-semibold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
                 title="Incorrect questions are saved here automatically for later revision"
               >
                 <Bookmark className="w-3.5 h-3.5" />

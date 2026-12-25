@@ -338,7 +338,7 @@ export default function AnswerKeyVisualAnalytics({
       )}
 
       {/* 3. OFFICIAL RRB MULTI-SHIFT NORMALIZATION FORMULA INSPECTOR */}
-      <div className="rounded-2xl shadow-sm bg-white border border-[#DFE3E8] p-4 sm:p-6 min-w-0 space-y-4">
+      <div className="rounded-2xl shadow-sm bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-6 min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm sm:text-base font-black text-[#102A43] flex items-center gap-2">
@@ -361,7 +361,7 @@ export default function AnswerKeyVisualAnalytics({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] space-y-1.5">
+          <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5">
             <div className="flex justify-between font-bold text-[#3D4A57]">
               <span>Your Shift Average (M_iq)</span>
               <span className="text-[#1D6FB8]">{shiftMean}</span>
@@ -376,7 +376,7 @@ export default function AnswerKeyVisualAnalytics({
               className="w-full accent-[#C24E0A] cursor-pointer"
             />
           </div>
-          <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] space-y-1.5">
+          <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] space-y-1.5">
             <div className="flex justify-between font-bold text-[#3D4A57]">
               <span>All-Shifts Mean Base (M_gm)</span>
               <span className="text-[#1D6FB8]">{baseMean}</span>
@@ -395,7 +395,7 @@ export default function AnswerKeyVisualAnalytics({
       </div>
 
       {/* 4. NEXT-STAGE EXAM SELECTION ROADMAP CARD */}
-      <div className="rounded-2xl bg-white border border-[#DFE3E8] shadow-sm p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EEF5FC] border border-[#BFD9F2] text-[10px] font-bold uppercase text-[#1D6FB8]">
             <Compass className="w-3 h-3" />

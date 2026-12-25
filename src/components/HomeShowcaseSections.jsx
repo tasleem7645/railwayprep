@@ -319,10 +319,10 @@ export default function HomeShowcaseSections({
                     />
 
                     <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white  border border-[#DFE3E8] text-[#1D6FB8]">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white dark:bg-[#141822]  border border-[#DFE3E8] dark:border-[#252B3B] text-[#1D6FB8]">
                         {matchedGoal ? 'YOUR GOAL' : pack.tag}
                       </span>
-                      <span className="text-[11px] font-mono font-semibold text-[#102A43] bg-white  px-2.5 py-0.5 rounded-lg border border-[#DFE3E8] tabular-nums">
+                      <span className="text-[11px] font-mono font-semibold text-[#102A43] dark:text-[#F8FAFC] bg-white dark:bg-[#141822]  px-2.5 py-0.5 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] tabular-nums">
                         {typeof pack.totalTests === 'number' ? `${pack.totalTests} Tests` : pack.totalTests}
                       </span>
                     </div>
@@ -352,7 +352,7 @@ export default function HomeShowcaseSections({
                   <button
                     type="button"
                     onClick={() => (pack.isTabNav ? onOpenTab('pyq-explorer') : onSelectExamTrack(pack.key))}
-                    className="rp-press w-full py-2.5 rounded-md bg-white hover:bg-[#F2F4F7] text-[#1D6FB8] border border-[#DFE3E8] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation after:absolute after:inset-0 after:content-['']"
+                    className="rp-press w-full py-2.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] text-[#1D6FB8] border border-[#DFE3E8] dark:border-[#252B3B] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation after:absolute after:inset-0 after:content-['']"
                   >
                     <span>{pack.isTabNav ? 'Explore Topic PYQs' : 'Open Test Series'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -366,7 +366,7 @@ export default function HomeShowcaseSections({
 
       {/* 2. Quick Utility Launchpad */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-lg bg-white border border-[#DFE3E8] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3">
+        <div className="rounded-lg bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_1px_2px_rgba(16,42,67,0.06)] p-3">
           <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3">
             {quickActions.map((act) => {
               const Icon = act.icon;
@@ -460,7 +460,7 @@ export default function HomeShowcaseSections({
         />
 
         {/* Catalog Action Bar */}
-        <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8]">
+        <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-lg bg-white dark:bg-[#141822] border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] dark:border-[#252B3B]">
           <button type="button" onClick={() => onOpenTab('mock-tests')} className="flex items-center gap-3 text-center sm:text-left cursor-pointer">
             <div className="w-10 h-10 rounded-md bg-[#F2F4F7] border border-[#DFE3E8] flex items-center justify-center shrink-0 hidden sm:flex">
               <Layers className="w-5 h-5 text-[#1D6FB8]" />
@@ -515,7 +515,7 @@ export default function HomeShowcaseSections({
               key={n.id}
               type="button"
               onClick={() => onOpenTab('super-coaching', n.hubRoute)}
-              className="rp-press rounded-lg bg-white hover:bg-white border border-[#DFE3E8] hover:border-[#B9C4CE] text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
+              className="rp-press rounded-lg bg-white dark:bg-[#141822] hover:bg-white dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
             >
               <div>
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
@@ -533,7 +533,7 @@ export default function HomeShowcaseSections({
                     <span className={`w-7 h-7 rounded-lg border flex items-center justify-center  bg-[#F2F4F7] ${n.accentIcon}`}>
                       <BookOpen className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white  text-[#1D6FB8] border border-[#DFE3E8]">
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white dark:bg-[#141822]  text-[#1D6FB8] border border-[#DFE3E8] dark:border-[#252B3B]">
                       {n.badge}
                     </span>
                   </div>
@@ -572,14 +572,14 @@ export default function HomeShowcaseSections({
             <button
               type="button"
               onClick={() => onOpenTab('tools/rrb-medical-eye-test-simulator')}
-              className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] hover:border-[#B9C4CE] text-[#1D6FB8] text-xs font-semibold cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-[#1D6FB8] text-xs font-semibold cursor-pointer transition-colors"
             >
               A-1 Eye Test
             </button>
             <button
               type="button"
               onClick={() => onOpenTab('tools/rrb-document-verification-checker')}
-              className="px-3 py-1.5 rounded-md bg-white hover:bg-[#F2F4F7] border border-[#DFE3E8] hover:border-[#B9C4CE] text-[#1D6FB8] text-xs font-semibold cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-[#1D6FB8] text-xs font-semibold cursor-pointer transition-colors"
             >
               OBC/EWS DV Checker
             </button>
@@ -594,7 +594,7 @@ export default function HomeShowcaseSections({
           renderItem={(feat) => {
             const Icon = feat.icon;
             return (
-              <div className={`relative h-full rounded-lg bg-white shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] hover:border-[#B9C4CE]'}`}>
+              <div className={`relative h-full rounded-lg bg-white dark:bg-[#141822] shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 group ${feat.id === 'answer-key-matrix' ? 'border border-l-[6px] border-[#F0C9A8] dark:border-[#252B3B] border-l-[#B42318] bg-[#FFF7EF]' : 'border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155]'}`}>
                 <div className="lg:col-span-5 relative aspect-[16/9] lg:aspect-auto bg-[#F2F4F7] overflow-hidden">
                   <img
                     src={feat.image}
@@ -692,7 +692,7 @@ export default function HomeShowcaseSections({
               <button
                 type="button"
                 onClick={() => onOpenTab('pricing')}
-                className="rp-press relative z-10 min-h-[44px] px-4 py-2.5 rounded-md bg-white hover:bg-[#FFF3EC] border border-[#C3CCD4] text-[#102A43] font-bold text-xs cursor-pointer touch-manipulation text-center"
+                className="rp-press relative z-10 min-h-[44px] px-4 py-2.5 rounded-md bg-white dark:bg-[#141822] hover:bg-[#FFF3EC] dark:hover:bg-[#1B2230] border border-[#C3CCD4] dark:border-[#252B3B] text-[#102A43] dark:text-[#F8FAFC] font-bold text-xs cursor-pointer touch-manipulation text-center"
               >
                 Compare All 3 Plans
               </button>

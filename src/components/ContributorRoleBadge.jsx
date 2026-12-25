@@ -37,7 +37,7 @@ export default function ContributorRoleBadge({
 export function ContributorRoleLegend({ compact = false }) {
   const roles = Object.values(CONTRIBUTOR_ROLES).filter((role) => role.key !== 'student');
   return (
-    <section aria-label="Contributor role legend" className="rounded-2xl border border-[#E3EAF2] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(16,42,67,0.04)]">
+    <section aria-label="Contributor role legend" className="rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3.5 shadow-[0_2px_10px_rgba(16,42,67,0.04)]">
       <p className="text-[12px] font-black uppercase tracking-wide text-[#102A43]">Contributor Roles & Badges</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {roles.map((role) => (

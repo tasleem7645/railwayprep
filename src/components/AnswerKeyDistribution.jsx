@@ -112,7 +112,7 @@ export default function AnswerKeyDistribution({
     <section
       id="ak-distribution"
       aria-label="Marks distribution and top scores"
-      className="rounded-lg border border-[#DFE3E8] bg-white p-4 sm:p-5 shadow-sm min-w-0 space-y-4"
+      className="rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5 shadow-sm min-w-0 space-y-4"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -160,7 +160,7 @@ export default function AnswerKeyDistribution({
             value={zoneCode}
             onChange={(e) => setZoneCode(e.target.value)}
             aria-label="Select RRB zone"
-            className="min-h-[44px] rounded-lg border border-[#DFE3E8] bg-white px-3 py-2 text-sm font-semibold text-[#102A43]"
+            className="min-h-[44px] rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-3 py-2 text-sm font-semibold text-[#102A43] dark:text-[#F8FAFC]"
           >
             <option value="ALL">Select your zone</option>
             {RRB_ZONES.filter((z) => z.code !== 'ALL').map((z) => {
@@ -204,7 +204,7 @@ export default function AnswerKeyDistribution({
               className={`min-h-[40px] rounded-full border px-3.5 py-2 text-sm font-bold cursor-pointer ${
                 selectedCategory === id
                   ? 'border-[#C24E0A] bg-[#C24E0A] text-white'
-                  : 'border-[#DFE3E8] bg-white text-[#102A43] hover:bg-[#F7F9FB]'
+                  : 'border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]'
               }`}
             >
               {label}

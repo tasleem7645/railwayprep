@@ -177,7 +177,7 @@ export default function HeroSection({
                           className={`shrink-0 min-h-[44px] px-5 rounded-full text-[14.5px] font-semibold cursor-pointer transition-colors touch-manipulation ${
                             active
                               ? 'bg-[#102A43] text-white shadow-[0_4px_12px_rgba(16,42,67,0.25)]'
-                              : 'bg-white text-[#33506E] border border-[#D7E3EF] hover:border-[#102A43]'
+                              : 'bg-white dark:bg-[#141822] text-[#33506E] dark:text-[#CBD5E1] border border-[#D7E3EF] dark:border-[#252B3B] hover:border-[#102A43]'
                           }`}
                         >
                           {short}
@@ -214,7 +214,7 @@ export default function HeroSection({
           </div>
 
           {/* Live sample question */}
-          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E3EAF2] shadow-[0_8px_28px_rgba(16,42,67,0.08)] p-5 sm:p-6">
+          <div className="lg:col-span-5 bg-white dark:bg-[#141822] rounded-3xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_8px_28px_rgba(16,42,67,0.08)] p-5 sm:p-6">
             <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#DFE3E8]">
               <div>
                 <h2 className="text-[16px] font-semibold text-[#1C2733]">Try a sample question</h2>
@@ -224,14 +224,14 @@ export default function HeroSection({
                 <button
                   type="button"
                   onClick={() => setLang((l) => (l === 'hi' ? 'en' : 'hi'))}
-                  className="min-h-[44px] min-w-[44px] px-2 py-1 rounded-md bg-white border border-[#DFE3E8] text-[12px] font-semibold text-[#1C2733] hover:border-[#C3CCD4] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] px-2 py-1 rounded-md bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[12px] font-semibold text-[#1C2733] dark:text-[#F8FAFC] hover:border-[#C3CCD4] cursor-pointer"
                 >
                   {lang === 'hi' ? 'EN' : 'हिंदी'}
                 </button>
                 <button
                   type="button"
                   onClick={() => { setPicked(null); setIdx((i) => (i + 1) % SAMPLE_QS.length); }}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1.5 rounded-md bg-white border border-[#DFE3E8] text-[#3D4A57] hover:border-[#C3CCD4] cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center p-1.5 rounded-md bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#3D4A57] dark:text-[#CBD5E1] hover:border-[#C3CCD4] cursor-pointer"
                   aria-label="Next question"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -246,11 +246,11 @@ export default function HeroSection({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {content.opts.map((opt, oIdx) => {
                 const isCorrect = oIdx === item.correct;
-                let cls = 'bg-white hover:bg-[#F7F8FA] border-[#DFE3E8] text-[#1C2733]';
+                let cls = 'bg-white dark:bg-[#141822] hover:bg-[#F7F8FA] dark:hover:bg-[#1B2230] border-[#DFE3E8] dark:border-[#252B3B] text-[#1C2733] dark:text-[#F8FAFC]';
                 if (picked !== null) {
                   if (isCorrect) cls = 'bg-[#EEF6F1] border-[#1E7A46] text-[#14532D] font-semibold';
                   else if (picked === oIdx) cls = 'bg-[#FDF0EE] border-[#C0392B] text-[#7B241C]';
-                  else cls = 'bg-white border-[#DFE3E8] text-[#68707A]';
+                  else cls = 'bg-white dark:bg-[#141822] border-[#DFE3E8] dark:border-[#252B3B] text-[#68707A] dark:text-[#94A3B8]';
                 }
                 return (
                   <button
@@ -291,7 +291,7 @@ export default function HeroSection({
                 key={exam.id}
                 href={exam.href}
                 onClick={openExam(exam)}
-                className="block bg-white rounded-2xl border border-[#E3EAF2] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 text-left cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow"
+                className="block bg-white dark:bg-[#141822] rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] shadow-[0_2px_10px_rgba(16,42,67,0.05)] p-4 text-left cursor-pointer hover:shadow-[0_6px_20px_rgba(16,42,67,0.09)] transition-shadow"
               >
                 <Icon className="w-5 h-5 text-[#102A43]" aria-hidden="true" />
                 <span className="mt-2 block text-[15px] font-semibold text-[#1C2733] leading-snug">

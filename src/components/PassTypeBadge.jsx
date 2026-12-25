@@ -32,7 +32,7 @@ export default function PassTypeBadge({ profile = null, passType = null, short =
 export function PassTypeLegend({ compact = false }) {
   const items = Object.values(PASS_TYPES);
   return (
-    <section aria-label="Pass type legend" className="rounded-2xl border border-[#E3EAF2] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(16,42,67,0.04)]">
+    <section aria-label="Pass type legend" className="rounded-2xl border border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3.5 shadow-[0_2px_10px_rgba(16,42,67,0.04)]">
       <p className="text-[12px] font-black uppercase tracking-wide text-[#102A43]">Pass Type Legend</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {items.map((type) => <span key={type.key} className={`inline-flex items-center gap-1.5 rounded-full border px-1.5 py-1 ${type.legendClass}`}><PassTypeBadge passType={type.key} short={compact} /><span className="pr-1 text-[10px] font-extrabold">{type.tierLabel}</span></span>)}

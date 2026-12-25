@@ -47,7 +47,7 @@ export default function ChapterNextSteps({
   return (
     <div
       ref={ref}
-      className="rounded-2xl bg-white border border-[#BFDCCB] p-5 sm:p-7 space-y-4"
+      className="rounded-2xl bg-white dark:bg-[#141822] border border-[#BFDCCB] dark:border-[#252B3B] p-5 sm:p-7 space-y-4"
     >
       <div className="flex items-start gap-3">
         <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-[#1E7A46] text-white shrink-0">

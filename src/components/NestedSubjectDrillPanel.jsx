@@ -327,7 +327,7 @@ export default function NestedSubjectDrillPanel({
 
       {/* LEVEL 3A: VERTICAL SUBJECT LIST ROWS */}
       {!selectedSubject && (
-        <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
+        <div className="rounded-3xl bg-white dark:bg-[#141822] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
           <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Choose Subject ({subjectsList.length})
           </div>
@@ -422,7 +422,7 @@ export default function NestedSubjectDrillPanel({
             </div>
           )}
 
-          <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
+          <div className="rounded-3xl bg-white dark:bg-[#141822] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
             <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               {selectedSubject} — Choose Chapter ({chaptersList.length})
             </div>
@@ -536,7 +536,7 @@ export default function NestedSubjectDrillPanel({
           </div>
 
           {/* Vertical Topic List Rows */}
-          <div className="rounded-3xl bg-white border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
+          <div className="rounded-3xl bg-white dark:bg-[#141822] border border-slate-800 divide-y divide-slate-800/80 overflow-hidden shadow-xl">
             <div className="px-5 py-3.5 bg-slate-900/70 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Choose Specific Topic ({topicsList.length})
             </div>
