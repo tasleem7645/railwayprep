@@ -154,7 +154,7 @@
   --rp-pwa-h: 0px;
   --rp-cookie-bottom: calc(var(--rp-bottomnav-h) + 8px);
   --rp-pwa-bottom: calc(var(--rp-bottomnav-h) + var(--rp-cookie-h) + 8px);
-  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + var(--rp-cookie-h) + var(--rp-pwa-h) + 12px);
+  --rp-ai-bottom: calc(var(--rp-bottomnav-h) + var(--rp-cookie-h) + var(--rp-pwa-h) + 22px);
   --rp-stack-clearance: calc(
     max(
       calc(var(--rp-ai-bottom) + var(--rp-ai-pill-h)),
@@ -2700,7 +2700,7 @@ html.rp-android-app {
    shift. Dragged pills (inline left/top) opt out via the stack class. */
 @media (max-width: 767.98px) {
   .rp-ai-pill-stack {
-    bottom: calc(var(--rp-bottomnav-h) + 12px) !important;
+    bottom: calc(var(--rp-bottomnav-h) + 22px) !important;
     transform: translateY(calc(-1 * (var(--rp-cookie-h) + var(--rp-pwa-h))));
     transition: transform 250ms ease, box-shadow 150ms ease;
   }

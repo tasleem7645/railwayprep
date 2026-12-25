@@ -2314,13 +2314,13 @@ export default function AnswerKeyCheckerPanel({
                     if (onNavigateRoute) onNavigateRoute(`shift-wise-marks-analysis?${sp.toString()}`);
                     else window.location.href = `/shift-wise-marks-analysis?${sp.toString()}`;
                   }}
-                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#C3CCD4] bg-white px-4 py-3 text-left cursor-pointer"
+                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#C3CCD4] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3 text-left cursor-pointer"
                 >
                   <span>
-                    <span className="block text-[14px] font-extrabold text-[#102A43]">See shift-wise analysis — was your shift easy or tough?</span>
-                    <span className="block text-[12px] text-[#5B6570]">Shift average marks and estimated normalisation change from real student scores. Your shift is highlighted.</span>
+                    <span className="block text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">See shift-wise analysis — was your shift easy or tough?</span>
+                    <span className="block text-[12px] text-[#5B6570] dark:text-[#94A3B8]">Shift average marks and estimated normalisation change from real student scores. Your shift is highlighted.</span>
                   </span>
-                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#C24E0A]" aria-hidden="true" />
+                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#C24E0A] dark:text-[#FB923C]" aria-hidden="true" />
                 </button>
 
                 <button
@@ -2330,18 +2330,18 @@ export default function AnswerKeyCheckerPanel({
                     if (onNavigateRoute) onNavigateRoute(`toughest-questions?${sp.toString()}`);
                     else window.location.href = `/toughest-questions?${sp.toString()}`;
                   }}
-                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#F3C6C6] bg-[#FDF2F2] px-4 py-3 text-left cursor-pointer"
+                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-[#F3C6C6] dark:border-rose-500/35 bg-[#FDF2F2] dark:bg-rose-500/12 px-4 py-3 text-left cursor-pointer"
                 >
                   <span>
-                    <span className="block text-[14px] font-extrabold text-[#102A43]">Toughest questions from every shift — download or attempt as mock</span>
-                    <span className="block text-[12px] text-[#5B6570]">Chapter-wise and topic-wise, with the % of students who got each question correct. PDF with answers, free.</span>
+                    <span className="block text-[14px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">Toughest questions from every shift — download or attempt as mock</span>
+                    <span className="block text-[12px] text-[#5B6570] dark:text-[#94A3B8]">Chapter-wise and topic-wise, with the % of students who got each question correct. PDF with answers, free.</span>
                   </span>
-                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#B42318]" aria-hidden="true" />
+                  <ArrowUpRight className="w-5 h-5 shrink-0 text-[#B42318] dark:text-[#FB7185]" aria-hidden="true" />
                 </button>
 
                 {/* Official RRB / Digialm Board Header Banner (extracted directly from sheet) */}
                 {result.examBannerUrl && (
-                  <div className="p-2.5 rounded-2xl bg-white border border-[#DFE3E8] shadow-inner flex items-center justify-center overflow-hidden">
+                  <div className="p-2.5 rounded-2xl bg-white dark:bg-[#F8FAFC] border border-[#DFE3E8] dark:border-[#252B3B] shadow-inner flex items-center justify-center overflow-hidden">
                     <img
                       src={result.examBannerUrl}
                       alt={result.examOrgTitle || result.examTitle || 'Official RRB Header'}
@@ -2352,11 +2352,11 @@ export default function AnswerKeyCheckerPanel({
 
                 {/* Private Candidate Metadata Banner */}
                 {(result.rollNumber || result.shiftDate || result.shiftTime || result.venue) && (
-                  <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+                  <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                     {result.rollNumber && (
                       <div>
-                        <span className="text-[#5B6570] block text-[10px]">Roll No (Private)</span>
-                        <strong className="text-[#102A43] font-mono">{result.rollNumber}</strong>
+                        <span className="text-[#5B6570] dark:text-[#94A3B8] block text-[10px]">Roll No (Private)</span>
+                        <strong className="text-[#102A43] dark:text-[#F8FAFC] font-mono">{result.rollNumber}</strong>
                       </div>
                     )}
                     {result.shiftDate && (
@@ -2403,15 +2403,15 @@ export default function AnswerKeyCheckerPanel({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-4 rounded-2xl bg-[#F7F9FB] border border-[#A7E8C5] shadow-lg">
-                      <div className="text-[10px] font-black uppercase tracking-wider text-[#1E7A46]">
+                    <div className="p-4 rounded-2xl bg-[#F7F9FB] dark:bg-[#141822] border border-[#A7E8C5] dark:border-[#22C55E]/40 shadow-lg">
+                      <div className="text-[10px] font-black uppercase tracking-wider text-[#1E7A46] dark:text-[#4ADE80]">
                         Raw Marks
                       </div>
-                      <div className="text-3xl sm:text-4xl font-black text-[#102A43] mt-1 tabular-nums">
+                      <div className="text-3xl sm:text-4xl font-black text-[#102A43] dark:text-[#F8FAFC] mt-1 tabular-nums">
                         {activeMeritScore}{' '}
-                        <span className="text-base text-[#5B6570] font-semibold">/ {activeMeritMax}</span>
+                        <span className="text-base text-[#5B6570] dark:text-[#94A3B8] font-semibold">/ {activeMeritMax}</span>
                       </div>
-                      <div className="text-[10px] text-[#5B6570] mt-1">
+                      <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
                         Official Response Score
                       </div>
                     </div>
@@ -2419,20 +2419,20 @@ export default function AnswerKeyCheckerPanel({
                     {(liveNormEst || rankReport?.normEst) && (() => {
                       const normObj = liveNormEst || rankReport.normEst;
                       return (
-                        <div className="p-4 rounded-2xl bg-[#F7F9FB] border border-[#BFD9F2] shadow-lg">
+                        <div className="p-4 rounded-2xl bg-[#F7F9FB] dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#38BDF8]/40 shadow-lg">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-[#1D6FB8]">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">
                               Normalization Mark
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] border border-[#BFD9F2] text-[9px] font-black text-[#1D6FB8]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] dark:bg-[#38BDF8]/15 border border-[#BFD9F2] dark:border-[#38BDF8]/35 text-[9px] font-black text-[#1D6FB8] dark:text-[#7DD3FC]">
                               {normObj.boost >= 0 ? `+${normObj.boost}` : normObj.boost} Shift Diff
                             </span>
                           </div>
-                          <div className="text-3xl sm:text-4xl font-black text-[#1D6FB8] mt-1 tabular-nums">
+                          <div className="text-3xl sm:text-4xl font-black text-[#1D6FB8] dark:text-[#38BDF8] mt-1 tabular-nums">
                             {normObj.normalizedScore}{' '}
-                            <span className="text-base text-[#5B6570] font-semibold">/ {activeMeritMax}</span>
+                            <span className="text-base text-[#5B6570] dark:text-[#94A3B8] font-semibold">/ {activeMeritMax}</span>
                           </div>
-                          <div className="text-[10px] text-[#5B6570] mt-1">
+                          <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8] mt-1">
                             {normObj.methodLabel || normObj.difficulty?.label}
                           </div>
                         </div>
@@ -2444,17 +2444,17 @@ export default function AnswerKeyCheckerPanel({
                     const ms = result.meritSummary;
                     const passed = ms.qualifyingPassed;
                     return (
-                      <div className={`rounded-2xl border p-4 space-y-3 ${passed ? 'bg-[#F0FAF4] border-[#A7E8C5]' : 'bg-[#FDF2F2] border-[#F3C6C6]'}`}>
+                      <div className={`rounded-2xl border p-4 space-y-3 ${passed ? 'bg-[#F0FAF4] dark:bg-[#16A34A]/12 border-[#A7E8C5] dark:border-[#22C55E]/35' : 'bg-[#FDF2F2] dark:bg-rose-500/12 border-[#F3C6C6] dark:border-rose-500/35'}`}>
                         <div className="grid grid-cols-2 gap-2 text-center">
-                          <div className="rounded-xl bg-white border border-[#DFE3E8] px-2 py-3">
-                            <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Part A — Merit</div>
-                            <div className="text-xl font-extrabold text-[#102A43] tabular-nums">{ms.rawScore}<span className="text-xs font-semibold text-[#5B6570]"> / {ms.maxMarks}</span></div>
-                            <div className="text-[11px] text-[#5B6570]">Rank and zone cutoff are based on this score</div>
+                          <div className="rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-2 py-3">
+                            <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570] dark:text-[#94A3B8]">Part A — Merit</div>
+                            <div className="text-xl font-extrabold text-[#102A43] dark:text-[#F8FAFC] tabular-nums">{ms.rawScore}<span className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]"> / {ms.maxMarks}</span></div>
+                            <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">Rank and zone cutoff are based on this score</div>
                           </div>
-                          <div className="rounded-xl bg-white border border-[#DFE3E8] px-2 py-3">
-                            <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570]">Part B — Qualifying (Trade)</div>
-                            <div className={`text-xl font-extrabold tabular-nums ${passed ? 'text-[#1E7A46]' : 'text-[#BE123C]'}`}>{ms.qualifyingScore}<span className="text-xs font-semibold text-[#5B6570]"> / {ms.qualifyingMaxMarks}</span></div>
-                            <div className="text-[11px] text-[#5B6570]">{ms.qualifyingPct}% · Qualifying: 35% ({ms.qualifyingThresholdMarks ?? 26.25} marks, sab categories)</div>
+                          <div className="rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-2 py-3">
+                            <div className="text-[10px] font-bold uppercase tracking-wide text-[#5B6570] dark:text-[#94A3B8]">Part B — Qualifying (Trade)</div>
+                            <div className={`text-xl font-extrabold tabular-nums ${passed ? 'text-[#1E7A46] dark:text-[#4ADE80]' : 'text-[#BE123C] dark:text-[#FB7185]'}`}>{ms.qualifyingScore}<span className="text-xs font-semibold text-[#5B6570] dark:text-[#94A3B8]"> / {ms.qualifyingMaxMarks}</span></div>
+                            <div className="text-[11px] text-[#5B6570] dark:text-[#94A3B8]">{ms.qualifyingPct}% · Qualifying: 35% ({ms.qualifyingThresholdMarks ?? 26.25} marks, sab categories)</div>
                           </div>
                         </div>
                         {passed ? (
@@ -2502,40 +2502,40 @@ export default function AnswerKeyCheckerPanel({
                 {/* Right / Wrong / Bonus / Skipped Grid */}
                 {result.format !== 'manual_score' && (
                   <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2 text-center">
-                    <div className="p-2.5 sm:p-3 rounded-2xl bg-white border border-[#A7E8C5] min-w-0">
-                      <div className="text-[10px] text-[#5B6570]">Right</div>
-                      <div className="text-lg font-black text-[#1E7A46]">
+                    <div className="p-2.5 sm:p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#A7E8C5] dark:border-[#22C55E]/40 min-w-0">
+                      <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8]">Right</div>
+                      <div className="text-lg font-black text-[#1E7A46] dark:text-[#4ADE80]">
                         {result.correct}
                         {result.bonus > 0 && (
-                          <span className="text-xs text-[#C24E0A] ml-1">+{result.bonus}</span>
+                          <span className="text-xs text-[#C24E0A] dark:text-[#FB923C] ml-1">+{result.bonus}</span>
                         )}
                       </div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-white border border-[#F5B8C4]">
-                      <div className="text-[10px] text-[#5B6570]">Wrong</div>
-                      <div className="text-lg font-black text-[#BE123C]">{result.wrong}</div>
+                    <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#F5B8C4] dark:border-rose-500/40">
+                      <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8]">Wrong</div>
+                      <div className="text-lg font-black text-[#BE123C] dark:text-[#FB7185]">{result.wrong}</div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-white border border-[#F0C9A8]">
-                      <div className="text-[10px] text-[#5B6570]">Bonus</div>
-                      <div className="text-lg font-black text-[#C24E0A]">{result.bonus}</div>
+                    <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+                      <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8]">Bonus</div>
+                      <div className="text-lg font-black text-[#C24E0A] dark:text-[#FB923C]">{result.bonus}</div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-white border border-[#DFE3E8]">
-                      <div className="text-[10px] text-[#5B6570]">Skipped</div>
-                      <div className="text-lg font-black text-[#243444]">{result.unattempted}</div>
+                    <div className="p-3 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
+                      <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8]">Skipped</div>
+                      <div className="text-lg font-black text-[#243444] dark:text-[#CBD5E1]">{result.unattempted}</div>
                     </div>
                   </div>
                 )}
 
                 {/* LIVE CROWDSOURCED SHIFT RANK + ZONE CUTOFF VERDICT */}
                 {rankReport && (
-                  <div className="p-4 rounded-2xl bg-white border border-[#BFD9F2] space-y-3">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#BFD9F2] dark:border-[#38BDF8]/35 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-black uppercase text-[#1D6FB8] flex items-center gap-1.5">
+                      <span className="text-[11px] font-black uppercase text-[#1D6FB8] dark:text-[#38BDF8] flex items-center gap-1.5">
                         <Users className="w-3.5 h-3.5" />
                         <span>Your rank — zone rank is selection-relevant, All India is comparison only</span>
                       </span>
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <div className="inline-flex rounded-lg bg-white border border-[#DFE3E8] p-0.5 text-[10px] font-bold">
+                        <div className="inline-flex rounded-lg bg-white dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-0.5 text-[10px] font-bold">
                           {[
                             { id: 'both', label: 'Both' },
                             { id: 'raw', label: 'Raw' },
@@ -2548,14 +2548,14 @@ export default function AnswerKeyCheckerPanel({
                               className={`px-2 py-0.5 rounded-md cursor-pointer transition ${
                                 rankTabMode === m.id
                                   ? 'bg-[#C24E0A] text-white rp-keep-white font-black'
-                                  : 'text-[#5B6570] hover:text-[#243444]'
+                                  : 'text-[#5B6570] dark:text-[#94A3B8] hover:text-[#243444] dark:hover:text-[#F8FAFC]'
                               }`}
                             >
                               {m.label}
                             </button>
                           ))}
                         </div>
-                        <span className="px-2 py-0.5 rounded-md bg-white border border-[#DFE3E8] text-[10px] font-bold text-[#3D4A57]">
+                        <span className="px-2 py-0.5 rounded-md bg-white dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-bold text-[#3D4A57] dark:text-[#CBD5E1]">
                           {rankLoading
                             ? 'Loading…'
                             : rankMatrix?.isSqlV4

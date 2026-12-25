@@ -468,7 +468,7 @@ export default function AiSaarthiDrawer({
     <div
       ref={containerRef}
       style={drawerStyle}
-      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+64px)] md:bottom-[84px] right-3 sm:right-5 z-[var(--rp-z-ai,60)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-[#F5F8FC] border border-[#DCE6F0] shadow-[0_24px_56px_rgba(11,30,51,0.38)] overflow-hidden flex flex-col max-h-[calc(100dvh-172px)] ${
+      className={`fixed bottom-[calc(var(--rp-ai-bottom,80px)+64px)] md:bottom-[84px] right-3 sm:right-5 z-[var(--rp-z-ai,60)] print:hidden w-[calc(100vw-24px)] max-w-sm rounded-3xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DCE6F0] dark:border-[#252B3B] shadow-[0_24px_56px_rgba(11,30,51,0.38)] overflow-hidden flex flex-col max-h-[calc(100dvh-172px)] ${
         isDragging ? 'ring-2 ring-[#F59E0B]/70' : 'animate-fade-in'
       }`}
     >
@@ -523,14 +523,14 @@ export default function AiSaarthiDrawer({
       </div>
 
       {/* Context banner: current page + chosen exams */}
-      <div className="px-3.5 py-2 bg-[#EAF2FB] border-b border-[#DCE6F0] flex items-center gap-1.5">
-        <MapPin className="w-3.5 h-3.5 text-[#C24E0A] shrink-0" aria-hidden="true" />
-        <p className="text-[11.5px] font-semibold text-[#33506E] leading-snug truncate">
-          You are on <span className="text-[#102A43] font-bold">{pageContext.pageLabel}</span>
+      <div className="px-3.5 py-2 bg-[#EAF2FB] dark:bg-[#141822] border-b border-[#DCE6F0] dark:border-[#252B3B] flex items-center gap-1.5">
+        <MapPin className="w-3.5 h-3.5 text-[#C24E0A] dark:text-[#FB923C] shrink-0" aria-hidden="true" />
+        <p className="text-[11.5px] font-semibold text-[#33506E] dark:text-[#94A3B8] leading-snug truncate">
+          You are on <span className="text-[#102A43] dark:text-[#F8FAFC] font-bold">{pageContext.pageLabel}</span>
           {examLabels.length > 0 ? (
             <>
               {' '}· Preparing for{' '}
-              <span className="text-[#102A43] font-bold">{examLabels.join(', ')}</span>
+              <span className="text-[#102A43] dark:text-[#F8FAFC] font-bold">{examLabels.join(', ')}</span>
             </>
           ) : (
             <> · Answers are tailored to this page</>
@@ -540,13 +540,13 @@ export default function AiSaarthiDrawer({
 
 
       {/* Help (rule-based, unlimited) / AI Saarthi tabs */}
-      <div className="px-3.5 pt-2.5 bg-white flex gap-1.5" role="tablist" aria-label="Help or AI Saarthi">
+      <div className="px-3.5 pt-2.5 bg-white dark:bg-[#141822] flex gap-1.5" role="tablist" aria-label="Help or AI Saarthi">
         <button type="button" role="tab" aria-selected={panelTab === 'help'} onClick={() => setPanelTab('help')}
-          className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'help' ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>
+          className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'help' ? 'bg-[#102A43] dark:bg-[#EA580C] text-white rp-keep-white border-[#102A43] dark:border-[#EA580C]' : 'bg-white dark:bg-[#1B2230] text-[#33506E] dark:text-[#CBD5E1] border-[#DCE6F0] dark:border-[#252B3B]'}`}>
           <LifeBuoy className="w-3.5 h-3.5" /> Help & Support · No limit
         </button>
         <button type="button" role="tab" aria-selected={panelTab === 'ai'} onClick={() => setPanelTab('ai')}
-          className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'ai' ? 'bg-[#102A43] text-white border-[#102A43]' : 'bg-white text-[#33506E] border-[#DCE6F0]'}`}>
+          className={`flex-1 min-h-[38px] rounded-full text-[12px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer border ${panelTab === 'ai' ? 'bg-[#102A43] dark:bg-[#EA580C] text-white rp-keep-white border-[#102A43] dark:border-[#EA580C]' : 'bg-white dark:bg-[#1B2230] text-[#33506E] dark:text-[#CBD5E1] border-[#DCE6F0] dark:border-[#252B3B]'}`}>
           <Sparkles className="w-3.5 h-3.5" /> AI Saarthi
         </button>
       </div>
@@ -556,8 +556,8 @@ export default function AiSaarthiDrawer({
       ) : (
       <>
       {/* Daily limit strip + panel utilities */}
-      <div className="px-3.5 py-1.5 bg-white border-b border-[#E3EAF2] flex items-center justify-between gap-2">
-        <p className="text-[11px] text-[#33506E] truncate">
+      <div className="px-3.5 py-1.5 bg-white dark:bg-[#141822] border-b border-[#E3EAF2] dark:border-[#252B3B] flex items-center justify-between gap-2">
+        <p className="text-[11px] text-[#33506E] dark:text-[#94A3B8] truncate">
           Free: 2 questions/day · Pass Pro: 15/day
         </p>
         <div className="flex items-center gap-1 shrink-0">
@@ -573,7 +573,7 @@ export default function AiSaarthiDrawer({
               }}
               title="Clear conversation"
               aria-label="Clear conversation"
-              className="min-w-[28px] min-h-[28px] rounded-lg text-[#5B6B7C] hover:bg-white hover:text-[#C24E0A] flex items-center justify-center cursor-pointer"
+              className="min-w-[28px] min-h-[28px] rounded-lg text-[#5B6B7C] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1B2230] hover:text-[#C24E0A] dark:hover:text-[#FB923C] flex items-center justify-center cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -583,7 +583,7 @@ export default function AiSaarthiDrawer({
             onClick={cycleCornerDock}
             title="Move to another corner"
             aria-label="Move AI Saarthi to next screen corner"
-            className="min-w-[28px] min-h-[28px] rounded-lg text-[#5B6B7C] hover:bg-white hover:text-[#102A43] flex items-center justify-center cursor-pointer"
+            className="min-w-[28px] min-h-[28px] rounded-lg text-[#5B6B7C] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1B2230] hover:text-[#102A43] dark:hover:text-[#F8FAFC] flex items-center justify-center cursor-pointer"
           >
             <Move className="w-3.5 h-3.5" />
           </button>
@@ -592,14 +592,14 @@ export default function AiSaarthiDrawer({
 
       <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 custom-scrollbar">
         <div>
-          <p className="text-[11px] font-bold text-[#5B6B7C] mb-2">Suggested for this page</p>
+          <p className="text-[11px] font-bold text-[#5B6B7C] dark:text-[#94A3B8] mb-2">Suggested for this page</p>
           <div className="grid grid-cols-2 gap-1.5">
             {quickPrompts.map((qp) => (
               <button
                 key={qp}
                 type="button"
                 onClick={() => handleSend(qp)}
-                className="px-2.5 py-2 rounded-2xl bg-white hover:border-[#C24E0A] border border-[#C9DCEC] text-[11px] leading-snug text-[#102A43] cursor-pointer text-left"
+                className="px-2.5 py-2 rounded-2xl bg-white dark:bg-[#141822] hover:border-[#C24E0A] border border-[#C9DCEC] dark:border-[#252B3B] text-[11px] leading-snug text-[#102A43] dark:text-[#E2E8F0] cursor-pointer text-left"
               >
                 {qp}
               </button>
@@ -612,8 +612,8 @@ export default function AiSaarthiDrawer({
             key={m.id || idx}
             className={
               m.role === 'user'
-                ? 'ml-10 px-3.5 py-2.5 rounded-2xl rounded-br-md bg-[#102A43] text-white text-[13px] leading-relaxed whitespace-pre-wrap break-words'
-                : 'mr-4 px-3.5 py-3 rounded-2xl rounded-bl-md bg-white border border-[#E3EAF2] shadow-sm text-[#102A43] text-[13px] leading-relaxed space-y-2'
+                ? 'ml-10 px-3.5 py-2.5 rounded-2xl rounded-br-md bg-[#102A43] dark:bg-[#EA580C] text-white rp-keep-white text-[13px] leading-relaxed whitespace-pre-wrap break-words'
+                : 'mr-4 px-3.5 py-3 rounded-2xl rounded-bl-md bg-white dark:bg-[#141822] border border-[#E3EAF2] dark:border-[#252B3B] shadow-sm text-[#102A43] dark:text-[#F8FAFC] text-[13px] leading-relaxed space-y-2'
             }
           >
             {m.role === 'user' ? (
@@ -656,7 +656,7 @@ export default function AiSaarthiDrawer({
                       onClose();
                       onNavigateRoute(rt.route);
                     }}
-                    className="px-2.5 py-1.5 rounded-full bg-white hover:border-[#C24E0A] border border-[#C9DCEC] text-[#C24E0A] font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1.5 rounded-full bg-white dark:bg-[#1B2230] hover:border-[#C24E0A] border border-[#C9DCEC] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FB923C] font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>{rt.label}</span>
                     <ArrowRight className="w-3 h-3" />
@@ -710,7 +710,7 @@ export default function AiSaarthiDrawer({
         ))}
 
         {errorMsg && (
-          <div className="p-3 rounded-2xl bg-[#FFF3EC] border border-[#F0D9C8] text-[12px] text-[#7A3A12] space-y-2">
+          <div className="p-3 rounded-2xl bg-[#FFF3EC] dark:bg-[#EA580C]/15 border border-[#F0D9C8] dark:border-[#EA580C]/40 text-[12px] text-[#7A3A12] dark:text-[#FDBA74] space-y-2">
             <div>{errorMsg}</div>
             {limitHit && onOpenPassPro && (
               <button
@@ -734,7 +734,7 @@ export default function AiSaarthiDrawer({
           e.preventDefault();
           handleSend();
         }}
-        className="px-3 pt-2.5 pb-2 border-t border-[#E3EAF2] bg-white"
+        className="px-3 pt-2.5 pb-2 border-t border-[#E3EAF2] dark:border-[#252B3B] bg-white dark:bg-[#141822]"
       >
         {!user ? (
           <button
@@ -755,7 +755,7 @@ export default function AiSaarthiDrawer({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={listening ? 'Listening… please speak' : 'Ask anything — doubts, plans, shortcuts…'}
-              className="flex-1 min-w-0 min-h-[44px] px-4 py-2.5 rounded-full bg-[#F5F8FC] border border-[#DCE6F0] text-[13px] text-[#102A43] placeholder-[#8CA0B5] focus:outline-none focus:border-[#C24E0A]"
+              className="flex-1 min-w-0 min-h-[44px] px-4 py-2.5 rounded-full bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DCE6F0] dark:border-[#2E3648] text-[13px] text-[#102A43] dark:text-[#F8FAFC] placeholder-[#8CA0B5] dark:placeholder-[#94A3B8] focus:outline-none focus:border-[#C24E0A]"
             />
             {isSpeechRecognitionSupported() && (
               <button
@@ -766,7 +766,7 @@ export default function AiSaarthiDrawer({
                 className={`min-w-[44px] min-h-[44px] rounded-full border cursor-pointer shrink-0 flex items-center justify-center ${
                   listening
                     ? 'bg-[#B3261E] border-[#B3261E] text-white animate-pulse'
-                    : 'bg-white hover:bg-[#EEF3F9] border-[#DCE6F0] text-[#33506E]'
+                    : 'bg-white dark:bg-[#1B2230] hover:bg-[#EEF3F9] dark:hover:bg-[#252B3B] border-[#DCE6F0] dark:border-[#2E3648] text-[#33506E] dark:text-[#CBD5E1]'
                 }`}
               >
                 {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -782,7 +782,7 @@ export default function AiSaarthiDrawer({
             </button>
           </div>
         )}
-        <p className="text-center text-[10px] text-[#5B6B7C] mt-1.5">
+        <p className="text-center text-[10px] text-[#5B6B7C] dark:text-[#94A3B8] mt-1.5">
           AI answers can make mistakes. Verify important facts.
         </p>
       </form>

@@ -48,8 +48,8 @@ test('CBTMockTestModal implements TCS Option 2 Final, Single-Language, 5-State P
   assert.ok(cbt.includes('Auto-saved'), 'Missing green Auto-saved badge in timer pill');
   assert.ok(cbt.includes('adjustFontScale(-1)') && cbt.includes('adjustFontScale(1)'), 'Missing A-/A+ text zoom controls');
 
-  // Strict single-language question mode
-  assert.ok(cbt.includes('View in:') && cbt.includes('value={currentQLang}'), 'Missing View in: single-language switcher');
+  // Strict single-language question mode (compact Globe toggle button)
+  assert.ok(cbt.includes('currentQLang') && cbt.includes('toggleQuestionLang'), 'Missing single-language switcher');
   assert.ok(cbt.includes('Single-Language View'), 'Instructions modal should document single-language TCS flow');
 
   // Authentic 5-State TCS Palette colors (Green, Crimson Red, Solid Violet, Violet+Green dot)
@@ -64,11 +64,11 @@ test('CBTMockTestModal implements TCS Option 2 Final, Single-Language, 5-State P
     assert.ok(cbt.includes(token), `Missing Cool Midnight Navy token in CBTMockTestModal: ${token}`);
   }
 
-  // Collapsible palette slider on BOTH desktop & mobile (defaults closed like Screenshot 2)
-  assert.ok(cbt.includes('useState(false)') && cbt.includes('window.innerWidth >= 1024'), 'Palette should default closed and detect desktop breakpoint >= 1024px');
-  assert.ok(cbt.includes('Open question palette slider'), 'Missing docked edge pull tab on CBT test');
-  assert.ok(cbt.includes('Collapse question palette slider'), 'Missing exterior edge close tab on CBT palette drawer');
-  assert.ok(!cbt.includes('lg:hidden fixed right-0 top-1/2'), 'Desktop view must also expose the right-edge question palette slider tab');
+  // Responsive question palette: right panel open on desktop, header-toggled drawer on mobile (no floating pull-tab over options)
+  assert.ok(cbt.includes('window.innerWidth >= 1024') && cbt.includes('isDesktopViewport'), 'Palette should detect desktop breakpoint >= 1024px');
+  assert.ok(cbt.includes('aria-label="Toggle Question Palette"'), 'Missing header Toggle Question Palette button on CBT test');
+  assert.ok(cbt.includes('aria-label="Close question palette"'), 'Missing Close question palette button in CBT palette drawer');
+  assert.ok(cbt.includes('isPaletteOpen && !isDesktopViewport'), 'Mobile viewport must render palette as a collapsible drawer');
 
   // Pinned footer separated from scrolling <main> so Confidence bar never clips
   assert.ok(cbt.includes('PINNED BOTTOM ACTION BAR') && cbt.includes('</main>'), 'Footer action bar must live outside scrolling <main>');
@@ -80,9 +80,8 @@ test('App.jsx forwards candidateName to CBTMockTestModal, persists active tests 
   assert.ok(app.includes('ACTIVE_TEST_RESUME_STORAGE_KEY') && app.includes('if (!authResolved || testRestoreDoneRef.current) return undefined;'), 'Active test restore must persist across reloads and wait for authResolved');
   assert.ok(app.includes('const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(false);'), 'Desktop left sidebar must default closed');
 
-  const sidePanel = fs.readFileSync(path.join(rootDir, 'src', 'components', 'SidePanel.jsx'), 'utf8');
-  assert.ok(sidePanel.includes('Open menu sidebar slider') && sidePanel.includes('Collapse menu sidebar slider'), 'Desktop SidePanel must provide left/right foldable slider arrow handles');
-  assert.ok(sidePanel.includes('MENU') && sidePanel.includes('w-11'), 'Desktop SidePanel slider pull tab must be bold and large enough to tap easily');
+  const navbar = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Navbar.jsx'), 'utf8');
+  assert.ok(navbar.includes('Toggle side panel'), 'Navbar must expose unified hamburger menu toggle for desktop/mobile sidebar');
 });
 
 test('ContinueTestsSection renders compact 1-row bar with +N Paused drawer & Discard All, and TestSeriesExplorer passes matching handler props', () => {

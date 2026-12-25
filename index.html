@@ -142,14 +142,19 @@
           // a clear way forward instead of a blank page.
           setTimeout(function () {
             if (document.getElementById('rp-app-callback')) return;
+            var isDark = document.documentElement.classList.contains('dark');
+            var bg = isDark ? '#0B0E14' : '#FAF9F6';
+            var fg = isDark ? '#F8FAFC' : '#181B22';
+            var muted = isDark ? '#94A3B8' : '#5B6B7C';
+            var link = isDark ? '#38BDF8' : '#1D6FB8';
             var box = document.createElement('div');
             box.id = 'rp-app-callback';
-            box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#FAF9F6;display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;text-align:center';
+            box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:' + bg + ';display:grid;place-items:center;padding:24px;font-family:system-ui,sans-serif;text-align:center';
             box.innerHTML =
-              '<div><h1 style="color:#181B22;font-size:22px;margin:0 0 10px">Almost done</h1>' +
-              '<p style="color:#5B6B7C;font-size:15px;line-height:1.5;margin:0 0 20px">Tap below to finish signing in inside the RailwayPrep app.</p>' +
+              '<div><h1 style="color:' + fg + ';font-size:22px;margin:0 0 10px">Almost done</h1>' +
+              '<p style="color:' + muted + ';font-size:15px;line-height:1.5;margin:0 0 20px">Tap below to finish signing in inside the RailwayPrep app.</p>' +
               '<a href="' + deepLink + '" style="display:inline-block;background:#C24E0A;color:#fff;font-weight:800;padding:14px 22px;border-radius:14px;text-decoration:none">Open RailwayPrep App</a>' +
-              '<p style="margin:18px 0 0"><a href="/" style="color:#1D6FB8;font-weight:700">Continue in browser instead</a></p></div>';
+              '<p style="margin:18px 0 0"><a href="/" style="color:' + link + ';font-weight:700">Continue in browser instead</a></p></div>';
             document.body.appendChild(box);
           }, 1600);
         } catch (e) {}
