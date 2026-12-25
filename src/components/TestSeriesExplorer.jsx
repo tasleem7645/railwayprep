@@ -612,7 +612,7 @@ export default function TestSeriesExplorer({
                 </p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
-                {!isSscExam && mockExamKeyToPyqKey(effectiveExam?.key) && (
+                {mockExamKeyToPyqKey(effectiveExam?.key) && (
                   <div className="inline-flex rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#0B0E14] p-0.5" role="group" aria-label="Switch between Mock Tests and PYQs">
                     <span className="px-2.5 py-1 rounded-md bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white text-[11px] font-extrabold">
                       Mocks
@@ -1145,7 +1145,9 @@ export default function TestSeriesExplorer({
                     <FileText className="w-4 h-4" />
                   </span>
                   <span className="text-xs font-bold text-[#102A43] dark:text-[#F8FAFC] truncate">
-                    {PYQ_COUNT_LABEL} Official Shift PYQs
+                    {isSscExam
+                      ? `${effectiveExam?.shortTitle || 'SSC'} Topic-Wise Shift PYQs`
+                      : `${PYQ_COUNT_LABEL} Official Shift PYQs`}
                   </span>
                 </span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] shrink-0" />

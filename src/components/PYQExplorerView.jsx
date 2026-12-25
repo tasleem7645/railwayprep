@@ -16,8 +16,8 @@ import { trackEvent } from '../utils/googleServices';
 import { getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopicsData';
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { fetchCrowdTrapMap } from '../utils/questionTelemetry';
-import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
-import { prefIdToBoard, prefIdToMockExamKey, prefIdToPyqExamKey, examById } from '../utils/examPreferences';
+import { EXAM_HIERARCHY, SSC_EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
+import { isSscPyqKey, prefIdToBoard, prefIdToPyqExamKey } from '../utils/examPreferences';
 import {
   getPyqOptions,
   getPyqCorrectIndex,
@@ -36,35 +36,59 @@ const QUESTIONS_PER_PAGE = 15;
 const DEFAULT_BATCH_LIMIT = 5;
 
 // Deep links from topic landing pages: /pyq-explorer?topic=<slug>
-// (also accepts ?subject=mathematics|reasoning|general-awareness|general-science).
+// (also accepts ?subject=mathematics|reasoning|general-awareness|general-science|english|hindi|computer).
 const SUBJECT_PARAM_MAP = {
   mathematics: 'Mathematics',
   maths: 'Mathematics',
   reasoning: 'Reasoning & Intelligence',
   'general-awareness': 'General Awareness & GK',
   'general-science': 'General Science',
+  english: 'English Language',
+  hindi: 'General Hindi',
+  computer: 'Computer Fundamentals',
 };
 const SUBJECT_TO_PARAM = Object.fromEntries(
   Object.entries(SUBJECT_PARAM_MAP).filter(([k]) => k !== 'maths').map(([k, v]) => [v, k])
 );
+function hierarchyForBoard(board) {
+  return board === 'ssc' ? SSC_EXAM_HIERARCHY : EXAM_HIERARCHY;
+}
 function readDeepLinkFilter() {
   if (typeof window === 'undefined') return null;
   const sp = new URLSearchParams(window.location.search);
   const examParam = String(sp.get('exam') || '').toLowerCase().trim();
-  const validExam = EXAM_HIERARCHY.some((e) => e.key === examParam) ? examParam : examParam === 'all' ? 'all' : null;
+  const boardParam = String(sp.get('board') || '').toLowerCase().trim();
+  const isRailExam = EXAM_HIERARCHY.some((e) => e.key === examParam);
+  const isSscExam = SSC_EXAM_HIERARCHY.some((e) => e.key === examParam);
+  const validBoard = isSscExam || boardParam === 'ssc' ? 'ssc' : isRailExam || boardParam === 'railway' ? 'railway' : null;
+  const validExam = isRailExam || isSscExam ? examParam : examParam === 'all' ? 'all' : null;
   const topic = getPyqTopicBySlug(sp.get('topic') || '');
-  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug, examKey: validExam };
+  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug, examKey: validExam, board: validBoard };
   const subject = SUBJECT_PARAM_MAP[String(sp.get('subject') || '').toLowerCase()];
-  if (subject) return { subject, chapter: 'All', topicSlug: null, examKey: validExam };
-  if (validExam) return { subject: 'All', chapter: 'All', topicSlug: null, examKey: validExam };
+  if (subject) return { subject, chapter: 'All', topicSlug: null, examKey: validExam, board: validBoard };
+  if (validExam || validBoard) return { subject: 'All', chapter: 'All', topicSlug: null, examKey: validExam, board: validBoard };
   return null;
 }
 
-const EXAM_TILE_ORDER = ['ntpc-grad', 'ntpc-ug', 'alp', 'groupd', 'tech3', 'je', 'rpf'];
+const RAILWAY_EXAM_TILE_ORDER = ['ntpc-grad', 'ntpc-ug', 'alp', 'groupd', 'tech3', 'je', 'rpf'];
+const SSC_EXAM_TILE_ORDER = [
+  'ssc-cgl',
+  'ssc-chsl',
+  'ssc-gd',
+  'ssc-mts',
+  'ssc-dp-constable',
+  'ssc-selection-post',
+  'ssc-stenographer',
+  'ssc-je',
+  'ssc-si-dp-capf',
+  'ssc-jht',
+  'ssc-dp-head-constable',
+  'ssc-dp-driver',
+];
 
-function defaultYearForExam(examKey) {
+function defaultYearForExam(examKey, board = 'railway') {
   if (examKey === 'all') return 'all';
-  const found = EXAM_HIERARCHY.find((e) => e.key === examKey);
+  const found = hierarchyForBoard(board).find((e) => e.key === examKey);
   return found?.years?.[0]?.key || 'all';
 }
 
@@ -84,33 +108,47 @@ export default function PYQExplorerView({
   loadingTestId,
   onNavigateTab = null,
 }) {
-  // Resolve initial exam from ?exam= query param first, then the student's
-  // first pinned Railway exam, otherwise default to ALP.
+  // Resolve initial board & exam from ?exam= query param first, then the student's
+  // pinned exam preferences (SSC-only students open the SSC board directly).
   const [deepLink] = useState(readDeepLinkFilter);
-  const initialPrefPyqKey = useMemo(() => {
+  const initialPrefRailwayKey = useMemo(() => {
     for (const pid of Array.isArray(examPreferences) ? examPreferences : []) {
       const k = prefIdToPyqExamKey(pid);
-      if (k && EXAM_HIERARCHY.some((e) => e.key === k)) return k;
+      if (k && !isSscPyqKey(k) && EXAM_HIERARCHY.some((e) => e.key === k)) return k;
     }
     return null;
   }, [examPreferences]);
-  const initialExamKey = deepLink?.examKey || initialPrefPyqKey || 'alp';
-
-  const sscOnlyPref = useMemo(() => {
-    if (!Array.isArray(examPreferences) || !examPreferences.length) return null;
-    const hasRailway = examPreferences.some((pid) => prefIdToBoard(pid) === 'railway');
-    if (hasRailway) return null;
-    const firstSsc = examPreferences.find((pid) => prefIdToBoard(pid) === 'ssc');
-    if (!firstSsc) return null;
-    const meta = examById(firstSsc);
-    const mockKey = prefIdToMockExamKey(firstSsc);
-    return meta && mockKey ? { label: meta.label, mockKey } : null;
+  const initialPrefSscKey = useMemo(() => {
+    for (const pid of Array.isArray(examPreferences) ? examPreferences : []) {
+      const k = prefIdToPyqExamKey(pid);
+      if (k && isSscPyqKey(k) && SSC_EXAM_HIERARCHY.some((e) => e.key === k)) return k;
+    }
+    return null;
   }, [examPreferences]);
+  const initialBoard = (() => {
+    if (deepLink?.board) return deepLink.board;
+    if (deepLink?.examKey && isSscPyqKey(deepLink.examKey)) return 'ssc';
+    const hasRailway = (Array.isArray(examPreferences) ? examPreferences : []).some((pid) => prefIdToBoard(pid) === 'railway');
+    if (!hasRailway && initialPrefSscKey) return 'ssc';
+    return 'railway';
+  })();
+  const initialExamKey = (() => {
+    if (deepLink?.examKey) {
+      if (deepLink.examKey === 'all') return 'all';
+      const list = hierarchyForBoard(initialBoard);
+      if (list.some((e) => e.key === deepLink.examKey)) return deepLink.examKey;
+    }
+    return initialBoard === 'ssc' ? initialPrefSscKey || 'ssc-cgl' : initialPrefRailwayKey || 'alp';
+  })();
 
-  // Level 1: Exam (a hierarchy key, or 'all' for All Exams) &
+  // Separate board switch ('railway' | 'ssc') keeps Railway and SSC lists strictly separated.
+  const [activeBoard, setActiveBoard] = useState(initialBoard);
+  const currentHierarchy = useMemo(() => hierarchyForBoard(activeBoard), [activeBoard]);
+
+  // Level 1: Exam (a hierarchy key, or 'all' for All Exams within the active board) &
   // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
   const [selectedExamKey, setSelectedExamKey] = useState(initialExamKey);
-  const [selectedYearKey, setSelectedYearKey] = useState(() => defaultYearForExam(initialExamKey));
+  const [selectedYearKey, setSelectedYearKey] = useState(() => defaultYearForExam(initialExamKey, initialBoard));
   const [selectedTradeKey, setSelectedTradeKey] = useState('electrician');
   const [loadAllShifts, setLoadAllShifts] = useState(false);
 
@@ -141,22 +179,27 @@ export default function PYQExplorerView({
   const isAllExams = selectedExamKey === 'all';
   const isAllYears = selectedYearKey === 'all';
 
-  // Every Year / Stage descriptor across the hierarchy, tagged with its exam
+  // Every Year / Stage descriptor across the active board hierarchy, tagged with its exam
   // so combined (All Exams) options and question rows stay labelled.
   const allYearDescriptors = useMemo(
     () =>
-      EXAM_HIERARCHY.flatMap((ex) =>
+      currentHierarchy.flatMap((ex) =>
         ex.years.map((yr) => ({ ...yr, examKey: ex.key, examShortLabel: ex.shortLabel }))
       ),
-    []
+    [currentHierarchy]
   );
 
   const activeExam = useMemo(
     () =>
       isAllExams
-        ? { key: 'all', label: 'All Exams', shortLabel: 'All Exams', years: allYearDescriptors }
-        : EXAM_HIERARCHY.find((e) => e.key === selectedExamKey) || EXAM_HIERARCHY[0],
-    [isAllExams, selectedExamKey, allYearDescriptors]
+        ? {
+            key: 'all',
+            label: activeBoard === 'ssc' ? 'All SSC Exams' : 'All Railway Exams',
+            shortLabel: activeBoard === 'ssc' ? 'All SSC' : 'All Exams',
+            years: allYearDescriptors,
+          }
+        : currentHierarchy.find((e) => e.key === selectedExamKey) || currentHierarchy[0],
+    [isAllExams, activeBoard, currentHierarchy, selectedExamKey, allYearDescriptors]
   );
 
   const yearOptions = useMemo(
@@ -256,7 +299,7 @@ export default function PYQExplorerView({
     const years =
       examKey === 'all'
         ? allYearDescriptors
-        : (EXAM_HIERARCHY.find((e) => e.key === examKey)?.years || []).map((yr) => ({
+        : (currentHierarchy.find((e) => e.key === examKey)?.years || []).map((yr) => ({
             ...yr,
             examKey,
           }));
@@ -329,6 +372,8 @@ export default function PYQExplorerView({
             _shiftName: test.shiftName || test.badge || test.title,
             _examName: test.exam,
             _stageLabel: yr ? `${yr.examShortLabel} · ${yr.shortLabel}` : test.exam,
+            _positiveMarks: Number(test.positiveMarks) || (activeBoard === 'ssc' ? 2 : 1),
+            _negativeMarks: Number(test.negativeMarks) >= 0 && test.negativeMarks !== undefined ? Number(test.negativeMarks) : (activeBoard === 'ssc' ? 0.5 : 0.33),
             _subject: tax.subject,
             _chapter: tax.chapter,
             _topic: tax.topic,
@@ -359,7 +404,28 @@ export default function PYQExplorerView({
     return () => {
       cancelled = true;
     };
-  }, [selectedExamKey, selectedYearKey, selectedTradeKey, loadAllShifts, unlockedTests.length]);
+  }, [activeBoard, selectedExamKey, selectedYearKey, selectedTradeKey, loadAllShifts, unlockedTests.length]);
+
+  const handleSwitchBoard = (nextBoard) => {
+    if (nextBoard === activeBoard) return;
+    const nextHierarchy = hierarchyForBoard(nextBoard);
+    const preferred = nextBoard === 'ssc' ? initialPrefSscKey : initialPrefRailwayKey;
+    const nextExam =
+      preferred && nextHierarchy.some((e) => e.key === preferred)
+        ? preferred
+        : nextBoard === 'ssc'
+        ? 'ssc-cgl'
+        : 'alp';
+    setActiveBoard(nextBoard);
+    setSelectedExamKey(nextExam);
+    setSelectedYearKey(defaultYearForExam(nextExam, nextBoard));
+    setSelectedSubject('All');
+    setSelectedChapter('All');
+    setSelectedTopic('All');
+    setStatusFilter('all');
+    setLoadAllShifts(false);
+    setSearchQuery('');
+  };
 
   const handleSelectExam = (examKey) => {
     if (examKey === 'all') {
@@ -367,7 +433,7 @@ export default function PYQExplorerView({
       setSelectedExamKey('all');
       if (isAllYears) setSelectedTradeKey('all');
     } else {
-      const targetExam = EXAM_HIERARCHY.find((e) => e.key === examKey) || EXAM_HIERARCHY[0];
+      const targetExam = currentHierarchy.find((e) => e.key === examKey) || currentHierarchy[0];
       setSelectedExamKey(targetExam.key);
       // Keep All Years / Stages if chosen; otherwise start at the exam's
       // first cycle, as before.
@@ -524,9 +590,11 @@ export default function PYQExplorerView({
     const onPop = () => {
       pyqPopRef.current = true;
       const dl = readDeepLinkFilter();
+      const nextBoard = dl?.board || (dl?.examKey && isSscPyqKey(dl.examKey) ? 'ssc' : 'railway');
+      setActiveBoard(nextBoard);
       if (dl?.examKey) {
         setSelectedExamKey(dl.examKey);
-        setSelectedYearKey(defaultYearForExam(dl.examKey));
+        setSelectedYearKey(defaultYearForExam(dl.examKey, nextBoard));
       }
       setSelectedSubject(dl?.subject || 'All');
       setSelectedChapter(dl?.chapter || 'All');
@@ -536,15 +604,21 @@ export default function PYQExplorerView({
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // Keep the URL shareable: reflect subject/chapter selection as
-  // ?topic=<slug> (known topic chapter) or ?subject=<slug>.
+  // Keep the URL shareable: reflect board/exam/subject/chapter selection as
+  // ?exam=<key>&topic=<slug> (known topic chapter) or ?subject=<slug>.
   useEffect(() => {
     if (typeof window === 'undefined' || window.location.pathname !== '/pyq-explorer') return;
     const sp = new URLSearchParams(window.location.search);
     sp.delete('topic');
     sp.delete('subject');
-    if (selectedExamKey && selectedExamKey !== 'all') sp.set('exam', selectedExamKey);
-    else sp.delete('exam');
+    if (selectedExamKey && selectedExamKey !== 'all') {
+      sp.set('exam', selectedExamKey);
+      sp.delete('board');
+    } else {
+      sp.delete('exam');
+      if (activeBoard === 'ssc') sp.set('board', 'ssc');
+      else sp.delete('board');
+    }
     const topic = selectedChapter !== 'All'
       ? getPyqTopicByExplorerChapter(selectedSubject, selectedChapter)
       : null;
@@ -562,7 +636,7 @@ export default function PYQExplorerView({
     } else {
       pyqPopRef.current = false;
     }
-  }, [selectedExamKey, selectedSubject, selectedChapter]);
+  }, [activeBoard, selectedExamKey, selectedSubject, selectedChapter]);
 
   useEffect(() => {
     const cleanQ = searchQuery.trim();
@@ -602,6 +676,7 @@ export default function PYQExplorerView({
     if (pool.length === 0 || !onStartTopicQuiz) return;
 
     const effectiveSize = quizSize === 'all' ? Math.min(50, pool.length) : quizSize;
+    const sampleQ = pool[0];
     const customQuiz = buildCustomTopicQuiz({
       examLabel: `${activeExam.shortLabel} • ${yearDisplayLabel}`,
       subjectLabel: selectedSubject,
@@ -609,6 +684,8 @@ export default function PYQExplorerView({
       topicLabel: selectedTopic !== 'All' ? selectedTopic : searchQuery.trim() || 'All',
       questions: pool,
       maxQuestions: effectiveSize,
+      positiveMarks: sampleQ?._positiveMarks || (activeBoard === 'ssc' ? 2 : 1),
+      negativeMarks: sampleQ?._negativeMarks ?? (activeBoard === 'ssc' ? 0.5 : 0.33),
     });
     onStartTopicQuiz(customQuiz);
   };
@@ -665,9 +742,10 @@ export default function PYQExplorerView({
   };
 
   const resetSelection = () => {
-    const fallbackExam = initialPrefPyqKey || 'alp';
+    const fallbackExam =
+      activeBoard === 'ssc' ? initialPrefSscKey || 'ssc-cgl' : initialPrefRailwayKey || 'alp';
     setSelectedExamKey(fallbackExam);
-    setSelectedYearKey(defaultYearForExam(fallbackExam));
+    setSelectedYearKey(defaultYearForExam(fallbackExam, activeBoard));
     setSelectedTradeKey('electrician');
     setSelectedSubject('All');
     setSelectedChapter('All');
@@ -678,6 +756,11 @@ export default function PYQExplorerView({
     setPage(1);
   };
 
+  const activeAnswerKeyRoute =
+    activeBoard === 'ssc'
+      ? activeExam?.answerKey || 'tools/ssc-gd-answer-key-calculator'
+      : 'tools/rrb-answer-key-calculator';
+
   const goRoute = (route) => {
     if (onNavigateTab) {
       onNavigateTab(route);
@@ -687,10 +770,11 @@ export default function PYQExplorerView({
     }
   };
 
-  const orderedExams = [...EXAM_HIERARCHY].sort((a, b) => {
-    const ia = EXAM_TILE_ORDER.indexOf(a.key);
-    const ib = EXAM_TILE_ORDER.indexOf(b.key);
-    return (ia === -1 ? EXAM_TILE_ORDER.length : ia) - (ib === -1 ? EXAM_TILE_ORDER.length : ib);
+  const tileOrder = activeBoard === 'ssc' ? SSC_EXAM_TILE_ORDER : RAILWAY_EXAM_TILE_ORDER;
+  const orderedExams = [...currentHierarchy].sort((a, b) => {
+    const ia = tileOrder.indexOf(a.key);
+    const ib = tileOrder.indexOf(b.key);
+    return (ia === -1 ? tileOrder.length : ia) - (ib === -1 ? tileOrder.length : ib);
   });
 
   const attList = Object.values(progress?.attempts || {});
@@ -753,21 +837,6 @@ export default function PYQExplorerView({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-5 min-w-0">
-      {sscOnlyPref && (
-        <div className="rounded-2xl border border-[#CBD5E1] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
-          <p className="text-[12.5px] sm:text-[13px] font-semibold text-[#102A43] dark:text-[#E2E8F0]">
-            Preparing for <span className="font-extrabold">{sscOnlyPref.label}</span>? This PYQ bank holds Railway (RRB) papers — open your SSC official shift papers directly:
-          </p>
-          <button
-            type="button"
-            onClick={() => goRoute(`mock-tests?exam=${sscOnlyPref.mockKey}`)}
-            className="min-h-[36px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-extrabold cursor-pointer transition-colors"
-          >
-            Open {sscOnlyPref.label} Papers →
-          </button>
-        </div>
-      )}
-
       <ContinueTestsSection
         savedSessions={savedSessions}
         railwayTests={railwayTests}
@@ -786,7 +855,7 @@ export default function PYQExplorerView({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#16A34A] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider">
-                21,483+ BILINGUAL OFFICIAL PYQs
+                {activeBoard === 'ssc' ? 'SSC OFFICIAL SHIFT PYQs · FREE' : '21,483+ BILINGUAL OFFICIAL PYQs'}
               </span>
 
               <div
@@ -817,10 +886,12 @@ export default function PYQExplorerView({
 
             <div>
               <h1 className="font-display text-2xl sm:text-[30px] font-extrabold text-white tracking-tight leading-tight">
-                Topic-Wise Railway PYQ Explorer
+                {activeBoard === 'ssc' ? 'Topic-Wise SSC PYQ Explorer' : 'Topic-Wise Railway PYQ Explorer'}
               </h1>
               <p className="text-xs sm:text-sm text-white/75 mt-1 leading-relaxed">
-                Exam, year/stage, subject aur chapter ke hisaab se official shift PYQs practice karein — bookmark karein ya instant timed CBT launch karein.
+                {activeBoard === 'ssc'
+                  ? 'CGL, CHSL, GD, MTS, Delhi Police, JE, Steno & JHT ke official shift PYQs topic-wise practice karein — instant timed CBT ya solved PDF export karein.'
+                  : 'Exam, year/stage, subject aur chapter ke hisaab se official shift PYQs practice karein — bookmark karein ya instant timed CBT launch karein.'}
               </p>
             </div>
 
@@ -882,14 +953,14 @@ export default function PYQExplorerView({
               onClick={() => goRoute(selectedExamKey && selectedExamKey !== 'all' ? `mock-tests?exam=${selectedExamKey}` : 'mock-tests')}
               className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
             >
-              8,300+ CBT Mocks →
+              {activeBoard === 'ssc' ? `${activeExam.shortLabel} CBT Mocks →` : '8,300+ CBT Mocks →'}
             </button>
             <button
               type="button"
-              onClick={() => goRoute('tools/rrb-answer-key-calculator')}
+              onClick={() => goRoute(activeAnswerKeyRoute)}
               className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold cursor-pointer transition-colors"
             >
-              Digialm Answer Key Rank →
+              {activeBoard === 'ssc' ? 'SSC Answer Key Checker →' : 'Digialm Answer Key Rank →'}
             </button>
             <button
               type="button"
@@ -999,8 +1070,36 @@ export default function PYQExplorerView({
         </div>
       </div>
 
-      {/* Option 1: 4-Row Hierarchy Control Box (Exam -> Year & Stage -> Subject -> Chapter / Topic / Status) */}
+      {/* Option 1: Board Switch + 4-Row Hierarchy Control Box (Exam -> Year & Stage -> Subject -> Chapter / Topic / Status) */}
       <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-sm p-4 sm:p-5 space-y-3.5">
+        {/* Board Switch: strictly separates Railway (RRB) and SSC PYQ banks */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
+          <div className="inline-flex rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F4F7FA] dark:bg-[#0B0E14] p-0.5" role="tablist" aria-label="PYQ Exam Board">
+            {[
+              ['railway', 'Railway (RRB) · 7'],
+              ['ssc', 'SSC · 12'],
+            ].map(([board, label]) => (
+              <button
+                key={board}
+                type="button"
+                role="tab"
+                aria-selected={activeBoard === board}
+                onClick={() => handleSwitchBoard(board)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer transition-colors whitespace-nowrap ${
+                  activeBoard === board
+                    ? 'bg-[#181B22] dark:bg-[#EA580C] text-white rp-keep-white shadow-xs'
+                    : 'text-[#475569] dark:text-[#CBD5E1] hover:text-[#102A43] dark:hover:text-white'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <span className="text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
+            {activeBoard === 'ssc' ? 'Official SSC Shift Papers (Full-Mock Pool)' : 'Official RRB Shift Papers & ITI Trades'}
+          </span>
+        </div>
+
         {/* Row 1: EXAM */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 pb-3 border-b border-[#DFE3E8] dark:border-[#252B3B]">
           <span className="text-[11px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8] sm:w-28 shrink-0">
@@ -1582,18 +1681,18 @@ export default function PYQExplorerView({
               <div className="space-y-2 pt-1">
                 <button
                   type="button"
-                  onClick={() => goRoute('mock-tests')}
+                  onClick={() => goRoute(selectedExamKey && selectedExamKey !== 'all' ? `mock-tests?exam=${selectedExamKey}` : 'mock-tests')}
                   className="w-full py-2.5 px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black flex items-center justify-between cursor-pointer transition-colors"
                 >
-                  <span>8,300+ CBT Mock Tests</span>
+                  <span>{activeBoard === 'ssc' ? `${activeExam.shortLabel} CBT Mock Tests` : '8,300+ CBT Mock Tests'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => goRoute('tools/rrb-answer-key-calculator')}
+                  onClick={() => goRoute(activeAnswerKeyRoute)}
                   className="w-full py-2.5 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-bold flex items-center justify-between cursor-pointer transition-colors"
                 >
-                  <span>Digialm Answer Key Checker</span>
+                  <span>{activeBoard === 'ssc' ? 'SSC Answer Key Checker' : 'Digialm Answer Key Checker'}</span>
                   <Target className="w-4 h-4 text-[#FF8A3D]" />
                 </button>
               </div>
@@ -1655,11 +1754,11 @@ export default function PYQExplorerView({
                     type="button"
                     onClick={() => {
                       setMobileNavOpen(false);
-                      goRoute('tools/rrb-answer-key-calculator');
+                      goRoute(activeAnswerKeyRoute);
                     }}
                     className="w-full py-2.5 rounded-xl bg-[#181B22] text-white rp-keep-white text-xs font-bold cursor-pointer"
                   >
-                    Digialm Answer Key Checker →
+                    {activeBoard === 'ssc' ? 'SSC Answer Key Checker →' : 'Digialm Answer Key Checker →'}
                   </button>
                 </div>
               </div>

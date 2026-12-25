@@ -220,6 +220,7 @@ export const NAV_SSC_EXAMS = [
 export function sscExamSubSections(exam) {
   return [
     item('Mock Tests', `${exam.label} full, sectional and chapter tests — free to start`, { tab: exam.landing }, 'FREE'),
+    item('PYQ Practice', `${exam.label} topic-wise previous-year shift questions`, { tab: 'pyq-explorer', search: `?exam=${exam.id}` }),
     item('SSC Answer Key Checker', 'Score, rank and cutoff estimate', { tab: exam.answerKey }, 'FREE'),
     item('Syllabus & Pattern', `${exam.label} stages, subjects and marks`, { tab: exam.landing }),
   ];
@@ -311,11 +312,12 @@ const SSC_TEST_TRACKS = TEST_TRACKS.filter((t) => t.board === 'ssc');
 function testTrackItems(track) {
   const base = track.search;
   if (track.board === 'ssc') {
-    // SSC tracks link only SSC material — no Railway Daily Quiz / PYQ bank.
+    // SSC tracks link only SSC material — scoped directly to this SSC exam.
     return [
       item('Full Length Mock Tests', `${track.label} complete CBT papers`, { tab: 'mock-tests', search: `${base}&mode=full` }, 'FREE'),
       item('Sectional Tests', 'Subject-wise timed practice', { tab: 'mock-tests', search: `${base}&mode=sectional` }),
       item('Subject → Chapter → Topic', 'Chapter and topic drills', { tab: 'mock-tests', search: `${base}&mode=subject` }),
+      item('PYQ Practice', `${track.label} topic-wise previous-year shift questions`, { tab: 'pyq-explorer', search: base }),
       item('SSC Answer Key Checker', 'Score, rank and cutoff estimate', { tab: track.answerKey }, 'FREE'),
       item(`${track.label} — Syllabus & Pattern`, 'Stages, subjects and marks', { tab: track.landing }),
     ];

@@ -24,7 +24,11 @@ export function getPyqOptions(q, lang = 'hi') {
       typeof o === 'object' && o !== null ? o[lang] || o.en || o.hi || '' : String(o)
     );
   }
-  return q.options[lang] || q.options.en || q.options.hi || [];
+  const primary = q.options[lang];
+  if (Array.isArray(primary) && primary.length > 0) return primary;
+  if (Array.isArray(q.options.en) && q.options.en.length > 0) return q.options.en;
+  if (Array.isArray(q.options.hi) && q.options.hi.length > 0) return q.options.hi;
+  return [];
 }
 
 export function getQuestionImage(q, lang = 'en') {
@@ -61,6 +65,8 @@ export function buildCustomTopicQuiz({
   questions,
   maxQuestions,
   limit,
+  positiveMarks = 1.0,
+  negativeMarks = 0.33,
 }) {
   const effectiveMaxQuestions = maxQuestions || limit || 10;
   const pool = [...questions];
@@ -110,9 +116,9 @@ export function buildCustomTopicQuiz({
     shiftDate: 'Official PYQ Drill',
     durationMinutes: Math.max(5, reindexed.length),
     totalQuestions: reindexed.length,
-    maxMarks: reindexed.length,
-    positiveMarks: 1.0,
-    negativeMarks: 0.33,
+    maxMarks: Number((reindexed.length * positiveMarks).toFixed(2)),
+    positiveMarks,
+    negativeMarks,
     sections: ['All Sections', ...uniqueSections],
     questions: reindexed,
   };

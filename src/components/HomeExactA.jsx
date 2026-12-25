@@ -744,11 +744,11 @@ export default function HomeExactA({
                 </button>
               )}
 
-              <div className="mt-3 flex flex-wrap items-center gap-2">
+              <div className="mt-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => openAction('mock-tests')}
-                  className="h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-xs"
+                  className="col-span-2 sm:col-span-1 h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   Start Mock Tests
@@ -756,14 +756,14 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('pyq-explorer')}
-                  className="h-10 px-3.5 rounded-lg bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                  className="h-10 px-3.5 rounded-lg bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
                 >
                   Browse PYQs
                 </button>
                 <button
                   type="button"
                   onClick={() => openAction('free-pdfs')}
-                  className="h-10 px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center gap-1 transition cursor-pointer"
+                  className="h-10 px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap"
                 >
                   Free PDFs
                 </button>

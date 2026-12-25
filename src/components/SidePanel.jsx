@@ -240,28 +240,30 @@ export default function SidePanel({
     return activeTab === tab || String(activeTab).startsWith(`${tab}/`);
   };
 
-  const NavItem = ({ icon: Icon, label, tab, badge, dot, onClick }) => {
+  const NavItem = ({ icon: Icon, label, tab, badge, dot, onClick, compact = false }) => {
     const active = isActive(tab);
     return (
       <button
         type="button"
         onClick={onClick}
         aria-current={active ? 'page' : undefined}
-        className={`w-full min-h-[40px] flex items-center gap-3 px-3 py-2 rounded-xl text-left text-[13.5px] font-semibold transition-colors cursor-pointer touch-manipulation ${
+        className={`w-full flex items-center gap-2 px-2.5 rounded-xl text-left font-semibold transition-colors cursor-pointer touch-manipulation ${
+          compact ? 'min-h-[34px] py-1 text-[12.5px]' : 'min-h-[36px] py-1.5 text-[13px]'
+        } ${
           active
             ? 'bg-[#252A36] text-white shadow-sm ring-1 ring-white/10'
             : 'text-slate-300 hover:bg-[#21252F] hover:text-white'
         }`}
       >
         <Icon
-          className={`w-[17px] h-[17px] shrink-0 ${active ? 'text-[#FB923C]' : 'text-slate-400'}`}
+          className={`w-[16px] h-[16px] shrink-0 ${active ? 'text-[#FB923C]' : 'text-slate-400'}`}
           aria-hidden="true"
         />
-        <span className="truncate flex-1">{label}</span>
-        {dot && <span className="w-2 h-2 rounded-full bg-[#EF4444] shrink-0" aria-hidden="true" />}
+        <span className="flex-1 min-w-0 whitespace-nowrap truncate">{label}</span>
+        {dot && <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0" aria-hidden="true" />}
         {badge && (
           <span
-            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${getDarkRailBadgeClass(badge)}`}
+            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] leading-none font-bold tracking-tight tabular-nums whitespace-nowrap ${getDarkRailBadgeClass(badge)}`}
           >
             {badge}
           </span>
@@ -273,7 +275,7 @@ export default function SidePanel({
   const panelBody = (
     <div className="flex flex-col h-full bg-[#181B22] text-slate-100 rp-keep-dark border-r border-[#252A36]">
       {/* Brand Row */}
-      <div className="px-4 pt-4 pb-3 flex items-center justify-between gap-2 shrink-0">
+      <div className="px-3.5 pt-3 pb-2 flex items-center justify-between gap-2 shrink-0">
         <button
           type="button"
           onClick={() => go({ tab: 'home', search: '' })}
@@ -309,8 +311,8 @@ export default function SidePanel({
       </div>
 
       {/* Top Streak & Readiness Progress Box */}
-      <div className="px-3.5 pb-3 shrink-0">
-        <div className="rounded-xl bg-[#21252F] border border-white/10 p-3 space-y-2">
+      <div className="px-3 pb-2 shrink-0">
+        <div className="rounded-xl bg-[#21252F] border border-white/10 p-2.5 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <span className="w-7 h-7 rounded-lg bg-[#EA580C]/20 text-[#FB923C] inline-flex items-center justify-center shrink-0">
@@ -615,9 +617,9 @@ export default function SidePanel({
       </div>
 
       {/* Bottom Pass Pro Slate-Charcoal Card & Support Footer */}
-      <div className="px-3 pb-3 pt-2 border-t border-white/10 space-y-2 shrink-0">
+      <div className="px-2.5 pb-2.5 pt-1.5 border-t border-white/10 space-y-1.5 shrink-0">
         {hasPassPro && profile ? (
-          <div className="rounded-xl bg-[#21252F] border border-white/10 p-3 space-y-1.5">
+          <div className="rounded-xl bg-[#21252F] border border-white/10 p-2.5 space-y-1">
             <div className="flex items-center justify-between gap-1.5">
               <PassTypeBadge profile={profile} />
               <ContributorRoleBadge role={contributorPanel?.role} badge={contributorPanel?.badge} short />
@@ -625,20 +627,20 @@ export default function SidePanel({
             <PassDaysRemaining profile={profile} variant="dark" />
           </div>
         ) : (
-          <div className="rounded-xl bg-[#21252F] border border-white/15 p-3 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="px-2 py-0.5 rounded-md bg-[#EA580C] text-white text-[10px] font-black tracking-wide rp-keep-white">
+          <div className="rounded-xl bg-[#21252F] border border-white/15 p-2.5 space-y-1.5">
+            <div className="flex items-center justify-between gap-1">
+              <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[9.5px] font-black tracking-wide rp-keep-white">
                 PRO
               </span>
-              <span className="text-[11px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>Pay ₹49 · 18M</span>
+              <span className="text-[10.5px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>Pay ₹49 · 18M</span>
             </div>
-            <p className="text-[12.5px] font-bold text-white leading-snug">
-              Unlock {TEST_COUNT_LABEL} Mocks &amp; {PYQ_COUNT_LABEL} PYQs
+            <p className="text-[11.5px] font-bold text-white leading-tight truncate">
+              {TEST_COUNT_LABEL} Mocks &amp; {PYQ_COUNT_LABEL} PYQs
             </p>
             <button
               type="button"
               onClick={() => run(() => onOpenPassPro?.(null))}
-              className="w-full min-h-[36px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-extrabold cursor-pointer transition-colors rp-keep-white"
+              className="w-full min-h-[32px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[11.5px] font-extrabold cursor-pointer transition-colors rp-keep-white"
             >
               Upgrade to Pass Pro
             </button>
@@ -646,10 +648,11 @@ export default function SidePanel({
         )}
 
         <div className="space-y-0.5">
-          <NavItem icon={Settings} label={user ? 'Dashboard & Settings' : 'Account & Settings'} onClick={openAccount} />
-          <NavItem icon={HelpCircle} label="Help & Support" tab="support" onClick={() => go({ tab: 'support', search: '' })} />
-          <div className="flex items-center gap-2 px-1 pt-2 pb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400 mr-1">Follow us</span>
+          <NavItem compact icon={Settings} label={user ? 'Dashboard & Settings' : 'Account & Settings'} onClick={openAccount} />
+          <NavItem compact icon={HelpCircle} label="Help & Support" tab="support" onClick={() => go({ tab: 'support', search: '' })} />
+          <div className="flex items-center justify-between gap-2 px-2 pt-1 pb-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Follow us</span>
+            <div className="flex items-center gap-1.5">
             {[
               { label: 'RailwayPrep on Telegram', href: MONETIZATION_CONFIG.community?.telegramChannelUrl, Icon: Send, bg: 'bg-[#229ED9] hover:bg-[#1B8AC2]' },
               { label: 'RailwayPrep on YouTube', href: MONETIZATION_CONFIG.community?.youtubeChannelUrl, Icon: YoutubeIcon, bg: 'bg-[#FF0000] hover:bg-[#D90000]' },
@@ -662,14 +665,16 @@ export default function SidePanel({
                 rel="noopener noreferrer"
                 aria-label={label}
                 title={label}
-                className={`inline-flex items-center justify-center w-9 h-9 rounded-[10px] ${bg} text-white transition-colors rp-keep-white`}
+                className={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${bg} text-white transition-colors rp-keep-white`}
               >
-                <Icon className="w-4 h-4 text-white" aria-hidden="true" />
+                <Icon className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               </a>
             ))}
+            </div>
           </div>
           {!isAndroidApp() && (
             <NavItem
+              compact
               icon={Smartphone}
               label={canInstallApp ? 'Install App (Instant)' : 'Download App'}
               badge="FREE"
@@ -749,7 +754,7 @@ export default function SidePanel({
     return (
       <aside
         aria-label="RailwayPrep menu"
-        className="rp-desktop-sidebar hidden lg:flex sticky top-0 h-screen w-[252px] shrink-0 flex-col print:hidden"
+        className="rp-desktop-sidebar hidden lg:flex sticky top-0 h-screen w-[274px] shrink-0 flex-col print:hidden"
       >
         {panelBody}
       </aside>
@@ -774,7 +779,7 @@ export default function SidePanel({
         role="dialog"
         aria-modal="true"
         aria-label="RailwayPrep menu"
-        className={`rp-app-drawer absolute left-0 top-0 bottom-0 w-[85vw] max-w-[320px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.4)] transition-transform duration-300 ${
+        className={`rp-app-drawer absolute left-0 top-0 bottom-0 w-[88vw] max-w-[324px] flex flex-col shadow-[20px_0_50px_rgba(0,0,0,0.4)] transition-transform duration-300 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

@@ -171,14 +171,315 @@ export const EXAM_HIERARCHY = [
   },
 ];
 
+// Strictly separate SSC hierarchy so Railway and SSC exam pills never mix.
+// Uses category === 'full-mock' so sectional/chapter pools never double-count.
+export const SSC_EXAM_HIERARCHY = [
+  {
+    key: 'ssc-cgl',
+    label: 'SSC CGL (Tier-I & Tier-II)',
+    shortLabel: 'SSC CGL',
+    answerKey: 'tools/ssc-cgl-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-cgl-tier1-2026',
+        label: '2026 Tier-I • Official Shifts (53 Shifts)',
+        shortLabel: 'Tier-I 2026',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-cgl-tier1-2026',
+      },
+      {
+        key: 'ssc-cgl-tier2-p1',
+        label: 'Tier-II Paper-I • Merit (8 Papers)',
+        shortLabel: 'Tier-II Paper-I',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-cgl-tier2' && t.stage === 'Paper-I',
+      },
+      {
+        key: 'ssc-cgl-tier2-p2',
+        label: 'Tier-II Paper-II • JSO Statistics (3 Papers)',
+        shortLabel: 'Tier-II JSO',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-cgl-tier2' && t.stage === 'Paper-II (JSO Statistics)',
+      },
+      {
+        key: 'ssc-cgl-tier2-p3',
+        label: 'Tier-II Paper-III • AAO (2 Papers)',
+        shortLabel: 'Tier-II AAO',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-cgl-tier2' && t.stage === 'Paper-III (AAO)',
+      },
+    ],
+  },
+  {
+    key: 'ssc-chsl',
+    label: 'SSC CHSL (10+2 • Tier-I & Tier-II)',
+    shortLabel: 'SSC CHSL',
+    answerKey: 'tools/ssc-chsl-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-chsl-2025',
+        label: '2025 Tier-I • Official Shifts (50 Shifts)',
+        shortLabel: 'Tier-I 2025',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-chsl-2025',
+      },
+      {
+        key: 'ssc-chsl-2024',
+        label: '2024 Tier-I • Official Shifts (36 Shifts)',
+        shortLabel: 'Tier-I 2024',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-chsl-2024',
+      },
+      {
+        key: 'ssc-chsl-2023',
+        label: '2023 Tier-I • Official Shifts (40 Shifts)',
+        shortLabel: 'Tier-I 2023',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-chsl-2023',
+      },
+      {
+        key: 'ssc-chsl-tier2',
+        label: 'Tier-II • Official Papers (5 Papers)',
+        shortLabel: 'Tier-II',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-chsl-tier2',
+      },
+    ],
+  },
+  {
+    key: 'ssc-gd',
+    label: 'SSC GD Constable (2026 & 2025)',
+    shortLabel: 'SSC GD',
+    answerKey: 'tools/ssc-gd-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-gd-2026',
+        label: '2026 CBT • Official Shifts (60 Shifts)',
+        shortLabel: '2026 CBT',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-gd-2026',
+      },
+      {
+        key: 'ssc-gd-2025',
+        label: '2025 CBT • Official Shifts (42 Shifts)',
+        shortLabel: '2025 CBT',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-gd-2025',
+      },
+    ],
+  },
+  {
+    key: 'ssc-mts',
+    label: 'SSC MTS & Havaldar (2025)',
+    shortLabel: 'SSC MTS',
+    answerKey: 'tools/ssc-mts-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-mts-2025',
+        label: '2025 CBT • Official Shifts (36 Shifts)',
+        shortLabel: '2025 CBT',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-mts-2025',
+      },
+    ],
+  },
+  {
+    key: 'ssc-dp-constable',
+    label: 'SSC Delhi Police Constable (Executive)',
+    shortLabel: 'DP Constable',
+    answerKey: 'tools/ssc-delhi-police-constable-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-dp-constable-2025',
+        label: '2025 CBE • Official Shifts (39 Shifts)',
+        shortLabel: '2025 CBE',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-dp-constable-2025',
+      },
+    ],
+  },
+  {
+    key: 'ssc-selection-post',
+    label: 'SSC Selection Post (Phase-13)',
+    shortLabel: 'Selection Post',
+    answerKey: 'tools/ssc-selection-post-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-selection-post-matric',
+        label: 'Matriculation Level (7 Papers)',
+        shortLabel: 'Matriculation',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-selection-post-matric',
+      },
+      {
+        key: 'ssc-selection-post-hs',
+        label: 'Higher Secondary 10+2 (7 Papers)',
+        shortLabel: 'Higher Sec.',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-selection-post-hs',
+      },
+      {
+        key: 'ssc-selection-post-grad',
+        label: 'Graduation & Above (6 Papers)',
+        shortLabel: 'Graduation',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-selection-post-grad',
+      },
+    ],
+  },
+  {
+    key: 'ssc-stenographer',
+    label: 'SSC Stenographer Grade C & D',
+    shortLabel: 'Stenographer',
+    answerKey: 'tools/ssc-stenographer-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-stenographer',
+        label: '2025 + 2024 CBE • Official Papers (15 Papers)',
+        shortLabel: 'CBE 2024–25',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-stenographer',
+      },
+    ],
+  },
+  {
+    key: 'ssc-je',
+    label: 'SSC JE (Civil, Electrical & Mechanical)',
+    shortLabel: 'SSC JE',
+    answerKey: 'tools/ssc-je-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-je-civil-p1',
+        label: 'Civil Paper-I (12 Papers)',
+        shortLabel: 'Civil P-I',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-je-civil-p1',
+      },
+      {
+        key: 'ssc-je-civil-p2',
+        label: 'Civil Paper-II (2 Papers)',
+        shortLabel: 'Civil P-II',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-je-civil-p2',
+      },
+      {
+        key: 'ssc-je-electrical-p1',
+        label: 'Electrical Paper-I (7 Papers)',
+        shortLabel: 'Electrical P-I',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-je-electrical-p1',
+      },
+      {
+        key: 'ssc-je-electrical-p2',
+        label: 'Electrical Paper-II (2 Papers)',
+        shortLabel: 'Electrical P-II',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-je-electrical-p2',
+      },
+      {
+        key: 'ssc-je-mechanical-p1',
+        label: 'Mechanical Paper-I (6 Papers)',
+        shortLabel: 'Mech P-I',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-je-mechanical-p1',
+      },
+      {
+        key: 'ssc-je-mechanical-p2',
+        label: 'Mechanical Paper-II (2 Papers)',
+        shortLabel: 'Mech P-II',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-je-mechanical-p2',
+      },
+    ],
+  },
+  {
+    key: 'ssc-si-dp-capf',
+    label: 'SSC SI Delhi Police & CAPF (CPO)',
+    shortLabel: 'SI DP & CAPF',
+    answerKey: 'tools/ssc-cpo-si-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-si-p1',
+        label: 'Paper-I • Official Shifts (20 Shifts)',
+        shortLabel: 'Paper-I',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-si-p1',
+      },
+      {
+        key: 'ssc-si-p2',
+        label: 'Paper-II • English (2 Papers)',
+        shortLabel: 'Paper-II',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-si-p2',
+      },
+    ],
+  },
+  {
+    key: 'ssc-jht',
+    label: 'SSC JHT (Combined Hindi Translators)',
+    shortLabel: 'SSC JHT',
+    answerKey: 'tools/ssc-jht-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-jht-p1',
+        label: 'Paper-I • Official Papers (8 Papers)',
+        shortLabel: 'Paper-I',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-jht-p1',
+      },
+    ],
+  },
+  {
+    key: 'ssc-dp-head-constable',
+    label: 'SSC Delhi Police Head Constable (Min. & AWO)',
+    shortLabel: 'DP Head Const.',
+    answerKey: 'tools/ssc-delhi-police-head-constable-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-dp-hc-ministerial',
+        label: 'Ministerial CBE (23 Shifts)',
+        shortLabel: 'Ministerial',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-dp-hc-ministerial',
+      },
+      {
+        key: 'ssc-dp-hc-awo',
+        label: 'AWO / TPO CBE (6 Shifts)',
+        shortLabel: 'AWO / TPO',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-dp-hc-awo',
+      },
+    ],
+  },
+  {
+    key: 'ssc-dp-driver',
+    label: 'SSC Delhi Police Constable (Driver)',
+    shortLabel: 'DP Driver',
+    answerKey: 'tools/ssc-delhi-police-driver-answer-key-calculator',
+    years: [
+      {
+        key: 'ssc-dp-driver',
+        label: 'CBE • Official Shifts (3 Shifts)',
+        shortLabel: 'CBE Shifts',
+        filter: (t) => t.category === 'full-mock' && t.examYear === 'ssc-dp-driver',
+      },
+    ],
+  },
+];
+
 export function normalizeSubjectName(section = '') {
-  const s = section.trim();
-  if (s === 'General Intelligence & Reasoning') return 'Reasoning & Intelligence';
-  if (s === 'General Awareness' || s === 'General Awareness & Current Affairs') {
+  const s = String(section || '').trim();
+  if (!s) return 'General';
+  if (s.startsWith('Part B:')) return s;
+  const low = s.replace(/^part[-_\s]?[a-e1-9i]+\s+/i, '').trim().toLowerCase();
+  if (
+    low === 'mathematics' ||
+    low === 'elementary mathematics' ||
+    low === 'quantitative aptitude' ||
+    low === 'numerical ability' ||
+    low === 'numerical & mathematical ability' ||
+    low === 'mathematical abilities'
+  ) {
+    return 'Mathematics';
+  }
+  if (
+    low === 'general intelligence & reasoning' ||
+    low === 'general intelligence and reasoning' ||
+    low === 'reasoning and general intelligence' ||
+    low === 'reasoning ability & problem solving' ||
+    low === 'general intelligence' ||
+    low === 'reasoning' ||
+    low === 'logical & analytical reasoning'
+  ) {
+    return 'Reasoning & Intelligence';
+  }
+  if (
+    low === 'general awareness' ||
+    low === 'general awareness & current affairs' ||
+    low === 'general knowledge & general awareness' ||
+    low === 'general knowledge / current affairs'
+  ) {
     return 'General Awareness & GK';
   }
-  if (s.startsWith('Part B:')) return s;
-  return s || 'General';
+  if (low === 'general science') return 'General Science';
+  if (low.includes('english')) return 'English Language';
+  if (low.includes('hindi')) return 'General Hindi';
+  if (low.includes('computer')) return 'Computer Fundamentals';
+  if (low.includes('road sense') || low.includes('traffic')) return 'Road Sense & Traffic';
+  return s;
 }
 
 export function cleanRawTopic(rawTopic, fallbackSection = 'General') {
@@ -190,13 +491,35 @@ export function cleanRawTopic(rawTopic, fallbackSection = 'General') {
   // Check if cleaned is just a generic section name rather than a specific topic
   const genericNames = new Set([
     'mathematics',
+    'elementary mathematics',
+    'quantitative aptitude',
+    'numerical ability',
+    'numerical & mathematical ability',
+    'mathematical abilities',
     'general science',
+    'general intelligence',
     'general intelligence & reasoning',
+    'general intelligence and reasoning',
+    'reasoning',
+    'reasoning and general intelligence',
+    'reasoning ability & problem solving',
     'logical & analytical reasoning',
     'general awareness',
     'general awareness & current affairs',
+    'general knowledge & general awareness',
+    'general knowledge / current affairs',
+    'english language',
+    'english comprehension',
+    'english language & comprehension',
+    'english language and comprehension',
+    'general hindi',
+    'hindi language',
+    'computer fundamentals',
+    'computer knowledge',
     'basic science & engineering',
+    'road sense & traffic',
     (fallbackSection || '').toLowerCase(),
+    normalizeSubjectName(fallbackSection).toLowerCase(),
   ]);
   if (!cleaned || genericNames.has(cleaned.toLowerCase()) || /trade$/i.test(cleaned)) {
     return '';
@@ -424,6 +747,93 @@ const SUBJECT_CHAPTER_RULES = {
       defaultTopic: 'Basic Electricity, IT & Safety',
     },
   ],
+
+  'English Language': [
+    {
+      chapter: 'Reading Comprehension & Cloze Test',
+      regex: /passage|comprehension|cloze|following blank|read the following|according to the passage/i,
+      defaultTopic: 'Passage & Cloze Test',
+    },
+    {
+      chapter: 'Vocabulary (Synonyms, Antonyms & Idioms)',
+      regex: /synonym|antonym|idiom|phrase|one-word|one word|closest in meaning|opposite in meaning|meaning of the/i,
+      defaultTopic: 'Synonyms, Antonyms & Idioms',
+    },
+    {
+      chapter: 'Spelling & Word Usage',
+      regex: /spelt|spelling|misspelt|incorrectly spelt|correctly spelt|homonym|fill in the blank/i,
+      defaultTopic: 'Spelling & Fill in the Blanks',
+    },
+    {
+      chapter: 'Grammar (Error Spotting, Voice & Speech)',
+      regex: /grammatical error|error|segment|improve the|active|passive|indirect|direct speech|narration|tense|preposition|article|adverb|adjective|subject-verb|clause/i,
+      defaultTopic: 'Error Spotting, Voice & Narration',
+    },
+    {
+      chapter: 'Sentence Rearrangement (Para Jumbles)',
+      regex: /jumbled|rearrange|meaningful order|correct order|pqrs|four parts marked/i,
+      defaultTopic: 'Para Jumbles & Ordering',
+    },
+  ],
+
+  'General Hindi': [
+    {
+      chapter: 'विलोम, पर्यायवाची व शब्दार्थ',
+      regex: /विलोम|पर्यायवाची|समानार्थी|अनेकार्थी|अर्थ|शब्द/i,
+      defaultTopic: 'विलोम व पर्यायवाची शब्द',
+    },
+    {
+      chapter: 'मुहावरे एवं लोकोक्तियाँ',
+      regex: /मुहावर|लोकोक्ति|कहावत/i,
+      defaultTopic: 'मुहावरे व लोकोक्तियाँ',
+    },
+    {
+      chapter: 'वर्तनी, वाक्य शुद्धि एवं रिक्त स्थान',
+      regex: /वर्तनी|शुद्ध|अशुद्ध|त्रुटि|रिक्त स्थान|प्रतिस्थापित/i,
+      defaultTopic: 'वर्तनी व वाक्य शुद्धि',
+    },
+    {
+      chapter: 'गद्यांश एवं व्याकरण',
+      regex: /गद्यांश|समास|संधि|उपसर्ग|प्रत्यय|कारक|लिंग|वचन|काल/i,
+      defaultTopic: 'गद्यांश व हिंदी व्याकरण',
+    },
+  ],
+
+  'Computer Fundamentals': [
+    {
+      chapter: 'MS Office (Word, Excel & PowerPoint)',
+      regex: /excel|word\b|powerpoint|ms[\s-]?office|spreadsheet|formula|shortcut|ctrl\+|cell|slide|margin|header|footer/i,
+      defaultTopic: 'MS Excel, Word & Shortcuts',
+    },
+    {
+      chapter: 'Internet, Email & Networking',
+      regex: /internet|email|e-mail|browser|http|https|url|ip\b|lan|wan|tcp|ftp|protocol|router|modem|wifi|firewall|cookie/i,
+      defaultTopic: 'Internet, Email & Protocols',
+    },
+    {
+      chapter: 'Hardware, Memory & Operating System',
+      regex: /cpu|ram|rom|cache|hard disk|ssd|keyboard|printer|monitor|os\b|windows|linux|boot|binary|byte|bit|malware|virus/i,
+      defaultTopic: 'Hardware, Memory & OS',
+    },
+  ],
+
+  'Road Sense & Traffic': [
+    {
+      chapter: 'Traffic Signs & Road Signals',
+      regex: /sign|signal|symbol|marking|arrow|mandatory|cautionary|informatory|zebra|roundabout|traffic light/i,
+      defaultTopic: 'Traffic Signs & Signals',
+    },
+    {
+      chapter: 'Motor Vehicles Act & Penalties',
+      regex: /motor vehicle|act\b|licence|license|fine|penalty|challan|section\s*\d+|permit|registration|insurance|puc/i,
+      defaultTopic: 'MV Act, Licence & Fines',
+    },
+    {
+      chapter: 'Vehicle Maintenance & Safe Driving',
+      regex: /engine|brake|tyre|tire|clutch|gear|headlight|overtak|speed limit|seat belt|helmet|first aid|accident|braking/i,
+      defaultTopic: 'Maintenance & Safe Driving',
+    },
+  ],
 };
 
 function classifyTradeChapter(searchBlob, tradeSubject) {
@@ -454,6 +864,7 @@ function classifyTradeChapter(searchBlob, tradeSubject) {
 export function classifyQuestionTaxonomy(q) {
   const subject = normalizeSubjectName(q.section);
   const existingTopic = cleanRawTopic(q.topic, q.section);
+  const existingChapter = cleanRawTopic(q.chapter, q.section);
   const enQ = q.question?.en || '';
   const hiQ = q.question?.hi || '';
   const approach = q.solution?.approach || '';
@@ -463,8 +874,17 @@ export function classifyQuestionTaxonomy(q) {
     const res = classifyTradeChapter(searchBlob, subject);
     return {
       subject,
-      chapter: res.chapter,
+      chapter: existingChapter || res.chapter,
       topic: existingTopic || res.topic,
+    };
+  }
+
+  // Respect curated chapter tags already present on SSC official shift JSONs.
+  if (existingChapter && !/general mix|general practice/i.test(existingChapter)) {
+    return {
+      subject,
+      chapter: existingChapter,
+      topic: existingTopic || existingChapter,
     };
   }
 

@@ -106,10 +106,27 @@ const PREF_TO_PYQ_EXAM_KEY = {
   'rrb-technician': 'tech3',
   'rrb-je': 'je',
   'rrb-rpf': 'rpf',
+  'ssc-gd': 'ssc-gd',
+  'ssc-mts': 'ssc-mts',
+  'ssc-cgl': 'ssc-cgl',
+  'ssc-chsl': 'ssc-chsl',
+  'ssc-delhi-police': 'ssc-dp-constable',
+  'ssc-dp-constable': 'ssc-dp-constable',
+  'ssc-selection-post': 'ssc-selection-post',
+  'ssc-stenographer': 'ssc-stenographer',
+  'ssc-je': 'ssc-je',
+  'ssc-si-dp-capf': 'ssc-si-dp-capf',
+  'ssc-jht': 'ssc-jht',
+  'ssc-dp-head-constable': 'ssc-dp-head-constable',
+  'ssc-dp-driver': 'ssc-dp-driver',
 };
 
 export function prefIdToPyqExamKey(prefId) {
   return PREF_TO_PYQ_EXAM_KEY[String(prefId || '').trim()] || null;
+}
+
+export function isSscPyqKey(key) {
+  return String(key || '').trim().toLowerCase().startsWith('ssc-');
 }
 
 export function prefIdToBoard(prefId) {
@@ -133,9 +150,31 @@ export function cardIdToPrefId(cardId) {
   return VALID_IDS.has(id) ? id : null;
 }
 
+const ALL_PYQ_EXAM_KEYS = new Set([
+  'alp',
+  'ntpc-grad',
+  'ntpc-ug',
+  'groupd',
+  'tech3',
+  'je',
+  'rpf',
+  'ssc-gd',
+  'ssc-mts',
+  'ssc-cgl',
+  'ssc-chsl',
+  'ssc-dp-constable',
+  'ssc-selection-post',
+  'ssc-stenographer',
+  'ssc-je',
+  'ssc-si-dp-capf',
+  'ssc-jht',
+  'ssc-dp-head-constable',
+  'ssc-dp-driver',
+]);
+
 export function mockExamKeyToPyqKey(examKey) {
   const k = String(examKey || '').trim();
-  if (['alp', 'ntpc-grad', 'ntpc-ug', 'groupd', 'tech3', 'je', 'rpf'].includes(k)) return k;
+  if (ALL_PYQ_EXAM_KEYS.has(k)) return k;
   return null;
 }
 

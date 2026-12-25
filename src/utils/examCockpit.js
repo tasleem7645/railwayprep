@@ -103,7 +103,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-cgl' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-cgl' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-cgl-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-cgl-tier-1' },
         special: [{ label: 'DEST Typing', tab: 'tools/ssc-cgl-dest-typing-test' }],
@@ -112,7 +112,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-chsl' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-chsl' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-chsl-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-chsl' },
         special: [{ label: 'Typing Tool', tab: 'tools/ssc-chsl-typing-test' }],
@@ -121,7 +121,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-gd' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-gd' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-gd-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-gd' },
         special: [],
@@ -130,7 +130,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-mts' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-mts' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-mts-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-mts' },
         special: [],
@@ -139,7 +139,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-dp-constable' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-dp-constable' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-delhi-police-constable-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-delhi-police-constable' },
         special: [],
@@ -148,7 +148,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-selection-post' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-selection-post' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-selection-post-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-selection-post' },
         special: [],
@@ -157,7 +157,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-stenographer' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-stenographer' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-stenographer-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-stenographer' },
         special: [{ label: 'Dictation Tool', tab: 'tools/ssc-stenographer-skill-test' }],
@@ -166,7 +166,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-je' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-je' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-je-answer-key-calculator' },
         cutoff: { label: 'Branches', tab: 'ssc-je' },
         special: [],
@@ -175,7 +175,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-si-dp-capf' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-si-dp-capf' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-cpo-si-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-si-delhi-police-capf' },
         special: [],
@@ -184,7 +184,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-jht' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-jht' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-jht-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-jht' },
         special: [{ label: 'Descriptive Tool', tab: 'tools/ssc-jht-descriptive-practice' }],
@@ -193,7 +193,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-dp-head-constable' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-dp-head-constable' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-delhi-police-head-constable-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-delhi-police-head-constable' },
         special: [{ label: 'Typing & Dictation', tab: 'ssc-delhi-police-head-constable' }],
@@ -202,7 +202,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ssc-dp-driver' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ssc-dp-driver' },
         answerKey: { label: 'Answer Key', tab: 'tools/ssc-delhi-police-driver-answer-key-calculator' },
         cutoff: { label: 'Syllabus', tab: 'ssc-delhi-police-driver' },
         special: [],
