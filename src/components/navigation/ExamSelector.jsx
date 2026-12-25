@@ -129,7 +129,7 @@ export default function ExamSelector({
       >
         <span className="min-w-0">
           <span
-            className={`text-[9.5px] font-bold uppercase tracking-wider leading-none ${mobile ? 'block' : 'hidden xl:block'} ${
+            className={`text-[10px] font-bold uppercase tracking-wider leading-none ${mobile ? 'block' : 'hidden xl:block'} ${
               open ? 'text-[#C24E0A]' : 'text-slate-400'
             }`}
           >

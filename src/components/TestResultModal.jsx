@@ -811,7 +811,7 @@ export default function TestResultModal({
                       strokeDashoffset={ringCircumference * (1 - ringFraction)} />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-[9px] font-black uppercase tracking-widest text-[#FDBA74]">Result in</span>
+                    <span className="text-[10px] font-black uppercase tracking-widest text-[#FDBA74]">Result in</span>
                     <span className="text-xl font-black tabular-nums">{formatLockCountdown(liveLock.remainingMs)}</span>
                   </div>
                 </div>
@@ -1036,7 +1036,7 @@ export default function TestResultModal({
               <Trophy className="w-4 h-4 text-[#EA580C]" />
               <span className="sm:hidden">Leaderboard</span><span className="hidden sm:inline">Live Shift Leaderboard</span>
               {hasLiveLeaderboard && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#1B2230] text-[#EA580C] dark:text-[#FB923C] text-[10px] font-bold tabular-nums">
+                <span className="px-1.5 py-0.5 rounded-full bg-[#FFF3EC] dark:bg-[#1B2230] text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-bold tabular-nums">
                   {totalParticipants}
                 </span>
               )}

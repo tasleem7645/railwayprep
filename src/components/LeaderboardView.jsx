@@ -589,7 +589,7 @@ export default function LeaderboardView({
                     <span className="text-[11px] font-black uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">
                       {tier.rankLabel}
                     </span>
-                    <span className={`px-2 py-0.5 rounded-full text-[9.5px] font-black uppercase border ${accents.pill}`}>
+                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase border ${accents.pill}`}>
                       {accents.tag}
                     </span>
                   </div>
@@ -638,7 +638,7 @@ export default function LeaderboardView({
                   <span>{opt.label}</span>
                   {isReward && (
                     <span
-                      className={`px-1.5 py-0.5 rounded text-[9px] font-black uppercase ${
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase ${
                         active ? 'bg-white/20 text-white' : 'bg-emerald-50 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'
                       }`}
                     >

@@ -187,7 +187,7 @@ export default function LegalCompliancePage({
             <div className="pt-5 border-t border-[#E5E7EB] dark:border-[#252B3B] space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className={`${SEO_MUTED} p-4 space-y-1.5`}>
-                  <div className="flex items-center gap-2 text-[#0284C7] dark:text-[#38BDF8] font-bold text-xs">
+                  <div className="flex items-center gap-2 text-[#0369A1] dark:text-[#38BDF8] font-bold text-xs">
                     <Mail className="w-4 h-4" />
                     <span>Official Support Email</span>
                   </div>
@@ -203,7 +203,7 @@ export default function LegalCompliancePage({
                 </div>
 
                 <div className={`${SEO_MUTED} p-4 space-y-1.5`}>
-                  <div className="flex items-center gap-2 text-[#0284C7] dark:text-[#38BDF8] font-bold text-xs">
+                  <div className="flex items-center gap-2 text-[#0369A1] dark:text-[#38BDF8] font-bold text-xs">
                     <Send className="w-4 h-4" />
                     <span>Telegram Updates &amp; Help</span>
                   </div>
@@ -241,12 +241,12 @@ export default function LegalCompliancePage({
                   <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{meta.supportHours}</p>
                   {meta.supportPhone && (
                     <p className="text-[11px] text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1 font-mono">
-                      <Phone className="w-3 h-3 text-[#0284C7] dark:text-[#38BDF8]" /> {meta.supportPhone}
+                      <Phone className="w-3 h-3 text-[#0369A1] dark:text-[#38BDF8]" /> {meta.supportPhone}
                     </p>
                   )}
                   {meta.registeredAddress && (
                     <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] flex items-start gap-1">
-                      <MapPin className="w-3 h-3 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />{' '}
+                      <MapPin className="w-3 h-3 text-[#0369A1] dark:text-[#38BDF8] shrink-0 mt-0.5" />{' '}
                       <span>{meta.registeredAddress}</span>
                     </p>
                   )}

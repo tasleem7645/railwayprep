@@ -315,11 +315,11 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
               {view === 'faq' && (
                 <>
                   <label className="flex items-center gap-2 rounded-xl border border-[#D7E3EE] dark:border-[#2E3648] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5">
-                    <Search className="w-4 h-4 text-[#8AA0B4] dark:text-[#94A3B8]" />
+                    <Search className="w-4 h-4 text-[#5B6570] dark:text-[#94A3B8]" />
                     <input value={query} onChange={(e) => { setQuery(e.target.value); setOpenFaq(0); }}
                       placeholder="Search help…" className="w-full text-sm outline-none bg-transparent placeholder:text-[#8AA0B4] dark:placeholder:text-[#94A3B8] text-[#102A43] dark:text-[#F8FAFC]" />
                   </label>
-                  <p className="mt-4 text-[11px] font-extrabold uppercase tracking-wide text-[#8AA0B4] dark:text-[#94A3B8]">
+                  <p className="mt-4 text-[11px] font-extrabold uppercase tracking-wide text-[#5B6570] dark:text-[#94A3B8]">
                     {query ? 'Search results' : 'Suggested for this page'}
                   </p>
                   <div className="mt-2 divide-y divide-[#EDF2F7] dark:divide-[#252B3B] rounded-2xl border border-[#E4EDF5] dark:border-[#252B3B] overflow-hidden">
@@ -329,7 +329,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                         <button type="button" onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                           className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer">
                           <span className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">{q}</span>
-                          <ChevronDown className={`w-4 h-4 shrink-0 text-[#8AA0B4] dark:text-[#94A3B8] transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                          <ChevronDown className={`w-4 h-4 shrink-0 text-[#5B6570] dark:text-[#94A3B8] transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
                         </button>
                         {openFaq === i && (
                           <div className="px-4 pb-4">
@@ -388,7 +388,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                   <textarea required rows={4} value={message} onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe your issue…" className={inputCls} />
                   {shot.field}
-                  <p className="text-[11.5px] text-[#8AA0B4]">Never attach a card photo, UPI PIN or OTP.</p>
+                  <p className="text-[11.5px] text-[#5B6570] dark:text-[#94A3B8]">Never attach a card photo, UPI PIN or OTP.</p>
                   {state === 'error' && <p className="text-sm font-semibold text-[#B3261E]">Ticket could not be sent. Please try again, or email support@railwayprep.com.</p>}
                   <button type="submit" disabled={state === 'sending'}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-60 cursor-pointer">

@@ -101,7 +101,7 @@ function Tile({ selected, onClick, icon: Icon, title, desc }) {
           {Icon ? <Icon className="w-4 h-4" aria-hidden="true" /> : null}
         </span>
         {selected ? (
-          <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[9px] font-black uppercase tracking-wide px-2 py-0.5">
+          <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wide px-2 py-0.5">
             Selected
           </span>
         ) : null}
@@ -187,7 +187,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">1. Exam Level</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">1. Exam Level</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Exam level">
             <Tile selected={level === 'graduate'} onClick={() => setLevel('graduate')} icon={GraduationCap} title="Graduate" desc="CEN 06/2026 · 3,548 posts" />
             <Tile selected={level === 'ug'} onClick={() => setLevel('ug')} icon={BookOpen} title="Undergraduate (12th)" desc="CEN 07/2026 · 1,688 posts" />
@@ -195,7 +195,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">2. Your Top Priorities (choose up to 2)</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">2. Your Top Priorities (choose up to 2)</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Top priorities">
             {PRIORITIES.map((p) => (
               <Tile key={p.key} selected={priorities.includes(p.key)} onClick={() => togglePriority(p.key)} icon={p.icon} title={p.label} desc={p.desc} />
@@ -207,7 +207,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">3. Work Style</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">3. Work Style</h4>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3" role="group" aria-label="Work style">
             {WORK_STYLES.map((w) => (
               <Tile key={w.key} selected={workStyle === w.key} onClick={() => setWorkStyle(w.key)} icon={w.icon} title={w.label} desc={w.desc} />
@@ -216,7 +216,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
         </div>
 
         <div className="space-y-2.5">
-          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">4. Vision / Medical (optional)</h4>
+          <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">4. Vision / Medical (optional)</h4>
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Vision and medical">
             {VISION_OPTIONS.map((v) => (
               <Tile key={v.key} selected={vision === v.key} onClick={() => setVision(v.key)} icon={Eye} title={v.label} desc={v.desc} />
@@ -235,7 +235,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
 
       <div className="lg:col-span-5 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
         <div>
-          <span className="text-[11px] text-[#EA580C] uppercase tracking-wider font-black">Recommended Preference Order</span>
+          <span className="text-[11px] text-[#C24E0A] dark:text-[#FB923C] uppercase tracking-wider font-black">Recommended Preference Order</span>
           <p className="text-sm font-extrabold text-[#111827] dark:text-[#F8FAFC] mt-1">{levelLabel}</p>
         </div>
         <ol className="space-y-3">
@@ -253,7 +253,7 @@ export default function NtpcPostPreferencePanel({ onNavigateRoute = null }) {
                 <button
                   type="button"
                   onClick={() => onNavigateRoute(post.slug)}
-                  className="text-[12px] font-bold text-[#EA580C] underline mt-1 min-h-[32px] cursor-pointer"
+                  className="text-[12px] font-bold text-[#C24E0A] dark:text-[#FB923C] underline mt-1 min-h-[32px] cursor-pointer"
                 >
                   View post details, salary &amp; job profile
                 </button>

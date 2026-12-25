@@ -188,7 +188,7 @@ export default function AiPersonalMockView({
                       >
                         <span>{weak.topic}</span>
                         <span className="text-[#64748B] dark:text-[#94A3B8] text-[11px]">{weak.subject}</span>
-                        <span className="rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-2 py-0.5 text-[11px] font-black text-[#EA580C]">
+                        <span className="rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] px-2 py-0.5 text-[11px] font-black text-[#C24E0A] dark:text-[#FB923C]">
                           {weak.accuracy}%
                         </span>
                       </li>

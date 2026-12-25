@@ -486,7 +486,7 @@ export default function RrbZonePageView({
                     </li>
                     {exam.mocks.map((mock) => (
                       <li key={mock.href}>
-                        <a href={mock.href} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#0284C7] dark:text-[#38BDF8] hover:underline break-words">
+                        <a href={mock.href} className="inline-flex flex-wrap items-center gap-1.5 font-semibold text-[#0369A1] dark:text-[#38BDF8] hover:underline break-words">
                           {mock.label} <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </a>
                       </li>
@@ -578,7 +578,7 @@ export default function RrbZonePageView({
               <a href="/tools/rrb-cutoff-competition-archive" onClick={nav('tools/rrb-cutoff-competition-archive')} className="font-semibold text-[#C24E0A] dark:text-[#FB923C] hover:underline">
                 Compare all zones&apos; cutoffs
               </a>
-              <a href="/rrb-technician-cutoff" onClick={nav('rrb-technician-cutoff')} className="font-semibold text-[#0284C7] dark:text-[#38BDF8] hover:underline">
+              <a href="/rrb-technician-cutoff" onClick={nav('rrb-technician-cutoff')} className="font-semibold text-[#0369A1] dark:text-[#38BDF8] hover:underline">
                 Technician expected cutoff
               </a>
             </p>
@@ -861,7 +861,7 @@ export default function RrbZonePageView({
                 <p className="mt-1 text-[13px] text-[#475569] dark:text-[#94A3B8]">
                   {spotlightZone.railwayZone} • {spotlightZone.states}
                 </p>
-                <div className="mt-3 text-[12.5px] font-mono text-[#0284C7] dark:text-[#38BDF8] break-all">
+                <div className="mt-3 text-[12.5px] font-mono text-[#0369A1] dark:text-[#38BDF8] break-all">
                   {spotlightZone.officialUrl}
                 </div>
               </div>
@@ -933,7 +933,7 @@ export default function RrbZonePageView({
               <a href="/tools/rrb-admit-card-links" onClick={nav('tools/rrb-admit-card-links')} className="text-[#C24E0A] dark:text-[#FB923C] hover:underline inline-flex items-center gap-1">
                 Admit Card &amp; Notice Tracker <ArrowRight className="w-3.5 h-3.5" />
               </a>
-              <a href="/tools/rrb-answer-key-calculator" onClick={nav('tools/rrb-answer-key-calculator')} className="text-[#0284C7] dark:text-[#38BDF8] hover:underline inline-flex items-center gap-1">
+              <a href="/tools/rrb-answer-key-calculator" onClick={nav('tools/rrb-answer-key-calculator')} className="text-[#0369A1] dark:text-[#38BDF8] hover:underline inline-flex items-center gap-1">
                 Digialm Answer Key Checker <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -962,7 +962,7 @@ export default function RrbZonePageView({
                 <p className="text-[13.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                   {z.railwayZone} • {z.states}
                 </p>
-                <div className="text-[12.5px] font-mono text-[#0284C7] dark:text-[#38BDF8] break-all">{z.officialUrl}</div>
+                <div className="text-[12.5px] font-mono text-[#0369A1] dark:text-[#38BDF8] break-all">{z.officialUrl}</div>
               </div>
 
               <div className="pt-3 border-t border-[#E5E7EB] dark:border-[#252B3B]">

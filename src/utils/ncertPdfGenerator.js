@@ -289,7 +289,7 @@ export async function buildPrintableNcertBookHtml(chapterData, options = {}) {
       padding: 0;
       background: #f1f5f9;
       color: #0f172a;
-      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: 'Noto Sans Devanagari', 'Satoshi', system-ui, -apple-system, sans-serif;
       font-size: 13px;
       line-height: 1.56;
       -webkit-print-color-adjust: exact !important;

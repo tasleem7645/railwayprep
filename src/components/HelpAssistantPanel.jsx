@@ -272,7 +272,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
   return (
     <div className="flex flex-col flex-1 min-h-0">
       <div className="px-3.5 pt-3">
-        <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-gradient-to-r from-[#102A43] to-[#1D4E79] text-white shadow-sm">
+        <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] text-white rp-keep-dark rp-keep-white shadow-sm">
           <RobotAvatar state={voiceState} />
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-extrabold leading-tight">Help Robot</p>
@@ -417,7 +417,7 @@ export default function HelpAssistantPanel({ user, onNavigateRoute, onOpenAuth, 
             className={
               voiceState === 'listening'
                 ? 'min-w-[44px] min-h-[44px] rounded-full bg-[#B42318] text-white cursor-pointer shrink-0 flex items-center justify-center animate-pulse'
-                : 'min-w-[44px] min-h-[44px] rounded-full bg-[#102A43] hover:bg-[#1D4E79] text-white cursor-pointer shrink-0 flex items-center justify-center'
+                : 'min-w-[44px] min-h-[44px] rounded-full bg-[#181B22] hover:bg-[#EA580C] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white cursor-pointer shrink-0 flex items-center justify-center'
             }
           >
             {voiceState === 'listening' ? <Square className="w-4.5 h-4.5" /> : <Mic className="w-4.5 h-4.5" />}

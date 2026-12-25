@@ -339,7 +339,7 @@ export default function AiSaarthiWidget({ minimised = false, ...props }) {
             <span className="hidden md:flex flex-col items-start leading-tight">
               <span className="rp-ai-pill-label flex items-center gap-1.5 text-[15px] font-extrabold tracking-tight">
                 AI Saarthi
-                <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">24×7</span>
+                <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[10px] font-bold tracking-wide">24×7</span>
               </span>
               <span className="text-[11px] font-medium text-sky-100/85">Ask anything</span>
             </span>

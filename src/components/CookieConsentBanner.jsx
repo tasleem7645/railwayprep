@@ -224,7 +224,7 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
                         <p className="text-[12.5px] font-bold text-[#111827] dark:text-[#F8FAFC] flex items-center gap-1.5">
                           {cat.title}
                           {cat.locked && (
-                            <span className="text-[9.5px] font-extrabold uppercase tracking-wide bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] border border-emerald-200 dark:border-emerald-800/60 px-1.5 py-0.5 rounded-full">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wide bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] border border-emerald-200 dark:border-emerald-800/60 px-1.5 py-0.5 rounded-full">
                               Always on
                             </span>
                           )}

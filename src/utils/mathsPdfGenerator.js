@@ -188,7 +188,7 @@ export function buildPrintableMathsBookHtml(chapterData, options = {}) {
   <style>
     @page { size: A4; margin: 12mm; }
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 14px; font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif; color: #0f172a; background: #fff; font-size: 11.5px; line-height: 1.5; }
+    body { margin: 0; padding: 14px; font-family: "Satoshi", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif; color: #0f172a; background: #fff; font-size: 11.5px; line-height: 1.5; }
     .topbar { display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #0d9488; padding-bottom:8px; margin-bottom:12px; gap:10px; flex-wrap:wrap; }
     .brand { font-size: 13px; font-weight: 900; color: #0f766e; }
     .print-btn { padding: 8px 14px; background:#0d9488; color:#fff; border:none; border-radius:8px; font-weight:800; cursor:pointer; }

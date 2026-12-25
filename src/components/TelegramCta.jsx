@@ -50,7 +50,7 @@ export default function TelegramCta({
         data-telegram-placement={placement}
         className="min-w-0 flex-1 basis-[220px] pr-8 flex items-start gap-3"
       >
-        <span className="flex w-10 h-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/60 text-[#0284C7] dark:text-[#38BDF8]" aria-hidden="true">
+        <span className="flex w-10 h-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/60 text-[#0369A1] dark:text-[#38BDF8]" aria-hidden="true">
           <Send className="h-5 w-5" />
         </span>
         <span className="min-w-0">

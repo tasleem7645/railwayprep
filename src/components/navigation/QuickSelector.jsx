@@ -108,7 +108,7 @@ export default function QuickSelector({ onNavigate, selectedGoal, onSelectExamGo
                 <Icon className={`w-6 h-6 mb-2 ${b.primary ? 'text-white' : 'text-[#C24E0A]'}`} aria-hidden="true" />
                 {b.badge && (
                   <span
-                    className={`px-1.5 py-0.5 rounded text-[9px] font-bold leading-none ${
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold leading-none ${
                       b.primary
                         ? 'bg-white/20 text-white border border-white/30'
                         : getLightCardBadgeClass(b.badge)

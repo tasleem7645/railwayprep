@@ -55,7 +55,7 @@ export function CascadeSelector({ id, label, value, options, openId, setOpenId, 
                 <Check className="w-3.5 h-3.5" />
               </span>
               <span className="flex-1 min-w-0">
-                <span className={`block text-sm truncate ${opt.selected ? 'font-bold text-[#EA580C] dark:text-[#FF8A3D]' : 'font-semibold text-[#102A43] dark:text-[#F8FAFC]'}`}>{opt.label}</span>
+                <span className={`block text-sm truncate ${opt.selected ? 'font-bold text-[#C24E0A] dark:text-[#FF8A3D]' : 'font-semibold text-[#102A43] dark:text-[#F8FAFC]'}`}>{opt.label}</span>
                 {opt.sub && <span className="block text-xs text-[#5B6570] dark:text-[#94A3B8] truncate">{opt.sub}</span>}
               </span>
               {opt.count != null && (
@@ -234,7 +234,7 @@ export function StepOptions({ label, options = [], stepNumber = null, totalSteps
               <Check className="w-3.5 h-3.5" />
             </span>
             <span className="flex-1 min-w-0">
-              <span className={`block text-[15px] leading-snug ${opt.selected ? 'font-bold text-[#EA580C] dark:text-[#FF8A3D]' : 'font-semibold text-[#102A43] dark:text-[#F8FAFC]'}`}>{opt.label}</span>
+              <span className={`block text-[15px] leading-snug ${opt.selected ? 'font-bold text-[#C24E0A] dark:text-[#FF8A3D]' : 'font-semibold text-[#102A43] dark:text-[#F8FAFC]'}`}>{opt.label}</span>
               {opt.sub && <span className="block text-xs text-[#5B6570] leading-snug truncate">{opt.sub}</span>}
             </span>
             {opt.count != null && (

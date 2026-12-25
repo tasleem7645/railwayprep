@@ -86,7 +86,7 @@ export function MicroscopeScaleExplorerSVG({ lang = 'hi' }) {
                 <div className="text-[11px] font-semibold text-[#243B53] truncate">{item[lang]}</div>
               </div>
               <span
-                className={`shrink-0 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
+                className={`shrink-0 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${
                   item.zone === 'eye'
                     ? 'bg-[#E7F3EC] text-[#1E7A46] border-[#BFDCCB]'
                     : item.zone === 'light'

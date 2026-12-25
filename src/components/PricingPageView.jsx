@@ -196,7 +196,7 @@ export default function PricingPageView({
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-[11px] font-bold text-[#475569] dark:text-[#94A3B8] truncate">{opt.title}</span>
-                        <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded shrink-0 ${active ? 'bg-[#EA580C] text-white' : 'bg-[#DFE3E8] dark:bg-[#252B3B] text-[#475569] dark:text-[#CBD5E1]'}`}>
+                        <span className={`text-[10px] font-black uppercase px-1.5 py-0.5 rounded shrink-0 ${active ? 'bg-[#EA580C] text-white' : 'bg-[#DFE3E8] dark:bg-[#252B3B] text-[#475569] dark:text-[#CBD5E1]'}`}>
                           {opt.tag}
                         </span>
                       </div>

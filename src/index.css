@@ -2,10 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 /* Design tokens: established exam-prep look (flat, dense, bordered).
-   LIGHT-ONLY design: remap rules are unconditional (:root, not scoped to
-   data-theme) so a stale stored 'dark' preference or old cached HTML can
-   never resurrect the old dark style. `color-scheme: only light` also
-   opts out of Chrome Android Auto Dark Theme darkening the page. */
+   Supports Paper Light default and optional Cool Midnight Navy Dark Mode
+   (`html.dark` / `[data-theme="dark"]`). `color-scheme: only light` on `:root`
+   opts Light Mode out of Chrome Android Auto Dark Theme force-inversion. */
 :root,
 :root {
   color-scheme: only light;
@@ -169,7 +168,7 @@
 
 @layer base {
   html {
-    font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     font-size-adjust: from-font;
     accent-color: var(--rp-orange);
     scroll-padding-top: 4.5rem;
@@ -195,7 +194,7 @@
   body {
     background-color: var(--rp-canvas);
     color: var(--rp-text);
-    font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    font-family: 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     font-size-adjust: from-font;
     font-size: 15.5px;
     line-height: 1.55;
@@ -204,13 +203,19 @@
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+    font-family: 'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
     font-size-adjust: from-font;
+    letter-spacing: -0.018em;
+    line-height: 1.24;
+  }
+  h1 {
+    letter-spacing: -0.024em;
+    line-height: 1.15;
   }
 }
 
 .font-display {
-  font-family: 'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-family: 'Cabinet Grotesk', 'Cabinet Grotesk Fallback', 'Satoshi', 'Satoshi Fallback', 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   font-size-adjust: from-font;
 }
 
@@ -1648,10 +1653,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   --tw-ring-color: #2A4C6F;
 }
 :root.dark [class~="ring-[#C9DCEC]"] {
-  --tw-ring-color: #2A4F6F;
+  --tw-ring-color: #2E3648;
 }
 :root.dark [class~="ring-[#102A43]"] {
-  --tw-ring-color: #2C74B9;
+  --tw-ring-color: #38BDF8;
 }
 :root.dark [class~="ring-[#F3D9C8]"] {
   --tw-ring-color: #6F452A;
@@ -1722,7 +1727,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="hover:bg-[#EAF0F7]"]:hover,
 :root.dark [class~="hover:bg-[#EEF3F9]"]:hover,
 :root.dark [class~="hover:bg-[#EEF4FB]"]:hover {
-  background-color: #162639;
+  background-color: #1B2230;
 }
 :root.dark [class~="bg-[#E3EEF9]"],
 :root.dark [class~="bg-[#EAF1F8]"],
@@ -2080,7 +2085,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="border-[#C9DCEC]"]:not([class*="dark:border-"]),
 :root.dark [class~="focus:border-[#C9DCEC]"]:focus,
 :root.dark [class~="hover:border-[#C9DCEC]"]:hover {
-  border-color: #2A4F6F;
+  border-color: #2E3648;
 }
 :root.dark [class~="border-[#C7DCEC]"] {
   border-color: #2A516F;
@@ -2100,7 +2105,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="border-[#102A43]"]:not([class*="dark:border-"]),
 :root.dark [class~="focus:border-[#102A43]"]:focus,
 :root.dark [class~="hover:border-[#102A43]"]:hover {
-  border-color: #2C74B9;
+  border-color: #38BDF8;
 }
 :root.dark [class~="border-[#D6E2EE]"] {
   border-color: #2D4C6C;
@@ -2118,7 +2123,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="border-[#C9D8E8]"],
 :root.dark [class~="border-[#DCE6F0]"]:not([class*="dark:border-"]),
 :root.dark [class~="hover:border-[#C9D8E8]"]:hover {
-  border-color: #2E4C6B;
+  border-color: #252B3B;
 }
 :root.dark [class~="border-[#EDF2F7]"],
 :root.dark [class~="divide-[#EDF2F7]"] > :not([hidden]) ~ :not([hidden]),
@@ -2139,7 +2144,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="divide-[#E3EAF2]"] > :not([hidden]) ~ :not([hidden]),
 :root.dark [class~="hover:border-[#E3EAF2]"]:hover,
 :root.dark [class~="lg:border-[#E3EAF2]"] {
-  border-color: #314B68;
+  border-color: #252B3B;
 }
 :root.dark [class~="border-[#E1E9F1]"],
 :root.dark [class~="divide-[#E1E9F1]"] > :not([hidden]) ~ :not([hidden]) {
@@ -2248,7 +2253,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-color: color-mix(in srgb, #2DB86A 40%, transparent);
 }
 :root.dark [class~="border-[#E3EAF2]/80"] {
-  border-color: color-mix(in srgb, #314B68 80%, transparent);
+  border-color: color-mix(in srgb, #252B3B 80%, transparent);
 }
 :root.dark [class~="border-[#D92D20]/40"] {
   border-color: color-mix(in srgb, #D92D20 40%, transparent);

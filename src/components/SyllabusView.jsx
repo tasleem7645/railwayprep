@@ -208,7 +208,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                   href="/tools"
                   className="flex items-center justify-between px-2.5 py-2 rounded-lg text-[#111827] dark:text-[#F8FAFC] hover:bg-[#F8FAFC] dark:hover:bg-[#1A202C] font-semibold"
                 >
-                  <span className="inline-flex items-center gap-2"><Wrench className="w-3.5 h-3.5 text-[#0284C7]" /> 23 Free Tools</span>
+                  <span className="inline-flex items-center gap-2"><Wrench className="w-3.5 h-3.5 text-[#0369A1]" /> 23 Free Tools</span>
                   <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
                 </a>
               </div>
@@ -266,7 +266,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div className={`${SEO_MUTED} p-3.5`}>
                     <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8] uppercase font-bold flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" /> Apply Opening
+                      <Calendar className="w-3.5 h-3.5 text-[#0369A1] dark:text-[#38BDF8]" /> Apply Opening
                     </div>
                     <div className="font-bold text-[#111827] dark:text-[#F8FAFC] mt-1">{activeExam.dates.applyStart}</div>
                   </div>
@@ -295,7 +295,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 {activeExam.qualification && (
                   <div className={`${SEO_MUTED} p-4 flex items-start gap-3`}>
-                    <GraduationCap className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                    <GraduationCap className="w-4 h-4 text-[#0369A1] dark:text-[#38BDF8] shrink-0 mt-0.5" />
                     <div>
                       <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">Prescribed Qualification: </span>
                       <span className="text-[#475569] dark:text-[#CBD5E1] leading-relaxed">{activeExam.qualification}</span>
@@ -349,7 +349,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                 {activeExam.tradeMapping && (
                   <div className={`${SEO_CARD} p-5 sm:p-6`}>
                     <div className="flex items-center gap-2 pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
-                      <Wrench className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                      <Wrench className="w-4 h-4 text-[#0369A1] dark:text-[#38BDF8]" />
                       <h3 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC] uppercase tracking-wider">
                         CBT-2 Part-B: Trade / Subject Mapping by Engineering Discipline
                       </h3>
@@ -423,7 +423,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                           </div>
                         </div>
                         <div className="flex items-start gap-2">
-                          <Scale className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8] shrink-0 mt-0.5" />
+                          <Scale className="w-4 h-4 text-[#0369A1] dark:text-[#38BDF8] shrink-0 mt-0.5" />
                           <div>
                             <span className="font-bold text-[#111827] dark:text-[#F8FAFC]">Merit Contribution: </span>
                             <span className="text-[#475569] dark:text-[#CBD5E1]">{activeExam.cbatDetails.meritContribution}</span>
@@ -455,12 +455,12 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                   <div className={`${SEO_CARD} p-5 sm:p-6`}>
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
                       <div className="flex items-center gap-2">
-                        <Activity className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                        <Activity className="w-4 h-4 text-[#0369A1] dark:text-[#38BDF8]" />
                         <h3 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC] uppercase tracking-wider">
                           Physical Efficiency Test (PET) — Stage 2 Qualifying
                         </h3>
                       </div>
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/50 text-[#0284C7] dark:text-[#38BDF8] font-bold border border-sky-200 dark:border-sky-800/60">
+                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/50 text-[#0369A1] dark:text-[#38BDF8] font-bold border border-sky-200 dark:border-sky-800/60">
                         3x Shortlisted Candidates
                       </span>
                     </div>
@@ -508,7 +508,7 @@ export default function SyllabusView({ onStartMock, onOpenPassPro, activeExamId 
                 {activeExam.postsList && (
                   <div className={`${SEO_CARD} p-5 sm:p-6`}>
                     <div className="flex items-center gap-2 pb-3 border-b border-[#E5E7EB] dark:border-[#252B3B]">
-                      <BookOpen className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                      <BookOpen className="w-4 h-4 text-[#0369A1] dark:text-[#38BDF8]" />
                       <h3 className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC] uppercase tracking-wider">
                         {activeExam.shortName} Post Parameters &amp; Classification (Annexure-A)
                       </h3>

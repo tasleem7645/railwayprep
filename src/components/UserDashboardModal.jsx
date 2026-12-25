@@ -73,7 +73,7 @@ const maskEmail = (email) => {
 function OptionTiles({ label, options, value, onChange, ariaLabel }) {
   return (
     <div className="space-y-2.5">
-      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">{label}</h4>
+      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</h4>
       <div className="grid grid-cols-2 gap-2.5" role="group" aria-label={ariaLabel || label}>
         {options.map((o) => {
           const Icon = o.icon;
@@ -96,9 +96,9 @@ function OptionTiles({ label, options, value, onChange, ariaLabel }) {
                   {Icon ? <Icon className="w-5 h-5" aria-hidden="true" /> : null}
                 </span>
                 {selected ? (
-                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span>
+                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-black uppercase tracking-wide px-1.5 py-0.5">Selected</span>
                 ) : o.badge ? (
-                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span>
+                  <span className="shrink-0 rounded-full bg-[#ECFDF5] dark:bg-emerald-950/60 text-[#16A34A] dark:text-emerald-300 text-[10px] font-black uppercase tracking-wide px-1.5 py-0.5">{o.badge}</span>
                 ) : null}
               </span>
               <span className="block mt-2.5 text-[14px] font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{o.title}</span>
@@ -1066,7 +1066,7 @@ export default function UserDashboardModal({
                       <button
                         type="button"
                         onClick={() => openSection('analytics')}
-                        className="text-xs font-extrabold text-[#EA580C] hover:underline cursor-pointer"
+                        className="text-xs font-extrabold text-[#C24E0A] dark:text-[#FB923C] hover:underline cursor-pointer"
                       >
                         Full AI Radar →
                       </button>
@@ -1564,7 +1564,7 @@ export default function UserDashboardModal({
                   <div className="px-3.5 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-center shrink-0">
                     <div className="text-[10px] font-bold text-[#5B6570] dark:text-[#94A3B8] uppercase">Exam Readiness</div>
                     <div className="text-lg font-black text-[#1D6FB8] dark:text-[#60A5FA]">{readinessReport.readinessPct}%</div>
-                    <div className="text-[9px] font-bold text-[#EA580C] dark:text-[#FF8A3D]">{readinessReport.gearLabel}</div>
+                    <div className="text-[10px] font-bold text-[#C24E0A] dark:text-[#FF8A3D]">{readinessReport.gearLabel}</div>
                   </div>
                 </div>
 
@@ -1733,7 +1733,7 @@ export default function UserDashboardModal({
                         </span>
                         <span className="block mt-2 text-sm font-extrabold leading-snug text-[#102A43] dark:text-[#F8FAFC]">{st.topic}</span>
                         <span className="block mt-0.5 text-xs leading-snug text-[#5B6570] dark:text-[#94A3B8]">{st.subject} · {st.accuracy}% accuracy</span>
-                        <span className="inline-block mt-1.5 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] text-[9px] font-black uppercase tracking-wide px-2 py-0.5">Strong</span>
+                        <span className="inline-block mt-1.5 rounded-full bg-[#ECFDF5] dark:bg-[#16A34A]/20 text-[#16A34A] dark:text-[#4ADE80] text-[10px] font-black uppercase tracking-wide px-2 py-0.5">Strong</span>
                       </div>
                     ))}
                   </div>
@@ -1880,7 +1880,7 @@ export default function UserDashboardModal({
                         <button
                           type="button"
                           onClick={() => downloadPaymentReceiptPng({ payment: myLatestPayment, user, profile })}
-                          className="px-3.5 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] dark:text-[#FF8A3D] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                          className="px-3.5 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] hover:bg-[#EEF2F6] dark:hover:bg-[#252B3B] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FF8A3D] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Receipt PNG</span>
@@ -1958,7 +1958,7 @@ export default function UserDashboardModal({
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
                   <div className="text-[#5B6570] dark:text-[#94A3B8]">Verified Referrals</div>
-                  <div className="text-[#EA580C] dark:text-[#FF8A3D] font-black text-sm mt-1">
+                  <div className="text-[#C24E0A] dark:text-[#FF8A3D] font-black text-sm mt-1">
                     {profile?.referral_count || 0} Friends referred
                   </div>
                 </div>
@@ -2121,7 +2121,7 @@ export default function UserDashboardModal({
                       >
                         <div className="text-lg">{b.icon}</div>
                         <div className="text-[10px] font-black mt-0.5 truncate">{b.title}</div>
-                        <div className="text-[9px] leading-tight mt-0.5">{earned ? 'Unlocked ✓' : b.desc}</div>
+                        <div className="text-[10px] leading-tight mt-0.5">{earned ? 'Unlocked ✓' : b.desc}</div>
                       </div>
                     );
                   })}
@@ -2503,7 +2503,7 @@ export default function UserDashboardModal({
                     </div>
                     <div className="p-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B]">
                       <div className="text-[10px] text-[#5B6570] dark:text-[#94A3B8]">VIP Paid Users</div>
-                      <div className="font-black text-[#EA580C] dark:text-[#FF8A3D] text-sm">
+                      <div className="font-black text-[#C24E0A] dark:text-[#FF8A3D] text-sm">
                         {allProfiles.filter((u) => u.pass_pro_plan === 'paid').length}
                       </div>
                     </div>
@@ -2714,7 +2714,7 @@ export default function UserDashboardModal({
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2 py-0.5 rounded-md bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border border-[#EA580C]/30 text-[#EA580C] dark:text-[#FF8A3D] text-[10px] font-bold">
+                                <span className="px-2 py-0.5 rounded-md bg-[#EA580C]/10 dark:bg-[#EA580C]/20 border border-[#EA580C]/30 text-[#C24E0A] dark:text-[#FF8A3D] text-[10px] font-bold">
                                   {r.issue_type}
                                 </span>
                                 <span

@@ -157,7 +157,7 @@ export default function CategoryCutoffTable({
                       <td className="py-2.5 pr-1.5 font-extrabold text-[#111827] dark:text-[#F8FAFC]">
                         {r.category === 'UR' ? 'UR' : r.label}
                         {mine && (
-                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[9px] font-black align-middle">
+                          <span className="ml-1.5 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-black align-middle">
                             YOU
                           </span>
                         )}

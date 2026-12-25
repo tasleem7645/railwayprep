@@ -191,7 +191,7 @@ export default function Footer({ onNavigateTab }) {
                     >
                       <span>{link.label}</span>
                       {link.badge && (
-                        <span className={`px-1.5 py-0.5 rounded-full text-[9.5px] font-black leading-none ${getDarkRailBadgeClass(link.badge)}`}>
+                        <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-black leading-none ${getDarkRailBadgeClass(link.badge)}`}>
                           {link.badge}
                         </span>
                       )}

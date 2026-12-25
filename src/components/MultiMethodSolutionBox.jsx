@@ -200,7 +200,7 @@ export default function MultiMethodSolutionBox({
                 <Icon className="w-3.5 h-3.5 shrink-0" />
                 <span><MathText text={pickLang(m.title).replace(/`([^`]+)`/g, '$1')} /></span>
                 {m.timeTag && !pickLang(m.title).includes(m.timeTag) && (
-                  <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${active ? 'bg-black/20 text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${active ? 'bg-black/20 text-white' : 'bg-[#E3EAF2] text-[#5B6570]'}`}>
                     {m.timeTag}
                   </span>
                 )}

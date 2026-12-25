@@ -59,7 +59,7 @@ export function AtomBuilderLabSVG({ lang = 'hi' }) {
                 : 'bg-[#F5F8FC] border-[#E3EAF2] text-[#5B6570] hover:border-[#C9DCEC] font-bold'
             }`}
           >
-            <div className="text-[9px] opacity-75">{item.z}</div>
+            <div className="text-[10px] opacity-75">{item.z}</div>
             <div className="text-xs">{item.sym}</div>
           </button>
         ))}

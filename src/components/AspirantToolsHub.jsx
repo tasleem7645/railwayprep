@@ -158,7 +158,7 @@ const TOOL_GUIDE = {
 function OptionTiles({ label, options, value, onChange, ariaLabel }) {
   return (
     <div className="space-y-2">
-      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#EA580C]">{label}</h4>
+      <h4 className="text-[11px] font-black uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">{label}</h4>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5" role="group" aria-label={ariaLabel || label}>
         {options.map((o) => {
           const Icon = o.icon;
@@ -180,11 +180,11 @@ function OptionTiles({ label, options, value, onChange, ariaLabel }) {
                   {Icon ? <Icon className="w-4 h-4" aria-hidden="true" /> : null}
                 </span>
                 {selected ? (
-                  <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[9px] font-black uppercase px-1.5 py-0.5">
+                  <span className="shrink-0 rounded-full bg-[#DCFCE7] dark:bg-emerald-950/60 border border-[#86EFAC] dark:border-emerald-700/60 text-[#15803D] dark:text-[#4ADE80] text-[10px] font-black uppercase px-1.5 py-0.5">
                     Selected
                   </span>
                 ) : o.badge ? (
-                  <span className="shrink-0 rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#CBD5E1] text-[9.5px] font-black px-1.5 py-0.5">
+                  <span className="shrink-0 rounded-full bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] text-[#475569] dark:text-[#CBD5E1] text-[10px] font-black px-1.5 py-0.5">
                     {o.badge}
                   </span>
                 ) : null}
@@ -330,7 +330,7 @@ export default function AspirantToolsHub({
   const calendarEvents = [
     { exam: 'RRB ALP (Assistant Loco Pilot - CEN 01/2026)', stages: 'CBT-1 → CBT-2 → CBAT (Psycho) → DV', dates: 'CBT-1: Nov–Feb Live · CBT-2: June 2026', status: 'LIVE MOCKS', statusColor: 'text-[#15803D] dark:text-[#4ADE80] bg-[#ECFDF5] dark:bg-[#0F2419] border-[#86EFAC] dark:border-[#1E4631]' },
     { exam: 'RRB Technician Grade-I & III (CEN 02/2026)', stages: 'Single Stage CBT → Document Verification & Medical', dates: 'Exam Window: Nov/Dec 2026 · 9,144 Posts', status: 'ACTIVE PREP', statusColor: 'text-[#B45309] dark:text-[#FBBF24] bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800/60' },
-    { exam: 'RRB NTPC Graduate & UG (CEN 06–07/2026)', stages: 'CBT-1 (100 Qs) → CBT-2 (120 Qs) → Typing / CBAT', dates: 'Notification Active · CBT-1 Late 2026', status: 'NOTIFICATION OUT', statusColor: 'text-[#0284C7] dark:text-[#38BDF8] bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/60' },
+    { exam: 'RRB NTPC Graduate & UG (CEN 06–07/2026)', stages: 'CBT-1 (100 Qs) → CBT-2 (120 Qs) → Typing / CBAT', dates: 'Notification Active · CBT-1 Late 2026', status: 'NOTIFICATION OUT', statusColor: 'text-[#0369A1] dark:text-[#38BDF8] bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800/60' },
     { exam: 'RRB Level-1 (Group D Trackman / Pointsman)', stages: 'CBT (100 Qs) → PET (Physical Efficiency Test)', dates: 'Upcoming CEN 08/2026 · 30,000+ Expected Posts', status: 'UPCOMING', statusColor: 'text-[#475569] dark:text-[#CBD5E1] bg-[#FAF9F6] dark:bg-[#0B0E14] border-[#DFE3E8] dark:border-[#252B3B]' },
   ];
 
@@ -836,7 +836,7 @@ export default function AspirantToolsHub({
                 <span className="text-[#475569] dark:text-[#94A3B8] text-[11.5px] mt-1 block">
                   Eligibility: {userEdu !== '12pcm' && userEdu !== 'graduate' ? '✓ Eligible' : '✕ Not eligible (ITI, Diploma or B.Tech required)'}
                 </span>
-                <span className="text-[11px] font-bold text-[#EA580C] block mt-1">Medical Standard: A-1 (6/6 Distance Vision without glasses)</span>
+                <span className="text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C] block mt-1">Medical Standard: A-1 (6/6 Distance Vision without glasses)</span>
               </div>
 
               <div className="p-4 rounded-xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B]">
@@ -844,7 +844,7 @@ export default function AspirantToolsHub({
                 <span className="text-[#475569] dark:text-[#94A3B8] text-[11.5px] mt-1 block">
                   {userEdu === '12pcm' ? '✓ Eligible for Signal & Telecom (S&T)' : '✓ Eligible for Trade-Specific Workshop/Diesel/Electrical Posts'}
                 </span>
-                <span className="text-[11px] font-bold text-[#EA580C] block mt-1">Medical Standard: B-1 / B-2</span>
+                <span className="text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C] block mt-1">Medical Standard: B-1 / B-2</span>
               </div>
             </div>
 
@@ -894,7 +894,7 @@ export default function AspirantToolsHub({
             {cheatItems.map((item) => (
               <div key={item.id} className={`${CARD} p-5 flex flex-col justify-between`}>
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] border border-orange-200 dark:border-orange-800/60">
+                  <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60">
                     {item.category}
                   </span>
                   <h4 className="text-base font-black text-[#111827] dark:text-[#F8FAFC] mt-2 mb-3">{item.topic}</h4>
@@ -922,7 +922,7 @@ export default function AspirantToolsHub({
                             )}
                           </button>
                         </div>
-                        <div className="font-mono text-sm font-black text-[#EA580C] mt-1">{f.formula}</div>
+                        <div className="font-mono text-sm font-black text-[#C24E0A] dark:text-[#FB923C] mt-1">{f.formula}</div>
                         <div className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-1">{f.desc}</div>
                       </div>
                     ))}
@@ -972,7 +972,7 @@ export default function AspirantToolsHub({
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase border ${ev.statusColor}`}>{ev.status}</span>
                   </div>
                   <div className="text-xs text-[#475569] dark:text-[#94A3B8] mt-1">{ev.stages}</div>
-                  <div className="text-xs font-mono font-bold text-[#EA580C] mt-0.5">{ev.dates}</div>
+                  <div className="text-xs font-mono font-bold text-[#C24E0A] dark:text-[#FB923C] mt-0.5">{ev.dates}</div>
                 </div>
                 <button
                   type="button"
@@ -1113,14 +1113,14 @@ export default function AspirantToolsHub({
                         <span className="h-9 w-9 rounded-xl bg-orange-50 dark:bg-orange-950/50 text-[#EA580C] flex items-center justify-center">
                           <spot.icon className="w-4 h-4" />
                         </span>
-                        <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-black ${getLightCardBadgeClass(spot.badge || 'FREE')}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${getLightCardBadgeClass(spot.badge || 'FREE')}`}>
                           {spot.badge || 'FREE'}
                         </span>
                       </div>
                       <h3 className="mt-2.5 text-[15px] font-black text-[#111827] dark:text-[#F8FAFC]">{spot.title}</h3>
                       <p className="mt-1 text-[12px] text-[#64748B] dark:text-[#94A3B8] leading-snug">{spot.desc}</p>
                     </div>
-                    <span className="text-xs font-extrabold text-[#EA580C] inline-flex items-center gap-1">
+                    <span className="text-xs font-extrabold text-[#C24E0A] dark:text-[#FB923C] inline-flex items-center gap-1">
                       Launch Tool <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </button>
@@ -1152,14 +1152,14 @@ export default function AspirantToolsHub({
                               <span className="h-9 w-9 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] flex items-center justify-center">
                                 <Icon className="w-4 h-4" />
                               </span>
-                              <span className={`rounded-full px-2 py-0.5 text-[9.5px] font-black ${getLightCardBadgeClass(t.badge || 'FREE')}`}>
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${getLightCardBadgeClass(t.badge || 'FREE')}`}>
                                 {t.badge || 'FREE'}
                               </span>
                             </div>
                             <h3 className="mt-2.5 text-[14.5px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">{t.label}</h3>
                             <p className="mt-1 text-[12px] text-[#64748B] dark:text-[#94A3B8] leading-snug">{t.desc}</p>
                           </div>
-                          <span className="text-xs font-extrabold text-[#EA580C] inline-flex items-center gap-1">
+                          <span className="text-xs font-extrabold text-[#C24E0A] dark:text-[#FB923C] inline-flex items-center gap-1">
                             Open <ArrowRight className="w-3.5 h-3.5" />
                           </span>
                         </button>

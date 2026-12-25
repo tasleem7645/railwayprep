@@ -96,7 +96,7 @@ function UserRow({ user, meta, onOpen360, children }) {
           <span className={`flex flex-wrap items-center gap-1.5 text-[13px] font-extrabold ${mainText}`}>
             <span className="truncate">{user.full_name || 'Student'}</span>
             {user.is_pass_pro && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#181B22] text-white rp-keep-white px-2 py-0.5 text-[9px] font-black uppercase">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#181B22] text-white rp-keep-white px-2 py-0.5 text-[10px] font-black uppercase">
                 <Crown className="w-3 h-3 text-[#FDBA74]" />{user.pass_pro_plan || 'PRO'}
               </span>
             )}

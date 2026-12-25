@@ -317,7 +317,7 @@ export default function MistakeNotebookModal({
                       <button
                         onClick={() => handleRemoveMistake(q.id)}
                         aria-label="Remove this mistake"
-                        className="text-[#8CA0B5] hover:text-[#B3261E] flex items-center gap-1 cursor-pointer text-[11px] font-bold"
+                        className="text-[#5B6570] dark:text-[#94A3B8] hover:text-[#B3261E] flex items-center gap-1 cursor-pointer text-[11px] font-bold"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         Remove
@@ -419,7 +419,7 @@ export default function MistakeNotebookModal({
                         <Check className="w-4 h-4" /> Revised
                       </span>
                     ) : (
-                      <span className="text-[12px] text-[#8CA0B5]">
+                      <span className="text-[12px] text-[#5B6570] dark:text-[#94A3B8]">
                         Answer it correctly above to mark it revised.
                       </span>
                     )}

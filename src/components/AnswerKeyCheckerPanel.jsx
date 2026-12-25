@@ -1382,7 +1382,7 @@ export default function AnswerKeyCheckerPanel({
               >
                 <span>{item.label}</span>
                 {item.badge && (
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white rp-keep-white text-[9px] font-black leading-none">
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500 text-white rp-keep-white text-[10px] font-black leading-none">
                     {item.badge}
                   </span>
                 )}
@@ -1583,7 +1583,7 @@ export default function AnswerKeyCheckerPanel({
                 <button
                   type="button"
                   onClick={handlePasteUrlFromClipboard}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] hover:brightness-95 text-[#EA580C] text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-lg bg-[#EEF5FC] dark:bg-[#1B2230] hover:brightness-95 text-[#C24E0A] dark:text-[#FB923C] text-xs font-extrabold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <ClipboardPaste className="w-3.5 h-3.5" />
                   <span>Paste</span>
@@ -1917,7 +1917,7 @@ export default function AnswerKeyCheckerPanel({
                     <button
                       type="button"
                       onClick={() => openService('previous')}
-                      className="text-[11px] font-extrabold text-[#EA580C] hover:underline cursor-pointer"
+                      className="text-[11px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] hover:underline cursor-pointer"
                     >
                       Manage all ({previousChecks.length}) →
                     </button>
@@ -2055,7 +2055,7 @@ export default function AnswerKeyCheckerPanel({
                     <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${t.tint}`}>
                       <t.icon className="w-4.5 h-4.5" aria-hidden="true" />
                     </span>
-                    <span className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[9px] font-black text-[#5B6570] dark:text-slate-400">
+                    <span className="px-2 py-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] text-[10px] font-black text-[#5B6570] dark:text-slate-400">
                       {t.badge}
                     </span>
                   </span>
@@ -2205,7 +2205,7 @@ export default function AnswerKeyCheckerPanel({
                         <div className="flex items-center justify-between gap-1">
                           <span className="text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">Normalized</span>
                           {Number.isFinite(Number(normBoost)) && (
-                            <span className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#0B0E14] text-[9px] font-black text-[#1D6FB8] dark:text-[#38BDF8]">
+                            <span className="px-1.5 py-0.5 rounded bg-white/80 dark:bg-[#0B0E14] text-[10px] font-black text-[#1D6FB8] dark:text-[#38BDF8]">
                               {Number(normBoost) >= 0 ? `+${normBoost}` : normBoost}
                             </span>
                           )}
@@ -2224,7 +2224,7 @@ export default function AnswerKeyCheckerPanel({
                         <div className="text-2xl sm:text-3xl font-black text-[#102A43] dark:text-[#F8FAFC] tabular-nums mt-1 truncate">
                           {rankReport?.shiftStats?.overall_rank ? `#${Number(rankReport.shiftStats.overall_rank).toLocaleString('en-IN')}` : rankLoading ? '...' : 'Fresh'}
                         </div>
-                        <div className="text-[11px] font-bold text-[#EA580C] mt-1 truncate">
+                        <div className="text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C] mt-1 truncate">
                           {rankReport?.shiftStats?.percentile != null
                             ? `${rankReport.shiftStats.percentile}%ile (${rankReport.shiftStats.total_in_shift?.toLocaleString('en-IN') || ''} shift)`
                             : 'Live shift ranking'}
@@ -2424,7 +2424,7 @@ export default function AnswerKeyCheckerPanel({
                             <span className="text-[10px] font-black uppercase tracking-wider text-[#1D6FB8] dark:text-[#38BDF8]">
                               Normalization Mark
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] dark:bg-[#38BDF8]/15 border border-[#BFD9F2] dark:border-[#38BDF8]/35 text-[9px] font-black text-[#1D6FB8] dark:text-[#7DD3FC]">
+                            <span className="px-2 py-0.5 rounded-full bg-[#EEF5FC] dark:bg-[#38BDF8]/15 border border-[#BFD9F2] dark:border-[#38BDF8]/35 text-[10px] font-black text-[#1D6FB8] dark:text-[#7DD3FC]">
                               {normObj.boost >= 0 ? `+${normObj.boost}` : normObj.boost} Shift Diff
                             </span>
                           </div>
@@ -2635,7 +2635,7 @@ export default function AnswerKeyCheckerPanel({
                                             {card.label}
                                           </span>
                                           {card.rankJump > 0 && (
-                                            <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#1E7A46] text-[9px] font-black">
+                                            <span className="px-1.5 py-0.5 rounded bg-[#ECFDF5] text-[#1E7A46] text-[10px] font-black">
                                               ↑ +{card.rankJump.toLocaleString('en-IN')}
                                             </span>
                                           )}
@@ -2645,12 +2645,12 @@ export default function AnswerKeyCheckerPanel({
                                             Out of <strong className="text-[#243444]">{Number(card.outOf || 0).toLocaleString('en-IN')}</strong>
                                           </span>
                                           {card.topPctLabel && (
-                                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#ECFDF5] border border-[#A7E8C5] text-[9px] font-black text-[#1E7A46]">
+                                            <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#ECFDF5] border border-[#A7E8C5] text-[10px] font-black text-[#1E7A46]">
                                               <ArrowUpRight className="w-2.5 h-2.5" />
                                               {card.topPctLabel}
                                             </span>
                                           )}
-                                          <span className="text-[9px] uppercase tracking-wider text-[#5B6570] font-bold">
+                                          <span className="text-[10px] uppercase tracking-wider text-[#5B6570] font-bold">
                                             {card.isExactLive ? '• Live DB' : '• Cross-Shift'}
                                           </span>
                                         </div>
@@ -2851,7 +2851,7 @@ export default function AnswerKeyCheckerPanel({
                                 <span>{sec.name}</span>
                                 {isQualifyingTrade && (
                                   <span
-                                    className={`ml-1.5 inline-block px-1.5 py-0.5 rounded text-[9px] font-black ${
+                                    className={`ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-black ${
                                       secPct >= 35
                                         ? 'bg-[#ECFDF5] text-[#1E7A46] border border-[#A7E8C5]'
                                         : 'bg-[#FFF1F2] text-[#BE123C] border border-[#F5B8C4]'
@@ -2971,7 +2971,7 @@ export default function AnswerKeyCheckerPanel({
                   {/* Option 2/4 Charcoal Score Booster Card (.rp-keep-dark) */}
                   <div className="rounded-2xl bg-[#181B22] border border-[#252B3B] rp-keep-dark p-4 sm:p-5 text-white space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#EA580C]">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-[#FB923C]">
                         <Zap className="w-3.5 h-3.5" />
                         <span>Instant Score Recovery Plan</span>
                       </span>
@@ -3165,7 +3165,7 @@ export default function AnswerKeyCheckerPanel({
                         pngPreviewAsset ? setPngPreviewAsset(null) : handleDownloadScorecardPng(true)
                       }
                       title="Preview HD Scorecard PNG"
-                      className="px-3 py-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] font-bold text-xs inline-flex items-center justify-center cursor-pointer shrink-0"
+                      className="px-3 py-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] hover:bg-[#EEF2F6] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FB923C] font-bold text-xs inline-flex items-center justify-center cursor-pointer shrink-0"
                     >
                       {pngPreviewAsset ? <X className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -3247,7 +3247,7 @@ export default function AnswerKeyCheckerPanel({
                   <button
                     type="button"
                     onClick={() => handleDownloadScorecardPng(true)}
-                    className="text-[11px] font-black text-[#EA580C] underline underline-offset-2 cursor-pointer"
+                    className="text-[11px] font-black text-[#C24E0A] dark:text-[#FB923C] underline underline-offset-2 cursor-pointer"
                   >
                     {pngPreviewAsset ? 'Refresh PNG Preview' : 'Preview PNG Card →'}
                   </button>
@@ -3256,7 +3256,7 @@ export default function AnswerKeyCheckerPanel({
                 {pngPreviewAsset?.dataUrl && (
                   <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-3 sm:p-4 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-black text-[#EA580C]">
+                      <span className="text-xs font-black text-[#C24E0A] dark:text-[#FB923C]">
                         HD Scorecard Preview (4:5 Status &amp; Telegram Ready)
                       </span>
                       <div className="flex items-center gap-2">
@@ -3464,7 +3464,7 @@ export default function AnswerKeyCheckerPanel({
                                   </span>
                                 )}
                                 {q.status === 'bonus' && (
-                                  <span className="px-1.5 py-0.5 rounded bg-[#FFF3EA] dark:bg-amber-950/60 text-[#EA580C] text-[10px] font-black">
+                                  <span className="px-1.5 py-0.5 rounded bg-[#FFF3EA] dark:bg-amber-950/60 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-black">
                                     ★ Bonus / Dropped (+1)
                                   </span>
                                 )}
@@ -3473,7 +3473,7 @@ export default function AnswerKeyCheckerPanel({
                                 <div className="text-[11px] sm:text-xs text-[#243444] dark:text-slate-200 leading-relaxed">
                                   {isExpanded ? q.fullQuestion || q.snippet : q.snippet}
                                   {!isExpanded && q.questionImages?.length > 0 && (
-                                    <span className="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[9px] font-bold text-[#1D6FB8] dark:text-[#38BDF8]">
+                                    <span className="ml-1.5 inline-block px-1.5 py-0.5 rounded bg-[#EEF5FC] dark:bg-[#1B2230] border border-[#BFD9F2] dark:border-[#252B3B] text-[10px] font-bold text-[#1D6FB8] dark:text-[#38BDF8]">
                                       {q.questionImages.length} img
                                     </span>
                                   )}
@@ -3575,7 +3575,7 @@ export default function AnswerKeyCheckerPanel({
                                           {isC && !isR && <span className="ml-1.5 text-[10px]">✗ Yours</span>}
                                         </div>
                                         {opId && (
-                                          <span className="shrink-0 font-mono text-[9px] text-[#5B6570] dark:text-slate-400">
+                                          <span className="shrink-0 font-mono text-[10px] text-[#5B6570] dark:text-slate-400">
                                             #{opId}
                                           </span>
                                         )}
@@ -3598,7 +3598,7 @@ export default function AnswerKeyCheckerPanel({
                           {showObjDraft && (
                             <div className="p-3 rounded-xl bg-[#FFF3EA] dark:bg-[#1B2230] border border-[#F0C9A8] dark:border-[#EA580C]/40 space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="text-[11px] font-black text-[#EA580C]">
+                                <span className="text-[11px] font-black text-[#C24E0A] dark:text-[#FB923C]">
                                   Official RRB Objection Representation Draft (QID {q.id})
                                 </span>
                                 <div className="flex items-center gap-2">
@@ -3965,7 +3965,7 @@ export default function AnswerKeyCheckerPanel({
       {!embeddedInPredictor && (
         <div className="rounded-2xl bg-gradient-to-r from-[#181B22] to-[#252936] border border-[#252B3B] rp-keep-dark p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
           <div className="space-y-1">
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#EA580C] text-[10px] font-black uppercase tracking-wider">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FDBA74] text-[10px] font-black uppercase tracking-wider">
               1 Yr + 6M Free · ₹350 → Pay ₹49 Only
             </span>
             <h3 className="text-base sm:text-xl font-extrabold text-white">

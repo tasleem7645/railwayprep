@@ -249,7 +249,7 @@ export default function AnswerKeyVisualAnalytics({
                 <div key={b.label} className="flex flex-col items-center justify-end h-full gap-1.5">
                   <div className="text-[10px] font-black text-[#3D4A57] dark:text-slate-300">
                     {b.isUser && (
-                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[9px] font-black">
+                      <span className="block mb-1 px-1.5 py-0.5 rounded bg-[#EA580C] text-white rp-keep-white text-[10px] font-black">
                         YOU
                       </span>
                     )}

@@ -24,7 +24,7 @@ test('promoBadges classifies HOT, TRENDING, NEW, PRIZES, and FREE semantic tones
   assert.ok(getDarkRailBadgeClass('🔥 HOT').includes('bg-[#DC2626]'));
   assert.ok(getDarkRailBadgeClass('⚡ TRENDING').includes('text-[#7DD3FC]'));
   assert.ok(getDarkRailBadgeClass('✨ NEW').includes('text-[#FDBA74]'));
-  assert.ok(getLightCardBadgeClass('⚡ TRENDING').includes('text-[#0284C7]'));
+  assert.ok(getLightCardBadgeClass('⚡ TRENDING').includes('text-[#0369A1]'));
   assert.ok(getLightCardBadgeClass('✨ NEW').includes('text-[#C24E0A]'));
 });
 

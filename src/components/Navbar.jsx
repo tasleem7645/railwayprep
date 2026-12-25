@@ -110,12 +110,12 @@ export default function Navbar({
               >
                 <span>{link.label}</span>
                 {link.hotBadge && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[9.5px] font-black leading-none tracking-tight rp-keep-white">
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px] font-black leading-none tracking-tight rp-keep-white">
                     {link.hotBadge}
                   </span>
                 )}
                 {link.promoBadge && (
-                  <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-sky-950/60 dark:text-[#38BDF8] dark:border-sky-800/60 text-[9px] font-black leading-none tracking-tight">
+                  <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-full bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/60 dark:text-[#38BDF8] dark:border-sky-800/60 text-[10px] font-black leading-none tracking-tight">
                     {link.promoBadge}
                   </span>
                 )}

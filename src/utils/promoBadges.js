@@ -37,7 +37,7 @@ export function getLightCardBadgeClass(badge = '') {
     case 'hot':
       return 'bg-red-50 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800/60';
     case 'trending':
-      return 'bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60';
+      return 'bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60';
     case 'new':
       return 'bg-orange-50 text-[#C24E0A] border border-orange-200 dark:bg-orange-950/50 dark:text-[#FB923C] dark:border-orange-800/60';
     case 'prize':

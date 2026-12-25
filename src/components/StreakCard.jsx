@@ -82,7 +82,7 @@ export default function StreakCard({ studyStreak, user = null, onOpenAuth = null
                   >
                     {d.done ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : '·'}
                   </span>
-                  <span className="text-[9px] font-semibold text-[#98A2AD] dark:text-slate-400">{label}</span>
+                  <span className="text-[10px] font-semibold text-[#98A2AD] dark:text-slate-400">{label}</span>
                 </span>
               );
             })}

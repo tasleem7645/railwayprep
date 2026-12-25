@@ -293,7 +293,7 @@ export default function DailyQuizView({
                 FREE
               </span>
               {quiz.tag && (
-                <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] dark:text-[#FB923C] text-[10px] font-black uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C] text-[10px] font-black uppercase tracking-wider">
                   {quiz.tag}
                 </span>
               )}
@@ -313,7 +313,7 @@ export default function DailyQuizView({
 
           {saved && (
             <div className="mt-3 space-y-1">
-              <div className="flex items-center justify-between text-[11px] font-bold text-[#EA580C] tabular-nums">
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#C24E0A] dark:text-[#FB923C] tabular-nums">
                 <span>
                   {answeredCount}/{totalCount} {hi ? 'हल किए गए' : 'Attempted'}
                 </span>
@@ -594,7 +594,7 @@ export default function DailyQuizView({
                     onNavigateTab(hi ? 'hi/current-affairs' : 'current-affairs');
                   }
                 }}
-                className="text-xs font-extrabold text-[#EA580C] hover:underline shrink-0"
+                className="text-xs font-extrabold text-[#C24E0A] dark:text-[#FB923C] hover:underline shrink-0"
               >
                 {hi ? 'पूरा हब खोलें →' : 'View All Hub →'}
               </a>
@@ -1028,7 +1028,7 @@ function RapidQuizRunnerModal({
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#DFE3E8] dark:border-[#252B3B]">
           <div className="min-w-0">
-            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#EA580C] dark:text-[#FB923C]">
+            <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-[#C24E0A] dark:text-[#FB923C]">
               {quiz.subject}
             </span>
             <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-[#F8FAFC] mt-1.5 line-clamp-2 break-words">
@@ -1041,7 +1041,7 @@ function RapidQuizRunnerModal({
               type="button"
               onClick={handleShareChallenge}
               title="Copy or Share 1-Question Challenge Link"
-              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-xs font-bold text-[#EA580C] dark:text-[#FB923C] cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-800/70 text-xs font-bold text-[#C24E0A] dark:text-[#FB923C] cursor-pointer"
             >
               {challengeCopied ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Swords className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{challengeCopied ? 'Link Copied!' : 'Challenge'}</span>
@@ -1148,7 +1148,7 @@ function RapidQuizRunnerModal({
                     onClose?.();
                     onOpenMistakes();
                   }}
-                  className="w-full py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2E3648] text-[#EA580C] font-bold text-xs cursor-pointer transition"
+                  className="w-full py-3 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#2E3648] text-[#C24E0A] dark:text-[#FB923C] font-bold text-xs cursor-pointer transition"
                 >
                   Review mistakes — open Mistake Notebook ({wrongCount})
                 </button>

@@ -72,7 +72,7 @@ const ADMIN_DOMAINS = [
   {
     id: 'qbank',
     label: '3. Tests & QBank',
-    accent: 'text-[#0284C7] dark:text-[#38BDF8]',
+    accent: 'text-[#0369A1] dark:text-[#38BDF8]',
     items: [
       { key: 'qbank', icon: BookOpen, title: 'Question Bank Manager', desc: 'Search, add & edit QBank questions', keywords: 'qbank question bank chapter' },
       { key: 'overrides', icon: Wrench, title: 'Live Static Overrides', desc: 'Instant patch static shift/PYQ questions (0-deploy)', keywords: 'override patch static fix' },
@@ -1255,7 +1255,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                     label="Pass Pro Sales"
                     value={stats ? `₹${Number(stats.sales_inr || 0).toLocaleString('en-IN')}` : null}
                     sub={`${pendingPayCount} payment${pendingPayCount === 1 ? '' : 's'} need action`}
-                    accent="text-[#0284C7] dark:text-[#38BDF8]"
+                    accent="text-[#0369A1] dark:text-[#38BDF8]"
                     onClick={() => openDrilldown({ metric: 'revenue_total', backLabel: 'Admin Home' })}
                   />
                   <Stat
@@ -1622,7 +1622,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <Stat label="Activation Pending" value={pendingPayCount} sub="Paid on Razorpay, Pass not active yet" accent="text-[#EA580C]" onClick={() => setPayFilter('pending')} hint="View activation pending →" />
                   <Stat label="Approved Sales" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} sub={`${settledPayments.length} paid transactions${payments.length >= 500 ? ' (latest 500 loaded)' : ''}`} accent="text-[#16A34A] dark:text-[#4ADE80]" onClick={() => open('revenue')} hint="Open Revenue Ledger →" />
-                  <Stat label="Live Telemetry" value="15m Pulse" sub="Active students & today earnings" accent="text-[#0284C7] dark:text-[#38BDF8]" onClick={() => open('live')} hint="Open Live Pulse →" />
+                  <Stat label="Live Telemetry" value="15m Pulse" sub="Active students & today earnings" accent="text-[#0369A1] dark:text-[#38BDF8]" onClick={() => open('live')} hint="Open Live Pulse →" />
                   <Stat label="Possible Duplicate Charges" value={duplicateSuspectIds.size} sub={duplicateSuspectIds.size ? 'Second approved payment within 7 days — refund check needed' : 'No double-charge suspects'} accent={duplicateSuspectIds.size ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[#16A34A] dark:text-[#4ADE80]'} onClick={() => setPayFilter('duplicates')} hint="View duplicates →" />
                 </div>
 
@@ -1921,7 +1921,7 @@ export default function AdminPanel({ user: userProp = null, onNavigateTab = null
                 <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <Stat label="Settled Income" value={`₹${approvedRevenueInr.toLocaleString('en-IN')}`} />
                   <Stat label="Approved Transactions" value={settledPayments.length} sub={payments.length >= 500 ? 'latest 500 payments loaded' : undefined} accent="text-[#16A34A] dark:text-[#4ADE80]" />
-                  <Stat label="Registered Users" value={stats?.users ?? profiles.length} accent="text-[#0284C7] dark:text-[#38BDF8]" />
+                  <Stat label="Registered Users" value={stats?.users ?? profiles.length} accent="text-[#0369A1] dark:text-[#38BDF8]" />
                   <Stat label="Paid Users" value={profiles.filter((x) => x.pass_pro_plan === 'paid').length} sub={profiles.length >= 500 ? 'in latest 500 loaded' : undefined} accent="text-[#7C3AED] dark:text-violet-300" />
                 </section>
                 <div className={cardCls + ' space-y-3'}>

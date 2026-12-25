@@ -374,7 +374,7 @@ export default function HomeShowcaseSections({
                 <>
                   <span className={`relative inline-flex items-center justify-center w-12 h-12 rounded-lg border mb-1.5 ${act.color}`}>
                       <Icon className="w-5 h-5" />
-                    <span className="absolute -top-1.5 -right-1 px-1.5 py-0.5 rounded bg-[#102A43] text-white text-[8px] font-semibold tracking-wide">
+                    <span className="absolute -top-1.5 -right-1 px-1.5 py-0.5 rounded bg-[#102A43] text-white text-[10px] font-semibold tracking-wide">
                       {act.badge}
                     </span>
                   </span>

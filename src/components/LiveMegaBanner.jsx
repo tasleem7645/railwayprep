@@ -164,7 +164,7 @@ export default function LiveMegaBanner({
                     className="px-2 py-1 rounded-md bg-[var(--rp-surface)] border border-[var(--rp-border)] text-xs font-bold text-[var(--rp-text)]"
                   >
                     {seg.val}
-                    <span className="text-[9px] text-[var(--rp-text-muted)] ml-0.5">{seg.unit}</span>
+                    <span className="text-[10px] text-[var(--rp-text-muted)] ml-0.5">{seg.unit}</span>
                   </span>
                 ))}
               </div>

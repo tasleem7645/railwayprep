@@ -859,7 +859,7 @@ export default function GroupTestView({ railwayTests = [], ensureCatalog, onStar
                         <span
                           key={i}
                           title={`Q${i + 1}: ${s}`}
-                          className={`w-4 h-4 rounded text-[9px] font-bold text-white flex items-center justify-center ${
+                          className={`w-4 h-4 rounded text-[10px] font-bold text-white flex items-center justify-center ${
                             s === 'correct' ? 'bg-[#16A34A]' : s === 'wrong' ? 'bg-[#DC2626]' : 'bg-[#94A3B8] dark:bg-[#334155]'
                           }`}
                         >

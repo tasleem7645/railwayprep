@@ -74,7 +74,7 @@ export default function DailyCrossPromoStrip({ onNavigateTab = null, onStartMock
         className="text-left rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#16A34A] p-4 flex items-center justify-between gap-3 cursor-pointer transition shadow-xs"
       >
         <div className="min-w-0">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/60 text-[10px] font-black uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800/60 text-[10px] font-black uppercase tracking-wider text-[#0369A1] dark:text-[#38BDF8]">
             {hi ? '⚡ ट्रेंडिंग · तुरंत रैंक टूल' : '⚡ TRENDING · INSTANT URL PARSER'}
           </span>
           <div className="mt-0.5 text-[15px] font-extrabold text-[#111827] dark:text-[#F8FAFC]">

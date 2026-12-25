@@ -720,7 +720,7 @@ export default function PassProModal({
           <a
             href="/pricing"
             onClick={(e) => openPolicyLink(e, 'pricing')}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#EA580C] hover:underline underline-offset-2"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C24E0A] dark:text-[#FB923C] hover:underline underline-offset-2"
           >
             <span aria-hidden="true">←</span>
             <span>Back to Pricing</span>
@@ -894,7 +894,7 @@ export default function PassProModal({
                   downloadPaymentReceiptPng({ payment: pendingPayment, user, profile });
                   trackEvent('payment_receipt_download', { format: 'png', status: 'approved' });
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FB923C] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Download Receipt (PNG)</span>
@@ -905,7 +905,7 @@ export default function PassProModal({
                   printPaymentReceiptPdf({ payment: pendingPayment, user, profile });
                   trackEvent('payment_receipt_download', { format: 'pdf', status: 'approved' });
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#0EA5E9] border border-[#DFE3E8] dark:border-[#252B3B] text-[#0284C7] dark:text-[#38BDF8] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#0EA5E9] border border-[#DFE3E8] dark:border-[#252B3B] text-[#0369A1] dark:text-[#38BDF8] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print / PDF Receipt</span>
@@ -962,7 +962,7 @@ export default function PassProModal({
                   downloadPaymentReceiptPng({ payment: pendingPayment, user, profile });
                   trackEvent('payment_receipt_download', { format: 'png', status: 'pending' });
                 }}
-                className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FB923C] font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" />
                 <span>Acknowledgement Slip (PNG)</span>
@@ -973,7 +973,7 @@ export default function PassProModal({
                   printPaymentReceiptPdf({ payment: pendingPayment, user, profile });
                   trackEvent('payment_receipt_download', { format: 'pdf', status: 'pending' });
                 }}
-                className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#0EA5E9] border border-[#DFE3E8] dark:border-[#252B3B] text-[#0284C7] dark:text-[#38BDF8] font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#0EA5E9] border border-[#DFE3E8] dark:border-[#252B3B] text-[#0369A1] dark:text-[#38BDF8] font-bold text-[11px] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print / PDF Slip</span>
@@ -992,7 +992,7 @@ export default function PassProModal({
                 href={community.telegramBotUrl || 'https://t.me/RailwayPrepOfficialBot'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-950/60 border border-sky-200 dark:border-sky-800/60 text-[#0284C7] dark:text-[#38BDF8] font-bold text-xs inline-flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-950/60 border border-sky-200 dark:border-sky-800/60 text-[#0369A1] dark:text-[#38BDF8] font-bold text-xs inline-flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Contact Support on Telegram</span>
@@ -1006,7 +1006,7 @@ export default function PassProModal({
               <button
                 type="button"
                 onClick={openReferralTab}
-                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#EA580C] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] border border-[#DFE3E8] dark:border-[#252B3B] text-[#C24E0A] dark:text-[#FB923C] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Gift className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Refer and Earn Points</span>
@@ -1050,13 +1050,13 @@ export default function PassProModal({
                 Free before you buy — Railway: Shift 1 papers free (Shifts 2 &amp; 3 free after login); SSC GD: 121 free tests and SSC MTS: 72 free tests (selected shifts + every chapter Part 1).
               </p>
               {isPaidPro && (
-                <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
+                <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Your Pass Pro is active. Refer friends — when a friend buys Pass Pro for ₹49+, you earn a ₹40 credit for a free 3-month Pass.</span>
                 </div>
               )}
               {hasPassPro && profile?.pass_pro_plan === 'referral_trial' && (
-                <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#EA580C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
+                <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-[#C24E0A] dark:text-[#FB923C] border border-orange-200 dark:border-orange-800/60 text-[11px] font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Referral Pass active. Upgrade: base ₹{payments.passProPrice}, pay ₹49 with ₹40 wallet + ₹10 gift — 18 months ad-free.</span>
                 </div>
@@ -1080,7 +1080,7 @@ export default function PassProModal({
               >
                 <span className="flex items-center gap-1.5">
                   <span>Refer Friends</span>
-                  <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase ${activeTab === 'referral' ? 'bg-[#16A34A] text-white' : 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'}`}>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-black uppercase ${activeTab === 'referral' ? 'bg-[#16A34A] text-white' : 'bg-[#DCFCE7] dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80]'}`}>
                     +₹40 Each
                   </span>
                 </span>
@@ -1177,7 +1177,7 @@ export default function PassProModal({
                               <span className="text-[10px] font-bold text-[#111827] dark:text-[#E2E8F0]">
                                 {done ? 'Done' : `Friend ${step}`}
                               </span>
-                              <span className="text-[9.5px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
+                              <span className="text-[10px] font-bold text-[#16A34A] dark:text-[#4ADE80]">
                                 '+₹40 credit'
                               </span>
                             </div>
@@ -1310,7 +1310,7 @@ export default function PassProModal({
                               }`}
                             >
                               {pl.key === 'pass_pro_annual' && (
-                                <span className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[9px] font-black uppercase whitespace-nowrap">
+                                <span className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-black uppercase whitespace-nowrap">
                                   1 Yr + 6M Free
                                 </span>
                               )}
@@ -1369,7 +1369,7 @@ export default function PassProModal({
                     <button
                       type="button"
                       onClick={() => handleApplyCoupon('RAIL10')}
-                      className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#141822] border border-[#EA580C] text-[#EA580C] font-bold text-[10px] shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#141822] border border-[#EA580C] text-[#C24E0A] dark:text-[#FB923C] font-bold text-[10px] shrink-0 cursor-pointer"
                     >
                       Apply RAIL10
                     </button>
@@ -1476,7 +1476,7 @@ export default function PassProModal({
                         {activePlan.validityDays} days (1 Year + 6 Months Free) · One-time payment · No auto-debit
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-white">
+                    <span className="rounded-full bg-[#16A34A] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-white">
                       {checkoutQuote.autoCouponApplied > 0 ? 'Gift Auto-Applied' : 'No Auto-Debit'}
                     </span>
                   </div>

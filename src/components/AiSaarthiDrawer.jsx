@@ -524,7 +524,7 @@ export default function AiSaarthiDrawer({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 text-[15px] font-extrabold leading-tight truncate">
             {panelTab === 'help' ? 'Help & Support' : 'AI Saarthi'}
-            <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[9px] font-bold tracking-wide">Instant answers 24×7</span>
+            <span style={{ color: '#FDE68A' }} className="rounded-full bg-white/15 px-1.5 py-px text-[10px] font-bold tracking-wide">Instant answers 24×7</span>
           </div>
           <div className="text-[11px] text-sky-100/85 leading-tight truncate">
             {panelTab === 'help' ? 'Online · Instant answers, no limit' : 'Online · Ask anything'}

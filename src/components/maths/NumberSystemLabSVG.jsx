@@ -272,7 +272,7 @@ export default function NumberSystemLabSVG({ lang = 'hi' }) {
                     }`}
                   >
                     <span className="text-base font-extrabold">{d}</span>
-                    <span className="text-[9px] font-bold opacity-80">{isOddPos ? 'Odd' : 'Even'}</span>
+                    <span className="text-[10px] font-bold opacity-80">{isOddPos ? 'Odd' : 'Even'}</span>
                   </div>
                 );
               })}

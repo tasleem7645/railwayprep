@@ -92,7 +92,7 @@ const fmtDate = (v) => {
   try { return new Date(v).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; }
 };
 
-const inputCls = 'w-full rounded-xl border border-[#C9DCEC] dark:border-[#2A3B52] bg-white dark:bg-[#0F1B2D] px-3.5 py-2.5 text-sm text-[#102A43] dark:text-[#E8F1FA] outline-none focus:ring-2 focus:ring-[#F3D9C8] dark:focus:ring-[#7C3A10] placeholder:text-[#8AA0B4]';
+const inputCls = 'w-full rounded-xl border border-[#C9DCEC] dark:border-[#2E3648] bg-white dark:bg-[#141822] px-3.5 py-2.5 text-sm text-[#102A43] dark:text-[#E8F1FA] outline-none focus:ring-2 focus:ring-[#F3D9C8] dark:focus:ring-[#7C3A10] placeholder:text-[#8AA0B4]';
 const labelCls = 'block text-[12px] font-extrabold uppercase tracking-wide text-[#33506E] dark:text-[#9FB8CF] mb-1.5';
 
 export default function SupportHubView({ user = null, profile = null, onNavigateRoute, onOpenAuth, onOpenPassPro }) {
@@ -410,7 +410,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
           <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <a href="#my-tickets" className="rounded-xl bg-[#C24E0A] text-white text-sm font-bold px-4 py-2.5">View my tickets</a>
             <button type="button" onClick={() => { setState('idle'); setCreated(null); setCatId(null); }}
-              className="rounded-xl border border-[#C9DCEC] dark:border-[#2A3B52] bg-white dark:bg-[#0F1B2D] text-sm font-bold px-4 py-2.5 text-[#102A43] dark:text-white cursor-pointer">
+              className="rounded-xl border border-[#C9DCEC] dark:border-[#2E3648] bg-white dark:bg-[#141822] text-sm font-bold px-4 py-2.5 text-[#102A43] dark:text-white cursor-pointer">
               Ask something else
             </button>
           </div>
@@ -421,7 +421,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
           <div className="mt-6 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {CATEGORIES.map((c) => (
               <button key={c.id} type="button" onClick={() => pickCategory(c.id)}
-                className="text-left rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] p-4 sm:p-5 shadow-[0_2px_10px_rgba(16,42,67,0.05)] hover:border-[#F0B98A] hover:shadow-md transition cursor-pointer">
+                className="text-left rounded-3xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5 shadow-[0_2px_10px_rgba(16,42,67,0.05)] hover:border-[#F0B98A] hover:shadow-md transition cursor-pointer">
                 <span className="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-[#FFF1E6] dark:bg-[#3A2410] text-[#C24E0A] dark:text-[#FFB27A]">
                   <c.icon className="w-5 h-5" />
                 </span>
@@ -453,7 +453,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                 <div className="mt-3 flex flex-wrap gap-2">
                   {['Website', 'Mock Tests', 'Notes', 'Pass Pro', 'App'].map((c) => (
                     <button key={c} type="button" onClick={() => setFbCat(c)}
-                      className={`rounded-full px-3 py-1.5 text-[12.5px] font-bold border cursor-pointer ${fbCat === c ? 'bg-[#C24E0A] border-[#C24E0A] text-white' : 'bg-white dark:bg-[#0F1B2D] border-[#C9DCEC] dark:border-[#2A3B52] text-[#33506E] dark:text-[#C9DCEC]'}`}>{c}</button>
+                      className={`rounded-full px-3 py-1.5 text-[12.5px] font-bold border cursor-pointer ${fbCat === c ? 'bg-[#C24E0A] border-[#C24E0A] text-white' : 'bg-white dark:bg-[#141822] border-[#C9DCEC] dark:border-[#2E3648] text-[#33506E] dark:text-[#C9DCEC]'}`}>{c}</button>
                   ))}
                 </div>
                 <textarea rows={3} value={fbText} onChange={(e) => setFbText(e.target.value)}
@@ -469,7 +469,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
 
           {/* Guest ticket tracking */}
           {!user && (
-            <div className="mt-6 rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] p-4 sm:p-6">
+            <div className="mt-6 rounded-3xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-6">
               <h2 className="text-lg font-extrabold text-[#102A43] dark:text-white flex items-center gap-2">
                 <SearchCheck className="w-5 h-5 text-[#C24E0A]" /> Track your ticket
               </h2>
@@ -477,7 +477,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
               <form onSubmit={trackGuestTicket} className="mt-3 grid sm:grid-cols-[1fr_160px_auto] gap-2.5">
                 <input type="email" required value={trackEmail} onChange={(e) => setTrackEmail(e.target.value)} placeholder="Your email" className={inputCls} />
                 <input required value={trackNo} onChange={(e) => setTrackNo(e.target.value)} placeholder="RP-1001" className={inputCls} />
-                <button type="submit" className="rounded-xl bg-[#102A43] dark:bg-[#1D4E79] text-white text-sm font-extrabold px-5 py-2.5 cursor-pointer">Track</button>
+                <button type="submit" className="rounded-xl bg-[#102A43] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white text-sm font-extrabold px-5 py-2.5 cursor-pointer">Track</button>
               </form>
               {trackResult?.loading && <p className="mt-3 text-sm text-[#5B7288]">Checking…</p>}
               {trackResult?.error && <p className="mt-3 text-sm font-semibold text-[#7A4A08] dark:text-[#F6D48A]">{trackResult.error}</p>}
@@ -492,13 +492,13 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
 
           {/* Instant answers */}
           <h2 className="mt-8 text-lg font-extrabold text-[#102A43] dark:text-white">Instant answers</h2>
-          <div className="mt-3 rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] divide-y divide-[#EDF2F7] dark:divide-[#1B2A40] overflow-hidden">
+          <div className="mt-3 rounded-3xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] divide-y divide-[#EDF2F7] dark:divide-[#1B2A40] overflow-hidden">
             {HELP_TOPICS.map((t) => (
               <div key={t.id}>
                 <button type="button" onClick={() => setOpenAnswer(openAnswer === t.id ? null : t.id)}
                   className="w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 text-left cursor-pointer">
                   <span className="text-sm font-bold text-[#102A43] dark:text-[#E8F1FA]">{t.label}</span>
-                  <ChevronDown className={`w-4 h-4 shrink-0 text-[#8AA0B4] transition-transform ${openAnswer === t.id ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 shrink-0 text-[#5B6570] dark:text-[#94A3B8] transition-transform ${openAnswer === t.id ? 'rotate-180' : ''}`} />
                 </button>
                 {openAnswer === t.id && (
                   <p className="px-4 sm:px-5 pb-4 text-sm leading-relaxed text-[#3D5A74] dark:text-[#C9DCEC]">{t.answer}</p>
@@ -524,7 +524,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                 ? 'border-[#BFDCCB] bg-[#EFF8F2] text-[#14532D] dark:border-[#1E4634] dark:bg-[#0C231A] dark:text-[#A7E8C3]'
                 : autoCheck.kind === 'pending'
                   ? 'border-[#F3D9A8] bg-[#FFF8E8] text-[#7A4A08] dark:border-[#5C4310] dark:bg-[#2A2008] dark:text-[#F6D48A]'
-                  : 'border-[#DFE9F2] bg-white text-[#33506E] dark:border-[#22344C] dark:bg-[#0F1B2D] dark:text-[#C9DCEC]'}`}>
+                  : 'border-[#DFE9F2] bg-white text-[#33506E] dark:border-[#252B3B] dark:bg-[#141822] dark:text-[#C9DCEC]'}`}>
               <ShieldCheck className="w-5 h-5 shrink-0" />
               <span>{autoCheck.text}
                 {autoCheck.kind === 'active' && (
@@ -538,7 +538,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
           {cat.answers.length > 0 && (
             <div className="mt-4 space-y-2.5">
               {cat.answers.map(([q, a]) => (
-                <div key={q} className="rounded-2xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] px-4 py-3.5">
+                <div key={q} className="rounded-2xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3.5">
                   <p className="text-sm font-extrabold text-[#102A43] dark:text-white">{q}</p>
                   <p className="mt-1 text-sm leading-relaxed text-[#3D5A74] dark:text-[#C9DCEC]">{a}</p>
                 </div>
@@ -547,7 +547,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
           )}
 
           {/* Smart form */}
-          <form onSubmit={submit} className="mt-5 rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] p-4 sm:p-6 shadow-[0_2px_10px_rgba(16,42,67,0.05)]">
+          <form onSubmit={submit} className="mt-5 rounded-3xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-6 shadow-[0_2px_10px_rgba(16,42,67,0.05)]">
             <h3 className="font-extrabold text-[#102A43] dark:text-white">Still need help? Send a ticket</h3>
             <p className="mt-1 text-[13px] text-[#5B7288] dark:text-[#9FB8CF]">{SLA_TEXT}</p>
 
@@ -557,7 +557,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                   className={`rounded-full px-3 py-1.5 text-[12.5px] font-bold border cursor-pointer transition ${
                     issue === i
                       ? 'bg-[#C24E0A] border-[#C24E0A] text-white'
-                      : 'bg-white dark:bg-[#0F1B2D] border-[#C9DCEC] dark:border-[#2A3B52] text-[#33506E] dark:text-[#C9DCEC]'}`}>
+                      : 'bg-white dark:bg-[#141822] border-[#C9DCEC] dark:border-[#2E3648] text-[#33506E] dark:text-[#C9DCEC]'}`}>
                   {i}
                 </button>
               ))}
@@ -568,7 +568,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                 <label className={labelCls} htmlFor="sup-email">Your email</label>
                 <input id="sup-email" type="email" required value={email} disabled={Boolean(user)}
                   onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={inputCls} />
-                {user && <p className="mt-1 text-[11.5px] text-[#8AA0B4]">Registered email — replies go here.</p>}
+                {user && <p className="mt-1 text-[11.5px] text-[#5B6570] dark:text-[#94A3B8]">Registered email — replies go here.</p>}
               </div>
               {isPaymentLike && (
                 <div>
@@ -614,12 +614,12 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                   <button type="button" onClick={() => setShot(null)} className="inline-flex items-center gap-1 text-[12.5px] font-bold text-[#B3261E] cursor-pointer"><X className="w-4 h-4" /> Remove</button>
                 </div>
               ) : (
-                <label className="inline-flex items-center gap-2 rounded-xl border border-dashed border-[#C9DCEC] dark:border-[#2A3B52] px-4 py-2.5 text-sm font-bold text-[#33506E] dark:text-[#C9DCEC] cursor-pointer">
+                <label className="inline-flex items-center gap-2 rounded-xl border border-dashed border-[#C9DCEC] dark:border-[#2E3648] px-4 py-2.5 text-sm font-bold text-[#33506E] dark:text-[#C9DCEC] cursor-pointer">
                   <ImagePlus className="w-4 h-4 text-[#C24E0A]" /> Attach screenshot
                   <input type="file" accept="image/*" className="hidden" onChange={(e) => pickScreenshot(e.target.files?.[0])} />
                 </label>
               )}
-              <p className="mt-1.5 text-[11.5px] text-[#8AA0B4]">Payment screenshot is fine — never attach a card photo, UPI PIN or OTP.</p>
+              <p className="mt-1.5 text-[11.5px] text-[#5B6570] dark:text-[#94A3B8]">Payment screenshot is fine — never attach a card photo, UPI PIN or OTP.</p>
             </div>
             {/* Honeypot: hidden from students, catches spam bots on guest tickets */}
             <input type="text" value={honeypot} onChange={(e) => setHoneypot(e.target.value)}
@@ -667,7 +667,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
           ) : (
             <div className="mt-3 space-y-3">
               {myTickets.map((t) => (
-                <div key={t.id} className="rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] p-4 sm:p-5">
+                <div key={t.id} className="rounded-3xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-[12px] font-extrabold text-[#C24E0A] dark:text-[#FFB27A]">{ticketNoOf(t)}</span>
                     <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
@@ -676,7 +676,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                           : 'bg-[#FFF1E6] text-[#9A3F06] dark:bg-[#3A2410] dark:text-[#FFB27A]'}`}>
                       {t.status === 'answered' ? 'Replied' : t.status === 'closed' ? 'Closed' : 'Open'}
                     </span>
-                    <span className="text-[11.5px] text-[#8AA0B4]">{fmtDate(t.created_at)}</span>
+                    <span className="text-[11.5px] text-[#5B6570] dark:text-[#94A3B8]">{fmtDate(t.created_at)}</span>
                   </div>
                   <p className="mt-2 font-bold text-sm text-[#102A43] dark:text-white">{t.subject}</p>
                   <p className="mt-1 text-sm whitespace-pre-wrap text-[#3D5A74] dark:text-[#C9DCEC]">{t.message}</p>
@@ -687,7 +687,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                       return (
                         <React.Fragment key={step}>
                           {i > 0 && <span className={`h-0.5 flex-1 rounded ${done ? 'bg-[#1B7A43]' : 'bg-[#DFE9F2] dark:bg-[#22344C]'}`} />}
-                          <span className={done ? 'text-[#1B7A43] dark:text-[#4ADE80]' : 'text-[#8AA0B4]'}>{step}</span>
+                          <span className={done ? 'text-[#1B7A43] dark:text-[#4ADE80]' : 'text-[#5B6570] dark:text-[#94A3B8]'}>{step}</span>
                         </React.Fragment>
                       );
                     })}
@@ -700,7 +700,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                     <div className="mt-3 space-y-2">
                       {(threadMsgs[t.id] || []).map((m) => (
                         <div key={m.id} className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 ${m.sender === 'admin' ? 'bg-[#F5F8FC] dark:bg-[#132238]' : 'ml-auto bg-[#FFF1E6] dark:bg-[#3A2410]'}`}>
-                          <p className="text-[10.5px] font-extrabold uppercase tracking-wide text-[#8AA0B4]">{m.sender === 'admin' ? 'RailwayPrep Support' : 'You'} · {fmtDate(m.created_at)}</p>
+                          <p className="text-[10.5px] font-extrabold uppercase tracking-wide text-[#5B6570] dark:text-[#94A3B8]">{m.sender === 'admin' ? 'RailwayPrep Support' : 'You'} · {fmtDate(m.created_at)}</p>
                           <p className="mt-0.5 text-sm whitespace-pre-wrap text-[#102A43] dark:text-[#E8F1FA]">{m.body}</p>
                         </div>
                       ))}
@@ -733,7 +733,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
                       <input value={replyDraft[t.id] || ''} onChange={(e) => setReplyDraft((p) => ({ ...p, [t.id]: e.target.value }))}
                         placeholder="Reply to this ticket…" className={inputCls} />
                       <button type="button" onClick={() => sendThreadReply(t)}
-                        className="shrink-0 rounded-xl bg-[#102A43] dark:bg-[#1D4E79] text-white text-sm font-bold px-4 cursor-pointer">Reply</button>
+                        className="shrink-0 rounded-xl bg-[#102A43] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white text-sm font-bold px-4 cursor-pointer">Reply</button>
                     </div>
                   )}
                   {replyNote[t.id] && <p className="mt-2 text-[12.5px] font-semibold text-[#5B7288] dark:text-[#9FB8CF]">{replyNote[t.id]}</p>}
@@ -745,7 +745,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
       )}
 
       {/* Contact strip */}
-      <div className="mt-10 rounded-3xl border border-[#DFE9F2] dark:border-[#22344C] bg-white dark:bg-[#0F1B2D] p-4 sm:p-5 grid sm:grid-cols-2 gap-4">
+      <div className="mt-10 rounded-3xl border border-[#DFE9F2] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5 grid sm:grid-cols-2 gap-4">
         <div>
           <p className="flex items-center gap-2 font-extrabold text-sm text-[#102A43] dark:text-white"><Mail className="w-4 h-4 text-[#C24E0A] dark:text-[#FFB27A]" /> Email us</p>
           <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-1 block text-sm font-bold text-[#C24E0A] dark:text-[#FFB27A] hover:underline">{SUPPORT_EMAIL}</a>
@@ -759,7 +759,7 @@ export default function SupportHubView({ user = null, profile = null, onNavigate
           </p>
         </div>
       </div>
-      <p className="mt-4 text-center text-[12.5px] text-[#8AA0B4]">
+      <p className="mt-4 text-center text-[12.5px] text-[#5B6570] dark:text-[#94A3B8]">
         Contact &amp; grievance details:{' '}
         <button type="button" onClick={() => onNavigateRoute?.('contact-us')} className="underline font-bold cursor-pointer">Contact Us page</button>
       </p>

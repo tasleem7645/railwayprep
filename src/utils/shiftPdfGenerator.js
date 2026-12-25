@@ -244,7 +244,7 @@ export function buildPrintableShiftHtml(test, options = {}) {
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+      font-family: 'Satoshi', 'Noto Sans Devanagari', system-ui, sans-serif;
       color: #0f172a;
       background: #f1f5f9;
       font-size: 12.5px;

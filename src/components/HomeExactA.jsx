@@ -845,7 +845,7 @@ export default function HomeExactA({
                   <div className="text-[20px] sm:text-[22px] font-black tabular-nums text-[#EA580C] dark:text-[#FB923C] leading-none">
                     {liveCountdownText}
                   </div>
-                  <div className="text-[9.5px] font-extrabold tracking-wider text-[#475569] dark:text-[#94A3B8] mt-1">
+                  <div className="text-[10px] font-extrabold tracking-wider text-[#475569] dark:text-[#94A3B8] mt-1">
                     {liveCountdownCaption}
                   </div>
                 </div>
@@ -901,7 +901,7 @@ export default function HomeExactA({
                 <FileCheck2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
                 Digialm Answer Key Checker
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider bg-sky-50 text-[#0284C7] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider bg-sky-50 text-[#0369A1] border border-sky-200 dark:bg-sky-950/50 dark:text-[#38BDF8] dark:border-sky-800/60">
                 ⚡ TRENDING · INSTANT
               </span>
             </div>
@@ -1112,7 +1112,7 @@ export default function HomeExactA({
                             <span className="text-[15.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
                               {card.title}
                             </span>
-                            <span className="px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase tracking-wider bg-[#F1F5F9] text-[#475569] border border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#F1F5F9] text-[#475569] border border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B]">
                               {boardTag}
                             </span>
                           </div>
@@ -1307,7 +1307,7 @@ export default function HomeExactA({
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-extrabold border ${getUpdateStatusTone(u.status)}`}>
+                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-extrabold border ${getUpdateStatusTone(u.status)}`}>
                             {u.statusLabel}
                           </span>
                           <span className="text-[10px] font-bold text-[#64748B] dark:text-[#94A3B8]">
@@ -1456,7 +1456,7 @@ export default function HomeExactA({
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="px-1.5 py-0.5 rounded text-[9.5px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60">
                         🎯 FREE SHIFT-1
                       </span>
                       <span className="text-[11px] font-semibold text-[#5B6570] dark:text-[#94A3B8]">
@@ -1737,7 +1737,7 @@ export default function HomeExactA({
                       <span className="flex items-center gap-2 min-w-0">
                         <span className="truncate">{item.label}</span>
                         {item.badge && (
-                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[9px] font-black tracking-wide ${getLightCardBadgeClass(item.badge)}`}>
+                          <span className={`shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black tracking-wide ${getLightCardBadgeClass(item.badge)}`}>
                             {item.badge}
                           </span>
                         )}

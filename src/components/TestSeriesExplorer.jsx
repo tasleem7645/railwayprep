@@ -626,7 +626,7 @@ export default function TestSeriesExplorer({
           className="rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B2230] px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2"
         >
           <p className="flex-1 min-w-[200px] text-[12px] sm:text-[13px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
-            <span className="mr-1.5 inline-block px-1.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[9.5px] font-black uppercase tracking-wider align-middle">
+            <span className="mr-1.5 inline-block px-1.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[10px] font-black uppercase tracking-wider align-middle">
               Exam Week
             </span>
             NTPC Grad CBT-1: 23, 24, 28–31 Dec — Shift-1 free with signup; PDFs free.
@@ -1209,7 +1209,7 @@ export default function TestSeriesExplorer({
                               : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                           }`}
                         >
-                          <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[10px] ${statusFilter === 'attempted' ? 'bg-white text-[#EA580C] border-white' : 'border-[#CBD5E1] dark:border-[#475569]'}`}>
+                          <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[10px] ${statusFilter === 'attempted' ? 'bg-white text-[#C24E0A] border-white' : 'border-[#CBD5E1] dark:border-[#475569]'}`}>
                             {statusFilter === 'attempted' ? '✓' : ''}
                           </span>
                           Attempted
@@ -1588,14 +1588,14 @@ export default function TestSeriesExplorer({
           <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5 shadow-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#EA580C]">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#C24E0A] dark:text-[#FB923C]">
                   Special &amp; Admin Curated
                 </div>
                 <h2 className="text-base sm:text-lg font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
                   Special Full &amp; Sectional Mock Tests ({customTests.length})
                 </h2>
               </div>
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFF7ED] dark:bg-[#1B2230] text-[#EA580C] border border-[#FED7AA] dark:border-[#EA580C]/40">
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFF7ED] dark:bg-[#1B2230] text-[#C24E0A] dark:text-[#FB923C] border border-[#FED7AA] dark:border-[#EA580C]/40">
                 Live Curated Series
               </span>
             </div>

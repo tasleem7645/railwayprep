@@ -584,7 +584,7 @@ export default function QuickSearchModal({
                               </span>
                               <span className="block text-xs text-[#5B6B7C] truncate mt-0.5">{item.subtitle}</span>
                             </span>
-                            <ChevronRight className="w-4 h-4 text-[#8CA0B5] shrink-0" />
+                            <ChevronRight className="w-4 h-4 text-[#5B6570] dark:text-[#94A3B8] shrink-0" />
                           </button>
                           </React.Fragment>
                         );
@@ -598,7 +598,7 @@ export default function QuickSearchModal({
         </div>
 
         <div className="px-3.5 pb-3.5 pt-1 bg-[#F5F8FC] shrink-0">
-          <p className="hidden sm:flex items-center justify-center gap-3 text-[10px] text-[#8CA0B5] pb-2">
+          <p className="hidden sm:flex items-center justify-center gap-3 text-[10px] text-[#5B6570] dark:text-[#94A3B8] pb-2">
             <span>↑↓ Navigate</span>
             <span>↵ Open</span>
             <span>Esc Close</span>

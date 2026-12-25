@@ -263,7 +263,7 @@ export default function SidePanel({
         {dot && <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0" aria-hidden="true" />}
         {badge && (
           <span
-            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9.5px] leading-none font-bold tracking-tight tabular-nums whitespace-nowrap ${getDarkRailBadgeClass(badge)}`}
+            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-tight tabular-nums whitespace-nowrap ${getDarkRailBadgeClass(badge)}`}
           >
             {badge}
           </span>
@@ -629,7 +629,7 @@ export default function SidePanel({
         ) : (
           <div className="rounded-xl bg-[#21252F] border border-white/15 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between gap-1">
-              <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[9.5px] font-black tracking-wide rp-keep-white">
+              <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-black tracking-wide rp-keep-white">
                 PRO
               </span>
               <span className="text-[10.5px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>Pay ₹49 · 18M</span>

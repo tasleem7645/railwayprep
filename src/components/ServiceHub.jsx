@@ -28,7 +28,7 @@ export function ServiceHub({ title = 'All Services', subtitle, groups = [], aria
           </span>
           {t.badge ? (
             <span
-              className={`shrink-0 rounded-full text-[9px] font-black uppercase tracking-wide px-1.5 py-0.5 ${
+              className={`shrink-0 rounded-full text-[10px] font-black uppercase tracking-wide px-1.5 py-0.5 ${
                 t.urgency === 'critical'
                   ? 'bg-[#B42318] text-white animate-pulse'
                   : t.urgency === 'urgent'
