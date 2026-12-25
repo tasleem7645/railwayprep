@@ -797,11 +797,11 @@ export default function HomeExactA({
                 </div>
               </div>
 
-              <div className="rp-hero-float hidden xl:inline-flex items-center gap-1.5 absolute -top-1 -left-4 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1B2230]/95 backdrop-blur-sm border border-[#DFE3E8] dark:border-[#334155] shadow-md text-[10px] font-bold text-[#102A43] dark:text-[#F8FAFC] whitespace-nowrap">
+              <div className="rp-hero-float hidden xl:inline-flex items-center gap-1.5 absolute -top-2.5 -left-5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1B2230]/95 backdrop-blur-sm border border-[#DFE3E8] dark:border-[#334155] shadow-md text-[10px] font-bold text-[#102A43] dark:text-[#F8FAFC] whitespace-nowrap">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
                 EN / हिंदी Toggle
               </div>
-              <div className="rp-hero-float-delay hidden xl:inline-flex items-center gap-1.5 absolute -bottom-1 -right-2 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1B2230]/95 backdrop-blur-sm border border-[#F0C9A8] dark:border-[#FB923C]/45 shadow-md text-[10px] font-bold text-[#C24E0A] dark:text-[#FB923C] whitespace-nowrap tabular-nums">
+              <div className="rp-hero-float-delay hidden xl:inline-flex items-center gap-1.5 absolute -bottom-2.5 -right-2 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1B2230]/95 backdrop-blur-sm border border-[#F0C9A8] dark:border-[#FB923C]/45 shadow-md text-[10px] font-bold text-[#C24E0A] dark:text-[#FB923C] whitespace-nowrap tabular-nums">
                 <Trophy className="w-3 h-3 shrink-0" aria-hidden="true" />
                 {TEST_COUNT_LABEL} Mocks
               </div>
@@ -1011,19 +1011,19 @@ export default function HomeExactA({
           return (
             <div
               key={stat.label}
-              className="rp-card-lift bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-3.5 sm:p-4 flex items-center gap-3"
+              className="rp-card-lift bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-3.5 sm:p-4 flex flex-col items-start sm:flex-row sm:items-center gap-2 sm:gap-3"
             >
-              <span className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center shrink-0 ${stat.well}`}>
-                <StatIcon className="w-5 h-5" aria-hidden="true" />
+              <span className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center shrink-0 ${stat.well}`}>
+                <StatIcon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               </span>
-              <div className="min-w-0">
-                <div className="text-[17px] sm:text-[19px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums tracking-tight truncate">
+              <div className="min-w-0 w-full">
+                <div className="text-[17px] sm:text-[19px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums tracking-tight">
                   {stat.value}
                 </div>
-                <div className="text-[12px] font-bold text-[#334155] dark:text-[#CBD5E1] leading-snug truncate">
+                <div className="text-[11.5px] sm:text-[12px] font-bold text-[#334155] dark:text-[#CBD5E1] leading-snug">
                   {stat.label}
                 </div>
-                <div className="hidden sm:block text-[11px] text-[#5B6570] dark:text-[#94A3B8] truncate">
+                <div className="text-[10.5px] sm:text-[11px] text-[#5B6570] dark:text-[#94A3B8] leading-snug mt-0.5 sm:truncate">
                   {stat.sub}
                 </div>
               </div>
