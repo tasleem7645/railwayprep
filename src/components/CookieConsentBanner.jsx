@@ -142,12 +142,12 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
     >
       <div className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-[0_10px_30px_rgba(15,23,42,0.16)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.55)] overflow-hidden text-[#111827] dark:text-[#F8FAFC]">
         <div className="h-[3px] bg-gradient-to-r from-[#181B22] via-[#EA580C] to-[#16A34A]" />
-        <div className="p-2.5 sm:px-4 sm:py-3">
+        <div className="p-2 sm:px-4 sm:py-3">
           {!managing ? (
-            <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
               <div className="flex items-start gap-2">
-                <span className="w-7 h-7 rounded-lg bg-[#FFF3EC] dark:bg-[#2E180B] border border-[#FED7AA] dark:border-[#EA580C]/30 text-[#C24E0A] dark:text-[#FB923C] flex items-center justify-center shrink-0 mt-0.5">
-                  <Cookie className="w-4 h-4" aria-hidden="true" />
+                <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#FFF3EC] dark:bg-[#EA580C]/15 border border-[#FED7AA] dark:border-[#EA580C]/35 text-[#C24E0A] dark:text-[#FB923C] flex items-center justify-center shrink-0 mt-0.5">
+                  <Cookie className="w-3.5 h-3.5 sm:w-4 sm:h-4" aria-hidden="true" />
                 </span>
                 <p className="min-w-0 flex-1 text-[11.5px] sm:text-[12.5px] leading-snug text-[#475569] dark:text-[#CBD5E1]">
                   <strong className="text-[#111827] dark:text-[#F8FAFC] font-extrabold">Cookies &amp; Privacy:</strong>{' '}
@@ -171,7 +171,7 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
                 <button
                   type="button"
                   onClick={() => setManaging(true)}
-                  className="min-h-[36px] px-2.5 sm:px-3 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1B2230] hover:border-[#EA580C] text-[#475569] dark:text-[#CBD5E1] font-bold text-[11.5px] sm:text-xs inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
+                  className="min-h-[34px] px-2.5 sm:px-3 rounded-xl border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F8FAFC] dark:bg-[#1B2230] hover:border-[#EA580C] text-[#475569] dark:text-[#CBD5E1] font-bold text-[11.5px] sm:text-xs inline-flex items-center justify-center gap-1 cursor-pointer touch-manipulation transition-colors"
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   Manage
@@ -179,14 +179,14 @@ export default function CookieConsentBanner({ onOpenPrivacy, suppressed = false 
                 <button
                   type="button"
                   onClick={rejectAll}
-                  className="flex-1 min-h-[36px] px-3 rounded-xl bg-white dark:bg-[#1B2230] border border-[#CBD5E1] dark:border-[#334155] hover:border-[#94A3B8] text-[#111827] dark:text-[#F8FAFC] font-bold text-[12px] cursor-pointer touch-manipulation transition-colors"
+                  className="flex-1 min-h-[34px] px-3 rounded-xl bg-white dark:bg-[#1B2230] border border-[#CBD5E1] dark:border-[#334155] hover:border-[#94A3B8] text-[#111827] dark:text-[#F8FAFC] font-bold text-[12px] cursor-pointer touch-manipulation transition-colors"
                 >
                   Reject All
                 </button>
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="flex-[1.35] min-h-[36px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-extrabold text-[12px] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors shadow-xs"
+                  className="flex-[1.35] min-h-[34px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white font-extrabold text-[12px] inline-flex items-center justify-center gap-1.5 cursor-pointer touch-manipulation transition-colors shadow-xs"
                 >
                   <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   Accept All

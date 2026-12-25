@@ -418,7 +418,7 @@ export default function AdminLeaderboardRewardsPanel({
 
         {/* Inline Custom Amount Dialog */}
         {customDraft && (
-          <div className="rounded-xl border-2 border-[#EA580C] bg-[#FFF7ED] dark:bg-[#221712] p-3.5 space-y-2.5">
+          <div className="rounded-xl border-2 border-[#EA580C] bg-[#FFF7ED] dark:bg-[#1B2230] p-3.5 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-black text-[#1C2733] dark:text-[#FDBA74]">
                 Custom Wallet Prize for #{customDraft.rank} {customDraft.name}

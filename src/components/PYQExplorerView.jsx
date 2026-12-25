@@ -891,7 +891,7 @@ export default function PYQExplorerView({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Ohm's Law, Percentage, Train, Polity, 2026 ALP Shift 1..."
+                placeholder={activeBoard === 'ssc' ? 'Search topic, chapter or SSC shift...' : 'Search topic, chapter or shift...'}
                 className="w-full min-h-[44px] pl-10 pr-9 py-2 rounded-xl bg-white/10 border border-white/15 focus:border-[#EA580C] focus:bg-[#0B0E14] text-sm text-white placeholder:text-white/55 focus:outline-none transition-colors"
               />
               {searchQuery && (

@@ -155,7 +155,7 @@ export default function Navbar({
                 onClick={onOpenDashboard}
                 aria-label={`${studyStreak.activeStreak}-day study streak`}
                 title="Daily study streak"
-                className="flex items-center gap-1 h-10 px-2.5 rounded-[10px] bg-[#FFF3EA] border border-[#F0C9A8] text-[13px] font-extrabold text-[#B34A08] tabular-nums cursor-pointer touch-manipulation shrink-0"
+                className="flex items-center gap-1 h-10 px-2.5 rounded-[10px] bg-[#FFF3EA] dark:bg-[#1B2230] border border-[#F0C9A8] dark:border-[#FB923C]/45 text-[13px] font-extrabold text-[#B34A08] dark:text-[#FDBA74] tabular-nums cursor-pointer touch-manipulation shrink-0"
               >
                 <Flame className="w-4 h-4 fill-[#C24E0A] text-[#C24E0A]" aria-hidden="true" />
                 {studyStreak.activeStreak}
@@ -171,7 +171,7 @@ export default function Navbar({
                 aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                 aria-pressed={theme === 'dark'}
                 title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
-                className="hidden sm:flex min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] hover:bg-[#EEF3F8] cursor-pointer touch-manipulation shrink-0"
+                className="hidden sm:flex min-w-[40px] min-h-[44px] items-center justify-center rounded-lg text-[#102A43] dark:text-[#E2E8F0] hover:bg-[#EEF3F8] dark:hover:bg-[#1B2230] cursor-pointer touch-manipulation shrink-0"
               >
                 {theme === 'dark' ? <Sun className="w-5 h-5" aria-hidden="true" /> : <Moon className="w-5 h-5" aria-hidden="true" />}
               </button>
@@ -182,12 +182,12 @@ export default function Navbar({
               onClick={() => setSelectedLang(selectedLang === 'hi' ? 'en' : 'hi')}
               aria-label={selectedLang === 'hi' ? 'Switch study content language to English' : 'Switch study content language to Hindi'}
               title="Study Content Language (English / Hindi)"
-              className="hidden sm:flex items-center gap-1.5 h-10 px-3 rounded-[10px] bg-white border border-[#DFE7EF] text-[13px] font-bold text-[#102A43] hover:border-[#C9D6E2] cursor-pointer touch-manipulation"
+              className="hidden sm:flex items-center gap-1.5 h-10 px-3 rounded-[10px] bg-white dark:bg-[#1B2230] border border-[#DFE7EF] dark:border-[#2E3648] text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C9D6E2] dark:hover:border-[#475569] cursor-pointer touch-manipulation"
             >
-              <Languages className="w-4 h-4 text-[#5B6570]" aria-hidden="true" />
-              <span className={selectedLang === 'en' ? 'text-[#102A43]' : 'text-[#98A2AD]'}>EN</span>
-              <span aria-hidden="true" className="text-[#C9D6E2]">/</span>
-              <span className={selectedLang === 'hi' ? 'text-[#102A43]' : 'text-[#98A2AD]'}>HI</span>
+              <Languages className="w-4 h-4 text-[#5B6570] dark:text-[#94A3B8]" aria-hidden="true" />
+              <span className={selectedLang === 'en' ? 'text-[#102A43] dark:text-[#F8FAFC]' : 'text-[#98A2AD] dark:text-[#64748B]'}>EN</span>
+              <span aria-hidden="true" className="text-[#C9D6E2] dark:text-[#475569]">/</span>
+              <span className={selectedLang === 'hi' ? 'text-[#102A43] dark:text-[#F8FAFC]' : 'text-[#98A2AD] dark:text-[#64748B]'}>HI</span>
             </button>
 
             {canInstallApp && onInstallApp && !isAndroidApp() && (
@@ -196,7 +196,7 @@ export default function Navbar({
                 onClick={onInstallApp}
                 aria-label="Install RailwayPrep Web App"
                 title="Install RailwayPrep App"
-                className="flex items-center gap-1 h-10 px-2.5 sm:px-3 rounded-[10px] bg-[#EAF2F8] hover:bg-[#DCEBFA] border border-[#C7DCEC] text-[12.5px] font-bold text-[#1D6FB8] cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
+                className="flex items-center gap-1 h-10 px-2.5 sm:px-3 rounded-[10px] bg-[#EAF2F8] hover:bg-[#DCEBFA] dark:bg-[#1B2230] dark:hover:bg-[#252B3B] border border-[#C7DCEC] dark:border-[#38BDF8]/40 text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#7DD3FC] cursor-pointer touch-manipulation whitespace-nowrap shrink-0"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="hidden min-[400px]:inline">Install</span>
@@ -209,7 +209,7 @@ export default function Navbar({
                 onClick={onOpenDashboard}
                 aria-label="Open student dashboard"
                 title={user.email}
-                className="flex items-center gap-2 h-10 pl-1.5 pr-3 rounded-[10px] bg-white border border-[#DFE7EF] text-[13px] font-bold text-[#102A43] hover:border-[#C9D6E2] cursor-pointer touch-manipulation"
+                className="flex items-center gap-2 h-10 pl-1.5 pr-3 rounded-[10px] bg-white dark:bg-[#1B2230] border border-[#DFE7EF] dark:border-[#2E3648] text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC] hover:border-[#C9D6E2] dark:hover:border-[#475569] cursor-pointer touch-manipulation"
               >
                 <span className={`w-7 h-7 rounded-full font-extrabold flex items-center justify-center text-[11px] uppercase shrink-0 ${hasPassPro ? resolvePassType(profile).avatarClass : 'bg-[#102A43] text-white'}`}>
                   {(profile?.full_name || user?.email || 'U').charAt(0)}
@@ -222,7 +222,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="h-10 px-2.5 sm:px-3.5 rounded-[10px] bg-[#FFF8F4] hover:bg-[#FFF0E6] border border-[#F0C9A8] text-[13px] sm:text-[13.5px] font-bold text-[#C24E0A] cursor-pointer touch-manipulation whitespace-nowrap"
+                className="h-10 px-2.5 sm:px-3.5 rounded-[10px] bg-[#FFF8F4] hover:bg-[#FFF0E6] dark:bg-[#1B2230] dark:hover:bg-[#252B3B] border border-[#F0C9A8] dark:border-[#FB923C]/50 text-[13px] sm:text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FDBA74] cursor-pointer touch-manipulation whitespace-nowrap"
               >
                 <span className="min-[430px]:hidden">Login</span>
                 <span className="hidden min-[430px]:inline">Free Login</span>

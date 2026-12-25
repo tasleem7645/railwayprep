@@ -623,7 +623,7 @@ export default function TestSeriesExplorer({
         {!isSscExam && (
         <section
           aria-label="NTPC exam week"
-          className="rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2"
+          className="rounded-xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B2230] px-3 py-2 sm:px-4 sm:py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2"
         >
           <p className="flex-1 min-w-[200px] text-[12px] sm:text-[13px] font-semibold leading-snug text-[#102A43] dark:text-[#F8FAFC]">
             <span className="mr-1.5 inline-block px-1.5 py-0.5 rounded-full bg-[#EA580C] text-white rp-keep-white text-[9.5px] font-black uppercase tracking-wider align-middle">
@@ -743,7 +743,7 @@ export default function TestSeriesExplorer({
                           <optgroup label="My Target Exams">
                             {mobilePinnedBoardExams.map((ex) => (
                               <option key={ex.key} value={ex.key}>
-                                {ex.shortTitle.replace('RRB ', '')} ({examCounts[ex.key] || 0})
+                                {ex.shortTitle.replace('RRB ', '')}
                               </option>
                             ))}
                           </optgroup>
@@ -751,7 +751,7 @@ export default function TestSeriesExplorer({
                         <optgroup label={activeBoard === 'ssc' ? 'SSC Exams' : 'Railway Exams'}>
                           {(mobilePinnedBoardExams.length > 0 ? mobileOtherBoardExams : activeBoardExams).map((ex) => (
                             <option key={ex.key} value={ex.key}>
-                              {ex.shortTitle.replace('RRB ', '')} ({examCounts[ex.key] || 0})
+                              {ex.shortTitle.replace('RRB ', '')}
                             </option>
                           ))}
                         </optgroup>
@@ -815,7 +815,7 @@ export default function TestSeriesExplorer({
                         >
                           {yearOptions.map((yr) => (
                             <option key={yr.key} value={yr.key}>
-                              {yr.shortLabel}{yr.totalCount > 0 ? ` (${yr.totalCount})` : ''}
+                              {yr.shortLabel}
                             </option>
                           ))}
                         </select>
@@ -924,7 +924,7 @@ export default function TestSeriesExplorer({
                     type="button"
                     onClick={() => setFiltersOpen((v) => !v)}
                     aria-expanded={filtersOpen}
-                    className="min-h-[34px] px-3 rounded-lg border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] text-[11.5px] font-extrabold cursor-pointer"
+                    className="min-h-[34px] px-3 rounded-lg border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B2230] text-[#C24E0A] dark:text-[#FB923C] text-[11.5px] font-extrabold cursor-pointer"
                   >
                     {filtersOpen ? 'Hide Search ▲' : 'Search & Free Filter ▾'}
                   </button>
@@ -970,7 +970,7 @@ export default function TestSeriesExplorer({
                       <button
                         type="button"
                         onClick={() => setShowExamPrefEditor((v) => !v)}
-                        className="min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40 cursor-pointer shrink-0"
+                        className="min-h-[28px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-[#FFF7EF] dark:bg-[#1B2230] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40 cursor-pointer shrink-0"
                       >
                         {showExamPrefEditor ? 'Close' : 'Pin My Exams'}
                       </button>
@@ -978,7 +978,7 @@ export default function TestSeriesExplorer({
                   )}
 
                   {showExamPrefEditor && (
-                    <div className="rounded-lg border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF]/60 dark:bg-[#1A1512] p-2.5 space-y-2">
+                    <div className="rounded-lg border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF]/60 dark:bg-[#141822] p-2.5 space-y-2">
                       <div className="flex flex-wrap items-center gap-1.5">
                         {EXAM_BOARDS.filter((b) => b !== 'Other Exams').map((board) => (
                           <button

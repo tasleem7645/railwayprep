@@ -180,8 +180,7 @@
     html { scroll-padding-bottom: 1rem; }
   }
   html, body {
-    background-color: #ffffff;
-    color-scheme: only light;
+    background-color: var(--rp-canvas);
     /* clip (not hidden) avoids creating a scroll container, so the sticky
        header keeps working while horizontal overflow is contained. */
     overflow-x: clip;
@@ -1702,7 +1701,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="hover:bg-[#F2F4F7]"]:hover,
 :root.dark [class~="hover:bg-[#F6F8F9]"]:hover,
 :root.dark [class~="hover:bg-[#F7F8FA]"]:hover {
-  background-color: #122334;
+  background-color: #141822;
 }
 :root.dark [class~="hover:bg-[#155A94]"]:hover {
   background-color: #155A94;
@@ -2493,7 +2492,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="bg-[#EEF3F8]"], :root.dark [class~="bg-[#EEF4FB]"],
 :root.dark [class~="bg-[#F2F6FA]"], :root.dark [class~="bg-[#EEF5FC]"] { background-color: #1b2230; }
 :root.dark [class~="bg-white"], :root.dark [class~="hover:bg-white"]:hover { background-color: #141822; }
-:root.dark [class*="bg-white/"] { background-color: rgba(18, 21, 28, 0.94); }
+:root.dark [class*="bg-white/"] { background-color: rgba(20, 24, 34, 0.92); }
+/* Keep translucent glass fills inside flagship dark charcoal cards (.rp-keep-dark) */
+:root.dark .rp-keep-dark [class~="bg-white/5"] { background-color: rgba(255, 255, 255, 0.05); }
+:root.dark .rp-keep-dark [class~="bg-white/10"] { background-color: rgba(255, 255, 255, 0.10); }
+:root.dark .rp-keep-dark [class~="bg-white/15"] { background-color: rgba(255, 255, 255, 0.15); }
+:root.dark .rp-keep-dark [class~="bg-white/20"] { background-color: rgba(255, 255, 255, 0.20); }
+:root.dark .rp-keep-dark [class~="hover:bg-white/15"]:hover { background-color: rgba(255, 255, 255, 0.15); }
+:root.dark .rp-keep-dark [class~="hover:bg-white/20"]:hover { background-color: rgba(255, 255, 255, 0.20); }
+/* Harmonize legacy warm cream tints onto Cool Midnight Saffron in Dark Mode */
+:root.dark [class~="bg-[#FFF3EC]"], :root.dark [class~="bg-[#FFF7EF]"],
+:root.dark [class~="bg-[#FFF8F4]"], :root.dark [class~="bg-[#FFF3EA]"],
+:root.dark [class~="bg-[#FFF7ED]"], :root.dark [class~="hover:bg-[#FFF3EC]"]:hover,
+:root.dark [class~="hover:bg-[#FFF0E6]"]:hover { background-color: rgba(234, 88, 12, 0.14); }
+:root.dark [class~="border-[#F0C9A8]"], :root.dark [class~="border-[#F0D9C8]"],
+:root.dark [class~="border-[#F5C6A8]"], :root.dark [class~="border-[#F3C9A8]"] { border-color: rgba(234, 88, 12, 0.38); }
 :root.dark [class~="border-[#DFE3E8]"], :root.dark [class~="border-[#E1E9F1]"],
 :root.dark [class~="border-[#E3EAF2]"], :root.dark [class~="border-[#E4EAF1]"],
 :root.dark [class~="border-[#EDF2F7]"], :root.dark [class~="border-[#B9C9DA]"],
@@ -2506,76 +2519,76 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :root.dark [class~="bg-[#181B22]"] { background-color: #12151c; }
 :root.dark [class~="bg-[#21252F]"] { background-color: #1a1e29; }
 :root.dark [class~="bg-slate-50"], :root.dark [class~="bg-gray-50"], :root.dark [class~="bg-zinc-50"],
-:root.dark [class~="bg-neutral-50"], :root.dark [class~="bg-stone-50"] { background-color: #0e1c2b; }
+:root.dark [class~="bg-neutral-50"], :root.dark [class~="bg-stone-50"] { background-color: #0b0e14; }
 :root.dark [class~="bg-slate-100"], :root.dark [class~="bg-gray-100"], :root.dark [class~="bg-zinc-100"],
 :root.dark [class~="hover:bg-slate-50"]:hover, :root.dark [class~="hover:bg-slate-100"]:hover,
-:root.dark [class~="hover:bg-gray-50"]:hover, :root.dark [class~="hover:bg-gray-100"]:hover { background-color: #1a2e42; }
-:root.dark [class~="bg-slate-200"], :root.dark [class~="bg-gray-200"] { background-color: #243a50; }
-/* Legacy dark-utility surfaces (light remap turned them white) go back dark */
-:root.dark [class*="bg-slate-7"], :root.dark [class*="bg-slate-8"], :root.dark [class*="bg-slate-9"] { background-color: #122334; }
+:root.dark [class~="hover:bg-gray-50"]:hover, :root.dark [class~="hover:bg-gray-100"]:hover { background-color: #1b2230; }
+:root.dark [class~="bg-slate-200"], :root.dark [class~="bg-gray-200"] { background-color: #252b3b; }
+/* Legacy dark-utility surfaces (light remap turned them white) go back to Cool Midnight Navy */
+:root.dark [class*="bg-slate-7"], :root.dark [class*="bg-slate-8"], :root.dark [class*="bg-slate-9"] { background-color: #141822; }
 :root.dark .fixed.inset-0[class*="bg-slate-9"], :root.dark .fixed.inset-0[class*="bg-black"],
-:root.dark .fixed.inset-0[class*="bg-[#0"] { background-color: rgba(2, 8, 16, 0.68) !important; }
+:root.dark .fixed.inset-0[class*="bg-[#0"] { background-color: rgba(2, 6, 12, 0.72) !important; }
 
 /* Soft tinted callout/badge backgrounds */
 :root.dark [class~="bg-emerald-50"], :root.dark [class~="bg-green-50"], :root.dark [class~="bg-teal-50"],
-:root.dark [class~="bg-emerald-100"], :root.dark [class~="bg-green-100"] { background-color: #0f2e1f; }
+:root.dark [class~="bg-emerald-100"], :root.dark [class~="bg-green-100"] { background-color: rgba(22, 163, 74, 0.16); }
 :root.dark [class~="bg-amber-50"], :root.dark [class~="bg-yellow-50"], :root.dark [class~="bg-orange-50"],
-:root.dark [class~="bg-amber-100"], :root.dark [class~="bg-orange-100"] { background-color: #33240f; }
+:root.dark [class~="bg-amber-100"], :root.dark [class~="bg-orange-100"] { background-color: rgba(234, 88, 12, 0.16); }
 :root.dark [class~="bg-rose-50"], :root.dark [class~="bg-red-50"], :root.dark [class~="bg-pink-50"],
-:root.dark [class~="bg-rose-100"], :root.dark [class~="bg-red-100"] { background-color: #33161d; }
+:root.dark [class~="bg-rose-100"], :root.dark [class~="bg-red-100"] { background-color: rgba(239, 68, 68, 0.16); }
 :root.dark [class~="bg-blue-50"], :root.dark [class~="bg-sky-50"], :root.dark [class~="bg-indigo-50"],
 :root.dark [class~="bg-violet-50"], :root.dark [class~="bg-purple-50"], :root.dark [class~="bg-cyan-50"],
-:root.dark [class~="bg-blue-100"], :root.dark [class~="bg-sky-100"], :root.dark [class~="bg-indigo-100"] { background-color: #16283f; }
+:root.dark [class~="bg-blue-100"], :root.dark [class~="bg-sky-100"], :root.dark [class~="bg-indigo-100"] { background-color: rgba(56, 189, 248, 0.14); }
 
 /* Text */
 :root.dark [class~="text-slate-950"], :root.dark [class~="text-slate-900"], :root.dark [class~="text-slate-800"],
 :root.dark [class~="text-slate-700"], :root.dark [class~="text-gray-900"], :root.dark [class~="text-gray-800"],
-:root.dark [class~="text-black"] { color: #e8f0f8; }
+:root.dark [class~="text-black"] { color: #f8fafc; }
 :root.dark [class~="text-slate-600"], :root.dark [class~="text-slate-500"], :root.dark [class~="text-slate-400"],
-:root.dark [class~="text-gray-600"], :root.dark [class~="text-gray-500"] { color: #a9bcd0; }
-:root.dark [class~="text-slate-300"], :root.dark [class~="text-slate-200"], :root.dark [class~="text-slate-100"] { color: #d7e3ee; }
+:root.dark [class~="text-gray-600"], :root.dark [class~="text-gray-500"] { color: #94a3b8; }
+:root.dark [class~="text-slate-300"], :root.dark [class~="text-slate-200"], :root.dark [class~="text-slate-100"] { color: #e2e8f0; }
 :root.dark [class~="text-emerald-600"], :root.dark [class~="text-emerald-700"], :root.dark [class~="text-emerald-800"],
 :root.dark [class~="text-green-600"], :root.dark [class~="text-green-700"], :root.dark [class~="text-teal-600"],
-:root.dark [class~="text-teal-700"] { color: #5bd68a; }
+:root.dark [class~="text-teal-700"] { color: #4ade80; }
 :root.dark [class~="text-red-500"], :root.dark [class~="text-red-600"], :root.dark [class~="text-red-700"],
 :root.dark [class~="text-rose-500"], :root.dark [class~="text-rose-600"], :root.dark [class~="text-rose-700"] { color: #f87171; }
 :root.dark [class~="text-amber-600"], :root.dark [class~="text-amber-700"], :root.dark [class~="text-yellow-600"],
-:root.dark [class~="text-orange-600"], :root.dark [class~="text-orange-700"] { color: #f5a65b; }
+:root.dark [class~="text-orange-600"], :root.dark [class~="text-orange-700"] { color: #fb923c; }
 :root.dark [class~="text-blue-600"], :root.dark [class~="text-blue-700"], :root.dark [class~="text-sky-600"],
-:root.dark [class~="text-sky-700"], :root.dark [class~="text-indigo-600"], :root.dark [class~="text-violet-600"] { color: #7db8ec; }
+:root.dark [class~="text-sky-700"], :root.dark [class~="text-indigo-600"], :root.dark [class~="text-violet-600"] { color: #7dd3fc; }
 
 /* Borders / dividers / rings */
 :root.dark [class*="border-slate-"], :root.dark [class*="border-gray-"],
-:root.dark [class~="border-white"] { border-color: #263a4f; }
+:root.dark [class~="border-white"] { border-color: #252b3b; }
 :root.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
-:root.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]) { border-color: #263a4f; }
-:root.dark [class*="ring-slate-"], :root.dark [class*="ring-gray-"] { --tw-ring-color: #263a4f; }
+:root.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]) { border-color: #252b3b; }
+:root.dark [class*="ring-slate-"], :root.dark [class*="ring-gray-"] { --tw-ring-color: #252b3b; }
 
-/* Gradients: light gradient surfaces become dark cards; navy banners stay */
-:root.dark [class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber) {
-  background-image: none; background-color: #122334;
+/* Gradients: light gradient surfaces become Cool Midnight cards; flagship dark banners stay intact */
+:root.dark [class*="bg-gradient-to-"]:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber):not(.rp-keep-dark) {
+  background-image: none; background-color: #141822;
 }
-:root.dark [class*="bg-gradient-to-"].text-white:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber) {
-  background-color: #0a2340; color: #ffffff;
+:root.dark [class*="bg-gradient-to-"].text-white:not(.bg-clip-text):not(.rp-cta-primary):not(.rp-cta-amber):not(.rp-keep-dark) {
+  background-color: #181b22; color: #ffffff;
 }
 
 /* Forms */
 :root.dark input, :root.dark select, :root.dark textarea {
-  background-color: #0e1c2b; color: #e8f0f8; border-color: #2c4258;
+  background-color: #0b0e14; color: #f8fafc; border-color: #2e3648;
 }
-:root.dark input::placeholder, :root.dark textarea::placeholder { color: #7d93a9; }
-:root.dark select option { background-color: #122334; color: #e8f0f8; }
+:root.dark input::placeholder, :root.dark textarea::placeholder { color: #94a3b8; }
+:root.dark select option { background-color: #141822; color: #f8fafc; }
 
 /* Shared scopes */
-:root.dark .rp-tool-a { color: #e8f0f8; }
-:root.dark .rp-tool-a h2, :root.dark .rp-tool-a h3, :root.dark .rp-tool-a h4 { color: #e8f0f8; }
-:root.dark .rp-reader { color: #dbe7f2; }
-:root.dark .rp-reader h1, :root.dark .rp-reader h2, :root.dark .rp-reader h3, :root.dark .rp-reader h4 { color: #e8f0f8; }
+:root.dark .rp-tool-a { color: #f8fafc; }
+:root.dark .rp-tool-a h2, :root.dark .rp-tool-a h3, :root.dark .rp-tool-a h4 { color: #f8fafc; }
+:root.dark .rp-reader { color: #e2e8f0; }
+:root.dark .rp-reader h1, :root.dark .rp-reader h2, :root.dark .rp-reader h3, :root.dark .rp-reader h4 { color: #f8fafc; }
 :root.dark .rp-shimmer { background-color: rgba(255, 255, 255, 0.08); }
 :root.dark .rp-footer-wordmark { color: rgba(217, 226, 236, 0.10); }
 :root.dark .katex { color: inherit; }
-:root.dark table th { background-color: #16283f; color: #e8f0f8; }
-:root.dark table td, :root.dark table th { border-color: #263a4f; }
+:root.dark table th { background-color: #1b2230; color: #f8fafc; }
+:root.dark table td, :root.dark table th { border-color: #252b3b; }
 :root.dark .shadow-2xl, :root.dark .shadow-xl, :root.dark .shadow-lg, :root.dark .shadow-md, :root.dark .shadow-sm, :root.dark .shadow {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
 }
@@ -2614,45 +2627,45 @@ html.rp-android-app {
    dark layer only; light Option A is untouched.
    ============================================================================ */
 :root.dark {
-  --rp-text-muted: #b9cbdd;
-  --rp-border: #35506b;
-  --rp-link: #8ac2f2;
-  --rp-green: #6fe3a1;
+  --rp-text-muted: #94a3b8;
+  --rp-border: #252b3b;
+  --rp-link: #38bdf8;
+  --rp-green: #4ade80;
 }
-/* Muted/secondary text everywhere reads clearly on dark cards */
+/* Muted/secondary text everywhere reads clearly on Cool Midnight cards */
 :root.dark [class~="text-slate-600"], :root.dark [class~="text-slate-500"],
 :root.dark [class~="text-slate-400"], :root.dark [class~="text-gray-600"],
-:root.dark [class~="text-gray-500"], :root.dark [class~="text-gray-400"] { color: #b9cbdd; }
-:root.dark .rp-tool-note { color: #b9cbdd; }
+:root.dark [class~="text-gray-500"], :root.dark [class~="text-gray-400"] { color: #94a3b8; }
+:root.dark .rp-tool-note { color: #cbd5e1; }
 /* Pass-type badge tints (side panel, leaderboard, pricing): dark tint
    background with bright text instead of light tint gone muddy */
 :root.dark [class~="bg-[#FFF3C4]"] { background-color: #3a2c07; }
 :root.dark [class~="text-[#7C4A03]"] { color: #ffd97a; }
-:root.dark [class~="bg-[#E2E8F0]"] { background-color: #2b3d55; }
-:root.dark [class~="text-[#334155]"] { color: #e8f0f8; }
-:root.dark [class~="bg-[#D1FAE5]"] { background-color: #0f2e1f; }
-:root.dark [class~="text-[#065F46]"] { color: #6fe3a1; }
-:root.dark [class~="bg-[#DBEAFE]"] { background-color: #16283f; }
+:root.dark [class~="bg-[#E2E8F0]"] { background-color: #1b2230; }
+:root.dark [class~="text-[#334155]"] { color: #e2e8f0; }
+:root.dark [class~="bg-[#D1FAE5]"] { background-color: rgba(22, 163, 74, 0.18); }
+:root.dark [class~="text-[#065F46]"] { color: #4ade80; }
+:root.dark [class~="bg-[#DBEAFE]"] { background-color: rgba(56, 189, 248, 0.16); }
 :root.dark [class~="text-[#1E40AF]"] { color: #93c5fd; }
 :root.dark [class~="bg-[#FCE7F3]"] { background-color: #33162a; }
 :root.dark [class~="text-[#9D174D]"] { color: #f9a8d4; }
 :root.dark [class~="bg-[#F3E8FF]"] { background-color: #27173f; }
 :root.dark [class~="text-[#581C87]"] { color: #d8b4fe; }
-:root.dark [class~="bg-[#E5E7EB]"] { background-color: #26374c; }
-:root.dark [class~="text-[#374151]"] { color: #d7e3ee; }
+:root.dark [class~="bg-[#E5E7EB]"] { background-color: #252b3b; }
+:root.dark [class~="text-[#374151]"] { color: #e2e8f0; }
 /* Shared badges/tags */
-:root.dark .rp-free-badge { background-color: #0f2e1f; color: #6fe3a1; }
-:root.dark .rp-sample-tag { background-color: #1a2e42; color: #c9d8e8; }
-/* Borders, dividers, rings: visible hairlines on dark cards */
+:root.dark .rp-free-badge { background-color: rgba(22, 163, 74, 0.18); color: #4ade80; }
+:root.dark .rp-sample-tag { background-color: #1b2230; color: #cbd5e1; }
+/* Borders, dividers, rings: crisp Cool Midnight hairlines on dark cards */
 :root.dark [class*="border-slate-"], :root.dark [class*="border-gray-"],
-:root.dark [class~="border-white"] { border-color: #35506b; }
+:root.dark [class~="border-white"] { border-color: #252b3b; }
 :root.dark [class*="divide-slate-"] > :not([hidden]) ~ :not([hidden]),
-:root.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]) { border-color: #35506b; }
-:root.dark [class*="ring-slate-"], :root.dark [class*="ring-gray-"] { --tw-ring-color: #35506b; }
-:root.dark table td, :root.dark table th { border-color: #35506b; }
+:root.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]) { border-color: #252b3b; }
+:root.dark [class*="ring-slate-"], :root.dark [class*="ring-gray-"] { --tw-ring-color: #252b3b; }
+:root.dark table td, :root.dark table th { border-color: #252b3b; }
 /* Forms: readable placeholder, clearer field borders */
-:root.dark input, :root.dark select, :root.dark textarea { border-color: #3d5a78; }
-:root.dark input::placeholder, :root.dark textarea::placeholder { color: #9db4ca; opacity: 1; }
+:root.dark input, :root.dark select, :root.dark textarea { border-color: #2e3648; }
+:root.dark input::placeholder, :root.dark textarea::placeholder { color: #94a3b8; opacity: 1; }
 /* Disabled controls stay legible instead of fading into the card */
 :root.dark button:disabled, :root.dark [aria-disabled="true"] { opacity: 0.75; }
 /* Header icons/avatar on dark chrome */
@@ -2690,6 +2703,11 @@ html.rp-android-app {
     bottom: calc(var(--rp-bottomnav-h) + 12px) !important;
     transform: translateY(calc(-1 * (var(--rp-cookie-h) + var(--rp-pwa-h))));
     transition: transform 250ms ease, box-shadow 150ms ease;
+  }
+  /* Keep first-visit mobile hero/selectors uncluttered while cookie bar is shown; Help stays in Menu drawer */
+  html.rp-cookie-visible .rp-help-fab {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 .rp-notice-live-dot {

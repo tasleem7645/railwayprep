@@ -144,7 +144,7 @@ export default function AdminReturningUsersView({ cardCls, btnCls, ghostCls, set
         </div>
 
         {!exact && (
-          <div className="rounded-xl border border-[#FED7AA] dark:border-[#EA580C]/40 bg-[#FFF7ED] dark:bg-[#2E180B] p-3 text-[13px] text-[#9A3412] dark:text-[#FDBA74] flex gap-2">
+          <div className="rounded-xl border border-[#FED7AA] dark:border-[#EA580C]/40 bg-[#FFF7ED] dark:bg-[#EA580C]/15 p-3 text-[13px] text-[#9A3412] dark:text-[#FDBA74] flex gap-2">
             <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <p>
               <strong>Guest history is not collecting yet.</strong> The anonymous visitor ID is

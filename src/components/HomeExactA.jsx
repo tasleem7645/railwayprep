@@ -695,7 +695,7 @@ export default function HomeExactA({
       {cmsHome.announcement ? (
         <div
           role="status"
-          className="rounded-xl bg-[#FFF7EF] dark:bg-[#221712] border border-[#F0C9A8] dark:border-[#EA580C]/40 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]"
+          className="rounded-xl bg-[#FFF7EF] dark:bg-[#1B2230] border border-[#F0C9A8] dark:border-[#EA580C]/45 px-4 py-2.5 flex items-center gap-2.5 text-xs sm:text-[13px] font-bold text-[#102A43] dark:text-[#F8FAFC]"
         >
           <span className="px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[10px] font-black uppercase tracking-wider shrink-0">
             Notice
@@ -716,7 +716,7 @@ export default function HomeExactA({
                   2025–26 RRB &amp; SSC CBT READY
                 </span>
                 {personalizedExamCards.length > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
                     <Target className="w-3 h-3 shrink-0" aria-hidden="true" />
                     {personalizedExamCards.length} Exam{personalizedExamCards.length > 1 ? 's' : ''} Active
                   </span>
@@ -941,7 +941,7 @@ export default function HomeExactA({
                 : 'Choose Your Target Exams'}
             </h2>
             {personalizedExamCards.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
                 Custom
               </span>
             )}

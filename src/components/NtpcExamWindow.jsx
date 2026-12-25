@@ -251,7 +251,7 @@ export function NtpcQuickAnswerBox({ lang = 'en', onNavigate = null }) {
   return (
     <section
       aria-label={hi ? 'NTPC परीक्षा अपडेट' : 'NTPC exam update'}
-      className="mt-6 rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] p-4 sm:p-6"
+      className="mt-6 rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B2230] p-4 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-[17px] sm:text-[19px] font-extrabold tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
@@ -316,7 +316,7 @@ export function NtpcHomeStrip({ onNavigate = null }) {
   return (
     <section
       aria-label="NTPC Graduate CBT-1 exam update"
-      className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1D1712] px-4 py-3 sm:px-5 lg:pl-14"
+      className="rounded-2xl border border-[#F0C9A8] dark:border-[#EA580C]/40 bg-[#FFF7EF] dark:bg-[#1B2230] px-4 py-3 sm:px-5 lg:pl-14"
     >
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">

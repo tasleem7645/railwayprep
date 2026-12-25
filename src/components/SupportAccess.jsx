@@ -62,7 +62,7 @@ const CATEGORIES = [
   { id: 'other', label: 'Other' },
 ];
 
-const inputCls = 'w-full rounded-xl border border-[#D7E3EE] bg-white px-3.5 py-2.5 text-sm text-[#102A43] outline-none focus:ring-2 focus:ring-[#BFE3E8] placeholder:text-[#8AA0B4]';
+const inputCls = 'w-full rounded-xl border border-[#D7E3EE] dark:border-[#2E3648] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#102A43] dark:text-[#F8FAFC] outline-none focus:ring-2 focus:ring-[#BFE3E8] dark:focus:ring-[#38BDF8]/30 placeholder:text-[#8AA0B4] dark:placeholder:text-[#94A3B8]';
 
 function useScreenshot(user) {
   const [shot, setShot] = useState(null);
@@ -263,8 +263,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
         onClick={() => setOpen(true)}
         aria-label="Help and support"
         title="Help & Support"
-        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center justify-center md:gap-2 rounded-full text-white rp-keep-white text-sm md:text-base font-extrabold w-11 h-11 md:w-auto md:h-auto md:pl-4 md:pr-5 md:py-3 md:min-h-[50px] shadow-[0_10px_24px_rgba(11,42,74,0.42)] ring-2 ring-white/65 cursor-pointer bottom-[calc(var(--rp-ai-bottom)+60px)] md:bottom-[86px] transition-all"
-        style={{ background: NAVY }}
+        className="rp-help-fab fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center justify-center md:gap-2 rounded-full text-white rp-keep-white bg-[#0B2A4A] dark:bg-[#1D6FB8] text-sm md:text-base font-extrabold w-10 h-10 md:w-auto md:h-auto md:pl-4 md:pr-5 md:py-3 md:min-h-[50px] shadow-[0_10px_24px_rgba(11,42,74,0.42)] ring-2 ring-white/65 cursor-pointer bottom-[calc(var(--rp-ai-bottom)+56px)] md:bottom-[86px] transition-all"
       >
         <CircleHelp className="w-5 h-5 md:w-5 md:h-5 shrink-0" aria-hidden="true" />
         <span className="hidden md:inline">Help</span>
@@ -274,75 +273,75 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
         <div className="fixed inset-0 z-[80] print:hidden" role="dialog" aria-modal="true" aria-label="Help and support">
           <button type="button" aria-label="Close help" onClick={close} className="absolute inset-0 bg-[#0B2A4A]/35 cursor-pointer" />
           <div ref={sheetRef}
-            className={`absolute inset-x-0 bottom-0 sm:inset-x-auto sm:w-[min(560px,94vw)] max-h-[88dvh] sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl ${sheetPos ? '' : 'sm:right-5 sm:bottom-5'}`}
+            className={`absolute inset-x-0 bottom-0 sm:inset-x-auto sm:w-[min(560px,94vw)] max-h-[88dvh] sm:max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#141822] dark:border dark:border-[#252B3B] shadow-2xl ${sheetPos ? '' : 'sm:right-5 sm:bottom-5'}`}
             style={sheetPos ? { left: sheetPos.x, top: sheetPos.y } : undefined}>
             <div
               onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}
               title="Drag to move"
-              className="sticky top-0 bg-white px-5 pt-4 pb-3 border-b border-[#E4EDF5] z-10 sm:cursor-move sm:select-none sm:touch-none">
-              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#D7E3EE] sm:hidden" />
+              className="sticky top-0 bg-white dark:bg-[#141822] px-5 pt-4 pb-3 border-b border-[#E4EDF5] dark:border-[#252B3B] z-10 sm:cursor-move sm:select-none sm:touch-none">
+              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#D7E3EE] dark:bg-[#2E3648] sm:hidden" />
               <div className="flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 text-lg font-extrabold" style={{ color: NAVY }}>
+                <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#0B2A4A] dark:text-[#F8FAFC]">
                   {view !== 'faq' && view !== 'sent' ? (
                     <button type="button" onClick={() => setView('faq')} aria-label="Back to help" className="cursor-pointer"><ArrowLeft className="w-5 h-5" /></button>
-                  ) : <LifeBuoy className="w-5 h-5" style={{ color: TEAL }} />}
+                  ) : <LifeBuoy className="w-5 h-5 text-[#0E7C86] dark:text-[#38BDF8]" />}
                   {view === 'ticket' ? 'Talk to Support' : view === 'feedback' ? 'Give Feedback' : 'How can we help?'}
                 </h2>
-                <button type="button" onClick={close} aria-label="Close" className="p-1.5 rounded-full hover:bg-[#F0F5FA] cursor-pointer"><X className="w-5 h-5 text-[#33506E]" /></button>
+                <button type="button" onClick={close} aria-label="Close" className="p-1.5 rounded-full hover:bg-[#F0F5FA] dark:hover:bg-[#1B2230] cursor-pointer"><X className="w-5 h-5 text-[#33506E] dark:text-[#CBD5E1]" /></button>
               </div>
-              <p className="mt-1 text-[12.5px] font-semibold text-[#5B7288]">Page: {ctx.label} · We reply within 24–48 hours</p>
+              <p className="mt-1 text-[12.5px] font-semibold text-[#5B7288] dark:text-[#94A3B8]">Page: {ctx.label} · We reply within 24–48 hours</p>
             </div>
 
             <div className="px-5 py-4">
               {view === 'sent' && (
                 <div className="text-center py-4">
-                  <CheckCircle2 className="w-11 h-11 mx-auto" style={{ color: TEAL }} />
-                  <h3 className="mt-3 text-lg font-extrabold" style={{ color: NAVY }}>
+                  <CheckCircle2 className="w-11 h-11 mx-auto text-[#0E7C86] dark:text-[#4ADE80]" />
+                  <h3 className="mt-3 text-lg font-extrabold text-[#0B2A4A] dark:text-[#F8FAFC]">
                     {created ? `Ticket ${ticketLabel(created)} created` : 'Thank you for your feedback'}
                   </h3>
-                  <p className="mt-2 text-sm text-[#33506E]">
+                  <p className="mt-2 text-sm text-[#33506E] dark:text-[#CBD5E1]">
                     {created ? 'Our team will reply within 24–48 hours. You will get an email when we respond.' : 'Your feedback has reached the team.'}
                   </p>
                   <div className="mt-5 flex justify-center gap-2.5">
                     {user && created && (
                       <button type="button" onClick={() => { close(); onNavigateRoute?.('support'); }}
-                        className="rounded-xl text-white rp-keep-white text-sm font-extrabold px-4 py-2.5 cursor-pointer" style={{ background: NAVY }}>View my tickets</button>
+                        className="rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold px-4 py-2.5 cursor-pointer">View my tickets</button>
                     )}
-                    <button type="button" onClick={close} className="rounded-xl border border-[#D7E3EE] text-sm font-extrabold px-4 py-2.5 cursor-pointer" style={{ color: NAVY }}>Done</button>
+                    <button type="button" onClick={close} className="rounded-xl border border-[#D7E3EE] dark:border-[#2E3648] text-sm font-extrabold px-4 py-2.5 cursor-pointer text-[#0B2A4A] dark:text-[#F8FAFC]">Done</button>
                   </div>
                 </div>
               )}
 
               {view === 'faq' && (
                 <>
-                  <label className="flex items-center gap-2 rounded-xl border border-[#D7E3EE] px-3.5 py-2.5">
-                    <Search className="w-4 h-4 text-[#8AA0B4]" />
+                  <label className="flex items-center gap-2 rounded-xl border border-[#D7E3EE] dark:border-[#2E3648] bg-white dark:bg-[#0B0E14] px-3.5 py-2.5">
+                    <Search className="w-4 h-4 text-[#8AA0B4] dark:text-[#94A3B8]" />
                     <input value={query} onChange={(e) => { setQuery(e.target.value); setOpenFaq(0); }}
-                      placeholder="Search help…" className="w-full text-sm outline-none placeholder:text-[#8AA0B4] text-[#102A43]" />
+                      placeholder="Search help…" className="w-full text-sm outline-none bg-transparent placeholder:text-[#8AA0B4] dark:placeholder:text-[#94A3B8] text-[#102A43] dark:text-[#F8FAFC]" />
                   </label>
-                  <p className="mt-4 text-[11px] font-extrabold uppercase tracking-wide text-[#8AA0B4]">
+                  <p className="mt-4 text-[11px] font-extrabold uppercase tracking-wide text-[#8AA0B4] dark:text-[#94A3B8]">
                     {query ? 'Search results' : 'Suggested for this page'}
                   </p>
-                  <div className="mt-2 divide-y divide-[#EDF2F7] rounded-2xl border border-[#E4EDF5] overflow-hidden">
-                    {faqs.length === 0 && <p className="px-4 py-4 text-sm text-[#5B7288]">No answer found. Talk to Support below — we will help you directly.</p>}
+                  <div className="mt-2 divide-y divide-[#EDF2F7] dark:divide-[#252B3B] rounded-2xl border border-[#E4EDF5] dark:border-[#252B3B] overflow-hidden">
+                    {faqs.length === 0 && <p className="px-4 py-4 text-sm text-[#5B7288] dark:text-[#94A3B8]">No answer found. Talk to Support below — we will help you directly.</p>}
                     {faqs.map(([q, a], i) => (
                       <div key={q}>
                         <button type="button" onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                           className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer">
-                          <span className="text-sm font-bold text-[#102A43]">{q}</span>
-                          <ChevronDown className={`w-4 h-4 shrink-0 text-[#8AA0B4] transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
+                          <span className="text-sm font-bold text-[#102A43] dark:text-[#F8FAFC]">{q}</span>
+                          <ChevronDown className={`w-4 h-4 shrink-0 text-[#8AA0B4] dark:text-[#94A3B8] transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
                         </button>
                         {openFaq === i && (
                           <div className="px-4 pb-4">
-                            <p className="text-sm leading-relaxed text-[#3D5A74]">{a}</p>
+                            <p className="text-sm leading-relaxed text-[#3D5A74] dark:text-[#CBD5E1]">{a}</p>
                             {votes[q] === undefined ? (
-                              <div className="mt-3 flex items-center gap-2 text-[12.5px] font-bold text-[#5B7288]">
+                              <div className="mt-3 flex items-center gap-2 text-[12.5px] font-bold text-[#5B7288] dark:text-[#94A3B8]">
                                 Was this helpful?
-                                <button type="button" onClick={() => vote(q, true)} className="rounded-full border border-[#BFE3E8] px-3 py-1 cursor-pointer" style={{ color: TEAL }}>Yes</button>
-                                <button type="button" onClick={() => vote(q, false)} className="rounded-full border border-[#D7E3EE] px-3 py-1 cursor-pointer text-[#33506E]">No</button>
+                                <button type="button" onClick={() => vote(q, true)} className="rounded-full border border-[#BFE3E8] dark:border-[#38BDF8]/40 px-3 py-1 cursor-pointer text-[#0E7C86] dark:text-[#38BDF8]">Yes</button>
+                                <button type="button" onClick={() => vote(q, false)} className="rounded-full border border-[#D7E3EE] dark:border-[#2E3648] px-3 py-1 cursor-pointer text-[#33506E] dark:text-[#CBD5E1]">No</button>
                               </div>
                             ) : (
-                              <p className="mt-3 text-[12.5px] font-bold" style={{ color: TEAL }}>
+                              <p className="mt-3 text-[12.5px] font-bold text-[#0E7C86] dark:text-[#4ADE80]">
                                 {votes[q] ? 'Thanks for confirming.' : 'Sorry — send us a ticket below and we will sort it out.'}
                               </p>
                             )}
@@ -352,14 +351,14 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                     ))}
                   </div>
                   <button type="button" onClick={() => setView('ticket')}
-                    className="mt-4 w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 cursor-pointer" style={{ background: NAVY }}>
+                    className="mt-4 w-full rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold py-3 cursor-pointer">
                     Still need help? Talk to Support
                   </button>
                   <div className="mt-3 grid grid-cols-2 gap-2.5">
                     <button type="button" onClick={() => setView('feedback')}
-                      className="rounded-xl border border-[#D7E3EE] text-sm font-extrabold py-2.5 cursor-pointer" style={{ color: NAVY }}>Give Feedback</button>
+                      className="rounded-xl border border-[#D7E3EE] dark:border-[#2E3648] bg-white dark:bg-[#1B2230] text-sm font-extrabold py-2.5 cursor-pointer text-[#0B2A4A] dark:text-[#F8FAFC]">Give Feedback</button>
                     <button type="button" onClick={() => { close(); onNavigateRoute?.('support'); }}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D7E3EE] text-sm font-extrabold py-2.5 cursor-pointer" style={{ color: NAVY }}>
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D7E3EE] dark:border-[#2E3648] bg-white dark:bg-[#1B2230] text-sm font-extrabold py-2.5 cursor-pointer text-[#0B2A4A] dark:text-[#F8FAFC]">
                       <Ticket className="w-4 h-4" /> My Tickets
                     </button>
                   </div>
@@ -392,7 +391,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                   <p className="text-[11.5px] text-[#8AA0B4]">Never attach a card photo, UPI PIN or OTP.</p>
                   {state === 'error' && <p className="text-sm font-semibold text-[#B3261E]">Ticket could not be sent. Please try again, or email support@railwayprep.com.</p>}
                   <button type="submit" disabled={state === 'sending'}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-60 cursor-pointer" style={{ background: NAVY }}>
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-60 cursor-pointer">
                     <Send className="w-4 h-4" /> {state === 'sending' ? 'Sending…' : 'Send to Support'}
                   </button>
                 </form>
@@ -412,7 +411,7 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
                     placeholder="Your suggestion (optional) — what should we improve?" className={inputCls} />
                   {state === 'error' && <p className="text-sm font-semibold text-[#B3261E]">Feedback could not be sent. Please log in and try again.</p>}
                   <button type="submit" disabled={!fbRating || state === 'sending'}
-                    className="w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer" style={{ background: NAVY }}>
+                    className="w-full rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer">
                     {state === 'sending' ? 'Sending…' : 'Send feedback'}
                   </button>
                 </form>
@@ -433,14 +432,14 @@ export function CheckoutHelpCard({ onNavigateRoute, onClose, isPage = false }) {
     onNavigateRoute?.('support', '?cat=payment');
   };
   return (
-    <div className="mt-3 rounded-2xl border border-[#BFE3E8] bg-[#EFF8F9] dark:bg-[#0A2429] dark:border-[#155E66] p-4 text-left">
-      <p className="flex items-center gap-2 text-sm font-extrabold" style={{ color: NAVY }}>
-        <LifeBuoy className="w-4 h-4" style={{ color: TEAL }} /> Payment problem? We are here
+    <div className="mt-3 rounded-2xl border border-[#BFE3E8] bg-[#EFF8F9] dark:bg-[#141822] dark:border-[#38BDF8]/30 p-4 text-left">
+      <p className="flex items-center gap-2 text-sm font-extrabold text-[#0B2A4A] dark:text-[#F8FAFC]">
+        <LifeBuoy className="w-4 h-4 text-[#0E7C86] dark:text-[#38BDF8]" /> Payment problem? We are here
       </p>
       <div className="mt-2.5 flex flex-wrap gap-1.5">
         {['Payment deducted?', 'Refund policy', 'Check payment status'].map((label, i) => (
           <button key={label} type="button" onClick={() => setOpenIdx(openIdx === i ? -1 : i)}
-            className="rounded-full bg-white dark:bg-[#0F1B2D] border border-[#BFE3E8] dark:border-[#155E66] px-3 py-1.5 text-[12px] font-bold cursor-pointer" style={{ color: TEAL }}>
+            className="rounded-full bg-white dark:bg-[#1B2230] border border-[#BFE3E8] dark:border-[#38BDF8]/30 px-3 py-1.5 text-[12px] font-bold cursor-pointer text-[#0E7C86] dark:text-[#7DD3FC]">
             {label}
           </button>
         ))}
@@ -453,7 +452,7 @@ export function CheckoutHelpCard({ onNavigateRoute, onClose, isPage = false }) {
         </p>
       )}
       <button type="button" onClick={go}
-        className="mt-3 w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-2.5 cursor-pointer" style={{ background: NAVY }}>
+        className="mt-3 w-full rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold py-2.5 cursor-pointer">
         Talk to Support
       </button>
       <p className="mt-2 text-center text-[11.5px] font-semibold text-[#5B7288] dark:text-[#9FB8CF]">
@@ -488,17 +487,17 @@ export function ResultFeedbackCard({ user = null, testTitle = '' }) {
 
   if (state === 'sent') {
     return (
-      <div className="rounded-2xl border border-[#BFE3E8] bg-[#EFF8F9] px-4 py-4 text-center">
-        <CheckCircle2 className="w-7 h-7 mx-auto" style={{ color: TEAL }} />
-        <p className="mt-2 text-sm font-extrabold" style={{ color: NAVY }}>Thank you for your feedback</p>
-        <p className="mt-1 text-[12.5px] text-[#5B7288]">Our team will check it. Wrong-answer reports are verified first.</p>
+      <div className="rounded-2xl border border-[#BFE3E8] dark:border-[#252B3B] bg-[#EFF8F9] dark:bg-[#141822] px-4 py-4 text-center">
+        <CheckCircle2 className="w-7 h-7 mx-auto text-[#0E7C86] dark:text-[#4ADE80]" />
+        <p className="mt-2 text-sm font-extrabold text-[#0B2A4A] dark:text-[#F8FAFC]">Thank you for your feedback</p>
+        <p className="mt-1 text-[12.5px] text-[#5B7288] dark:text-[#94A3B8]">Our team will check it. Wrong-answer reports are verified first.</p>
       </div>
     );
   }
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-[#E4EDF5] bg-white p-4 sm:p-5 text-left shadow-[0_2px_10px_rgba(16,42,67,0.05)]">
-      <h3 className="text-base font-extrabold" style={{ color: NAVY }}>How was this test?</h3>
-      {testTitle && <p className="mt-0.5 text-[12.5px] font-semibold text-[#5B7288] truncate">{testTitle}</p>}
+    <form onSubmit={submit} className="rounded-2xl border border-[#E4EDF5] dark:border-[#252B3B] bg-white dark:bg-[#141822] p-4 sm:p-5 text-left shadow-[0_2px_10px_rgba(16,42,67,0.05)]">
+      <h3 className="text-base font-extrabold text-[#0B2A4A] dark:text-[#F8FAFC]">How was this test?</h3>
+      {testTitle && <p className="mt-0.5 text-[12.5px] font-semibold text-[#5B7288] dark:text-[#94A3B8] truncate">{testTitle}</p>}
       <div className="mt-3 flex items-center gap-1" role="radiogroup" aria-label="Rate this test">
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} type="button" aria-label={`${n} star`} onClick={() => setRating(n)} className="cursor-pointer p-0.5">
@@ -519,7 +518,7 @@ export function ResultFeedbackCard({ user = null, testTitle = '' }) {
       <div className="mt-3">{shot.field}</div>
       {state === 'error' && <p className="mt-2 text-sm font-semibold text-[#B3261E]">Feedback could not be sent. Please log in and try again, or use Help.</p>}
       <button type="submit" disabled={!rating || state === 'sending'}
-        className="mt-3.5 w-full rounded-xl text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer" style={{ background: NAVY }}>
+        className="mt-3.5 w-full rounded-xl bg-[#0B2A4A] hover:bg-[#103860] dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] text-white rp-keep-white text-sm font-extrabold py-3 disabled:opacity-50 cursor-pointer">
         {state === 'sending' ? 'Sending…' : 'Submit Feedback'}
       </button>
     </form>
