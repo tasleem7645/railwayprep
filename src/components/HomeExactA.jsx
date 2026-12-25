@@ -913,7 +913,7 @@ export default function HomeExactA({
                 onChange={(e) => setQuickAnswerUrl(e.target.value)}
                 placeholder="Paste RRB Digialm response sheet URL..."
                 aria-label="Paste RRB Digialm response sheet URL"
-                className="flex-1 min-w-0 h-10 px-3 rounded-lg border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[12.5px] text-[#102A43] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
+                className="w-full sm:w-auto sm:flex-1 min-w-0 h-10 min-h-[40px] px-3 rounded-lg border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F8FAFC] dark:bg-[#0B0E14] text-[12.5px] text-[#102A43] dark:text-[#F8FAFC] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#EA580C]/40"
               />
               <button
                 type="submit"
