@@ -1188,17 +1188,11 @@ export default function App() {
       savedSessions.length > 0 ||
       hasChallengeParam
     ) {
-      // Yield 1 paint frame on initial /mock-tests & /pyq-explorer route entry so the
-      // interactive shell renders cleanly before parsing the 2.5+ MB question banks.
+      // Yield a short macrotask on initial /mock-tests & /pyq-explorer route entry so the
+      // interactive shell paints cleanly without stalling when rAF is throttled or paused.
       if (activeTab === 'mock-tests' || activeTab === 'pyq-explorer') {
-        let timerId = null;
-        const rafId = window.requestAnimationFrame(() => {
-          timerId = window.setTimeout(() => ensureFullCatalogLoaded(), 25);
-        });
-        return () => {
-          window.cancelAnimationFrame(rafId);
-          if (timerId !== null) window.clearTimeout(timerId);
-        };
+        const timerId = window.setTimeout(() => ensureFullCatalogLoaded(), 25);
+        return () => window.clearTimeout(timerId);
       }
       ensureFullCatalogLoaded();
       return undefined;
