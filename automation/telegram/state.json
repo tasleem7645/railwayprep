@@ -362,7 +362,11 @@
     "9a5318bd61dae5fb",
     "83b4d0e78de1e797",
     "a1fd7d3851c4b5d4",
-    "c50388c0821ae01b"
+    "c50388c0821ae01b",
+    "9a53ad8d3899d433",
+    "c4a33ab849bee944",
+    "779f194669d2370c",
+    "14c372a429c8b01a"
   ],
   "capsule_index": 5,
   "card_index": 1,
@@ -674,7 +678,11 @@
     "railway:cen_05_2024_medical_examination_:2026-12-24",
     "ntpc:cen_05_2025_medical_examination_:2026-12-24",
     "je:admit_card:2026-12-24",
-    "alp:exam_date:2026-12-24"
+    "alp:exam_date:2026-12-24",
+    "technician:result:2026-12-24",
+    "railway:result:2026-12-24",
+    "isolated_rpf:result:2026-12-24",
+    "technician:result:2026-12-24"
   ],
   "zone_trackers": {},
   "checkin_index": 0,

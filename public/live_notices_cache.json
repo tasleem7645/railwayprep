@@ -1,5 +1,5 @@
 {
-  "updated_at_ist": "2026-12-25T01:45:39.674876+05:30",
+  "updated_at_ist": "2026-12-25T05:47:00.183016+05:30",
   "notices": [
     {
       "uid": "9a5318bd61dae5fb",
@@ -31,17 +31,6 @@
       "headline": "CEN 03/2024: Link to download E-call letter for ADV-6",
       "source": "RRB Ahmedabad",
       "link": "https://rrb.digialm.com/EForms/configuredHtml/1907/91775/login.html",
-      "published": "24-12-2026",
-      "dt_iso": "2026-12-24T23:59:00+05:30"
-    },
-    {
-      "uid": "c50388c0821ae01b",
-      "kind": "official_rrb",
-      "cen": "01/2025",
-      "category": "Document Verification",
-      "headline": "CEN 01/2025: Schedule for DV & Medical Examination",
-      "source": "RRB Ranchi",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1798102333282Schedule_for__Document_Verification_and_Medical_Examination_for_the__post_of_ALP_(2).pdf/examsDocuments",
       "published": "24-12-2026",
       "dt_iso": "2026-12-24T23:59:00+05:30"
     },
@@ -79,6 +68,17 @@
       "dt_iso": "2026-12-24T23:59:00+05:30"
     },
     {
+      "uid": "c50388c0821ae01b",
+      "kind": "official_rrb",
+      "cen": "01/2025",
+      "category": "Document Verification",
+      "headline": "CEN 01/2025: Schedule for DV & Medical Examination",
+      "source": "RRB Ranchi",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1798102333282Schedule_for__Document_Verification_and_Medical_Examination_for_the__post_of_ALP_(2).pdf/examsDocuments",
+      "published": "24-12-2026",
+      "dt_iso": "2026-12-24T23:59:00+05:30"
+    },
+    {
       "uid": "14c372a429c8b01a",
       "kind": "official_rrb",
       "cen": "02/2025",
@@ -112,17 +112,6 @@
       "dt_iso": "2026-12-23T23:59:00+05:30"
     },
     {
-      "uid": "bf9f5151afa54f86",
-      "kind": "official_rrb",
-      "cen": "06/2025",
-      "category": "Document Verification",
-      "headline": "CEN 06/2025: Schedule for DV & Medical Examination - round 1",
-      "source": "RRB Bengaluru",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1798031728844Publishing_Doc_NTPC(G)_DV_Schedule_06-2025_CORRECTED.pdf/examsDocuments",
-      "published": "23-12-2026",
-      "dt_iso": "2026-12-23T23:59:00+05:30"
-    },
-    {
       "uid": "25f6bfe9d04e4c9c",
       "kind": "official_rrb",
       "cen": "06/2024",
@@ -134,13 +123,13 @@
       "dt_iso": "2026-12-23T23:59:00+05:30"
     },
     {
-      "uid": "df8334f38e6f1778",
+      "uid": "bf9f5151afa54f86",
       "kind": "official_rrb",
-      "cen": "06/2026",
-      "category": "Special Notice on Examination",
-      "headline": "CEN 06/2026: Notice for Rescheduling of CBT-I Scheduled on 23.12.2026 (Shift-3) at Venue Code 38755 (Om Sri Sai Buddhi Siddhi- Patna.",
-      "source": "RRB Patna",
-      "link": "https://rrb.indianrailways.gov.in/-/image/1798031033844Notice_reschedule.pdf/examsDocuments",
+      "cen": "06/2025",
+      "category": "Document Verification",
+      "headline": "CEN 06/2025: Schedule for DV & Medical Examination - round 1",
+      "source": "RRB Bengaluru",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1798031728844Publishing_Doc_NTPC(G)_DV_Schedule_06-2025_CORRECTED.pdf/examsDocuments",
       "published": "23-12-2026",
       "dt_iso": "2026-12-23T23:59:00+05:30"
     },
@@ -185,6 +174,17 @@
       "headline": "CEN 01/2025: Schedule of Document Verification & Medical Examination for the Post of Assistant Loco Pilot",
       "source": "RRB Muzaffarpur",
       "link": "https://rrb.indianrailways.gov.in/-/image/1798089603548Final_DV_schedule_for_CEN_01_2025.pdf/examsDocuments",
+      "published": "23-12-2026",
+      "dt_iso": "2026-12-23T23:59:00+05:30"
+    },
+    {
+      "uid": "df8334f38e6f1778",
+      "kind": "official_rrb",
+      "cen": "06/2026",
+      "category": "Special Notice on Examination",
+      "headline": "CEN 06/2026: Notice for Rescheduling of CBT-I Scheduled on 23.12.2026 (Shift-3) at Venue Code 38755 (Om Sri Sai Buddhi Siddhi- Patna.",
+      "source": "RRB Patna",
+      "link": "https://rrb.indianrailways.gov.in/-/image/1798031033844Notice_reschedule.pdf/examsDocuments",
       "published": "23-12-2026",
       "dt_iso": "2026-12-23T23:59:00+05:30"
     },
