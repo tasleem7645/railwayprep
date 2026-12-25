@@ -300,13 +300,13 @@ export default function HomeShowcaseSections({
             const matchedGoal = isGoalMatch(pack.key, selectedGoal);
             return (
               <div
-                className={`relative h-full rounded-lg bg-white border shadow-[0_1px_2px_rgba(16,42,67,0.06)] overflow-hidden flex flex-col justify-between group ${
-                  matchedGoal ? 'border-[#C24E0A]' : 'border-[#DFE3E8] hover:border-[#B9C4CE]'
+                className={`rp-card-lift relative h-full rounded-xl bg-white dark:bg-[#141822] overflow-hidden flex flex-col justify-between group border ${
+                  matchedGoal ? 'border-[#C24E0A]' : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE]'
                 }`}
               >
                 <div>
                   {/* Bespoke Illustrated Card Header */}
-                  <div className="relative aspect-[16/8] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
+                  <div className="relative aspect-[16/8] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8] dark:border-[#252B3B]">
                     <img
                       src={pack.image}
                       alt=""
@@ -315,7 +315,7 @@ export default function HomeShowcaseSections({
                       height="358"
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover "
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
 
                     <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
@@ -515,10 +515,10 @@ export default function HomeShowcaseSections({
               key={n.id}
               type="button"
               onClick={() => onOpenTab('super-coaching', n.hubRoute)}
-              className="rp-press rounded-lg bg-white dark:bg-[#141822] hover:bg-white dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
+              className="rp-card-lift rp-press rounded-xl bg-white dark:bg-[#141822] hover:bg-white dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-left cursor-pointer flex flex-col justify-between group overflow-hidden touch-manipulation"
             >
               <div>
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#F2F4F7] border-b border-[#DFE3E8] dark:border-[#252B3B]">
                   <img
                     src={n.image}
                     alt=""
@@ -527,7 +527,7 @@ export default function HomeShowcaseSections({
                     height="432"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover "
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
                     <span className={`w-7 h-7 rounded-lg border flex items-center justify-center  bg-[#F2F4F7] ${n.accentIcon}`}>

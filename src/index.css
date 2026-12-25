@@ -387,6 +387,144 @@ button:disabled,
   }
 }
 
+/* Flagship Visual Depth, Gradient Interpolation Fallback & Compositor Motion (modern-web-guidance) */
+:root {
+  --in-oklab: ;
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+.rp-hero-stage {
+  position: relative;
+  isolation: isolate;
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(62% 72% at 92% 14%, rgba(194, 78, 10, 0.085), transparent 68%),
+    radial-gradient(54% 68% at 10% 96%, rgba(29, 111, 184, 0.075), transparent 70%),
+    radial-gradient(circle, rgba(16, 42, 67, 0.055) 1px, transparent 1.25px);
+  background-size: auto, auto, 22px 22px;
+  box-shadow:
+    0 1px 2px rgba(16, 42, 67, 0.05),
+    0 10px 30px -12px rgba(16, 42, 67, 0.12);
+}
+
+:root.dark .rp-hero-stage {
+  background-color: #141822;
+  background-image:
+    radial-gradient(62% 72% at 92% 14%, rgba(251, 146, 60, 0.14), transparent 68%),
+    radial-gradient(54% 68% at 10% 96%, rgba(56, 189, 248, 0.11), transparent 70%),
+    radial-gradient(circle, rgba(148, 163, 184, 0.085) 1px, transparent 1.25px);
+  background-size: auto, auto, 22px 22px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 16px 38px -16px rgba(0, 0, 0, 0.55);
+}
+
+.rp-live-stage {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(160deg var(--in-oklab), rgba(255, 247, 239, 0.85) 0%, #ffffff 42%);
+  box-shadow:
+    0 1px 2px rgba(16, 42, 67, 0.05),
+    0 10px 26px -14px rgba(194, 78, 10, 0.22);
+}
+
+.rp-live-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg var(--in-oklch), #c24e0a 0%, #ea580c 52%, #d97706 100%);
+  pointer-events: none;
+}
+
+:root.dark .rp-live-stage {
+  background-image: linear-gradient(160deg var(--in-oklab), rgba(251, 146, 60, 0.11) 0%, #141822 48%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 14px 30px -16px rgba(0, 0, 0, 0.6);
+}
+
+.rp-card-lift {
+  box-shadow:
+    0 1px 2px rgba(16, 42, 67, 0.045),
+    0 4px 12px -6px rgba(16, 42, 67, 0.07);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+:root.dark .rp-card-lift {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rp-card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 4px rgba(16, 42, 67, 0.06),
+      0 14px 28px -12px rgba(16, 42, 67, 0.14);
+  }
+  :root.dark .rp-card-lift:hover {
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.45),
+      0 16px 32px -14px rgba(0, 0, 0, 0.65);
+  }
+}
+
+.rp-card-lift:active {
+  transform: scale(0.99);
+}
+
+@keyframes rp-hero-chip-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rp-hero-float {
+    animation: rp-hero-chip-float 5.2s ease-in-out infinite;
+  }
+  .rp-hero-float-delay {
+    animation: rp-hero-chip-float 5.2s ease-in-out 1.4s infinite;
+  }
+}
+
+/* Scroll-driven section entrance: defaults to fully visible if unsupported or reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 30%) {
+    @keyframes rp-view-rise {
+      from {
+        opacity: 0.72;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .rp-section-reveal {
+      animation: rp-view-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
 /* Smooth intrinsic height reveal for FAQ accordions */
 .rp-details-panel > summary::-webkit-details-marker {
   display: none;

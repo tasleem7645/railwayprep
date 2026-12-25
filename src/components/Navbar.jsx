@@ -60,7 +60,7 @@ export default function Navbar({
   };
 
   return (
-    <header className="rp-app-header sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 dark:bg-[#12151C]/95 backdrop-blur border-b border-[#E4EAF1] dark:border-[#252B3B]">
+    <header className="rp-app-header rp-sticky-header sticky top-0 z-[var(--rp-z-header)] print:hidden bg-white/95 dark:bg-[#12151C]/95 backdrop-blur-md border-b border-[#E4EAF1] dark:border-[#252B3B]">
       <div className="max-w-7xl mx-auto px-2 sm:px-5 lg:px-8">
         <div className="flex items-center gap-1.5 sm:gap-3 h-14 sm:h-16 min-w-0">
           {onOpenMenu && (
@@ -247,6 +247,10 @@ export default function Navbar({
           </div>
         </div>
       </div>
+      <div
+        aria-hidden="true"
+        className="rp-scroll-progress pointer-events-none h-[2px] w-full bg-gradient-to-r from-[#C24E0A] via-[#EA580C] to-[#D97706]"
+      />
     </header>
   );
 }

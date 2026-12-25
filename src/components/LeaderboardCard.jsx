@@ -100,7 +100,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
   return (
     <div
       ref={rootRef}
-      className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] shadow-xs p-4 sm:p-5"
+      className="rp-card-lift rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -124,7 +124,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
         </div>
 
         <div
-          className="inline-flex flex-wrap rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-1 gap-1"
+          className="inline-flex flex-wrap rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-1 gap-1"
           role="tablist"
           aria-label="Leaderboard period"
         >
@@ -140,7 +140,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
                 onClick={() => setPeriod(p.id)}
                 className={`min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg text-[12px] font-bold cursor-pointer transition inline-flex items-center gap-1 ${
                   active
-                    ? 'bg-[#EA580C] text-white shadow-xs'
+                    ? 'bg-[#C24E0A] text-white rp-keep-white shadow-xs'
                     : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
                 }`}
               >
@@ -159,12 +159,12 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
 
       {rows === null ? (
         <div className="mt-4 space-y-2" aria-busy="true">
-          <div className="h-14 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] animate-pulse" />
-          <div className="h-14 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] animate-pulse" />
-          <div className="h-14 rounded-xl bg-[#FAF9F6] dark:bg-[#0B0E14] animate-pulse" />
+          <div className="h-14 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] animate-pulse" />
+          <div className="h-14 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] animate-pulse" />
+          <div className="h-14 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] animate-pulse" />
         </div>
       ) : rows.length === 0 ? (
-        <div className="mt-4 rounded-xl border border-dashed border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14] p-4 text-[13px] text-[#475569] dark:text-[#94A3B8]">
+        <div className="mt-4 rounded-xl border border-dashed border-[#DFE3E8] dark:border-[#252B3B] bg-[#F5F8FC] dark:bg-[#0B0E14] p-4 text-[13px] text-[#475569] dark:text-[#94A3B8]">
           {failed
             ? 'The leaderboard could not be loaded right now. Please try again shortly.'
             : period === 'daily'
@@ -182,8 +182,8 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
                 key={`${r.rank}-${r.display_name}`}
                 className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 transition ${
                   rankNum === 1
-                    ? 'border-[#EA580C]/60 bg-orange-50/45 dark:bg-orange-950/25'
-                    : 'border-[#DFE3E8] dark:border-[#252B3B] bg-[#FAF9F6] dark:bg-[#0B0E14]/70'
+                    ? 'border-[#C24E0A]/55 bg-orange-50/45 dark:bg-orange-950/25'
+                    : 'border-[#DFE3E8] dark:border-[#252B3B] bg-[#F5F8FC] dark:bg-[#0B0E14]/70'
                 }`}
               >
                 <span
@@ -196,7 +196,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
                 <span
                   className={`flex w-9 h-9 shrink-0 items-center justify-center rounded-full text-[12px] font-black ${
                     rankNum === 1
-                      ? 'bg-[#EA580C] text-white'
+                      ? 'bg-[#C24E0A] text-white rp-keep-white'
                       : 'bg-[#E2E8F0] dark:bg-[#252B3B] text-[#111827] dark:text-[#F8FAFC]'
                   }`}
                   aria-hidden="true"
@@ -244,7 +244,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
             onOpenLeaderboard('leaderboard');
           }
         }}
-        className="mt-4 flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#FAF9F6] dark:bg-[#0B0E14] hover:border-[#EA580C] text-[13.5px] font-extrabold text-[#C24E0A] dark:text-[#FB923C] transition"
+        className="mt-4 flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F5F8FC] dark:bg-[#0B0E14] hover:border-[#C24E0A] text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FB923C] transition"
       >
         View Full Leaderboard &amp; Wallet Prizes
         <ArrowRight className="w-4 h-4" aria-hidden="true" />

@@ -693,7 +693,7 @@ export default function HomeExactA({
   }, [activePrefIds, activeFocusedId]);
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-6 space-y-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-7 py-5 sm:py-7 space-y-7 sm:space-y-8">
       {cmsHome.announcement ? (
         <div
           role="status"
@@ -709,27 +709,27 @@ export default function HomeExactA({
       {/* 1. First Fold: Left Platform Hero + Search + Quick Actions | Right Live Test & Answer Key */}
       <section aria-label="RailwayPrep Hero and Quick Tools" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left Hero Card */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col justify-between gap-3.5">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+        <div className="lg:col-span-7 rp-hero-stage border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-4 overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide bg-emerald-50/95 dark:bg-emerald-950/60 text-[#15803D] dark:text-[#4ADE80] border border-emerald-200/90 dark:border-emerald-800/60 shadow-2xs">
                   <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
                   2025–26 RRB &amp; SSC CBT READY
                 </span>
                 {personalizedExamCards.length > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF7EF] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold bg-[#FFF7EF] dark:bg-[#EA580C]/15 text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
                     <Target className="w-3 h-3 shrink-0" aria-hidden="true" />
                     {personalizedExamCards.length} Exam{personalizedExamCards.length > 1 ? 's' : ''} Active
                   </span>
                 )}
               </div>
 
-              <h1 className="mt-2.5 text-[23px] sm:text-[28px] font-extrabold leading-[1.16] tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
+              <h1 className="mt-3 text-[24px] sm:text-[30px] font-extrabold leading-[1.14] tracking-[-0.02em] text-[#102A43] dark:text-[#F8FAFC]">
                 Complete Railway Exam &amp; Answer Key Platform
               </h1>
 
-              <p className="mt-2 text-[13px] sm:text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+              <p className="mt-2.5 text-[13px] sm:text-[14px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
                 {TEST_COUNT_LABEL} bilingual CBT mocks · {PYQ_COUNT_LABEL} solved PYQs · Free A4 PDFs &amp; Digialm rank checker.
               </p>
 
@@ -739,7 +739,7 @@ export default function HomeExactA({
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search exams, mock tests, PYQs and tools"
-                  className="mt-3 w-full h-11 px-3.5 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 flex items-center gap-2.5 text-left text-[13px] text-[#5B6570] dark:text-[#94A3B8] cursor-pointer transition-colors"
+                  className="mt-3.5 w-full h-11 px-3.5 rounded-xl bg-white/90 dark:bg-[#0B0E14]/90 backdrop-blur-sm border border-[#CBD5E1] dark:border-[#2E3648] hover:border-[#C24E0A] flex items-center gap-2.5 text-left text-[13px] text-[#5B6570] dark:text-[#94A3B8] shadow-xs cursor-pointer transition-colors"
                 >
                   <svg className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                   <span className="truncate sm:hidden">Search exams, mocks, PYQs…</span>
@@ -747,11 +747,11 @@ export default function HomeExactA({
                 </button>
               )}
 
-              <div className="mt-3 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <div className="mt-3.5 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => openAction('mock-tests')}
-                  className="col-span-2 sm:col-span-1 h-10 px-4 rounded-xl bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer shadow-xs"
+                  className="rp-press col-span-2 sm:col-span-1 h-10.5 px-4.5 rounded-xl bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer shadow-[0_6px_18px_-6px_rgba(194,78,10,0.55)]"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   Start Mock Tests
@@ -759,40 +759,76 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('pyq-explorer')}
-                  className="h-10 px-3.5 rounded-xl bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+                  className="rp-press h-10.5 px-3.5 rounded-xl bg-white dark:bg-[#1C2230] border border-[#CBD5E1] dark:border-[#2E3648] hover:border-[#C24E0A]/70 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center justify-center gap-1.5 transition cursor-pointer whitespace-nowrap shadow-xs"
                 >
                   Browse PYQs
                 </button>
                 <button
                   type="button"
                   onClick={() => openAction('free-pdfs')}
-                  className="h-10 px-3 rounded-xl bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap"
+                  className="rp-press h-10.5 px-3 rounded-xl bg-white/80 dark:bg-[#0B0E14]/80 border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#C24E0A]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center justify-center gap-1 transition cursor-pointer whitespace-nowrap"
                 >
                   Free PDFs
                 </button>
               </div>
             </div>
 
-            <div className="hidden sm:block w-[196px] xl:w-[224px] shrink-0 self-center">
-              <div className="rounded-xl overflow-hidden border border-[#DFE3E8] dark:border-[#252B3B] bg-[#F5F8FC] dark:bg-[#0B0E14] shadow-xs aspect-[4/3]">
-                <img
-                  src="/images/slide-cbt-simulator.webp"
-                  width="224"
-                  height="168"
-                  fetchPriority="high"
-                  decoding="async"
-                  alt="RailwayPrep bilingual CBT exam simulator"
-                  className="w-full h-full object-cover"
-                />
+            {/* Product Showcase Frame (Stripe/Linear-style chrome + floating telemetry pills, zero extra image download) */}
+            <div className="hidden sm:block relative w-[208px] xl:w-[244px] shrink-0 self-center py-2">
+              <div className="rounded-xl overflow-hidden border border-[#CBD5E1]/90 dark:border-[#2E3648] bg-[#0B0F19] shadow-[0_18px_40px_-14px_rgba(16,42,67,0.38)] ring-1 ring-white/60 dark:ring-white/10">
+                <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#121826] border-b border-white/10">
+                  <div className="flex items-center gap-1" aria-hidden="true">
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400/90" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-300/90" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/90" />
+                  </div>
+                  <span className="text-[10px] font-bold tracking-wider text-slate-300 uppercase">TCS CBT UI</span>
+                </div>
+                <div className="aspect-[4/3] bg-[#0B0F19]">
+                  <img
+                    src="/images/slide-cbt-simulator.webp"
+                    width="244"
+                    height="183"
+                    fetchPriority="high"
+                    decoding="async"
+                    alt="RailwayPrep bilingual CBT exam simulator"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="rp-hero-float hidden xl:inline-flex items-center gap-1.5 absolute -top-1 -left-4 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1B2230]/95 backdrop-blur-sm border border-[#DFE3E8] dark:border-[#334155] shadow-md text-[10px] font-bold text-[#102A43] dark:text-[#F8FAFC] whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
+                EN / हिंदी Toggle
+              </div>
+              <div className="rp-hero-float-delay hidden xl:inline-flex items-center gap-1.5 absolute -bottom-1 -right-2 px-2.5 py-1 rounded-full bg-white/95 dark:bg-[#1B2230]/95 backdrop-blur-sm border border-[#F0C9A8] dark:border-[#FB923C]/45 shadow-md text-[10px] font-bold text-[#C24E0A] dark:text-[#FB923C] whitespace-nowrap tabular-nums">
+                <Trophy className="w-3 h-3 shrink-0" aria-hidden="true" />
+                {TEST_COUNT_LABEL} Mocks
               </div>
             </div>
+          </div>
+
+          {/* Crisp Trust Strip inside Hero */}
+          <div className="pt-3 border-t border-[#E2E8F0]/85 dark:border-[#232938] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-semibold text-[#475569] dark:text-[#94A3B8]">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80] shrink-0" aria-hidden="true" />
+              Bilingual EN / हिंदी
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80] shrink-0" aria-hidden="true" />
+              Real -1/3 Negative Marking
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#15803D] dark:text-[#4ADE80] shrink-0" aria-hidden="true" />
+              Instant Shift Rank
+            </span>
           </div>
         </div>
 
         {/* Right Stack: Today's Live Test + Quick Answer Key Checker */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           {/* Card 1: Today's Live Test */}
-          <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs flex-1 flex flex-col justify-between">
+          <div className="rp-live-stage rp-card-lift bg-white dark:bg-[#141822] border border-[#F0C9A8]/80 dark:border-[#EA580C]/35 rounded-2xl p-4 sm:p-5 flex-1 flex flex-col justify-between">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -905,7 +941,7 @@ export default function HomeExactA({
           </div>
 
           {/* Card 2: Digialm Answer Key Checker */}
-          <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs">
+          <div className="rp-card-lift bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-2 text-[14.5px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
                 <FileCheck2 className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8] shrink-0" aria-hidden="true" />
@@ -939,9 +975,66 @@ export default function HomeExactA({
         </div>
       </section>
 
+      {/* 1b. Platform Proof Bento Strip (Elementor/Stripe-grade credibility & visual rhythm) */}
+      <section aria-label="Platform highlights" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {[
+          {
+            icon: Layers,
+            value: TEST_COUNT_LABEL,
+            label: 'CBT Mock Tests',
+            sub: 'RRB + SSC official pattern',
+            well: 'bg-orange-50 text-[#C24E0A] border-orange-200/80 dark:bg-orange-950/45 dark:text-[#FB923C] dark:border-orange-800/50',
+          },
+          {
+            icon: BookOpen,
+            value: PYQ_COUNT_LABEL,
+            label: 'Solved PYQ Papers',
+            sub: 'Step-by-step explanations',
+            well: 'bg-sky-50 text-[#0369A1] border-sky-200/80 dark:bg-sky-950/45 dark:text-[#38BDF8] dark:border-sky-800/50',
+          },
+          {
+            icon: MapPin,
+            value: '21 Zones',
+            label: 'Official RRB Portals',
+            sub: 'Cutoffs, notices & links',
+            well: 'bg-emerald-50 text-[#15803D] border-emerald-200/80 dark:bg-emerald-950/45 dark:text-[#4ADE80] dark:border-emerald-800/50',
+          },
+          {
+            icon: FileCheck2,
+            value: 'Instant',
+            label: 'Digialm Rank Check',
+            sub: 'Raw + normalized marks',
+            well: 'bg-slate-100 text-[#102A43] border-slate-200 dark:bg-[#1C2230] dark:text-[#F8FAFC] dark:border-[#2E3648]',
+          },
+        ].map((stat) => {
+          const StatIcon = stat.icon;
+          return (
+            <div
+              key={stat.label}
+              className="rp-card-lift bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-3.5 sm:p-4 flex items-center gap-3"
+            >
+              <span className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border flex items-center justify-center shrink-0 ${stat.well}`}>
+                <StatIcon className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <div className="text-[17px] sm:text-[19px] font-extrabold text-[#102A43] dark:text-[#F8FAFC] leading-tight tabular-nums tracking-tight truncate">
+                  {stat.value}
+                </div>
+                <div className="text-[12px] font-bold text-[#334155] dark:text-[#CBD5E1] leading-snug truncate">
+                  {stat.label}
+                </div>
+                <div className="hidden sm:block text-[11px] text-[#5B6570] dark:text-[#94A3B8] truncate">
+                  {stat.sub}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
       {/* 2. Target Exams & Quick Action Cockpit — MOVED IMMEDIATELY BELOW HERO
           so students reach their chosen exam's Mocks, PYQs & Tools in 1 tap */}
-      <section ref={liveCatalogRef} aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
+      <section ref={liveCatalogRef} aria-label="Target Railway Exams and Popular Free Mocks" className="rp-section-reveal space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <Target className="w-4 h-4 text-[#C24E0A] shrink-0" aria-hidden="true" />
@@ -991,7 +1084,7 @@ export default function HomeExactA({
                     onClick={() => setPrefBoardTab(board)}
                     className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-bold cursor-pointer transition ${
                       prefBoardTab === board
-                        ? 'bg-[#181B22] text-white dark:bg-[#EA580C]'
+                        ? 'bg-[#181B22] text-white dark:bg-[#C24E0A]'
                         : 'bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#475569] dark:text-[#94A3B8] border border-[#DFE3E8] dark:border-[#252B3B]'
                     }`}
                   >
@@ -1010,7 +1103,7 @@ export default function HomeExactA({
                     onClick={() => toggleHomeExamPref(item.id)}
                     className={`min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-bold border cursor-pointer transition ${
                       picked
-                        ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
+                        ? 'bg-[#C24E0A] text-white border-[#C24E0A] rp-keep-white shadow-xs'
                         : 'bg-[#F8FAFC] dark:bg-[#0B0E14] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                     }`}
                   >
@@ -1033,7 +1126,7 @@ export default function HomeExactA({
                   onClick={() => setFocusedExamId('all')}
                   className={`min-h-[32px] px-3 rounded-lg text-[11.5px] font-extrabold border whitespace-nowrap cursor-pointer transition shrink-0 ${
                     activeFocusedId === 'all'
-                      ? 'bg-[#181B22] text-white border-[#181B22] dark:bg-[#EA580C] dark:border-[#EA580C]'
+                      ? 'bg-[#181B22] text-white border-[#181B22] dark:bg-[#C24E0A] dark:border-[#C24E0A]'
                       : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                   }`}
                 >
@@ -1048,7 +1141,7 @@ export default function HomeExactA({
                       onClick={() => setFocusedExamId(c.id)}
                       className={`min-h-[32px] px-3 rounded-lg text-[11.5px] font-extrabold border whitespace-nowrap cursor-pointer transition shrink-0 ${
                         active
-                          ? 'bg-[#EA580C] text-white border-[#EA580C] rp-keep-white'
+                          ? 'bg-[#C24E0A] text-white border-[#C24E0A] rp-keep-white'
                           : 'bg-white dark:bg-[#141822] text-[#475569] dark:text-[#CBD5E1] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
                       }`}
                     >
@@ -1084,7 +1177,7 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('live-tests')}
-                  className="min-h-[38px] px-4 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-[12px] font-extrabold whitespace-nowrap cursor-pointer transition"
+                  className="min-h-[38px] px-4 rounded-xl bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[12px] font-bold whitespace-nowrap cursor-pointer transition"
                 >
                   {todaySlot?.state === 'live' ? 'Join Live Test →' : 'Open Live Tests →'}
                 </button>
@@ -1190,7 +1283,7 @@ export default function HomeExactA({
                           if (links.mocks) openAction(links.mocks.tab, { search: links.mocks.search });
                           else card.action();
                         }}
-                        className="min-h-[38px] sm:min-h-[34px] px-2.5 sm:px-3 rounded-lg text-[11.5px] font-extrabold bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white cursor-pointer transition inline-flex items-center justify-center gap-1"
+                        className="rp-press min-h-[38px] sm:min-h-[34px] px-2.5 sm:px-3 rounded-lg text-[11.5px] font-bold bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white cursor-pointer transition inline-flex items-center justify-center gap-1"
                       >
                         <span>{links.mocks?.label || 'Open'}</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1267,7 +1360,7 @@ export default function HomeExactA({
                   <button
                     type="button"
                     onClick={() => openAction('pyq-explorer')}
-                    className="min-h-[34px] px-3 rounded-lg text-[11.5px] font-bold bg-[#181B22] hover:bg-[#0F172A] text-white dark:bg-[#EA580C] dark:hover:bg-[#C24E0A] cursor-pointer transition"
+                    className="min-h-[34px] px-3 rounded-lg text-[11.5px] font-bold bg-[#181B22] hover:bg-[#0F172A] text-white dark:bg-[#C24E0A] dark:hover:bg-[#9A3412] cursor-pointer transition"
                   >
                     Topic PYQs →
                   </button>
@@ -1344,7 +1437,7 @@ export default function HomeExactA({
                 onClick={() => setGuestBoardTab('railway')}
                 className={`min-h-[36px] px-4 rounded-xl text-[12.5px] font-extrabold border cursor-pointer transition ${
                   guestBoardTab === 'railway'
-                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                    ? 'bg-[#C24E0A] text-white border-[#C24E0A] rp-keep-white shadow-xs'
                     : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B]'
                 }`}
               >
@@ -1355,8 +1448,8 @@ export default function HomeExactA({
                 onClick={() => setGuestBoardTab('ssc')}
                 className={`min-h-[36px] px-4 rounded-xl text-[12.5px] font-extrabold border cursor-pointer transition ${
                   guestBoardTab === 'ssc'
-                    ? 'bg-[#EA580C] text-white border-[#EA580C] rp-keep-white'
-                    : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                    ? 'bg-[#C24E0A] text-white border-[#C24E0A] rp-keep-white shadow-xs'
+                    : 'bg-white dark:bg-[#141822] text-[#102A43] dark:text-[#E2E8F0] border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#C24E0A]/60'
                 }`}
               >
                 SSC Exams ({sscExamCards.length})
@@ -1378,10 +1471,10 @@ export default function HomeExactA({
                       if (card.goal) onSelectGoal?.(card.goal);
                       card.action();
                     }}
-                    className={`text-left bg-white dark:bg-[#141822] rounded-xl p-4 border transition cursor-pointer shadow-xs flex flex-col justify-between gap-3 ${
+                    className={`rp-card-lift group text-left bg-white dark:bg-[#141822] rounded-xl p-4 border cursor-pointer flex flex-col justify-between gap-3 ${
                       isSelected
-                        ? 'border-[#EA580C] ring-1 ring-[#EA580C]/20'
-                        : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60'
+                        ? 'border-[#C24E0A] ring-1 ring-[#C24E0A]/20'
+                        : 'border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#C24E0A]/60'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -1402,7 +1495,7 @@ export default function HomeExactA({
                       <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
                         {card.meta}
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-[#C24E0A]" aria-hidden="true" />
                     </div>
                   </button>
                 );
@@ -1523,7 +1616,7 @@ export default function HomeExactA({
                     type="button"
                     onClick={() => onStartMock?.(t)}
                     disabled={isLoading}
-                    className="h-9 px-3 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[11.5px] font-bold whitespace-nowrap cursor-pointer shrink-0 transition"
+                    className="rp-press h-9 px-3 rounded-lg bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[11.5px] font-bold whitespace-nowrap cursor-pointer shrink-0 transition"
                   >
                     {isLoading ? 'Loading...' : 'Start Free →'}
                   </button>
@@ -1585,7 +1678,7 @@ export default function HomeExactA({
                           <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
                             {card.meta}
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-[#C24E0A]" aria-hidden="true" />
                         </div>
                       </button>
                     ))}
@@ -1626,7 +1719,7 @@ export default function HomeExactA({
                           <span className="text-[11.5px] font-semibold text-[#4E5A68] dark:text-slate-300">
                             {card.meta}
                           </span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0" aria-hidden="true" />
+                          <ArrowRight className="w-3.5 h-3.5 text-[#5B6570] dark:text-slate-400 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-[#C24E0A]" aria-hidden="true" />
                         </div>
                       </button>
                     ))}
@@ -1667,7 +1760,7 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => onResumeTest(activeSavedSession)}
-                  className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                  className="rp-press h-9 px-3.5 rounded-lg bg-[#C24E0A] hover:bg-[#9A3412] text-white rp-keep-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   Resume Last Shift
@@ -1706,15 +1799,17 @@ export default function HomeExactA({
       )}
 
       {/* 5c. Hot & Trending Now */}
-      <section aria-label="Hot and Trending Updates">
+      <section aria-label="Hot and Trending Updates" className="rp-section-reveal">
         <div className="flex items-center gap-2 mb-3">
-          <Flame className="w-4 h-4 text-[#C24E0A]" aria-hidden="true" />
-          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+          <span className="w-7 h-7 rounded-lg bg-orange-50 dark:bg-orange-950/50 border border-orange-200/80 dark:border-orange-800/50 flex items-center justify-center">
+            <Flame className="w-4 h-4 text-[#C24E0A] dark:text-[#FB923C]" aria-hidden="true" />
+          </span>
+          <h2 className="text-[16px] sm:text-[17px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
             Hot &amp; Trending Now
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
           {trendingItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -1722,7 +1817,7 @@ export default function HomeExactA({
                 key={item.title}
                 type="button"
                 onClick={item.onClick}
-                className="text-left bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 rounded-xl p-4 flex items-center justify-between gap-3 transition cursor-pointer shadow-xs"
+                className="rp-card-lift group text-left bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#C24E0A]/60 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer"
               >
                 <div className="min-w-0">
                   <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider border ${item.tagClass}`}>
@@ -1743,7 +1838,7 @@ export default function HomeExactA({
 
       {/* 5d. Live Topper Leaderboard & Wallet Cash Spotlight */}
       {cmsHome.leaderboardRewards?.highlightOnHome !== false && (
-        <section aria-label="All-India Leaderboard and Wallet Rewards">
+        <section aria-label="All-India Leaderboard and Wallet Rewards" className="rp-section-reveal">
           <LeaderboardCard
             limit={5}
             onOpenLeaderboard={(tab) => openAction(tab)}
@@ -1753,10 +1848,12 @@ export default function HomeExactA({
       )}
 
       {/* 6. Explore All Services */}
-      <section aria-label="Explore All Services">
+      <section aria-label="Explore All Services" className="rp-section-reveal">
         <div className="flex items-center gap-2 mb-3">
-          <TrendingUp className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
-          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+          <span className="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800/50 flex items-center justify-center">
+            <TrendingUp className="w-4 h-4 text-[#1D6FB8] dark:text-[#38BDF8]" aria-hidden="true" />
+          </span>
+          <h2 className="text-[16px] sm:text-[17px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
             Explore All Services
           </h2>
         </div>
@@ -1767,7 +1864,7 @@ export default function HomeExactA({
             return (
               <div
                 key={col.title}
-                className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5 shadow-xs"
+                className="rp-card-lift bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-5"
               >
                 <div className="flex items-center gap-2.5 pb-3 border-b border-[#ECEFF4] dark:border-[#232938]">
                   <span className={`w-7 h-7 rounded-lg flex items-center justify-center ${col.iconClass}`}>
