@@ -57,6 +57,10 @@ export default defineConfig({
     port: 3000,
   },
   build: {
+    // Skip console gzip-size calculation across 500+ test-data chunks so
+    // Cloudflare Pages builds never OOM during "computing gzip size..."
+    // (zero impact on output files or live edge Brotli/gzip compression).
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
