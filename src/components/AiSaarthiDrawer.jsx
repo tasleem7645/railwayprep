@@ -76,8 +76,14 @@ function buildPageContext(activeTab, examLabels) {
 
   if (tab.includes('answer-key') || tab.includes('checker') || tab === 'shift-wise-marks-analysis' || tab === 'cutoff-predictor') {
     const exam = checkerExam?.label || firstExam;
+    const checkerLabel =
+      tab === 'shift-wise-marks-analysis'
+        ? 'Shift-Wise Analysis'
+        : tab === 'cutoff-predictor'
+          ? 'Cutoff Predictor'
+          : 'Answer Key Checker';
     return {
-      pageLabel: 'Answer Key Checker',
+      pageLabel: checkerLabel,
       exam,
       prompts: [
         `What rank can I expect in ${exam} with my score?`,
@@ -101,7 +107,7 @@ function buildPageContext(activeTab, examLabels) {
   }
   if (tab === 'notes' || tab.startsWith('notes/') || tab === 'super-coaching' || tab === 'syllabus') {
     return {
-      pageLabel: tab === 'super-coaching' ? 'Super Coaching' : 'Smart Notes',
+      pageLabel: tab === 'super-coaching' ? 'Super Coaching' : tab === 'syllabus' ? 'Syllabus' : 'Smart Notes',
       exam: firstExam,
       prompts: [
         'Explain this chapter in simple words with examples',
@@ -111,9 +117,29 @@ function buildPageContext(activeTab, examLabels) {
       ],
     };
   }
-  if (tab === 'mock-tests' || tab === 'pyq-explorer' || tab === 'ai-personal-mock' || tab === 'toughest-questions' || tab === 'challenge') {
+  if (tab === 'pyq-explorer') {
     return {
-      pageLabel: 'Mock Tests',
+      pageLabel: 'PYQ Explorer',
+      exam: firstExam,
+      prompts: [
+        `Which chapters repeat most in ${firstExam} PYQs?`,
+        'How should I practise previous-year papers in CBT mode?',
+        'Time management strategy for solving PYQ shifts',
+        'Trick for train speed and time-work questions',
+      ],
+    };
+  }
+  if (tab === 'mock-tests' || tab === 'ai-personal-mock' || tab === 'toughest-questions' || tab === 'challenge') {
+    const mockLabel =
+      tab === 'ai-personal-mock'
+        ? 'AI Personal Mock'
+        : tab === 'toughest-questions'
+          ? 'Toughest Questions'
+          : tab === 'challenge'
+            ? 'Challenge Mode'
+            : 'Mock Tests';
+    return {
+      pageLabel: mockLabel,
       exam: firstExam,
       prompts: [
         `How do I find and fix my weak topics for ${firstExam}?`,
