@@ -5,7 +5,6 @@ import {
   BookOpen,
   Calculator,
   CheckCircle2,
-  ChevronLeft,
   ChevronRight,
   FileCheck2,
   FileText,
@@ -108,10 +107,9 @@ export default function HomeExactA({
   onOpenAuth,
   onOpenDashboard,
   onNavigate,
+  onOpenSearch = null,
 }) {
   const [quickAnswerUrl, setQuickAnswerUrl] = useState('');
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [slidePaused, setSlidePaused] = useState(false);
   const [showAllExams, setShowAllExams] = useState(false);
   const [showPrefEditor, setShowPrefEditor] = useState(false);
   const [prefBoardTab, setPrefBoardTab] = useState('Railway (RRB)');
@@ -170,52 +168,6 @@ export default function HomeExactA({
       onNavigateTab(tab, fallbackSearch || {});
     }
   };
-
-  // Rewards carousel slides (offer/live/admin notices moved to top Notice Board)
-  const offerSlides = useMemo(
-    () => {
-      const rewards = cmsHome.leaderboardRewards || DEFAULT_LEADERBOARD_REWARDS_CONFIG;
-      const rewardSlide =
-        rewards.active && rewards.highlightOnHome
-          ? [
-              {
-                pill: `TOPPER REWARDS • ${formatLeaderboardCycleTag(rewards.activePeriod).toUpperCase()}`,
-                title: rewards.headline,
-                desc: `${rewards.homeBadgeText} + Pass Pro bonuses. Climb Daily, Weekly, Monthly or 1-Year All-India standings!`,
-                cta: 'Open Leaderboard & Prizes',
-                icon: Trophy,
-                onClick: () => openAction('leaderboard'),
-              },
-            ]
-          : [];
-      // Notice Board (top) now carries offer/live/admin notices; this
-      // carousel keeps only rewards + answer-key to avoid repeating them.
-      return [
-        ...rewardSlide,
-        {
-          pill: 'DIGIALM ANSWER KEY & CUTOFF',
-          title: 'Check Official Response Sheet Rank in 5 Seconds',
-          desc: 'Paste your RRB CDN link for normalized score prediction, shift difficulty & wrong-question review.',
-          cta: 'Open Answer Key Checker',
-          icon: FileCheck2,
-          onClick: () => openAction('tools/rrb-answer-key-calculator'),
-        },
-      ];
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cmsHome.leaderboardRewards]
-  );
-
-  useEffect(() => {
-    if (slidePaused) return undefined;
-    const id = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % offerSlides.length);
-    }, 6500);
-    return () => window.clearInterval(id);
-  }, [slidePaused, offerSlides.length]);
-
-  const currentSlide = offerSlides[activeSlide] || offerSlides[0];
-  const SlideIcon = currentSlide.icon;
 
   const handleQuickAnswerKeySubmit = (e) => {
     e.preventDefault();
@@ -355,46 +307,51 @@ export default function HomeExactA({
   const examCards = [
     {
       id: 'alp',
+      prefId: 'rrb-alp',
       title: 'RRB ALP',
       sub: 'Assistant Loco Pilot',
       pill: 'CBT-1 & 2',
       pillClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
-      meta: `${HOME_EXAM_TEST_COUNTS.alp || 116} Mocks  •  15 Trades  •  CBAT`,
+      meta: `${HOME_EXAM_TEST_COUNTS.alp || 582} Mocks  •  15 Trades  •  CBAT`,
       goal: 'RRB ALP (Loco Pilot 2025–26)',
       action: () => openAction('mock-tests', { search: '?exam=alp', examId: 'alp' }),
     },
     {
       id: 'ntpc-grad',
+      prefId: 'rrb-ntpc-grad',
       title: 'NTPC Grad',
       sub: 'Graduate Level Posts',
       pill: 'CBT-1 & 2',
       pillClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
-      meta: '459 Mocks  •  CEN 06/2025 & 05/2024',
+      meta: `${HOME_EXAM_TEST_COUNTS['ntpc-grad'] || 459} Mocks  •  CEN 06/2025 & 05/2024`,
       goal: 'RRB NTPC Graduate & UG (CEN 06/2024)',
       action: () => openAction('mock-tests', { search: '?exam=ntpc-grad', examId: 'ntpc' }),
     },
     {
       id: 'ntpc-ug',
+      prefId: 'rrb-ntpc-ug',
       title: 'NTPC UG',
       sub: '12th Level Posts',
       pill: 'CBT-1 & 2',
       pillClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/50',
-      meta: '620 Mocks  •  Official CBT Shifts',
+      meta: `${HOME_EXAM_TEST_COUNTS['ntpc-ug'] || 620} Mocks  •  Official CBT Shifts`,
       goal: 'RRB NTPC Graduate & UG (CEN 06/2024)',
       action: () => openAction('mock-tests', { search: '?exam=ntpc-ug', examId: 'ntpc' }),
     },
     {
       id: 'groupd',
+      prefId: 'rrb-group-d',
       title: 'Group D',
       sub: 'Level 1 Track Maintainer & Helper',
       pill: 'CBT + PET',
       pillClass: 'bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/50',
-      meta: `${HOME_EXAM_TEST_COUNTS.groupd || 52} Mocks  •  Full & Sectional`,
+      meta: `${HOME_EXAM_TEST_COUNTS.groupd || 850} Mocks  •  Full & Sectional`,
       goal: 'RRB Group D (Level-1)',
       action: () => openAction('mock-tests', { search: '?exam=groupd', examId: 'groupd' }),
     },
     {
       id: 'technician',
+      prefId: 'rrb-technician',
       title: 'Technician',
       sub: 'Grade I Signal & Grade III Trades',
       pill: 'Single CBT',
@@ -405,23 +362,25 @@ export default function HomeExactA({
     },
     {
       id: 'je',
+      prefId: 'rrb-je',
       title: 'RRB JE',
       sub: 'Junior Engineer & DMS',
       pill: 'CBT Mocks',
       pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
       meta: `${HOME_EXAM_TEST_COUNTS.je || 274} JE Mocks  •  Official Shifts`,
       goal: 'RRB JE & DMS (CEN 04/2026)',
-      action: () => openAction('rrb-je', { examId: 'je' }),
+      action: () => openAction('mock-tests', { search: '?exam=je', examId: 'je' }),
     },
     {
       id: 'rpf',
+      prefId: 'rrb-rpf',
       title: 'RPF Constable & SI',
       sub: 'Railway Protection Force',
       pill: 'CBT Mocks',
       pillClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
       meta: `${HOME_EXAM_TEST_COUNTS.rpf || 366} RPF Mocks  •  Official Shifts`,
       goal: 'RPF Constable & SI',
-      action: () => openAction('rrb-rpf', { examId: 'rpf' }),
+      action: () => openAction('mock-tests', { search: '?exam=rpf', examId: 'rpf' }),
     },
   ];
 
@@ -745,43 +704,51 @@ export default function HomeExactA({
         </div>
       ) : null}
 
-      {/* NTPC exam-window strip: one compact row above the hero so it never
-          stacks with the Pass Pro banner / Notice Board on one screen. */}
-      <NtpcHomeStrip
-        onNavigate={(route) => {
-          const [tab, search] = String(route || '').split('?');
-          openAction(tab, { search: search ? `?${search}` : undefined, examId: tab === 'mock-tests' ? 'ntpc' : undefined });
-        }}
-      />
-
-      {/* 1. First Fold: Left Platform Hero + Right Live Test & Instant Digialm Checker */}
+      {/* 1. First Fold: Left Platform Hero + Search + Quick Actions | Right Live Test & Answer Key */}
       <section aria-label="RailwayPrep Hero and Quick Tools" className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Left Hero Card */}
-        <div className="lg:col-span-7 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+        <div className="lg:col-span-7 bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-4 sm:p-6 shadow-xs flex flex-col justify-between gap-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
             <div className="flex-1 min-w-0">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10.5px] font-bold tracking-wide bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                2025–26 RRB CBT-1 & CBT-2 READY
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60">
+                  <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  2025–26 RRB &amp; SSC CBT READY
+                </span>
+                {personalizedExamCards.length > 0 && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF7EF] dark:bg-[#221712] text-[#C24E0A] dark:text-[#FB923C] border border-[#F0C9A8] dark:border-[#EA580C]/40">
+                    <Target className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    {personalizedExamCards.length} Exam{personalizedExamCards.length > 1 ? 's' : ''} Active
+                  </span>
+                )}
               </div>
 
-              <h1 className="mt-3 text-[25px] sm:text-[28px] font-extrabold leading-[1.16] tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
-                Complete Railway Exam & Answer Key Platform
+              <h1 className="mt-2.5 text-[23px] sm:text-[28px] font-extrabold leading-[1.16] tracking-tight text-[#102A43] dark:text-[#F8FAFC]">
+                Complete Railway Exam &amp; Answer Key Platform
               </h1>
 
-              <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
-                Practice TCS-pattern bilingual mock tests, analyze previous year shifts, and check your Digialm rank in seconds.
+              <p className="mt-2 text-[13px] sm:text-[13.5px] leading-relaxed text-[#475569] dark:text-[#94A3B8]">
+                {TEST_COUNT_LABEL} bilingual CBT mocks · {PYQ_COUNT_LABEL} solved PYQs · Free A4 PDFs &amp; Digialm rank checker.
               </p>
 
-              <p className="mt-2.5 text-[11.5px] font-semibold text-[#475569] dark:text-slate-400">
-                {TEST_COUNT_LABEL} CBT Mocks  ·  {PYQ_COUNT_LABEL} PYQs  ·  Free Answer Key Rank
-              </p>
+              {/* Oliveboard-inspired Instant Search Bar right inside Hero */}
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  aria-label="Search exams, mock tests, PYQs and tools"
+                  className="mt-3 w-full h-11 px-3.5 rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 flex items-center gap-2.5 text-left text-[13px] text-[#5B6570] dark:text-[#94A3B8] cursor-pointer transition-colors"
+                >
+                  <svg className="w-4 h-4 text-[#EA580C] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span className="truncate">Search NTPC, ALP, Group D, SSC CGL, PYQs, tools…</span>
+                </button>
+              )}
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => openAction('mock-tests')}
-                  className="h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold inline-flex items-center gap-2 transition cursor-pointer shadow-xs"
+                  className="h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[13px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer shadow-xs"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
                   Start Mock Tests
@@ -789,22 +756,29 @@ export default function HomeExactA({
                 <button
                   type="button"
                   onClick={() => openAction('pyq-explorer')}
-                  className="h-10 px-4 rounded-lg bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                  className="h-10 px-3.5 rounded-lg bg-white dark:bg-[#1C2230] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#102A43] dark:text-[#F8FAFC] text-[13px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
                 >
                   Browse PYQs
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAction('free-pdfs')}
+                  className="h-10 px-3 rounded-lg bg-[#F8FAFC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#2E3648] hover:border-[#EA580C]/60 text-[#334155] dark:text-[#E2E8F0] text-[12.5px] font-bold inline-flex items-center gap-1 transition cursor-pointer"
+                >
+                  Free PDFs
                 </button>
               </div>
             </div>
 
-            <div className="w-full sm:w-[190px] xl:w-[220px] shrink-0">
+            <div className="hidden sm:block w-[180px] xl:w-[210px] shrink-0">
               <img
                 src="/images/slide-cbt-simulator.webp"
-                width="220"
-                height="155"
+                width="210"
+                height="150"
                 fetchPriority="high"
                 decoding="async"
                 alt="RailwayPrep bilingual CBT exam simulator"
-                className="w-full h-[145px] sm:h-[155px] object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
+                className="w-full h-[150px] object-cover rounded-xl border border-[#DFE3E8] dark:border-[#252B3B]"
               />
             </div>
           </div>
@@ -955,194 +929,8 @@ export default function HomeExactA({
         </div>
       </section>
 
-      {/* Repeat-traffic Telegram card below the hero (SEO/CTR fix
-          2026-12-19): inline + dismissible, never an overlay. */}
-      <TelegramCta
-        placement="home-hero"
-        title="Daily quiz, GK capsule & exam alerts on Telegram"
-        subtitle="Join @RailwayPrep_Official free — a daily practice reminder, no spam."
-      />
-
-      {/* 2. Full Desktop-Width Highlight Offer Strip (Deep Slate-Charcoal + Orange Saffron Accent) */}
-      <section
-        aria-label="Featured Offers and Announcements"
-        onMouseEnter={() => setSlidePaused(true)}
-        onMouseLeave={() => setSlidePaused(false)}
-        className="rp-keep-dark bg-gradient-to-r from-[#181B22] to-[#252936] text-white rounded-2xl p-5 sm:p-6 border border-[#2A303E] shadow-sm"
-      >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#EA580C] text-white">
-              <Sparkles className="w-3 h-3" aria-hidden="true" />
-              {currentSlide.pill}
-            </span>
-            <h2 className="mt-2.5 text-[19px] sm:text-[22px] font-extrabold text-white leading-tight">
-              {currentSlide.title}
-            </h2>
-            <p className="mt-1.5 text-[13px] text-slate-300 max-w-2xl">
-              {currentSlide.desc}
-            </p>
-            <button
-              type="button"
-              onClick={currentSlide.onClick}
-              className="mt-4 h-10 px-4 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12.5px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
-            >
-              {currentSlide.cta}
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="flex md:flex-col items-center md:items-end justify-between gap-3 shrink-0">
-            <div className="hidden md:flex w-14 h-14 rounded-2xl bg-white/10 border border-white/15 items-center justify-center text-[#FB923C]">
-              <SlideIcon className="w-7 h-7" aria-hidden="true" />
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-2 py-1 text-[11px] font-bold text-slate-200">
-              <button
-                type="button"
-                aria-label="Previous highlight"
-                onClick={() => setActiveSlide((prev) => (prev - 1 + offerSlides.length) % offerSlides.length)}
-                className="p-1 rounded-full hover:bg-white/10 cursor-pointer"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <span className="px-1.5 tabular-nums">
-                {activeSlide + 1} / {offerSlides.length}
-              </span>
-              <button
-                type="button"
-                aria-label="Next highlight"
-                onClick={() => setActiveSlide((prev) => (prev + 1) % offerSlides.length)}
-                className="p-1 rounded-full hover:bg-white/10 cursor-pointer"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Hot & Trending Now */}
-      <section aria-label="Hot and Trending Updates">
-        <div className="flex items-center gap-2 mb-3">
-          <Flame className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
-          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-            Hot & Trending Now
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          {trendingItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.title}
-                type="button"
-                onClick={item.onClick}
-                className="text-left bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 rounded-xl p-4 flex items-center justify-between gap-3 transition cursor-pointer shadow-xs"
-              >
-                <div className="min-w-0">
-                  <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider border ${item.tagClass}`}>
-                    {item.tag}
-                  </span>
-                  <div className="mt-2 text-[14px] font-bold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
-                    {item.title}
-                  </div>
-                </div>
-                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${item.iconBoxClass}`}>
-                  <Icon className="w-4 h-4" aria-hidden="true" />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 4. Semantic Color-Coded Preparation Progress */}
-      <section
-        aria-label="Your Preparation Progress"
-        className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 shadow-xs"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
-                Your Preparation Progress
-              </h2>
-              {!progressData.hasRealActivity && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                  SAMPLE PREVIEW
-                </span>
-              )}
-            </div>
-            <p className="text-[12.5px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
-              {progressData.hasRealActivity
-                ? `Overall CBT Completion (${progressData.completedCount} Mocks · ${progressData.pyqCount} PYQs Solved · ${progressData.overallDisplayPct}%)`
-                : 'Overall CBT Completion (Sample Benchmark · Attempt 1 free mock to track live accuracy)'}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                if ((user || progressData.hasRealActivity) && onOpenDashboard) {
-                  onOpenDashboard();
-                } else {
-                  onOpenAuth?.('Sign in or complete a mock test to view your full preparation analytics');
-                }
-              }}
-              className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
-            >
-              View Detailed Progress →
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                activeSavedSession && onResumeTest
-                  ? onResumeTest(activeSavedSession)
-                  : onStartMock?.(FEATURED_HOME_TESTS[0])
-              }
-              className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-              {activeSavedSession ? 'Resume Last Shift' : 'Start Free Mock'}
-            </button>
-          </div>
-        </div>
-
-        {/* Overall CBT Completion Bar (Always Emerald Green per status semantics) */}
-        <div className="mt-3.5 h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
-          <div
-            className="h-full rounded-full bg-[#16A34A] dark:bg-[#22C55E] transition-all duration-500"
-            style={{ width: `${progressData.overallDisplayPct}%` }}
-          />
-        </div>
-
-        {/* 4 Semantic Subject Mastery Bars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
-          {progressData.subjects.map((sub) => {
-            const tone = getProgressBarTone(sub.pct);
-            return (
-              <div key={sub.key}>
-                <div className="flex items-center justify-between text-[12px] font-bold mb-1.5">
-                  <span className="text-[#102A43] dark:text-slate-200">{sub.label}</span>
-                  <span className={`tabular-nums ${tone.text}`}>{sub.pct}%</span>
-                </div>
-                <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${tone.fill}`}
-                    style={{ width: `${Math.max(4, Math.min(100, sub.pct))}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 5. Personalized Target Exams + Popular Free Mock Tests */}
+      {/* 2. Target Exams & Quick Action Cockpit — MOVED IMMEDIATELY BELOW HERO
+          so students reach their chosen exam's Mocks, PYQs & Tools in 1 tap */}
       <section ref={liveCatalogRef} aria-label="Target Railway Exams and Popular Free Mocks" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -1303,7 +1091,7 @@ export default function HomeExactA({
             {/* All-in-One Exam Cockpit Cards (uniform Flagship Light + Cool Midnight Dark DNA) */}
             <div className={`grid grid-cols-1 gap-3.5 ${displayedPersonalizedCards.length === 1 ? 'md:grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-2'}`}>
               {displayedPersonalizedCards.map((card) => {
-                const links = getExamQuickLinks(card.id, examById(card.id));
+                const links = getExamQuickLinks(card.id, examById(card.prefId || card.id));
                 const totalTests = getExamTotalTests(card.id, HOME_EXAM_TEST_COUNTS);
                 const stats = getExamProgressStats(card.id, attemptSummaries, savedSessions, totalTests);
                 const boardTag = card.boardType === 'ssc' ? 'SSC' : card.boardType === 'railway' ? 'RRB' : 'EXAM';
@@ -1565,16 +1353,12 @@ export default function HomeExactA({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {(guestBoardTab === 'railway' ? examCards : sscExamCards).map((card) => {
                 const isSelected =
                   guestBoardTab === 'railway' &&
-                  selectedGoal &&
-                  ((card.id === 'alp' && selectedGoal.includes('ALP')) ||
-                    (card.id.startsWith('ntpc') && selectedGoal.includes('NTPC')) ||
-                    (card.id === 'groupd' && selectedGoal.includes('Group D')) ||
-                    (card.id === 'technician' && selectedGoal.includes('Technician')) ||
-                    (card.id === 'rpf-je' && (selectedGoal.includes('JE') || selectedGoal.includes('RPF'))));
+                  activePrefIds.length > 0 &&
+                  activePrefIds.some((pid) => prefIdToHomeCardId(pid) === card.id);
 
                 return (
                   <button
@@ -1613,6 +1397,33 @@ export default function HomeExactA({
                   </button>
                 );
               })}
+              {guestBoardTab === 'railway' && (
+                <button
+                  type="button"
+                  onClick={() => openAction('rrb')}
+                  className="text-left bg-[#F8FAFC] dark:bg-[#141822] rounded-xl p-4 border border-dashed border-[#CBD5E1] dark:border-[#334155] hover:border-[#EA580C] transition cursor-pointer flex flex-col justify-between gap-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-[15px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                        All 21 RRB Zones
+                      </div>
+                      <div className="text-[12px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                        Zone Portals, Cutoffs &amp; Notices
+                      </div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold border bg-white text-[#334155] border-[#DFE3E8] dark:bg-[#1C2230] dark:text-[#CBD5E1] dark:border-[#252B3B] shrink-0">
+                      Hub
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E2E8F0] dark:border-[#232938]">
+                    <span className="text-[11.5px] font-semibold text-[#1D6FB8] dark:text-[#38BDF8]">
+                      Explore Zones &amp; Syllabus
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#1D6FB8] dark:text-[#38BDF8] shrink-0" aria-hidden="true" />
+                  </div>
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -1775,7 +1586,110 @@ export default function HomeExactA({
         )}
       </section>
 
-      {/* 5b. Live Topper Leaderboard & Wallet Cash Spotlight */}
+      {/* 5b. Real Preparation Progress (ONLY shown when user has actual activity — zero fake bars) */}
+      {progressData.hasRealActivity && (
+        <section
+          aria-label="Your Preparation Progress"
+          className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-2xl p-5 shadow-xs"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+                Your Preparation Progress
+              </h2>
+              <p className="text-[12.5px] text-[#5B6570] dark:text-[#94A3B8] mt-0.5">
+                {`Overall CBT Completion (${progressData.completedCount} Mocks · ${progressData.pyqCount} PYQs Solved · ${progressData.overallDisplayPct}%)`}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onOpenDashboard?.()}
+                className="text-[12.5px] font-bold text-[#1D6FB8] dark:text-[#38BDF8] hover:underline cursor-pointer"
+              >
+                View Detailed Progress →
+              </button>
+
+              {activeSavedSession && onResumeTest && (
+                <button
+                  type="button"
+                  onClick={() => onResumeTest(activeSavedSession)}
+                  className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[12px] font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  Resume Last Shift
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-3.5 h-2.5 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-[#16A34A] dark:bg-[#22C55E] transition-all duration-500"
+              style={{ width: `${progressData.overallDisplayPct}%` }}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            {progressData.subjects.map((sub) => {
+              const tone = getProgressBarTone(sub.pct);
+              return (
+                <div key={sub.key}>
+                  <div className="flex items-center justify-between text-[12px] font-bold mb-1.5">
+                    <span className="text-[#102A43] dark:text-slate-200">{sub.label}</span>
+                    <span className={`tabular-nums ${tone.text}`}>{sub.pct}%</span>
+                  </div>
+                  <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-[#1E2433] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-500 ${tone.fill}`}
+                      style={{ width: `${Math.max(4, Math.min(100, sub.pct))}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 5c. Hot & Trending Now */}
+      <section aria-label="Hot and Trending Updates">
+        <div className="flex items-center gap-2 mb-3">
+          <Flame className="w-4 h-4 text-[#EA580C]" aria-hidden="true" />
+          <h2 className="text-[16px] font-extrabold text-[#102A43] dark:text-[#F8FAFC]">
+            Hot &amp; Trending Now
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          {trendingItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onClick={item.onClick}
+                className="text-left bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#EA580C]/60 rounded-xl p-4 flex items-center justify-between gap-3 transition cursor-pointer shadow-xs"
+              >
+                <div className="min-w-0">
+                  <span className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider border ${item.tagClass}`}>
+                    {item.tag}
+                  </span>
+                  <div className="mt-2 text-[14px] font-bold text-[#102A43] dark:text-[#F8FAFC] leading-snug">
+                    {item.title}
+                  </div>
+                </div>
+                <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${item.iconBoxClass}`}>
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5d. Live Topper Leaderboard & Wallet Cash Spotlight */}
       {cmsHome.leaderboardRewards?.highlightOnHome !== false && (
         <section aria-label="All-India Leaderboard and Wallet Rewards">
           <LeaderboardCard
@@ -1837,6 +1751,19 @@ export default function HomeExactA({
           })}
         </div>
       </section>
+      {/* 7. Compact NTPC Exam-Window Strip & Telegram Community Card below services */}
+      <NtpcHomeStrip
+        onNavigate={(route) => {
+          const [tab, search] = String(route || '').split('?');
+          openAction(tab, { search: search ? `?${search}` : undefined, examId: tab === 'mock-tests' ? 'ntpc' : undefined });
+        }}
+      />
+
+      <TelegramCta
+        placement="home-hero"
+        title="Daily quiz, GK capsule & exam alerts on Telegram"
+        subtitle="Join @RailwayPrep_Official free — a daily practice reminder, no spam."
+      />
     </div>
   );
 }

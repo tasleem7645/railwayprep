@@ -17,6 +17,7 @@ import { getPyqTopicBySlug, getPyqTopicByExplorerChapter } from '../data/pyqTopi
 import { loadTestQuestions } from '../data/testQuestionLoader';
 import { fetchCrowdTrapMap } from '../utils/questionTelemetry';
 import { EXAM_HIERARCHY, classifyQuestionTaxonomy } from '../utils/pyqTaxonomy';
+import { prefIdToBoard, prefIdToMockExamKey, prefIdToPyqExamKey, examById } from '../utils/examPreferences';
 import {
   getPyqOptions,
   getPyqCorrectIndex,
@@ -49,17 +50,27 @@ const SUBJECT_TO_PARAM = Object.fromEntries(
 function readDeepLinkFilter() {
   if (typeof window === 'undefined') return null;
   const sp = new URLSearchParams(window.location.search);
+  const examParam = String(sp.get('exam') || '').toLowerCase().trim();
+  const validExam = EXAM_HIERARCHY.some((e) => e.key === examParam) ? examParam : examParam === 'all' ? 'all' : null;
   const topic = getPyqTopicBySlug(sp.get('topic') || '');
-  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug };
+  if (topic) return { subject: topic.explorerSubject, chapter: topic.explorerChapter, topicSlug: topic.slug, examKey: validExam };
   const subject = SUBJECT_PARAM_MAP[String(sp.get('subject') || '').toLowerCase()];
-  if (subject) return { subject, chapter: 'All', topicSlug: null };
+  if (subject) return { subject, chapter: 'All', topicSlug: null, examKey: validExam };
+  if (validExam) return { subject: 'All', chapter: 'All', topicSlug: null, examKey: validExam };
   return null;
 }
 
-const EXAM_TILE_ORDER = ['ntpc-grad', 'ntpc-ug', 'alp', 'groupd', 'tech3'];
+const EXAM_TILE_ORDER = ['ntpc-grad', 'ntpc-ug', 'alp', 'groupd', 'tech3', 'je', 'rpf'];
+
+function defaultYearForExam(examKey) {
+  if (examKey === 'all') return 'all';
+  const found = EXAM_HIERARCHY.find((e) => e.key === examKey);
+  return found?.years?.[0]?.key || 'all';
+}
 
 export default function PYQExplorerView({
   railwayTests,
+  examPreferences = [],
   getTestAccess,
   session,
   hasPassPro = false,
@@ -73,10 +84,33 @@ export default function PYQExplorerView({
   loadingTestId,
   onNavigateTab = null,
 }) {
+  // Resolve initial exam from ?exam= query param first, then the student's
+  // first pinned Railway exam, otherwise default to ALP.
+  const [deepLink] = useState(readDeepLinkFilter);
+  const initialPrefPyqKey = useMemo(() => {
+    for (const pid of Array.isArray(examPreferences) ? examPreferences : []) {
+      const k = prefIdToPyqExamKey(pid);
+      if (k && EXAM_HIERARCHY.some((e) => e.key === k)) return k;
+    }
+    return null;
+  }, [examPreferences]);
+  const initialExamKey = deepLink?.examKey || initialPrefPyqKey || 'alp';
+
+  const sscOnlyPref = useMemo(() => {
+    if (!Array.isArray(examPreferences) || !examPreferences.length) return null;
+    const hasRailway = examPreferences.some((pid) => prefIdToBoard(pid) === 'railway');
+    if (hasRailway) return null;
+    const firstSsc = examPreferences.find((pid) => prefIdToBoard(pid) === 'ssc');
+    if (!firstSsc) return null;
+    const meta = examById(firstSsc);
+    const mockKey = prefIdToMockExamKey(firstSsc);
+    return meta && mockKey ? { label: meta.label, mockKey } : null;
+  }, [examPreferences]);
+
   // Level 1: Exam (a hierarchy key, or 'all' for All Exams) &
   // Level 2: Year / Stage (a year key, or 'all' for All Years / Stages).
-  const [selectedExamKey, setSelectedExamKey] = useState('alp');
-  const [selectedYearKey, setSelectedYearKey] = useState('alp-2026');
+  const [selectedExamKey, setSelectedExamKey] = useState(initialExamKey);
+  const [selectedYearKey, setSelectedYearKey] = useState(() => defaultYearForExam(initialExamKey));
   const [selectedTradeKey, setSelectedTradeKey] = useState('electrician');
   const [loadAllShifts, setLoadAllShifts] = useState(false);
 
@@ -85,7 +119,6 @@ export default function PYQExplorerView({
   const [loadedShiftCount, setLoadedShiftCount] = useState(0);
 
   // Level 3: Subject -> Level 4: Chapter -> Level 5: Specific Topic + Status + Search
-  const [deepLink] = useState(readDeepLinkFilter);
   const pendingDeepLinkRef = useRef(deepLink);
   const lastLoadScopeRef = useRef(null);
   const [selectedSubject, setSelectedSubject] = useState(deepLink?.subject || 'All');
@@ -491,6 +524,10 @@ export default function PYQExplorerView({
     const onPop = () => {
       pyqPopRef.current = true;
       const dl = readDeepLinkFilter();
+      if (dl?.examKey) {
+        setSelectedExamKey(dl.examKey);
+        setSelectedYearKey(defaultYearForExam(dl.examKey));
+      }
       setSelectedSubject(dl?.subject || 'All');
       setSelectedChapter(dl?.chapter || 'All');
       setSelectedTopic('All');
@@ -506,6 +543,8 @@ export default function PYQExplorerView({
     const sp = new URLSearchParams(window.location.search);
     sp.delete('topic');
     sp.delete('subject');
+    if (selectedExamKey && selectedExamKey !== 'all') sp.set('exam', selectedExamKey);
+    else sp.delete('exam');
     const topic = selectedChapter !== 'All'
       ? getPyqTopicByExplorerChapter(selectedSubject, selectedChapter)
       : null;
@@ -523,7 +562,7 @@ export default function PYQExplorerView({
     } else {
       pyqPopRef.current = false;
     }
-  }, [selectedSubject, selectedChapter]);
+  }, [selectedExamKey, selectedSubject, selectedChapter]);
 
   useEffect(() => {
     const cleanQ = searchQuery.trim();
@@ -626,8 +665,9 @@ export default function PYQExplorerView({
   };
 
   const resetSelection = () => {
-    setSelectedExamKey('alp');
-    setSelectedYearKey('alp-2026');
+    const fallbackExam = initialPrefPyqKey || 'alp';
+    setSelectedExamKey(fallbackExam);
+    setSelectedYearKey(defaultYearForExam(fallbackExam));
     setSelectedTradeKey('electrician');
     setSelectedSubject('All');
     setSelectedChapter('All');
@@ -712,7 +752,22 @@ export default function PYQExplorerView({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-5 min-w-0">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-4 sm:space-y-5 min-w-0">
+      {sscOnlyPref && (
+        <div className="rounded-2xl border border-[#CBD5E1] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xs">
+          <p className="text-[12.5px] sm:text-[13px] font-semibold text-[#102A43] dark:text-[#E2E8F0]">
+            Preparing for <span className="font-extrabold">{sscOnlyPref.label}</span>? This PYQ bank holds Railway (RRB) papers — open your SSC official shift papers directly:
+          </p>
+          <button
+            type="button"
+            onClick={() => goRoute(`mock-tests?exam=${sscOnlyPref.mockKey}`)}
+            className="min-h-[36px] px-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-extrabold cursor-pointer transition-colors"
+          >
+            Open {sscOnlyPref.label} Papers →
+          </button>
+        </div>
+      )}
+
       <ContinueTestsSection
         savedSessions={savedSessions}
         railwayTests={railwayTests}
@@ -824,7 +879,7 @@ export default function PYQExplorerView({
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <button
               type="button"
-              onClick={() => goRoute('mock-tests')}
+              onClick={() => goRoute(selectedExamKey && selectedExamKey !== 'all' ? `mock-tests?exam=${selectedExamKey}` : 'mock-tests')}
               className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-black cursor-pointer transition-colors"
             >
               8,300+ CBT Mocks →
@@ -1554,7 +1609,7 @@ export default function PYQExplorerView({
             type="button"
             onClick={() => setMobileNavOpen(true)}
             aria-label="Open PYQ Question Navigator"
-            className="lg:hidden fixed right-0 top-1/2 -translate-y-1/2 z-40 w-11 sm:w-12 min-h-[120px] py-3.5 px-1.5 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all"
+            className="lg:hidden fixed right-0 top-[32%] -translate-y-1/2 z-40 w-10 min-h-[104px] py-3 px-1 rounded-l-2xl bg-[#0F172A] hover:bg-[#1E293B] text-white rp-keep-white border-2 border-r-0 border-[#EA580C]/85 hover:border-[#EA580C] shadow-[-6px_6px_22px_rgba(15,23,42,0.38)] flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-all"
           >
             <ChevronLeft className="w-5 h-5 text-[#FB923C] shrink-0" />
             <span className="text-[11px] font-black tracking-[0.16em] [writing-mode:vertical-rl] rotate-180 text-white rp-keep-white leading-none">

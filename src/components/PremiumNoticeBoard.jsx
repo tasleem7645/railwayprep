@@ -29,17 +29,40 @@ export function isPremiumNoticeBoardVisible(activeTab = 'home', suppressed = fal
   return !suppressed && !EXCLUDED_ROUTES.has(baseRoute) && !baseRoute.startsWith('embed/');
 }
 
-// Move the stacked banners below main content on high-intent SEO landing
-// pages so the H1 and primary actions render above the fold on mobile.
+// Move the stacked banners below main content on high-intent SEO, explorer,
+// study, tool, and exam landing pages so the H1, filters, and primary actions
+// always render immediately above the fold on mobile & desktop.
 export function shouldPlaceNoticeBoardBelowContent(activeTab = 'home') {
   const baseRoute = String(activeTab || 'home').toLowerCase().replace(/^hi\//, '');
+  if (!baseRoute || baseRoute === 'home') return false;
   return (
     baseRoute === 'mock-tests' ||
+    baseRoute === 'pyq-explorer' ||
+    baseRoute.startsWith('pyq/') ||
+    baseRoute === 'super-coaching' ||
+    baseRoute === 'notes' ||
+    baseRoute.startsWith('notes/') ||
+    baseRoute === 'free-pdfs' ||
+    baseRoute === 'daily-quiz' ||
+    baseRoute === 'current-affairs' ||
+    baseRoute === 'live-tests' ||
+    baseRoute === 'leaderboard' ||
+    baseRoute === 'group-test' ||
+    baseRoute === 'syllabus' ||
+    baseRoute === 'guides' ||
+    baseRoute.startsWith('guides/') ||
+    baseRoute === 'books' ||
+    baseRoute === 'railway-updates' ||
+    baseRoute === 'ssc-updates' ||
+    baseRoute === 'cutoff-predictor' ||
+    baseRoute === 'shift-wise-marks-analysis' ||
+    baseRoute === 'ai-personal-mock' ||
+    baseRoute === 'tools' ||
+    baseRoute.startsWith('tools/') ||
     baseRoute === 'rrb' ||
     baseRoute.startsWith('rrb/') ||
-    baseRoute === 'rrb-ntpc-city-intimation-slip' ||
-    // Checker/cutoff tools first (Bug 24): banners stay, below the tool.
-    baseRoute === 'cutoff-predictor' ||
+    baseRoute.startsWith('rrb-') ||
+    baseRoute.startsWith('ssc-') ||
     baseRoute.includes('answer-key')
   );
 }
@@ -64,6 +87,7 @@ export default function PremiumNoticeBoard({
   suppressed = false,
   isPaidPro = false,
   placement = 'top',
+  variant = 'full',
   onOpenOffer,
   onOpenRefer,
   onOpenLiveTests,
@@ -249,11 +273,57 @@ export default function PremiumNoticeBoard({
       ? 'print:hidden px-3 sm:px-6 lg:px-8 pt-2 pb-5'
       : 'print:hidden px-3 sm:px-6 lg:px-8 pt-3';
 
+  // Slim 1-row Testbook-style top bar for Homepage so the Hero, Search,
+  // Exam Picker, Mock Tests & PYQs render cleanly above the fold.
+  if (variant === 'slim') {
+    return (
+      <div
+        role="region"
+        aria-label={isPaidPro ? 'Refer and Earn' : 'Pass Pro New Year Offer'}
+        className="print:hidden rp-keep-dark bg-gradient-to-r from-[#181B22] via-[#1E2330] to-[#181B22] border-b border-[#EA580C]/40 text-white"
+      >
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-2 text-xs">
+          <button
+            type="button"
+            onClick={handlePassProCta}
+            className="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer"
+          >
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#EA580C] px-2 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-white rp-keep-white">
+              {isPaidPro ? <Users className="w-2.5 h-2.5" aria-hidden="true" /> : <Crown className="w-2.5 h-2.5 text-[#FDE68A]" aria-hidden="true" />}
+              {isPaidPro ? 'Refer' : '1 Yr + 6M Free'}
+            </span>
+            <span className="truncate font-bold text-slate-100 rp-keep-white text-[11.5px] sm:text-[12.5px] tabular-nums">
+              {isPaidPro ? (
+                'Refer friends & earn a free 3-month Pass'
+              ) : (
+                <>
+                  <span className="line-through text-slate-400 mr-1">₹350</span>
+                  <span className="text-[#FDBA74] font-black mr-1">Pay ₹49</span>
+                  <span className="hidden sm:inline text-slate-300 font-semibold">· 18M Pass Pro · 8,300+ Mocks &amp; Ad-free</span>
+                  <span className="sm:hidden text-slate-300 font-semibold">· 18M Pass Pro</span>
+                </>
+              )}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={handlePassProCta}
+            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#EA580C] hover:bg-[#C24E0A] px-2.5 sm:px-3.5 py-1 text-[11px] font-black text-white rp-keep-white cursor-pointer whitespace-nowrap transition-colors"
+          >
+            <span>{isPaidPro ? 'Refer' : 'Claim ₹49'}</span>
+            <ArrowRight className="w-3 h-3" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={wrapperClass}>
       <div className="max-w-7xl mx-auto flex flex-col gap-2.5">
         {/* 1) Pass Pro Focus Banner — separate, always visible, no rotation,
             no close button. Selling focus stays constant. */}
+        {variant !== 'notice-only' && (
         <section
           role="region"
           aria-label={isPaidPro ? 'Refer and Earn' : 'Pass Pro New Year Offer'}
@@ -317,6 +387,7 @@ export default function PremiumNoticeBoard({
             </button>
           </div>
         </section>
+        )}
 
         {/* 2) Premium Notice Board — separate compact navy board below the
             Pass Pro banner. Rotates Live Contest + CMS notices only. */}

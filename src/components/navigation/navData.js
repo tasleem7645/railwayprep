@@ -56,14 +56,11 @@ export const NAV_EXAMS = [
     id: 'rpf',
     label: 'RPF SI & Constable',
     labelHi: 'RPF SI व कॉन्स्टेबल',
-    sub: 'CBT pattern & practice sets',
-    subHi: 'CBT पैटर्न व अभ्यास सेट',
+    sub: 'SI & Constable · 366 official CBT tests',
+    subHi: 'SI व कॉन्स्टेबल · 366 CBT मॉक टेस्ट',
     goal: 'RPF SI & Constable',
     landing: 'rrb-rpf',
-    // JE/RPF have no dedicated mock-test track yet — every entry point is
-    // labelled "Practice Sets" and links the honest PYQ practice sets on
-    // the exam landing page, never a mock-test promise.
-    testSearch: null,
+    testSearch: '?exam=rpf',
     answerKey: 'tools/rrb-answer-key-calculator',
     cutoff: null,
   },
@@ -83,11 +80,11 @@ export const NAV_EXAMS = [
     id: 'je',
     label: 'RRB JE',
     labelHi: 'RRB JE',
-    sub: 'Junior Engineer · CBT 1 & 2',
-    subHi: 'जूनियर इंजीनियर · CBT 1 व 2',
+    sub: 'Junior Engineer · CBT-1 & CBT-2 (274 tests)',
+    subHi: 'जूनियर इंजीनियर · CBT 1 व 2 (274 टेस्ट)',
     goal: 'RRB JE & DMS (CEN 04/2026)',
     landing: 'rrb-je',
-    testSearch: null,
+    testSearch: '?exam=je',
     answerKey: 'tools/rrb-technician-je-answer-key-calculator',
     cutoff: null,
   },
@@ -264,8 +261,9 @@ export function examSubSections(exam, { testCountLabel, pyqCountLabel } = {}) {
       'FREE'
     ));
   }
+  const pyqExamKey = exam.id === 'ntpc' ? 'ntpc-grad' : exam.id === 'technician' ? 'tech3' : exam.id;
   links.push(
-    item('PYQ Practice', `Topic-wise previous-year questions${pyqCountLabel ? ` · ${pyqCountLabel} questions` : ''}`, { tab: 'pyq-explorer', search: '', examId: exam.id }),
+    item('PYQ Practice', `Topic-wise previous-year questions${pyqCountLabel ? ` · ${pyqCountLabel} questions` : ''}`, { tab: 'pyq-explorer', search: `?exam=${pyqExamKey}`, examId: exam.id }),
     item('Syllabus & Pattern', `${exam.label} stages, subjects and marks`, { tab: exam.landing, examId: exam.id }),
     item('RRB Answer Key Checker', 'Score, rank and cutoff estimate', { tab: exam.answerKey, examId: exam.id }, 'FREE'),
     item('Notes', 'Maths and NCERT Science chapters', { tab: 'super-coaching', hubMode: 'home', examId: exam.id })
@@ -327,7 +325,7 @@ function testTrackItems(track) {
     item('Sectional Tests', 'Subject-wise timed practice', { tab: 'mock-tests', search: `${base}&mode=sectional`, examId: track.examId }),
     item('Subject → Chapter → Topic', 'Chapter and topic drills', { tab: 'mock-tests', search: `${base}&mode=subject`, examId: track.examId }),
     item('Daily Quiz', "Today's 10 questions", { tab: 'daily-quiz', examId: track.examId }, 'FREE'),
-    item('PYQ Practice', 'Previous-year questions with solutions', { tab: 'pyq-explorer', search: '', examId: track.examId }),
+    item('PYQ Practice', 'Previous-year questions with solutions', { tab: 'pyq-explorer', search: `?exam=${track.id === 'tech1' ? 'tech3' : track.id}`, examId: track.examId }),
   ];
   if (track.id === 'alp') {
     items.splice(1, 0,
@@ -387,11 +385,12 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           null,
           'Railway Test Series'
         )),
-        rail('je-rpf-practice', 'JE & RPF Practice Sets', 'PYQ sets — no dedicated mock track yet', { tab: 'rrb-je' }, [
-          item('RRB JE Practice Sets', 'Maths, Science, Reasoning & GA PYQs', { tab: 'rrb-je', examId: 'je' }, 'FREE'),
-          item('RPF Practice Sets', 'GA, Arithmetic & Reasoning PYQs', { tab: 'rrb-rpf', examId: 'rpf' }, 'FREE'),
-          item('PYQ Practice', 'Topic-wise previous-year questions', { tab: 'pyq-explorer', search: '' }),
-        ], 'PRACTICE SETS', 'Railway Test Series'),
+        rail('je-rpf-mocks', 'RRB JE & RPF Mock Tests', '274 JE + 366 RPF official shift tests', { tab: 'mock-tests', search: '?exam=je' }, [
+          item('RRB JE Mock Tests', 'CBT-1 & CBT-2 (Civil, Elec, Mech, Electronics, CMA, CMS) · 274 tests', { tab: 'mock-tests', search: '?exam=je', examId: 'je' }, 'FREE'),
+          item('RPF SI & Constable Mock Tests', 'SI 113 + Constable 253 · 366 official tests', { tab: 'mock-tests', search: '?exam=rpf', examId: 'rpf' }, 'FREE'),
+          item('RRB JE PYQ Practice', 'Topic-wise JE previous-year questions', { tab: 'pyq-explorer', search: '?exam=je', examId: 'je' }),
+          item('RPF PYQ Practice', 'Topic-wise RPF previous-year questions', { tab: 'pyq-explorer', search: '?exam=rpf', examId: 'rpf' }),
+        ], null, 'Railway Test Series'),
         rail('ssc-mock-tests', 'SSC Mock Tests', 'SSC GD, MTS, CGL Tier-I + Tier-II, CHSL Tier-I + Tier-II, Delhi Police Constable, Selection Post, Stenographer, JE Civil, Electrical & Mechanical, SI Delhi Police & CAPF, JHT — free to start', { tab: 'ssc-gd' }, [
           item('SSC GD Mock Tests', '102 shifts · 965 tests · 121 free', { tab: 'ssc-gd' }, '✨ NEW'),
           item('SSC MTS Mock Tests', '36 shifts (2025) · 409 tests · 72 free', { tab: 'ssc-mts' }, '✨ NEW'),
@@ -401,9 +400,8 @@ export function buildNavMenus({ testCountLabel, pyqCountLabel } = {}) {
           item('SSC Delhi Police Constable Mock Tests', '39 shifts (2025) · 383 tests · 60 free', { tab: 'ssc-delhi-police-constable' }, '✨ NEW'),
           item('SSC Selection Post Mock Tests', 'Phase-13 · 20 papers · 201 tests · 61 free', { tab: 'ssc-selection-post' }, '✨ NEW'),
           item('SSC Stenographer Answer Key Checker', 'CBE score (+1 / -0.25), grade and category-wise cutoff estimate', { tab: 'tools/ssc-stenographer-answer-key-calculator' }, 'FREE'),
-          item('SSC Stenographer Mock Tests', '2025 + 2024 · 15 papers · 187 tests · 37 free', { tab: 'ssc-stenographer' }, '✨ NEW'),
-          item('SSC Stenographer Dictation Skill Tool', 'Free 80/100 wpm dictation + transcription practice', { tab: 'tools/ssc-stenographer-skill-test' }, 'FREE'),
           item('SSC Stenographer Mock Tests', '2025 + 2024 · 15 papers · 187 tests · 37 free + Dictation Skill Tool', { tab: 'ssc-stenographer' }, '✨ NEW'),
+          item('SSC Stenographer Dictation Skill Tool', 'Free 80/100 wpm dictation + transcription practice', { tab: 'tools/ssc-stenographer-skill-test' }, 'FREE'),
           item('SSC SI Delhi Police & CAPF Mock Tests', 'Paper-I 20 shifts + Paper-II · 294 tests · 38 free', { tab: 'ssc-si-delhi-police-capf' }, '✨ NEW'),
           item('SSC JHT Mock Tests', 'Paper-I 8 papers · 106 tests · 44 free + Descriptive tool', { tab: 'ssc-jht' }, '✨ NEW'),
           item('SSC JHT Descriptive Practice Tool', 'Free translation + essay practice · 10 sets', { tab: 'tools/ssc-jht-descriptive-practice' }, 'FREE'),

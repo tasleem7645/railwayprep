@@ -1,23 +1,34 @@
 import React from 'react';
 import { examFromGoal } from './navigation/navData';
+import { examById, prefIdToMockExamKey } from '../utils/examPreferences';
 import { Home, CheckSquare, Compass, BookOpen, FileText } from 'lucide-react';
 
-// Mobile bottom nav: Home · Tests · Explore (big centre button opening the
-// full-screen selector) · Notes · PYQs. UI chrome is professional English
-// regardless of the student's Hindi/English content preference.
+// Mobile bottom nav: Home · Mocks · Explore (big centre button opening the
+// full-screen selector) · Notes · PYQs. Always honours the student's chosen
+// exams (Railway OR SSC) without truncating labels on 360px phones.
 export default function MobileBottomNav({
   activeTab,
   onSelectTab,
   onOpenExplore,
   selectedGoal = '',
+  examPreferences = [],
 }) {
+  const firstPref = Array.isArray(examPreferences) && examPreferences.length ? examPreferences[0] : null;
+  const firstPrefMeta = firstPref ? examById(firstPref) : null;
+  const firstPrefMockKey = firstPref ? prefIdToMockExamKey(firstPref) : null;
   const exam = examFromGoal(selectedGoal);
+  const mocksLabel = firstPrefMockKey || exam.testSearch ? 'Mocks' : 'Sets';
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'mock-tests', label: exam.testSearch ? 'Mock Tests' : 'Practice Sets', icon: CheckSquare },
+    {
+      id: 'mock-tests',
+      label: mocksLabel,
+      ariaLabel: firstPrefMeta ? `Mock Tests — ${firstPrefMeta.label}` : 'Mock Tests',
+      icon: CheckSquare,
+    },
     { id: 'explore', label: 'Explore', icon: Compass, centre: true },
     { id: 'super-coaching', label: 'Notes', ariaLabel: 'Notes — Maths and NCERT chapters', icon: BookOpen },
-    { id: 'pyq-explorer', label: 'PYQ Practice', icon: FileText },
+    { id: 'pyq-explorer', label: 'PYQs', ariaLabel: 'PYQ Practice — Previous year questions', icon: FileText },
   ];
 
   return (

@@ -125,6 +125,50 @@ export const EXAM_HIERARCHY = [
       },
     ],
   },
+  {
+    key: 'je',
+    label: 'RRB JE (Junior Engineer — CBT-1 & CBT-2)',
+    shortLabel: 'RRB JE',
+    years: [
+      {
+        key: 'je-2025-cbt1',
+        label: '2025 CBT-1 (CEN 05/2025) • Official Papers',
+        shortLabel: '2025 CBT-1',
+        filter: (t) => t.examYear === 'je-2025-cbt1' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+      {
+        key: 'je-2024-cbt1',
+        label: '2024 CBT-1 (CEN 03/2024) • Official Papers',
+        shortLabel: '2024 CBT-1',
+        filter: (t) => t.examYear === 'je-2024-cbt1' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+      {
+        key: 'je-2024-cbt2',
+        label: '2024 CBT-2 (CEN 03/2024) • Branch Papers',
+        shortLabel: '2024 CBT-2',
+        filter: (t) => t.examYear === 'je-2024-cbt2' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+    ],
+  },
+  {
+    key: 'rpf',
+    label: 'RRB RPF (SI & Constable)',
+    shortLabel: 'RRB RPF',
+    years: [
+      {
+        key: 'rpf-2024-constable',
+        label: '2024 Constable (CEN RPF 02/2024) • Held Mar 2025 (36 Shifts)',
+        shortLabel: 'Constable 2024',
+        filter: (t) => t.examYear === 'rpf-2024-constable' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+      {
+        key: 'rpf-2024-si',
+        label: '2024 Sub-Inspector (CEN RPF 01/2024) • Held Dec 2024 (15 Shifts)',
+        shortLabel: 'SI 2024',
+        filter: (t) => t.examYear === 'rpf-2024-si' && t.category !== 'sectional' && t.category !== 'chapter-wise',
+      },
+    ],
+  },
 ];
 
 export function normalizeSubjectName(section = '') {

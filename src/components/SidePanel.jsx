@@ -42,6 +42,7 @@ import { PYQ_COUNT_LABEL, TEST_COUNT_LABEL } from '../constants';
 import { getStoredTheme, setTheme, THEME_EVENT } from '../utils/theme';
 import { isUserAdmin } from '../lib/supabaseConfig';
 import { getDarkRailBadgeClass } from '../utils/promoBadges';
+import { examById, prefIdToBoard, prefIdToMockExamKey } from '../utils/examPreferences';
 import PassDaysRemaining from './PassDaysRemaining';
 import PassTypeBadge from './PassTypeBadge';
 import ContributorRoleBadge, { useMyContributorPanel } from './ContributorRoleBadge';
@@ -63,6 +64,7 @@ export default function SidePanel({
   onClose,
   onOpenDesktop,
   activeTab = 'home',
+  examPreferences = [],
   user = null,
   profile = null,
   hasPassPro = false,
@@ -85,6 +87,38 @@ export default function SidePanel({
 }) {
   const [dark, setDark] = useState(() => getStoredTheme() === 'dark');
   const [showMoreNav, setShowMoreNav] = useState(false);
+  const [showRrbGroup, setShowRrbGroup] = useState(() => /^rrb/.test(String(activeTab || '')));
+  const [showSscGroup, setShowSscGroup] = useState(() => /^ssc/.test(String(activeTab || '')));
+
+  useEffect(() => {
+    const t = String(activeTab || '');
+    if (/^rrb/.test(t)) setShowRrbGroup(true);
+    if (/^ssc/.test(t)) setShowSscGroup(true);
+  }, [activeTab]);
+
+  const pinnedItems = useMemo(() => {
+    if (!Array.isArray(examPreferences) || !examPreferences.length) return [];
+    const seen = new Set();
+    return examPreferences
+      .map((prefId) => {
+        const meta = examById(prefId);
+        if (!meta) return null;
+        const mockKey = prefIdToMockExamKey(prefId);
+        const key = mockKey || meta.landing || prefId;
+        if (seen.has(key)) return null;
+        seen.add(key);
+        return {
+          key,
+          label: meta.label,
+          board: prefIdToBoard(prefId),
+          action: mockKey
+            ? { tab: 'mock-tests', search: `?exam=${mockKey}` }
+            : { tab: meta.landing || meta.checker, search: '' },
+          tab: mockKey ? 'mock-tests' : meta.landing,
+        };
+      })
+      .filter(Boolean);
+  }, [examPreferences]);
 
   useEffect(() => {
     const onTheme = (e) => setDark(e.detail?.theme === 'dark');
@@ -324,6 +358,26 @@ export default function SidePanel({
       {/* Scrollable Navigation Links */}
       <div className="flex-1 overflow-y-auto overscroll-contain px-3 space-y-1 pb-3">
         <nav aria-label="Main workspace navigation" className="space-y-0.5">
+          {pinnedItems.length > 0 && (
+            <div className="mb-2 pb-2 border-b border-white/10 space-y-0.5">
+              <p className="px-3 pt-1 pb-1 text-[10px] font-black uppercase tracking-wider text-[#FB923C]">
+                My Target Exams ({pinnedItems.length})
+              </p>
+              {pinnedItems.map((pi) => (
+                <NavItem
+                  key={pi.key}
+                  icon={Target}
+                  label={pi.label}
+                  badge={pi.board === 'ssc' ? 'SSC' : pi.board === 'railway' ? 'RRB' : null}
+                  onClick={() => go(pi.action)}
+                />
+              ))}
+            </div>
+          )}
+
+          <p className="px-3 pt-1 pb-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
+            Workspace
+          </p>
           <NavItem icon={Home} label="Dashboard" tab="home" onClick={() => go({ tab: 'home', search: '' })} />
           <NavItem
             icon={ClipboardList}
@@ -340,121 +394,11 @@ export default function SidePanel({
             onClick={() => go({ tab: 'pyq-explorer', search: '' })}
           />
           <NavItem
-            icon={TrendingUp}
-            label="My Progress"
-            tab="ai-personal-mock"
-            onClick={() => (user ? run(onOpenDashboard) : go({ tab: 'ai-personal-mock', search: '' }))}
-          />
-          <NavItem
             icon={KeyRound}
             label="Answer Key Checker"
             tab="tools/rrb-answer-key-calculator"
             badge="⚡ TRENDING"
             onClick={() => go({ tab: 'tools/rrb-answer-key-calculator', search: '' })}
-          />
-          {/* Railway first, SSC its own section — never mixed (Bug 22) */}
-          <p className="px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
-            Railway Exams
-          </p>
-          <NavItem icon={ClipboardList} label="RRB NTPC Mock Tests" tab="rrb-ntpc" onClick={() => go({ tab: 'rrb-ntpc', search: '' })} />
-          <NavItem icon={ClipboardList} label="RRB ALP Mock Tests" tab="rrb-alp" onClick={() => go({ tab: 'rrb-alp', search: '' })} />
-          <NavItem icon={ClipboardList} label="RRB Group D Mock Tests" tab="rrb-group-d" onClick={() => go({ tab: 'rrb-group-d', search: '' })} />
-          <NavItem icon={ClipboardList} label="RRB JE Mock Tests" tab="rrb-je" onClick={() => go({ tab: 'rrb-je', search: '' })} />
-          <NavItem icon={ClipboardList} label="RRB Technician Mock Tests" tab="rrb-technician" onClick={() => go({ tab: 'rrb-technician', search: '' })} />
-          <NavItem icon={ShieldCheck} label="RPF Constable & SI Mock Tests" tab="rrb-rpf" onClick={() => go({ tab: 'rrb-rpf', search: '' })} />
-          <p className="px-3 pt-3 pb-1 text-[10px] font-black uppercase tracking-wider text-[#5B6570] dark:text-[#94A3B8]">
-            SSC Exams
-          </p>
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC GD Mock Tests"
-            tab="ssc-gd"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-gd', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC MTS Mock Tests"
-            tab="ssc-mts"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-mts', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC CGL Tier-I Mock Tests"
-            tab="ssc-cgl-tier-1"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-cgl-tier-1', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC CGL Tier-II Mock Tests"
-            tab="ssc-cgl-tier-2"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-cgl-tier-2', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC CHSL (Tier-I + Tier-II) Mock Tests"
-            tab="ssc-chsl"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-chsl', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC Delhi Police Constable Mock Tests"
-            tab="ssc-delhi-police-constable"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-delhi-police-constable', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC Selection Post Mock Tests"
-            tab="ssc-selection-post"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-selection-post', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC Stenographer Mock Tests"
-            tab="ssc-stenographer"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-stenographer', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC JE Civil, Electrical & Mechanical Mock Tests"
-            tab="ssc-je"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-je', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC SI Delhi Police & CAPF Mock Tests"
-            tab="ssc-si-delhi-police-capf"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-si-delhi-police-capf', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC JHT Hindi Translators Mock Tests"
-            tab="ssc-jht"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-jht', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC Delhi Police Head Constable Mock Tests"
-            tab="ssc-delhi-police-head-constable"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-delhi-police-head-constable', search: '' })}
-          />
-          <NavItem
-            icon={ShieldCheck}
-            label="SSC Delhi Police Driver Mock Tests"
-            tab="ssc-delhi-police-driver"
-            badge="✨ NEW"
-            onClick={() => go({ tab: 'ssc-delhi-police-driver', search: '' })}
           />
           <NavItem
             icon={Radio}
@@ -475,7 +419,6 @@ export default function SidePanel({
             icon={Zap}
             label="Daily Quiz"
             tab="daily-quiz"
-            badge="✨ NEW"
             onClick={() => go({ tab: 'daily-quiz', search: '' })}
           />
           <NavItem
@@ -486,17 +429,70 @@ export default function SidePanel({
             onClick={() => go({ tab: 'free-pdfs', search: '' })}
           />
           <NavItem
-            icon={MapPin}
-            label="21 RRB Zones"
-            tab="rrb"
-            onClick={() => go({ tab: 'rrb', search: '' })}
+            icon={TrendingUp}
+            label="My Progress"
+            tab="ai-personal-mock"
+            onClick={() => (user ? run(onOpenDashboard) : go({ tab: 'ai-personal-mock', search: '' }))}
           />
           <NavItem
             icon={Wrench}
-            label="All 21 Tools"
+            label="All Tools"
             tab="tools"
             onClick={() => go({ tab: 'tools', search: '' })}
           />
+
+          {/* Collapsible Exam Directories: Railway & SSC stay strictly separate and calm */}
+          <div className="pt-2 mt-1 border-t border-white/10">
+            <button
+              type="button"
+              onClick={() => setShowRrbGroup((v) => !v)}
+              aria-expanded={showRrbGroup}
+              className="w-full px-3 py-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
+            >
+              <span>Railway Exams (7)</span>
+              {showRrbGroup ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            </button>
+            {showRrbGroup && (
+              <div className="mt-0.5 space-y-0.5 pl-0.5">
+                <NavItem icon={ClipboardList} label="RRB NTPC" tab="rrb-ntpc" onClick={() => go({ tab: 'mock-tests', search: '?exam=ntpc-grad' })} />
+                <NavItem icon={ClipboardList} label="RRB ALP" tab="rrb-alp" onClick={() => go({ tab: 'mock-tests', search: '?exam=alp' })} />
+                <NavItem icon={ClipboardList} label="RRB Group D" tab="rrb-group-d" onClick={() => go({ tab: 'mock-tests', search: '?exam=groupd' })} />
+                <NavItem icon={ClipboardList} label="RRB Technician" tab="rrb-technician" onClick={() => go({ tab: 'mock-tests', search: '?exam=tech3' })} />
+                <NavItem icon={ClipboardList} label="RRB JE" tab="rrb-je" onClick={() => go({ tab: 'mock-tests', search: '?exam=je' })} />
+                <NavItem icon={ShieldCheck} label="RPF Constable & SI" tab="rrb-rpf" onClick={() => go({ tab: 'mock-tests', search: '?exam=rpf' })} />
+                <NavItem icon={MapPin} label="21 RRB Zones" tab="rrb" onClick={() => go({ tab: 'rrb', search: '' })} />
+              </div>
+            )}
+          </div>
+
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setShowSscGroup((v) => !v)}
+              aria-expanded={showSscGroup}
+              className="w-full px-3 py-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer"
+            >
+              <span>SSC Exams (13)</span>
+              {showSscGroup ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            </button>
+            {showSscGroup && (
+              <div className="mt-0.5 space-y-0.5 pl-0.5">
+                <NavItem icon={ShieldCheck} label="SSC GD Constable" tab="ssc-gd" onClick={() => go({ tab: 'ssc-gd', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC MTS & Havaldar" tab="ssc-mts" onClick={() => go({ tab: 'ssc-mts', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC CGL Tier-I" tab="ssc-cgl-tier-1" onClick={() => go({ tab: 'ssc-cgl-tier-1', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC CGL Tier-II" tab="ssc-cgl-tier-2" onClick={() => go({ tab: 'ssc-cgl-tier-2', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC CHSL (Tier-I + II)" tab="ssc-chsl" onClick={() => go({ tab: 'ssc-chsl', search: '' })} />
+                <NavItem icon={ShieldCheck} label="Delhi Police Constable" tab="ssc-delhi-police-constable" onClick={() => go({ tab: 'ssc-delhi-police-constable', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC Selection Post" tab="ssc-selection-post" onClick={() => go({ tab: 'ssc-selection-post', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC Stenographer" tab="ssc-stenographer" onClick={() => go({ tab: 'ssc-stenographer', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC JE (CE/EE/ME)" tab="ssc-je" onClick={() => go({ tab: 'ssc-je', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC SI DP & CAPF" tab="ssc-si-delhi-police-capf" onClick={() => go({ tab: 'ssc-si-delhi-police-capf', search: '' })} />
+                <NavItem icon={ShieldCheck} label="SSC JHT Translators" tab="ssc-jht" onClick={() => go({ tab: 'ssc-jht', search: '' })} />
+                <NavItem icon={ShieldCheck} label="Delhi Police HC" tab="ssc-delhi-police-head-constable" onClick={() => go({ tab: 'ssc-delhi-police-head-constable', search: '' })} />
+                <NavItem icon={ShieldCheck} label="Delhi Police Driver" tab="ssc-delhi-police-driver" onClick={() => go({ tab: 'ssc-delhi-police-driver', search: '' })} />
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Expandable More Practice & Account Controls */}

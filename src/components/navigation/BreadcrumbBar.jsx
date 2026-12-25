@@ -17,6 +17,13 @@ const LABELS = {
   pricing: 'Plans & Pricing',
   books: 'Recommended Books',
   'free-pdfs': 'Free Notes PDFs',
+  'group-test': 'Group Test',
+  'railway-updates': 'Railway Updates',
+  'ssc-updates': 'SSC Updates',
+  support: 'Help & Support',
+  'cutoff-predictor': 'Cutoff Predictor',
+  'shift-wise-marks-analysis': 'Shift-wise Analysis',
+  'ai-personal-mock': 'My Personal Mock',
   hi: 'Hindi Home',
 };
 

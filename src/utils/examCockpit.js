@@ -19,7 +19,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=alp' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=alp' },
         answerKey: { label: 'Answer Key', tab: 'tools/rrb-alp-answer-key-calculator' },
         cutoff: { label: 'Cutoff', tab: 'rrb-alp-cutoff' },
         special: [
@@ -31,7 +31,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ntpc-grad' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ntpc-grad' },
         answerKey: { label: 'Answer Key', tab: 'tools/rrb-ntpc-answer-key-calculator' },
         cutoff: { label: 'Cutoff', tab: 'rrb-ntpc-cutoff' },
         special: [
@@ -43,7 +43,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=ntpc-ug' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=ntpc-ug' },
         answerKey: { label: 'Answer Key', tab: 'tools/rrb-ntpc-answer-key-calculator' },
         cutoff: { label: 'Cutoff', tab: 'rrb-ntpc-cutoff' },
         special: [
@@ -55,7 +55,7 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=groupd' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=groupd' },
         answerKey: { label: 'Answer Key', tab: 'tools/rrb-group-d-answer-key-calculator' },
         cutoff: { label: 'Cutoff', tab: 'rrb-group-d-cutoff' },
         special: [{ label: 'Zone Finder', tab: 'tools/rrb-zone-finder' }],
@@ -64,16 +64,34 @@ export function getExamQuickLinks(cardId = '', fallbackMeta = null) {
       return {
         ...base,
         mocks: { label: 'Mocks', tab: 'mock-tests', search: '?exam=tech3' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=tech3' },
         answerKey: { label: 'Answer Key', tab: 'tools/rrb-technician-je-answer-key-calculator' },
         cutoff: { label: 'Cutoff', tab: 'rrb-technician-cutoff' },
+        special: [{ label: '21 Zones', tab: 'rrb' }],
+      };
+    case 'je':
+      return {
+        ...base,
+        mocks: { label: 'JE Mocks', tab: 'mock-tests', search: '?exam=je' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=je' },
+        answerKey: { label: 'Answer Key', tab: 'tools/rrb-technician-je-answer-key-calculator' },
+        cutoff: { label: 'Syllabus', tab: 'rrb-je' },
+        special: [{ label: '21 Zones', tab: 'rrb' }],
+      };
+    case 'rpf':
+      return {
+        ...base,
+        mocks: { label: 'RPF Mocks', tab: 'mock-tests', search: '?exam=rpf' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=rpf' },
+        answerKey: { label: 'Answer Key', tab: 'tools/rrb-answer-key-calculator' },
+        cutoff: { label: 'Syllabus', tab: 'rrb-rpf' },
         special: [{ label: '21 Zones', tab: 'rrb' }],
       };
     case 'rpf-je':
       return {
         ...base,
         mocks: { label: 'JE Mocks', tab: 'mock-tests', search: '?exam=je' },
-        pyqs: { label: 'PYQs', tab: 'pyq-explorer' },
+        pyqs: { label: 'PYQs', tab: 'pyq-explorer', search: '?exam=je' },
         answerKey: { label: 'Answer Key', tab: 'tools/rrb-technician-je-answer-key-calculator' },
         cutoff: null,
         special: [
@@ -211,6 +229,8 @@ const CARD_MATCH_PATTERNS = {
   'ntpc-ug': [/ntpc[-_\s]?ug/i, /ntpc.*12th|undergrad/i],
   groupd: [/group[-_\s]?d/i, /level[-_\s]?1/i],
   technician: [/tech/i, /technician/i],
+  je: [/\brrb[-_\s]?je\b/i, /junior[-_\s]?engineer/i],
+  rpf: [/\brpf\b/i],
   'rpf-je': [/\brpf\b/i, /rrb[-_\s]?je/i, /junior[-_\s]?engineer/i],
   'ssc-gd': [/ssc[-_\s]?gd/i, /\bgd\b/i],
   'ssc-mts': [/ssc[-_\s]?mts/i, /\bmts\b/i],
@@ -234,11 +254,13 @@ function matchesCardId(cardId, text) {
 
 export function getExamTotalTests(cardId, counts = {}) {
   switch (cardId) {
-    case 'alp': return counts.alp || 459;
-    case 'ntpc-grad': return 459;
-    case 'ntpc-ug': return 620;
-    case 'groupd': return counts.groupd || 775;
+    case 'alp': return counts.alp || 582;
+    case 'ntpc-grad': return counts['ntpc-grad'] || 459;
+    case 'ntpc-ug': return counts['ntpc-ug'] || 620;
+    case 'groupd': return counts.groupd || 850;
     case 'technician': return counts.technician || 164;
+    case 'je': return counts.je || 274;
+    case 'rpf': return counts.rpf || 366;
     case 'rpf-je': return (counts.rpf || 366) + (counts.je || 274);
     default: return counts[cardId] || 0;
   }

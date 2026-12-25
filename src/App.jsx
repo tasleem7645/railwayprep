@@ -9,7 +9,7 @@ import BreadcrumbBar from './components/navigation/BreadcrumbBar';
 const SidePanel = lazyWithRetry(() => import('./components/SidePanel'), lazy);
 const TestSeriesPromo = lazyWithRetry(() => import('./components/TestSeriesPromo'), lazy);
 import { NAV_EXAMS, examFromGoal } from './components/navigation/navData';
-import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, prefIdToMockExamKey } from './utils/examPreferences';
+import { EXAM_PREFERENCES_EVENT, loadExamPreferences, saveExamPreferences, sanitizeExamPreferences, prefIdToMockExamKey, prefIdToPyqExamKey } from './utils/examPreferences';
 import UpdateManager from './components/UpdateManager';
 import {
   ensureAdSenseScriptLoaded,
@@ -971,6 +971,14 @@ export default function App() {
         }
       }
     }
+    if (action.tab === 'pyq-explorer' && !action.search) {
+      const pyqKey = (Array.isArray(examPreferences) ? examPreferences : [])
+        .map((id) => prefIdToPyqExamKey(id))
+        .find(Boolean);
+      if (pyqKey) {
+        action = { ...action, search: `?exam=${pyqKey}` };
+      }
+    }
     setActiveTab(action.tab, action.search !== undefined ? action.search : '');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -1495,7 +1503,7 @@ export default function App() {
         },
       });
       rawNonce = res?.rawNonce || '';
-    }, 4500);
+    }, 18000);
 
     return () => {
       cancelled = true;
@@ -2775,12 +2783,14 @@ export default function App() {
   const noticeBoardVisible = isPremiumNoticeBoardVisible(activeTab, promoSuppressed);
   const noticeBoardBelow = shouldPlaceNoticeBoardBelowContent(activeTab);
   const cookieBaseRoute = String(activeTab || '').toLowerCase().replace(/^hi\//, '');
+  const isHomeRoute = activeTab === 'home' || activeTab === 'hi';
   const noticeBoardNode = (
     <PremiumNoticeBoard
       activeTab={activeTab}
       suppressed={promoSuppressed}
       isPaidPro={isPaidPro}
       placement={noticeBoardBelow ? 'below' : 'top'}
+      variant={isHomeRoute ? 'slim' : 'full'}
       onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
       onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
       onOpenLiveTests={() => {
@@ -2793,6 +2803,25 @@ export default function App() {
       }}
     />
   );
+  const homeFullNoticeBoardNode = isHomeRoute ? (
+    <PremiumNoticeBoard
+      activeTab={activeTab}
+      suppressed={promoSuppressed}
+      isPaidPro={isPaidPro}
+      placement="below"
+      variant="notice-only"
+      onOpenOffer={() => openPassProModal('paid', 'pass_pro_annual')}
+      onOpenRefer={() => openPassProModal('referral', 'pass_pro_annual')}
+      onOpenLiveTests={() => {
+        setActiveTab('live-tests', '');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+      onNavigateTab={(tab) => {
+        handleNavigateFromFooter(tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+    />
+  ) : null;
 
   return (
     <ErrorBoundary>
@@ -2805,6 +2834,7 @@ export default function App() {
             onOpenDesktop={() => setDesktopSidebarOpen(true)}
             onClose={() => setDesktopSidebarOpen(false)}
             activeTab={activeTab}
+            examPreferences={examPreferences}
             user={session?.user || null}
             profile={profile}
             hasPassPro={hasPassPro}
@@ -3197,6 +3227,7 @@ export default function App() {
                 <AdBannerSlot slot="inFeedNative" onOpenPassPro={() => openPassProModal(null)} onOpenPdfModal={() => setIsPdfModalOpen(true)} hideAds={hideAdsForUser} />
               </div>
               <PYQExplorerView
+                examPreferences={examPreferences}
                 savedSessions={savedSessions}
                 onResumeTest={handleResumeTest}
                 onDiscardSavedSession={handleDiscardSavedSession}
@@ -3531,7 +3562,7 @@ export default function App() {
         )}
       </main>
 
-      {noticeBoardBelow && noticeBoardNode}
+      {noticeBoardBelow ? noticeBoardNode : homeFullNoticeBoardNode}
 
       {/* Footer with Legal & Compliance */}
       <Suspense fallback={<div className="min-h-[420px] bg-[#050811] border-t border-slate-800/80" aria-hidden="true" />}>
@@ -3554,6 +3585,7 @@ export default function App() {
       <MobileBottomNav
         activeTab={activeTab}
         selectedGoal={selectedGoal}
+        examPreferences={examPreferences}
         onOpenExplore={() => setIsExploreOpen(true)}
         onSelectTab={(tab) => {
           if (tab === 'super-coaching') {
@@ -3562,6 +3594,12 @@ export default function App() {
             return;
           }
           if (tab === 'mock-tests') {
+            const prefKey = prefIdToMockExamKey(examPreferences[0]);
+            if (prefKey) {
+              setNestedTestSelection(normalizeSelection({ examKey: prefKey }));
+              setActiveTab('mock-tests', `?exam=${prefKey}`);
+              return;
+            }
             const exam = examFromGoal(selectedGoal);
             if (exam.testSearch) {
               const esp = new URLSearchParams(exam.testSearch.replace(/^\?/, ''));
@@ -3569,7 +3607,14 @@ export default function App() {
               setActiveTab('mock-tests', exam.testSearch);
               return;
             }
-            setActiveTab('rrb-' + (exam.id === 'je' ? 'je' : 'rpf'), '');
+            setActiveTab('mock-tests', '');
+            return;
+          }
+          if (tab === 'pyq-explorer') {
+            const pyqKey = (Array.isArray(examPreferences) ? examPreferences : [])
+              .map((id) => prefIdToPyqExamKey(id))
+              .find(Boolean);
+            setActiveTab('pyq-explorer', pyqKey ? `?exam=${pyqKey}` : '');
             return;
           }
           setActiveTab(tab);
@@ -3583,6 +3628,7 @@ export default function App() {
             open={isSidePanelOpen}
             onClose={() => setIsSidePanelOpen(false)}
             activeTab={activeTab}
+            examPreferences={examPreferences}
             user={session?.user || null}
             profile={profile}
             hasPassPro={hasPassPro}
@@ -3616,6 +3662,7 @@ export default function App() {
             onNavigate={handleNavAction}
             onOpenSearch={() => setIsQuickSearchOpen(true)}
             selectedGoal={selectedGoal}
+            examPreferences={examPreferences}
             onSelectExamGoal={setSelectedGoal}
             user={session?.user || null}
             onOpenAuth={() => openAuthPrompt('')}

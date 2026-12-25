@@ -262,10 +262,12 @@ export default function SupportAccess({ user = null, activeTab = 'home', onNavig
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Help and support"
-        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center gap-2 rounded-full text-white rp-keep-white text-base font-extrabold pl-4 pr-5 py-3.5 min-h-[52px] shadow-[0_12px_30px_rgba(11,42,74,0.45)] ring-2 ring-white/70 cursor-pointer bottom-[calc(var(--rp-ai-bottom)+68px)] md:bottom-[88px]"
+        title="Help & Support"
+        className="fixed right-3 sm:right-4 z-[var(--rp-z-ai)] print:hidden inline-flex items-center justify-center md:gap-2 rounded-full text-white rp-keep-white text-sm md:text-base font-extrabold w-11 h-11 md:w-auto md:h-auto md:pl-4 md:pr-5 md:py-3 md:min-h-[50px] shadow-[0_10px_24px_rgba(11,42,74,0.42)] ring-2 ring-white/65 cursor-pointer bottom-[calc(var(--rp-ai-bottom)+60px)] md:bottom-[86px] transition-all"
         style={{ background: NAVY }}
       >
-        <CircleHelp className="w-6 h-6" /> Help
+        <CircleHelp className="w-5 h-5 md:w-5 md:h-5 shrink-0" aria-hidden="true" />
+        <span className="hidden md:inline">Help</span>
       </button>
 
       {open && (

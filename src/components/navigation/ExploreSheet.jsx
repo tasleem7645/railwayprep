@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X, Search, ChevronRight, Compass, Crown, LogIn } from 'lucide-react';
-import { NAV_EXAMS, NAV_SSC_EXAMS, buildNavMenus, examFromGoal, examSubSections } from './navData';
+import { NAV_EXAMS, NAV_SSC_EXAMS, buildNavMenus, examFromGoal, examSubSections, sscExamSubSections } from './navData';
+import { examById, prefIdToBoard, prefIdToMockExamKey } from '../../utils/examPreferences';
 import { StepOptions, StepPathBar } from './CascadeSelector';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../../constants';
 
@@ -27,15 +28,16 @@ export default function ExploreSheet({
   onNavigate,
   onOpenSearch,
   selectedGoal,
+  examPreferences = [],
   onSelectExamGoal,
   user = null,
   onOpenAuth = null,
   onOpenDashboard = null,
 }) {
   const [step, setStep] = useState(1);
-  // 'all' for All Railway Exams, an exam id for a specific exam, null before the
-  // student has chosen in this opening of the sheet.
+  // 'all' for All Railway Exams, an exam id (Railway OR SSC) for a specific exam.
   const [chosenExamId, setChosenExamId] = useState(null);
+  const [chosenBoard, setChosenBoard] = useState('railway');
   const [category, setCategory] = useState(null);
   const closeRef = useRef(null);
   const bodyRef = useRef(null);
@@ -48,8 +50,20 @@ export default function ExploreSheet({
   const browseAllExams = chosenExamId === 'all';
   const chosenExam = browseAllExams
     ? null
-    : NAV_EXAMS.find((e) => e.id === chosenExamId) || null;
+    : chosenBoard === 'ssc'
+      ? NAV_SSC_EXAMS.find((e) => e.id === chosenExamId) || null
+      : NAV_EXAMS.find((e) => e.id === chosenExamId) || null;
   const chosenLabel = browseAllExams ? 'All Railway Exams' : chosenExam?.label;
+
+  const pinnedPrefOptions = (Array.isArray(examPreferences) ? examPreferences : [])
+    .map((pid) => {
+      const meta = examById(pid);
+      if (!meta) return null;
+      const board = prefIdToBoard(pid);
+      const mockKey = prefIdToMockExamKey(pid);
+      return { pid, meta, board, mockKey };
+    })
+    .filter(Boolean);
 
   useEffect(() => {
     // Reset to Step 1 only when the sheet actually opens. The parent
@@ -93,17 +107,23 @@ export default function ExploreSheet({
 
   const chooseExam = (e) => {
     onSelectExamGoal?.(e.goal);
+    setChosenBoard('railway');
     setChosenExamId(e.id);
     setCategory(null);
     showStep(2);
   };
 
   const chooseSscExam = (e) => {
-    // SSC stays separate: open its landing page, keep the saved Railway exam.
-    go({ tab: e.landing });
+    // SSC stays separate from saved Railway goal, and opens its own Step 2
+    // sections (Mocks / Answer Key / Syllabus) instead of closing abruptly.
+    setChosenBoard('ssc');
+    setChosenExamId(e.id);
+    setCategory(null);
+    showStep(2);
   };
 
   const chooseAllExams = () => {
+    setChosenBoard('railway');
     setChosenExamId('all');
     setCategory(null);
     showStep(2);
@@ -118,10 +138,17 @@ export default function ExploreSheet({
   // exam when browsing All Exams), then every browse-by-section category
   // (Test Series / Notes / PYQ / Tools / More rails). The Exams menu is
   // not repeated here — Step 1 already chose the exam.
-  const materialItems = (e) => [
-    { label: `${e.label} — Syllabus & Pattern`, sub: e.sub, action: { tab: e.landing, examId: e.id } },
-    ...examSubSections(e, { testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL }),
-  ];
+  const materialItems = (e) =>
+    chosenBoard === 'ssc'
+      ? [
+          { label: `${e.label} — Syllabus & Pattern`, sub: e.sub, action: { tab: e.landing } },
+          { label: `${e.label} — Mock Tests`, sub: 'Full, sectional & chapter tests', action: { tab: 'mock-tests', search: e.testSearch } },
+          ...sscExamSubSections(e),
+        ]
+      : [
+          { label: `${e.label} — Syllabus & Pattern`, sub: e.sub, action: { tab: e.landing, examId: e.id } },
+          ...examSubSections(e, { testCountLabel: TEST_COUNT_LABEL, pyqCountLabel: PYQ_COUNT_LABEL }),
+        ];
   const categories = [];
   if (browseAllExams) {
     NAV_EXAMS.forEach((e) => {
@@ -137,9 +164,11 @@ export default function ExploreSheet({
   } else if (chosenExam) {
     categories.push({
       key: `material-${chosenExam.id}`,
-      group: 'Your Railway Exam',
+      group: chosenBoard === 'ssc' ? 'Your SSC Exam' : 'Your Railway Exam',
       label: `All Material for ${chosenExam.label}`,
-      sub: 'Mock tests, PYQ practice, notes, syllabus and more',
+      sub: chosenBoard === 'ssc'
+        ? 'Mock tests, SSC Answer Key checker and syllabus'
+        : 'Mock tests, PYQ practice, notes, syllabus and more',
       items: materialItems(chosenExam),
       viewAll: null,
     });
@@ -148,6 +177,10 @@ export default function ExploreSheet({
     .filter((menu) => menu.id !== 'exams')
     .forEach((menu) => {
       menu.rail.forEach((r) => {
+        if (chosenBoard === 'ssc' && chosenExam) {
+          const isSscRail = /ssc/i.test(`${r.group || ''} ${r.label || ''} ${r.id || ''}`);
+          if (!isSscRail) return;
+        }
         categories.push({
           key: `${menu.id}:${r.id}`,
           group: r.group || menu.label,
@@ -251,9 +284,25 @@ export default function ExploreSheet({
               <StepPathBar
                 steps={[{
                   label: 'Exam',
-                  value: chosenLabel ? `Current: ${chosenLabel}` : `Current: ${exam.label}`,
+                  value: chosenLabel ? `Current: ${chosenLabel}` : pinnedPrefOptions.length ? `My Exams: ${pinnedPrefOptions.length} selected` : `Current: ${exam.label}`,
                 }]}
               />
+              {pinnedPrefOptions.length > 0 && (
+                <StepOptions
+                  label="My Target Exams"
+                  options={pinnedPrefOptions.map(({ pid, meta, board, mockKey }) => ({
+                    key: `pinned-${pid}`,
+                    label: meta.label,
+                    sub: meta.sub,
+                    count: board === 'ssc' ? 'SSC' : board === 'railway' ? 'RRB' : null,
+                    selected: true,
+                    onSelect: () => {
+                      if (mockKey) go({ tab: 'mock-tests', search: `?exam=${mockKey}` });
+                      else go({ tab: meta.landing || meta.checker });
+                    },
+                  }))}
+                />
+              )}
               <StepOptions
                 label="Railway Exams"
                 stepNumber={1}
