@@ -47,6 +47,7 @@ test('redesign-v2 Shadcn/Linear/Vercel color tokens pass WCAG 2.1 AA (>= 4.5:1)'
     ['Dark blue link on Zinc-900 card', '#60A5FA', '#18181B'],
     ['Dark emerald on Zinc-900 card', '#34D399', '#18181B'],
     ['Dark amber on Zinc-900 card', '#FCD34D', '#18181B'],
+    ['Dark ink on Amber-Gold #F59E0B CTA', '#0F172A', '#F59E0B'],
   ];
   for (const [label, fg, bg] of aaPairs) {
     const ratio = contrastRatio(fg, bg);
@@ -96,4 +97,8 @@ test('Shadcn design tokens, sticky mega-menu navbar, interactive Mini CBT hero &
 
   const notice = fs.readFileSync(path.join(rootDir, 'src', 'components', 'PremiumNoticeBoard.jsx'), 'utf8');
   assert.ok(notice.includes('₹49 for 18 Months') && !notice.includes('line-through text-slate-400 mr-1">₹350'), 'PremiumNoticeBoard pricing copy not unified');
+  const cookie = fs.readFileSync(path.join(rootDir, 'src', 'components', 'CookieConsentBanner.jsx'), 'utf8');
+  assert.ok(!cookie.includes('#EA580C') && !cookie.includes('#C24E0A'), 'CookieConsentBanner still uses legacy saffron');
+  const saarthi = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AiSaarthiWidget.jsx'), 'utf8');
+  assert.ok(!saarthi.includes('#F97316') && !saarthi.includes('#C24E0A'), 'AiSaarthiWidget launcher still uses legacy orange');
 });

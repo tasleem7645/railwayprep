@@ -328,7 +328,7 @@ export default function AiSaarthiWidget({ minimised = false, ...props }) {
             isDragging ? 'cursor-grabbing ring-2 ring-[#F59E0B]/70 transition-none' : 'cursor-grab hover:shadow-[0_14px_34px_rgba(11,30,51,0.5),0_2px_8px_rgba(11,30,51,0.35)]'
           }`}
         >
-          <span style={{ backgroundImage: 'linear-gradient(135deg, #F97316, #C24E0A)' }} className="relative flex w-10 h-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+          <span style={{ backgroundImage: 'linear-gradient(135deg, #2563EB, #1D4ED8)' }} className="relative flex w-10 h-10 shrink-0 items-center justify-center rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
             <Sparkles className="w-5 h-5 text-white" aria-hidden="true" />
             <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />

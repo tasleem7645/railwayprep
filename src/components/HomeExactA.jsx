@@ -491,7 +491,7 @@ export default function HomeExactA({
               <button
                 type="button"
                 onClick={() => openAction('mock-tests')}
-                className="min-h-[46px] px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[14px] font-semibold inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                className="min-h-[46px] px-5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] text-[14px] font-bold inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 <span>Start Free Shift-1 Mock</span>
