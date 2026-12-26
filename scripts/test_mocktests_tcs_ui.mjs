@@ -23,11 +23,12 @@ test('TestSeriesExplorer implements Option 5 Bento Control Hub + Cool Midnight D
 
   assert.ok(explorer.includes('Launch CBAT Simulator'), 'Missing CBAT Simulator panel');
   assert.ok(explorer.includes('Core Strengths &amp; Tools'), 'Missing Bento Core Strengths & Tools card');
-  assert.ok(explorer.includes('Pass Pro Offer Strip') && explorer.includes('from-[#181B22]'), 'Missing full-width Flagship Slate Pass Pro strip');
+  assert.ok(explorer.includes('Pass Pro Offer Strip') && (explorer.includes('from-[#0F172A]') || explorer.includes('from-[#181B22]')), 'Missing full-width Pass Pro strip');
+  assert.ok(explorer.includes('ExamEmblem') && explorer.includes('Popular Exams from SSC Tests'), 'Missing Oliveboard-clean separate Railway/SSC circular emblem directory');
 
-  // Cool Midnight Navy dark mode tokens (no brown/warm tint)
-  for (const token of ['dark:bg-[#0B0E14]', 'dark:bg-[#141822]', 'dark:border-[#252B3B]']) {
-    assert.ok(explorer.includes(token), `Missing Cool Midnight Navy token in TestSeriesExplorer: ${token}`);
+  // redesign-v2 Shadcn Zinc dark mode tokens (no brown/warm tint)
+  for (const token of ['dark:bg-[#09090B]', 'dark:bg-[#18181B]', 'dark:border-[#27272A]']) {
+    assert.ok(explorer.includes(token), `Missing redesign-v2 Zinc token in TestSeriesExplorer: ${token}`);
   }
 });
 

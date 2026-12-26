@@ -41,6 +41,7 @@ import { fetchActiveHomepageCms } from '../utils/cmsBridge';
 import LeaderboardCard from './LeaderboardCard';
 import { DEFAULT_LEADERBOARD_REWARDS_CONFIG } from '../utils/leaderboardRewardsConfig';
 import { NtpcHomeStrip } from './NtpcExamWindow';
+import ExamEmblem from './ExamEmblem';
 
 // Interactive Mini Live CBT Preview (works 100% client-side, zero login needed)
 // Paired with our bullet-train CBT visual header (slide-cbt-simulator.webp, 31KB preloaded)
@@ -926,48 +927,51 @@ export default function HomeExactA({
           })}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {filteredExams.map((card) => {
             const isPinned = pinnedCardIds.has(card.id);
             return (
               <div
                 key={card.id}
-                className={`rounded-2xl bg-white dark:bg-[#18181B] border shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col justify-between gap-3.5 ${
+                className={`group rounded-2xl bg-white dark:bg-[#18181B] border shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col justify-between gap-3 ${
                   isPinned ? 'border-[#2563EB] ring-1 ring-[#2563EB]/20' : 'border-[#E2E8F0] dark:border-[#27272A]'
                 }`}
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[#F1F5F9] dark:bg-[#27272A] text-[#0F172A] dark:text-[#FAFAFA] border border-[#E2E8F0] dark:border-[#3F3F46]">
-                      {isPinned ? '★ My Exam' : card.cen}
-                    </span>
-                    <span className="text-[11.5px] font-bold text-[#047857] dark:text-[#34D399] tabular-nums">
-                      {card.vacancy}
-                    </span>
+                <div className="flex items-start gap-3">
+                  <ExamEmblem examKey={card.id} size="md" active={isPinned} className="mt-0.5 group-hover:scale-105" />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[10.5px] font-semibold uppercase tracking-wide text-[#64748B] dark:text-[#A1A1AA] truncate">
+                        {isPinned ? '★ My Exam' : card.cen}
+                      </span>
+                      <span className="text-[11px] font-bold text-[#047857] dark:text-[#34D399] tabular-nums shrink-0">
+                        {card.vacancy}
+                      </span>
+                    </div>
+                    <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
+                      {card.title}
+                    </h3>
+                    <p className="text-[11.5px] text-[#475569] dark:text-[#A1A1AA] leading-snug truncate">
+                      {card.meta} · {card.meritPill}
+                    </p>
                   </div>
-                  <h3 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
-                    {card.title}
-                  </h3>
-                  <span className="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE]/80 dark:border-[#2563EB]/30">
-                    {card.meritPill}
-                  </span>
-                  <p className="text-[11.5px] text-[#64748B] dark:text-[#A1A1AA]">{card.meta}</p>
                 </div>
-                <div className="flex items-center gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#27272A]">
+                <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#F1F5F9] dark:border-[#27272A]/80">
                   <button
                     type="button"
                     onClick={() => {
                       if (card.goal) onSelectGoal?.(card.goal);
                       openAction(card.mockTab, { search: card.mockSearch });
                     }}
-                    className="flex-1 min-h-[36px] px-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
+                    className="min-h-[34px] px-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap inline-flex items-center gap-1"
                   >
-                    Free Shift-1 Test
+                    <span>Free Shift-1 Test</span>
+                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     onClick={() => openAction(card.syllabusTab)}
-                    className="min-h-[36px] px-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB] text-[#0F172A] dark:text-[#FAFAFA] text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
+                    className="min-h-[34px] px-2 text-[#475569] dark:text-[#A1A1AA] hover:text-[#2563EB] dark:hover:text-[#60A5FA] text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
                   >
                     {card.syllabusLabel || 'Syllabus'}
                   </button>
@@ -980,22 +984,27 @@ export default function HomeExactA({
             <button
               type="button"
               onClick={() => openAction('rrb')}
-              className="text-left rounded-2xl bg-[#F8FAFC] dark:bg-[#18181B]/70 border border-dashed border-[#CBD5E1] dark:border-[#3F3F46] hover:border-[#2563EB] p-4 flex flex-col justify-between gap-3 cursor-pointer transition-all hover:-translate-y-0.5"
+              className="group text-left rounded-2xl bg-[#F8FAFC] dark:bg-[#18181B]/70 border border-dashed border-[#CBD5E1] dark:border-[#3F3F46] hover:border-[#2563EB] p-4 flex flex-col justify-between gap-3 cursor-pointer transition-all hover:-translate-y-0.5"
             >
-              <div>
-                <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA]">
-                  All 21 Zones
+              <div className="flex items-start gap-3">
+                <span className="w-12 h-12 rounded-full bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#2563EB] dark:text-[#60A5FA] inline-flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-2 text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA]">
-                  Official RRB Zone Portals
-                </h3>
-                <p className="mt-1 text-[12px] text-[#64748B] dark:text-[#A1A1AA]">
-                  Zone-wise cutoffs, notices &amp; official links.
-                </p>
+                <div className="min-w-0">
+                  <span className="text-[10.5px] font-semibold uppercase tracking-wide text-[#2563EB] dark:text-[#60A5FA]">
+                    All 21 Zones
+                  </span>
+                  <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug mt-0.5">
+                    Official RRB Zone Portals
+                  </h3>
+                  <p className="text-[11.5px] text-[#64748B] dark:text-[#A1A1AA] truncate">
+                    Zone cutoffs, notices &amp; official links
+                  </p>
+                </div>
               </div>
-              <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563EB] dark:text-[#60A5FA]">
+              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#2563EB] dark:text-[#60A5FA] pt-2.5 border-t border-[#E2E8F0]/70 dark:border-[#27272A]">
                 Open Zone Hub
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
               </span>
             </button>
           )}

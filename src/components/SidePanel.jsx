@@ -89,6 +89,25 @@ export default function SidePanel({
   const [showMoreNav, setShowMoreNav] = useState(false);
   const [showRrbGroup, setShowRrbGroup] = useState(() => /^rrb/.test(String(activeTab || '')));
   const [showSscGroup, setShowSscGroup] = useState(() => /^ssc/.test(String(activeTab || '')));
+  // Oliveboard-clean collapsible icon rail on desktop (defaults to compact icon rail for calm workspace density!)
+  const [railCompact, setRailCompact] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const saved = window.localStorage.getItem('rp_sidebar_compact');
+      return saved === null ? true : saved === '1';
+    } catch {
+      return true;
+    }
+  });
+  const toggleRailCompact = () => {
+    setRailCompact((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('rp_sidebar_compact', next ? '1' : '0');
+      } catch {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     const t = String(activeTab || '');
@@ -240,6 +259,8 @@ export default function SidePanel({
     return activeTab === tab || String(activeTab).startsWith(`${tab}/`);
   };
 
+  const isCompactRail = isDesktop && railCompact;
+
   const NavItem = ({ icon: Icon, label, tab, badge, dot, onClick, compact = false }) => {
     const active = isActive(tab);
     return (
@@ -247,23 +268,26 @@ export default function SidePanel({
         type="button"
         onClick={onClick}
         aria-current={active ? 'page' : undefined}
+        title={label}
         className={`w-full flex items-center gap-2 px-2.5 rounded-xl text-left font-semibold transition-colors cursor-pointer touch-manipulation ${
           compact ? 'min-h-[34px] py-1 text-[12.5px]' : 'min-h-[36px] py-1.5 text-[13px]'
         } ${
           active
-            ? 'bg-[#252A36] text-white shadow-sm ring-1 ring-white/10'
-            : 'text-slate-300 hover:bg-[#21252F] hover:text-white'
+            ? 'bg-white text-[#0C2340] shadow-sm dark:bg-[#2563EB] dark:text-white'
+            : 'text-slate-200 hover:bg-white/10 hover:text-white'
         }`}
       >
         <Icon
-          className={`w-[16px] h-[16px] shrink-0 ${active ? 'text-[#FB923C]' : 'text-slate-400'}`}
+          className={`w-[16px] h-[16px] shrink-0 ${active ? 'text-[#2563EB] dark:text-white' : 'text-sky-200/80 dark:text-slate-400'}`}
           aria-hidden="true"
         />
         <span className="flex-1 min-w-0 whitespace-nowrap truncate">{label}</span>
         {dot && <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0" aria-hidden="true" />}
         {badge && (
           <span
-            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-tight tabular-nums whitespace-nowrap ${getDarkRailBadgeClass(badge)}`}
+            className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-tight tabular-nums whitespace-nowrap ${
+              active ? 'bg-[#EFF6FF] text-[#1D4ED8] dark:bg-white/20 dark:text-white' : getDarkRailBadgeClass(badge)
+            }`}
           >
             {badge}
           </span>
@@ -272,8 +296,112 @@ export default function SidePanel({
     );
   };
 
+  // Oliveboard-style slim icon-only vertical rail body (desktop compact mode)
+  const compactRailItems = [
+    { icon: Home, label: 'Home', tab: 'home', onClick: () => go({ tab: 'home', search: '' }) },
+    { icon: ClipboardList, label: 'Tests', tab: 'mock-tests', onClick: () => go({ tab: 'mock-tests', search: '' }) },
+    { icon: FileText, label: 'PYQs', tab: 'pyq-explorer', onClick: () => go({ tab: 'pyq-explorer', search: '' }) },
+    { icon: KeyRound, label: 'Key Rank', tab: 'tools/rrb-answer-key-calculator', onClick: () => go({ tab: 'tools/rrb-answer-key-calculator', search: '' }) },
+    { icon: Radio, label: 'Live', tab: 'live-tests', dot: true, onClick: () => go({ tab: 'live-tests', search: '' }) },
+    { icon: BookOpen, label: 'Notes', tab: 'super-coaching', onClick: () => go({ tab: 'super-coaching', hubMode: 'home' }) },
+    { icon: Zap, label: 'Quiz', tab: 'daily-quiz', onClick: () => go({ tab: 'daily-quiz', search: '' }) },
+    { icon: Trophy, label: 'Ranks', tab: 'leaderboard', onClick: () => go({ tab: 'leaderboard', search: '' }) },
+    { icon: FileDown, label: 'PDFs', tab: 'free-pdfs', onClick: () => go({ tab: 'free-pdfs', search: '' }) },
+    { icon: Wrench, label: 'Tools', tab: 'tools', onClick: () => go({ tab: 'tools', search: '' }) },
+  ];
+
+  const compactRailBody = (
+    <div className="flex flex-col h-full bg-[#0C2340] dark:bg-[#09090B] text-slate-100 rp-keep-dark border-r border-[#17365A] dark:border-[#27272A] items-center py-3 px-1.5 gap-2">
+      <button
+        type="button"
+        onClick={() => go({ tab: 'home', search: '' })}
+        title="RailwayPrep Home"
+        aria-label="RailwayPrep Home"
+        className="w-10 h-10 rounded-xl overflow-hidden shadow-sm cursor-pointer shrink-0"
+      >
+        <img src="/logo.webp" alt="" aria-hidden="true" width="40" height="40" className="w-10 h-10 object-cover" />
+      </button>
+
+      <button
+        type="button"
+        onClick={toggleRailCompact}
+        aria-label="Expand sidebar"
+        title="Expand sidebar"
+        className="w-9 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-sky-100 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+      >
+        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+      </button>
+
+      <nav aria-label="Compact workspace navigation" className="flex-1 w-full overflow-y-auto overscroll-contain flex flex-col items-center gap-1 py-1">
+        {compactRailItems.map(({ icon: Icon, label, tab, dot, onClick }) => {
+          const active = isActive(tab);
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={onClick}
+              title={label}
+              aria-label={label}
+              aria-current={active ? 'page' : undefined}
+              className={`relative w-full py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+                active
+                  ? 'bg-white text-[#0C2340] shadow-sm dark:bg-[#2563EB] dark:text-white'
+                  : 'text-sky-100/85 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              {dot && !active && (
+                <span className="absolute top-1.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#EF4444]" aria-hidden="true" />
+              )}
+              <Icon className={`w-[18px] h-[18px] shrink-0 ${active ? 'text-[#2563EB] dark:text-white' : ''}`} aria-hidden="true" />
+              <span className="text-[10px] font-semibold leading-none tracking-tight truncate max-w-full">
+                {label}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
+
+      <div className="w-full pt-2 border-t border-white/10 flex flex-col items-center gap-1.5 shrink-0">
+        {!hasPassPro && (
+          <button
+            type="button"
+            onClick={() => run(() => onOpenPassPro?.(null))}
+            title="Upgrade Pass Pro — ₹49"
+            aria-label="Upgrade Pass Pro — ₹49"
+            className="w-full py-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-colors"
+          >
+            <Crown className="w-4 h-4" aria-hidden="true" />
+            <span className="text-[10px] font-bold leading-none">₹49</span>
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={openAccount}
+          title={user ? 'Dashboard & Settings' : 'Account & Settings'}
+          aria-label={user ? 'Dashboard & Settings' : 'Account & Settings'}
+          className="w-full py-1.5 rounded-xl text-sky-100/85 hover:bg-white/10 hover:text-white flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors"
+        >
+          <Settings className="w-[17px] h-[17px]" aria-hidden="true" />
+          <span className="text-[10px] font-medium leading-none">{user ? 'Profile' : 'Login'}</span>
+        </button>
+        {user && onLogout && (
+          <button
+            type="button"
+            onClick={() => run(onLogout)}
+            title="Logout"
+            aria-label="Logout"
+            className="w-full py-1.5 rounded-xl text-red-200 hover:bg-red-500/20 hover:text-white flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors"
+          >
+            <LogOut className="w-[17px] h-[17px]" aria-hidden="true" />
+            <span className="text-[10px] font-medium leading-none">Logout</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
   const panelBody = (
-    <div className="flex flex-col h-full bg-[#181B22] text-slate-100 rp-keep-dark border-r border-[#252A36]">
+    <div className="flex flex-col h-full bg-[#0C2340] dark:bg-[#09090B] text-slate-100 rp-keep-dark border-r border-[#17365A] dark:border-[#27272A]">
       {/* Brand Row */}
       <div className="px-3.5 pt-3 pb-2 flex items-center justify-between gap-2 shrink-0">
         <button
@@ -291,19 +419,29 @@ export default function SidePanel({
           />
           <div>
             <p className="font-display text-[15.5px] font-extrabold tracking-tight text-white leading-none">
-              RailwayPrep <span className="text-[#FB923C]">PRO</span>
+              RailwayPrep <span className="text-[#FCD34D]">PRO</span>
             </p>
-            <p className="text-[10.5px] font-medium text-slate-400 mt-0.5 truncate max-w-[140px]">
+            <p className="text-[10.5px] font-medium text-sky-200/80 dark:text-slate-400 mt-0.5 truncate max-w-[140px]">
               {user ? displayName : 'RRB Selection Suite'}
             </p>
           </div>
         </button>
-        {!isDesktop && (
+        {isDesktop ? (
+          <button
+            type="button"
+            onClick={toggleRailCompact}
+            aria-label="Collapse to icon rail"
+            title="Collapse to icon rail"
+            className="w-8 h-8 rounded-lg bg-white/10 text-sky-100 hover:bg-white/20 hover:text-white flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+        ) : (
           <button
             type="button"
             onClick={onClose}
             aria-label="Close side panel"
-            className="w-8 h-8 rounded-lg bg-[#21252F] text-slate-300 hover:text-white flex items-center justify-center cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-white/10 text-sky-100 hover:text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -312,17 +450,17 @@ export default function SidePanel({
 
       {/* Top Streak & Readiness Progress Box */}
       <div className="px-3 pb-2 shrink-0">
-        <div className="rounded-xl bg-[#21252F] border border-white/10 p-2.5 space-y-1.5">
+        <div className="rounded-xl bg-white/[0.06] dark:bg-[#18181B] border border-white/10 p-2.5 space-y-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="w-7 h-7 rounded-lg bg-[#EA580C]/20 text-[#FB923C] inline-flex items-center justify-center shrink-0">
-                <Flame className="w-4 h-4 fill-[#EA580C]" aria-hidden="true" />
+              <span className="w-7 h-7 rounded-lg bg-[#2563EB]/25 text-[#60A5FA] inline-flex items-center justify-center shrink-0">
+                <Flame className="w-4 h-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
                 <p className="text-[12px] font-extrabold text-white leading-tight truncate">
                   {streak > 0 ? `${streak}-Day Streak` : 'Start Study Streak'}
                 </p>
-                <p className="text-[10.5px] text-slate-400 truncate tabular-nums">
+                <p className="text-[10.5px] text-sky-200/80 dark:text-slate-400 truncate tabular-nums">
                   {realAttempts ? `${attempts.length} Mocks · ${avgAccuracy}% Acc` : 'No tests attempted yet'}
                 </p>
               </div>
@@ -330,15 +468,15 @@ export default function SidePanel({
             <button
               type="button"
               onClick={openAccount}
-              className="text-[10.5px] font-bold text-[#FB923C] hover:underline cursor-pointer shrink-0"
+              className="text-[10.5px] font-bold text-[#FCD34D] hover:underline cursor-pointer shrink-0"
             >
               {user ? 'Profile' : 'Free Login'}
             </button>
           </div>
 
-          <div className="h-1.5 rounded-full bg-[#14171F] overflow-hidden" role="progressbar" aria-valuenow={completedBarPct} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-1.5 rounded-full bg-black/30 overflow-hidden" role="progressbar" aria-valuenow={completedBarPct} aria-valuemin={0} aria-valuemax={100}>
             <div
-              className="h-full rounded-full transition-all duration-300 bg-[#22C55E]"
+              className="h-full rounded-full transition-all duration-300 bg-[#10B981]"
               style={{ width: `${Math.max(realAttempts ? 8 : 0, completedBarPct)}%` }}
             />
           </div>
@@ -348,7 +486,7 @@ export default function SidePanel({
               type="button"
               disabled={Boolean(loadingTestId)}
               onClick={() => run(() => onResumeTest?.(session.testId))}
-              className="w-full py-1.5 px-2.5 rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[11px] font-bold flex items-center justify-between gap-2 cursor-pointer rp-keep-white"
+              className="w-full py-1.5 px-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-bold flex items-center justify-between gap-2 cursor-pointer rp-keep-white"
             >
               <span className="truncate">{sessionTitle}</span>
               <span className="shrink-0 uppercase tracking-wide">Resume</span>
@@ -362,7 +500,7 @@ export default function SidePanel({
         <nav aria-label="Main workspace navigation" className="space-y-0.5">
           {pinnedItems.length > 0 && (
             <div className="mb-2 pb-2 border-b border-white/10 space-y-0.5">
-              <p className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#FB923C]">
+              <p className="px-3 pt-1 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#FCD34D]">
                 My Target Exams ({pinnedItems.length})
               </p>
               {pinnedItems.map((pi) => (
@@ -569,19 +707,19 @@ export default function SidePanel({
               )}
 
               {/* Language & Theme quick row */}
-              <div className="mt-2 rounded-xl bg-[#21252F] border border-white/10 p-2.5 space-y-2">
-                <div className="flex items-center justify-between text-xs text-slate-300">
+              <div className="mt-2 rounded-xl bg-white/[0.06] dark:bg-[#18181B] border border-white/10 p-2.5 space-y-2">
+                <div className="flex items-center justify-between text-xs text-slate-200">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <Languages className="w-3.5 h-3.5 text-slate-400" /> Language
+                    <Languages className="w-3.5 h-3.5 text-sky-200/80" /> Language
                   </span>
-                  <div className="inline-flex rounded-lg bg-[#14171F] p-0.5">
+                  <div className="inline-flex rounded-lg bg-black/30 p-0.5">
                     {['en', 'hi'].map((l) => (
                       <button
                         key={l}
                         type="button"
                         onClick={() => setSelectedLang?.(l)}
                         className={`px-2 py-0.5 rounded text-[11px] font-bold cursor-pointer ${
-                          selectedLang === l ? 'bg-[#EA580C] text-white' : 'text-slate-400'
+                          selectedLang === l ? 'bg-[#2563EB] text-white' : 'text-slate-300'
                         }`}
                       >
                         {l.toUpperCase()}
@@ -589,9 +727,9 @@ export default function SidePanel({
                     ))}
                   </div>
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-300">
+                <div className="flex items-center justify-between text-xs text-slate-200">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
-                    <Moon className="w-3.5 h-3.5 text-slate-400" /> Dark Theme
+                    <Moon className="w-3.5 h-3.5 text-sky-200/80" /> Dark Theme
                   </span>
                   <button
                     type="button"
@@ -600,7 +738,7 @@ export default function SidePanel({
                     aria-label="Dark theme for whole website"
                     onClick={toggleDark}
                     className={`relative w-10 h-5 rounded-full transition-colors cursor-pointer ${
-                      dark ? 'bg-[#EA580C]' : 'bg-[#374151]'
+                      dark ? 'bg-[#2563EB]' : 'bg-[#334155]'
                     }`}
                   >
                     <span
@@ -616,10 +754,10 @@ export default function SidePanel({
         </div>
       </div>
 
-      {/* Bottom Pass Pro Slate-Charcoal Card & Support Footer */}
+      {/* Bottom Pass Pro Slate-Navy Card & Support Footer */}
       <div className="px-2.5 pb-2.5 pt-1.5 border-t border-white/10 space-y-1.5 shrink-0">
         {hasPassPro && profile ? (
-          <div className="rounded-xl bg-[#21252F] border border-white/10 p-2.5 space-y-1">
+          <div className="rounded-xl bg-white/[0.06] dark:bg-[#18181B] border border-white/10 p-2.5 space-y-1">
             <div className="flex items-center justify-between gap-1.5">
               <PassTypeBadge profile={profile} />
               <ContributorRoleBadge role={contributorPanel?.role} badge={contributorPanel?.badge} short />
@@ -627,12 +765,14 @@ export default function SidePanel({
             <PassDaysRemaining profile={profile} variant="dark" />
           </div>
         ) : (
-          <div className="rounded-xl bg-[#21252F] border border-white/15 p-2.5 space-y-1.5">
+          <div className="rounded-xl bg-white/[0.06] dark:bg-[#18181B] border border-white/15 p-2.5 space-y-1.5">
             <div className="flex items-center justify-between gap-1">
-              <span className="px-1.5 py-0.5 rounded bg-[#EA580C] text-white text-[10px] font-bold tracking-wide rp-keep-white">
+              <span className="px-1.5 py-0.5 rounded bg-[#F59E0B] text-[#0F172A] text-[10px] font-bold tracking-wide">
                 PRO
               </span>
-              <span className="text-[10.5px] font-bold text-slate-300 tabular-nums"><span className="line-through opacity-60 mr-1">₹350</span>Pay ₹49 · 18M</span>
+              <span className="text-[10.5px] font-semibold text-sky-100/90 dark:text-slate-300 tabular-nums">
+                <span className="line-through opacity-60 mr-1">₹99</span>₹49 · 18M
+              </span>
             </div>
             <p className="text-[11.5px] font-bold text-white leading-tight truncate">
               {TEST_COUNT_LABEL} Mocks &amp; {PYQ_COUNT_LABEL} PYQs
@@ -640,7 +780,7 @@ export default function SidePanel({
             <button
               type="button"
               onClick={() => run(() => onOpenPassPro?.(null))}
-              className="w-full min-h-[32px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-[11.5px] font-extrabold cursor-pointer transition-colors rp-keep-white"
+              className="w-full min-h-[32px] rounded-lg bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] text-[11.5px] font-bold cursor-pointer transition-colors"
             >
               Upgrade to Pass Pro
             </button>
@@ -676,7 +816,7 @@ export default function SidePanel({
             <NavItem
               compact
               icon={Smartphone}
-              label={canInstallApp ? 'Install App (Instant)' : 'Download App'}
+              label="Install Web App (PWA)"
               badge="FREE"
               onClick={() => {
                 if (canInstallApp && onInstallApp) {
@@ -692,8 +832,8 @@ export default function SidePanel({
         {isAndroidApp() && (
           <div className="pt-2 space-y-1.5 text-center border-t border-white/10 mt-1">
             <div className="flex items-center justify-between text-[11px] px-1">
-              <span className="text-slate-400 font-semibold">{appVersion ? `App v${appVersion}` : 'Android App'}</span>
-              <span className={`font-bold ${isOnline ? 'text-[#4ADE80]' : 'text-[#FB923C]'}`}>
+              <span className="text-slate-300 font-semibold">{appVersion ? `App v${appVersion}` : 'Android App'}</span>
+              <span className={`font-bold ${isOnline ? 'text-[#34D399]' : 'text-[#FCD34D]'}`}>
                 {isOnline ? '● Online Sync' : '● Offline Mode'}
               </span>
             </div>
@@ -701,7 +841,7 @@ export default function SidePanel({
               type="button"
               onClick={handleWarmOffline}
               disabled={offlinePack.status === 'saving'}
-              className="w-full min-h-[34px] rounded-lg bg-[#21252F] hover:bg-[#2A303D] border border-white/10 text-slate-100 text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
+              className="w-full min-h-[34px] rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-slate-100 text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
             >
               {offlinePack.status === 'saving'
                 ? 'Saving Offline Pack…'
@@ -713,7 +853,7 @@ export default function SidePanel({
               type="button"
               onClick={checkLatestVersion}
               disabled={versionCheck.status === 'checking'}
-              className="w-full min-h-[34px] rounded-lg bg-[#21252F] hover:bg-[#2A303D] text-slate-200 text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
+              className="w-full min-h-[34px] rounded-lg bg-white/10 hover:bg-white/15 text-slate-100 text-xs font-bold cursor-pointer disabled:opacity-60 transition-colors"
             >
               {versionCheck.status === 'checking'
                 ? 'Checking updates…'
@@ -725,7 +865,7 @@ export default function SidePanel({
               <button
                 type="button"
                 onClick={startPanelUpdate}
-                className="w-full min-h-[34px] rounded-lg bg-[#EA580C] hover:bg-[#C24E0A] text-white text-xs font-bold cursor-pointer"
+                className="w-full min-h-[34px] rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold cursor-pointer"
               >
                 Update Now (v{versionCheck.latest})
               </button>
@@ -754,9 +894,11 @@ export default function SidePanel({
     return (
       <aside
         aria-label="RailwayPrep menu"
-        className="rp-desktop-sidebar hidden lg:flex sticky top-0 h-screen w-[274px] shrink-0 flex-col print:hidden"
+        className={`rp-desktop-sidebar hidden lg:flex sticky top-0 h-screen shrink-0 flex-col print:hidden transition-[width] duration-200 ${
+          isCompactRail ? 'w-[76px]' : 'w-[264px]'
+        }`}
       >
-        {panelBody}
+        {isCompactRail ? compactRailBody : panelBody}
       </aside>
     );
   }
