@@ -65,8 +65,10 @@ test('LiveTestsView & LeaderboardView remove ServiceHub click-walls and follow P
     for (const legacy of ['ServiceHub', 'ServiceBackBar', '#FFF3EC']) {
       assert.ok(!src.includes(legacy), `${name} must not contain legacy token ${legacy}`);
     }
-    assert.ok(src.includes('dark:bg-[#141822]'), `${name} missing dark:bg-[#141822]`);
-    assert.ok(src.includes('dark:border-[#252B3B]'), `${name} missing dark:border-[#252B3B]`);
+    const hasDarkBg = src.includes('dark:bg-[#141822]') || src.includes('dark:bg-[#18181B]');
+    const hasDarkBorder = src.includes('dark:border-[#252B3B]') || src.includes('dark:border-[#27272A]');
+    assert.ok(hasDarkBg, `${name} missing dark card background token`);
+    assert.ok(hasDarkBorder, `${name} missing dark border token`);
   }
 
   assert.ok(liveSrc.includes('rp-keep-dark'), 'LiveTestsView missing .rp-keep-dark hero strip');

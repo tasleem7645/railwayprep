@@ -1,9 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  Award,
   BookOpen,
-  Calculator,
   CheckCircle2,
   Clock,
   Crown,
@@ -16,13 +14,21 @@ import {
   MapPin,
   Play,
   RotateCcw,
-  Sparkles,
+  SlidersHorizontal,
   Target,
-  Trophy,
   Wallet,
   XCircle,
+  Zap,
 } from 'lucide-react';
 import { TEST_COUNT_LABEL, PYQ_COUNT_LABEL } from '../constants';
+import { FEATURED_HOME_TESTS } from '../data/featuredHomeTests';
+import {
+  EXAM_BOARDS,
+  EXAM_CATALOG,
+  loadExamPreferences,
+  prefIdToHomeCardId,
+  saveExamPreferences,
+} from '../utils/examPreferences';
 import {
   createLiveTestPayload,
   formatCountdown,
@@ -33,13 +39,11 @@ import { useLiveCatalog } from './useLiveCatalog';
 import { useLiveRegistration } from './useLiveRegistration';
 import { fetchActiveHomepageCms } from '../utils/cmsBridge';
 import LeaderboardCard from './LeaderboardCard';
-import {
-  DEFAULT_LEADERBOARD_REWARDS_CONFIG,
-  formatLeaderboardCycleTag,
-} from '../utils/leaderboardRewardsConfig';
+import { DEFAULT_LEADERBOARD_REWARDS_CONFIG } from '../utils/leaderboardRewardsConfig';
 import { NtpcHomeStrip } from './NtpcExamWindow';
 
 // Interactive Mini Live CBT Preview (works 100% client-side, zero login needed)
+// Paired with our bullet-train CBT visual header (slide-cbt-simulator.webp, 31KB preloaded)
 const MINI_CBT_QUESTION = {
   exam: 'RRB ALP CBT-1 · Sample',
   marks: '+1 / -0.33',
@@ -56,7 +60,6 @@ const MINI_CBT_QUESTION = {
   answerIndex: 1,
 };
 
-// Verified exam tracks & vacancies (source: src/data/officialUpdates.js & aeoAnswerData.js)
 const EXAM_FILTER_TABS = [
   { id: 'all', label: 'All Exams' },
   { id: 'alp-tech', label: 'ALP & Tech' },
@@ -65,11 +68,11 @@ const EXAM_FILTER_TABS = [
   { id: 'ssc', label: 'SSC Corner' },
 ];
 
+// Verified exam tracks & vacancies (source: src/data/officialUpdates.js & aeoAnswerData.js)
 const EXAM_VACANCY_CARDS = [
   {
     id: 'alp',
     group: 'alp-tech',
-    board: 'RRB',
     cen: 'CEN 01/2026',
     title: 'RRB ALP (Loco Pilot)',
     vacancy: '14,627 Posts',
@@ -83,7 +86,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'technician',
     group: 'alp-tech',
-    board: 'RRB',
     cen: 'CEN 02/2024',
     title: 'RRB Technician I / III',
     vacancy: 'Grade I & III',
@@ -97,7 +99,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'ntpc-grad',
     group: 'ntpc-sm',
-    board: 'RRB',
     cen: 'CEN 06/2025',
     title: 'NTPC Graduate & SM',
     vacancy: 'Graduate Posts',
@@ -111,7 +112,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'ntpc-ug',
     group: 'ntpc-sm',
-    board: 'RRB',
     cen: 'CEN 06/2024',
     title: 'NTPC UG (12th Level)',
     vacancy: '12th Pass Posts',
@@ -125,7 +125,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'je',
     group: 'alp-tech',
-    board: 'RRB',
     cen: 'CEN 04/2026',
     title: 'RRB JE & DMS',
     vacancy: 'Junior Engineer',
@@ -139,7 +138,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'groupd',
     group: 'groupd-rpf',
-    board: 'RRB',
     cen: 'CEN 09/2025',
     title: 'RRB Group D (Level-1)',
     vacancy: '22,195 Posts',
@@ -153,7 +151,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'rpf',
     group: 'groupd-rpf',
-    board: 'RRB',
     cen: 'RPF Cycle',
     title: 'RPF SI & Constable',
     vacancy: 'SI & Constable',
@@ -167,7 +164,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'ssc-gd',
     group: 'ssc',
-    board: 'SSC',
     cen: 'SSC Corner',
     title: 'SSC GD Constable',
     vacancy: '102 Shifts',
@@ -180,7 +176,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'ssc-cgl',
     group: 'ssc',
-    board: 'SSC',
     cen: 'SSC Corner',
     title: 'SSC CGL Tier-I & II',
     vacancy: 'Tier-I & II',
@@ -193,7 +188,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'ssc-chsl',
     group: 'ssc',
-    board: 'SSC',
     cen: 'SSC Corner',
     title: 'SSC CHSL (12th)',
     vacancy: 'Tier-I & II',
@@ -206,7 +200,6 @@ const EXAM_VACANCY_CARDS = [
   {
     id: 'ssc-mts',
     group: 'ssc',
-    board: 'SSC',
     cen: 'SSC Corner',
     title: 'SSC MTS & Havaldar',
     vacancy: '36 Shifts',
@@ -256,10 +249,8 @@ const QUICK_ZONES = [
 ];
 
 export default function HomeExactA({
-  selectedGoal,
   onSelectGoal,
   examPreferences = [],
-  attemptSummaries = {},
   railwayTests = [],
   savedSession = null,
   savedSessions = [],
@@ -269,16 +260,19 @@ export default function HomeExactA({
   onNavigateTab,
   onResumeTest,
   onOpenPassPro,
-  onOpenMistakes,
   user = null,
   onOpenAuth,
-  onOpenDashboard,
   onNavigate,
   onOpenSearch = null,
 }) {
   const [quickAnswerUrl, setQuickAnswerUrl] = useState('');
   const [examFilter, setExamFilter] = useState('all');
   const [guideFilter, setGuideFilter] = useState('all');
+  const [showPrefEditor, setShowPrefEditor] = useState(false);
+  const [prefBoardTab, setPrefBoardTab] = useState('Railway (RRB)');
+  const [localPrefs, setLocalPrefs] = useState(() =>
+    examPreferences?.length ? examPreferences : loadExamPreferences()
+  );
   const [miniLang, setMiniLang] = useState('en');
   const [miniChoice, setMiniChoice] = useState(null);
   const [miniSec, setMiniSec] = useState(4462); // 01:14:22
@@ -288,19 +282,22 @@ export default function HomeExactA({
     leaderboardRewards: DEFAULT_LEADERBOARD_REWARDS_CONFIG,
   });
 
-  // Live timer for Mini CBT preview
+  useEffect(() => {
+    if (Array.isArray(examPreferences) && examPreferences.length) {
+      setLocalPrefs(examPreferences);
+    }
+  }, [examPreferences]);
+
   useEffect(() => {
     const id = window.setInterval(() => setMiniSec((s) => (s > 0 ? s - 1 : 4462)), 1000);
     return () => window.clearInterval(id);
   }, []);
 
-  // Tick real clock for Today's Live Contest card
   useEffect(() => {
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
 
-  // Deferred CMS hydration (never blocks LCP)
   useEffect(() => {
     let alive = true;
     const load = () => {
@@ -321,6 +318,19 @@ export default function HomeExactA({
       window.clearTimeout(t);
     };
   }, []);
+
+  const toggleExamPref = (id) => {
+    setLocalPrefs((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      saveExamPreferences(next);
+      return next;
+    });
+  };
+
+  const pinnedCardIds = useMemo(
+    () => new Set(localPrefs.map((p) => prefIdToHomeCardId(p) || p)),
+    [localPrefs]
+  );
 
   const liveCatalog = useLiveCatalog(railwayTests);
   const schedule = useMemo(
@@ -379,8 +389,7 @@ export default function HomeExactA({
         onOpenAuth('Sign in free to join today’s All-India Live Contest and claim your AIR rank.');
         return;
       }
-      const payload = createLiveTestPayload(todaySlot, todaySlot.baseTest);
-      onStartMock?.(payload);
+      onStartMock?.(createLiveTestPayload(todaySlot, todaySlot.baseTest));
       return;
     }
     if (todaySlot.state === 'upcoming') {
@@ -402,20 +411,40 @@ export default function HomeExactA({
   };
 
   const filteredExams = useMemo(() => {
-    if (examFilter === 'all') return EXAM_VACANCY_CARDS.slice(0, 7); // Railway-first (7 RRB cards) on All Exams
-    return EXAM_VACANCY_CARDS.filter((e) => e.group === examFilter);
-  }, [examFilter]);
+    const base =
+      examFilter === 'all'
+        ? EXAM_VACANCY_CARDS.slice(0, 7) // Railway-first (7 RRB cards) on All Exams
+        : EXAM_VACANCY_CARDS.filter((e) => e.group === examFilter);
+    // Float student's pinned target exams first cleanly
+    return [...base].sort((a, b) => (pinnedCardIds.has(b.id) ? 1 : 0) - (pinnedCardIds.has(a.id) ? 1 : 0));
+  }, [examFilter, pinnedCardIds]);
+
+  const popularTests = useMemo(() => {
+    const wanted = localPrefs.map((p) => (prefIdToHomeCardId(p) || p).toLowerCase());
+    const score = (t) => {
+      const hay = `${t.id || ''} ${t.exam || ''} ${t.title || ''}`.toLowerCase();
+      for (const w of wanted) {
+        const tok = w.replace(/-/g, ' ');
+        if (hay.includes(w) || hay.includes(tok)) return 0;
+        if (w.startsWith('ntpc') && hay.includes('ntpc')) return 0;
+        if (w === 'groupd' && hay.includes('group d')) return 0;
+      }
+      return 1;
+    };
+    return [...FEATURED_HOME_TESTS].sort((a, b) => score(a) - score(b)).slice(0, 4);
+  }, [localPrefs]);
 
   const filteredGuides = useMemo(() => {
     if (guideFilter === 'all') return STUDY_GUIDES;
     return STUDY_GUIDES.filter((g) => g.cat === guideFilter);
   }, [guideFilter]);
 
+  const activeSaved = savedSessions?.[0] || savedSession || null;
   const activeMini = MINI_CBT_QUESTION[miniLang];
   const isMiniCorrect = miniChoice === MINI_CBT_QUESTION.answerIndex;
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-8 space-y-8 sm:space-y-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-5 sm:py-7 space-y-7 sm:space-y-9">
       {cmsHome.announcement ? (
         <div
           role="status"
@@ -428,29 +457,36 @@ export default function HomeExactA({
         </div>
       ) : null}
 
-      {/* 1. Above-the-Fold Split Hero (Shadcn / Linear / Vercel radial mesh glow + live Mini CBT Preview) */}
+      {/* 1. Split Hero: Railway-first positioning + Hybrid Bullet-Train/Interactive Mini Live CBT Card */}
       <section
         aria-label="RailwayPrep PRO Hero and Interactive CBT Preview"
-        className="rp-hero-stage rounded-2xl border border-[#E2E8F0] dark:border-[#27272A] p-5 sm:p-8 lg:p-10"
+        className="rp-hero-stage rounded-2xl border border-[#E2E8F0] dark:border-[#27272A] p-5 sm:p-7 lg:p-9"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-          {/* Left Column: Railway-first positioning & dual CTAs */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
+          {/* Left Column */}
           <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11.5px] font-semibold bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE] dark:border-[#2563EB]/35">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
-              Updated for CEN 2026 &amp; SSC Cycles
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11.5px] font-semibold bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE] dark:border-[#2563EB]/35">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+                Updated for CEN 2026 &amp; SSC Cycles
+              </span>
+              {localPrefs.length > 0 && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#10B981]/30">
+                  <Target className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  {localPrefs.length} Target Exam{localPrefs.length > 1 ? 's' : ''} Pinned
+                </span>
+              )}
+            </div>
 
-            <h1 className="text-[28px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] tracking-tight text-[#0F172A] dark:text-[#FAFAFA]">
+            <h1 className="text-[27px] sm:text-[36px] lg:text-[41px] font-bold leading-[1.12] tracking-tight text-[#0F172A] dark:text-[#FAFAFA]">
               Crack Railway &amp; SSC CBT Exams with{' '}
               <span className="text-[#2563EB] dark:text-[#60A5FA]">TCS iON Precision</span>
             </h1>
 
-            <p className="text-[14.5px] sm:text-[16px] leading-relaxed text-[#475569] dark:text-[#A1A1AA] max-w-xl">
+            <p className="text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#475569] dark:text-[#A1A1AA] max-w-xl">
               {TEST_COUNT_LABEL} bilingual CBT mock tests, {PYQ_COUNT_LABEL} solved PYQs with SRS mistake revision, Digialm shift-rank predictor &amp; 26 NCERT Class 9–10 visual science labs.
             </p>
 
-            {/* Primary + Secondary CTAs */}
             <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
               <button
                 type="button"
@@ -467,18 +503,17 @@ export default function HomeExactA({
                 className="min-h-[46px] px-5 rounded-xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB] text-[#0F172A] dark:text-[#FAFAFA] text-[14px] font-semibold inline-flex items-center justify-center gap-2 shadow-xs transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
               >
                 <FileCheck2 className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
-                <span>Check Answer Key &amp; Shift Rank</span>
+                <span>Check Answer Key &amp; Rank</span>
               </button>
             </div>
 
-            {/* Subtle inline search bar + honest trust note */}
             <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
               {onOpenSearch && (
                 <button
                   type="button"
                   onClick={onOpenSearch}
                   aria-label="Search exams, mock tests, PYQs and tools"
-                  className="w-full sm:w-[320px] h-10 px-3.5 rounded-xl bg-white/90 dark:bg-[#09090B]/80 border border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB]/60 flex items-center gap-2 text-left text-[12.5px] text-[#64748B] dark:text-[#A1A1AA] cursor-pointer transition-colors"
+                  className="w-full sm:w-[310px] h-10 px-3.5 rounded-xl bg-white/95 dark:bg-[#09090B]/85 border border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB]/60 flex items-center gap-2 text-left text-[12.5px] text-[#64748B] dark:text-[#A1A1AA] cursor-pointer transition-colors"
                 >
                   <svg className="w-3.5 h-3.5 text-[#2563EB] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                   <span className="truncate">Search ALP, NTPC, Group D, SSC CGL…</span>
@@ -486,22 +521,33 @@ export default function HomeExactA({
               )}
               <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#047857] dark:text-[#34D399]">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                Free Shift-1 mocks with free signup
+                Bilingual EN/हिं · Free Shift-1 with signup
               </span>
             </div>
           </div>
 
-          {/* Right Column: Interactive Mini Live CBT Simulator Preview Card */}
+          {/* Right Column: Hybrid Bullet-Train Visual Header + Working Mini Live CBT Question */}
           <div className="lg:col-span-5">
             <div className="rounded-2xl bg-white dark:bg-[#09090B] border border-[#E2E8F0] dark:border-[#27272A] shadow-md overflow-hidden">
-              {/* Mini CBT Top Chrome */}
-              <div className="px-4 py-2.5 bg-[#0F172A] dark:bg-[#18181B] border-b border-white/10 flex items-center justify-between gap-2 text-white rp-keep-dark">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" aria-hidden="true" />
-                  <span className="text-[11.5px] font-semibold truncate">{MINI_CBT_QUESTION.exam}</span>
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="px-2 py-0.5 rounded bg-white/10 text-[10.5px] font-semibold tabular-nums inline-flex items-center gap-1">
+              {/* Bullet-train showcase strip (reuses 31KB preloaded WebP — zero extra bytes!) */}
+              <div className="relative h-[68px] bg-[#0B0F19] overflow-hidden rp-keep-dark">
+                <img
+                  src="/images/slide-cbt-simulator.webp"
+                  width="460"
+                  height="68"
+                  fetchPriority="high"
+                  decoding="async"
+                  alt="RailwayPrep bilingual CBT exam simulator"
+                  className="w-full h-full object-cover object-center opacity-70"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/90 via-[#09090B]/55 to-[#09090B]/85 flex items-center justify-between px-4 gap-2 text-white">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" aria-hidden="true" />
+                    <span className="text-[11.5px] font-bold tracking-wide truncate">
+                      {MINI_CBT_QUESTION.exam}
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-md bg-black/55 border border-white/15 text-[10.5px] font-bold tabular-nums inline-flex items-center gap-1 shrink-0 backdrop-blur-xs">
                     <Clock className="w-3 h-3 text-[#60A5FA]" aria-hidden="true" />
                     {formatMiniTimer(miniSec)}
                   </span>
@@ -509,7 +555,6 @@ export default function HomeExactA({
               </div>
 
               <div className="p-4 space-y-3">
-                {/* Meta & 1-click EN/हिं switch */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#10B981]/30">
@@ -562,7 +607,7 @@ export default function HomeExactA({
                         key={opt}
                         type="button"
                         onClick={() => setMiniChoice(idx)}
-                        className={`min-h-[40px] px-3 py-2 rounded-xl border text-left text-[12.5px] font-medium tabular-nums cursor-pointer transition-all flex items-center gap-2 ${cls}`}
+                        className={`min-h-[38px] px-2.5 py-1.5 rounded-xl border text-left text-[12.5px] font-medium tabular-nums cursor-pointer transition-all flex items-center gap-2 ${cls}`}
                       >
                         <span className="w-5 h-5 rounded-md bg-white dark:bg-[#27272A] border border-[#CBD5E1] dark:border-[#3F3F46] text-[10.5px] font-bold text-[#334155] dark:text-[#D4D4D8] flex items-center justify-center shrink-0">
                           {String.fromCharCode(65 + idx)}
@@ -603,7 +648,7 @@ export default function HomeExactA({
                   </div>
                 ) : (
                   <p className="text-[11.5px] text-[#64748B] dark:text-[#A1A1AA]">
-                    Tap any option above to test instant scoring &amp; bilingual solution preview.
+                    Tap any option to test instant scoring &amp; bilingual solution preview.
                   </p>
                 )}
               </div>
@@ -612,7 +657,105 @@ export default function HomeExactA({
         </div>
       </section>
 
-      {/* 2. KPI Trust Strip (4 clean scannable metric cards) */}
+      {/* 2. High-Intent Above-the-Fold Row: Live Contest + Digialm Quick URL Checker (from live main!) */}
+      <section aria-label="Live Contest and Instant Answer Key Checker" className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Left: Today's All-India Live Contest */}
+        <div className="lg:col-span-6 rp-live-stage rounded-2xl border border-[#BFDBFE] dark:border-[#2563EB]/35 p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE] dark:border-[#2563EB]/40">
+                  <span className={`w-1.5 h-1.5 rounded-full ${todaySlot?.state === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#2563EB]'}`} aria-hidden="true" />
+                  {todaySlot?.state === 'live' ? 'LIVE NOW' : todaySlot?.state === 'upcoming' ? 'UPCOMING LIVE' : 'DAILY LIVE CBT'}
+                </span>
+                {cmsHome.leaderboardRewards?.active && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#10B981]/30">
+                    <Wallet className="w-3 h-3" aria-hidden="true" />
+                    {cmsHome.leaderboardRewards.homeBadgeText}
+                  </span>
+                )}
+              </div>
+              <h2 className="text-[16.5px] font-bold text-[#0F172A] dark:text-[#FAFAFA] tracking-tight">
+                Today&apos;s All-India Mixed Live Contest
+              </h2>
+              <p className="text-[12.5px] text-[#475569] dark:text-[#A1A1AA] leading-snug">
+                {todaySlot?.baseTest
+                  ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Mixed Multi-Shift · 9 PM Unlock`
+                  : 'RRB NTPC, ALP & Group D Daily CBT · 9 PM Scorecard & Certificates'}
+              </p>
+            </div>
+            <div className="text-right shrink-0">
+              <div className="text-[20px] font-bold tabular-nums text-[#2563EB] dark:text-[#60A5FA] leading-none">
+                {liveCountdownText}
+              </div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#A1A1AA] mt-1">
+                {liveCountdownCaption}
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-[#E2E8F0]/80 dark:border-[#27272A] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-3 text-[12px] font-semibold">
+              <button type="button" onClick={() => openAction('live-tests')} className="text-[#2563EB] dark:text-[#60A5FA] hover:underline cursor-pointer">
+                Live Schedule →
+              </button>
+              <button type="button" onClick={() => openAction('leaderboard')} className="text-[#047857] dark:text-[#34D399] hover:underline cursor-pointer">
+                Prizes &amp; Ranks →
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={handleLivePrimaryAction}
+              disabled={Boolean(todaySlot?.baseTest && loadingTestId === todaySlot.baseTest.id) || liveReg.busy}
+              className="min-h-[38px] px-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[12.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+            >
+              {todaySlot?.state === 'live' ? (
+                todayLiveAttempt ? 'Sealed · 9 PM Unlock' : user ? 'Start Live Now →' : (
+                  <><Lock className="w-3.5 h-3.5" aria-hidden="true" /><span>Login &amp; Join Live</span></>
+                )
+              ) : todaySlot?.state === 'upcoming' ? (
+                liveReg.registered ? 'Registered ✓' : 'Register Free'
+              ) : 'Open Live Hub →'}
+            </button>
+          </div>
+        </div>
+
+        {/* Right: Quick Digialm Answer Key URL Checker */}
+        <div className="lg:col-span-6 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="inline-flex items-center gap-2 text-[15.5px] font-bold text-[#0F172A] dark:text-[#FAFAFA]">
+                <FileCheck2 className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+                Digialm Answer Key URL Checker
+              </h2>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#10B981]/30 whitespace-nowrap">
+                Instant · Free
+              </span>
+            </div>
+            <p className="text-[12.5px] text-[#475569] dark:text-[#A1A1AA]">
+              Paste any RRB or SSC Digialm response sheet URL for raw marks, TCS-normalized score &amp; live shift rank.
+            </p>
+          </div>
+          <form onSubmit={handleQuickAnswerKeySubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input
+              type="url"
+              value={quickAnswerUrl}
+              onChange={(e) => setQuickAnswerUrl(e.target.value)}
+              placeholder="https://rrb.digialm.com/per/..."
+              aria-label="Paste RRB Digialm response sheet URL"
+              className="flex-1 min-w-0 h-10 px-3 rounded-xl border border-[#E2E8F0] dark:border-[#27272A] bg-[#F8FAFC] dark:bg-[#09090B] text-[12.5px] text-[#0F172A] dark:text-[#FAFAFA] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
+            />
+            <button
+              type="submit"
+              className="h-10 px-4 rounded-xl bg-[#0F172A] dark:bg-[#2563EB] hover:bg-[#1E293B] dark:hover:bg-[#1D4ED8] text-white rp-keep-white text-[12.5px] font-semibold whitespace-nowrap cursor-pointer transition-colors shrink-0"
+            >
+              Check Rank Free →
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* 3. KPI Trust Strip */}
       <section aria-label="Platform key metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[
           {
@@ -648,16 +791,16 @@ export default function HomeExactA({
           return (
             <div
               key={kpi.label}
-              className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5"
+              className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3.5"
             >
               <span className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${kpi.tone}`}>
                 <Icon className="w-5 h-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <div className="text-[19px] sm:text-[21px] font-bold text-[#0F172A] dark:text-[#FAFAFA] tracking-tight tabular-nums leading-tight">
+                <div className="text-[18px] sm:text-[20px] font-bold text-[#0F172A] dark:text-[#FAFAFA] tracking-tight tabular-nums leading-tight">
                   {kpi.value}
                 </div>
-                <div className="text-[12.5px] font-semibold text-[#334155] dark:text-[#E4E4E7] leading-snug">
+                <div className="text-[12px] sm:text-[12.5px] font-semibold text-[#334155] dark:text-[#E4E4E7] leading-snug">
                   {kpi.label}
                 </div>
                 <div className="text-[11px] text-[#64748B] dark:text-[#A1A1AA] leading-snug mt-0.5">
@@ -669,66 +812,33 @@ export default function HomeExactA({
         })}
       </section>
 
-      {/* 3. Today's All-India Live Contest Compact Highlight */}
-      <section aria-label="Today's All-India Live Test" className="rp-live-stage rounded-2xl border border-[#BFDBFE] dark:border-[#2563EB]/35 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE] dark:border-[#2563EB]/40">
-              <span className={`w-1.5 h-1.5 rounded-full ${todaySlot?.state === 'live' ? 'bg-red-500 animate-pulse' : 'bg-[#2563EB]'}`} aria-hidden="true" />
-              {todaySlot?.state === 'live' ? 'LIVE NOW' : todaySlot?.state === 'upcoming' ? 'UPCOMING LIVE' : 'DAILY LIVE CBT'}
+      {/* Resume Paused Session Strip (only when user has an active paused attempt!) */}
+      {activeSaved && onResumeTest && (
+        <button
+          type="button"
+          onClick={() => onResumeTest(activeSaved)}
+          className="w-full rounded-2xl bg-[#EFF6FF] dark:bg-[#172554]/45 border border-[#BFDBFE] dark:border-[#2563EB]/40 px-4 py-3 flex items-center justify-between gap-3 text-left cursor-pointer hover:border-[#2563EB] transition-colors"
+        >
+          <span className="flex items-center gap-2.5 min-w-0">
+            <span className="w-8 h-8 rounded-lg bg-[#2563EB] text-white flex items-center justify-center shrink-0">
+              <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
             </span>
-            {cmsHome.leaderboardRewards?.active && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#10B981]/30">
-                <Wallet className="w-3 h-3" aria-hidden="true" />
-                {cmsHome.leaderboardRewards.homeBadgeText}
+            <span className="min-w-0">
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+                Resume Paused Mock Test
               </span>
-            )}
-          </div>
-          <h2 className="text-[17px] sm:text-[19px] font-bold text-[#0F172A] dark:text-[#FAFAFA] tracking-tight">
-            Today&apos;s All-India Mixed Live Contest
-          </h2>
-          <p className="text-[13px] text-[#475569] dark:text-[#A1A1AA]">
-            {todaySlot?.baseTest
-              ? `${todaySlot.label} · ${todaySlot.baseTest.totalQuestions} Qs · Multi-Shift Anti-Cheat · 9 PM Result & Certificates`
-              : 'RRB NTPC, ALP & Group D Daily CBT · 9 PM Scorecard, Ranks & Certificates'}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="text-left md:text-right">
-            <div className="text-[20px] sm:text-[22px] font-bold tabular-nums text-[#2563EB] dark:text-[#60A5FA] leading-none">
-              {liveCountdownText}
-            </div>
-            <div className="text-[10.5px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#A1A1AA] mt-1">
-              {liveCountdownCaption}
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={handleLivePrimaryAction}
-            disabled={Boolean(todaySlot?.baseTest && loadingTestId === todaySlot.baseTest.id) || liveReg.busy}
-            className="min-h-[42px] px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[13px] font-semibold inline-flex items-center gap-1.5 shadow-xs transition-all hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
-          >
-            {todaySlot?.state === 'live' ? (
-              todayLiveAttempt ? (
-                'Sealed · 9 PM Unlock'
-              ) : user ? (
-                'Join Live Now →'
-              ) : (
-                <>
-                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Login &amp; Join Live</span>
-                </>
-              )
-            ) : todaySlot?.state === 'upcoming' ? (
-              liveReg.registered ? 'Registered ✓' : 'Register Free'
-            ) : (
-              'Open Live Hub →'
-            )}
-          </button>
-        </div>
-      </section>
+              <span className="block text-[13.5px] font-semibold text-[#0F172A] dark:text-[#FAFAFA] truncate">
+                {activeSaved.title || 'Saved CBT Attempt'}
+              </span>
+            </span>
+          </span>
+          <span className="shrink-0 text-[12.5px] font-bold text-[#2563EB] dark:text-[#60A5FA] whitespace-nowrap">
+            Continue Q#{(Number(activeSaved.currentIndex || 0) + 1)} →
+          </span>
+        </button>
+      )}
 
-      {/* 4. Interactive Exam & Vacancy Explorer (Railway 80% focal + SSC Corner tab) */}
+      {/* 4. Interactive Exam & Vacancy Explorer + Real Personalization Pinning */}
       <section aria-labelledby="exam-explorer-heading" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -739,71 +849,132 @@ export default function HomeExactA({
               Exam &amp; Vacancy Explorer
             </h2>
           </div>
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-            {EXAM_FILTER_TABS.map((tab) => {
-              const active = examFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setExamFilter(tab.id)}
-                  className={`min-h-[36px] px-3.5 rounded-xl text-[12.5px] font-semibold whitespace-nowrap border cursor-pointer transition-colors shrink-0 ${
-                    active
-                      ? 'bg-[#2563EB] text-white rp-keep-white border-[#2563EB] shadow-xs'
-                      : 'bg-white dark:bg-[#18181B] text-[#334155] dark:text-[#D4D4D8] border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB]/60'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setShowPrefEditor((v) => !v)}
+              className="min-h-[34px] px-3 rounded-xl text-[12px] font-semibold border border-[#E2E8F0] dark:border-[#27272A] bg-white dark:bg-[#18181B] text-[#0F172A] dark:text-[#FAFAFA] hover:border-[#2563EB] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
+              {showPrefEditor ? 'Done' : localPrefs.length > 0 ? `My Exams (${localPrefs.length})` : 'Pin My Exams'}
+            </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filteredExams.map((card) => (
-            <div
-              key={card.id}
-              className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col justify-between gap-3.5"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[#F1F5F9] dark:bg-[#27272A] text-[#0F172A] dark:text-[#FAFAFA] border border-[#E2E8F0] dark:border-[#3F3F46]">
-                    {card.cen}
-                  </span>
-                  <span className="text-[11.5px] font-bold text-[#047857] dark:text-[#34D399] tabular-nums">
-                    {card.vacancy}
-                  </span>
-                </div>
-                <h3 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
-                  {card.title}
-                </h3>
-                <span className="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE]/80 dark:border-[#2563EB]/30">
-                  {card.meritPill}
-                </span>
-                <p className="text-[11.5px] text-[#64748B] dark:text-[#A1A1AA]">{card.meta}</p>
-              </div>
-              <div className="flex items-center gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#27272A]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (card.goal) onSelectGoal?.(card.goal);
-                    openAction(card.mockTab, { search: card.mockSearch });
-                  }}
-                  className="flex-1 min-h-[36px] px-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
-                >
-                  Free Shift-1 Test
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openAction(card.syllabusTab)}
-                  className="min-h-[36px] px-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB] text-[#0F172A] dark:text-[#FAFAFA] text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
-                >
-                  {card.syllabusLabel || 'Syllabus'}
-                </button>
+        {showPrefEditor && (
+          <div className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#BFDBFE] dark:border-[#2563EB]/40 p-4 space-y-3 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[12.5px] font-medium text-[#475569] dark:text-[#A1A1AA]">
+                Pin your target exams so they appear first here and in Popular Free Mock Tests (no login needed).
+              </p>
+              <div className="flex items-center gap-1.5">
+                {EXAM_BOARDS.map((board) => (
+                  <button
+                    key={board}
+                    type="button"
+                    onClick={() => setPrefBoardTab(board)}
+                    className={`min-h-[30px] px-2.5 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors ${
+                      prefBoardTab === board
+                        ? 'bg-[#2563EB] text-white rp-keep-white'
+                        : 'bg-[#F1F5F9] dark:bg-[#27272A] text-[#475569] dark:text-[#A1A1AA]'
+                    }`}
+                  >
+                    {board === 'Railway (RRB)' ? 'Railway' : board === 'Other Exams' ? 'Other' : board}
+                  </button>
+                ))}
               </div>
             </div>
-          ))}
+            <div className="flex flex-wrap gap-1.5">
+              {EXAM_CATALOG.filter((item) => item.board === prefBoardTab).map((item) => {
+                const picked = localPrefs.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => toggleExamPref(item.id)}
+                    className={`min-h-[34px] px-3 py-1 rounded-lg text-[12px] font-semibold border cursor-pointer transition-colors ${
+                      picked
+                        ? 'bg-[#2563EB] text-white rp-keep-white border-[#2563EB]'
+                        : 'bg-[#F8FAFC] dark:bg-[#09090B] text-[#0F172A] dark:text-[#E4E4E7] border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB]/60'
+                    }`}
+                  >
+                    {picked ? '✓ ' : '+ '}{item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+          {EXAM_FILTER_TABS.map((tab) => {
+            const active = examFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setExamFilter(tab.id)}
+                className={`min-h-[36px] px-3.5 rounded-xl text-[12.5px] font-semibold whitespace-nowrap border cursor-pointer transition-colors shrink-0 ${
+                  active
+                    ? 'bg-[#2563EB] text-white rp-keep-white border-[#2563EB] shadow-xs'
+                    : 'bg-white dark:bg-[#18181B] text-[#334155] dark:text-[#D4D4D8] border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB]/60'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {filteredExams.map((card) => {
+            const isPinned = pinnedCardIds.has(card.id);
+            return (
+              <div
+                key={card.id}
+                className={`rounded-2xl bg-white dark:bg-[#18181B] border shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 p-4 flex flex-col justify-between gap-3.5 ${
+                  isPinned ? 'border-[#2563EB] ring-1 ring-[#2563EB]/20' : 'border-[#E2E8F0] dark:border-[#27272A]'
+                }`}
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[#F1F5F9] dark:bg-[#27272A] text-[#0F172A] dark:text-[#FAFAFA] border border-[#E2E8F0] dark:border-[#3F3F46]">
+                      {isPinned ? '★ My Exam' : card.cen}
+                    </span>
+                    <span className="text-[11.5px] font-bold text-[#047857] dark:text-[#34D399] tabular-nums">
+                      {card.vacancy}
+                    </span>
+                  </div>
+                  <h3 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
+                    {card.title}
+                  </h3>
+                  <span className="inline-block px-2 py-0.5 rounded-md text-[10.5px] font-semibold bg-[#EFF6FF] dark:bg-[#2563EB]/15 text-[#1D4ED8] dark:text-[#60A5FA] border border-[#BFDBFE]/80 dark:border-[#2563EB]/30">
+                    {card.meritPill}
+                  </span>
+                  <p className="text-[11.5px] text-[#64748B] dark:text-[#A1A1AA]">{card.meta}</p>
+                </div>
+                <div className="flex items-center gap-2 pt-2 border-t border-[#F1F5F9] dark:border-[#27272A]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (card.goal) onSelectGoal?.(card.goal);
+                      openAction(card.mockTab, { search: card.mockSearch });
+                    }}
+                    className="flex-1 min-h-[36px] px-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
+                  >
+                    Free Shift-1 Test
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAction(card.syllabusTab)}
+                    className="min-h-[36px] px-2.5 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] hover:border-[#2563EB] text-[#0F172A] dark:text-[#FAFAFA] text-[11.5px] font-semibold cursor-pointer transition-colors whitespace-nowrap"
+                  >
+                    {card.syllabusLabel || 'Syllabus'}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
 
           {examFilter === 'all' && (
             <button
@@ -831,7 +1002,59 @@ export default function HomeExactA({
         </div>
       </section>
 
-      {/* 5. Core Portal Modules — 6-Card Asymmetric Bento Grid */}
+      {/* 5. Popular Free Mock Tests (restored 1-tap Shift-1 launch, prioritized by pinned exams!) */}
+      <section aria-label="Popular Free Mock Tests" className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm p-4 sm:p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Zap className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+            <h2 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA]">
+              Popular Free Mock Tests (Free with Signup)
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => openAction('mock-tests')}
+            className="text-[12.5px] font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline cursor-pointer"
+          >
+            Browse All {TEST_COUNT_LABEL} →
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {popularTests.map((t) => {
+            const isLoading = loadingTestId === t.id;
+            return (
+              <div
+                key={t.id}
+                className="p-3.5 rounded-xl border border-[#E2E8F0] dark:border-[#27272A] bg-[#F8FAFC] dark:bg-[#09090B]/70 flex items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] dark:bg-[#10B981]/15 dark:text-[#34D399] dark:border-[#10B981]/30">
+                      FREE SHIFT-1
+                    </span>
+                    <span className="text-[11px] font-medium text-[#64748B] dark:text-[#A1A1AA]">
+                      {t.exam} · {t.totalQuestions} Qs · {t.durationMinutes}m
+                    </span>
+                  </div>
+                  <div className="mt-1 text-[13px] font-semibold text-[#0F172A] dark:text-[#FAFAFA] truncate">
+                    {t.title}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onStartMock?.(t)}
+                  disabled={isLoading}
+                  className="h-9 px-3.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[12px] font-semibold whitespace-nowrap cursor-pointer shrink-0 transition-colors"
+                >
+                  {isLoading ? 'Loading…' : 'Start Free →'}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 6. Core Portal Modules — Sleek Asymmetric Bento Grid + All 21 RRB Zones Strip */}
       <section aria-labelledby="bento-modules-heading" className="space-y-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
@@ -842,44 +1065,7 @@ export default function HomeExactA({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Card 1: Wide Featured Digialm Answer Key Checker */}
-          <div className="md:col-span-2 rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm hover:shadow-md transition-all p-5 sm:p-6 flex flex-col justify-between gap-4">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-[15px] font-bold text-[#0F172A] dark:text-[#FAFAFA]">
-                  <span className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center">
-                    <FileCheck2 className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  Digialm Answer Key URL Checker &amp; Live Shift Rank Predictor
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#10B981]/30">
-                  Instant Free
-                </span>
-              </div>
-              <p className="text-[13px] text-[#475569] dark:text-[#A1A1AA]">
-                Paste any official RRB Digialm or SSC response sheet URL to compute raw marks, TCS-normalized score, shift rank &amp; shareable WhatsApp/Telegram scorecard.
-              </p>
-            </div>
-            <form onSubmit={handleQuickAnswerKeySubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <input
-                type="url"
-                value={quickAnswerUrl}
-                onChange={(e) => setQuickAnswerUrl(e.target.value)}
-                placeholder="https://rrb.digialm.com/per/..."
-                aria-label="Paste RRB Digialm response sheet URL"
-                className="flex-1 min-w-0 h-11 px-3.5 rounded-xl border border-[#E2E8F0] dark:border-[#27272A] bg-[#F8FAFC] dark:bg-[#09090B] text-[13px] text-[#0F172A] dark:text-[#FAFAFA] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/30"
-              />
-              <button
-                type="submit"
-                className="h-11 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[13px] font-semibold whitespace-nowrap cursor-pointer transition-colors shrink-0"
-              >
-                Check Shift Rank →
-              </button>
-            </form>
-          </div>
-
-          {/* Card 2: PYQ Bank & Mistake Notebook SRS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <button
             type="button"
             onClick={() => openAction('pyq-explorer')}
@@ -889,20 +1075,18 @@ export default function HomeExactA({
               <span className="w-9 h-9 rounded-xl bg-[#EFF6FF] dark:bg-[#2563EB]/20 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center">
                 <FileText className="w-4 h-4" aria-hidden="true" />
               </span>
-              <h3 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
-                21,483+ Topic-Wise PYQ Bank &amp; Mistake SRS
+              <h3 className="text-[15.5px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
+                21,483+ PYQ Bank &amp; Mistake SRS
               </h3>
               <p className="text-[12.5px] text-[#475569] dark:text-[#A1A1AA]">
-                Auto spaced repetition schedule (Day 1 → 3 → 7 → 21) so repeated exam errors stop costing negative marks.
+                Auto spaced repetition (Day 1 → 3 → 7 → 21) for weak concepts.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-              Explore PYQs &amp; SRS
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Explore PYQs <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
           </button>
 
-          {/* Card 3: 26 NCERT Visual Science Labs & Maths Studio */}
           <button
             type="button"
             onClick={() => openAction('super-coaching', { hubMode: 'ncert' })}
@@ -912,20 +1096,18 @@ export default function HomeExactA({
               <span className="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#047857] dark:text-[#34D399] flex items-center justify-center">
                 <FlaskConical className="w-4 h-4" aria-hidden="true" />
               </span>
-              <h3 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
-                26 NCERT Visual Science Labs &amp; Maths Studio
+              <h3 className="text-[15.5px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
+                26 NCERT Visual Labs &amp; Maths
               </h3>
               <p className="text-[12.5px] text-[#475569] dark:text-[#A1A1AA]">
-                Class 9–10 Physics, Chemistry &amp; Biology SVG simulations plus ratio &amp; formula mastery sheets.
+                Class 9–10 interactive SVG labs &amp; formula sheets.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#047857] dark:text-[#34D399]">
-              Open Visual Labs
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Open Labs <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
           </button>
 
-          {/* Card 4: CBAT Psycho, DEST & Steno Simulators */}
           <button
             type="button"
             onClick={() => openAction('tools/cbat-psycho-simulator')}
@@ -935,46 +1117,42 @@ export default function HomeExactA({
               <span className="w-9 h-9 rounded-xl bg-[#F1F5F9] dark:bg-[#27272A] text-[#0F172A] dark:text-[#FAFAFA] flex items-center justify-center">
                 <Keyboard className="w-4 h-4" aria-hidden="true" />
               </span>
-              <h3 className="text-[16px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
-                CBAT Psycho, DEST Typing &amp; Steno Dictation
+              <h3 className="text-[15.5px] font-bold text-[#0F172A] dark:text-[#FAFAFA] leading-snug">
+                CBAT, DEST &amp; Steno Simulators
               </h3>
               <p className="text-[12.5px] text-[#475569] dark:text-[#A1A1AA]">
-                Aptitude tests for ALP &amp; Station Master alongside SSC CGL DEST, CHSL typing &amp; Steno skill tools.
+                Aptitude, typing speed &amp; dictation skill practice.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#2563EB] dark:text-[#60A5FA]">
-              Launch Simulators
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              Launch Tools <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </span>
           </button>
 
-          {/* Card 5: Pass Pro ₹49 / 18M Highlight Card */}
           <div className="rounded-2xl bg-gradient-to-br from-[#0F172A] to-[#1E3A8A] border border-[#2563EB]/40 text-white rp-keep-dark p-5 flex flex-col justify-between gap-4 shadow-md">
             <div className="space-y-2">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold uppercase bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-[#FCD34D]">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-[#FCD34D]">
                 <Crown className="w-3 h-3" aria-hidden="true" />
-                Best Value · 18 Months
+                18 Months
               </span>
-              <div className="text-[28px] font-bold leading-none tabular-nums">
-                ₹49{' '}
-                <span className="text-[13px] font-normal text-blue-200 line-through">₹99 base</span>
+              <div className="text-[26px] font-bold leading-none tabular-nums">
+                ₹49 <span className="text-[12px] font-normal text-blue-200 line-through">₹99 base</span>
               </div>
-              <p className="text-[12.5px] text-zinc-200 leading-snug">
-                Effective ₹49 after ₹40 Welcome Wallet + ₹10 auto gift. 8,300+ mocks, 26 NCERT labs &amp; 3-month free pass per referral.
+              <p className="text-[12px] text-zinc-200 leading-snug">
+                After ₹40 Welcome Wallet + ₹10 auto gift. 8,300+ mocks &amp; 3M free per referral.
               </p>
             </div>
             <button
               type="button"
               onClick={() => (onOpenPassPro ? onOpenPassPro() : openAction('pricing'))}
-              className="min-h-[40px] px-4 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-bold text-[13px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="min-h-[38px] px-3.5 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] font-bold text-[12.5px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
-              <span>{isPaidPro ? 'Manage Pass Pro' : 'Unlock Pass Pro — ₹49'}</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <span>{isPaidPro ? 'Manage Pass' : 'Unlock ₹49'}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* All 21 RRB Zone Portals Strip (Card 6 inline with quick-jump SEO links) */}
         <div className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] p-4 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#0F172A] dark:text-[#FAFAFA] mr-1 shrink-0">
             <MapPin className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
@@ -1006,7 +1184,7 @@ export default function HomeExactA({
         </div>
       </section>
 
-      {/* 6. Live Leaderboard Card */}
+      {/* 7. Live All-India Leaderboard */}
       {cmsHome.leaderboardRewards?.highlightOnHome !== false && (
         <section aria-label="All-India Leaderboard and Rewards">
           <LeaderboardCard
@@ -1017,7 +1195,7 @@ export default function HomeExactA({
         </section>
       )}
 
-      {/* 7. Categorized 12 Study Guides & Formula Handbooks */}
+      {/* 8. Categorized 12 Study Guides & Formula Handbooks */}
       <section aria-labelledby="study-guides-heading" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
@@ -1074,7 +1252,6 @@ export default function HomeExactA({
         </div>
       </section>
 
-      {/* Live NTPC Exam-Window Strip */}
       <NtpcHomeStrip
         onNavigate={(route) => {
           const [tab, search] = String(route || '').split('?');
