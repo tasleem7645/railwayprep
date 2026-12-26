@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Crown, Megaphone, Users } from 'lucide-react';
+import { ArrowRight, Crown, Megaphone, Users, X } from 'lucide-react';
 import {
   IST_OFFSET_MS,
   LIVE_EXAM_ROTATION,
@@ -97,8 +97,15 @@ export default function PremiumNoticeBoard({
   const [activeIndex, setActiveIndex] = useState(0);
   const [animateSlide, setAnimateSlide] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [dismissed, setDismissed] = useState(() => {
+    try { return sessionStorage.getItem('rp_slim_promo_dismissed_v2') === '1'; } catch { return false; }
+  });
   const [cmsSlides, setCmsSlides] = useState([]);
   const touchStartX = useRef(null);
+  const handleDismiss = () => {
+    try { sessionStorage.setItem('rp_slim_promo_dismissed_v2', '1'); } catch {}
+    setDismissed(true);
+  };
 
   useEffect(() => {
     const t = window.setInterval(() => setNowMs(Date.now()), 1000);
@@ -273,45 +280,55 @@ export default function PremiumNoticeBoard({
       ? 'print:hidden px-3 sm:px-6 lg:px-8 pt-2 pb-5'
       : 'print:hidden px-3 sm:px-6 lg:px-8 pt-3';
 
-  // Slim 1-row Testbook-style top bar for Homepage so the Hero, Search,
-  // Exam Picker, Mock Tests & PYQs render cleanly above the fold.
+  // Slim 1-row dismissible announcement pill — unified pricing copy:
+  // "₹49 for 18 Months (₹99 base · ₹40 Welcome Wallet + ₹10 auto gift)".
   if (variant === 'slim') {
+    if (dismissed) return null;
     return (
       <div
         role="region"
-        aria-label={isPaidPro ? 'Refer and Earn' : 'Pass Pro New Year Offer'}
-        className="print:hidden rp-keep-dark bg-gradient-to-r from-[#181B22] via-[#1E2330] to-[#181B22] border-b border-[#EA580C]/40 text-white"
+        aria-label={isPaidPro ? 'Refer and Earn' : 'Pass Pro 18-Month Offer'}
+        className="print:hidden rp-keep-dark bg-[#09090B] border-b border-[#27272A] text-white"
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-2 text-xs">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2 text-xs">
           <button
             type="button"
             onClick={handlePassProCta}
-            className="flex-1 min-w-0 flex items-center gap-2 text-left cursor-pointer"
+            className="flex-1 min-w-0 flex items-center justify-center sm:justify-start gap-2 text-left cursor-pointer"
           >
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#C24E0A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white rp-keep-white">
-              {isPaidPro ? <Users className="w-2.5 h-2.5" aria-hidden="true" /> : <Crown className="w-2.5 h-2.5 text-[#FDE68A]" aria-hidden="true" />}
-              {isPaidPro ? 'Refer' : '1 Yr + 6M Free'}
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F59E0B]/20 border border-[#F59E0B]/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FCD34D]">
+              {isPaidPro ? <Users className="w-2.5 h-2.5" aria-hidden="true" /> : <Crown className="w-2.5 h-2.5" aria-hidden="true" />}
+              {isPaidPro ? 'Refer' : 'Pass Pro'}
             </span>
-            <span className="min-w-0 truncate font-semibold text-slate-100 rp-keep-white text-[11.5px] sm:text-[12.5px] tabular-nums">
+            <span className="min-w-0 truncate font-medium text-zinc-200 rp-keep-white text-[11.5px] sm:text-[12.5px] tabular-nums">
               {isPaidPro ? (
                 'Refer friends & earn a free 3-month Pass'
               ) : (
                 <>
-                  <span className="line-through text-slate-400 mr-1">₹350</span>
-                  <span className="text-[#FDBA74] font-extrabold">Pay ₹49</span>
-                  <span className="hidden sm:inline text-slate-300 font-medium"> · 18M Pass Pro · 8,300+ Mocks &amp; Ad-free</span>
+                  <span className="font-bold text-white">₹49 for 18 Months</span>
+                  <span className="hidden sm:inline text-zinc-400"> · ₹99 base, ₹40 Welcome Wallet + ₹10 auto gift</span>
                 </>
               )}
             </span>
           </button>
-          <button
-            type="button"
-            onClick={handlePassProCta}
-            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#C24E0A] hover:bg-[#9A3412] px-2.5 sm:px-3.5 py-1.5 text-[11px] font-bold text-white rp-keep-white cursor-pointer whitespace-nowrap transition-colors"
-          >
-            <span>{isPaidPro ? 'Refer' : 'Claim ₹49'}</span>
-            <ArrowRight className="w-3 h-3" aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={handlePassProCta}
+              className="inline-flex items-center gap-1 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-2.5 sm:px-3 py-1 text-[11px] font-semibold text-white rp-keep-white cursor-pointer whitespace-nowrap transition-colors"
+            >
+              <span>{isPaidPro ? 'Refer' : 'Unlock ₹49'}</span>
+              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handleDismiss}
+              aria-label="Dismiss announcement bar"
+              className="w-7 h-7 inline-flex items-center justify-center rounded-full text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer transition-colors"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -326,14 +343,14 @@ export default function PremiumNoticeBoard({
         <section
           role="region"
           aria-label={isPaidPro ? 'Refer and Earn' : 'Pass Pro New Year Offer'}
-          className="rp-notice-board rp-keep-dark relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#7C2D12] via-[#C2410C] to-[#102F57] text-white shadow-[0_14px_34px_rgba(194,65,12,0.35)] ring-1 ring-white/20"
+          className="rp-notice-board rp-keep-dark relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#09090B] via-[#1E3A8A] to-[#0F172A] text-white shadow-md ring-1 ring-white/15"
         >
           <Crown
             className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 w-40 h-40 text-white/[0.08] rotate-[-8deg] pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative z-[1] flex flex-wrap items-center gap-x-3.5 gap-y-3 md:flex-nowrap md:gap-5 px-4 py-4 sm:px-6 sm:py-5">
-            <div className="rp-passpro-price flex-none text-center rounded-2xl bg-[#FFFFFF] dark:bg-[#FFFFFF] text-[#9A3412] px-3 py-2.5 sm:px-4 shadow-[0_10px_24px_rgba(124,45,18,0.35)]">
+            <div className="rp-passpro-price flex-none text-center rounded-2xl bg-[#FFFFFF] dark:bg-[#FFFFFF] text-[#1D4ED8] px-3 py-2.5 sm:px-4 shadow-md">
               {isPaidPro ? (
                 <>
                   <div className="text-[10px] font-bold uppercase tracking-[0.1em]">Earn</div>
@@ -342,9 +359,9 @@ export default function PremiumNoticeBoard({
                 </>
               ) : (
                 <>
-                  <div className="text-[10px] font-bold line-through opacity-60">₹350</div>
-                  <div className="text-[28px] sm:text-[34px] font-black leading-none">₹49</div>
-                  <div className="text-[10px] font-extrabold">18 Months · ₹99 base</div>
+                  <div className="text-[10px] font-bold line-through opacity-70">₹99 base</div>
+                  <div className="text-[28px] sm:text-[34px] font-extrabold leading-none tabular-nums">₹49</div>
+                  <div className="text-[10px] font-bold">18 Months</div>
                 </>
               )}
             </div>
@@ -373,13 +390,13 @@ export default function PremiumNoticeBoard({
               <p className="mt-1 text-[12.5px] sm:text-[13.5px] leading-relaxed text-white/90">
                 {isPaidPro
                   ? 'Friend buys Pass Pro, you get a free 3-month Pass. Share your referral link today.'
-                  : '8,300+ mocks · 21,483+ PYQs · Ad-free · ₹40 Signup Bonus'}
+                  : 'Effective price ₹49 after ₹40 Welcome Wallet + ₹10 auto gift · Standard base ₹99 · 8,300+ Mocks & 26 NCERT Labs'}
               </p>
             </div>
             <button
               type="button"
               onClick={handlePassProCta}
-              className="w-full basis-full md:w-auto md:basis-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#FFFFFF] hover:bg-[#FFF7ED] dark:hover:bg-[#FFF7ED] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-black text-[#C2410C] dark:text-[#C2410C] cursor-pointer shadow-[0_8px_20px_rgba(0,0,0,0.25)] transition-colors"
+              className="w-full basis-full md:w-auto md:basis-auto flex-none inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#FFFFFF] hover:bg-[#EFF6FF] dark:hover:bg-[#EFF6FF] px-4 sm:px-6 py-2.5 text-[13.5px] sm:text-sm font-bold text-[#1D4ED8] dark:text-[#1D4ED8] cursor-pointer shadow-md transition-colors"
             >
               {isPaidPro ? 'Refer & Earn' : 'Claim ₹49'}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

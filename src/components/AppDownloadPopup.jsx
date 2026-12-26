@@ -210,69 +210,70 @@ export default function AppDownloadPopup({ suppressed = false, canInstallPwa = f
     <div
       ref={popupRef}
       role="dialog"
-      aria-label="Download the RailwayPrep app"
-      style={{ backgroundColor: '#181B22' }}
-      className="rp-pwa-banner rp-keep-dark bg-[#181B22] fixed left-2.5 right-2.5 md:left-auto md:right-5 bottom-[var(--rp-pwa-bottom)] md:bottom-5 z-[var(--rp-z-pwa)] md:w-[372px] print:hidden rounded-2xl border border-[#2A303E] text-white rp-keep-white shadow-[0_14px_38px_rgba(11,14,20,0.45)] p-3.5 sm:p-4"
+      aria-label="Install RailwayPrep Web App"
+      style={{ backgroundColor: '#18181B' }}
+      className="rp-pwa-banner rp-keep-dark bg-[#18181B] fixed left-2.5 right-2.5 md:left-auto md:right-5 bottom-[var(--rp-pwa-bottom)] md:bottom-5 z-[var(--rp-z-pwa)] md:w-[372px] print:hidden rounded-2xl border border-[#27272A] text-white rp-keep-white shadow-xl p-3.5 sm:p-4"
     >
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Close app download banner"
-        className="absolute top-2.5 right-2.5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-full text-slate-300 rp-keep-white hover:text-white hover:bg-white/10 cursor-pointer touch-manipulation"
+        aria-label="Close install banner"
+        className="absolute top-2.5 right-2.5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-full text-zinc-400 rp-keep-white hover:text-white hover:bg-white/10 cursor-pointer touch-manipulation"
       >
         <X className="w-4 h-4" aria-hidden="true" />
       </button>
 
       <div className="flex items-start gap-2.5 pr-8">
-        <span className="w-9 h-9 rounded-xl bg-[#EA580C]/20 border border-[#EA580C]/40 text-[#FB923C] flex items-center justify-center shrink-0 mt-0.5">
+        <span className="w-9 h-9 rounded-xl bg-[#2563EB]/20 border border-[#2563EB]/40 text-[#60A5FA] flex items-center justify-center shrink-0 mt-0.5">
           <Smartphone className="w-4 h-4" aria-hidden="true" />
         </span>
         <div className="min-w-0">
-          <h2 className="text-[14px] font-extrabold text-white rp-keep-white leading-tight">
-            Get the RailwayPrep Android App
+          <h2 className="text-[14px] font-bold text-white rp-keep-white leading-tight">
+            Install Web App (PWA)
           </h2>
-          <p className="mt-0.5 text-[11.5px] leading-snug text-slate-300 rp-keep-white">
-            Fast offline PYQs, CBT mocks &amp; instant RRB job alerts — 100% free.
+          <p className="mt-0.5 text-[11.5px] leading-snug text-zinc-300 rp-keep-white">
+            1-tap home screen access for bilingual mocks, PYQs &amp; daily quiz — safe HTTPS, zero warnings.
           </p>
         </div>
       </div>
 
       {platform === 'android' && (
         <div className="mt-3 flex items-center gap-2">
-          <a
-            href="/app"
-            onClick={markDownloaded}
-            className="flex-[1.35] inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 rounded-xl bg-[#EA580C] hover:bg-[#C24E0A] text-white rp-keep-white text-xs font-extrabold transition-colors touch-manipulation"
-          >
-            <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            Download APK
-          </a>
           {canInstallPwa ? (
             <button
               type="button"
               onClick={installPwa}
-              className="flex-1 inline-flex items-center justify-center min-h-[38px] px-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white rp-keep-white text-xs font-bold cursor-pointer touch-manipulation transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-xs font-semibold cursor-pointer touch-manipulation transition-colors"
             >
-              Install Web App
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Add to Home Screen
             </button>
           ) : (
             <a
               href="/app"
               onClick={markDownloaded}
-              className="flex-1 inline-flex items-center justify-center min-h-[38px] px-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white rp-keep-white text-xs font-bold touch-manipulation transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-xs font-semibold touch-manipulation transition-colors"
             >
-              Web App
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Open Install Guide
             </a>
           )}
+          <button
+            type="button"
+            onClick={dismiss}
+            className="min-h-[38px] px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-zinc-200 rp-keep-white text-xs font-medium cursor-pointer touch-manipulation transition-colors"
+          >
+            Not now
+          </button>
         </div>
       )}
 
       {platform === 'ios' && (
-        <div className="mt-2.5 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-[11.5px] leading-snug text-slate-200 rp-keep-white flex flex-wrap items-center gap-1">
+        <div className="mt-2.5 rounded-xl bg-white/10 border border-white/15 px-3 py-2 text-[11.5px] leading-snug text-zinc-200 rp-keep-white flex flex-wrap items-center gap-1">
           <span>Tap</span>
-          <Share className="w-3.5 h-3.5 inline text-[#FB923C]" aria-hidden="true" />
+          <Share className="w-3.5 h-3.5 inline text-[#60A5FA]" aria-hidden="true" />
           <span>Share →</span>
-          <span className="inline-flex items-center gap-1 font-bold text-white rp-keep-white">
+          <span className="inline-flex items-center gap-1 font-semibold text-white rp-keep-white">
             <PlusSquare className="w-3.5 h-3.5" aria-hidden="true" /> Add to Home Screen
           </span>
         </div>
@@ -282,15 +283,15 @@ export default function AppDownloadPopup({ suppressed = false, canInstallPwa = f
         <div className="mt-2.5 flex items-center gap-3">
           <img
             src="/app-qr.svg"
-            alt="QR code to open the RailwayPrep app download page"
+            alt="QR code to install RailwayPrep Web App"
             width="64"
             height="64"
             loading="lazy"
             className="rounded-lg bg-white dark:bg-white p-1 shrink-0"
           />
-          <div className="text-[11.5px] leading-snug text-slate-300 rp-keep-white">
-            <p className="font-bold text-white rp-keep-white">Scan with phone camera</p>
-            <a href="/app" onClick={markDownloaded} className="mt-1 inline-block font-bold text-[#FB923C] underline underline-offset-2">
+          <div className="text-[11.5px] leading-snug text-zinc-300 rp-keep-white">
+            <p className="font-semibold text-white rp-keep-white">1-Tap install on mobile</p>
+            <a href="/app" onClick={markDownloaded} className="mt-1 inline-block font-semibold text-[#60A5FA] underline underline-offset-2">
               Open railwayprep.com/app →
             </a>
           </div>

@@ -33,22 +33,20 @@ function contrastRatio(fg, bg) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-test('Core semantic color tokens mathematically pass WCAG 2.1 AA (>= 4.5:1)', () => {
+test('redesign-v2 Shadcn/Linear/Vercel color tokens pass WCAG 2.1 AA (>= 4.5:1)', () => {
   const aaPairs = [
-    ['Light body ink on canvas', '#1C2733', '#F5F8FC'],
-    ['Light muted ink on card', '#5B6570', '#FFFFFF'],
-    ['Light muted ink on canvas', '#5B6570', '#F5F8FC'],
-    ['Light link on card', '#1D6FB8', '#FFFFFF'],
-    ['White CTA text on #C24E0A', '#FFFFFF', '#C24E0A'],
-    ['Saffron #C24E0A text on white', '#C24E0A', '#FFFFFF'],
-    ['White badge text on #DC2626', '#FFFFFF', '#DC2626'],
-    ['Free badge #15803D on #DCFCE7', '#15803D', '#DCFCE7'],
-    ['Trending #0369A1 on #F0F9FF', '#0369A1', '#F0F9FF'],
-    ['Dark body ink on card', '#F8FAFC', '#141822'],
-    ['Dark muted ink on card', '#94A3B8', '#141822'],
-    ['Dark saffron on card', '#FB923C', '#141822'],
-    ['Dark sky link on card', '#38BDF8', '#141822'],
-    ['Dark green on card', '#4ADE80', '#141822'],
+    ['Light body ink on Slate-50 canvas', '#0F172A', '#F8FAFC'],
+    ['Light muted ink on white card', '#475569', '#FFFFFF'],
+    ['Light muted ink on Slate-50 canvas', '#475569', '#F8FAFC'],
+    ['White CTA text on Royal Blue #2563EB', '#FFFFFF', '#2563EB'],
+    ['Royal Blue #2563EB link on white', '#2563EB', '#FFFFFF'],
+    ['Emerald #047857 on #ECFDF5', '#047857', '#ECFDF5'],
+    ['Amber #92400E on #FFFBEB', '#92400E', '#FFFBEB'],
+    ['Dark body ink on Zinc-900 card', '#FAFAFA', '#18181B'],
+    ['Dark muted ink on Zinc-900 card', '#A1A1AA', '#18181B'],
+    ['Dark blue link on Zinc-900 card', '#60A5FA', '#18181B'],
+    ['Dark emerald on Zinc-900 card', '#34D399', '#18181B'],
+    ['Dark amber on Zinc-900 card', '#FCD34D', '#18181B'],
   ];
   for (const [label, fg, bg] of aaPairs) {
     const ratio = contrastRatio(fg, bg);
@@ -56,7 +54,7 @@ test('Core semantic color tokens mathematically pass WCAG 2.1 AA (>= 4.5:1)', ()
   }
 });
 
-test('Zero sub-10px typography and zero raw light-mode text-[#EA580C] drift in src/', () => {
+test('Zero sub-10px typography and zero SSR loading text leak or APK warning phrasing', () => {
   const files = walk(path.join(rootDir, 'src')).filter(
     (f) => !f.includes(`${path.sep}ncert${path.sep}`) && !f.includes(`${path.sep}maths${path.sep}`)
   );
@@ -65,25 +63,37 @@ test('Zero sub-10px typography and zero raw light-mode text-[#EA580C] drift in s
     const rel = path.relative(rootDir, f);
     assert.ok(!/text-\[[0-9](?:\.\d+)?px\]/.test(txt), `Sub-10px font found in ${rel}`);
     if (f.endsWith('.jsx')) {
-      assert.ok(!/(?<!dark:)text-\[#EA580C\]/.test(txt), `Use AA-safe text-[#C24E0A] instead of text-[#EA580C] in ${rel}`);
+      assert.ok(!/(?<!dark:)text-\[#EA580C\]/.test(txt), `Legacy raw text-[#EA580C] found in ${rel}`);
     }
   }
+  const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert.ok(!indexHtml.includes('Your preparation, loading'), 'index.html still leaks SSR loading headline');
+  assert.ok(!indexHtml.includes('Loading RailwayPrep…'), 'index.html still leaks SSR loading text');
+  const genSeo = fs.readFileSync(path.join(rootDir, 'scripts', 'generate-seo-pages.mjs'), 'utf8');
+  assert.ok(!genSeo.includes('Your preparation, loading'), 'generate-seo-pages.mjs still leaks loading headline');
+  const banner = fs.readFileSync(path.join(rootDir, 'src', 'components', 'AndroidAppBanner.jsx'), 'utf8');
+  assert.ok(!banner.includes('no Play Store needed'), 'AndroidAppBanner still carries direct-APK copy');
+  assert.ok(banner.includes('Install Web App (PWA)'), 'AndroidAppBanner missing PWA prompt copy');
 });
 
-test('Unified cool light canvas token, forced-colors focus, and balanced heading CSS are configured', () => {
+test('Shadcn design tokens, sticky mega-menu navbar, interactive Mini CBT hero & unified pricing are wired', () => {
   const css = fs.readFileSync(path.join(rootDir, 'src', 'index.css'), 'utf8');
-  assert.ok(css.includes('--rp-canvas: #f5f8fc;'), 'Missing unified --rp-canvas: #f5f8fc token');
-  assert.ok(css.includes('--rp-cta: #c24e0a;'), 'Missing AA-safe --rp-cta token');
+  assert.ok(css.includes('--rp-canvas: #f8fafc;'), 'Missing Slate-50 --rp-canvas token');
+  assert.ok(css.includes('--rp-canvas: #09090b;'), 'Missing Zinc-950 dark --rp-canvas token');
+  assert.ok(css.includes('--rp-cta: #2563eb;'), 'Missing Royal Blue --rp-cta token');
   assert.ok(css.includes('text-wrap: balance;'), 'Missing balanced heading wrap');
   assert.ok(css.includes('@media (forced-colors: active)'), 'Missing forced-colors accessibility rule');
-  assert.ok(css.includes('[class~="bg-[#FAF9F6]"]'), 'Missing light canvas harmonization for legacy #FAF9F6');
-});
 
-test('Homepage & Navbar preserve crisp responsive polish without rainbow drift', () => {
   const home = fs.readFileSync(path.join(rootDir, 'src', 'components', 'HomeExactA.jsx'), 'utf8');
+  assert.ok(home.includes('TCS iON Precision'), 'HomeExactA missing v2 split hero headline');
+  assert.ok(home.includes('MINI_CBT_QUESTION') && home.includes('Try 1 Q · No Login'), 'HomeExactA missing interactive Mini CBT preview');
+  assert.ok(home.includes('EXAM_FILTER_TABS') && home.includes('SSC Corner'), 'HomeExactA missing filterable exam & vacancy explorer');
+  assert.ok(home.includes('GUIDE_CATEGORIES') && home.includes('guides/static-gk-railway-100-facts'), 'HomeExactA missing 12 categorized study guides');
+
   const nav = fs.readFileSync(path.join(rootDir, 'src', 'components', 'Navbar.jsx'), 'utf8');
-  assert.ok(home.includes('Search exams, mocks, PYQs…'), 'Missing short mobile hero search placeholder');
-  assert.ok(home.includes('line-clamp-2') && home.includes('<Lock className='), 'Missing Live card clamp & Lock icon');
-  assert.ok(home.includes('whitespace-nowrap shrink-0') && home.includes('TRENDING · INSTANT'), 'Missing non-wrapping Digialm pill');
-  assert.ok(nav.includes('dark:text-[#CBD5E1]'), 'Navbar missing explicit dark: tokens on desktop nav links');
+  assert.ok(nav.includes('Railway Exams') && nav.includes('SSC Corner') && nav.includes('Pass Pro ₹49'), 'Navbar missing v2 5-item mega-menu nav');
+  assert.ok(nav.includes('aria-label="Toggle side panel"'), 'Navbar missing Toggle side panel button');
+
+  const notice = fs.readFileSync(path.join(rootDir, 'src', 'components', 'PremiumNoticeBoard.jsx'), 'utf8');
+  assert.ok(notice.includes('₹49 for 18 Months') && !notice.includes('line-through text-slate-400 mr-1">₹350'), 'PremiumNoticeBoard pricing copy not unified');
 });

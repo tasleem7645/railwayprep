@@ -1,18 +1,26 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import HomeExactA from './HomeExactA';
 import AndroidAppBanner from './AndroidAppBanner';
+import { lazyWithRetry } from '../utils/chunkRecovery';
 
-// Homepage = approved Stitch Option A picture only (hero + snapshot, exam
-// cards, live card, feature cards, popular tests + continue learning,
-// Pass Pro banner), followed by the free Android app download banner
-// (hidden inside the app itself). All other former homepage sections were
-// removed from the homepage composition at the user's request; their
-// components remain in the codebase for other routes.
+const HomeFaqSection = lazyWithRetry(() => import('./HomeFaqSection'), lazy);
+
 export default function HomePageView(props) {
+  const handleOpenRoute = (routeKey) => {
+    if (props.onNavigate) props.onNavigate({ tab: routeKey });
+    else if (props.onNavigateTab) props.onNavigateTab(routeKey, '');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   return (
     <>
       <HomeExactA {...props} />
-      <AndroidAppBanner />
+      <Suspense fallback={null}>
+        <HomeFaqSection onOpenRoute={handleOpenRoute} />
+      </Suspense>
+      <AndroidAppBanner
+        onInstallApp={props.onInstallApp}
+        canInstallApp={props.canInstallApp}
+      />
     </>
   );
 }

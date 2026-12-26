@@ -100,13 +100,13 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
   return (
     <div
       ref={rootRef}
-      className="rp-card-lift rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5"
+      className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] shadow-sm p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="flex items-center gap-2 text-[17px] sm:text-lg font-extrabold text-[#111827] dark:text-[#F8FAFC]">
-              <Trophy className="w-5 h-5 text-[#C24E0A]" aria-hidden="true" />
+            <h2 className="flex items-center gap-2 text-[17px] sm:text-lg font-bold text-[#0F172A] dark:text-[#FAFAFA]">
+              <Trophy className="w-5 h-5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
               All-India Leaderboard
             </h2>
             {rewardsCfg.active && (
@@ -124,7 +124,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
         </div>
 
         <div
-          className="inline-flex flex-wrap rounded-xl bg-[#F5F8FC] dark:bg-[#0B0E14] border border-[#DFE3E8] dark:border-[#252B3B] p-1 gap-1"
+          className="inline-flex flex-wrap rounded-xl bg-[#F8FAFC] dark:bg-[#09090B] border border-[#E2E8F0] dark:border-[#27272A] p-1 gap-1"
           role="tablist"
           aria-label="Leaderboard period"
         >
@@ -138,10 +138,10 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
                 role="tab"
                 aria-selected={active}
                 onClick={() => setPeriod(p.id)}
-                className={`min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg text-[12px] font-bold cursor-pointer transition inline-flex items-center gap-1 ${
+                className={`min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg text-[12px] font-semibold cursor-pointer transition inline-flex items-center gap-1 ${
                   active
-                    ? 'bg-[#C24E0A] text-white rp-keep-white shadow-xs'
-                    : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#111827] dark:hover:text-white'
+                    ? 'bg-[#2563EB] text-white rp-keep-white shadow-xs'
+                    : 'text-[#475569] dark:text-[#A1A1AA] hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 <span>{p.label}</span>
@@ -196,8 +196,8 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
                 <span
                   className={`flex w-9 h-9 shrink-0 items-center justify-center rounded-full text-[12px] font-black ${
                     rankNum === 1
-                      ? 'bg-[#C24E0A] text-white rp-keep-white'
-                      : 'bg-[#E2E8F0] dark:bg-[#252B3B] text-[#111827] dark:text-[#F8FAFC]'
+                      ? 'bg-[#2563EB] text-white rp-keep-white'
+                      : 'bg-[#E2E8F0] dark:bg-[#27272A] text-[#0F172A] dark:text-[#FAFAFA]'
                   }`}
                   aria-hidden="true"
                 >
@@ -244,7 +244,7 @@ export default function LeaderboardCard({ limit = 10, onOpenLeaderboard = null, 
             onOpenLeaderboard('leaderboard');
           }
         }}
-        className="mt-4 flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#DFE3E8] dark:border-[#2E3648] bg-[#F5F8FC] dark:bg-[#0B0E14] hover:border-[#C24E0A] text-[13.5px] font-bold text-[#C24E0A] dark:text-[#FB923C] transition"
+        className="mt-4 flex min-h-[42px] items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] dark:border-[#27272A] bg-[#F8FAFC] dark:bg-[#09090B] hover:border-[#2563EB] text-[13.5px] font-semibold text-[#2563EB] dark:text-[#60A5FA] transition"
       >
         View Full Leaderboard &amp; Wallet Prizes
         <ArrowRight className="w-4 h-4" aria-hidden="true" />

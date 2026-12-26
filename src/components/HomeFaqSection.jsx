@@ -1,40 +1,38 @@
-import { HOME_FAQS } from '../data/aeoAnswerData';
 import React from 'react';
 import { ChevronDown, HelpCircle, ShieldCheck } from 'lucide-react';
-import { MONETIZATION_CONFIG } from '../config/monetizationConfig';
-
+import { HOME_FAQS } from '../data/aeoAnswerData';
 
 export default function HomeFaqSection({ onOpenRoute }) {
   return (
     <section
       aria-labelledby="home-faq-heading"
-      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8"
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"
     >
-      <div className="mb-4">
-        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#F2F4F7] border border-[#DFE3E8] text-[#1D6FB8] text-[11px] font-bold mb-2">
-          <HelpCircle className="w-3.5 h-3.5" />
-          <span>Aspirant Guide &amp; Platform FAQs</span>
+      <div className="mb-5">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#EFF6FF] dark:bg-[#2563EB]/15 border border-[#BFDBFE] dark:border-[#2563EB]/30 text-[#2563EB] dark:text-[#60A5FA] text-[11px] font-semibold mb-2">
+          <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>Aspirant Guide &amp; Bilingual FAQs</span>
         </div>
-        <h2 id="home-faq-heading" className="text-[18px] sm:text-[20px] font-semibold text-[#102A43] tracking-tight">
+        <h2 id="home-faq-heading" className="text-[20px] sm:text-[24px] font-bold text-[#0F172A] dark:text-[#FAFAFA] tracking-tight">
           Frequently Asked Questions (रेलवे परीक्षा तैयारी गाइड)
         </h2>
-        <p className="text-[13px] text-[#68707A] mt-1">
-          Everything you need to know about our bilingual CBT engine, free shifts, Mistake Notebook, and Telegram alerts.
+        <p className="text-[13.5px] text-[#475569] dark:text-[#A1A1AA] mt-1">
+          Answers covering bilingual CBT mocks, ₹49 Pass Pro (18M · ₹99 base), Mistake Notebook SRS, Answer Key Checker &amp; Telegram alerts.
         </p>
       </div>
 
-      <div className="bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] rounded-lg shadow-[0_1px_2px_rgba(16,42,67,0.06)] divide-y divide-[#DFE3E8] dark:divide-[#252B3B] overflow-hidden">
+      <div className="bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] rounded-2xl shadow-sm divide-y divide-[#E2E8F0] dark:divide-[#27272A] overflow-hidden">
         {HOME_FAQS.map((item, idx) => (
           <details
             key={item.q}
             open={idx === 0}
-            className="group bg-white dark:bg-[#141822]"
+            className="group"
           >
-            <summary className="list-none flex items-center justify-between gap-3 px-4 py-3 cursor-pointer text-sm font-semibold text-[#1C2733] select-none">
+            <summary className="list-none flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 cursor-pointer text-[14px] font-semibold text-[#0F172A] dark:text-[#FAFAFA] hover:bg-[#F8FAFC] dark:hover:bg-[#27272A]/60 transition-colors select-none">
               <span>{item.q}</span>
-              <ChevronDown className="w-4 h-4 text-[#1D6FB8] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+              <ChevronDown className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <div className="px-4 pb-3.5 text-[13.5px] text-[#3D4A57] leading-6">
+            <div className="px-4 sm:px-5 pb-4 text-[13.5px] text-[#475569] dark:text-[#A1A1AA] leading-relaxed">
               {item.a}
             </div>
           </details>
@@ -42,76 +40,26 @@ export default function HomeFaqSection({ onOpenRoute }) {
       </div>
 
       {onOpenRoute && (
-        <div className="mt-4 space-y-4">
-          <div className="rounded-lg bg-white dark:bg-[#141822] border shadow-[0_1px_2px_rgba(16,42,67,0.06)] border-[#DFE3E8] dark:border-[#252B3B] p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1D6FB8]">
-                Featured Exam &amp; Formula Study Guides
-              </span>
-              <a
-                href="/guides"
-                onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }}
-                className="text-xs font-bold text-[#1D6FB8] hover:text-[#1D6FB8] underline"
-              >
-                View All 9 Guides
-              </a>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              {[
-                { key: 'guides/rrb-alp-syllabus-medical-cbat', label: 'RRB ALP 2026 Syllabus, A-1 Medical & CBAT Guide' },
-                { key: 'guides/physics-chemistry-railway-formulas', label: 'Physics & Chemistry Bilingual Formula Handbook' },
-                { key: 'guides/maths-mastery-ch1-ch4-shortcuts', label: 'Maths Mastery (Ch 1–4): Divisibility, % & SI-CI Tricks' },
-                { key: 'guides/ncert-class-9-10-science-blueprint', label: 'NCERT Class 9 & 10 Complete 26-Chapter Blueprint' },
-              ].map((g) => (
-                <a
-                  key={g.key}
-                  href={`/${g.key}`}
-                  onClick={(e) => { e.preventDefault(); onOpenRoute(g.key); }}
-                  className="px-3 py-2 rounded-md text-[13px] bg-white dark:bg-[#141822] hover:bg-[#F2F4F7] dark:hover:bg-[#1B2230] border border-[#DFE3E8] dark:border-[#252B3B] hover:border-[#B9C4CE] dark:hover:border-[#334155] text-[#1C2733] dark:text-[#F8FAFC] hover:text-[#1D6FB8] font-semibold transition-colors truncate"
-                >
-                  {g.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#68707A]">
-            <span className="inline-flex items-center gap-1 text-[#1E7A46] font-semibold">
-              <ShieldCheck className="w-3.5 h-3.5" /> Transparent Independent Portal
-            </span>
-            <span>•</span>
-            <a
-              href="/guides"
-              onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }}
-              className="text-[#1D6FB8] hover:text-[#1D6FB8] underline font-bold"
-            >
-              Exam &amp; Formula Study Guides
-            </a>
-            <span>•</span>
-            <a
-              href="/about-us"
-              onClick={(e) => { e.preventDefault(); onOpenRoute('about-us'); }}
-              className="hover:text-[#1D6FB8] underline"
-            >
-              About Us
-            </a>
-            <span>•</span>
-            <a
-              href="/privacy-policy"
-              onClick={(e) => { e.preventDefault(); onOpenRoute('privacy-policy'); }}
-              className="hover:text-[#1D6FB8] underline"
-            >
-              Privacy Policy
-            </a>
-            <span>•</span>
-            <a
-              href="/contact-us"
-              onClick={(e) => { e.preventDefault(); onOpenRoute('contact-us'); }}
-              className="hover:text-[#1D6FB8] underline"
-            >
-              Contact Support
-            </a>
-          </div>
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-[12px] text-[#475569] dark:text-[#A1A1AA]">
+          <span className="inline-flex items-center gap-1 text-[#047857] dark:text-[#34D399] font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" /> Independent Exam Prep Platform
+          </span>
+          <span aria-hidden="true">·</span>
+          <a href="/guides" onClick={(e) => { e.preventDefault(); onOpenRoute('guides'); }} className="text-[#2563EB] dark:text-[#60A5FA] hover:underline font-semibold">
+            All 12 Study Guides
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/about-us" onClick={(e) => { e.preventDefault(); onOpenRoute('about-us'); }} className="hover:text-[#2563EB] underline">
+            About Us
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); onOpenRoute('privacy-policy'); }} className="hover:text-[#2563EB] underline">
+            Privacy Policy
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/contact-us" onClick={(e) => { e.preventDefault(); onOpenRoute('contact-us'); }} className="hover:text-[#2563EB] underline">
+            Contact Support
+          </a>
         </div>
       )}
     </section>

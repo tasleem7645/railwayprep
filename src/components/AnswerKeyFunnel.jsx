@@ -170,27 +170,32 @@ export default function AnswerKeyFunnel({
       <p className="text-xs text-[#5B6570]">RailwayPrep is an independent preparation platform and is not affiliated with the Railway Recruitment Boards. Marks are calculated from your own response sheet; the official result and cutoff are published by RRB.</p>
 
       {!hasPassPro && (
-        <div className="rounded-xl bg-[#181B22] border border-[#252B3B] rp-keep-dark p-4">
+        <div className="rounded-2xl bg-gradient-to-br from-[#09090B] to-[#1E3A8A] border border-[#2563EB]/40 rp-keep-dark p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div className="inline-flex items-center gap-2 font-bold text-white">
-                <Crown className="h-4 w-4 text-[#C24E0A]" /> Pass Pro — 1 Yr + 6M Free · Pay ₹49 <span className="line-through opacity-70 text-xs">₹350</span>
+            <div className="min-w-0 flex-1">
+              <div className="inline-flex items-center gap-2 font-bold text-white text-[15px]">
+                <Crown className="h-4 w-4 text-[#FCD34D] shrink-0" aria-hidden="true" />
+                <span>
+                  {weak
+                    ? `Improve your ${weak} score — Unlock 8,300+ Mocks & 26 NCERT Labs for ₹49`
+                    : 'Improve your weak topics — Unlock 8,300+ Mocks & 26 NCERT Labs for ₹49'}
+                </span>
               </div>
-              <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                18 Months all mock tests &amp; PYQs unlocked + ₹40 Signup Bonus &amp; free 3-month Pass when a friend buys Pass Pro (no auto-debit).
+              <p className="mt-1 text-xs sm:text-sm text-zinc-200">
+                ₹49 for 18 Months (effective price after ₹40 Welcome Wallet + ₹10 auto gift; standard base ₹99). No auto-debit.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <a href="/pricing" onClick={go('pricing')} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DFE3E8] dark:border-[#252B3B] bg-white dark:bg-[#141822] px-4 py-2.5 text-sm font-bold text-[#102A43] dark:text-[#F8FAFC] hover:bg-[#F7F9FB] dark:hover:bg-[#1B2230]">
-                View pricing <ArrowRight className="h-4 w-4" />
+            <div className="flex flex-wrap gap-2 shrink-0">
+              <a href="/pricing" onClick={go('pricing')} className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 px-3.5 py-2 text-sm font-semibold text-white rp-keep-white transition-colors">
+                View pricing <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               {onOpenPassPro && (
                 <button
                   type="button"
-                  onClick={() => { trackEvent('answer_key_pro_click', { exam_preset: examPreset }); onOpenPassPro('paid'); }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#C24E0A] px-4 py-2.5 text-sm font-bold text-white hover:brightness-95 cursor-pointer"
+                  onClick={() => { trackEvent('answer_key_pro_click', { exam_preset: examPreset, weak_section: weak }); onOpenPassPro('paid'); }}
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-[#F59E0B] hover:bg-[#D97706] px-4 py-2 text-sm font-bold text-[#0F172A] cursor-pointer transition-colors"
                 >
-                  <Crown className="h-4 w-4" /> Get Pass Pro
+                  <Crown className="h-4 w-4" aria-hidden="true" /> Unlock ₹49
                 </button>
               )}
             </div>

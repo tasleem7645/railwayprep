@@ -2616,14 +2616,15 @@ async function main() {
     // stays in the HTML for crawlers / no-JS (noscript hides the shell) and
     // matches the app content; it is never shown pale during refresh.
     const bootShell =
-      '<div class="rp-boot" role="status" aria-label="Loading RailwayPrep">' +
-      '<div class="rp-boot-bar"><img src="/logo.webp" alt="" width="38" height="38" />' +
-      '<div class="rp-boot-brand">Railway<span>Prep</span></div></div>' +
-      '<div class="rp-boot-wrap"><div class="rp-boot-hero"><b>Your preparation, loading\u2026</b>' +
-      '<small>Mock tests, PYQs, notes and answer key tools</small></div>' +
+      '<div class="rp-boot" role="status" aria-hidden="true">' +
+      '<div class="rp-boot-bar"><img src="/logo.webp" alt="" width="34" height="34" />' +
+      '<div class="rp-boot-brand">RailwayPrep <span>PRO</span></div></div>' +
+      '<div class="rp-boot-wrap"><div class="rp-boot-split">' +
+      '<div class="rp-skel" style="height:260px"></div>' +
+      '<div class="rp-skel" style="height:260px"></div></div>' +
       '<div class="rp-boot-grid">' +
-      '<div class="rp-skel" style="height:96px"></div>'.repeat(4) +
-      '</div><div class="rp-spin"></div><div class="rp-boot-note">Loading RailwayPrep\u2026</div></div></div>';
+      '<div class="rp-skel" style="height:82px"></div>'.repeat(4) +
+      '</div></div></div>';
     pageHtml = pageHtml.replace(
       /<!--RP_ROOT_START-->[\s\S]*?<!--RP_ROOT_END-->/i,
       `${bootShell}<div class="rp-seo-fallback">${bodyFallback}</div>`

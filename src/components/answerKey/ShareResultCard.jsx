@@ -30,19 +30,19 @@ function drawCard(canvas, d) {
   canvas.width = S; canvas.height = S;
   const ctx = canvas.getContext('2d');
   // Background: deep navy with soft orange/blue glows (Option A identity).
-  ctx.fillStyle = '#102A43'; ctx.fillRect(0, 0, S, S);
+  ctx.fillStyle = '#09090B'; ctx.fillRect(0, 0, S, S);
   const glow = (x, y, r, color) => {
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, color); g.addColorStop(1, 'rgba(16,42,67,0)');
+    g.addColorStop(0, color); g.addColorStop(1, 'rgba(9,9,11,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
   };
-  glow(950, 60, 560, 'rgba(194,78,10,0.45)');
-  glow(60, 1020, 560, 'rgba(29,111,184,0.40)');
+  glow(950, 60, 560, 'rgba(37,99,235,0.45)');
+  glow(60, 1020, 560, 'rgba(16,185,129,0.30)');
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#F5A25D';
-  ctx.font = '800 40px system-ui, sans-serif';
-  ctx.fillText('RAILWAYPREP · ANSWER KEY CHECKER', S / 2, 120);
+  ctx.fillStyle = '#60A5FA';
+  ctx.font = '800 38px system-ui, sans-serif';
+  ctx.fillText('RAILWAYPREP.COM · @RAILWAYPREP_OFFICIAL', S / 2, 120);
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '800 58px system-ui, sans-serif';
@@ -76,8 +76,8 @@ function drawCard(canvas, d) {
     ctx.fillStyle = '#E8EEF4'; ctx.font = '700 42px system-ui, sans-serif';
     ctx.fillText(meta, S / 2, 860, S - 140);
   }
-  ctx.fillStyle = '#8FA6BA'; ctx.font = '600 34px system-ui, sans-serif';
-  ctx.fillText('Check your score & live rank free at railwayprep.com', S / 2, 970);
+  ctx.fillStyle = '#A1A1AA'; ctx.font = '600 32px system-ui, sans-serif';
+  ctx.fillText('RailwayPrep.com · @RailwayPrep_Official', S / 2, 970);
   ctx.font = '500 28px system-ui, sans-serif';
   ctx.fillText('Rank among students who checked on RailwayPrep · Normalised marks are an estimate', S / 2, 1020, S - 100);
 }
@@ -135,14 +135,14 @@ export default function ShareResultCard({ result, shareUrl = 'https://railwaypre
   const btn = 'flex-1 min-h-[44px] rounded-xl text-[13px] sm:text-sm font-black whitespace-nowrap inline-flex items-center justify-center gap-1.5 cursor-pointer px-2';
 
   return (
-    <section aria-label="Share your result" className="rounded-2xl bg-white dark:bg-[#141822] border border-[#DFE3E8] dark:border-[#252B3B] p-4 space-y-3">
-      <h3 className="text-sm font-black text-[#102A43] inline-flex items-center gap-1.5">
-        <Share2 className="w-4 h-4 text-[#C24E0A]" /> Share your result
+    <section aria-label="Share your result" className="rounded-2xl bg-white dark:bg-[#18181B] border border-[#E2E8F0] dark:border-[#27272A] p-4 space-y-3 shadow-sm">
+      <h3 className="text-sm font-bold text-[#0F172A] dark:text-[#FAFAFA] inline-flex items-center gap-1.5">
+        <Share2 className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" /> Share Rank Card on WhatsApp / Telegram
       </h3>
 
       {/* Styled preview (mirrors the PNG) */}
-      <div className="rounded-2xl bg-[#102A43] text-center px-4 py-5 space-y-1">
-        <div className="text-[10px] font-bold tracking-widest text-[#F5A25D]">RAILWAYPREP · ANSWER KEY CHECKER</div>
+      <div className="rounded-2xl bg-[#09090B] border border-[#27272A] text-center px-4 py-5 space-y-1 rp-keep-dark">
+        <div className="text-[10px] font-bold tracking-widest text-[#60A5FA]">RAILWAYPREP.COM · @RAILWAYPREP_OFFICIAL</div>
         <div className="text-white rp-keep-white font-black text-base">{d.examTitle || 'RRB Exam'}</div>
         <div className="text-white rp-keep-white font-black text-5xl leading-none pt-1">{fmt(d.score)}</div>
         <div className="text-[#B9C9D8] text-xs font-bold">{d.maxMarks ? `out of ${d.maxMarks} marks` : 'marks'}</div>

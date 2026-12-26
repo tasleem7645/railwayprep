@@ -2955,6 +2955,8 @@ export default function App() {
               onNavigate={handleNavAction}
               getTestAccess={getTestAccess}
               isGuestDemoTest={isGuestDemoTest}
+              canInstallApp={Boolean(deferredInstallPrompt)}
+              onInstallApp={handleInstallPwa}
             />
           )}
           {activeTab === 'hi' && (
