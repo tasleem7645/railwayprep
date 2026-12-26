@@ -165,9 +165,9 @@ export default function Navbar({
               decoding="sync"
               className="w-8 h-8 rounded-[9px] object-cover shadow-xs ring-1 ring-black/5 dark:ring-white/10"
             />
-            <span className={`text-[15.5px] sm:text-[17px] font-bold tracking-tight text-[#0F172A] dark:text-[#FAFAFA] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
-              RailwayPrep{' '}
-              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#2563EB] text-white rp-keep-white align-middle ml-0.5">
+            <span className={`text-[15px] sm:text-[17px] font-bold tracking-tight text-[#0F172A] dark:text-[#FAFAFA] whitespace-nowrap ${user ? 'hidden min-[430px]:inline' : ''}`}>
+              RailwayPrep
+              <span className="hidden sm:inline text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#2563EB] text-white rp-keep-white align-middle ml-1.5">
                 PRO
               </span>
             </span>
@@ -498,7 +498,7 @@ export default function Navbar({
                 onClick={onToggleTheme}
                 aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
                 aria-pressed={theme === 'dark'}
-                className="flex min-w-[36px] min-h-[40px] items-center justify-center rounded-lg text-[#334155] dark:text-[#D4D4D8] hover:bg-[#F1F5F9] dark:hover:bg-[#27272A] cursor-pointer touch-manipulation shrink-0"
+                className="hidden sm:flex min-w-[36px] min-h-[40px] items-center justify-center rounded-lg text-[#334155] dark:text-[#D4D4D8] hover:bg-[#F1F5F9] dark:hover:bg-[#27272A] cursor-pointer touch-manipulation shrink-0"
               >
                 {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" aria-hidden="true" /> : <Moon className="w-[18px] h-[18px]" aria-hidden="true" />}
               </button>
@@ -535,17 +535,17 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={onOpenAuth}
-                  className="h-9 px-2.5 sm:px-3 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] bg-white dark:bg-[#18181B] hover:border-[#94A3B8] text-[12.5px] font-semibold text-[#0F172A] dark:text-[#FAFAFA] cursor-pointer whitespace-nowrap transition-colors"
+                  className="h-9 px-2.5 sm:px-3 rounded-lg border border-[#E2E8F0] dark:border-[#27272A] bg-white dark:bg-[#18181B] hover:border-[#94A3B8] text-[12px] sm:text-[12.5px] font-semibold text-[#0F172A] dark:text-[#FAFAFA] cursor-pointer whitespace-nowrap transition-colors"
                 >
                   Login
                 </button>
                 <button
                   type="button"
                   onClick={() => (onStartMock ? onStartMock() : go('mock-tests'))}
-                  className="h-9 px-2.5 sm:px-3.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[12.5px] font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer whitespace-nowrap transition-colors"
+                  className="h-9 px-2.5 sm:px-3.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white rp-keep-white text-[12px] sm:text-[12.5px] font-semibold inline-flex items-center gap-1.5 shadow-xs cursor-pointer whitespace-nowrap transition-colors"
                 >
                   <Play className="w-3 h-3 fill-current hidden sm:inline" aria-hidden="true" />
-                  <span className="sm:hidden">Free Mock</span>
+                  <span className="sm:hidden">Start</span>
                   <span className="hidden sm:inline">Start Free Mock</span>
                 </button>
               </>

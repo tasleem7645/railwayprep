@@ -44,7 +44,7 @@ const MINI_CBT_QUESTION = {
   exam: 'RRB ALP CBT-1 · Sample',
   marks: '+1 / -0.33',
   en: {
-    q: 'A train 180 m long crosses a signal pole in 12 seconds. What is its speed in km/h?',
+    q: 'A train 180 m long crosses a signal pole in 12 seconds. Find its speed in km/h?',
     options: ['48 km/h', '54 km/h', '60 km/h', '64 km/h'],
     explanation: 'Speed = 180 ÷ 12 = 15 m/s. Convert to km/h: 15 × (18/5) = 54 km/h.',
   },
